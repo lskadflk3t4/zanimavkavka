@@ -190,6 +190,28 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
   .player .time{min-width:0;font-size:11.5px;text-align:center;line-height:1.2}
   .player select{font-size:16px;min-height:44px;border-radius:10px;padding:0 4px}
 }
+/* part list and exercise tabs, the same as in the Chinese listening courses */
+.parts{display:flex;flex-direction:column;padding-bottom:12px}
+.parts a{position:relative;font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 9px;display:grid;line-height:1.25;min-width:3.2em}
+.parts a small{font-family:var(--f-ui,system-ui,sans-serif);font-size:10.5px;color:var(--muted);letter-spacing:.03em;max-width:13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parts a[aria-current="page"]{border-color:var(--jade);background:var(--jade-soft);color:var(--jade)}
+.parts a:hover{border-color:var(--jade)}
+details.allparts{margin:0 0 12px}
+details.allparts>summary{cursor:pointer;color:var(--jade);font-size:13px;font-weight:500;padding:6px 0;list-style:none}
+details.allparts>summary::-webkit-details-marker{display:none}
+details.allparts>summary::before{content:"▸ "}
+details.allparts[open]>summary::before{content:"▾ "}
+nav.jump.ztabs{display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none;padding-top:6px;border-left:0;padding-left:0;margin-left:0;-webkit-overflow-scrolling:touch}
+nav.jump.ztabs::-webkit-scrollbar{display:none}
+nav.jump.ztabs:empty{display:none}
+.bar .ztab{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:4px 11px 5px;cursor:pointer;display:grid;line-height:1.25;text-align:left;white-space:nowrap;flex:none;min-height:44px;align-content:center}
+.bar .ztab small{font-size:11px;font-weight:400;color:var(--muted)}
+.bar .ztab[aria-selected="true"]{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.bar .ztab[aria-selected="true"] small{color:inherit;opacity:.85}
+.tabpane[hidden]{display:none}
+.bjump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.bjump .bj{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.bjump .bj:hover{border-color:var(--jade)}
 </style>
 
 <div class="wrap">
@@ -198,7 +220,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
     <h1 id="h1">Hören<small></small></h1>
     <p class="lede" id="lede">Erst die Aufgaben lesen, dann ohne Transkript hören. Tippen Sie auf eine verschwommene Zeile, um sie kurz aufzudecken, oder schalten Sie das Transkript ganz ein. Ein Wort antippen zeigt Grundform und Bedeutung; mit ★ kommt es in „Meine Wörter“.</p>
   </header>
-  <nav class="exsw" id="exsw" role="tablist" hidden></nav>
+  <nav class="exsw" id="exsw" hidden></nav>
   <div class="picker">
     <button class="nbtn" id="prevTop" type="button" aria-label="Vorheriger Teil">‹</button>
     <select id="psel" aria-label="Teil wählen"></select>
@@ -206,6 +228,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
     <button class="nbtn miss" id="missBtn" type="button" title="Fehler aus allen Teilen wiederholen">✗ <span class="lg">Fehler</span><b id="missN"></b></button>
     <button class="nbtn" id="wordsBtn" type="button" title="Wörter, die Sie markiert haben">★ <span class="lg">Meine Wörter</span><b id="wordsN"></b></button>
   </div>
+  <details class="allparts" id="allparts"><summary id="apSum">Alle Teile</summary><div class="dp-legend"><span><i class="l1"></i>angefangen</span><span><i class="l2"></i>alle Aufgaben bearbeitet</span><span><i class="l3"></i>Fehler zu wiederholen</span></div><nav class="parts" id="parts" aria-label="Alle Teile"></nav></details>
   <div class="bar">
     <div class="bar-in">
       <div class="player"><button class="nbtn" id="prevDock" type="button" aria-label="Vorheriger Teil">‹</button>
@@ -301,15 +324,27 @@ au.addEventListener('ended',()=>{if(!wholePlay||!S.auto||MODE!=='part'||!part||c
 /* ---------- picker ---------- */
 function pScore(p){const A=S.ans[p.id]||{};let pts=0,max=0,done=0;p.q.forEach((q,i)=>{if(q.t==='op')return;max++;const a=A[i];if(!a)return;if(CHOICE(q)){done++;pts+=a.ok?1:0}else if(MARK(q)){if(!a.shown)return;done++;pts+=a.sc||0}else{done++;if(a.r!=null)pts+=a.r/2}});return {pts,max,done}}
 function optLabel(p){const sc=pScore(p);return `${pnum(p)}${p.group} — ${p.title}${sc.done?`  (${Math.round(sc.pts*10)/10}/${sc.max})`:''}`}
-function fillEx(){const E=EXAMS(),el=$('exsw');el.hidden=E.length<2;
-  el.innerHTML=E.map(x=>{const n=DATA.parts.filter(p=>(p.ex||'Goethe-Zertifikat B2')===x).length;return `<button type="button" role="tab" data-ex="${esc(x)}" aria-selected="${x===curEx()}">${esc(x)}<small>${n}</small></button>`}).join('')}
+function fillEx(){const E=EXAMS(),el=$('exsw');el.hidden=true;
+  el.innerHTML=E.map(x=>{const n=DATA.parts.filter(p=>(p.ex||'Goethe-Zertifikat B2')===x).length;return `<button type="button" data-ex="${esc(x)}" aria-selected="${x===curEx()}">${esc(x)}<small>${n}</small></button>`}).join('')}
 $('exsw').onclick=e=>{const b=e.target.closest('[data-ex]');if(!b||b.dataset.ex===curEx()&&MODE==='part')return;S.ex=b.dataset.ex;const L=PARTS(),k='last:'+S.ex;
   const id=S[k]&&L.some(p=>p.id===S[k])?S[k]:L[0].id;save();fillEx();fillSel();show(id);scrollTo(0,0)};
 const FOOT={'Goethe-Zertifikat B2':'Aufnahmen: Cornelsen, Prüfungstraining Goethe-Zertifikat B2 (2018), Modul Hören.','TestDaF digital':'Aufnahmen: Cornelsen, Prüfungstraining TestDaF digital (2024).','TestDaF Musterprüfungen':'Aufnahmen: TestDaF-Institut, Musterprüfungen 1, 3 und 5 (Hörverstehen, Mündlicher Ausdruck).','TestDaF Training':'Aufnahmen: Training TestDaF, Langenscheidt (Neubearbeitung), Audio-CDs, Auszüge.','13 Fragen':'Aufnahmen: „13 Fragen“, Debattenformat von unbubble (ZDF/funk), sechs Folgen.','Podcasts':'Aufnahmen: ZDF True Crime („Deutscher Serienmörder Kurt-Werner Wichmann – Wie viele Menschen hat er getötet?“) und Breaking Lab („Pro und Contra: Was wirklich für und gegen Atomkraft spricht“); die Reportage „KI: Wie China seinen gigantischen Server-Ausbau vorantreibt“; die Erklärvideos „Wie funktioniert eigentlich ein Geschirrspüler?“ und „Wie funktioniert eigentlich ein Kühlschrank?“; das Geschichtsvideo „Die Berliner Mauer war absurder, als du denkst“.'};
 const FNOTE={'13 Fragen':'Transkripte mit einem Spracherkennungsmodell (Whisper) erstellt und durchgesehen; bei schnellem, gleichzeitigem Sprechen können einzelne Wörter abweichen. Sprecherwechsel sind nicht markiert – wer mitdiskutiert, steht über dem Transkript. Die Aufgaben sind eigene Übungen zur Diskussion.','Podcasts':'Transkripte mit einem Spracherkennungsmodell (Whisper) erstellt und durchgesehen; Werbung und unverständliche Einwürfe sind ausgelassen, einzelne Wörter können abweichen. Sprecherwechsel sind nicht markiert.'};
-function fillSel(){$('psel').innerHTML=PARTS().map(p=>`<option value="${p.id}">${esc(optLabel(p))}</option>`).join('');if(part)$('psel').value=part.id}
+const ALLP=()=>EXAMS().flatMap(x=>DATA.parts.filter(p=>(p.ex||'Goethe-Zertifikat B2')===x).map((p,i)=>[p,i]).sort((a,b)=>(a[0].group||'').localeCompare(b[0].group||'','de')||a[1]-b[1]).map(a=>a[0]));
+function fillSel(){$('psel').innerHTML=EXAMS().map(x=>`<optgroup label="${esc(x)}">`+ALLP().filter(p=>(p.ex||'Goethe-Zertifikat B2')===x).map(p=>`<option value="${p.id}">${esc(optLabel(p))}</option>`).join('')+'</optgroup>').join('');if(part)$('psel').value=part.id;fillParts()}
+function pState(p){const sc=pScore(p),m=Object.keys(S.miss).filter(k=>k.startsWith(p.id+':')).length;return {s:sc.max&&sc.done>=sc.max?2:sc.done?1:0,m}}
+function fillParts(){const box=$('parts');if(!box)return;let h='',done=0,n=0;
+  EXAMS().forEach(x=>{const L=ALLP().filter(p=>(p.ex||'Goethe-Zertifikat B2')===x);let d=0,t='';
+    L.forEach(p=>{const st=pState(p),num=/^\d/.test(p.id)?p.id:/^t\d/.test(p.id)?p.id.slice(1):p.id.toUpperCase();if(st.s===2)d++;
+      t+=`<a href="#" data-id="${p.id}" class="${st.s===1?'dp-ps1':st.s===2?'dp-ps2':''}" aria-current="${part&&part.id===p.id?'page':'false'}" title="${esc((p.group?p.group+' — ':'')+p.title)}${st.s===2?' · erledigt':st.s===1?' · angefangen':''}">${esc(num)}<small>${esc(p.title.length>26?p.title.slice(0,24)+'…':p.title)}</small>${st.m?`<span class="dp-mb">${st.m}</span>`:''}</a>`});
+    done+=d;n+=L.length;
+    h+=`<div class="dp-grp"><div class="dp-grph"><b>${esc(x)}</b><span class="dp-n">${d} / ${L.length}</span><span class="dp-bar"><i style="width:${L.length?Math.round(d/L.length*100):0}%"></i></span></div><div class="dp-grpb">${t}</div></div>`});
+  box.innerHTML=h;$('apSum').textContent=`Alle ${n} Teile · ${done} erledigt`}
+$('parts').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();if(matchMedia('(max-width:640px)').matches)$('allparts').open=false;show(a.dataset.id);scrollTo(0,0)});
+try{const o=localStorage.getItem('dh-grid-open');$('allparts').open=o==null?!Object.keys(S.ans||{}).length&&!matchMedia('(max-width:640px)').matches:o==='1'}catch(e){}
+$('allparts').addEventListener('toggle',()=>{try{localStorage.setItem('dh-grid-open',$('allparts').open?'1':'0')}catch(e){}});
 $('psel').onchange=e=>show(e.target.value);
-function step(d){const L=PARTS(),i=part?L.indexOf(part):0,n=L[i+d];if(n){show(n.id);scrollTo(0,0)}}
+function step(d){const L=ALLP(),i=part?L.indexOf(part):0,n=L[i+d];if(n){show(n.id);scrollTo(0,0)}}
 $('prevTop').onclick=$('prevEnd').onclick=$('prevDock').onclick=()=>step(-1);$('nextTop').onclick=$('nextEnd').onclick=$('nextDock').onclick=()=>step(1);
 function badge(){const m=Object.keys(S.miss).length,W=wLoad(),n=Object.keys(W).length;$('missN').textContent=m||'';$('wordsN').textContent=n||'';
   const due=Object.values(W).filter(r=>(r.d||0)<=today()).length;$('wordsBtn').title=n?`${n} Wörter · ${due} heute fällig`:'Wörter, die Sie markiert haben'}
@@ -323,17 +358,22 @@ function show(id){const p=pById(id)||PARTS()[0];part=p;MODE='part';S.last=p.id;c
   if(!$('lede').dataset.d)$('lede').dataset.d=$('lede').textContent;$('lede').textContent=(ex==='13 Fragen'||ex==='Podcasts')&&p.note?p.note:$('lede').dataset.d;
   $('psel').value=p.id;
   LINES=allLines(p);hiK=-2;
-  let h=`<h2 id="aufgaben">Aufgaben</h2><p class="sec-note">${esc(p.qnote||'Richtig, falsch oder nicht erwähnt? Lesen Sie die Aussagen zuerst und hören Sie dann. Bei den offenen Fragen schreiben Sie selbst eine Antwort; danach sehen Sie, welche Punkte Sie getroffen haben.')}</p>`;
+  let h=`<section class="tabpane" data-tab="auf" role="tabpanel"><h2 id="aufgaben">Aufgaben</h2><p class="sec-note">${esc(p.qnote||'Richtig, falsch oder nicht erwähnt? Lesen Sie die Aussagen zuerst und hören Sie dann. Bei den offenen Fragen schreiben Sie selbst eine Antwort; danach sehen Sie, welche Punkte Sie getroffen haben.')}</p>`;
   let lastB=null;
   p.q.forEach((q,i)=>{if(q.b!=null&&q.b!==lastB&&p.blocks.length>1){lastB=q.b;h+=`<div class="qsub">${esc(p.blocks[q.b].label)}</div>`}h+=qHTML(p,q,i)});
-  h+=`<div class="score" id="score"></div>`;
-  h+=`<h2 id="transkript">Transkript</h2><p class="sec-note">▶ spielt eine einzelne Zeile. ${p.note?esc(p.note):''}</p>`;
+  h+=`<div class="score" id="score"></div></section>`;
+  const bj=p.blocks.length>1?p.blocks.map((b,bi)=>[b,bi]).filter(x=>!/^(Ansage|Ende)/.test(x[0].label)).map(([b,bi])=>`<button type="button" class="bj" data-b="${bi}">${esc(b.short||b.label)}</button>`).join(''):'';
+  h+=`<section class="tabpane" data-tab="tr" role="tabpanel"><h2 id="transkript">Transkript</h2><p class="sec-note">▶ spielt eine einzelne Zeile. ${p.note?esc(p.note):''}</p>${bj?`<nav class="bjump" aria-label="Abschnitte">${bj}</nav>`:''}`;
   let k=0;
   p.blocks.forEach((b,bi)=>{h+=`<section class="blk" id="b${bi}">${b.label?`<div class="bh">${esc(b.label)}</div>`:''}`;
     b.lines.forEach(l=>{const sp=l[3]||'',an=sp==='*';h+=`<div class="ln${an?' ans':''}" data-k="${k}"><button class="pb" type="button" aria-label="Zeile abspielen">${PLAY}</button><div class="tx">${sp&&!an?`<span class="spk">${esc(sp)}</span>`:''}${tok(l[2])}</div></div>`;k++});
     h+='</section>'});
+  h+='</section>';
   $('main').innerHTML=h;
-  $('jump').innerHTML=`<a href="#aufgaben">Aufgaben</a><a href="#transkript">Transkript</a>`+(p.blocks.length>1?p.blocks.map((b,bi)=>`<a href="#b${bi}">${esc(b.short||b.label)}</a>`).filter((x,bi)=>!/^(Ansage|Ende)/.test(p.blocks[bi].label)).join(''):'');
+  const nq=p.q.filter(q=>q.t!=='op').length;
+  $('jump').innerHTML=`<button class="ztab" type="button" role="tab" data-tab="auf" aria-selected="false"><small>${nq} Aufgaben</small>Aufgaben</button><button class="ztab" type="button" role="tab" data-tab="tr" aria-selected="false"><small>${LINES.length} Zeilen</small>Transkript</button>`;
+  $('jump').classList.add('ztabs');$('jump').setAttribute('role','tablist');$('jump').setAttribute('aria-label','Übungen');
+  let want='auf';try{want=localStorage.getItem('dh-tab')||'auf'}catch(e){}setTab(want,false);fillParts();
   p.q.forEach((q,i)=>paintQ(p,i));paintScore();paintTg();paintUnk();badge();
 }
 /* ---------- tasks ---------- */
@@ -443,6 +483,13 @@ function openSheet(el,ctx){closeSheet();selEl=el;el.classList.add('sel');
 }
 function paintUnk(){const W=wLoad();document.querySelectorAll('#main .w').forEach(x=>x.classList.toggle('unk',!!W[lemmaOf(x.textContent)]))}
 /* ---------- mistakes view ---------- */
+function setTab(id,remember=true){const panes=[...document.querySelectorAll('#main .tabpane')];if(!panes.length)return;
+  if(!panes.some(x=>x.dataset.tab===id))id=panes[0].dataset.tab;panes.forEach(x=>{x.hidden=x.dataset.tab!==id});
+  document.querySelectorAll('#jump .ztab').forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
+  if(remember){try{localStorage.setItem('dh-tab',id)}catch(e){}const bar=document.querySelector('.bar'),y=$('main').getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8;if(scrollY>y)scrollTo(0,Math.max(0,y))}}
+$('jump').addEventListener('click',e=>{const b=e.target.closest('.ztab');if(b)setTab(b.dataset.tab)});
+$('jump').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const B=[...document.querySelectorAll('#jump .ztab')],i=B.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=B[(i+(e.key==='ArrowRight'?1:-1)+B.length)%B.length];if(n){e.preventDefault();n.click();n.focus()}});
+$('main').addEventListener('click',e=>{const b=e.target.closest('.bj');if(!b)return;const el=$('b'+b.dataset.b);if(!el)return;const bar=document.querySelector('.bar');scrollTo(0,el.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8)});
 function head(t,s){document.querySelector('.bar').hidden=true;if($('lede').dataset.d)$('lede').textContent=$('lede').dataset.d;$('eb').textContent=curEx()+' · Hören';$('h1').innerHTML=esc(t)+'<small>'+esc(s)+'</small>';$('jump').innerHTML='';$('endnav').hidden=true}
 function backBtn(){return `<button class="mini" type="button" data-v="back">‹ Zurück zu ${esc(part?pnum(part)+part.title:'Teil')}</button>`}
 $('missBtn').onclick=showMiss;
