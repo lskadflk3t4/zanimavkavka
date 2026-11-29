@@ -825,6 +825,8 @@ $$("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 const savePos=()=>{if(L)store.set("ruLearn.pos."+L.id,A.time())};
 window.addEventListener("beforeunload",savePos);window.addEventListener("pagehide",savePos);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")savePos()});
+/* for the shared phrase tool (phrases.js) */
+window.__ruPhr={get L(){return L},LESSONS,pause(){try{A.pause()}catch(e){}}};
 updVcount();route();
 })();
 </script>

@@ -405,6 +405,7 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     if(typeof DP_UP==='string')html+='<script>'+DP_UP+'<\/script>';
     if(typeof DP_THEME==='string')html+='<script>'+DP_THEME+'<\/script>';
     if(NOTEJS[fid])html+='<script>'+NOTEJS[fid]+'<\/script>';
+    if(/^(zhl|zhl2|zhmy|zhpod|zhfog|dehoer|rul)$/.test(fid))html+='<script>window.PHR_APP='+JSON.stringify(fid)+'<\/script><script src="phrases.js"><\/script>';   /* phrases: save constructions from the listenings */
     html+=DPG;
     return html;
   }

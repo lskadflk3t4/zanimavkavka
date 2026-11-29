@@ -6,7 +6,7 @@ An installable web app (PWA) with Russian, German, Chinese (HSK), French and Eng
 
 1. Create a new **public** repository on GitHub (for example `language-drills`).
 2. Click **Add file → Upload files** and upload the contents of this folder in three goes, because GitHub's web uploader takes at most 100 files at a time:
-   - all the loose files at the top (`index.html`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder;
+   - all the loose files at the top (`index.html`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder;
    - the `apps` folder (one page per drill) and the `fonts` folder;
    - the `audio-1` folder;
    - the `audio-2` folder;
@@ -63,6 +63,18 @@ Every flashcard section has a **⬇ Export for Anki (CSV)** button: 听力, 听�
 - **Listening lists** (听力, 听力 2, 电话, 播客) show each part's status: started, listened (85 %+ of the audio) or marked done (○ / ✓ next to the part picker), and a red count for mistakes to redo. 听力 and 听力 2 are grouped by lesson with progress per lesson. **▶ Continue** jumps to the part you were in the middle of, or the next one you haven't finished. Once you have progress, the list stays folded so the player and text come first.
 - **Phones:** the open drill's sections fold into one button in the bottom bar (tap it for the list), and swiping the bottom bar left / right steps through them. Swiping the exercise itself still goes to the next question / the explanation.
 - **Same header everywhere.** Every drill opens with its name (the same name as in the navigation) and its score in the same style: Correct · Answered · Accuracy · Streak for grammar drills, Due · Mistakes · Practised for the review drills, Due · Words for word cards.
+
+## Phrases from the listenings (中文 · Deutsch · Русский)
+
+In every listening (听力, 听力 2, 电话, 播客, 雾中信, Deutsch → Hören, Русский → Аудирование) a **⧉ Phrase** button (or **F**) turns on phrase mode. Tap the words of a phrase instead of single words. The words can be apart, like *fängt … an*, *越…越* or *не только … но и*; **Shift+click** selects a range and **↔ Fill gaps** joins the words in between. **Save** (or Enter) keeps:
+
+- the phrase, the whole sentence, its audio, translation / pinyin and the recording it came from;
+- a **match pattern** for searching (`…` = gap, `/` = alternatives, `*` = any ending), filled in with the lemmas, so *freue mich … auf* also finds *freut sich … auf*;
+- a meaning, a type (collocation, idiom, connector, verb + preposition, case government, particle, grammar pattern) and a note. Common constructions are recognised and suggested (*sich freuen auf + Akk*, *заниматься + instr.*, *一边…一边*…).
+
+**Where else?** lists every line in every listening of that language with the same construction (then the same words in another order or spread out), each with ▶ and *＋ Save this*. The Search tab takes a pattern you type yourself.
+
+**📚 My phrases** (or **G**): *Review* with spaced repetition like the word cards (new or missed phrases need three right answers in the round, then 1, 3, 7, 14, 30, 60, 120 days) in five formats — gap fill with the audio, the same phrase in a sentence from another recording, building the sentence from tiles, translating into it, and writing your own sentence (your sentences are kept with the phrase). *List* filters by type and recording; *⬇ Anki (CSV)* exports one subdeck per language and type, and *⬇ Anki with audio (zip)* adds the audio clip of each sentence (copy the files from `media/` into Anki's media folder, then import `phrases.csv`). Saved phrases are underlined in the transcript. Phrases are stored per language (`drillpack:phrases:zh|de|ru`) and sync between devices with the rest of your progress. The code is in `phrases.js`.
 
 ## Russian listening (Русский → Аудирование)
 
