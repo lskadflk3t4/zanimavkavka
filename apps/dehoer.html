@@ -641,6 +641,8 @@ function practise(mode){const W=wLoad();let ks=selKeys(W);const d=ks.filter(k=>(
 /* ---------- start ---------- */
 async function init(){try{DATA=await (await fetch('dehoer-data.json')).json()}catch(e){$('main').innerHTML='<p class="loading">Die Daten konnten nicht geladen werden. Einmal online öffnen, danach geht es offline.</p>';return}
   LEX=DATA.lex||LEX;fillEx();fillSel();paintTg();badge();show(S.last&&pById(S.last)?S.last:DATA.parts[0].id)}
+/* for the shared phrase tool (phrases.js) */
+window.__dePhr={get part(){return part},get LINES(){return LINES},get LEX(){return LEX}};
 init();
 })();
 </script>
