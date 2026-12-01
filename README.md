@@ -125,3 +125,6 @@ Russian, German and Chinese also have meaning-first modes (the Mode row is split
 - 🔍 **Find the mistake** — tap the wrong word(s); some sentences are correct.
 - 🎧 **Real speech** (German and Chinese) — sentences from Hören and 听力 with their audio: name the relation, then type the missing connector (Chinese: characters or pinyin).
 
+## Мосты · Bridges (EN · DE · RU · FR · 中文)
+
+A cross-language tab (`apps/bridge.html`) that links phrase books across five languages. Batch 1: all Redemittel from *Mittelpunkt B2/C1* (929 phrases in 88 sections) with English, French, Russian and Chinese (with pinyin) analogues and 115 “trap” notes on calques and false friends. Modes: Browse (search all five languages), Cards (spaced repetition + Anki export), Pick the analogue, Fill the gap (type or choose; Chinese gaps are whole words and accept pinyin) and Traps. Data: `bridge-rm.json`; phrasal verbs (`bridge-pv.json`) and collocations (`bridge-col.json`) follow in the next batches.
