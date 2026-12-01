@@ -161,7 +161,7 @@ var $=function(s,r){return (r||document).querySelector(s)},main=$('#main');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
 function today(){return Math.floor(Date.now()/864e5)}
-function ikey(it){return CUR.id+':'+(it[CUR.origin]||'').slice(0,80)}
+function ikey(it){return CUR.id+':'+((it[CUR.origin]||'').slice(0,80)+(it.def?'|'+it.def.slice(0,40):''))}
 /* text of an item in a language; English examples keep their [brackets] only in gap mode */
 function tx(it,l){return it[l]||''}
 function cls(l){return l==='zh'?'zh':''}
