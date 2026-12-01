@@ -2,7 +2,7 @@
    Raise VERSION (v44 -> v45 ...) when you upload changed files, so installed copies update.
    Several apps live on the same web address and share one cache store in the browser. This one only
    ever touches caches whose names start with "drills-", so the other apps keep their offline files. */
-const VERSION='v93';
+const VERSION='v94';
 const CORE='drills-core-'+VERSION, AUDIO='drills-audio-v1';
 const LEGACY_AUDIO='audio-v1';                          /* name used up to v43: its files are moved over, not downloaded again */
 const isOld=k=>(k.startsWith('drills-')&&k!==CORE&&k!==AUDIO)||/^core-v\d+$/.test(k);   /* only this app's own old caches */
@@ -46,7 +46,7 @@ const AUDIO_FILES=[
 "audio-de/14.webm",
 "audio-de/15.webm",
 "audio-de/16.webm",
-"audio-de/17.webm", "audio-de/u01.webm", "audio-de/u02.webm", "audio-de/u03.webm", "audio-de/u04.webm", "audio-de/u05.webm", "audio-de/u06.webm", "audio-de/v01.webm", "audio-de/v02.webm", "audio-de/v03.webm", "audio-de/v04.webm", "audio-de/v05.webm", "audio-de/v06.webm", "audio-de/u07.webm", "audio-de/v07.webm", "audio-de/v08.webm", "audio-de/v09.webm", "audio-de/v10.webm", "audio-de/v11.webm", "audio-de/v12.webm", "audio-de/v13.webm", "audio-de/v14.webm", "audio-de/v15.webm", "audio-de/t02.webm", "audio-de/t03.webm", "audio-de/t04.webm", "audio-de/t05.webm", "audio-de/t06.webm", "audio-de/t07.webm", "audio-de/t08.webm", "audio-de/t09.webm", "audio-de/t10.webm", "audio-de/t11.webm", "audio-de/t12.webm", "audio-de/t13.webm", "audio-de/a02.webm", "audio-de/a05.webm", "audio-de/a08.webm", "audio-de/a09.webm", "audio-de/a10.webm", "audio-de/a13.webm", "audio-de/c12.webm", "audio-de/c14.webm", "audio-de/d06.webm", "audio-de/d26.webm", "audio-de/e17.webm", "audio-de/e23.webm", "audio-de/m11.webm", "audio-de/m12.webm", "audio-de/m13.webm", "audio-de/m14.webm", "audio-de/m31.webm", "audio-de/m32.webm", "audio-de/m33.webm", "audio-de/m34.webm", "audio-de/m51.webm", "audio-de/m52.webm", "audio-de/m53.webm", "audio-de/m54.webm",
+"audio-de/17.webm", "audio-de/u01.webm", "audio-de/u02.webm", "audio-de/u03.webm", "audio-de/u04.webm", "audio-de/u05.webm", "audio-de/u06.webm", "audio-de/v01.webm", "audio-de/v02.webm", "audio-de/v03.webm", "audio-de/v04.webm", "audio-de/v05.webm", "audio-de/v06.webm", "audio-de/u07.webm", "audio-de/v07.webm", "audio-de/v08.webm", "audio-de/v09.webm", "audio-de/v10.webm", "audio-de/v11.webm", "audio-de/v12.webm", "audio-de/v13.webm", "audio-de/v14.webm", "audio-de/v15.webm", "video-de/s01.mp4", "video-de/s02.mp4", "video-de/s03.mp4", "video-de/s04.mp4", "video-de/s05.mp4", "video-de/s06.mp4", "video-de/s07.mp4", "video-de/s08.mp4", "video-de/s09.mp4", "video-de/s10.mp4", "video-de/s11.mp4", "video-de/s12.mp4", "video-de/s13.mp4", "video-de/s14.mp4", "video-de/s15.mp4", "video-de/s16.mp4", "video-de/s17.mp4", "video-de/s18.mp4", "video-de/s19.mp4", "video-de/s20.mp4", "audio-de/t02.webm", "audio-de/t03.webm", "audio-de/t04.webm", "audio-de/t05.webm", "audio-de/t06.webm", "audio-de/t07.webm", "audio-de/t08.webm", "audio-de/t09.webm", "audio-de/t10.webm", "audio-de/t11.webm", "audio-de/t12.webm", "audio-de/t13.webm", "audio-de/a02.webm", "audio-de/a05.webm", "audio-de/a08.webm", "audio-de/a09.webm", "audio-de/a10.webm", "audio-de/a13.webm", "audio-de/c12.webm", "audio-de/c14.webm", "audio-de/d06.webm", "audio-de/d26.webm", "audio-de/e17.webm", "audio-de/e23.webm", "audio-de/m11.webm", "audio-de/m12.webm", "audio-de/m13.webm", "audio-de/m14.webm", "audio-de/m31.webm", "audio-de/m32.webm", "audio-de/m33.webm", "audio-de/m34.webm", "audio-de/m51.webm", "audio-de/m52.webm", "audio-de/m53.webm", "audio-de/m54.webm",
 "audio-5/001.webm", "audio-5/002.webm", "audio-5/003.webm", "audio-5/004.webm", "audio-5/005.webm", "audio-5/006.webm", "audio-5/007.webm", "audio-5/008.webm", "audio-5/009.webm", "audio-5/010.webm", "audio-5/011.webm", "audio-5/012.webm", "audio-6/001.webm", "audio-6/002.webm", "audio-6/003.webm", "audio-6/004.webm", "audio-6/005.webm", "audio-6/006.webm", "audio-6/007.webm", "audio-6/008.webm", "audio-6/009.webm", "audio-6/010.webm", "audio-6/011.webm", "audio-6/012.webm", "audio-6/013.webm", "audio-6/014.webm", "audio-6/015.webm", "audio-6/016.webm", "audio-6/017.webm", "audio-6/018.webm", "audio-6/019.webm", "audio-6/020.webm", "audio-6/021.webm", "audio-6/022.webm", "audio-6/023.webm", "audio-6/024.webm", "audio-6/025.webm", "audio-6/026.webm", "audio-6/027.webm", "audio-6/028.webm", "audio-6/029.webm", "audio-6/030.webm", "audio-6/031.webm", "audio-6/032.webm", "audio-6/033.webm", "audio-6/034.webm", "audio-6/035.webm", "audio-6/036.webm", "audio-6/037.webm", "audio-7/001.webm", "audio-7/002.webm", 
 "audio-1/001.webm",
 "audio-1/002.webm",
@@ -388,13 +388,13 @@ self.addEventListener('message',e=>{if(e.data==='fill-audio')fillAudio();else if
 /* the audio player asks for byte ranges (to jump to a line): answer them from the saved file */
 async function rangeFrom(resp,range){const buf=await resp.arrayBuffer(),size=buf.byteLength;
   const m=/bytes=(\d*)-(\d*)/.exec(range||'');let s=m&&m[1]?+m[1]:0,end=m&&m[2]?+m[2]:size-1;if(end>=size)end=size-1;
-  return new Response(buf.slice(s,end+1),{status:206,statusText:'Partial Content',headers:{'Content-Type':resp.headers.get('Content-Type')||'audio/webm','Content-Range':`bytes ${s}-${end}/${size}`,'Content-Length':String(end-s+1),'Accept-Ranges':'bytes'}})}
+  return new Response(buf.slice(s,end+1),{status:206,statusText:'Partial Content',headers:{'Content-Type':resp.headers.get('Content-Type')||(/\.mp4$/.test(resp.url||'')?'video/mp4':'audio/webm'),'Content-Range':`bytes ${s}-${end}/${size}`,'Content-Length':String(end-s+1),'Accept-Ranges':'bytes'}})}
 
 async function own(req,opt){const a=await (await caches.open(CORE)).match(req,opt);if(a)return a;return (await caches.open(AUDIO)).match(req,opt)}
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;
   const url=new URL(req.url);if(url.origin!==location.origin)return;
   if(!url.pathname.startsWith(new URL(self.registration.scope).pathname))return;   /* another app's files: not ours to answer */
-  if(/\/audio-([1-5]\/\d{3}|de\/[a-z]?\d{2})\.webm$/.test(url.pathname)){e.respondWith((async()=>{
+  if(/\/(audio-([1-5]\/\d{3}|de\/[a-z]?\d{2})\.webm|video-de\/s\d{2}\.mp4)$/.test(url.pathname)){e.respondWith((async()=>{
     const key=url.origin+url.pathname,c=await caches.open(AUDIO);let r=await c.match(key);
     if(!r&&await caches.has(LEGACY_AUDIO))r=await (await caches.open(LEGACY_AUDIO)).match(key);
     if(!r){try{const full=await fetch(key);if(full.ok){await c.put(key,full.clone());r=full}else return full}catch(x){return new Response('',{status:504})}}

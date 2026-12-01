@@ -212,6 +212,12 @@ nav.jump.ztabs:empty{display:none}
 .bjump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .bjump .bj{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
 .bjump .bj:hover{border-color:var(--jade)}
+/* video scenes ("Was passiert hier?") */
+.vbox{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin:1.1rem 0 1.4rem}
+.vslot video{display:block;max-width:100%;max-height:min(62vh,560px);aspect-ratio:9/16;border-radius:14px;background:#000;cursor:pointer}
+.vbtns{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.vbtns .mini.on{background:var(--jade);color:#fff;border-color:var(--jade)}
+.vhint{font-size:.86rem;color:var(--muted);text-align:center;max-width:34rem;margin:0}
 </style>
 
 <div class="wrap">
@@ -246,6 +252,7 @@ nav.jump.ztabs:empty{display:none}
     <nav class="jump" id="jump"></nav>
   </div>
   <audio id="au" preload="metadata"></audio>
+  <div id="vhold" hidden><video id="vi" playsinline webkit-playsinline preload="metadata"></video></div>
   <main id="main"><div class="loading">Wird geladen…</div></main>
   <div class="endnav" id="endnav"><button class="nbtn" id="prevEnd" type="button">‹ Vorheriger Teil</button><button class="nbtn" id="nextEnd" type="button">Nächster Teil ›</button></div>
   <footer id="foot"><span id="fsrc">Aufnahmen: Cornelsen, Prüfungstraining Goethe-Zertifikat B2 (2018), Modul Hören.</span> <span id="fnote">Transkripte mit einem Spracherkennungsmodell (Whisper) erstellt und von Hand durchgesehen; Sprecherwechsel sind mit A/B markiert. Die Aufgaben hier sind eigene Übungen zum Text, nicht die Prüfungsaufgaben aus dem Buch.</span></footer>
@@ -256,7 +263,7 @@ nav.jump.ztabs:empty{display:none}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PLAY='<svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>';
-const au=$('au');
+const AU=$('au'),VI=$('vi');let au=AU;
 let DATA=null,LEX={f:{},g:{}},part=null,MODE='part';
 /* ---------- saved state ---------- */
 function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -273,7 +280,7 @@ function lemmaOf(w){const f=LEX.f;return f[w]||f[w.toLowerCase()]||(LEX.g[w]?w:n
 function gloss(l){return LEX.g[l]||null}
 function tok(text){let out='',i=0;text.replace(WRE,(m,at)=>{out+=esc(text.slice(i,at))+'<span class="w">'+esc(m)+'</span>';i=at+m.length;return m});return out+esc(text.slice(i))}
 function allLines(p){const r=[];p.blocks.forEach((b,bi)=>b.lines.forEach((l,li)=>r.push({s:l[0],e:l[1],t:l[2],sp:l[3]||'',bi,li})));return r}
-const EX_ORDER=['Goethe-Zertifikat B2','TestDaF digital','TestDaF Musterprüfungen','TestDaF Training','13 Fragen','Podcasts'];
+const EX_ORDER=['Goethe-Zertifikat B2','TestDaF digital','TestDaF Musterprüfungen','TestDaF Training','13 Fragen','Podcasts','Was passiert hier?'];
 const EXAMS=()=>[...new Set(DATA.parts.map(p=>p.ex||'Goethe-Zertifikat B2'))].sort((a,b)=>((EX_ORDER.indexOf(a)+1)||99)-((EX_ORDER.indexOf(b)+1)||99));
 const pnum=p=>/^\d/.test(p.id)?p.id+' · ':/^t\d/.test(p.id)?p.id.slice(1)+' · ':'';
 const curEx=()=>EXAMS().includes(S.ex)?S.ex:EXAMS()[0];
@@ -281,13 +288,14 @@ const PARTS=()=>DATA.parts.filter(p=>(p.ex||'Goethe-Zertifikat B2')===curEx()).m
 const pById=id=>DATA.parts.find(p=>p.id===id);
 /* ---------- audio ---------- */
 let stopAt=null,curSrc=null,LINES=[],raf=0,playBtn=null,segK=-1;
-function setSrc(id){const u='audio-de/'+id+'.webm';if(curSrc!==u){curSrc=u;au.src=u;au.playbackRate=S.spd}}
+const SRC=id=>{const p=DATA&&pById(id);return p&&p.video?'video-de/'+id+'.mp4':'audio-de/'+id+'.webm'};
+function setSrc(id){const u=SRC(id),m=/^video/.test(u)?VI:AU;if(m!==au){au.pause();au=m}curSrc=u;if(m.dataset.u!==u){m.dataset.u=u;m.src=u+(m===VI?'#t=0.05':'')}m.playbackRate=S.spd}
 function playSeg(id,s,e,btn,k){setSrc(id);stopAt=e;segK=k==null?-1:k;if(playBtn)playBtn.classList.remove('on');playBtn=btn||null;if(btn)btn.classList.add('on');
   const go=()=>{au.currentTime=Math.max(0,s-0.05);au.playbackRate=S.spd;au.play().catch(()=>{})};
   if(au.readyState>=1)go();else au.addEventListener('loadedmetadata',go,{once:true});}
 function tick(){raf=0;const t=au.currentTime;$('tm').textContent=fmt(t)+(au.duration?' / '+fmt(au.duration):'');
   if(stopAt!=null&&t>=stopAt){au.pause();stopAt=null;segK=-1;return}
-  if(MODE==='part'&&part&&curSrc==='audio-de/'+part.id+'.webm'){
+  if(MODE==='part'&&part&&curSrc===SRC(part.id)){
     let k=-1;for(let i=0;i<LINES.length;i++){const L=LINES[i],nx=LINES[i+1];if(t>=L.s-0.05&&t<L.e+0.35&&!(nx&&t>=nx.s-0.05)){k=i;break}}if(stopAt!=null&&segK>=0)k=segK;
     if(k!==hiK){paintCur(k)}
     if(stopAt==null&&S.skip&&k<0&&!au.paused){const nx=LINES.find(l=>l.s>t);if(nx&&nx.s-t>2.5)au.currentTime=nx.s-0.4}
@@ -297,10 +305,10 @@ let hiK=-2;
 function paintCur(k){hiK=k;const prev=document.querySelector('.ln.cur');if(prev)prev.classList.remove('cur');if(k<0)return;
   const el=document.querySelector(`.ln[data-k="${k}"]`);if(!el)return;el.classList.add('cur');
   if(S.fol&&stopAt==null){const r=el.getBoundingClientRect(),bar=document.querySelector('.bar').getBoundingClientRect().bottom;if(r.top<bar+8||r.bottom>innerHeight-20)el.scrollIntoView({block:'center',behavior:'smooth'})}}
-au.addEventListener('play',()=>{if(!raf)raf=requestAnimationFrame(tick);$('pm').textContent='❚❚ Pause'});
-au.addEventListener('pause',()=>{$('pm').textContent='▶ '+(au.currentTime>1&&MODE==='part'?'Weiter':'Alles');if(playBtn){playBtn.classList.remove('on');playBtn=null}tick()});
-au.addEventListener('ended',()=>{$('pm').textContent='▶ Alles'});
-au.addEventListener('timeupdate',()=>{if(!raf)tick()});
+[AU,VI].forEach(m=>m.addEventListener('play',()=>{if(m!==au)return;if(!raf)raf=requestAnimationFrame(tick);$('pm').textContent='❚❚ Pause'}));
+[AU,VI].forEach(m=>m.addEventListener('pause',()=>{if(m!==au)return;$('pm').textContent='▶ '+(au.currentTime>1&&MODE==='part'?'Weiter':'Alles');if(playBtn){playBtn.classList.remove('on');playBtn=null}tick()}));
+[AU,VI].forEach(m=>m.addEventListener('ended',()=>{if(m!==au)return;$('pm').textContent='▶ Alles'}));
+[AU,VI].forEach(m=>m.addEventListener('timeupdate',()=>{if(m!==au)return;if(!raf)tick()}));
 $('pm').onclick=()=>{if(!part)return;if(!au.paused){au.pause();return}
   setSrc(part.id);stopAt=null;if(au.ended)au.currentTime=0;au.playbackRate=S.spd;au.play().catch(()=>{})};
 $('spd').value=String(S.spd);$('spd').onchange=e=>{S.spd=+e.target.value;au.playbackRate=S.spd;save()};
@@ -316,10 +324,10 @@ function paintAuto(){$('t-auto').setAttribute('aria-pressed',String(!!S.auto))}
 $('t-auto').onclick=()=>{S.auto=!S.auto;save();paintAuto()};paintAuto();
 {const pm0=$('pm').onclick;$('pm').onclick=()=>{if(part&&au.paused)wholePlay=true;pm0()}}
 {const ps0=playSeg;playSeg=function(){wholePlay=false;return ps0.apply(this,arguments)}}
-au.addEventListener('ended',()=>{if(!wholePlay||!S.auto||MODE!=='part'||!part||curSrc!=='audio-de/'+part.id+'.webm')return;
+[AU,VI].forEach(m=>m.addEventListener('ended',()=>{if(m!==au)return;if(!wholePlay||!S.auto||MODE!=='part'||!part||curSrc!==SRC(part.id))return;
   const Lp=PARTS(),n=Lp[Lp.indexOf(part)+1];if(!n){wholePlay=false;return}
   show(n.id);scrollTo(0,0);
-  setTimeout(()=>{if(!wholePlay||part!==n)return;stopAt=null;if(au.ended)au.currentTime=0;au.playbackRate=S.spd;au.play().catch(()=>{wholePlay=false})},200)});
+  setTimeout(()=>{if(!wholePlay||part!==n)return;stopAt=null;if(au.ended)au.currentTime=0;au.playbackRate=S.spd;au.play().catch(()=>{wholePlay=false})},200)}));
 
 /* ---------- picker ---------- */
 function pScore(p){const A=S.ans[p.id]||{};let pts=0,max=0,done=0;p.q.forEach((q,i)=>{if(q.t==='op')return;max++;const a=A[i];if(!a)return;if(CHOICE(q)){done++;pts+=a.ok?1:0}else if(MARK(q)){if(!a.shown)return;done++;pts+=a.sc||0}else{done++;if(a.r!=null)pts+=a.r/2}});return {pts,max,done}}
@@ -328,8 +336,8 @@ function fillEx(){const E=EXAMS(),el=$('exsw');el.hidden=true;
   el.innerHTML=E.map(x=>{const n=DATA.parts.filter(p=>(p.ex||'Goethe-Zertifikat B2')===x).length;return `<button type="button" data-ex="${esc(x)}" aria-selected="${x===curEx()}">${esc(x)}<small>${n}</small></button>`}).join('')}
 $('exsw').onclick=e=>{const b=e.target.closest('[data-ex]');if(!b||b.dataset.ex===curEx()&&MODE==='part')return;S.ex=b.dataset.ex;const L=PARTS(),k='last:'+S.ex;
   const id=S[k]&&L.some(p=>p.id===S[k])?S[k]:L[0].id;save();fillEx();fillSel();show(id);scrollTo(0,0)};
-const FOOT={'Goethe-Zertifikat B2':'Aufnahmen: Cornelsen, Prüfungstraining Goethe-Zertifikat B2 (2018), Modul Hören.','TestDaF digital':'Aufnahmen: Cornelsen, Prüfungstraining TestDaF digital (2024).','TestDaF Musterprüfungen':'Aufnahmen: TestDaF-Institut, Musterprüfungen 1, 3 und 5 (Hörverstehen, Mündlicher Ausdruck).','TestDaF Training':'Aufnahmen: Training TestDaF, Langenscheidt (Neubearbeitung), Audio-CDs, Auszüge.','13 Fragen':'Aufnahmen: „13 Fragen“, Debattenformat von unbubble (ZDF/funk), sechs Folgen, und eine Folge „1 vs. 1“ von unbubble („Niemand muss obdachlos sein“ – stimmt das?).','Podcasts':'Aufnahmen: ZDF True Crime („Deutscher Serienmörder Kurt-Werner Wichmann – Wie viele Menschen hat er getötet?“) und Breaking Lab („Pro und Contra: Was wirklich für und gegen Atomkraft spricht“); die Reportage „KI: Wie China seinen gigantischen Server-Ausbau vorantreibt“; die Erklärvideos „Wie funktioniert eigentlich ein Geschirrspüler?“ und „Wie funktioniert eigentlich ein Kühlschrank?“; das Geschichtsvideo „Die Berliner Mauer war absurder, als du denkst“; die Reportagen „Er putzt die öffentlichen Klos in Stuttgart“ (SWR, 1 Tag 1 Job), „Einsatz mit dem Kriseninterventionsteam“ (BR, PULS Reportage) und „Nach dem Medizinstudium: Einsatz für die Unfallchirurgin“ (BR, alpha Uni); die Gespräche „Ferdinand von Schirach: Vom Fremdsein in der Welt“ und „Darf man im Ausnahmefall foltern?“ (SRF Kultur, Sternstunde Philosophie); die Doku „7 Tage auf der Kinder-Intensivstation“ (SWR); das Erklärvideo „Deutschland sucht Fachkräfte. Halt nur nicht dich“ ein YouTube-Reaction-Video zu einer Folge von „First Dates“ (VOX, 2018) sowie der Zusammenschnitt „Domian – Die 7 verrücktesten Anrufer aller Zeiten“ (WDR).'};
-const FNOTE={'13 Fragen':'Transkripte mit einem Spracherkennungsmodell (Whisper) erstellt und durchgesehen; bei schnellem, gleichzeitigem Sprechen können einzelne Wörter abweichen. Sprecherwechsel sind in den Debatten nicht markiert – wer mitdiskutiert, steht über dem Transkript; in „1 vs. 1“ steht der Name vor jeder Zeile. Die Aufgaben sind eigene Übungen zur Diskussion.','Podcasts':'Transkripte mit einem Spracherkennungsmodell (Whisper) erstellt und durchgesehen; Werbung und unverständliche Einwürfe sind ausgelassen, einzelne Wörter können abweichen. In den neueren Reportagen, in den Gesprächen mit Ferdinand von Schirach und im „First Dates“-Video steht, wer spricht, vor jeder Zeile (Transkripte dort mit Parakeet und Whisper erstellt und von Hand korrigiert). Die Doku von der Kinder-Intensivstation zeigt schwer kranke Kinder; alle vier Geschichten gehen gut aus.'};
+const FOOT={'Was passiert hier?':'Videos: Jan, @easy_deutsch_jan (Instagram/TikTok), Reihe „How would you describe this in German?“; die gezeigten Szenen stammen aus verschiedenen TikTok-Clips.','Goethe-Zertifikat B2':'Aufnahmen: Cornelsen, Prüfungstraining Goethe-Zertifikat B2 (2018), Modul Hören.','TestDaF digital':'Aufnahmen: Cornelsen, Prüfungstraining TestDaF digital (2024).','TestDaF Musterprüfungen':'Aufnahmen: TestDaF-Institut, Musterprüfungen 1, 3 und 5 (Hörverstehen, Mündlicher Ausdruck).','TestDaF Training':'Aufnahmen: Training TestDaF, Langenscheidt (Neubearbeitung), Audio-CDs, Auszüge.','13 Fragen':'Aufnahmen: „13 Fragen“, Debattenformat von unbubble (ZDF/funk), sechs Folgen, und eine Folge „1 vs. 1“ von unbubble („Niemand muss obdachlos sein“ – stimmt das?).','Podcasts':'Aufnahmen: ZDF True Crime („Deutscher Serienmörder Kurt-Werner Wichmann – Wie viele Menschen hat er getötet?“) und Breaking Lab („Pro und Contra: Was wirklich für und gegen Atomkraft spricht“); die Reportage „KI: Wie China seinen gigantischen Server-Ausbau vorantreibt“; die Erklärvideos „Wie funktioniert eigentlich ein Geschirrspüler?“ und „Wie funktioniert eigentlich ein Kühlschrank?“; das Geschichtsvideo „Die Berliner Mauer war absurder, als du denkst“; die Reportagen „Er putzt die öffentlichen Klos in Stuttgart“ (SWR, 1 Tag 1 Job), „Einsatz mit dem Kriseninterventionsteam“ (BR, PULS Reportage) und „Nach dem Medizinstudium: Einsatz für die Unfallchirurgin“ (BR, alpha Uni); die Gespräche „Ferdinand von Schirach: Vom Fremdsein in der Welt“ und „Darf man im Ausnahmefall foltern?“ (SRF Kultur, Sternstunde Philosophie); die Doku „7 Tage auf der Kinder-Intensivstation“ (SWR); das Erklärvideo „Deutschland sucht Fachkräfte. Halt nur nicht dich“ ein YouTube-Reaction-Video zu einer Folge von „First Dates“ (VOX, 2018) sowie der Zusammenschnitt „Domian – Die 7 verrücktesten Anrufer aller Zeiten“ (WDR).'};
+const FNOTE={'Was passiert hier?':'Jans Texte nach seinen Untertiteln und der Aufnahme abgeschrieben. Die Videos sind gekürzt: Szene plus Jans deutsche Beschreibung, ohne das englische Intro und den Abspann. Die Aufgaben sind eigene Übungen.','13 Fragen':'Transkripte mit einem Spracherkennungsmodell (Whisper) erstellt und durchgesehen; bei schnellem, gleichzeitigem Sprechen können einzelne Wörter abweichen. Sprecherwechsel sind in den Debatten nicht markiert – wer mitdiskutiert, steht über dem Transkript; in „1 vs. 1“ steht der Name vor jeder Zeile. Die Aufgaben sind eigene Übungen zur Diskussion.','Podcasts':'Transkripte mit einem Spracherkennungsmodell (Whisper) erstellt und durchgesehen; Werbung und unverständliche Einwürfe sind ausgelassen, einzelne Wörter können abweichen. In den neueren Reportagen, in den Gesprächen mit Ferdinand von Schirach und im „First Dates“-Video steht, wer spricht, vor jeder Zeile (Transkripte dort mit Parakeet und Whisper erstellt und von Hand korrigiert). Die Doku von der Kinder-Intensivstation zeigt schwer kranke Kinder; alle vier Geschichten gehen gut aus.'};
 const ALLP=()=>EXAMS().flatMap(x=>DATA.parts.filter(p=>(p.ex||'Goethe-Zertifikat B2')===x).map((p,i)=>[p,i]).sort((a,b)=>(a[0].group||'').localeCompare(b[0].group||'','de')||a[1]-b[1]).map(a=>a[0]));
 function fillSel(){$('psel').innerHTML=EXAMS().map(x=>`<optgroup label="${esc(x)}">`+ALLP().filter(p=>(p.ex||'Goethe-Zertifikat B2')===x).map(p=>`<option value="${p.id}">${esc(optLabel(p))}</option>`).join('')+'</optgroup>').join('');if(part)$('psel').value=part.id;fillParts()}
 function pState(p){const sc=pScore(p),m=Object.keys(S.miss).filter(k=>k.startsWith(p.id+':')).length;return {s:sc.max&&sc.done>=sc.max?2:sc.done?1:0,m}}
@@ -351,14 +359,15 @@ function badge(){const m=Object.keys(S.miss).length,W=wLoad(),n=Object.keys(W).l
 /* ---------- render a part ---------- */
 function show(id){const p=pById(id)||PARTS()[0];part=p;MODE='part';S.last=p.id;const ex=p.ex||'Goethe-Zertifikat B2';if(ex!==curEx()){S.ex=ex;fillEx();fillSel()}S.ex=ex;S['last:'+ex]=p.id;save();closeSheet();
   $('fsrc').textContent=FOOT[ex]||'';if(!$('fnote').dataset.d)$('fnote').dataset.d=$('fnote').textContent;$('fnote').textContent=FNOTE[ex]||$('fnote').dataset.d;
-  if(curSrc!=='audio-de/'+p.id+'.webm'){au.pause();setSrc(p.id)}
+  if(curSrc!==SRC(p.id)){au.pause();setSrc(p.id)}
   $('pm').textContent='▶ Alles';$('endnav').hidden=false;document.querySelector('.bar').hidden=false;$('pm').disabled=false;
   $('eb').textContent=ex+' · '+(/^Goethe/.test(ex)?'Hören · ':'')+p.group;
   $('h1').innerHTML=esc(p.title)+'<small>'+esc(p.sub||'')+'</small>';
-  if(!$('lede').dataset.d)$('lede').dataset.d=$('lede').textContent;$('lede').textContent=(ex==='13 Fragen'||ex==='Podcasts')&&p.note?p.note:$('lede').dataset.d;
+  if(!$('lede').dataset.d)$('lede').dataset.d=$('lede').textContent;$('lede').textContent=(ex==='13 Fragen'||ex==='Podcasts'||ex==='Was passiert hier?')&&p.note?p.note:$('lede').dataset.d;
   $('psel').value=p.id;
   LINES=allLines(p);hiK=-2;
   let h=`<section class="tabpane" data-tab="auf" role="tabpanel"><h2 id="aufgaben">Aufgaben</h2><p class="sec-note">${esc(p.qnote||'Richtig, falsch oder nicht erwähnt? Lesen Sie die Aussagen zuerst und hören Sie dann. Bei den offenen Fragen schreiben Sie selbst eine Antwort; danach sehen Sie, welche Punkte Sie getroffen haben.')}</p>`;
+  if(p.video)h=`<div class="vbox"><div class="vslot" id="vslot"></div><div class="vbtns"><button class="mini pri" type="button" data-vp="scene">▶ Szene</button><button class="mini" type="button" data-vp="jan">▶ Jans Version</button><button class="mini" type="button" data-vp="all">▶ Beides</button></div><p class="vhint">Erst nur die Szene ansehen und selbst beschreiben (Aufgabe 1). Jans Version erst danach.</p></div>`+h;
   let lastB=null;
   p.q.forEach((q,i)=>{if(q.b!=null&&q.b!==lastB&&p.blocks.length>1){lastB=q.b;h+=`<div class="qsub">${esc(p.blocks[q.b].label)}</div>`}h+=qHTML(p,q,i)});
   h+=`<div class="score" id="score"></div></section>`;
@@ -370,6 +379,7 @@ function show(id){const p=pById(id)||PARTS()[0];part=p;MODE='part';S.last=p.id;c
     h+='</section>'});
   h+='</section>';
   $('main').innerHTML=h;
+  {const slot=$('vslot');if(slot)slot.appendChild(VI);else if(VI.parentNode!==$('vhold')){VI.pause();$('vhold').appendChild(VI)}}
   const nq=p.q.filter(q=>q.t!=='op').length;
   $('jump').innerHTML=`<button class="ztab" type="button" role="tab" data-tab="auf" aria-selected="false"><small>${nq} Aufgaben</small>Aufgaben</button><button class="ztab" type="button" role="tab" data-tab="tr" aria-selected="false"><small>${LINES.length} Zeilen</small>Transkript</button>`;
   $('jump').classList.add('ztabs');$('jump').setAttribute('role','tablist');$('jump').setAttribute('aria-label','Übungen');
@@ -456,6 +466,10 @@ document.addEventListener('input',e=>{const gi=e.target.closest('.gx input');if(
   const ta=e.target.closest('.q textarea');if(!ta)return;const box=ta.closest('.q'),pid=box.dataset.p,i=+box.dataset.q;
   const A=(S.ans[pid]=S.ans[pid]||{})[i]||{};A.txt=ta.value;S.ans[pid][i]=A;clearTimeout(ta._t);ta._t=setTimeout(save,400)});
 function afterAns(){if(MODE==='part')paintScore();else if(MODE==='miss')$('missLeft').textContent=Object.keys(S.miss).length}
+/* ---------- video scenes ---------- */
+$('main').addEventListener('click',e=>{const b=e.target.closest('[data-vp]');if(!b||!part||!part.video)return;const k=b.dataset.vp;
+  if(k==='scene')playSeg(part.id,0,part.sc-0.1,b);else if(k==='jan')playSeg(part.id,part.sc,part.dur+1,b);else playSeg(part.id,0,part.dur+1,b)});
+VI.addEventListener('click',()=>{if(!VI.paused){VI.pause();return}if(!part||!part.video)return;setSrc(part.id);if(VI.ended)VI.currentTime=0;VI.play().catch(()=>{})});
 /* ---------- transcript clicks ---------- */
 $('main').addEventListener('click',e=>{if(MODE!=='part')return;const ln=e.target.closest('.ln');if(!ln)return;const L=LINES[+ln.dataset.k];
   const pb=e.target.closest('.pb');if(pb){playSeg(part.id,L.s,L.e,pb,+ln.dataset.k);return}
