@@ -133,7 +133,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 1px}
   <button role="tab" data-m="cards">Cards</button>
   <button role="tab" data-m="pick">Pick the analogue</button>
   <button role="tab" data-m="gap">Fill the gap</button>
-  <button role="tab" data-m="traps">Traps</button>
+  <button role="tab" data-m="traps">Traps &amp; notes</button>
 </div>
 
 <div class="opts" id="langOpts"><span class="lab">From</span><span id="fromChips"></span><span class="lab" style="margin-left:8px">To</span><span id="toChips"></span></div>
@@ -171,7 +171,7 @@ function line(it,l,o){var h='<div class="l'+(o?' o':'')+'"><span class="lg '+l+'
   if(l==='en'&&it.def)h+='<div class="def">'+esc(it.def)+'</div>';
   if(l==='en'&&it.ex)h+='<div class="ex">'+esc(it.ex.replace(/[\[\]]/g,''))+'</div>';
   return h}
-function trapH(it){return it.trap?'<div class="trap"><b>Trap'+(it.trap.w?': '+esc(it.trap.w):'')+'</b> — '+esc(it.trap.n)+'</div>':''}
+function trapH(it){return it.trap?'<div class="trap"><b>'+(it.trap.w?'Trap: '+esc(it.trap.w):'Note')+'</b> — '+esc(it.trap.n)+'</div>':''}
 function full(it,first,skip){var ord=[first].concat(L.filter(function(l){return l!==first&&l!==skip&&it[l]}));
   return ord.map(function(l,i){return line(it,l,i===0)}).join('')+trapH(it)}
 function say(text,l){try{var u=new SpeechSynthesisUtterance(text.replace(/[…\[\]]/g,' ').replace(/……/g,' '));u.lang=TTS[l];u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -185,11 +185,11 @@ function loadSrc(id){var s=SOURCES.filter(function(x){return x.id===id})[0];
     DATA[id]=d;return d})}
 function pickSrc(id){S.src=id;save();renderSrc();main.innerHTML='<div class="empty">Loading…</div>';
   loadSrc(id).then(function(d){CUR=d;ALL=[];d.sections.forEach(function(s){ALL=ALL.concat(s.items)});
-    if(L.indexOf(S.from)<0)S.from=d.origin;secOpts();langChips();render()},
+    if(L.indexOf(S.from)<0||S.newSrc){S.from=d.origin;if(S.to===S.from)S.to=d.origin==='en'?'ru':'en';S.newSrc=0;save()}secOpts();langChips();render()},
   function(e){if(e&&!/^\d+$/.test(e.message)&&!(e instanceof TypeError&&/fetch/i.test(e.message)))console.error(e);CUR=null;main.innerHTML='<div class="empty">This book hasn\'t been added yet — it comes in the next update.</div>'})}
 function renderSrc(){$('#srcs').innerHTML=SOURCES.map(function(s){var d=DATA[s.id],n=d?d.sections.reduce(function(a,x){return a+x.items.length},0):null;
   return '<button type="button" data-src="'+s.id+'" aria-pressed="'+(S.src===s.id)+'"><b>'+esc(s.name)+(n?' · '+n:'')+'</b><span>'+esc(s.sub)+'</span></button>'}).join('');
-  Array.prototype.forEach.call($('#srcs').children,function(b){b.onclick=function(){pickSrc(b.dataset.src)}})}
+  Array.prototype.forEach.call($('#srcs').children,function(b){b.onclick=function(){S.newSrc=1;pickSrc(b.dataset.src)}})}
 function secOpts(){var sel=$('#secSel');sel.innerHTML='<option value="*">All parts</option>'+CUR.sections.map(function(s){
   return '<option value="'+esc(s.id)+'">'+esc(s.id+' · '+s.t+(s.e&&s.e!==s.t?' — '+s.e:''))+'</option>'}).join('');
   if(!CUR.sections.some(function(s){return s.id===S.sec}))S.sec='*';sel.value=S.sec;
@@ -359,7 +359,7 @@ function render(){Q=null;if(!CUR)return;stats();
   Array.prototype.forEach.call($('#modes').children,function(b){b.setAttribute('aria-selected',b.dataset.m===S.mode)});
   $('#langOpts').style.display=S.mode==='browse'?'':'';
   var trapsN=pool().filter(function(it){return it.trap}).length;
-  $('#foot').textContent=CUR.book?('Source: '+CUR.book+'. Translations are idiomatic analogues, not word-for-word; “Trap” notes flag calques and false friends.'):'';
+  $('#foot').textContent=CUR.book?('Source: '+CUR.book+'. Translations are idiomatic analogues, not word-for-word; “Trap” flags calques and false friends; “Note” links the five languages.'):'';
   if(S.mode==='browse')return renderBrowse();
   if(S.mode==='cards')return renderCards();
   if(S.mode==='pick')return startRound('pick',roundItems(12));
