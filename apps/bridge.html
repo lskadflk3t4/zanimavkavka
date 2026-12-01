@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bridges · EN DE RU FR 中文</title>
+<style>
+:root{
+  --bg:#F2F5F3;--surface:#FFFFFF;--ink:#1B2421;--muted:#5D6B66;--line:#D8E0DC;
+  --jade:#2B7A5E;--jade-soft:#E1EFE9;--seal:#B5442F;--seal-soft:#F7E5E0;--gold:#9A6A12;--gold-soft:#F6ECD6;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",serif;
+  --c-en:#1F4E8C;--c-de:#8A6A00;--c-ru:#B5442F;--c-fr:#2E5FA8;--c-zh:#C4281C;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111715;--surface:#19211F;--ink:#E3EBE7;--muted:#93A39C;--line:#2B3632;
+  --jade:#62C39C;--jade-soft:#1D3229;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;
+  --c-en:#8DB4F0;--c-de:#E2C35A;--c-ru:#E58169;--c-fr:#9DB8EE;--c-zh:#F08A7E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111715;--surface:#19211F;--ink:#E3EBE7;--muted:#93A39C;--line:#2B3632;
+  --jade:#62C39C;--jade-soft:#1D3229;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;
+  --c-en:#8DB4F0;--c-de:#E2C35A;--c-ru:#E58169;--c-fr:#9DB8EE;--c-zh:#F08A7E;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 90px}
+header#hd{padding:22px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:end}
+header#hd>.eyebrow,header#hd>h1,header#hd>.small{grid-column:1}
+header#hd>.stats{grid-column:2;grid-row:1/4;align-self:end}
+@media (max-width:520px){header#hd{grid-template-columns:1fr}header#hd>.stats{grid-column:1;grid-row:auto;margin-top:8px}}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+.stats{display:flex;gap:6px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:5px 10px;text-align:center;min-width:64px;background:var(--surface)}
+.stat b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.seg{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:6px 0 12px;overflow-x:auto;scrollbar-width:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 12px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.seg button small{font-weight:500;opacity:.75;margin-left:4px}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
+.src button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 12px;text-align:left;cursor:pointer;min-height:56px}
+.src button b{display:block;font-size:14px}
+.src button span{font-size:12px;color:var(--muted)}
+.src button[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft)}
+.src button[disabled]{opacity:.5;cursor:default}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:44px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13.5px;min-height:38px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+select{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;min-height:40px;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn.pri .kbd{color:inherit;border-color:currentColor;opacity:.75}
+.btn.sm{padding:5px 10px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.small{font-size:13px;color:var(--muted)}
+.lg{display:inline-block;min-width:34px;text-align:center;font:700 11px/1 var(--f-ui);letter-spacing:.06em;border-radius:6px;padding:4px 5px;color:#fff;vertical-align:2px;margin-right:8px}
+.lg.en{background:var(--c-en)}.lg.de{background:var(--c-de)}.lg.ru{background:var(--c-ru)}.lg.fr{background:var(--c-fr)}.lg.zh{background:var(--c-zh)}
+:root[data-theme="dark"] .lg,.lg{color:#fff}
+.zh{font-family:var(--f-han)}
+.py{color:var(--jade);font-size:13px;display:block;margin-left:42px}
+input[type=search],input.ans{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;min-height:46px}
+input.ans{font-family:var(--f-read);font-size:18px}
+input.ans.ok{border-color:var(--jade);background:var(--jade-soft)}
+input.ans.bad{border-color:var(--seal);background:var(--seal-soft)}
+/* browse */
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 8px}
+details.sec>summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;gap:10px;align-items:center;min-height:48px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .id{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);min-width:48px}
+details.sec>summary .t{flex:1;font-weight:600;line-height:1.3}
+details.sec>summary .t small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+details.sec>summary .n{font-size:12px;color:var(--muted);white-space:nowrap}
+.it{border-top:1px solid var(--line);padding:10px 14px;display:grid;gap:3px}
+.it .l{line-height:1.45}
+.it .l.o{font-family:var(--f-read);font-size:16.5px}
+.it .tools{display:flex;gap:6px;justify-content:flex-end;margin-top:2px}
+.trap{background:var(--gold-soft);border-radius:10px;padding:7px 10px;font-size:13.5px;margin-top:4px}
+.trap b{color:var(--gold)}
+.ex{font-size:13.5px;color:var(--muted);font-style:italic;margin-left:42px}
+.def{font-size:13.5px;color:var(--muted);margin-left:42px}
+mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 1px}
+.ico{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:36px;min-height:34px;cursor:pointer;font-size:14px}
+.ico[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+/* drill card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prog .pbar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.prompt{font-family:var(--f-read);font-size:20px;line-height:1.4}
+.prompt.zh{font-family:var(--f-han);font-size:24px}
+.ctx{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.choices{display:grid;gap:8px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px;font-size:15.5px;line-height:1.4}
+.choice .k{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 6px;flex:none;margin-top:1px}
+.choice.ok{border-color:var(--jade);background:var(--jade-soft)}
+.choice.bad{border-color:var(--seal);background:var(--seal-soft)}
+.choice:disabled{cursor:default}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:5px;background:var(--bg);border:1px solid var(--line)}
+.fb.ok{background:var(--jade-soft);border-color:transparent}
+.fb.bad{background:var(--seal-soft);border-color:transparent}
+.fb .v{font-weight:700}
+.fb.ok .v{color:var(--jade)}.fb.bad .v{color:var(--seal)}
+.gapline{font-family:var(--f-read);font-size:19px;line-height:1.6}
+.gapline .gap{display:inline-block;min-width:4ch;border-bottom:2px solid var(--jade);color:var(--jade);font-weight:700;text-align:center}
+.flip{min-height:180px;justify-content:center;cursor:pointer}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grades .btn{padding:8px 4px;font-size:13.5px}
+.grades .btn small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.done{text-align:center;padding:26px 10px;display:grid;gap:10px;justify-items:center}
+.done .big{font-family:var(--f-read);font-size:40px;color:var(--jade)}
+.empty{padding:28px 12px;text-align:center;color:var(--muted)}
+.kbd{font:600 11px/1 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--muted)}
+.hide-kbd .kbd{display:none}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:8px 0}
+@media (max-width:640px){.src{display:flex;overflow-x:auto;scrollbar-width:none;gap:6px}.src button{flex:none;min-height:0;padding:7px 12px}.src button span{display:none}.ico.say{min-width:30px;min-height:28px;font-size:12px;padding:0}.prompt{font-size:18px}.choice{font-size:15px}.grades .btn small{display:none}}
+</style></head><body>
+<div class="wrap">
+<header id="hd">
+  <div class="eyebrow">EN · DE · RU · FR · 中文</div><h1>Мосты · Bridges</h1>
+  <div class="small" id="sub">Redemittel, phrasal verbs and collocations, linked across five languages</div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span>Due</span></div><div class="stat"><b id="sKnown">0</b><span>Learned</span></div><div class="stat"><b id="sMiss">0</b><span>Mistakes</span></div></div>
+</header>
+
+<div class="src" id="srcs" role="group" aria-label="Book"></div>
+
+<div class="seg" role="tablist" id="modes">
+  <button role="tab" data-m="browse" aria-selected="true">Browse</button>
+  <button role="tab" data-m="cards">Cards</button>
+  <button role="tab" data-m="pick">Pick the analogue</button>
+  <button role="tab" data-m="gap">Fill the gap</button>
+  <button role="tab" data-m="traps">Traps</button>
+</div>
+
+<div class="opts" id="langOpts"><span class="lab">From</span><span id="fromChips"></span><span class="lab" style="margin-left:8px">To</span><span id="toChips"></span></div>
+<div class="opts"><span class="lab">Part</span><select id="secSel" aria-label="Section"></select>
+  <label class="small" style="display:flex;gap:6px;align-items:center;margin-left:auto"><input type="checkbox" id="pyT"> pinyin</label></div>
+
+<main id="main"></main>
+<p class="note" id="foot"></p>
+</div>
+<script>
+(function(){
+'use strict';
+var L=['en','de','ru','fr','zh'],LN={en:'EN',de:'DE',ru:'RU',fr:'FR',zh:'中文'},
+    TTS={en:'en-GB',de:'de-DE',ru:'ru-RU',fr:'fr-FR',zh:'zh-CN'};
+var SOURCES=[
+  {id:'rm',file:'bridge-rm.json',name:'Redemittel B2/C1',sub:'Mittelpunkt · German phrases for speaking & writing'},
+  {id:'pv',file:'bridge-pv.json',name:'Phrasal verbs',sub:'English Phrasal Verbs in Use (Adv.) + Work on your Phrasal Verbs'},
+  {id:'col',file:'bridge-col.json',name:'Collocations',sub:'English Collocations in Use (Advanced)'}];
+var KEY='bridge-v1',S=load();
+function load(){var d={src:'rm',mode:'browse',from:'de',to:'ru',sec:'*',py:true,srs:{},miss:{},seen:{}};
+  try{var x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)for(var k in x)d[k]=x[k]}catch(e){}return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()}
+var DATA={},CUR=null,ALL=[];
+var $=function(s,r){return (r||document).querySelector(s)},main=$('#main');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+function today(){return Math.floor(Date.now()/864e5)}
+function ikey(it){return CUR.id+':'+(it[CUR.origin]||'').slice(0,80)}
+/* text of an item in a language; English examples keep their [brackets] only in gap mode */
+function tx(it,l){return it[l]||''}
+function cls(l){return l==='zh'?'zh':''}
+function line(it,l,o){var h='<div class="l'+(o?' o':'')+'"><span class="lg '+l+'">'+LN[l]+'</span><span class="'+cls(l)+'">'+esc(tx(it,l))+'</span>'+
+  ' <button class="ico say" data-say="'+l+'" title="Listen" aria-label="Listen">🔊</button></div>';
+  if(l==='zh'&&S.py&&it.py)h+='<span class="py">'+esc(it.py)+'</span>';
+  if(l==='en'&&it.def)h+='<div class="def">'+esc(it.def)+'</div>';
+  if(l==='en'&&it.ex)h+='<div class="ex">'+esc(it.ex.replace(/[\[\]]/g,''))+'</div>';
+  return h}
+function trapH(it){return it.trap?'<div class="trap"><b>Trap'+(it.trap.w?': '+esc(it.trap.w):'')+'</b> — '+esc(it.trap.n)+'</div>':''}
+function full(it,first,skip){var ord=[first].concat(L.filter(function(l){return l!==first&&l!==skip&&it[l]}));
+  return ord.map(function(l,i){return line(it,l,i===0)}).join('')+trapH(it)}
+function say(text,l){try{var u=new SpeechSynthesisUtterance(text.replace(/[…\[\]]/g,' ').replace(/……/g,' '));u.lang=TTS[l];u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- loading ---------- */
+function loadSrc(id){var s=SOURCES.filter(function(x){return x.id===id})[0];
+  if(DATA[id])return Promise.resolve(DATA[id]);
+  function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+  return get(s.file).catch(function(){return get('../'+s.file)}).then(function(d){
+    d.sections.forEach(function(sec){sec.items.forEach(function(it,i){it._s=sec.id;it._st=sec.t;it._i=i})});
+    DATA[id]=d;return d})}
+function pickSrc(id){S.src=id;save();renderSrc();main.innerHTML='<div class="empty">Loading…</div>';
+  loadSrc(id).then(function(d){CUR=d;ALL=[];d.sections.forEach(function(s){ALL=ALL.concat(s.items)});
+    if(L.indexOf(S.from)<0)S.from=d.origin;secOpts();langChips();render()},
+  function(e){if(e&&!/^\d+$/.test(e.message)&&!(e instanceof TypeError&&/fetch/i.test(e.message)))console.error(e);CUR=null;main.innerHTML='<div class="empty">This book hasn\'t been added yet — it comes in the next update.</div>'})}
+function renderSrc(){$('#srcs').innerHTML=SOURCES.map(function(s){var d=DATA[s.id],n=d?d.sections.reduce(function(a,x){return a+x.items.length},0):null;
+  return '<button type="button" data-src="'+s.id+'" aria-pressed="'+(S.src===s.id)+'"><b>'+esc(s.name)+(n?' · '+n:'')+'</b><span>'+esc(s.sub)+'</span></button>'}).join('');
+  Array.prototype.forEach.call($('#srcs').children,function(b){b.onclick=function(){pickSrc(b.dataset.src)}})}
+function secOpts(){var sel=$('#secSel');sel.innerHTML='<option value="*">All parts</option>'+CUR.sections.map(function(s){
+  return '<option value="'+esc(s.id)+'">'+esc(s.id+' · '+s.t+(s.e&&s.e!==s.t?' — '+s.e:''))+'</option>'}).join('');
+  if(!CUR.sections.some(function(s){return s.id===S.sec}))S.sec='*';sel.value=S.sec;
+  sel.onchange=function(){S.sec=sel.value;save();render()}}
+function langChips(){function mk(box,key){$(box).innerHTML=L.map(function(l){return '<button type="button" class="chip" data-l="'+l+'" aria-pressed="'+(S[key]===l)+'">'+LN[l]+'</button>'}).join('');
+  Array.prototype.forEach.call($(box).children,function(b){b.onclick=function(){S[key]=b.dataset.l;if(S.from===S.to){S[key==='from'?'to':'from']=L.filter(function(x){return x!==S[key]})[0]}save();langChips();render()}})}
+  mk('#fromChips','from');mk('#toChips','to')}
+function pool(){return S.sec==='*'?ALL:ALL.filter(function(it){return it._s===S.sec})}
+
+/* ---------- stats ---------- */
+function stats(){var t=today(),due=0,known=0,src=S.src+':';
+  for(var k in S.srs){if(k.indexOf(src)!==0)continue;var r=S.srs[k];if(r.d<=t)due++;if(r.i>=21)known++}
+  var miss=0;for(var m in S.miss)if(m.indexOf(src)===0&&S.miss[m]>0)miss++;
+  $('#sDue').textContent=due;$('#sKnown').textContent=known;$('#sMiss').textContent=miss}
+
+/* ---------- browse ---------- */
+var q='';
+function renderBrowse(){
+  main.innerHTML='<div class="row" style="margin-bottom:10px"><input type="search" id="q" placeholder="Search all five languages…  ( / )" value="'+esc(q)+'"></div>'+
+    '<div class="row small" style="margin-bottom:8px"><label><input type="checkbox" id="onlyTr"> only traps</label><label style="margin-left:12px"><input type="checkbox" id="onlyStar"> only my cards</label><span class="sp"></span><span id="cnt"></span></div><div id="list"></div>';
+  var qi=$('#q'),ot=$('#onlyTr'),os=$('#onlyStar');ot.checked=!!S.ot;os.checked=!!S.os;
+  function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ё/g,'е')}
+  function draw(){var nq=norm(q.trim()),n=0,secs=S.sec==='*'?CUR.sections:CUR.sections.filter(function(s){return s.id===S.sec}),open=!!nq||ot.checked||os.checked||S.sec!=='*';
+    var h=secs.map(function(sec){var items=sec.items.filter(function(it){
+        if(ot.checked&&!it.trap)return false;if(os.checked&&!S.srs[ikey(it)])return false;
+        if(!nq)return true;return L.concat(['py','def','ex']).some(function(l){return it[l]&&norm(it[l]).indexOf(nq)>=0})});
+      if(!items.length)return '';n+=items.length;
+      return '<details class="sec"'+(open?' open':'')+'><summary><span class="id">'+esc(sec.id)+'</span><span class="t">'+esc(sec.t)+(sec.e&&sec.e!==sec.t?'<small>'+esc(sec.e)+'</small>':'')+'</span><span class="n">'+items.length+'</span></summary>'+
+        items.map(function(it){var k=ikey(it);return '<div class="it" data-k="'+esc(k)+'" data-s="'+esc(it._s)+'" data-i="'+it._i+'">'+full(it,S.from)+
+          '<div class="tools"><button class="ico star" aria-pressed="'+(!!S.srs[k])+'" title="Add to my cards">'+(S.srs[k]?'★':'☆')+' card</button></div></div>'}).join('')+'</details>'}).join('');
+    $('#list').innerHTML=h||'<div class="empty">Nothing found.</div>';$('#cnt').textContent=n+' items'}
+  qi.oninput=function(){q=qi.value;draw()};ot.onchange=function(){S.ot=ot.checked;save();draw()};os.onchange=function(){S.os=os.checked;save();draw()};
+  $('#list').onclick=function(e){var b=e.target.closest('button');if(!b)return;var box=b.closest('.it'),it=find(box.dataset.s,+box.dataset.i);
+    if(b.classList.contains('say')){say(tx(it,b.dataset.say),b.dataset.say)}
+    else if(b.classList.contains('star')){var k=box.dataset.k;if(S.srs[k])delete S.srs[k];else S.srs[k]={d:today(),i:0,e:2.5,r:0};save();b.setAttribute('aria-pressed',!!S.srs[k]);b.textContent=(S.srs[k]?'★':'☆')+' card'}};
+  draw()}
+function find(sid,i){for(var j=0;j<CUR.sections.length;j++)if(CUR.sections[j].id===sid)return CUR.sections[j].items[i]}
+
+/* ---------- shared quiz frame ---------- */
+var Q=null;
+function startRound(kind,items){Q={kind:kind,items:items,i:0,ok:0,wrong:[]};nextQ()}
+function progH(){return '<div class="prog"><span>'+(Q.i+1)+' / '+Q.items.length+'</span><span class="pbar"><i style="width:'+(100*Q.i/Q.items.length)+'%"></i></span><span>✓ '+Q.ok+'</span></div>'}
+function finish(){var redo=Q.wrong.slice();main.innerHTML='<div class="card done"><div class="big">'+Q.ok+' / '+Q.items.length+'</div><div class="small">'+(redo.length?redo.length+' to go over again':'All correct!')+'</div>'+
+  '<div class="row" style="justify-content:center">'+(redo.length?'<button class="btn pri" id="again">Practise the '+redo.length+' mistakes <span class="kbd">Enter</span></button>':'')+'<button class="btn'+(redo.length?'':' pri')+'" id="more">New round'+(redo.length?'':' <span class="kbd">Enter</span>')+'</button></div></div>';
+  $('#more').onclick=function(){render()};if(redo.length)$('#again').onclick=function(){startRound(Q.kind,shuffle(redo))}}
+function nextQ(){if(Q.i>=Q.items.length)return finish();({pick:askPick,traps:askPick,gap:askGap})[Q.kind]()}
+function mark(it,ok){var k=ikey(it);if(ok){Q.ok++;if(S.miss[k])S.miss[k]=Math.max(0,S.miss[k]-1)}else{S.miss[k]=(S.miss[k]||0)+1;Q.wrong.push(it);
+  if(!S.srs[k])S.srs[k]={d:today(),i:0,e:2.5,r:0}}save()}
+function roundItems(n,filter){var p=pool().filter(function(it){return it[S.from]&&it[S.to]&&(!filter||filter(it))});
+  /* mistakes first, then unseen, then the rest */
+  var mi=p.filter(function(it){return S.miss[ikey(it)]>0}),rest=shuffle(p.filter(function(it){return !(S.miss[ikey(it)]>0)}));
+  rest.sort(function(a,b){return (S.seen[ikey(a)]||0)-(S.seen[ikey(b)]||0)});
+  return shuffle(mi.slice(0,Math.ceil(n/2))).concat(rest).slice(0,n)}
+
+/* ---------- pick the analogue / traps ---------- */
+function distract(it,l,n){var same=ALL.filter(function(x){return x!==it&&x[l]&&x[l]!==it[l]&&x._s===it._s}),other=ALL.filter(function(x){return x!==it&&x[l]&&x[l]!==it[l]&&x._s!==it._s});
+  var out=shuffle(same).slice(0,n);if(out.length<n)out=out.concat(shuffle(other).slice(0,n-out.length));return out}
+function askPick(){var it=Q.items[Q.i],opts=shuffle([it].concat(distract(it,S.to,3)));S.seen[ikey(it)]=(S.seen[ikey(it)]||0)+1;
+  main.innerHTML='<div class="card">'+progH()+'<div class="ctx">'+esc(it._s+' · '+it._st)+'</div>'+
+    '<div class="prompt '+cls(S.from)+'"><span class="lg '+S.from+'">'+LN[S.from]+'</span>'+esc(tx(it,S.from))+' <button class="ico say" data-say="'+S.from+'" aria-label="Listen">🔊</button></div>'+
+    (Q.kind==='traps'&&it.trap&&it.trap.w?'<div class="small">Watch out: '+esc(it.trap.w)+'</div>':'')+
+    '<div class="small">Which is the '+LN[S.to]+' analogue?</div><div class="choices">'+opts.map(function(o,i){return '<button class="choice" data-i="'+i+'"><span class="k">'+(i+1)+'</span><span class="'+cls(S.to)+'">'+esc(tx(o,S.to))+'</span></button>'}).join('')+'</div><div id="fb"></div></div>';
+  main.querySelector('.say').onclick=function(){say(tx(it,S.from),S.from)};
+  var done=false;function choose(i){if(done)return;done=true;var ok=opts[i]===it;mark(it,ok);
+    Array.prototype.forEach.call(main.querySelectorAll('.choice'),function(b,j){b.disabled=true;if(opts[j]===it)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+    $('#fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><div class="v">'+(ok?'Right':'Not quite')+'</div>'+full(it,S.to)+'</div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn pri" id="nx">Next <span class="kbd">Enter</span></button></div>';
+    $('#fb').onclick=function(e){var b=e.target.closest('.say');if(b)say(tx(it,b.dataset.say),b.dataset.say)};
+    $('#nx').onclick=function(){Q.i++;nextQ()};$('#nx').focus()}
+  Array.prototype.forEach.call(main.querySelectorAll('.choice'),function(b){b.onclick=function(){choose(+b.dataset.i)}});
+  Q.key=function(e){if(/^[1-4]$/.test(e.key)&&!done){choose(+e.key-1);return true}}}
+
+/* ---------- fill the gap ---------- */
+var STOP={en:'that this with from have will would could should about there their they them what which when where your into than then just also some more most very much such been were being does doing other these those over only after before while',
+  de:'dass sich nicht noch eine einen einem einer eines dies diese dieser diesem diesen dieses wenn aber auch oder sind sein hier dann denn doch etwas ihnen ihre mich mein meine meiner wird wäre sehr schon',
+  ru:'что это как так для вот или если когда чтобы который которые есть было были быть тоже уже ещё очень только можно меня тебя вами вас ваш ваше',
+  fr:'que qui pour avec dans cela comme mais nous vous plus très tout tous elle elles leur leurs être avoir sont était cette ceci donc aussi'};
+function gapOf(it,l){
+  if(l==='en'&&it.ex&&/\[[^\]]+\]/.test(it.ex)){var m=it.ex.match(/\[([^\]]+)\]/);return {pre:it.ex.slice(0,m.index).replace(/[\[\]]/g,''),ans:m[1],post:it.ex.slice(m.index+m[0].length).replace(/[\[\]]/g,'')}}
+  var s=tx(it,l);
+  if(l==='zh'){var w=zhWords(it);if(!w)return null;var cand=w.filter(function(x){return x.h.length>=2&&!/^(我们|可以|一个|这个|那个)$/.test(x.h)});if(!cand.length)return null;
+    var pk=cand[Math.random()*cand.length|0];return {pre:s.slice(0,pk.at),ans:pk.h,py:pk.p,post:s.slice(pk.at+pk.h.length),zh:1}}
+  var stop=' '+(STOP[l]||'')+' ',re2=/[A-Za-zÀ-ÖØ-öø-ÿĀ-žЀ-ӿ'’-]+/g,c=[],x;
+  while((x=re2.exec(s))){var w=x[0].replace(/^['’-]+|['’-]+$/g,'');if(w.length>=4&&stop.indexOf(' '+w.toLowerCase()+' ')<0)c.push({i:x.index,w:w})}
+  if(!c.length)return null;c.sort(function(a,b){return b.w.length-a.w.length});var pk=c[Math.random()*Math.min(3,c.length)|0];
+  return {pre:s.slice(0,pk.i),ans:pk.w,post:s.slice(pk.i+pk.w.length)}}
+
+/* split a Chinese line into words, using the word spacing of its pinyin (one syllable = one character) */
+var FIN=['iang','iong','uang','ang','eng','ing','ong','uai','iao','ian','uan','van','ai','ei','ao','ou','an','en','er','in','un','vn','ia','ie','iu','ua','uo','ui','ve','ue','a','o','e','i','u','v','ng','n','m'],
+    INI=['zh','ch','sh','b','p','m','f','d','t','n','l','g','k','h','j','q','x','r','z','c','s','y','w'],
+    NOZERO=/^(i|u|v|in|ing|un|vn|ia|ie|iu|ua|uo|ui|ve|ue|ian|iao|iang|iong|uai|uan|uang|van)$/;
+function toneless(p){return String(p).normalize('NFD').replace(/ü/g,'v').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function sylCount(w){w=toneless(w).replace(/[^a-z']/g,'');var parts=w.split("'"),n=0;for(var i=0;i<parts.length;i++){if(!parts[i])continue;var c=syl(parts[i],true);if(c<0)return -1;n+=c}return n}
+function syl(w,first){if(!w)return 0;
+  for(var a=0;a<=INI.length;a++){var ini=a<INI.length?INI[a]:'';if(ini&&w.indexOf(ini)!==0)continue;if(!ini&&!first&&!/^(ng|n|m)$/.test(w))continue;
+    var rest=w.slice(ini.length);for(var f=0;f<FIN.length;f++){var fi=FIN[f];if(rest.indexOf(fi)!==0)continue;if(!ini&&NOZERO.test(fi))continue;
+      if(ini&&/^(ng|n|m)$/.test(fi))continue;
+      var r=syl(rest.slice(fi.length),false);if(r>=0)return 1+r}}
+  return -1}
+var ZHW={};
+function zhWords(it){var k=it.zh;if(k in ZHW)return ZHW[k];var res=null;
+  try{var hz=[],re=/[㐀-鿿]/g,m;while((m=re.exec(it.zh)))hz.push(m.index);
+    var words=(it.py||'').replace(/[，。！？：；、“”《》（）…,.!?:;()"%0-9]/g,' ').split(/\s+/).filter(Boolean);
+    var out=[],i=0;for(var j=0;j<words.length;j++){var wd=words[j].replace(/-/g,"'"),n=sylCount(wd);if(n<=0)throw 0;
+      var at=hz[i];if(at==null||hz[i+n-1]-at!==n-1)throw 0;out.push({at:at,h:it.zh.slice(at,at+n),p:words[j]});i+=n}
+    if(i===hz.length)res=out}catch(e){res=null}
+  return ZHW[k]=res}
+window.__zhWords=zhWords;
+function normA(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ё/g,'е').replace(/[’']/g,"'").replace(/[^a-zЀ-ӿ一-鿿' -]/g,'').trim()}
+function askGap(){var it=Q.items[Q.i],g=gapOf(it,S.to);if(!g){Q.i++;return nextQ()}S.seen[ikey(it)]=(S.seen[ikey(it)]||0)+1;
+  var choose=S.gapMode==='choose',opts=null;
+  if(choose){var others=distract(it,S.to,24).map(function(o){var gg=gapOf(o,S.to);return gg&&gg.ans}).filter(function(a){return a&&normA(a)!==normA(g.ans)&&(!g.zh||a.length===g.ans.length)});
+    var uniq=[];others.forEach(function(a){if(uniq.indexOf(a)<0)uniq.push(a)});opts=shuffle([g.ans].concat(uniq.slice(0,3)))}
+  main.innerHTML='<div class="card">'+progH()+'<div class="row"><span class="ctx">'+esc(it._s+' · '+it._st)+'</span><span class="sp"></span>'+
+    '<button class="chip" id="gm" aria-pressed="'+(S.gapMode==='choose')+'">choose</button>'+'</div>'+
+    '<div class="small"><span class="lg '+S.from+'">'+LN[S.from]+'</span><span class="'+cls(S.from)+'">'+esc(tx(it,S.from))+'</span></div>'+
+    '<div class="gapline '+cls(S.to)+'"><span class="lg '+S.to+'">'+LN[S.to]+'</span>'+esc(g.pre)+'<span class="gap">'+(choose?'?':g.zh?'＿'.repeat(g.ans.length):'_'.repeat(Math.min(12,g.ans.length)))+'</span>'+esc(g.post)+'</div>'+
+    (choose?'<div class="choices">'+opts.map(function(o,i){return '<button class="choice" data-i="'+i+'"><span class="k">'+(i+1)+'</span><span class="'+cls(S.to)+'">'+esc(o)+'</span></button>'}).join('')+'</div>':
+     '<input class="ans" id="ga" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(g.zh?'Type the characters or the pinyin (tones optional)':'Type the missing word')+'"><div class="row"><button class="btn sm" id="hint">First letter</button><span class="sp"></span><button class="btn pri" id="chk">Check <span class="kbd">Enter</span></button></div>')+
+    '<div id="fb"></div></div>';
+  if($('#gm'))$('#gm').onclick=function(){S.gapMode=S.gapMode==='choose'?'type':'choose';save();askGap()};
+  var done=false;
+  function result(ok,given){if(done)return;done=true;mark(it,ok);
+    var gl=main.querySelector('.gap');gl.textContent=g.ans;
+    $('#fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><div class="v">'+(ok?'Right':'Answer: '+esc(g.ans))+(given&&!ok?' <span class="small">(you: '+esc(given)+')</span>':'')+'</div>'+full(it,S.to)+'</div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn pri" id="nx">Next <span class="kbd">Enter</span></button></div>';
+    $('#fb').onclick=function(e){var b=e.target.closest('.say');if(b)say(tx(it,b.dataset.say),b.dataset.say)};
+    $('#nx').onclick=function(){Q.i++;nextQ()};$('#nx').focus()}
+  if(choose){Array.prototype.forEach.call(main.querySelectorAll('.choice'),function(b){b.onclick=function(){var i=+b.dataset.i;
+      Array.prototype.forEach.call(main.querySelectorAll('.choice'),function(x,j){x.disabled=true;if(opts[j]===g.ans)x.classList.add('ok');else if(j===i)x.classList.add('bad')});result(opts[i]===g.ans)}});
+    Q.key=function(e){if(/^[1-4]$/.test(e.key)&&!done){main.querySelectorAll('.choice')[+e.key-1].click();return true}}}
+  else{var inp=$('#ga');inp.focus();var hints=0;
+    $('#hint').onclick=function(){hints++;inp.value=g.zh&&g.py?g.py.slice(0,hints):g.ans.slice(0,hints);inp.focus()};
+    function check(){if(done){return}var v=inp.value;if(!v.trim())return;var ok=normA(v)===normA(g.ans)||!!(g.py&&toneless(v).replace(/[^a-z]/g,'')===toneless(g.py).replace(/[^a-z]/g,''));inp.classList.add(ok?'ok':'bad');inp.readOnly=true;result(ok,v)}
+    $('#chk').onclick=check;inp.onkeydown=function(e){if(e.key==='Enter'&&!done){e.preventDefault();e.stopPropagation();check()}};Q.key=null}}
+
+/* ---------- cards (spaced repetition) ---------- */
+function cardQueue(){var t=today(),p=pool(),due=p.filter(function(it){var r=S.srs[ikey(it)];return r&&r.d<=t});
+  due.sort(function(a,b){return S.srs[ikey(a)].d-S.srs[ikey(b)].d});
+  var fresh=p.filter(function(it){return !S.srs[ikey(it)]&&it[S.from]});return {due:due,fresh:fresh}}
+var C=null;
+function renderCards(){var cq=cardQueue();
+  main.innerHTML='<div class="card"><div class="row"><b>'+cq.due.length+'</b><span class="small">due</span><b style="margin-left:10px">'+cq.fresh.length+'</b><span class="small">not yet in your cards ('+(S.sec==='*'?'all parts':esc(S.sec))+')</span></div>'+
+   '<div class="row"><button class="btn pri" id="go"'+(cq.due.length?'':' disabled')+'>Review due <span class="kbd">Enter</span></button><button class="btn" id="new"'+(cq.fresh.length?'':' disabled')+'>Learn 10 new</button><span class="sp"></span><button class="btn sm" id="exp">Anki export (this book)</button></div>'+
+   '<p class="small" style="margin:0">Front: '+LN[S.from]+' · back: all five languages. Grade yourself: <span class="kbd">1</span> again · <span class="kbd">2</span> hard · <span class="kbd">3</span> good · <span class="kbd">4</span> easy. Add items with ☆ in Browse, or here with “Learn 10 new”. Mistakes in the drills go into your cards automatically.</p></div>';
+  $('#go').onclick=function(){C={list:cq.due.slice(0,60),i:0};showCard()};
+  $('#new').onclick=function(){var n=cq.fresh.slice(0,10);n.forEach(function(it){S.srs[ikey(it)]={d:today(),i:0,e:2.5,r:0}});save();C={list:n,i:0};showCard()};
+  $('#exp').onclick=exportAnki;
+  Q={key:function(e){if(e.key==='Enter'&&cq.due.length){$('#go').click();return true}}}}
+function showCard(){if(C.i>=C.list.length){C=null;return renderCards()}var it=C.list[C.i],k=ikey(it),r=S.srs[k]||{i:0,e:2.5,r:0};
+  main.innerHTML='<div class="card flip" id="fc"><div class="prog"><span>'+(C.i+1)+' / '+C.list.length+'</span><span class="ctx">'+esc(it._s)+'</span></div>'+
+   '<div class="prompt '+cls(S.from)+'"><span class="lg '+S.from+'">'+LN[S.from]+'</span>'+esc(tx(it,S.from))+'</div><div id="back" class="small">Tap or press <span class="kbd">Space</span> to turn over</div></div>';
+  var shown=false;function flip(){if(shown)return;shown=true;var iv=ivs(r);
+    $('#back').outerHTML='<div>'+full(it,S.to,S.from)+'</div><div class="grades">'+['Again','Hard','Good','Easy'].map(function(n,i){return '<button class="btn g" data-g="'+(i+1)+'"><span class="kbd">'+(i+1)+'</span> '+n+'<small>'+iv[i]+'</small></button>'}).join('')+'</div>';
+    $('#fc').classList.remove('flip');$('#fc').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.classList.contains('say'))say(tx(it,b.dataset.say),b.dataset.say);if(b.dataset.g)grade(+b.dataset.g)}}
+  function grade(g){S.srs[k]=sched(r,g);if(g===1)C.list.push(it);save();C.i++;showCard()}
+  $('#fc').onclick=flip;Q={key:function(e){if(!shown&&(e.key===' '||e.key==='Enter')){flip();return true}if(shown&&/^[1-4]$/.test(e.key)){grade(+e.key);return true}}}}
+function sched(r,g){var e=r.e||2.5,i=r.i||0;if(g===1){i=0;e=Math.max(1.3,e-.2)}else if(g===2){i=Math.max(1,Math.round(i*1.2));e=Math.max(1.3,e-.15)}else if(g===3){i=i?Math.round(i*e):1}else{i=i?Math.round(i*e*1.3):4;e+=.15}
+  return {d:today()+i,i:i,e:e,r:(r.r||0)+1}}
+function ivs(r){return [1,2,3,4].map(function(g){var n=sched(r,g).i;return n===0?'today':n===1?'1 day':n+' days'})}
+function exportAnki(){var rows=[];CUR.sections.forEach(function(sec){sec.items.forEach(function(it){
+    var front=esc(tx(it,S.from)),back=L.filter(function(l){return l!==S.from&&it[l]}).map(function(l){return '<b>'+LN[l]+'</b> '+esc(it[l])+(l==='zh'&&it.py?' <i>'+esc(it.py)+'</i>':'')}).join('<br>')+(it.trap?'<br><br>⚠ '+esc(it.trap.n):'');
+    rows.push([front,back,'Bridges::'+CUR.id+'::'+sec.id.replace(/\s+/g,'_')].map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join('\t'))})});
+  var txt='#separator:tab\n#html:true\n#deck column:3\n'+rows.join('\n'),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='bridges-'+CUR.id+'-'+S.from+'.txt';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+
+/* ---------- router ---------- */
+function render(){Q=null;if(!CUR)return;stats();
+  Array.prototype.forEach.call($('#modes').children,function(b){b.setAttribute('aria-selected',b.dataset.m===S.mode)});
+  $('#langOpts').style.display=S.mode==='browse'?'':'';
+  var trapsN=pool().filter(function(it){return it.trap}).length;
+  $('#foot').textContent=CUR.book?('Source: '+CUR.book+'. Translations are idiomatic analogues, not word-for-word; “Trap” notes flag calques and false friends.'):'';
+  if(S.mode==='browse')return renderBrowse();
+  if(S.mode==='cards')return renderCards();
+  if(S.mode==='pick')return startRound('pick',roundItems(12));
+  if(S.mode==='gap')return startRound('gap',roundItems(12));
+  if(S.mode==='traps'){if(!trapsN){main.innerHTML='<div class="empty">No trap notes in this part — choose “All parts”.</div>';return}return startRound('traps',roundItems(12,function(it){return !!it.trap}))}}
+Array.prototype.forEach.call($('#modes').children,function(b){b.onclick=function(){S.mode=b.dataset.m;save();render()}});
+$('#pyT').checked=S.py!==false;$('#pyT').onchange=function(){S.py=this.checked;save();render()};
+document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT');
+  if(e.key==='/'&&!typing&&S.mode==='browse'){var qq=$('#q');if(qq){e.preventDefault();qq.focus()}return}
+  if(typing&&t.id!=='ga')return;
+  if(Q&&Q.key&&Q.key(e)){e.preventDefault();return}
+  if(e.key==='Enter'){var nx=$('#nx')||$('#again')||$('#more');if(nx&&!typing){e.preventDefault();nx.click()}}});
+if(!matchMedia('(pointer:fine)').matches)document.body.classList.add('hide-kbd');
+renderSrc();pickSrc(S.src);
+/* show counts on the book buttons once each file has loaded */
+SOURCES.forEach(function(s){loadSrc(s.id).then(renderSrc,function(){})});
+})();
+</script>
+</body></html>
