@@ -1755,6 +1755,50 @@ const VERBS=[
     const aux=/%/.test(inf)?'sh':/\^/.test(inf)?'s':'h';const z=/#/.test(inf);inf=inf.replace(/[\^%#]/g,'');
     return buildVerb({inf,tr,aux,grp:'reg',insep,z});})];
 
+/* ============ ADDED: PASSIVE (Vorgangspassiv · Zustandspassiv) ============ */
+/* P = a person can be the subject (all persons) · T = usually a thing (er/sie/es, sie only) ·
+   I = no accusative object: impersonal passive only (Es wird getanzt.) · D = same, the dative stays (Mir wird geholfen.) · + = Zustandspassiv too */
+const PV_RAW='beißen P;kneifen P;schleifen T+;schmeißen T;schneiden T+;streichen T+;greifen T;reißen T;reiten T;pfeifen I;streiten I;schreien I;leihen T;meiden P;preisen P;reiben T;scheiden P+;schreiben T+;treiben P;weisen P;beweisen T+;verzeihen T;entscheiden T+;speien T;biegen T+;bieten T;fliegen T;genießen T;gießen T;riechen T;schieben P;schießen I;schließen T+;verlieren T+;wiegen P;ziehen P;verbieten T+;saugen T;saufen T;betrügen P;heben P;schwören T;erwägen T;melken T;schmelzen T;flechten T+;fechten I;scheren T+;dreschen T;binden P+;finden P;schlingen T;schwingen T;singen T;spinnen T;trinken T;zwingen P;beginnen T;gewinnen T+;befehlen T;bergen P;brechen T+;empfehlen T;helfen D;nehmen P;schelten P;sprechen T;stechen P;stehlen T;treffen P;verderben T+;werben P;werfen P;gebären P;essen T;fressen T;geben T;lesen T;messen T;sehen P;treten P;vergessen P;bitten P;backen T+;fahren P;graben T+;laden T+;schaffen T+;schlagen P+;tragen P;waschen P+;einladen P+;blasen T;braten T+;fangen P;anfangen T;halten P;raten T;rufen P;hauen P;stoßen P;verstehen P;tun T;bringen P;denken T;kennen P;nennen P;senden T;wenden T;mahlen T+;salzen T+;spalten T+;machen T+;sagen T;spielen T;lernen T;kaufen T+;lieben P;hören P;fragen P;antworten D;arbeiten I;warten I;kochen T+;tanzen I;suchen P;brauchen P;glauben T;zeigen T;holen P;legen T;stellen T;setzen T;hoffen T;lachen I;malen P;zahlen T+;bezahlen T+;besuchen P;erklären T;erzählen T;versuchen T;verkaufen T+;entdecken P;zerstören T+;studieren T;telefonieren I;fotografieren P;reparieren T+;diskutieren T;probieren T;interessieren P;organisieren T+;informieren P+;akzeptieren P;kontrollieren P;gratulieren D;ändern T+;feiern T;erinnern P;ärgern P;sammeln T;handeln I;wechseln T;klingeln I;öffnen T+;rechnen I;zeichnen T;baden P;bilden T;melden T;reden I;schaden D;retten P+;töten P;testen P;mieten T;heiraten P;bauen T+;danken D;decken T+;drehen T;drücken T;führen P;fühlen T;füllen T+;grüßen P;hassen P;heizen T+;hindern P;jagen P;kämpfen I;klopfen I;kleben T;kühlen T+;küssen P;lehren T;lenken T;leisten T;loben P;lösen T+;meinen T;nutzen T;packen T+;parken T+;pflanzen T;planen T+;prüfen P;putzen T+;rauchen T;räumen T+;reinigen T+;rollen T;rühren T;sparen T;schenken T;schicken P;schützen P+;spülen T+;spüren T;stecken T;stören P+;strafen P;teilen T;trennen P+;üben T;wählen P;wecken P;wischen T+;wünschen T;zählen T;achten P;ahnen T;bremsen T;buchen T+;drucken T+;ernten T+;erben T;fassen P;fischen T;fürchten P;gründen T+;kauen T;mischen T+;nähen T+;opfern P;pflegen P;quälen P;regeln T+;sägen T;schalten T;schätzen P;schimpfen I;segnen P;spannen T+;stoppen P;stützen P;tauschen T;trocknen T+;turnen I;wagen T;wärmen T;warnen P+;beten I;behaupten T;benutzen T;berichten T;beruhigen P+;bestellen T+;betrachten P;bewegen P;erlauben T+;erreichen P;ersetzen P;erwarten P;verändern P;verdienen T;vermuten T;verpassen T;verletzen P+;entwickeln T;entschuldigen P+;erledigen T+;wiederholen T;überraschen P;unterstützen P;übersetzen T+;verwechseln P;verbessern T+;gehorchen D;beantworten T+;bemerken P;besichtigen T;missbrauchen P;einkaufen I;aufmachen T+;zumachen T+;abholen P;anmachen T+;ausmachen T+;aufräumen T+;vorstellen P;zuhören D;einpacken T+;auspacken T+;feststellen T;absagen T+;zurückzahlen T+;einrichten T+;ausprobieren T';
+const PVT={};PV_RAW.split(';').forEach(x=>{const [w,c]=x.split(' ');PVT[w]={k:c[0],zs:c.includes('+')};});
+const PVFORMS=[['pv_pres','Präsens: wird gemacht'],['pv_prat','Präteritum: wurde gemacht'],['pv_perf','Perfekt: ist gemacht worden'],['pv_plq','Plusquamperfekt: war gemacht worden'],
+  ['pv_fut1','Futur I: wird gemacht werden'],['pv_k2','Konj. II: würde gemacht'],['pv_k2plq','Konj. II Plusq.: wäre gemacht worden'],['pv_k1','Konj. I (er): werde gemacht'],
+  ['pv_mod','+ Modalverb, Präsens: muss gemacht werden'],['pv_modp','+ Modalverb, Präteritum: musste gemacht werden'],['zs_pres','Zustandspassiv Präsens: ist geöffnet'],['zs_prat','Zustandspassiv Präteritum: war geöffnet']];
+const PVL=Object.fromEntries(PVFORMS);
+const WURDE=sp4('wurde,wurdest,wurde,wurden,wurdet,wurden');
+const PVMOD={können:[sp4('kann,kannst,kann,können,könnt,können'),sp4('konnte,konntest,konnte,konnten,konntet,konnten')],
+  müssen:[sp4('muss,musst,muss,müssen,müsst,müssen'),sp4('musste,musstest,musste,mussten,musstet,mussten')],
+  sollen:[sp4('soll,sollst,soll,sollen,sollt,sollen'),sp4('sollte,solltest,sollte,sollten,solltet,sollten')],
+  dürfen:[sp4('darf,darfst,darf,dürfen,dürft,dürfen'),sp4('durfte,durftest,durfte,durften,durftet,durften')]};
+function passF(v){
+  const c=PVT[v.w];if(!c)return null;const p2=v.F.p2,wd=cross(p2,'worden'),six=f=>[0,1,2,3,4,5].map(f);
+  const F={pv_pres:six(i=>cross(WERD.pres[i],p2)),pv_prat:six(i=>cross(WURDE[i],p2)),pv_perf:six(i=>cross(AUXT.s.pres[i],wd)),pv_plq:six(i=>cross(AUXT.s.prat[i],wd)),
+    pv_fut1:six(i=>cross(WERD.pres[i],cross(p2,'werden'))),pv_k2:six(i=>cross(WERD.k2[i],p2)),pv_k2plq:six(i=>cross(AUXT.s.k2[i],wd)),pv_k1:cross('werde',p2)};
+  if(c.zs){F.zs_pres=six(i=>cross(AUXT.s.pres[i],p2));F.zs_prat=six(i=>cross(AUXT.s.prat[i],p2));}
+  return {k:c.k,zs:c.zs,F,persons:c.k==='P'?[0,1,2,3,4,5]:c.k==='T'?[2,5]:[2]};
+}
+VERBS.forEach(v=>{v.PV=passF(v);});
+const PVPERS=(pv,i)=>pv.k==='I'?'es (impersonal) — Hier …':pv.k==='D'?'impersonal, dative stays — mir / dir / ihm …':PERS[i];
+function passPrompts(v,forms){
+  const pv=v.PV,P=[];if(!pv||!forms||!forms.length)return P;const fl=k=>forms.includes(k);
+  ['pv_pres','pv_prat','pv_perf','pv_plq','pv_fut1','pv_k2','pv_k2plq'].forEach(k=>{if(fl(k))pv.persons.forEach(i=>P.push({t:'Passiv · '+PVL[k].split(':')[0],s:PVPERS(pv,i),a:pv.F[k][i],key:k+'|'+i,mode:'verb'}));});
+  if(fl('pv_k1'))P.push({t:'Passiv · Konj. I Präsens',s:pv.k==='P'||pv.k==='T'?'er/sie/es (indirect speech)':PVPERS(pv,2)+' (indirect speech)',a:pv.F.pv_k1,key:'pv_k1|2',mode:'verb'});
+  [['pv_mod',0,'Präsens'],['pv_modp',1,'Präteritum']].forEach(([k,t,tl])=>{if(!fl(k))return;pv.persons.forEach(i=>{const m=rnd(Object.keys(PVMOD));
+    P.push({t:'Passiv + '+m+' · '+tl,s:PVPERS(pv,i),a:cross(PVMOD[m][t][i],cross(v.F.p2,'werden')),key:k+'|'+i,mode:'verb'});});});
+  if(pv.zs)['zs_pres','zs_prat'].forEach(k=>{if(fl(k))pv.persons.forEach(i=>P.push({t:'Zustandspassiv · '+(k==='zs_pres'?'Präsens':'Präteritum'),s:PERS[i]+' — the result (sein + Partizip II)',a:pv.F[k][i],key:k+'|'+i,mode:'verb'}));});
+  return P;
+}
+function passRef(v){
+  const pv=v.PV;if(!pv)return [];const show=a=>a?String(a).split('/').join(' / '):'—';
+  const ks=['pv_pres','pv_prat','pv_perf','pv_plq','pv_fut1','pv_k2','pv_k2plq'];
+  const out=[{cols:['Passiv','Präsens','Präteritum','Perfekt','Plusquamperf.','Futur I','Konj. II','Konj. II Plusq.'],
+    rows:pv.persons.map(i=>({h:pv.k==='I'||pv.k==='D'?'(es)':PERS[i],cells:ks.map(k=>({v:show(pv.F[k][i]),key:k+'|'+i}))}))}];
+  if(pv.zs)out.push({cols:['Zustandspassiv','Präsens','Präteritum'],rows:pv.persons.map(i=>({h:PERS[i],cells:['zs_pres','zs_prat'].map(k=>({v:show(pv.F[k][i]),key:k+'|'+i}))}))});
+  return out;
+}
+const PVNOTE={P:'Passive: werden + Partizip II. In Perfekt and Plusquamperfekt it is worden, not geworden: Er ist gefragt worden.',
+  T:'Passive: werden + Partizip II (worden in Perfekt/Plusquamperfekt). Its object is usually a thing, so only er/sie/es and sie are practised: Das Buch wird gelesen.',
+  I:'No accusative object, so only the impersonal passive, with es at the start or no subject at all: Es wird getanzt. / Hier wird getanzt.',
+  D:'The dative object stays dative, so there is no subject and the verb stays in the 3rd person singular: Mir wird geholfen. Ihnen wurde gedankt.'};
 function verbPrompts(v,forms){
   const P=[];const fl=k=>forms.includes(k);const persons=v.z?[2,5]:[0,1,2,3,4,5];
   const six=(k,arr,lab)=>{if(fl(k)&&arr)persons.forEach(i=>P.push({t:lab||VFL[k],s:PERS[i],a:arr[i],key:k+'|'+i,mode:'verb'}));};
@@ -1767,7 +1811,7 @@ function verbPrompts(v,forms){
   if(fl('k1fut'))P.push({t:'Konjunktiv I Futur I',s:'er/sie/es (indirect speech)',a:v.F.k1fut,key:'k1fut|2',mode:'verb'});
   if(fl('p1')&&v.grp!=='mod')P.push({t:'Partizip I',s:'present participle',a:v.F.p1,key:'p1|0'});
   if(fl('p2'))P.push({t:'Partizip II',s:'past participle',a:v.F.p2,key:'p2|0'});
-  return P;
+  return P.concat(passPrompts(v,S.verb.pv));
 }
 function verbRef(v){
   const show=a=>a?String(a).split('/').join(' / '):'—';
@@ -1779,7 +1823,7 @@ function verbRef(v){
     ['Konj. I Präsens (er)',show(v.F.k1er),['k1pres|2']],['Konj. I Perfekt (er)',show(v.F.k1perf),['k1perf|2']],['Konj. I Futur I (er)',show(v.F.k1fut),['k1fut|2']],
     ['Partizip I',v.grp==='mod'?'—':show(v.F.p1),['p1|0']],['Partizip II',show(v.F.p2),['p2|0']]];
   const oth={cols:['form','value'],rows:r3.map(([h,val,keys])=>({h,cells:[{v:val,key:keys}]}))};
-  return [ind,sub,oth];
+  return [ind,sub,oth,...passRef(v)];
 }
 
 /* ============ ADJECTIVE ENGINE ============ */
@@ -1823,7 +1867,7 @@ const CASE3=['Akkusativ','Dativ','Genitiv'];const CI={A:0,D:1,G:2};
 const DEF={mode:'noun',style:'single',kb:false,
   noun:{tasks:['gender','decl'],arts:['def','indef'],cases:[0,1,2,3],num:['sg','pl'],gen:['m','f','n','pl'],set:'all'},
   adj:{dets:['def','indef','none'],cases:[0,1,2,3],num:['sg','pl'],gen:['m','f','n'],set:'all'},
-  verb:{forms:VFORMS.map(f=>f[0]),cats:Object.keys(VGRP)},
+  verb:{forms:VFORMS.map(f=>f[0]),cats:Object.keys(VGRP),pv:[]},
   pref:{tasks:['form','meaning','case','sep','conj'],bases:PBASES.slice(),input:'type',structs:['main','sub','modal','lassen','zu'],tenses:['pres','prat','perf','plq','fut1','k2','k2v'],regs:['d','a']},
   gov:{tasks:['colloc','prep'],input:'type',pcats:['A','D','W','G']},
   pron:{types:['dem','rel','sent','pos','posp'],cases:[0,1,2,3],gn:['m','f','n','pl']}};
@@ -1897,7 +1941,7 @@ function genAdj(){
     ref:[{cols:['','singular','plural'],rows:CASES.map((cc,c)=>({h:cc.ab,cells:['sg','pl'].map(num=>({v:F[num]?F[num][c].split('/').join(' / '):'—',key:num+'|'+c}))}))}]};
 }
 function genVerb(){
-  const V=S.verb;if(!V.forms.length||!V.cats.length)return null;
+  const V=S.verb;if((!V.forms.length&&!(V.pv||[]).length)||!V.cats.length)return null;
   const pool=VERBS.filter(v=>V.cats.includes(v.grp)).map(v=>({v,P:verbPrompts(v,V.forms)})).filter(o=>o.P.length);
   if(!pool.length)return null;
   const {v,P}=rnd(pool);
@@ -1905,6 +1949,7 @@ function genVerb(){
   if(v.F.k2&&v.F.k2kind==='k2o'&&P.some(p=>p.key.startsWith('k2o')))tags.push(v.k2common?'Konj. II: common':'Konj. II: formal / literary');
   const notes=[VGRP[v.grp][1]];if(v.note)notes.push(v.note);
   if(v.grp==='mod'&&v.base!=='wissen')notes.push('In indirect speech, Konjunktiv I: er könne, er müsse.');
+  if(v.PV&&P.some(p=>/^(pv|zs)_/.test(p.key))){tags.push(v.PV.k==='P'?'passive: all persons':v.PV.k==='T'?'passive: 3rd person':'impersonal passive');notes.push(PVNOTE[v.PV.k]);if(P.some(p=>/^zs_/.test(p.key)))notes.push('Zustandspassiv = sein + Partizip II: the state after the action (Die Tür wird geöffnet → Die Tür ist geöffnet).');}
   return {word:v.w,tags,gloss:v.tr,note:notes.join(' '),prompts:P,lead:'Give every form below',ref:verbRef(v),isVerb:true};
 }
 const SEPL={s:'separable',i:'inseparable'};
@@ -2005,6 +2050,7 @@ function renderSettings(){
     +chipGroup('Noun gender','adj.gen',[['m','Masculine'],['f','Feminine'],['n','Neuter']]);
   if(m==='verb'){
     h+=chipGroup('Tenses & forms','verb.forms',VFORMS.map(([k,l])=>[k,l]))
+      +chipGroup(`Passive (Passiv) · ${VERBS.filter(v=>v.PV).length} verbs have one`,'verb.pv',PVFORMS.map(([k,l])=>[k,l]))
       +chipGroup(`Verbs (${VERBS.length})`,'verb.cats',Object.entries(VGRP).map(([k,[l]])=>[k,`${l} · ${VERBS.filter(v=>v.grp===k).length}`]));}
   if(m==='pref')h+=chipGroup('Task','pref.tasks',[['form','Meaning → prefixed verb'],['meaning','Verb → meaning'],['case','Case government'],['sep','Separable?'],['conj','Conjugate in a sentence']])
     +(S.pref.tasks.includes('conj')?radioGroup('Sentences: how to answer','pref.input',[['type','Type everything'],['blocks','Build with blocks']])+chipGroup('Sentences: structure','pref.structs',PC_STRUCT)+chipGroup('Sentences: tense','pref.tenses',PC_TENSE)+chipGroup('Sentences: context','pref.regs',[['d','Everyday'],['a','Academic']]):'')
@@ -2147,7 +2193,7 @@ document.getElementById('settings-body').addEventListener('click',e=>{
   if(b.dataset.radio){const [p,v]=b.dataset.radio.split('|');const ks=p.split('.');const last=ks.pop();const o=ks.reduce((x,k)=>x[k],S);o[last]=v;}
   else if(b.dataset.kb){S.kb=!S.kb;}
   else if(b.dataset.path){const arr=get(b.dataset.path);let v=b.dataset.val;if(/^\d$/.test(v))v=+v;const i=arr.indexOf(v);i>=0?arr.splice(i,1):arr.push(v);}
-  else if(b.dataset.all){const arr=get(b.dataset.all);arr.length=0;arr.push(...get(b.dataset.all,DEF));}
+  else if(b.dataset.all){const arr=get(b.dataset.all);arr.length=0;arr.push(...(b.dataset.all==='verb.pv'?PVFORMS.map(f=>f[0]):get(b.dataset.all,DEF)));}
   else if(b.dataset.none){get(b.dataset.none).length=0;}
   save();renderSettings();
   if(b.dataset.kb&&cur)renderSheet();else newItem();
