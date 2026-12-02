@@ -134,6 +134,11 @@ Russian, German and Chinese also have meaning-first modes (the Mode row is split
 - **No duplicates:** Präpositionen DE↔RU appears only once (Русский → Предлоги, shared progress). Deutsch → Karten and 中文 → 生词卡 hold both your words and your saved phrases (⧉ button).
 - **One main button** in every drill except Беларуская and Словѣньскъ: full width at the bottom on the phone, bottom right on the computer. It mirrors the drill's Check / Next, and after checking the feedback scrolls into view.
 - **Score:** one small line under the drill's title (zeros are hidden); the full numbers are behind ⚙.
+- **Phone bottom bar:** while you practise, the drill's Check / Next button sits in the bottom bar (flag · drill · section · **Check** · ⋮), right under your thumb.
+- **Full screen (˅):** the bar hides; a labelled **Menu** tab at the bottom brings it back.
+- **Listening on the phone:** once you scroll down into the transcript, a slim player stays at the bottom (⏮ line · play/pause · line ⏭ · time · speed).
+- **Text size** on the phone: ⋮ → Display → Text size (A− / A+).
+- **Gestures:** a short guide appears the first time you open a drill on the phone; ⋮ → Gestures on the phone shows it again. Swipes on the player and on the main button never count as exercise swipes.
 
 ## Akademisch schreiben · Écrire un mémoire (Deutsch → Akad. · Français → Mémoire)
 
