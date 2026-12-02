@@ -2099,7 +2099,7 @@ homeExtra();
   body.v4a #fcsHide,body.v4a #rv{display:none!important}
   body.v4a #lp .lpt,body.v4a #lp .chev{display:none}
   body.v4a #nav2{flex:0 1 auto!important;min-width:0}
-  body.v4a #nav2 .n2d{max-width:92px}body.v4a #nav2 .n2d span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.v4a #nav2 .n2d{max-width:78px}body.v4a #nav2 .n2p{flex:none}body.v4a #nav2 .n2d span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   body.v4a #nav2 .n2p .n2l,body.v4a #nav2 .n2p b{display:none}
   /* the tab that brings the menu back: big enough to hit, above the phone's own gesture strip */
   body.dp-focus .fcs-tab{height:calc(40px + env(safe-area-inset-bottom,0px))!important;padding-top:7px!important;align-items:flex-start!important;gap:8px;
@@ -2166,7 +2166,7 @@ gb.innerHTML='<div class="v4g" role="dialog" aria-modal="true" aria-label="Gestu
   '<li><i>⇆</i><span>Swipe the bottom bar sideways<small>next or previous section of the drill (Nouns, Verbs, Mistakes …)</small></span></li>'+
   '<li><i>▾</i><span>Tap the drill name in the bottom bar<small>the other drills of this language, sorted by Learn · Words · Listen · Write</small></span></li>'+
   '<li><i>🏳</i><span>Tap the flag<small>every language and drill in one list</small></span></li>'+
-  '<li><i>˅</i><span>Full screen<small>hides the bar; tap <b>Menu</b> at the bottom to bring it back</small></span></li>'+
+  '<li><i>▴</i><span>Tap ▴ or swipe up on the bottom row<small>while you work, the bar folds to one row; this brings the whole menu back (so does Android Back)</small></span></li>'+'<li><i>˅</i><span>Full screen<small>hides the bar; tap <b>Menu</b> at the bottom to bring it back</small></span></li>'+
   '</ul><p style="margin:0 0 12px;color:var(--muted);font-size:.85rem">Swipes on the player and on the main button never count as exercise swipes.</p><button type="button" class="ok">Got it</button></div>';
 body.appendChild(gb);
 function gOpen(){gb.hidden=false;try{gb.querySelector('.ok').focus()}catch(e){}}
@@ -2177,6 +2177,77 @@ if(look){var gbtn=D.createElement('button');gbtn.type='button';gbtn.className='b
   var row=D.createElement('div');row.className='row';row.style.margin='0 0 10px';row.appendChild(gbtn);var zz=D.querySelector('.v4zoom');(zz||look).parentNode.insertBefore(row,(zz||look).nextSibling);
   gbtn.addEventListener('click',function(){var bk=D.getElementById('bkBack');if(bk&&!bk.hidden){bk.click();if(!bk.hidden)bk.hidden=true}setTimeout(gOpen,200)})}
 addEventListener('drillpack:switch',function(){if(PHONE.matches&&!lg('drillpack:shell:gest')&&curF())setTimeout(function(){if(!lg('drillpack:shell:gest')&&curF())gOpen()},900)});
+})();
+</script>
+
+<!-- dp-v5: phone — the bottom bar folds to one slim row (▴ + Check) while you work in a drill -->
+<style id="dp-v5">
+.v5f{display:none}
+@media (max-width:640px){
+  body.v4a #fcsHide{display:grid!important}
+  body.v5fold:not(.dp-today):not(.dp-focus) header.bar,body.v5fold:not(.dp-today):not(.dp-focus) .subbar{display:none!important}
+  body.v5fold:not(.dp-today):not(.dp-focus) .v5f{display:flex}
+  .v5f{order:3;flex:none;align-items:center;gap:6px;background:var(--bar);border-top:1px solid var(--line);
+    padding:5px max(8px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));touch-action:pan-x}
+  .v5f .v5up{appearance:none;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;
+    height:44px;min-width:48px;padding:0 10px;cursor:pointer;font:600 .8rem/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .v5f .v5up b{font-size:15px;line-height:1}
+  .v5f .v5up .v5w{display:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-weight:600}
+  .v5f .v5go{flex:1;min-width:0;appearance:none;border:0;border-radius:12px;height:44px;padding:0 12px;background:var(--accent);color:var(--bar);
+    font:700 1rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .v5f .v5go:disabled{opacity:.45}.v5f .v5go:active,.v5f .v5up:active{filter:brightness(.9)}
+  /* nothing to check: the row is only the slim strip that tells where you are */
+  .v5f.v5n .v5go{display:none}
+  .v5f.v5n .v5up{flex:1;height:32px;justify-content:flex-start;border:0;background:none;padding:0 4px}
+  .v5f.v5n .v5up .v5w{display:block}
+  .v5f.v5n{padding-top:3px;padding-bottom:calc(3px + env(safe-area-inset-bottom,0px))}
+  body.v5open header.bar{animation:v5rise .16s ease-out}
+  @keyframes v5rise{from{transform:translateY(18px);opacity:.4}to{transform:none;opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){body.v5open header.bar{animation:none}}
+</style>
+<script>
+(function(){
+var D=document,body=D.body,stage=D.getElementById('stage'),bar=D.querySelector('header.bar');if(!stage||!bar)return;
+var PHONE=matchMedia('(max-width:640px)');
+function curF(){return body.classList.contains('dp-today')?null:stage.querySelector('iframe:not([hidden])')}
+var row=D.createElement('div');row.className='v5f v5n';row.setAttribute('role','toolbar');row.setAttribute('aria-label','Drill controls');
+row.innerHTML='<button type="button" class="v5up" aria-label="Show the menu"><b aria-hidden="true">▴</b><span class="v5w"></span></button><button type="button" class="v5go"></button>';
+bar.parentNode.insertBefore(row,bar.nextSibling);
+var up=row.firstChild,goB=row.lastChild,act=D.querySelector('.v4act');
+function folded(){return body.classList.contains('v5fold')}
+function where(){var d=D.querySelector('#nav2 .n2d span'),s=D.querySelector('#nav2 .n2p .n2l'),t=D.querySelector('#nav2 .n2t');var f=curF();
+  var a=d?d.textContent:(t?t.textContent:(f&&window.__dpNameOf?window.__dpNameOf(f.dataset.id):''));return a+(s&&s.textContent?' · '+s.textContent:'')}
+function sync(){var on=body.classList.contains('v4a')&&act;row.classList.toggle('v5n',!on);
+  if(on){if(goB.textContent!==act.textContent)goB.textContent=act.textContent;goB.disabled=act.disabled}
+  var w=where();var sp=up.querySelector('.v5w');if(sp.textContent!==w)sp.textContent=w;up.title=w?'Menu · '+w:'Menu'}
+goB.addEventListener('click',function(){if(act)act.click()});
+if(act)new MutationObserver(sync).observe(act,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['class']});
+var n2=D.getElementById('nav2');if(n2)new MutationObserver(sync).observe(n2,{childList:true,subtree:true,characterData:true});
+
+/* ---------- fold / unfold ---------- */
+function fold(){if(!PHONE.matches||!curF()||folded())return;body.classList.add('v5fold');body.classList.remove('v5open');sync();
+  try{if(!(history.state&&history.state.v5f))history.pushState(Object.assign({},history.state||{},{v5f:1}),'')}catch(e){}}
+function unfold(){if(!folded())return;body.classList.remove('v5fold');body.classList.add('v5open');setTimeout(function(){body.classList.remove('v5open')},300)}
+window.__dpFold=fold;window.__dpUnfold=unfold;
+up.addEventListener('click',unfold);
+/* swipe up on the row also brings the menu */
+var y0=null;row.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
+row.addEventListener('touchmove',function(e){if(y0!=null&&y0-e.touches[0].clientY>18){y0=null;unfold()}},{passive:true});
+row.addEventListener('touchend',function(){y0=null},{passive:true});
+/* Android back: first the folded menu comes up, then back steps as before */
+addEventListener('popstate',function(){if(folded())unfold()});
+/* fold again after choosing: another drill, another section, or a tap in the exercise */
+addEventListener('drillpack:switch',function(){setTimeout(function(){if(curF()&&!body.classList.contains('dp-today'))fold()},120)});
+D.addEventListener('click',function(e){if(folded())return;if(e.target.closest&&e.target.closest('#nav2 .n2x,.n2m button[data-s],.n2m button[data-m]'))setTimeout(fold,250)},true);
+function hookFrame(f){try{var d=f.contentDocument;if(!d||d._v5)return;d._v5=1;d.addEventListener('pointerdown',function(){if(!folded()&&PHONE.matches)setTimeout(fold,60)},true)}catch(e){}}
+function hookAll(){[].forEach.call(stage.querySelectorAll('iframe'),function(f){hookFrame(f);if(!f._v5l){f._v5l=1;f.addEventListener('load',function(){hookFrame(f)})}})}
+new MutationObserver(hookAll).observe(stage,{childList:true});hookAll();addEventListener('drillpack:switch',function(){setTimeout(hookAll,300)});
+PHONE.addEventListener&&PHONE.addEventListener('change',function(){if(!PHONE.matches)body.classList.remove('v5fold')});
+/* first start straight into a drill (app shortcut) */
+setTimeout(function(){if(curF()&&!body.classList.contains('dp-today'))fold()},1500);
+sync();
 })();
 </script>
 

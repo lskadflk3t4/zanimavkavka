@@ -134,7 +134,7 @@ Russian, German and Chinese also have meaning-first modes (the Mode row is split
 - **No duplicates:** Präpositionen DE↔RU appears only once (Русский → Предлоги, shared progress). Deutsch → Karten and 中文 → 生词卡 hold both your words and your saved phrases (⧉ button).
 - **One main button** in every drill except Беларуская and Словѣньскъ: full width at the bottom on the phone, bottom right on the computer. It mirrors the drill's Check / Next, and after checking the feedback scrolls into view.
 - **Score:** one small line under the drill's title (zeros are hidden); the full numbers are behind ⚙.
-- **Phone bottom bar:** while you practise, the drill's Check / Next button sits in the bottom bar (flag · drill · section · **Check** · ⋮), right under your thumb.
+- **Phone bottom bar folds:** in a drill the bar shrinks to one row — **▴** and the Check / Next button (or, with nothing to check, a slim strip “▴ drill · section”). Tap ▴, swipe up on the row, or press Android Back to bring the whole menu (flag · drill · section · ˅ · ⋮); it folds again when you choose something or tap the exercise.
 - **Full screen (˅):** the bar hides; a labelled **Menu** tab at the bottom brings it back.
 - **Listening on the phone:** once you scroll down into the transcript, a slim player stays at the bottom (⏮ line · play/pause · line ⏭ · time · speed).
 - **Text size** on the phone: ⋮ → Display → Text size (A− / A+).
