@@ -125,6 +125,16 @@ Russian, German and Chinese also have meaning-first modes (the Mode row is split
 - 🔍 **Find the mistake** — tap the wrong word(s); some sentences are correct.
 - 🎧 **Real speech** (German and Chinese) — sentences from Hören and 听力 with their audio: name the relation, then type the missing connector (Chinese: characters or pinyin).
 
+## Simpler layout (December 2026)
+
+- **Four activities in every language:** Learn · Words · Listen · Write. The drill menu, the phone directory and the desktop sidebar all use them.
+- **Phone:** the flag button opens one directory: every language with its drills sorted by activity, so any drill is two taps away.
+- **Computer:** a sidebar on the left lists the languages, then activities, then drills. « hides it and ☰ brings it back.
+- **Today** is the home screen: Continue, one Review session, your most-used and pinned drills, and every language at a glance.
+- **No duplicates:** Präpositionen DE↔RU appears only once (Русский → Предлоги, shared progress). Deutsch → Karten and 中文 → 生词卡 hold both your words and your saved phrases (⧉ button).
+- **One main button** in every drill except Беларуская and Словѣньскъ: full width at the bottom on the phone, bottom right on the computer. It mirrors the drill's Check / Next, and after checking the feedback scrolls into view.
+- **Score:** one small line under the drill's title (zeros are hidden); the full numbers are behind ⚙.
+
 ## Akademisch schreiben · Écrire un mémoire (Deutsch → Akad. · Français → Mémoire)
 
 Two tabs for writing a master's thesis, built from four books: Duden *Wie verfasst man wissenschaftliche Arbeiten?* (German) and, in French, Fragnière *Comment réussir un mémoire*, *L'écrit universitaire* and Beaud *L'art de la thèse*. The German tab is entirely in German and the French tab entirely in French. They share one German ↔ French phrase bank, but each tab keeps its own progress.
