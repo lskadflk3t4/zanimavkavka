@@ -584,6 +584,10 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     if(!e.data.on){document.body.classList.remove('kb');return}
     /* wait for the keyboard, then hide the bar only if the page really got shorter */
     setTimeout(function(){var shrunk=innerHeight<kbBase*0.8||(window.visualViewport&&visualViewport.height<kbBase*0.8&&innerHeight<kbBase*0.95);if(shrunk)document.body.classList.add('kb')},350)});
+  /* the keyboard closed without the field losing focus (Android back): bring the bar back */
+  function kbOff(){var h=window.visualViewport?visualViewport.height:innerHeight;if(document.body.classList.contains('kb')&&h>=kbBase*0.9)document.body.classList.remove('kb')}
+  addEventListener('resize',kbOff);if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(kbOff,120)});
+  addEventListener('touchstart',function(){setTimeout(kbOff,300)},{passive:true});
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){var f=document.querySelector('#stage iframe:not([hidden])');try{f&&f.contentWindow.postMessage({dp:'reveal'},'*')}catch(x){}});
 })();
 /* Backup & restore of all saved progress */
@@ -1146,7 +1150,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
 (function(){
   var MQ=matchMedia('(pointer:coarse) and (max-width:640px)'),body=document.body;
   /* bars: hide/show on the drills' request */
-  function set(h){if(!MQ.matches)h=false;body.classList.toggle('dp-hc',!!h)}
+  function set(h){/* the bars stay put while scrolling (Dec 2026): hiding them on scroll felt like a bug; focus mode (˅) still gives the full screen */h=false;body.classList.toggle('dp-hc',!!h)}
   addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='chrome')set(m.hide)});
   addEventListener('drillpack:switch',function(){set(false);setTimeout(fit,30)});
   MQ.addEventListener&&MQ.addEventListener('change',function(){if(!MQ.matches)set(false)});
