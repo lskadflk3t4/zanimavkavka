@@ -2,7 +2,7 @@
    Raise VERSION (v44 -> v45 ...) when you upload changed files, so installed copies update.
    Several apps live on the same web address and share one cache store in the browser. This one only
    ever touches caches whose names start with "drills-", so the other apps keep their offline files. */
-const VERSION='v105';
+const VERSION='v106';
 const CORE='drills-core-'+VERSION, AUDIO='drills-audio-v1';
 const LEGACY_AUDIO='audio-v1';                          /* name used up to v43: its files are moved over, not downloaded again */
 const isOld=k=>(k.startsWith('drills-')&&k!==CORE&&k!==AUDIO)||/^core-v\d+$/.test(k);   /* only this app's own old caches */
@@ -30,6 +30,28 @@ const AUDIO_FILES=[
 "audio-ru/sssr-1982-85-18.mp3",
 "audio-ru/putch-19.mp3",
 "audio-ru/referendumy-donbass-20.mp3",
+"audio-ru/video-koty-sovety-21.mp3",
+"audio-ru/video-kotenok-luchshaya-versiya-22.mp3",
+"audio-ru/video-matvei-larek-23.mp3",
+"audio-ru/video-zombi-apokalipsis-24.mp3",
+"audio-ru/video-ne-otkryvai-25.mp3",
+"audio-ru/video-babushka-pakety-26.mp3",
+"audio-ru/video-chat-podezda-27.mp3",
+"audio-ru/video-staraya-kvartira-28.mp3",
+"audio-ru/video-elektrichka-29.mp3",
+"audio-ru/video-poezd-taiga-30.mp3",
+"video-ru/video-koty-sovety-21.mp4",
+"video-ru/video-kotenok-luchshaya-versiya-22.mp4",
+"video-ru/video-matvei-larek-23.mp4",
+"video-ru/video-zombi-apokalipsis-24.mp4",
+"video-ru/video-ne-otkryvai-25.mp4",
+"video-ru/video-babushka-pakety-26.mp4",
+"video-ru/video-chat-podezda-27.mp4",
+"video-ru/video-staraya-kvartira-28.mp4",
+"video-ru/video-elektrichka-29.mp4",
+"video-ru/video-poezd-taiga-30.mp4",
+"audio-de/v16.webm",
+"audio-de/v17.webm",
 "audio-de/01.webm",
 "audio-de/02.webm",
 "audio-de/03.webm",
@@ -394,7 +416,7 @@ async function own(req,opt){const a=await (await caches.open(CORE)).match(req,op
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;
   const url=new URL(req.url);if(url.origin!==location.origin)return;
   if(!url.pathname.startsWith(new URL(self.registration.scope).pathname))return;   /* another app's files: not ours to answer */
-  if(/\/(audio-([1-5]\/\d{3}|de\/[a-z]?\d{2})\.webm|video-de\/s\d{2}\.mp4)$/.test(url.pathname)){e.respondWith((async()=>{
+  if(/\/(audio-([1-5]\/\d{3}|de\/[a-z]?\d{2})\.webm|video-de\/s\d{2}\.mp4|video-ru\/[a-z0-9-]+\.mp4)$/.test(url.pathname)){e.respondWith((async()=>{
     const key=url.origin+url.pathname,c=await caches.open(AUDIO);let r=await c.match(key);
     if(!r&&await caches.has(LEGACY_AUDIO))r=await (await caches.open(LEGACY_AUDIO)).match(key);
     if(!r){try{const full=await fetch(key);if(full.ok){await c.put(key,full.clone());r=full}else return full}catch(x){return new Response('',{status:504})}}
