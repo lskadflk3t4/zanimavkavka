@@ -261,6 +261,12 @@ body.no-en .bld-q:not(.noplay)::after{content:"Play it and build what you hear."
   .bar .ztab{min-height:44px;padding:4px 11px 5px;font-size:13px}
   .tabpane>h2:first-child{margin-top:18px}
 }
+
+/* longer pauses between words / sentences (added option) */
+.gapbox{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.gapbox select{font:inherit;font-size:13px;color:var(--ink,inherit);background:var(--surface,#fff);border:1px solid var(--line,#ccc);border-radius:999px;padding:5px 8px;min-height:34px}
+.gapbox select.on{border-color:var(--jade,#2a7);color:var(--jade,#2a7);background:var(--jade-soft,transparent)}
+.gapbox .gl{white-space:nowrap}
 </style>
 
 <div class="wrap">
@@ -281,6 +287,7 @@ body.no-en .bld-q:not(.noplay)::after{content:"Play it and build what you hear."
         <select id="spd" aria-label="Speed"><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option></select>
       </label><button class="nbtn" id="nextDock" type="button" aria-label="Next episode">›</button></div>
       <div class="toggles">
+        <span class="gapbox" title="Adds a short silence between words and/or between sentences. The voice itself is not slowed down (that is Speed)."><span class="gl">Pauses</span><select id="gapW" aria-label="Extra pause between words"><option value="0">words: normal</option><option value="100">words +0.1 s</option><option value="200">words +0.2 s</option><option value="350">words +0.35 s</option></select><select id="gapS" aria-label="Extra pause between sentences"><option value="0">sentences: normal</option><option value="500">sentences +0.5 s</option><option value="1000">sentences +1 s</option><option value="1500">sentences +1.5 s</option></select></span>
         <button class="tg" id="t-han" type="button" aria-pressed="true"><span class="lg">Characters</span><span class="sh">汉字</span></button>
         <button class="tg" id="t-py" type="button" aria-pressed="true">Pinyin</button>
         <button class="tg" id="t-en" type="button" aria-pressed="true"><span class="lg">English</span><span class="sh">EN</span></button>
@@ -371,6 +378,72 @@ const LEVELS=[["HSK 3", "Everyday Chinese · short recordings and one slow chat"
 const P='<svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>';
 const $=id=>document.getElementById(id);
 const au=$('au');let stopAt=null,curBtn=null,part=null;
+/* ===== Longer pauses between words / sentences (added option; Speed is unchanged) =====
+   While the audio plays, it stops for a moment just before each new word (word timings)
+   and/or at the end of each transcript line, then continues. Gap pauses are invisible to
+   the rest of the page: their 'pause' event is swallowed, so buttons and highlights stay. */
+(function(){
+  const GK='zhGaps.v1';let G={w:0,s:0};try{G=Object.assign(G,JSON.parse(localStorage.getItem(GK)||'{}'))}catch(e){}
+  const off=()=>{try{return AOFF||0}catch(e){return 0}};
+  let B=[],ptr=0,gapping=false,timer=null,resuming=false,seekedInGap=false,raf=0;
+  const on=()=>G.w>0||G.s>0;
+  function build(){
+    const rows=[...document.querySelectorAll('#main section.item .ln')];
+    const lines=[];
+    for(const el of (rows.length?rows:[...document.querySelectorAll('.ln')])){
+      const pb=el.querySelector('.pb[data-s]');if(!pb)continue;
+      const s=+pb.dataset.s,e=+pb.dataset.e;if(!(e>s))continue;
+      lines.push({s,e,w:[...el.querySelectorAll('.w[data-t]')].map(x=>+x.dataset.t).filter(t=>t>s+0.05&&t<e)});
+    }
+    lines.sort((a,b)=>a.s-b.s);
+    const out=[];
+    lines.forEach((L,i)=>{
+      if(G.w>0)for(const t of L.w)out.push({t:t-0.04,k:'w'});
+      if(G.s>0){const nx=lines[i+1];let t=L.e+0.08;if(nx&&nx.s>L.s)t=Math.min(t,nx.s-0.06);if(!nx||nx.s>L.s+0.2)out.push({t,k:'s'})}
+    });
+    out.sort((a,b)=>a.t-b.t);
+    B=[];for(const b of out){const p=B[B.length-1];if(p&&b.t-p.t<0.12){if(b.k==='s')p.k='s';continue}B.push(b)}
+  }
+  function seek(){const t=au.currentTime-off();ptr=0;while(ptr<B.length&&B[ptr].t<=t+0.02)ptr++}
+  function cancel(){if(timer){clearTimeout(timer);timer=null}gapping=false}
+  function loop(){
+    cancelAnimationFrame(raf);
+    if(au.paused||!on())return;
+    const t=au.currentTime-off(),end=stopAt!==null?stopAt-off()-0.05:Infinity;
+    while(ptr<B.length&&B[ptr].t<t-0.25)ptr++;
+    if(ptr<B.length&&t>=B[ptr].t&&B[ptr].t<end){
+      const b=B[ptr++],ms=b.k==='s'?G.s:G.w;
+      if(b.k==='s'&&stopAt!==null){raf=requestAnimationFrame(loop);return} /* one line only: no pause after it */
+      gapping=true;seekedInGap=false;au.pause();
+      timer=setTimeout(()=>{timer=null;gapping=false;resuming=true;au.play().catch(()=>{resuming=false})},ms);
+      return}
+    raf=requestAnimationFrame(loop);
+  }
+  /* registered before the page's own listeners, so a gap pause can be hidden from them */
+  au.addEventListener('pause',e=>{if(gapping)e.stopImmediatePropagation();cancelAnimationFrame(raf)});
+  au.addEventListener('play',()=>{if(resuming){resuming=false}else{cancel();if(on()){build();seek()}}raf=requestAnimationFrame(loop)});
+  au.addEventListener('seeking',()=>{if(gapping)seekedInGap=true});
+  au.addEventListener('seeked',()=>{if(!gapping&&on())seek()});
+  /* a tap on Pause (or on the line being played) during a gap pauses for real */
+  document.addEventListener('click',e=>{
+    if(!gapping)return;
+    const pm=e.target.closest&&e.target.closest('#pm'),pb=e.target.closest&&e.target.closest('.pb');
+    const jumped=seekedInGap;cancel();
+    if((pm&&!jumped)||(pb&&pb===curBtn)){e.preventDefault();e.stopImmediatePropagation();au.dispatchEvent(new Event('pause'))}
+  },true);
+  function ui(){
+    const w=document.getElementById('gapW'),s=document.getElementById('gapS');if(!w||!s)return;
+    const gb=w.closest('.gapbox');if(gb&&gb.parentNode)gb.parentNode.appendChild(gb); /* keep it after the existing toggles */
+    w.value=String(G.w);s.value=String(G.s);if(w.value!==String(G.w))w.value='0';if(s.value!==String(G.s))s.value='0';
+    w.classList.toggle('on',G.w>0);s.classList.toggle('on',G.s>0);
+    const ch=()=>{G={w:+w.value,s:+s.value};try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}
+      w.classList.toggle('on',G.w>0);s.classList.toggle('on',G.s>0);
+      if(!on()){cancel();cancelAnimationFrame(raf)}else{build();seek();if(!au.paused)raf=requestAnimationFrame(loop)}};
+    w.onchange=ch;s.onchange=ch;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ui);else ui();
+})();
+
 const fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
 function playSeg(s,e,btn,pid){
   if(curBtn===btn&&!au.paused){au.pause();return}
