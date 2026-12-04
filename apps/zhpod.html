@@ -262,7 +262,7 @@ body.no-en .bld-q:not(.noplay)::after{content:"Play it and build what you hear."
   .tabpane>h2:first-child{margin-top:18px}
 }
 
-/* longer pauses between words / sentences (added option) */
+/* longer pauses between phrases / sentences (added option) */
 .gapbox{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .gapbox select{font:inherit;font-size:13px;color:var(--ink,inherit);background:var(--surface,#fff);border:1px solid var(--line,#ccc);border-radius:999px;padding:5px 8px;min-height:34px}
 .gapbox select.on{border-color:var(--jade,#2a7);color:var(--jade,#2a7);background:var(--jade-soft,transparent)}
@@ -287,7 +287,7 @@ body.no-en .bld-q:not(.noplay)::after{content:"Play it and build what you hear."
         <select id="spd" aria-label="Speed"><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option></select>
       </label><button class="nbtn" id="nextDock" type="button" aria-label="Next episode">›</button></div>
       <div class="toggles">
-        <span class="gapbox" title="Adds a short silence between words and/or between sentences. The voice itself is not slowed down (that is Speed)."><span class="gl">Pauses</span><select id="gapW" aria-label="Extra pause between words"><option value="0">words: normal</option><option value="100">words +0.1 s</option><option value="200">words +0.2 s</option><option value="350">words +0.35 s</option></select><select id="gapS" aria-label="Extra pause between sentences"><option value="0">sentences: normal</option><option value="500">sentences +0.5 s</option><option value="1000">sentences +1 s</option><option value="1500">sentences +1.5 s</option></select></span>
+        <span class="gapbox" title="Adds short, natural pauses between phrases and between sentences, only where the speaker already makes a tiny break. The voice itself is not slowed down (that is Speed)."><span class="gl">Pauses</span><select id="gapW" aria-label="Natural pauses between phrases"><option value="0">phrases: normal</option><option value="1">phrases: subtle</option><option value="2">phrases: gentle</option><option value="3">phrases: clear</option></select><select id="gapS" aria-label="Extra pause between sentences"><option value="0">sentences: normal</option><option value="500">sentences +0.5 s</option><option value="1000">sentences +1 s</option><option value="1500">sentences +1.5 s</option></select></span>
         <button class="tg" id="t-han" type="button" aria-pressed="true"><span class="lg">Characters</span><span class="sh">汉字</span></button>
         <button class="tg" id="t-py" type="button" aria-pressed="true">Pinyin</button>
         <button class="tg" id="t-en" type="button" aria-pressed="true"><span class="lg">English</span><span class="sh">EN</span></button>
@@ -378,59 +378,111 @@ const LEVELS=[["HSK 3", "Everyday Chinese · short recordings and one slow chat"
 const P='<svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>';
 const $=id=>document.getElementById(id);
 const au=$('au');let stopAt=null,curBtn=null,part=null;
-/* ===== Longer pauses between words / sentences (added option; Speed is unchanged) =====
-   While the audio plays, it stops for a moment just before each new word (word timings)
-   and/or at the end of each transcript line, then continues. Gap pauses are invisible to
-   the rest of the page: their 'pause' event is swallowed, so buttons and highlights stay. */
+/* ===== Longer, natural pauses between phrases / sentences (added option; Speed is unchanged) =====
+   Pauses are placed only where the recording already has a small dip in loudness (a natural
+   micro-pause between words, measured beforehand and stored in audio-N/dips.json), and only at
+   phrase-like places: after punctuation, and otherwise every few words, never right before a
+   particle (的 了 吗 …) or right after a word that leans on the next one (不 很 在 把 …).
+   The volume is eased out and back in around each pause, so nothing is cut off.
+   The audio is never stopped: during a pause it is muted and held almost still, then continues. */
 (function(){
-  const GK='zhGaps.v1';let G={w:0,s:0};try{G=Object.assign(G,JSON.parse(localStorage.getItem(GK)||'{}'))}catch(e){}
+  const GK='zhGaps.v2';let G={w:0,s:0};try{G=Object.assign(G,JSON.parse(localStorage.getItem(GK)||'{}'))}catch(e){}
+  const LV=[null,{min:7,w:130,p:230},{min:5,w:190,p:330},{min:4,w:260,p:450}];
+  const NOBEFORE='的了吗呢吧啊呀啦嘛么着过得地们儿哦哪喔呗',NOAFTER='不没很太最也都就才还又再更把被让给跟和与对从在向往离比是个这那一几有要会能想该别的部本张只条位件种次些点半第每各该';
   const off=()=>{try{return AOFF||0}catch(e){return 0}};
-  let B=[],ptr=0,gapping=false,timer=null,resuming=false,seekedInGap=false,raf=0;
+  const DIPS={};let dipsFor=null;
+  function dipList(){
+    const src=au.currentSrc||au.src;if(!src)return null;
+    let u;try{u=new URL(src,location.href)}catch(e){return null}
+    const file=u.pathname.split('/').pop(),dir=new URL('dips.json',u).href;
+    if(!(dir in DIPS)){DIPS[dir]=null;fetch(dir).then(r=>r.ok?r.json():{}).then(j=>{DIPS[dir]=j;if(!au.paused&&on()){build();seek()}}).catch(()=>{DIPS[dir]={}})}
+    const J=DIPS[dir];if(!J||!J[file])return null;
+    if(dipsFor&&dipsFor.k===dir+file)return dipsFor.v;
+    const a=J[file].split(',').map(Number),v=[];let t=0;for(let i=0;i+1<a.length;i+=2){t+=a[i];v.push([t/100,a[i+1]])}
+    dipsFor={k:dir+file,v};return v;
+  }
+  function bestDip(D,a,b,minC){ /* deepest dip inside [a,b] (file time), closest to b on ties */
+    if(!D)return null;let lo=0,hi=D.length;while(lo<hi){const m=(lo+hi)>>1;if(D[m][0]<a)lo=m+1;else hi=m}
+    let best=null;for(let i=lo;i<D.length&&D[i][0]<=b;i++){const d=D[i];if(d[1]>=minC&&(!best||d[1]>=best[1]))best=d}
+    return best;
+  }
+  let B=[],ptr=0,gap=null,raf=0,fadeT=null;
   const on=()=>G.w>0||G.s>0;
+  function tokens(el){
+    const h=el.querySelector('.han');if(!h)return[];const out=[];
+    h.childNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains('spk'))return;
+      const tx=n.textContent||'';if(n.nodeType===1&&n.classList.contains('w')&&n.dataset.t)out.push({x:tx,t:+n.dataset.t});else if(tx.trim())out.push({x:tx,t:null})});
+    return out;
+  }
   function build(){
-    const rows=[...document.querySelectorAll('#main section.item .ln')];
-    const lines=[];
+    B=[];const O=off(),D=dipList(),lv=LV[G.w];
+    const rows=[...document.querySelectorAll('#main section.item .ln')],lines=[];
     for(const el of (rows.length?rows:[...document.querySelectorAll('.ln')])){
-      const pb=el.querySelector('.pb[data-s]');if(!pb)continue;
-      const s=+pb.dataset.s,e=+pb.dataset.e;if(!(e>s))continue;
-      lines.push({s,e,w:[...el.querySelectorAll('.w[data-t]')].map(x=>+x.dataset.t).filter(t=>t>s+0.05&&t<e)});
+      const pb=el.querySelector('.pb[data-s]');if(!pb)continue;const s=+pb.dataset.s,e=+pb.dataset.e;if(!(e>s))continue;
+      lines.push({s,e,el});
     }
     lines.sort((a,b)=>a.s-b.s);
-    const out=[];
     lines.forEach((L,i)=>{
-      if(G.w>0)for(const t of L.w)out.push({t:t-0.04,k:'w'});
-      if(G.s>0){const nx=lines[i+1];let t=L.e+0.08;if(nx&&nx.s>L.s)t=Math.min(t,nx.s-0.06);if(!nx||nx.s>L.s+0.2)out.push({t,k:'s'})}
+      /* phrase pauses inside the line: only with measured dips, so no word is ever cut */
+      if(lv&&D){
+        const T=tokens(L.el);let since=0,punct=false,prev=null;
+        for(const k of T){
+          if(k.t==null){if(/[，、；：,;:…—]/.test(k.x))punct=true;continue}
+          if(prev&&k.t>L.s+0.25&&k.t<L.e-0.2){
+            const ok=punct||(since>=lv.min&&k.x.length>=2&&!NOBEFORE.includes(k.x[0])&&!NOAFTER.includes(prev.x[prev.x.length-1])); /* single characters usually lean on their neighbour */
+            if(ok){const d=punct?bestDip(D,O+k.t-0.45,O+k.t+0.03,3):bestDip(D,O+k.t-0.22,O+k.t+0.03,5);if(d){B.push({t:d[0]-O,k:punct?'p':'w'});since=0}}
+          }
+          since+=(k.x.match(/[㐀-鿿]/g)||[]).length;punct=false;prev=k;
+        }
+      }
+      /* sentence pause after the line, in the silence before the next one */
+      if(G.s>0){const nx=lines[i+1];if(nx&&nx.s>L.s+0.2){
+        const d=bestDip(D,O+L.e-0.12,O+Math.max(L.e+0.05,nx.s+0.02),3);
+        let t=d?d[0]-O:(nx.s-L.e>=0.15?(L.e+nx.s)/2:null);
+        if(t!=null){t=Math.min(Math.max(t,L.e-0.12),nx.s);B.push({t,k:'s'})}}}
     });
-    out.sort((a,b)=>a.t-b.t);
-    B=[];for(const b of out){const p=B[B.length-1];if(p&&b.t-p.t<0.12){if(b.k==='s')p.k='s';continue}B.push(b)}
+    B.sort((a,b)=>a.t-b.t);
+    const C=[];for(const b of B){const p=C[C.length-1];if(p&&b.t-p.t<0.35){if(b.k==='s')C[C.length-1]=b;continue}C.push(b)}B=C;
   }
   function seek(){const t=au.currentTime-off();ptr=0;while(ptr<B.length&&B[ptr].t<=t+0.02)ptr++}
-  function cancel(){if(timer){clearTimeout(timer);timer=null}gapping=false}
+  /* A pause = the voice is faded out in a natural dip and held there (the media element keeps
+     "playing" at the lowest rate, muted), then faded back in. The audio is never stopped and
+     restarted, so nothing else on the page notices and playback always continues. */
+  function setRate(r){try{au.playbackRate=r}catch(e){}}
+  function endGap(snap){
+    if(!gap)return;const g=gap;gap=null;clearTimeout(g.timer);
+    if(snap&&!au.paused&&Math.abs(au.currentTime-g.at)>0.04){try{au.currentTime=g.at}catch(e){}}
+    setRate(g.rate);clearInterval(fadeT);
+    if(au.paused){au.volume=g.vol;return}
+    let k=0;au.volume=0;fadeT=setInterval(()=>{k++;au.volume=Math.min(g.vol,g.vol*(k/7)*(k/7));if(k>=7)clearInterval(fadeT)},11);
+  }
+  function startGap(ms){
+    clearInterval(fadeT);
+    gap={at:au.currentTime,rate:au.playbackRate,vol:au.volume>0.02?au.volume:1,timer:0};
+    au.volume=0;setRate(0.0625);
+    if(Math.abs(au.playbackRate-0.0625)>0.001){endGap(false);return} /* browser cannot hold: skip this pause rather than cut a word */
+    gap.timer=setTimeout(()=>endGap(true),ms);
+  }
   function loop(){
     cancelAnimationFrame(raf);
     if(au.paused||!on())return;
-    const t=au.currentTime-off(),end=stopAt!==null?stopAt-off()-0.05:Infinity;
-    while(ptr<B.length&&B[ptr].t<t-0.25)ptr++;
-    if(ptr<B.length&&t>=B[ptr].t&&B[ptr].t<end){
-      const b=B[ptr++],ms=b.k==='s'?G.s:G.w;
-      if(b.k==='s'&&stopAt!==null){raf=requestAnimationFrame(loop);return} /* one line only: no pause after it */
-      gapping=true;seekedInGap=false;au.pause();
-      timer=setTimeout(()=>{timer=null;gapping=false;resuming=true;au.play().catch(()=>{resuming=false})},ms);
-      return}
+    if(!gap){
+      const t=au.currentTime-off(),end=stopAt!==null?stopAt-off()-0.05:Infinity;
+      while(ptr<B.length&&B[ptr].t<t-0.25)ptr++;
+      if(ptr<B.length&&t>=B[ptr].t-0.008&&B[ptr].t<end){
+        const b=B[ptr++],lv=LV[G.w];
+        const ms=b.k==='s'?(stopAt!==null?0:G.s):(lv?(b.k==='p'?lv.p:lv.w):0);
+        if(ms>0)startGap(ms);
+      }
+    }
     raf=requestAnimationFrame(loop);
   }
-  /* registered before the page's own listeners, so a gap pause can be hidden from them */
-  au.addEventListener('pause',e=>{if(gapping)e.stopImmediatePropagation();cancelAnimationFrame(raf)});
-  au.addEventListener('play',()=>{if(resuming){resuming=false}else{cancel();if(on()){build();seek()}}raf=requestAnimationFrame(loop)});
-  au.addEventListener('seeking',()=>{if(gapping)seekedInGap=true});
-  au.addEventListener('seeked',()=>{if(!gapping&&on())seek()});
-  /* a tap on Pause (or on the line being played) during a gap pauses for real */
-  document.addEventListener('click',e=>{
-    if(!gapping)return;
-    const pm=e.target.closest&&e.target.closest('#pm'),pb=e.target.closest&&e.target.closest('.pb');
-    const jumped=seekedInGap;cancel();
-    if((pm&&!jumped)||(pb&&pb===curBtn)){e.preventDefault();e.stopImmediatePropagation();au.dispatchEvent(new Event('pause'))}
-  },true);
+  au.addEventListener('pause',()=>{endGap(false);cancelAnimationFrame(raf)});
+  au.addEventListener('play',()=>{endGap(false);if(on()){build();seek()}raf=requestAnimationFrame(loop)});
+  au.addEventListener('seeking',()=>{if(gap&&Math.abs(au.currentTime-gap.at)>0.02)endGap(false)});
+  au.addEventListener('seeked',()=>{if(!gap&&on())seek()});
+  au.addEventListener('ratechange',()=>{if(gap&&au.playbackRate!==0.0625){gap.rate=au.playbackRate;endGap(false)}}); /* Speed changed during a pause */
+  au.addEventListener('loadedmetadata',()=>{dipsFor=null});
   function ui(){
     const w=document.getElementById('gapW'),s=document.getElementById('gapS');if(!w||!s)return;
     const gb=w.closest('.gapbox');if(gb&&gb.parentNode)gb.parentNode.appendChild(gb); /* keep it after the existing toggles */
@@ -438,10 +490,12 @@ const au=$('au');let stopAt=null,curBtn=null,part=null;
     w.classList.toggle('on',G.w>0);s.classList.toggle('on',G.s>0);
     const ch=()=>{G={w:+w.value,s:+s.value};try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}
       w.classList.toggle('on',G.w>0);s.classList.toggle('on',G.s>0);
-      if(!on()){cancel();cancelAnimationFrame(raf)}else{build();seek();if(!au.paused)raf=requestAnimationFrame(loop)}};
+      if(!on()){endGap(false);cancelAnimationFrame(raf)}else{build();seek();if(!au.paused)raf=requestAnimationFrame(loop)}};
     w.onchange=ch;s.onchange=ch;
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ui);else ui();
+  try{localStorage.removeItem('zhGaps.v1')}catch(e){}
+  window.__zhGapPoints=()=>B; /* for checking where the pauses fall */
 })();
 
 const fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
