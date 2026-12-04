@@ -12,7 +12,7 @@
 'use strict';
 if(window.__phr)return;
 const APP=String(window.PHR_APP||window.__dpFID||'');
-const ZHAPPS={zhl:'听力',zhl2:'听力 2',zhmy:'电话',zhpod:'播客',zhfog:'雾中信'};
+const ZHAPPS={zhl:'听力',zhl2:'听力 2',zhmy:'电话',zhpod:'播客',zhfog:'雾中信',zhalien:'外星人'};
 const LANG=ZHAPPS[APP]?'zh':APP==='dehoer'?'de':APP==='rul'?'ru':null;
 if(!LANG)return;
 const UI=LANG==='zh'?'en':LANG==='de'?'de':'fr';
@@ -182,7 +182,7 @@ async function corpus(){
   if(CORPUS)return CORPUS;
   const out=[];
   if(LANG==='zh'){
-    const SRC=[['zhl','listening-data.json',id=>'audio-'+(+id<=68?1:2)+'/'+id+'.webm'],['zhl2','listening2-data.json',id=>'audio-'+(+id<=87?3:4)+'/'+id+'.webm'],['zhmy','story-data.json',id=>'audio-5/'+id+'.webm'],['zhpod','podcast-data.json',id=>'audio-6/'+id+'.webm'],['zhfog','fog-data.json',id=>'audio-7/'+id+'.webm']];
+    const SRC=[['zhl','listening-data.json',id=>'audio-'+(+id<=68?1:2)+'/'+id+'.webm'],['zhl2','listening2-data.json',id=>'audio-'+(+id<=87?3:4)+'/'+id+'.webm'],['zhmy','story-data.json',id=>'audio-5/'+id+'.webm'],['zhpod','podcast-data.json',id=>'audio-6/'+id+'.webm'],['zhfog','fog-data.json',id=>'audio-7/'+id+'.webm'],['zhalien','alien-data.json',id=>'audio-8/'+id+'.webm']];
     for(const [app,file,au] of SRC){try{const d=await (await fetch(file)).json();const P=d.p||{};
       for(const pid of Object.keys(P).sort()){const p=P[pid];(p.blocks||[]).forEach(b=>(b.lines||[]).forEach(l=>{if(l&&l[0]!=null&&l[2])out.push({app,pid,pt:p.zh,sub:p.title,t:l[2],py:l[3]||'',tr:l[4]||'',clip:{u:au(pid),s:l[0],e:l[1]},
         tw:(d.t&&d.t[pid]&&d.t[pid][l[0]+'|'+l[1]+'|'+l[2]])||null})}))}}catch(e){}}
