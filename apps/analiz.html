@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Анализ фильма и книги</title>
+<style>
+:root{
+  --bg:#F3F4F1;--surface:#FFFFFF;--ink:#1D2320;--muted:#5E6A64;--line:#D9DFDB;
+  --jade:#2B6F8F;--jade-soft:#E2EEF4;--seal:#B5442F;--seal-soft:#F7E5E0;--gold:#9A6A12;--gold-soft:#F6ECD6;--ok:#2B7A5E;--ok-soft:#E1EFE9;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121615;--surface:#1A201E;--ink:#E3EBE7;--muted:#93A39C;--line:#2C3633;
+  --jade:#7CC0E0;--jade-soft:#1C2C34;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121615;--surface:#1A201E;--ink:#E3EBE7;--muted:#93A39C;--line:#2C3633;
+  --jade:#7CC0E0;--jade-soft:#1C2C34;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input,textarea,select{font:inherit;color:inherit}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 90px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+.lede{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.chip small{color:var(--muted);font-weight:400}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prog .pbar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.q{font-family:var(--f-read);font-size:17px;line-height:1.45}
+.q code,.opt code{font-family:var(--f-read);font-size:15.5px;display:block;margin-top:8px;padding:8px 10px;border-left:3px solid var(--line);background:color-mix(in srgb,var(--line) 25%,transparent)}
+.sc{font-variant:small-caps;text-transform:lowercase;letter-spacing:.02em}
+.sub{font-size:12.5px;color:var(--muted)}
+.list-opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;font-family:var(--f-read);font-size:15.5px;line-height:1.4}
+.opt .k{flex:none;font:600 12px/22px var(--f-ui);width:22px;height:22px;border-radius:6px;border:1px solid var(--line);text-align:center;color:var(--muted)}
+.opt:hover{border-color:var(--jade)}
+.opt.sel{border-color:var(--jade);background:var(--jade-soft)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--seal);background:var(--seal-soft)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.fb.good{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.fb.info{background:var(--gold-soft);border:1px solid var(--gold)}
+.fb b.v{display:block;margin-bottom:2px}
+.sent{font-family:var(--f-read);font-size:18px;line-height:2.3;word-spacing:0}
+.sent .w{white-space:nowrap}
+.gap{display:inline-block;min-width:18px;height:26px;margin:0 2px;vertical-align:middle;border-radius:6px;border:1px dashed var(--line);cursor:pointer;background:none;padding:0 3px;font:700 20px/22px var(--f-read);color:var(--jade)}
+.gap:hover{border-color:var(--line)}
+.gap.on{border-color:var(--jade);background:var(--jade-soft)}
+.gap.miss{border-color:var(--seal);background:var(--seal-soft);color:var(--seal)}
+.gap.wrong{border-color:var(--seal);background:var(--seal-soft);color:var(--seal);text-decoration:line-through}
+.gap.okc{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.gap.opt2{border-color:var(--gold);color:var(--gold)}
+.pool,.built{display:flex;flex-wrap:wrap;gap:6px;min-height:44px}
+.built{border:1px dashed var(--line);border-radius:12px;padding:8px}
+.tile{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;cursor:pointer;font-family:var(--f-read);font-size:14.5px;text-align:left}
+.tile.used{opacity:.3;pointer-events:none}
+.tile.good{border-color:var(--ok);background:var(--ok-soft)}.tile.bad{border-color:var(--seal);background:var(--seal-soft)}
+.flip{min-height:170px;justify-content:center;text-align:center}
+.flip .front{font-family:var(--f-read);font-size:19px}
+.flip .back{font-family:var(--f-read);font-size:21px;color:var(--jade)}
+.flip .note{font-size:13px;color:var(--muted)}
+input.txt,textarea.txt{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-family:var(--f-read);font-size:16px}
+textarea.txt{min-height:160px;resize:vertical;line-height:1.55}
+.ph{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph .t{font-family:var(--f-read);font-size:15.5px}
+.ph .a{font-family:var(--f-read);font-size:14.5px;color:var(--muted)}
+.ph .n{font-size:12.5px;color:var(--gold)}
+.ph b{color:var(--jade)}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin:22px 0 6px;font-weight:700}
+.sets{display:grid;gap:8px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;cursor:pointer;width:100%}
+.set:hover{border-color:var(--jade)}
+.set .t{font-weight:600;line-height:1.3}.set .t small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.set .sc2{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ana{display:grid;gap:6px;font-size:13.5px}
+.ana .m{display:flex;gap:8px;flex-wrap:wrap}
+.ana .m span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface)}
+.ana .m span.w{border-color:var(--gold);background:var(--gold-soft)}
+.ana .m span.e{border-color:var(--seal);background:var(--seal-soft)}
+.ana .m span.g{border-color:var(--ok);background:var(--ok-soft)}
+.hl{background:var(--seal-soft);border-radius:4px;padding:0 2px}
+.check label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px;cursor:pointer}
+.check input{margin-top:4px;width:17px;height:17px;accent-color:var(--jade)}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:var(--f-read);font-size:14.5px}
+.kw button.sel{border-color:var(--jade);background:var(--jade-soft);color:var(--jade)}
+.kw button.good{border-color:var(--ok);background:var(--ok-soft)}.kw button.bad{border-color:var(--seal);background:var(--seal-soft)}.kw button.missd{border-color:var(--gold);border-style:dashed}
+.sum{font-size:28px;font-family:var(--f-read);color:var(--jade)}
+.sugg .s{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-family:var(--f-read);font-size:14.5px}
+.sugg .s.used{border-color:var(--ok);background:var(--ok-soft)}
+.sugg{display:grid;gap:6px}
+.field{display:grid;gap:4px;margin-bottom:10px}.field label{font-weight:600;font-size:13.5px}
+.field textarea{min-height:80px}
+@media (max-width:640px){.wrap{padding-bottom:110px}.stat{min-width:54px}.q{font-size:16px}.sent{font-size:17px}}
+
+.py{font-family:var(--f-ui);font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.ph .phh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.ph .tags{flex:none;display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted)}
+.spk{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:34px;min-height:32px;cursor:pointer;font-size:13px}
+.ph .a{font-size:14px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--jade);margin:0 2px}
+.ans{font-family:var(--f-read);font-size:16.5px;margin-top:4px}.ans b{color:var(--jade)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}.opt.bad{border-color:var(--seal);background:var(--seal-soft)}
+.q.basic{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--seal) 55%,transparent)}
+.wpart{margin:4px 0 18px}.wph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wph h2{margin:14px 0 6px}.wc{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wc.ok{color:var(--ok);font-weight:700}.wc.over{color:var(--gold);font-weight:700}
+.wpart textarea{min-height:120px}
+.ois{margin-top:4px}.ois label{font-size:13px;padding:2px 0;color:var(--muted)}
+details.sg{margin-top:6px}details.sg summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--jade);padding:6px 0}
+.sugg{max-height:320px;overflow:auto;padding-right:2px}
+.sugg .s{font-size:14.5px}.sugg .s small{display:block}
+.btn.sm{min-height:34px;padding:4px 12px;flex:none}
+.btn.warn{border-color:var(--seal);color:var(--seal)}
+.wchk{margin-top:10px}.kbh{font-size:12px;color:var(--muted);margin:18px 0 0}
+@media (hover:none){.kbh{display:none}}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow" id="eyebrow"></div><h1 id="h1"></h1><p class="lede" id="lede"></p></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span id="lDue"></span></div><div class="stat"><b id="sKnown">0</b><span id="lKnown"></span></div><div class="stat"><b id="sMiss">0</b><span id="lMiss"></span></div></div>
+</header>
+<nav class="seg" role="tablist" id="tabs"></nav>
+<main id="app"></main>
+<p class="kbh" id="kb"></p>
+</div>
+<script>
+/* ===== Анализ фильма и книги · Film & book analysis — one page, four instances (ruan · dean · fran · zhan) ===== */
+const UIS={"ru": {"lang": "ru", "title": "Русский · Анализ фильма и книги", "eyebrow": "Русский · письмо · анализ", "h1": "Анализ фильма и книги", "lede": "Фразы, конструкции и мастерская для эссе на ~450 слов: вступление, сюжет и персонажи, средства, темы и оценка, заключение.", "due": "К повтору", "known": "Выучено", "miss": "Ошибки", "tBank": "Фразы", "tUpg": "Усилить", "tPart": "Где в эссе?", "tTerm": "Кино ↔ книга", "tWs": "Мастерская", "mode": "Режим", "mList": "Список", "mCards": "Карточки", "mPick": "Выбор", "mGap": "Пропуск", "part": "Часть", "medium": "Для", "all": "Всё", "film": "Фильм", "book": "Книга", "both": "Оба", "from": "Подсказка", "mistakes": "Ошибки", "search": "Поиск на всех языках…", "anki": "Экспорт в Anki", "show": "Показать", "again": "Ещё раз", "good": "Знаю", "cardsDone": "На сегодня всё. Возвращайтесь завтра.", "cardsNone": "В этой подборке нет карточек.", "pickQ": "Как это сказать по-русски?", "gapQ": "Вставьте пропущенное слово", "type": "Печатать", "choose": "Выбирать", "check": "Проверить", "next": "Дальше", "idk": "Не знаю", "right": "Верно!", "wrong": "Неверно.", "answer": "Ответ:", "score": "Результат", "again2": "Новый раунд", "upgQ": "Соберите сильную версию фразы", "upgBasic": "Простая версия", "upgBuild": "Собрать", "upgWrite": "Написать самому", "upgYours": "Ваша версия…", "upgModel": "Образец", "upgWhy": "Почему так лучше", "upgSelf": "Оцените себя", "upgOk": "Получилось", "upgNo": "Не совсем", "reset": "Сбросить", "partQ": "В какую часть эссе лучше всего подходит эта фраза?", "parts": ["Вступление", "Сюжет и персонажи", "Средства: кадр, игра, язык", "Темы и оценка", "Заключение"], "termQf": "Вы пишете о книге. Чем заменить этот кинотермин?", "termQb": "Вы пишете о фильме. Какой термин соответствует этому литературному?", "termDir": "Направление", "termF2B": "Кино → книга", "termB2F": "Книга → кино", "wsLede": "Напишите эссе по частям. Цель — около 450 слов. Нажмите на фразу, чтобы вставить её в текст; использованные отмечаются.", "wsTitle": "Название фильма / книги, автор", "wsWords": "слов", "wsTotal": "Всего", "wsSugg": "Фразы для этой части", "wsMore": "ещё", "wsChecks": "Проверка", "wsWeak": "Простые слова — замените более точными", "wsMedium": "Термины не из той области", "wsLinks": "Связки", "wsUsed": "Фразы из банка", "wsOis": "В каждом аналитическом абзаце: приём → смысл → значение", "wsO": "Наблюдение: что делает автор / режиссёр? (Автор использует…)", "wsI": "Интерпретация: что это значит? (Это символизирует…)", "wsS": "Значимость: почему это важно? (Тем самым…)", "wsCopy": "Копировать", "wsDl": "Скачать .txt", "wsClear": "Очистить", "wsCopied": "Скопировано", "wsSure": "Удалить этот черновик?", "wsNone": "ничего не найдено", "unit": "слов", "basic": "Простая версия", "keys": "Клавиши: 1–9 выбор · Enter проверить/дальше · Пробел перевернуть карточку · [ ] переключить раздел"}, "de": {"lang": "de", "title": "Deutsch · Film- und Literaturanalyse", "eyebrow": "Deutsch · Schreiben · Analyse", "h1": "Film- und Literaturanalyse", "lede": "Formulierungen, Konstruktionen und eine Schreibwerkstatt für eine Analyse von ca. 450 Wörtern: Einleitung, Handlung und Figuren, Gestaltungsmittel, Themen und Bewertung, Schluss.", "due": "Fällig", "known": "Gelernt", "miss": "Fehler", "tBank": "Formulierungen", "tUpg": "Aufwerten", "tPart": "Wo im Text?", "tTerm": "Film ↔ Buch", "tWs": "Werkstatt", "mode": "Modus", "mList": "Liste", "mCards": "Karten", "mPick": "Auswahl", "mGap": "Lücke", "part": "Teil", "medium": "Für", "all": "Alle", "film": "Film", "book": "Buch", "both": "Beide", "from": "Hinweis", "mistakes": "Fehler", "search": "In allen Sprachen suchen…", "anki": "Anki-Export", "show": "Zeigen", "again": "Nochmal", "good": "Gewusst", "cardsDone": "Für heute fertig. Morgen geht es weiter.", "cardsNone": "Keine Karten in dieser Auswahl.", "pickQ": "Wie sagt man das auf Deutsch?", "gapQ": "Ergänze das fehlende Wort", "type": "Tippen", "choose": "Wählen", "check": "Prüfen", "next": "Weiter", "idk": "Weiß nicht", "right": "Richtig!", "wrong": "Falsch.", "answer": "Lösung:", "score": "Ergebnis", "again2": "Neue Runde", "upgQ": "Baue die anspruchsvolle Version des Satzes", "upgBasic": "Einfache Version", "upgBuild": "Bausteine", "upgWrite": "Selbst schreiben", "upgYours": "Deine Version…", "upgModel": "Musterlösung", "upgWhy": "Warum das besser ist", "upgSelf": "Selbsteinschätzung", "upgOk": "Gelungen", "upgNo": "Noch nicht", "reset": "Zurücksetzen", "partQ": "In welchen Teil der Analyse passt diese Formulierung am besten?", "parts": ["Einleitung", "Handlung und Figuren", "Gestaltungsmittel: Bild, Spiel, Sprache", "Themen und Bewertung", "Schluss"], "termQf": "Du schreibst über ein Buch. Wodurch ersetzt du diesen Filmbegriff?", "termQb": "Du schreibst über einen Film. Welcher Begriff entspricht diesem literarischen?", "termDir": "Richtung", "termF2B": "Film → Buch", "termB2F": "Buch → Film", "wsLede": "Schreibe die Analyse Teil für Teil. Ziel: etwa 450 Wörter. Tippe auf eine Formulierung, um sie einzufügen; verwendete werden abgehakt.", "wsTitle": "Titel des Films / Buches, Autor", "wsWords": "Wörter", "wsTotal": "Gesamt", "wsSugg": "Formulierungen für diesen Teil", "wsMore": "mehr", "wsChecks": "Prüfung", "wsWeak": "Einfache Wörter – durch präzisere ersetzen", "wsMedium": "Begriffe aus dem falschen Medium", "wsLinks": "Konnektoren", "wsUsed": "Formulierungen aus der Bank", "wsOis": "In jedem analytischen Absatz: Mittel → Deutung → Bedeutung", "wsO": "Beobachtung: Was macht der Autor / Regisseur? (Der Autor verwendet …)", "wsI": "Deutung: Was bedeutet das? (Dies symbolisiert …)", "wsS": "Bedeutung: Warum ist das wichtig? (Damit unterstreicht …)", "wsCopy": "Kopieren", "wsDl": ".txt herunterladen", "wsClear": "Leeren", "wsCopied": "Kopiert", "wsSure": "Diesen Entwurf löschen?", "wsNone": "nichts gefunden", "unit": "Wörter", "basic": "Einfache Version", "keys": "Tasten: 1–9 wählen · Enter prüfen/weiter · Leertaste Karte umdrehen · [ ] Abschnitt wechseln"}, "fr": {"lang": "fr", "title": "Français · Analyse de film et de livre", "eyebrow": "Français · écrit · analyse", "h1": "Analyse de film et de livre", "lede": "Formules, constructions et un atelier pour une analyse d'environ 450 mots : introduction, intrigue et personnages, procédés, thèmes et évaluation, conclusion.", "due": "À revoir", "known": "Acquis", "miss": "Erreurs", "tBank": "Formules", "tUpg": "Enrichir", "tPart": "Où dans l'analyse ?", "tTerm": "Film ↔ livre", "tWs": "Atelier", "mode": "Mode", "mList": "Liste", "mCards": "Cartes", "mPick": "Choix", "mGap": "Trou", "part": "Partie", "medium": "Pour", "all": "Tout", "film": "Film", "book": "Livre", "both": "Les deux", "from": "Indice", "mistakes": "Erreurs", "search": "Chercher dans toutes les langues…", "anki": "Export Anki", "show": "Afficher", "again": "À revoir", "good": "Je sais", "cardsDone": "C'est tout pour aujourd'hui. À demain !", "cardsNone": "Aucune carte dans cette sélection.", "pickQ": "Comment le dire en français ?", "gapQ": "Complétez le mot manquant", "type": "Taper", "choose": "Choisir", "check": "Vérifier", "next": "Suivant", "idk": "Je ne sais pas", "right": "Exact !", "wrong": "Faux.", "answer": "Réponse :", "score": "Résultat", "again2": "Nouvelle série", "upgQ": "Reconstituez la version soutenue de la phrase", "upgBasic": "Version simple", "upgBuild": "Étiquettes", "upgWrite": "Écrire moi-même", "upgYours": "Votre version…", "upgModel": "Modèle", "upgWhy": "Pourquoi c'est mieux", "upgSelf": "Auto-évaluation", "upgOk": "Réussi", "upgNo": "Pas encore", "reset": "Recommencer", "partQ": "Dans quelle partie de l'analyse cette formule a-t-elle le plus sa place ?", "parts": ["Introduction", "Intrigue et personnages", "Procédés : image, jeu, écriture", "Thèmes et évaluation", "Conclusion"], "termQf": "Vous écrivez sur un livre. Par quoi remplacer ce terme de cinéma ?", "termQb": "Vous écrivez sur un film. Quel terme correspond à ce terme littéraire ?", "termDir": "Sens", "termF2B": "Film → livre", "termB2F": "Livre → film", "wsLede": "Rédigez l'analyse partie par partie. Objectif : environ 450 mots. Touchez une formule pour l'insérer ; celles que vous utilisez sont cochées.", "wsTitle": "Titre du film / du livre, auteur", "wsWords": "mots", "wsTotal": "Total", "wsSugg": "Formules pour cette partie", "wsMore": "de plus", "wsChecks": "Vérification", "wsWeak": "Mots trop simples – à remplacer par des termes précis", "wsMedium": "Termes du mauvais support", "wsLinks": "Connecteurs", "wsUsed": "Formules de la banque", "wsOis": "Dans chaque paragraphe d'analyse : procédé → interprétation → portée", "wsO": "Observation : que fait l'auteur / le réalisateur ? (L'auteur recourt à …)", "wsI": "Interprétation : qu'est-ce que cela signifie ? (Cela symbolise …)", "wsS": "Portée : pourquoi est-ce important ? (Ainsi, …)", "wsCopy": "Copier", "wsDl": "Télécharger .txt", "wsClear": "Effacer", "wsCopied": "Copié", "wsSure": "Supprimer ce brouillon ?", "wsNone": "rien trouvé", "unit": "mots", "basic": "Version simple", "keys": "Touches : 1–9 choisir · Entrée vérifier/suivant · Espace retourner la carte · [ ] changer de section"}, "zh": {"lang": "zh", "title": "中文 · 影评与书评 Film & book analysis", "eyebrow": "中文 · 写作 · 分析 writing", "h1": "影评与书评 <small style=\"font-size:.55em;color:var(--muted);font-weight:400\">Film & book analysis</small>", "lede": "Phrases, constructions and a workshop for an analysis of about 800 characters (≈ 450 words): 引言, 情节与人物, 艺术手法, 主题与评价, 结论. Pinyin under every phrase.", "due": "Due", "known": "Learned", "miss": "Mistakes", "tBank": "句子 Phrases", "tUpg": "升级 Upgrade", "tPart": "放在哪儿? Which part", "tTerm": "电影 ↔ 书 Terms", "tWs": "写作 Workshop", "mode": "Mode", "mList": "List", "mCards": "Cards", "mPick": "Pick", "mGap": "Gap", "part": "Part", "medium": "For", "all": "All", "film": "Film 电影", "book": "Book 书", "both": "Both", "from": "Prompt", "mistakes": "Mistakes", "search": "Search all languages or pinyin…", "anki": "Anki export", "show": "Show", "again": "Again", "good": "Knew it", "cardsDone": "Done for today. Come back tomorrow.", "cardsNone": "No cards in this selection.", "pickQ": "How do you say this in Chinese?", "gapQ": "Fill in the missing word (characters or toneless pinyin)", "type": "Type", "choose": "Choose", "check": "Check", "next": "Next", "idk": "I don't know", "right": "对了！", "wrong": "不对。", "answer": "Answer:", "score": "Score", "again2": "New round", "upgQ": "Rebuild the advanced version of the sentence", "upgBasic": "Basic version", "upgBuild": "Blocks", "upgWrite": "Write it myself", "upgYours": "Your version…", "upgModel": "Model answer", "upgWhy": "Why it is better", "upgSelf": "Grade yourself", "upgOk": "Got it", "upgNo": "Not quite", "reset": "Reset", "partQ": "Which part of the essay does this phrase fit best?", "parts": ["引言 Introduction", "情节与人物 Plot & characters", "艺术手法 Techniques", "主题与评价 Themes & evaluation", "结论 Conclusion"], "termQf": "You are writing about a book. What replaces this film term?", "termQb": "You are writing about a film. Which term matches this literary one?", "termDir": "Direction", "termF2B": "Film → book", "termB2F": "Book → film", "wsLede": "Write the analysis part by part. Target: about 800 characters. Tap a phrase to insert it; phrases you use get ticked.", "wsTitle": "Title of the film / book, author", "wsWords": "字", "wsTotal": "Total", "wsSugg": "Phrases for this part", "wsMore": "more", "wsChecks": "Checks", "wsWeak": "Plain words — replace with more precise ones", "wsMedium": "Terms from the wrong medium", "wsLinks": "Connectors", "wsUsed": "Phrases from the bank", "wsOis": "In every analytical paragraph: technique → meaning → significance", "wsO": "Observation: what does the author / director do? (作者运用了……)", "wsI": "Interpretation: what does it mean? (这象征着……)", "wsS": "Significance: why does it matter? (由此，作者突出了……)", "wsCopy": "Copy", "wsDl": "Download .txt", "wsClear": "Clear", "wsCopied": "Copied", "wsSure": "Delete this draft?", "wsNone": "none found", "unit": "字", "basic": "Basic version", "keys": "Keys: 1–9 choose · Enter check/next · Space flip a card · [ ] change section"}},SECN={"intro": {"ru": "Вступление", "de": "Einleitung", "fr": "Introduction", "zh": "引言 Introduction"}, "plot": {"ru": "Сюжет и повествование", "de": "Handlung und Erzählung", "fr": "Intrigue et récit", "zh": "情节与叙事 Plot"}, "char": {"ru": "Персонажи", "de": "Figuren", "fr": "Personnages", "zh": "人物 Characters"}, "vis": {"ru": "Визуальный язык 🎬", "de": "Bildsprache 🎬", "fr": "Langage visuel 🎬", "zh": "视觉语言 Visuals 🎬"}, "dir": {"ru": "Режиссура, игра, звук 🎬", "de": "Regie, Schauspiel, Ton 🎬", "fr": "Mise en scène, jeu, son 🎬", "zh": "导演·表演·音乐 🎬"}, "style": {"ru": "Язык и стиль автора 📖", "de": "Sprache und Stil 📖", "fr": "Langue et style 📖", "zh": "语言与风格 Style 📖"}, "theme": {"ru": "Темы и символика", "de": "Themen und Symbolik", "fr": "Thèmes et symbolique", "zh": "主题与象征 Themes"}, "author": {"ru": "Авторский замысел 📖", "de": "Absicht des Autors 📖", "fr": "Intention de l'auteur 📖", "zh": "作者意图 Intention 📖"}, "eval": {"ru": "Критическая оценка", "de": "Kritische Bewertung", "fr": "Évaluation critique", "zh": "评价 Evaluation"}, "adj": {"ru": "Оценочные прилагательные", "de": "Wertende Adjektive", "fr": "Adjectifs évaluatifs", "zh": "评价词 Adjectives"}, "concl": {"ru": "Заключение", "de": "Schluss", "fr": "Conclusion", "zh": "结论 Conclusion"}, "link": {"ru": "Связки", "de": "Konnektoren", "fr": "Connecteurs", "zh": "关联词 Connectors"}, "constr": {"ru": "Конструкции", "de": "Konstruktionen", "fr": "Constructions", "zh": "句式 Constructions"}},CHK={"ru": {"weak": ["хорош*", "плох*", "интересн*", "классн*", "круто", "крут*", "понравил*", "очень", "супер", "грустн*", "весел*", "вещь", "штук*", "нормально"], "film": ["режиссёр*", "режиссер*", "кадр*", "зрител*", "актёр*", "актер*", "монтаж*", "саундтрек*", "операторск*", "фильм*", "кинокартин*", "сценари*", "крупн* план*"], "book": ["читател*", "страниц*", "писател*", "роман*", "повест*", "глав*", "рассказчик*"]}, "de": {"weak": ["gut", "schlecht", "interessant*", "toll*", "cool", "super", "sehr", "gefallen", "gefällt", "schön*", "traurig*", "lustig*", "Ding*", "krass"], "film": ["Regisseur*", "Einstellung*", "Zuschauer*", "Schauspieler*", "Schnitt*", "Soundtrack*", "Kamera*", "Film*", "Drehbuch*", "Nahaufnahme*"], "book": ["Leser*", "Seite*", "Schriftsteller*", "Roman*", "Kapitel*", "Erzähler*", "Novelle*"]}, "fr": {"weak": ["bien", "bon", "bonne", "mauvais*", "intéressant*", "super", "cool", "génial*", "sympa", "très", "aimé", "j'ai aimé", "triste*", "truc*", "chose*", "beaucoup"], "film": ["réalisateur*", "réalisatrice*", "plan", "plans", "spectateur*", "acteur*", "actrice*", "montage*", "bande originale", "caméra*", "film*", "scénario*", "gros plan*"], "book": ["lecteur*", "lectrice*", "page*", "écrivain*", "roman*", "chapitre*", "narrateur*", "nouvelle*"]}, "zh": {"weak": ["很好", "好看", "不好", "有意思", "有趣", "非常", "喜欢", "很棒", "不错", "很多", "东西", "真的"], "film": ["导演", "镜头", "观众", "演员", "剪辑", "配乐", "摄影", "电影", "影片", "剧本", "特写"], "book": ["读者", "页", "作家", "小说", "章节", "叙述者"]}};
+const INST={ruan:'ru',dean:'de',fran:'fr',zhan:'zh'};
+let L='ru',U=UIS.ru,D=null,S=null,LSK='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const strip=s=>String(s).replace(/[{}]/g,'');
+const gaps=s=>{const r=[];String(s).replace(/\{([^}]*)\}/g,(m,g)=>{r.push(g);return m});return r};
+const bold=s=>esc(s).replace(/\{([^}]*)\}/g,'<b>$1</b>');
+const blank=(s,cls)=>esc(s).replace(/\{([^}]*)\}/g,'<span class="blank'+(cls?' '+cls:'')+'">&nbsp;</span>');
+const norm=s=>String(s).normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/[’‘`]/g,"'").replace(/[.,!?;:«»"()…。，！？；：、]/g,' ').replace(/\s+/g,' ').trim();
+const fold=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+const DAY=864e5,today=()=>Math.floor(Date.now()/DAY);
+const LANGS=['en','ru','de','fr','zh'],LN={en:'EN',ru:'RU',de:'DE',fr:'FR',zh:'中文'};
+const TTS={ru:'ru-RU',de:'de-DE',fr:'fr-FR',zh:'zh-CN',en:'en-GB'};
+function say(t,l){try{const u=new SpeechSynthesisUtterance(strip(t).replace(/[…]+/g,', '));u.lang=TTS[l];u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+/* parts of the 450-word essay (the guide's structure) */
+const PARTOF={intro:0,plot:1,char:1,vis:2,dir:2,style:2,theme:3,author:3,eval:3,adj:3,concl:4};
+const TARGET={f:[70,100,100,110,60],l:[70,100,90,120,60]};
+const PSECS={f:[['intro'],['plot','char'],['vis','dir'],['theme','eval','adj'],['concl']],l:[['intro'],['plot','char'],['style'],['theme','author','eval','adj'],['concl']]};
+
+/* ---------- stats ---------- */
+function P(){return D.phr}
+function srsDue(){const t=today();return P().filter(p=>{const r=S.srs[p.id];return r&&r.d<=t}).length}
+function stats(){$('sDue').textContent=srsDue();$('sKnown').textContent=P().filter(p=>(S.srs[p.id]||{}).b>=3).length;$('sMiss').textContent=Object.keys(S.miss).length}
+function mark(id,ok){const r=S.res[id]||(S.res[id]={n:0,k:0});r.n++;if(ok){r.k++;delete S.miss[id]}else S.miss[id]=1;save();stats()}
+
+/* ---------- tabs ---------- */
+let KEYH=null;
+function tabs(){const T=[['bank',U.tBank],['upg',U.tUpg],['part',U.tPart],['term',U.tTerm],['ws',U.tWs]];
+  $('tabs').innerHTML=T.map(t=>'<button type="button" role="tab" data-t="'+t[0]+'">'+esc(t[1])+'</button>').join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)}}
+function go(t){S.tab=t;save();KEYH=null;[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+  const v=$('app');v.innerHTML='';({bank:viewBank,upg:viewUpg,part:viewPart,term:viewTerm,ws:viewWs})[t](v);scrollTo(0,0)}
+function chips(label,list,cur,on){const d=document.createElement('div');d.className='opts';
+  d.innerHTML='<span class="lab">'+esc(label)+'</span>'+list.map(x=>'<button type="button" class="chip" data-v="'+esc(x[0])+'" aria-pressed="'+(x[0]===cur)+'">'+x[1]+'</button>').join('');
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)on(b.dataset.v)});return d}
+function medChips(v,re){v.appendChild(chips(U.medium,[['all',esc(U.all)],['f','🎬 '+esc(U.film)],['l','📖 '+esc(U.book)]],S.o.med,x=>{S.o.med=x;save();re()}))}
+const medOk=m=>S.o.med==='all'||m==='b'||m===S.o.med;
+function secName(s){return (SECN[s]||{})[L]||s}
+function line(p,l,main){const t=p[l];if(!t)return '';
+  return '<div class="'+(main?'t':'a')+'" lang="'+(l==='zh'?'zh-CN':l)+'">'+(main?bold(t):esc(strip(t)))+(main&&l==='zh'?'<div class="py">'+esc(p.py)+'</div>':'')+'</div>'}
+function promptOf(p){const f=S.o.from;return f==='zh'?strip(p.zh)+'\n'+p.py:strip(p[f])}
+function fromChips(v,re){const ls=LANGS.filter(l=>l!==L);v.appendChild(chips(U.from,ls.map(l=>[l,LN[l]]),S.o.from,x=>{S.o.from=x;save();re()}))}
+
+/* =================== 1. phrase bank =================== */
+function bankPool(){if(S.o.sec==='miss')return P().filter(p=>S.miss[p.id]&&medOk(p.m));return P().filter(p=>(S.o.sec==='all'||p.s===S.o.sec)&&medOk(p.m))}
+function viewBank(v){const re=()=>go('bank');
+  v.appendChild(chips(U.mode,[['list',U.mList],['cards',U.mCards],['pick',U.mPick],['gap',U.mGap]].map(x=>[x[0],esc(x[1])]),S.o.bm,x=>{S.o.bm=x;save();re()}));
+  const secs=[['all',esc(U.all)]].concat(Object.keys(SECN).map(k=>[k,esc(secName(k))+' <small>'+P().filter(p=>p.s===k&&medOk(p.m)).length+'</small>']));
+  const nm=P().filter(p=>S.miss[p.id]).length;if(nm)secs.push(['miss','⚑ '+esc(U.mistakes)+' <small>'+nm+'</small>']);
+  v.appendChild(chips(U.part,secs,S.o.sec,x=>{S.o.sec=x;save();re()}));
+  medChips(v,re);
+  if(S.o.bm!=='list')fromChips(v,re);
+  if(S.o.bm==='gap')v.appendChild(chips('',[['type',esc(U.type)],['choose',esc(U.choose)]],S.o.gm,x=>{S.o.gm=x;save();re()}));
+  const box=document.createElement('div');v.appendChild(box);
+  ({list:bankList,cards:bankCards,pick:bankPick,gap:bankGap})[S.o.bm](box)}
+function bankList(box){
+  box.innerHTML='<div class="row" style="margin-bottom:6px"><input class="txt" id="q" placeholder="'+esc(U.search)+'" style="flex:1" autocomplete="off"><button class="btn" id="anki" type="button">'+esc(U.anki)+'</button></div><div id="pl"></div>';
+  const others=LANGS.filter(l=>l!==L);
+  const draw=()=>{const q=fold($('q').value||'');let h='',last='';
+    bankPool().filter(p=>!q||fold(LANGS.map(l=>strip(p[l])).join(' ')+' '+p.py).includes(q)).forEach(p=>{
+      if(p.s!==last){h+='<h2>'+esc(secName(p.s))+'</h2>';last=p.s}
+      const r=S.srs[p.id];
+      h+='<div class="ph"><div class="phh">'+line(p,L,true)+'<span class="tags">'+(p.m==='f'?'🎬':p.m==='l'?'📖':'')+(r?' <span class="sub">'+r.b+'</span>':'')+'<button class="spk" type="button" data-say="'+p.id+'" aria-label="listen">🔊</button></span></div>'+others.map(l=>line(p,l,false)).join('')+'</div>'});
+    $('pl').innerHTML=h||'<p class="sub">—</p>'};
+  $('q').addEventListener('input',draw);draw();
+  $('pl').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const p=P().find(x=>x.id===b.dataset.say);say(p[L],L)}});
+  $('anki').onclick=()=>{const rows=bankPool().map(p=>[strip(p.en)+(L!=='ru'&&S.o.from==='ru'?'<br>'+strip(p.ru):''),strip(p[L]).replace(/\{|\}/g,'')+(L==='zh'?'<br><small>'+p.py+'</small>':''),'analiz::'+L+'::'+p.s].map(x=>String(x).replace(/\t|\n/g,' ')).join('\t'));
+    const b=new Blob([rows.join('\n')],{type:'text/tab-separated-values'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='analiz-'+L+'-'+S.o.sec+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}}
+const IV=[0,1,3,7,16,35];
+function bankCards(box){
+  const t=today(),pool=bankPool();
+  const due=shuffle(pool.filter(p=>S.srs[p.id]&&S.srs[p.id].d<=t));
+  const fresh=pool.filter(p=>!S.srs[p.id]).slice(0,Math.max(0,20-due.length));
+  const q=due.concat(fresh);let i=0,shown=false;
+  function draw(){if(i>=q.length){box.innerHTML='<div class="card"><div class="sum">✓</div><p>'+esc(q.length?U.cardsDone:U.cardsNone)+'</p></div>';KEYH=null;return}
+    const p=q[i];
+    box.innerHTML='<div class="card flip" id="card"><div class="prog"><span>'+(i+1)+' / '+q.length+'</span><span class="pbar"><i style="width:'+Math.round(i/q.length*100)+'%"></i></span><span>'+esc(secName(p.s))+'</span></div>'+
+      '<div class="front">'+esc(promptOf(p)).replace(/\n/,'<div class="py">')+(S.o.from==='zh'?'</div>':'')+'</div>'+
+      (shown?'<div class="back">'+bold(p[L])+(L==='zh'?'<div class="py">'+esc(p.py)+'</div>':'')+'</div>'+(S.o.from!=='en'?'<div class="note">'+esc(p.en)+'</div>':'')+
+        '<div class="row" style="justify-content:center"><button class="btn" type="button" data-say="1">🔊</button><button class="btn" id="again" type="button">1 · '+esc(U.again)+'</button><button class="btn pri" id="good" type="button">2 · '+esc(U.good)+'</button></div>'
+      :'<div class="row" style="justify-content:center"><button class="btn pri" id="show" type="button">'+esc(U.show)+'</button></div>')+'</div>';
+    if(!shown)$('show').onclick=()=>{shown=true;draw();say(p[L],L)};
+    else{$('again').onclick=()=>rate(0);$('good').onclick=()=>rate(1);box.querySelector('[data-say]').onclick=()=>say(p[L],L)}}
+  function rate(ok){const p=q[i],r=S.srs[p.id]||{b:0};r.b=ok?Math.min(5,(r.b||0)+1):0;r.d=today()+(ok?IV[r.b]:0);S.srs[p.id]=r;if(!ok){S.miss[p.id]=1;q.push(p)}else delete S.miss[p.id];save();stats();i++;shown=false;draw()}
+  KEYH=e=>{if(e.key===' '||e.key==='Enter'){if(!shown&&i<q.length){e.preventDefault();shown=true;draw()}else if(shown&&e.key==='Enter'){e.preventDefault();rate(1)}}else if(shown&&(e.key==='1'||e.key==='2')){e.preventDefault();rate(e.key==='2'?1:0)}};
+  draw()}
+/* a round of 10 multiple-choice questions, shared by several tabs */
+function round(box,items,make,onEnd){let i=0,ok=0,done=false;const n=items.length;
+  if(!n){box.innerHTML='<div class="card"><p>'+esc(U.cardsNone)+'</p></div>';return}
+  function draw(){done=false;if(i>=n){box.innerHTML='<div class="card"><div class="sum">'+ok+' / '+n+'</div><p>'+esc(U.score)+'</p><div class="row"><button class="btn pri" id="nr" type="button">'+esc(U.again2)+'</button></div></div>';$('nr').onclick=onEnd;
+      KEYH=e=>{if(e.key==='Enter'){e.preventDefault();onEnd()}};return}
+    const q=make(items[i]);
+    box.innerHTML='<div class="card" id="card"><div class="prog"><span>'+(i+1)+' / '+n+'</span><span class="pbar"><i style="width:'+Math.round(i/n*100)+'%"></i></span><span>'+esc(q.tag||'')+'</span></div>'+
+      '<div class="sub">'+esc(q.ask)+'</div><div class="q">'+q.q+'</div>'+
+      (q.opts?'<div class="list-opts">'+q.opts.map((o,k)=>'<button type="button" class="opt" data-k="'+k+'"><span class="k">'+(k+1)+'</span><span>'+o.h+'</span></button>').join('')+'</div>'
+        :'<input class="txt" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn pri" id="chk" type="button">'+esc(U.check)+'</button><button class="btn" id="idk" type="button">'+esc(U.idk)+'</button></div>')+
+      '<div id="fb"></div></div>';
+    const fin=(good,extra)=>{done=true;if(good)ok++;q.mark&&q.mark(good);
+      $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+esc(good?U.right:U.wrong)+'</b>'+q.after+(extra||'')+'</div><div class="row" style="margin-top:10px"><button class="btn pri" id="nx" type="button">'+esc(U.next)+' →</button></div>';
+      $('nx').onclick=()=>{i++;draw()};$('nx').focus({preventScroll:true})};
+    if(q.opts){box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const k=+b.dataset.k,good=!!q.opts[k].ok;
+        box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('good');else if(j===k)x.classList.add('bad')});fin(good)})}
+    else{const a=$('ans');a.focus({preventScroll:true});
+      const chk=()=>{if(done)return;const g=q.test(a.value);a.disabled=true;fin(g,g?'':'<div>'+esc(U.answer)+' <b>'+esc(q.sol)+'</b></div>')};
+      $('chk').onclick=chk;$('idk').onclick=()=>{if(done)return;a.disabled=true;fin(false,'<div>'+esc(U.answer)+' <b>'+esc(q.sol)+'</b></div>')};
+      a.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();chk()}})}}
+  KEYH=e=>{if(e.target&&e.target.id==='ans')return;if(e.key==='Enter'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}return}
+    const d=+e.key;if(d&&!done){const b=box.querySelectorAll('.opt')[d-1];if(b){e.preventDefault();b.click()}}};
+  draw()}
+function pickN(pool,n){const due=pool.filter(p=>S.miss[p.id]);return shuffle(due).concat(shuffle(pool.filter(p=>!S.miss[p.id]))).slice(0,n)}
+function distract(p,key,n){const same=shuffle(P().filter(x=>x.id!==p.id&&x.s===p.s&&key(x)!==key(p)));const rest=shuffle(P().filter(x=>x.id!==p.id&&x.s!==p.s&&key(x)!==key(p)));
+  const out=[],seen={};seen[key(p)]=1;same.concat(rest).some(x=>{const k=key(x);if(!seen[k]){seen[k]=1;out.push(x)}return out.length>=n});return out}
+function after(p){return '<div class="ans">'+bold(p[L])+(L==='zh'?'<div class="py">'+esc(p.py)+'</div>':'')+'</div>'+(S.o.from!=='en'?'<div class="sub">'+esc(p.en)+'</div>':'')}
+function promptH(p){const f=S.o.from;return '<span lang="'+f+'">'+esc(strip(p[f]))+'</span>'+(f==='zh'?'<div class="py">'+esc(p.py)+'</div>':'')}
+function bankPick(box){const items=pickN(bankPool(),10);
+  round(box,items,p=>{const ds=distract(p,x=>strip(x[L]),3);
+    const opts=shuffle([{h:esc(strip(p[L])),ok:1}].concat(ds.map(x=>({h:esc(strip(x[L]))}))));
+    return {tag:secName(p.s),ask:U.pickQ,q:promptH(p),opts,after:after(p),mark:g=>mark(p.id,g)}},()=>go('bank'))}
+function gapAns(p){return gaps(p[L]).join(' ')}
+function bankGap(box){const items=pickN(bankPool(),10);
+  round(box,items,p=>{const sol=gapAns(p);
+    const q=blank(p[L])+(L==='zh'?'':'')+'<div class="sub" style="margin-top:6px">'+esc(strip(p[S.o.from]))+'</div>';
+    const base={tag:secName(p.s),ask:U.gapQ,q,after:after(p),mark:g=>mark(p.id,g),sol:sol+(L==='zh'&&p.gp?' ('+p.gp+')':'')};
+    if(S.o.gm==='choose'){const ds=distract(p,x=>gapAns(x),3);base.opts=shuffle([{h:esc(sol),ok:1}].concat(ds.map(x=>({h:esc(gapAns(x))}))));return base}
+    base.test=v=>{const a=fold(v);if(!a)return false;if(a===fold(sol)||a.replace(/ /g,'')===fold(sol).replace(/ /g,''))return true;
+      if(L==='zh'&&p.gp&&a.replace(/[^a-z]/g,'')===p.gp.replace(/[^a-z]/g,''))return true;return false};
+    return base},()=>go('bank'))}
+
+/* =================== 2. upgrade a basic sentence =================== */
+function viewUpg(v){const re=()=>go('upg');medChips(v,re);
+  v.appendChild(chips('',[['build',esc(U.upgBuild)],['write',esc(U.upgWrite)]],S.o.um,x=>{S.o.um=x;save();re()}));
+  const items=D.upg.filter(u=>medOk(u.m));const box=document.createElement('div');v.appendChild(box);
+  let i=(S.o.ui||0)%items.length;
+  function draw(){const u=items[i],t=u[L],st=S.up[u.id];
+    const head='<div class="prog"><span>'+(i+1)+' / '+items.length+'</span><span class="pbar"><i style="width:'+Math.round((i+1)/items.length*100)+'%"></i></span><span>'+(u.m==='f'?'🎬':u.m==='l'?'📖':'🎬📖')+(st?' · '+(st===1?'✓':'✗'):'')+'</span></div>';
+    const basic='<div class="sub">'+esc(U.upgBasic)+'</div><div class="q basic">'+esc(t.b)+'</div><div class="sub">'+esc(U.upgQ)+'</div>';
+    const model='<div class="fb info"><b class="v">'+esc(U.upgModel)+'</b><div class="q">'+esc(t.a)+'</div>'+(t.py?'<div class="py">'+esc(t.py)+'</div>':'')+'<div class="sub" style="margin-top:6px"><b>'+esc(U.upgWhy)+':</b> '+esc(u.n)+'</div></div>';
+    const nav='<div class="row" style="justify-content:space-between"><button class="btn" id="pv" type="button">←</button><button class="btn" type="button" id="spk">🔊</button><button class="btn pri" id="nx2" type="button">'+esc(U.next)+' →</button></div>';
+    if(S.o.um==='build'){const ch=t.c,ord=shuffle(ch.map((c,k)=>k));let built=[],fin=false;
+      const paint=()=>{box.innerHTML='<div class="card" id="card">'+head+basic+'<div class="built" id="built">'+built.map((k,j)=>'<button type="button" class="tile" data-b="'+j+'">'+esc(ch[k])+'</button>').join('')+'</div>'+
+        '<div class="pool">'+(()=>{let n=0;return ord.map(k=>{const u=built.includes(k);return '<button type="button" class="tile'+(u?' used':'')+'" data-p="'+k+'"'+(u?'':' data-kn="'+(++n)+'"')+'>'+esc(ch[k])+'</button>'}).join('')})()+'</div>'+
+        '<div class="row"><button class="btn pri" id="chk" type="button"'+(built.length<ch.length||fin?' disabled':'')+'>'+esc(U.check)+'</button><button class="btn" id="rs" type="button">'+esc(U.reset)+'</button></div><div id="fb"></div>'+nav+'</div>';
+        box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(fin)return;built.push(+b.dataset.p);paint()});
+        box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(fin)return;built.splice(+b.dataset.b,1);paint()});
+        $('rs').onclick=()=>{fin=false;built=[];paint()};
+        $('chk').onclick=()=>{fin=true;let good=true;built.forEach((k,j)=>{const okk=ch[k]===ch[j];if(!okk)good=false});
+          box.querySelectorAll('[data-b]').forEach((b,j)=>b.classList.add(ch[built[j]]===ch[j]?'good':'bad'));
+          S.up[u.id]=good?1:2;save();$('chk').disabled=true;$('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+esc(good?U.right:U.wrong)+'</b></div>'+model};
+        navs()};
+      KEYH=e=>{if(e.key==='Enter'){const c=$('chk');e.preventDefault();if(c&&!c.disabled)c.click();else if(fin)$('nx2').click();return}
+        if(e.key==='Backspace'&&built.length&&!fin){e.preventDefault();built.pop();paint();return}
+        const d=+e.key;if(d&&!fin){const b=box.querySelectorAll('.pool .tile:not(.used)')[d-1];if(b){e.preventDefault();b.click()}}};
+      paint()}
+    else{const dk='u'+u.id;box.innerHTML='<div class="card" id="card">'+head+basic+'<textarea class="txt" id="mine" placeholder="'+esc(U.upgYours)+'">'+esc(S.drafts[dk]||'')+'</textarea>'+
+        '<div class="row"><button class="btn pri" id="shw" type="button">'+esc(U.upgModel)+'</button></div><div id="fb"></div>'+nav+'</div>';
+      $('mine').oninput=e=>{S.drafts[dk]=e.target.value;save()};
+      $('shw').onclick=()=>{$('fb').innerHTML=model+'<div class="sub" style="margin-top:8px">'+esc(U.upgSelf)+'</div><div class="row"><button class="btn" id="sn" type="button">1 · '+esc(U.upgNo)+'</button><button class="btn pri" id="sy" type="button">2 · '+esc(U.upgOk)+'</button></div>';
+        $('sn').onclick=()=>{S.up[u.id]=2;save();$('nx2').click()};$('sy').onclick=()=>{S.up[u.id]=1;save();$('nx2').click()}};
+      KEYH=e=>{if(e.target&&e.target.id==='mine')return;if(e.key==='Enter'){e.preventDefault();const y=$('sy');if(y)y.click();else $('shw').click()}else if(e.key==='1'&&$('sn')){$('sn').click()}else if(e.key==='2'&&$('sy')){$('sy').click()}};
+      navs()}
+    function navs(){$('pv').onclick=()=>{i=(i-1+items.length)%items.length;S.o.ui=i;save();draw()};$('nx2').onclick=()=>{i=(i+1)%items.length;S.o.ui=i;save();draw()};$('spk').onclick=()=>say(t.a,L)}}
+  draw()}
+
+/* =================== 3. which part of the essay? =================== */
+function viewPart(v){const re=()=>go('part');medChips(v,re);const box=document.createElement('div');v.appendChild(box);
+  const pool=P().filter(p=>p.s in PARTOF&&medOk(p.m)&&!/^\{[^}]*\}$/.test(p[L].trim()));
+  const items=shuffle(pool).slice(0,10);
+  round(box,items,p=>{const k=PARTOF[p.s];
+    return {tag:'',ask:U.partQ,q:'<span>'+esc(strip(p[L]))+'</span>'+(L==='zh'?'<div class="py">'+esc(p.py)+'</div>':''),
+      opts:U.parts.map((n,j)=>({h:esc((j+1)+'. '+n),ok:j===k})),after:'<div class="sub">'+esc(secName(p.s))+' · '+esc(p.en)+'</div>'}},re)}
+
+/* =================== 4. film ↔ book terms =================== */
+function viewTerm(v){const re=()=>go('term');
+  v.appendChild(chips(U.termDir,[['fb',esc(U.termF2B)],['bf',esc(U.termB2F)]],S.o.td,x=>{S.o.td=x;save();re()}));
+  const box=document.createElement('div');v.appendChild(box);const a=S.o.td==='fb'?0:1,b=1-a;
+  const items=shuffle(D.terms).slice(0,10);
+  round(box,items,t=>{const ds=shuffle(D.terms.filter(x=>x.id!==t.id)).slice(0,3);
+    return {tag:'',ask:a===0?U.termQf:U.termQb,q:'<span>'+esc(t[L][a])+'</span><div class="sub">'+esc(t.en[a])+'</div>',
+      opts:shuffle([{h:esc(t[L][b]),ok:1}].concat(ds.map(x=>({h:esc(x[L][b])})))),after:'<div class="ans">'+esc(t[L][a])+' → <b>'+esc(t[L][b])+'</b></div><div class="sub">'+esc(t.en[a]+' → '+t.en[b])+'</div>',
+      mark:g=>{if(!g)S.tmiss[t.id]=1;else delete S.tmiss[t.id];save()}}},re)}
+
+/* =================== 5. workshop =================== */
+function count(t){if(L==='zh'){const h=(t.match(/[一-鿿]/g)||[]).length,w=(t.replace(/[一-鿿]/g,' ').match(/[A-Za-z0-9]+/g)||[]).length;return h+w}
+  return (t.match(/[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu)||[]).length}
+function tgt(m,k){const n=TARGET[m][k];return L==='zh'?Math.round(n*1.8/5)*5:n}
+function keyOf(p){const raw=p[L],g=gaps(raw)[0]||'',s=strip(raw).split('…').filter(x=>x.trim()).sort((a,b)=>b.length-a.length)[0]||'';
+  if(L==='zh'){const t=s.replace(/[，。：；、]/g,''),i=t.indexOf(g);if(i<0)return t.slice(0,4);return t.length-(i+g.length)>=2?t.slice(i,i+g.length+2):t.slice(Math.max(0,i-2),i+g.length)}
+  const w=fold(s).split(' ').filter(Boolean);if(w.length<2)return w[0]?w[0].slice(0,Math.max(4,w[0].length-2)):'';
+  const g0=fold(g).split(' ')[0];let i=w.findIndex(x=>x===g0);if(i<0)i=0;
+  return i+1<w.length?w[i]+' '+w[i+1]:w[i-1]+' '+w[i]}
+function used(p,text){const k=keyOf(p);return !!k&&k.length>=2&&(L==='zh'?text.includes(k):(' '+fold(text)+' ').includes(' '+k))}
+function viewWs(v){const m=S.o.wm||'f';const re=()=>go('ws');
+  v.appendChild(chips('',[['f','🎬 '+esc(U.film)],['l','📖 '+esc(U.book)]],m,x=>{S.o.wm=x;save();re()}));
+  const W=S.ws[m]||(S.ws[m]={title:'',p:['','','','',''],ois:{}});
+  let h='<p class="lede">'+esc(U.wsLede)+'</p><div class="field"><label for="wt">'+esc(U.wsTitle)+'</label><input class="txt" id="wt" value="'+esc(W.title)+'"></div>';
+  U.parts.forEach((n,k)=>{h+='<section class="wpart"><div class="wph"><h2>'+(k+1)+'. '+esc(n)+'</h2><span class="wc" id="wc'+k+'"></span></div>'+
+    '<textarea class="txt" id="wp'+k+'" lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(W.p[k])+'</textarea>'+
+    (k>=1&&k<=3?'<div class="check ois">'+[['o',U.wsO],['i',U.wsI],['s',U.wsS]].map(x=>'<label><input type="checkbox" data-ois="'+k+x[0]+'"'+(W.ois[k+x[0]]?' checked':'')+'> '+esc(x[1])+'</label>').join('')+'</div>':'')+
+    '<details class="sg"><summary>'+esc(U.wsSugg)+'</summary><div class="sugg" id="sg'+k+'"></div></details></section>'});
+  h+='<section class="card wchk"><h2 style="margin-top:0">'+esc(U.wsChecks)+'</h2><div class="ana" id="ana"></div><p class="sub">'+esc(U.wsOis)+'</p>'+
+    '<div class="row"><button class="btn" id="wcp" type="button">'+esc(U.wsCopy)+'</button><button class="btn" id="wdl" type="button">'+esc(U.wsDl)+'</button><button class="btn" id="wcl" type="button">'+esc(U.wsClear)+'</button></div></section>';
+  v.insertAdjacentHTML('beforeend',h);
+  const sugg=k=>P().filter(p=>PSECS[m][k].includes(p.s)&&(p.m==='b'||p.m===m)&&!/^\{[^}]*\}$/.test(p[L].trim()));
+  function paintSugg(k){const t=W.p[k];const list=sugg(k);
+    $('sg'+k).innerHTML=list.map(p=>'<div class="s'+(used(p,t)?' used':'')+'"><span>'+bold(p[L])+(L==='zh'?'<small class="py">'+esc(p.py)+'</small>':'')+'<small class="sub"> · '+esc(p.en)+'</small></span><button class="btn sm" type="button" data-ins="'+p.id+'" data-k="'+k+'">＋</button></div>').join('')}
+  function analyse(){let total=0,tt=0;U.parts.forEach((n,k)=>{const c=count(W.p[k]),t=tgt(m,k);total+=c;tt+=t;const el=$('wc'+k);el.textContent=c+' / '+t+' '+U.unit;el.className='wc'+(c>=t*0.85&&c<=t*1.2?' ok':c>t*1.2?' over':'')});
+    const all=W.p.join('\n'),fa=' '+fold(all)+' ';const pills=[];
+    pills.push('<span class="'+(total>=tt*0.9&&total<=tt*1.15?'g':'')+'">'+esc(U.wsTotal)+': '+total+' / ~'+tt+' '+esc(U.unit)+'</span>');
+    /* word list entries: "word" = whole word, "stem*" = any word starting with stem */
+    const C=CHK[L],stem=w=>w.replace(/\*$/,'');
+    const cnt=w=>L==='zh'?all.split(stem(w)).length-1:(fa.match(new RegExp(' '+fold(stem(w)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(w.endsWith('*')?'':'(?= )'),'g'))||[]).length;
+    const weak=C.weak.map(w=>[stem(w)+(w.endsWith('*')?'…':''),cnt(w)]).filter(x=>x[1]);
+    const wrong=(m==='l'?C.film:C.book).map(w=>[stem(w)+(w.endsWith('*')?'…':''),cnt(w)]).filter(x=>x[1]);
+    const lk={};P().filter(p=>p.s==='link'&&used(p,all)).forEach(p=>{const k=keyOf(p);if(!lk[k])lk[k]=strip(p[L]).split('…')[0].replace(/[,，]\s*$/,'').trim()});const links=Object.values(lk);
+    const bank=P().filter(p=>p.s!=='link'&&(p.m==='b'||p.m===m)&&used(p,all)).length;
+    let h='<div class="m">'+pills.join('')+'<span class="'+(bank>=8?'g':'')+'">'+esc(U.wsUsed)+': '+bank+'</span><span class="'+(links.length>=4?'g':'')+'">'+esc(U.wsLinks)+': '+links.length+'</span></div>';
+    if(links.length)h+='<div class="sub">'+links.map(esc).join(' · ')+'</div>';
+    h+='<div class="m"><b>'+esc(U.wsWeak)+':</b> '+(weak.length?weak.map(x=>'<span class="w">'+esc(x[0])+(x[1]>1?' ×'+x[1]:'')+'</span>').join(''):'<span class="g">✓</span>')+'</div>';
+    h+='<div class="m"><b>'+esc(U.wsMedium)+':</b> '+(wrong.length?wrong.map(x=>'<span class="e">'+esc(x[0])+(x[1]>1?' ×'+x[1]:'')+'</span>').join(''):'<span class="g">✓</span>')+'</div>';
+    $('ana').innerHTML=h}
+  U.parts.forEach((n,k)=>{const ta=$('wp'+k);paintSugg(k);
+    ta.addEventListener('input',()=>{W.p[k]=ta.value;save();analyse();clearTimeout(ta._t);ta._t=setTimeout(()=>paintSugg(k),400)})});
+  $('wt').oninput=e=>{W.title=e.target.value;save()};
+  v.addEventListener('change',e=>{const c=e.target.closest('[data-ois]');if(c){W.ois[c.dataset.ois]=c.checked;save()}});
+  v.addEventListener('click',e=>{const b=e.target.closest('[data-ins]');if(!b)return;const p=P().find(x=>x.id===b.dataset.ins),k=+b.dataset.k,ta=$('wp'+k);
+    let ins=strip(p[L]);const s=ta.selectionStart==null?ta.value.length:ta.selectionStart,en=ta.selectionEnd==null?s:ta.selectionEnd;
+    const pre=ta.value.slice(0,s),sp=pre&&!/\s$/.test(pre)&&L!=='zh'?' ':'';ta.value=pre+sp+ins+ta.value.slice(en);
+    const cur=(pre+sp+ins).length,dots=ins.indexOf('…');ta.focus();if(dots>=0){const at=(pre+sp).length+dots;ta.setSelectionRange(at,at+1)}else ta.setSelectionRange(cur,cur);
+    W.p[k]=ta.value;save();analyse();paintSugg(k)});
+  const text=()=>(W.title?W.title+'\n\n':'')+W.p.filter(x=>x.trim()).join('\n\n');
+  $('wcp').onclick=()=>{const t=text();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('wcp').textContent=U.wsCopied;setTimeout(()=>{$('wcp').textContent=U.wsCopy},1200)},()=>{})};
+  $('wdl').onclick=()=>{const b=new Blob([text()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(W.title||'analiz').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40)+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+  $('wcl').onclick=()=>{if(confirmLite())return;S.ws[m]={title:'',p:['','','','',''],ois:{}};save();re()};
+  function confirmLite(){const b=$('wcl');if(b.dataset.sure)return false;b.dataset.sure=1;b.textContent=U.wsSure;b.classList.add('warn');setTimeout(()=>{delete b.dataset.sure;b.textContent=U.wsClear;b.classList.remove('warn')},3000);return true}
+  analyse()}
+
+/* ---------- keys ---------- */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&(tg.tagName==='TEXTAREA'||(tg.tagName==='INPUT'&&tg.id!=='ans')))return;if(KEYH)KEYH(e)});
+
+/* ---------- boot ---------- */
+function boot(){const fid=window.__dpFID||'';let l=INST[fid];
+  if(!l){try{l=new URLSearchParams(location.search).get('l')}catch(e){}}
+  L=UIS[l]?l:'ru';U=UIS[L];LSK='analiz-'+L+'-v1';
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();
+  S.tab=S.tab||'bank';S.srs=S.srs||{};S.res=S.res||{};S.miss=S.miss||{};S.drafts=S.drafts||{};S.up=S.up||{};S.tmiss=S.tmiss||{};S.ws=S.ws||{};
+  S.o=Object.assign({bm:'list',sec:'all',med:'all',from:'en',gm:'type',um:'build',td:'fb',wm:'f',ui:0},S.o||{});if(S.o.from===L)S.o.from='en';
+  document.documentElement.lang=L==='zh'?'zh-CN':L;document.title=U.title;
+  $('eyebrow').textContent=U.eyebrow;$('h1').innerHTML=U.h1;$('lede').textContent=U.lede;$('kb').textContent=U.keys;
+  $('lDue').textContent=U.due;$('lKnown').textContent=U.known;$('lMiss').textContent=U.miss;
+  tabs();stats();go(S.tab)}
+function get(u){return fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
+get('analiz-data.json').catch(()=>get('../analiz-data.json')).then(d=>{D=d;boot()},()=>{$('app').innerHTML='<p class="fb bad">analiz-data.json could not be loaded.</p>'});
+
+</script>
+</body></html>
