@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>同音字 Homophones</title>
+<style>
+:root{
+  --bg:#F4F2EE;--surface:#FFFFFF;--ink:#221F1C;--muted:#6A635B;--line:#DEDAD3;
+  --jade:#8A3B2E;--jade-soft:#F5E6E2;--seal:#B5442F;--seal-soft:#F7E5E0;--gold:#8C6512;--gold-soft:#F6ECD6;--ok:#2B7A5E;--ok-soft:#E1EFE9;--blue:#2B6F8F;--blue-soft:#E2EEF4;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#E8947F;--jade-soft:#3A2520;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#E8947F;--jade-soft:#3A2520;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 90px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+h1 .han{font-family:var(--f-han)}
+.lede{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button .han{font-family:var(--f-han);margin-right:4px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.chip small{color:var(--muted);font-weight:400}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prog .pbar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.sub{font-size:12.5px;color:var(--muted)}
+.han{font-family:var(--f-han)}
+.sent{font-family:var(--f-han);font-size:24px;line-height:1.9;letter-spacing:.02em}
+.sent .gap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:0 3px;line-height:1.1}
+.sent .gap .box{min-width:1.3em;height:1.25em;border-bottom:3px solid var(--jade)}
+.sent .gap .box.w2{min-width:2.4em}
+.sent .gap .hint{font:600 12.5px/1.2 var(--f-ui);color:var(--jade);margin-top:2px}
+.sent b{color:var(--jade);font-weight:700}
+.py{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:.01em}
+.en{font-family:var(--f-read);font-size:14.5px;color:var(--muted)}
+.list-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:56px}
+.opt .k{flex:none;font:600 12px/22px var(--f-ui);width:22px;height:22px;border-radius:6px;border:1px solid var(--line);text-align:center;color:var(--muted)}
+.opt .w{font-family:var(--f-han);font-size:24px;line-height:1.1}
+.opt .m{font-size:12.5px;color:var(--muted);line-height:1.3}
+.opt:hover{border-color:var(--jade)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--seal);background:var(--seal-soft)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.fb.good{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.fb b.v{display:block;margin-bottom:4px}
+.fb .sent{font-size:21px}
+input.txt{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-family:var(--f-han);font-size:20px}
+input.txt.q{font-family:var(--f-ui);font-size:15px}
+.grp{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.grp td{padding:5px 8px;border-top:1px solid var(--line);vertical-align:baseline}
+.grp td.w{font-family:var(--f-han);font-size:21px;white-space:nowrap}
+.grp td.p{white-space:nowrap;color:var(--jade);font-weight:600}
+.grp tr.me td{background:var(--ok-soft)}
+.grp tr.wr td{background:var(--seal-soft)}
+.note{font-size:13px;color:var(--gold);line-height:1.45}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin:22px 0 6px;font-weight:700}
+.g{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.g .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.g .gh .sy{font-weight:700;font-size:17px;letter-spacing:.02em}
+.g .gh .ws{font-family:var(--f-han);font-size:20px;letter-spacing:.08em}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+.tag.same{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+.tag.tone{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.it:first-of-type{border-top:0}
+.it .w{font-family:var(--f-han);font-size:26px;line-height:1.15;min-width:1.6em}
+.it .d .p{color:var(--jade);font-weight:700}
+.it .d .x{font-family:var(--f-han);font-size:16.5px;margin-top:3px}
+.it .d .x b{color:var(--jade)}
+.spk{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:36px;min-height:34px;cursor:pointer;font-size:14px}
+.typo{font-family:var(--f-han);font-size:26px;line-height:2;display:flex;flex-wrap:wrap}
+.typo button{border:0;background:none;font:inherit;padding:0 1px;cursor:pointer;border-radius:6px;color:inherit;min-width:1.05em}
+.typo button:hover{background:var(--jade-soft)}
+.typo button.punct{cursor:default;pointer-events:none}
+.typo button.bad{background:var(--seal-soft);color:var(--seal);text-decoration:line-through}
+.typo button.miss{background:var(--gold-soft);outline:2px dashed var(--gold)}
+.typo button.tap{background:var(--seal-soft);color:var(--seal);outline:2px solid var(--seal)}
+.big{font-size:44px;font-family:var(--f-han);text-align:center}
+.ear{display:flex;justify-content:center}
+.ear .btn{font-size:20px;min-width:120px;min-height:64px;border-radius:16px}
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.match .col{display:grid;gap:8px;align-content:start}
+.match button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;cursor:pointer;text-align:left;min-height:48px;font-size:13.5px;line-height:1.3}
+.match button.w{font-family:var(--f-han);font-size:24px;text-align:center}
+.match button.sel{border-color:var(--jade);background:var(--jade-soft)}
+.match button.done{border-color:var(--ok);background:var(--ok-soft);opacity:.7;cursor:default}
+.match button.no{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.sum{font-size:28px;font-family:var(--f-read);color:var(--jade)}
+.kbh{font-size:12px;color:var(--muted);margin:18px 0 0}
+@media (hover:none){.kbh{display:none}}
+@media (max-width:640px){.wrap{padding-bottom:110px}.stat{min-width:54px}.sent{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.match button.no{animation:none}}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow">中文 · 词汇 · vocabulary</div><h1><span class="han">同音字</span> Homophones</h1>
+  <p class="lede">Words that sound the same (同音) or differ only in tone, but are written with different characters. Pick the right one in context, spot the typing mistake, tell them apart by ear and match them to their meanings.</p></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span>Practised</span></div><div class="stat"><b id="sKnown">0</b><span>Mastered</span></div><div class="stat"><b id="sMiss">0</b><span>Mistakes</span></div></div>
+</header>
+<nav class="seg" role="tablist" id="tabs"></nav>
+<main id="app"></main>
+<p class="kbh">Keys: 1–4 choose · Enter check / next · Space listen again</p>
+</div>
+<script>
+/* ===== 同音字 Homophones — data in zhhom-data.json (groups of words with the same syllables) ===== */
+const LSK='zhhom-v1';
+let D=null,S=null,ITEMS=[],BYID={},KEYH=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const toneless=p=>String(p).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ü/g,'v').toLowerCase();
+const plain=p=>toneless(p).replace(/[^a-z]/g,'');
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+
+/* ---------- speech ---------- */
+let VOICE=null;
+function voices(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
+try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(VOICE)u.voice=VOICE;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const canSpeak=()=>'speechSynthesis' in window;
+/* characters a speech voice may read with another tone when said on their own */
+const POLY=new Set('只数行背熟得地的兴和吗那哪个血省乘长作重好为教着了还'.split(''));
+const POLYW=new Set(['主意','福气']);
+const earOk=it=>!(it.w.length===1?POLY.has(it.w):POLYW.has(it.w));
+
+/* ---------- stats & marks ---------- */
+function stats(){const r=S.res;$('sDue').textContent=Object.keys(r).length;$('sKnown').textContent=Object.values(r).filter(x=>x.s>=2).length;$('sMiss').textContent=Object.keys(S.miss).length}
+function mark(id,ok){const r=S.res[id]||(S.res[id]={n:0,k:0,s:0});r.n++;if(ok){r.k++;r.s++;delete S.miss[id]}else{r.s=0;S.miss[id]=1}save();stats()}
+
+/* ---------- filters ---------- */
+function pool(){return ITEMS.filter(it=>S.o.lv==='all'||(S.o.lv==='miss'?S.miss[it.id]:String(it.g.lv)===S.o.lv))}
+function chips(label,list,cur,on){const d=document.createElement('div');d.className='opts';
+  d.innerHTML=(label?'<span class="lab">'+esc(label)+'</span>':'')+list.map(x=>'<button type="button" class="chip" data-v="'+esc(x[0])+'" aria-pressed="'+(x[0]===cur)+'">'+x[1]+'</button>').join('');
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)on(b.dataset.v)});return d}
+function lvChips(v,re){const n=l=>ITEMS.filter(it=>String(it.g.lv)===l).length,nm=Object.keys(S.miss).filter(k=>BYID[k]).length;
+  const L=[['all','All <small>'+ITEMS.length+'</small>'],['1','HSK 1–3 <small>'+n('1')+'</small>'],['2','HSK 4+ <small>'+n('2')+'</small>']];
+  if(nm)L.push(['miss','⚑ Mistakes <small>'+nm+'</small>']);
+  if(S.o.lv==='miss'&&!nm)S.o.lv='all';
+  v.appendChild(chips('Level',L,S.o.lv,x=>{S.o.lv=x;save();re()}))}
+/* mistakes first, then words not yet mastered, then the rest */
+function pickN(list,n){const a=shuffle(list.filter(it=>S.miss[it.id])),b=shuffle(list.filter(it=>!S.miss[it.id]&&!((S.res[it.id]||{}).s>=2))),c=shuffle(list.filter(it=>!S.miss[it.id]&&(S.res[it.id]||{}).s>=2));
+  return a.concat(b,c).slice(0,n)}
+
+/* ---------- shared bits ---------- */
+function sameTone(g){return new Set(g.it.map(i=>i.py)).size===1}
+function kind(g){const s=new Set(g.it.map(i=>i.py)).size;return s===1?'<span class="tag same">same tones</span>':s===g.it.length?'<span class="tag tone">tones differ</span>':'<span class="tag tone">some tones differ</span>'}
+function sentH(it,bold){return esc(it.s[0])+(bold?'<b>'+esc(it.w)+'</b>':esc(it.w))+esc(it.s[1])}
+function grpTable(it,wrong){return '<table class="grp">'+it.g.it.map(x=>'<tr class="'+(x===it?'me':x===wrong?'wr':'')+'"><td class="w">'+esc(x.w)+'</td><td class="p">'+esc(x.py)+'</td><td>'+esc(x.en)+'</td></tr>').join('')+'</table>'+(it.g.note?'<p class="note">'+esc(it.g.note)+'</p>':'')}
+function reveal(it,wrong){return '<div class="sent">'+sentH(it,true)+'</div><div class="py">'+esc(it.p)+'</div><div class="en">'+esc(it.se)+'</div>'+grpTable(it,wrong)}
+function head(i,n,tag){return '<div class="prog"><span>'+(i+1)+' / '+n+'</span><span class="pbar"><i style="width:'+Math.round(i/n*100)+'%"></i></span><span>'+esc(tag||'')+'</span></div>'}
+function endCard(box,ok,n,again){box.innerHTML='<div class="card"><div class="sum">'+ok+' / '+n+'</div><p>Round finished. Your mistakes come back first in the next rounds.</p><div class="row"><button class="btn pri" id="nr" type="button">New round</button></div></div>';
+  $('nr').onclick=again;$('nr').focus({preventScroll:true});KEYH=e=>{if(e.key==='Enter'){e.preventDefault();again()}}}
+function nextBtn(){return '<div class="row" style="margin-top:10px"><button class="btn pri" id="nx" type="button">Next →</button>'+(canSpeak()?'<button class="btn" id="spk2" type="button">🔊</button>':'')+'</div>'}
+
+/* ---------- tabs ---------- */
+const TABS=[['browse','列','Browse'],['pick','选','Pick the character'],['typo','错','Spot the typo'],['ear','听','By ear'],['match','配','Match']];
+function tabs(){$('tabs').innerHTML=TABS.map(t=>'<button type="button" role="tab" data-t="'+t[0]+'"><span class="han">'+t[1]+'</span> '+esc(t[2])+'</button>').join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)}}
+function go(t){S.tab=t;save();KEYH=null;try{speechSynthesis.cancel()}catch(e){}
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+  const v=$('app');v.innerHTML='';({browse:viewBrowse,pick:viewPick,typo:viewTypo,ear:viewEar,match:viewMatch})[t](v);scrollTo(0,0)}
+
+/* =================== browse =================== */
+function viewBrowse(v){const re=()=>go('browse');lvChips(v,re);
+  v.insertAdjacentHTML('beforeend','<div class="row" style="margin-bottom:10px"><input class="txt q" id="q" placeholder="Search: character, pinyin (shi, shì) or English" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div id="gl"></div>');
+  const draw=()=>{const q=($('q').value||'').trim().toLowerCase(),qt=plain(q);let h='';
+    D.g.forEach(g=>{if(S.o.lv==='1'||S.o.lv==='2'){if(String(g.lv)!==S.o.lv)return}else if(S.o.lv==='miss'&&!g.it.some(i=>S.miss[i.id]))return;
+      if(q&&!g.it.some(i=>i.w.includes(q)||i.py.toLowerCase().includes(q)||(qt&&plain(i.py)===qt)||(qt&&plain(i.py).startsWith(qt)&&qt.length>=2)||i.en.toLowerCase().includes(q)))return;
+      h+='<section class="g"><div class="gh"><span><span class="sy">'+esc(toneless(g.it[0].py))+'</span>'+kind(g)+(g.lv===2?'<span class="tag">HSK 4+</span>':'')+'</span><span class="ws">'+g.it.map(i=>esc(i.w)).join(' · ')+'</span></div>'+
+        g.it.map(i=>{const r=S.res[i.id];return '<div class="it"><div class="w">'+esc(i.w)+'</div><div class="d"><span class="p">'+esc(i.py)+'</span> · '+esc(i.en)+(S.miss[i.id]?' <span class="tag" style="color:var(--seal);border-color:var(--seal)">⚑</span>':r&&r.s>=2?' <span class="tag" style="color:var(--ok);border-color:var(--ok)">✓</span>':'')+
+          '<div class="x">'+sentH(i,true)+'</div><div class="py">'+esc(i.p)+'</div><div class="en">'+esc(i.se)+'</div></div>'+(canSpeak()?'<button class="spk" type="button" data-say="'+i.id+'" aria-label="Listen to '+esc(i.w)+'">🔊</button>':'<span></span>')+'</div>'}).join('')+
+        (g.note?'<p class="note">'+esc(g.note)+'</p>':'')+'</section>'});
+    $('gl').innerHTML=h||'<p class="sub">Nothing found.</p>'};
+  $('q').addEventListener('input',draw);draw();
+  $('gl').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const it=BYID[b.dataset.say];say(it.s[0]+it.w+it.s[1])})}
+
+/* =================== pick the character =================== */
+function viewPick(v){const re=()=>go('pick');lvChips(v,re);
+  v.appendChild(chips('Hint',[['tone','Pinyin with tones'],['bare','Pinyin without tones'],['none','No pinyin']],S.o.hint,x=>{S.o.hint=x;save();re()}));
+  v.appendChild(chips('Answer',[['choose','Choose'],['type','Type it (your Chinese keyboard)']],S.o.pm,x=>{S.o.pm=x;save();re()}));
+  const box=document.createElement('div');v.appendChild(box);
+  const items=pickN(pool(),10);if(!items.length){box.innerHTML='<p class="sub">No words here yet.</p>';return}
+  let i=0,ok=0,done=false;
+  function draw(){done=false;if(i>=items.length)return endCard(box,ok,items.length,re);
+    const it=items[i],hint=S.o.hint==='tone'?it.py:S.o.hint==='bare'?toneless(it.py):'';
+    const opts=S.o.pm==='choose'?shuffle([it].concat(shuffle(it.g.it.filter(x=>x!==it)).slice(0,3))):null;
+    box.innerHTML='<div class="card">'+head(i,items.length,it.g.lv===2?'HSK 4+':'HSK 1–3')+'<div class="sub">Which character fits? '+(S.o.hint==='tone'?'(The tones give it away when they differ — then use the meaning to be sure.)':'')+'</div>'+
+      '<div class="sent">'+esc(it.s[0])+'<span class="gap"><span class="box'+(it.w.length>1?' w2':'')+'"></span>'+(hint?'<span class="hint">'+esc(hint)+'</span>':'')+'</span>'+esc(it.s[1])+'</div><div class="en">'+esc(it.se)+'</div>'+
+      (opts?'<div class="list-opts">'+opts.map((o,k)=>'<button type="button" class="opt" data-k="'+k+'"><span class="k">'+(k+1)+'</span><span class="w">'+esc(o.w)+'</span></button>').join('')+'</div>'
+        :'<input class="txt" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" lang="zh-CN" placeholder="Type the '+(it.w.length>1?'word':'character')+' with your Chinese keyboard"><div class="row"><button class="btn pri" id="chk" type="button">Check</button><button class="btn" id="idk" type="button">Show</button></div>')+
+      '<div id="fb"></div></div>';
+    const fin=(good,picked)=>{done=true;if(good)ok++;mark(it.id,good);
+      $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+(good?'Right!':'Not quite.'+(picked?' '+esc(picked.w)+' ('+esc(picked.py)+') means “'+esc(picked.en)+'”.':''))+'</b>'+reveal(it,picked)+'</div>'+nextBtn();
+      $('nx').onclick=()=>{i++;draw()};if($('spk2'))$('spk2').onclick=()=>say(it.s[0]+it.w+it.s[1]);$('nx').focus({preventScroll:true})};
+    if(opts)box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const o=opts[+b.dataset.k],good=o===it;
+      box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j]===it)x.classList.add('good');else if(x===b)x.classList.add('bad');
+        x.insertAdjacentHTML('beforeend','<span class="m">'+esc(opts[j].py)+'<br>'+esc(opts[j].en)+'</span>')});fin(good,good?null:o)});
+    else{const a=$('ans');a.focus({preventScroll:true});
+      const chk=()=>{if(done)return;const val=a.value.replace(/\s/g,'');if(!val)return;const good=val===it.w;a.disabled=true;fin(good,good?null:(it.g.it.find(x=>x.w===val)||{w:val,py:'—',en:'not in this group'}))};
+      $('chk').onclick=chk;$('idk').onclick=()=>{if(done)return;a.disabled=true;fin(false,null)};
+      a.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();chk()}})}}
+  KEYH=e=>{if(e.target&&e.target.id==='ans')return;if(e.key==='Enter'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}return}
+    const d=+e.key;if(d&&!done){const b=box.querySelectorAll('.opt')[d-1];if(b){e.preventDefault();b.click()}}};
+  draw()}
+
+/* =================== spot the typo =================== */
+const NOTYPO=new Set(['shiyan','kaocha']);   /* both words are used in these contexts */
+const typoOk=it=>!NOTYPO.has(it.g.id)&&it.id!=='ta.2';
+function viewTypo(v){const re=()=>go('typo');lvChips(v,re);
+  const box=document.createElement('div');v.appendChild(box);
+  const items=pickN(pool().filter(typoOk),10);if(!items.length){box.innerHTML='<p class="sub">No words here yet.</p>';return}
+  let i=0,ok=0,done=false;
+  function draw(){done=false;if(i>=items.length)return endCard(box,ok,items.length,re);
+    const it=items[i],wr=shuffle(it.g.it.filter(x=>x!==it&&x.w!==it.w))[0];
+    const a=it.s[0].length,b=a+wr.w.length,chars=[...(it.s[0]+wr.w+it.s[1])];
+    box.innerHTML='<div class="card">'+head(i,items.length,it.g.lv===2?'HSK 4+':'HSK 1–3')+'<div class="sub">Someone typed this with a pinyin keyboard and picked the wrong '+(it.w.length>1?'word':'character')+'. Tap it.</div>'+
+      '<div class="typo">'+chars.map((c,k)=>'<button type="button" data-k="'+k+'"'+(/[，。！？、：；“”\s]/.test(c)?' class="punct" tabindex="-1"':'')+'>'+esc(c)+'</button>').join('')+'</div><div class="en">'+esc(it.se)+'</div><div id="fb"></div></div>';
+    box.querySelectorAll('.typo button').forEach(btn=>btn.onclick=()=>{if(done)return;done=true;const k=+btn.dataset.k,good=k>=a&&k<b;if(good)ok++;mark(it.id,good);
+      box.querySelectorAll('.typo button').forEach((x,j)=>{x.disabled=true;if(j>=a&&j<b)x.classList.add(good?'bad':'miss');else if(x===btn)x.classList.add('tap')});
+      $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+(good?'Found it!':'The mistake was elsewhere.')+' '+esc(wr.w)+' ('+esc(wr.py)+', '+esc(wr.en)+') → '+esc(it.w)+' ('+esc(it.py)+')</b>'+reveal(it,wr)+'</div>'+nextBtn();
+      $('nx').onclick=()=>{i++;draw()};if($('spk2'))$('spk2').onclick=()=>say(it.s[0]+it.w+it.s[1]);$('nx').focus({preventScroll:true})})}
+  KEYH=e=>{if(e.key==='Enter'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}}};
+  draw()}
+
+/* =================== by ear =================== */
+function viewEar(v){const re=()=>go('ear');lvChips(v,re);
+  const box=document.createElement('div');v.appendChild(box);
+  if(!canSpeak()){box.innerHTML='<p class="fb bad">This browser can’t speak Chinese aloud, so this exercise isn’t available here.</p>';return}
+  /* a word can be told by ear only from group members with a different pinyin */
+  const rivals=it=>it.g.it.filter(x=>x.py!==it.py);
+  const items=pickN(pool().filter(it=>earOk(it)&&rivals(it).length),10);
+  if(!items.length){box.innerHTML='<p class="sub">No words here yet.</p>';return}
+  let i=0,ok=0,done=false;
+  function draw(){done=false;if(i>=items.length)return endCard(box,ok,items.length,re);
+    const it=items[i],opts=shuffle([it].concat(shuffle(rivals(it)).slice(0,3)));
+    box.innerHTML='<div class="card">'+head(i,items.length,it.g.lv===2?'HSK 4+':'HSK 1–3')+'<div class="sub">Listen to the tones. Which one do you hear?'+(VOICE?'':' (If you hear nothing, your device may have no Chinese voice installed.)')+'</div>'+
+      '<div class="ear"><button class="btn" id="play" type="button">🔊 Play</button></div>'+
+      '<div class="list-opts">'+opts.map((o,k)=>'<button type="button" class="opt" data-k="'+k+'"><span class="k">'+(k+1)+'</span><span><span class="w">'+esc(o.w)+'</span><br><span class="m">'+esc(o.en)+'</span></span></button>').join('')+'</div><div id="fb"></div></div>';
+    $('play').onclick=()=>say(it.w);setTimeout(()=>say(it.w),250);
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const o=opts[+b.dataset.k],good=o===it;if(good)ok++;mark(it.id,good);
+      box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j]===it)x.classList.add('good');else if(x===b)x.classList.add('bad');
+        x.querySelector('.m').insertAdjacentHTML('afterbegin','<b style="color:var(--jade)">'+esc(opts[j].py)+'</b> · ')});
+      $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+(good?'Right!':'You heard '+esc(it.py)+', not '+esc(o.py)+'.')+'</b>'+reveal(it,good?null:o)+'</div>'+nextBtn();
+      $('nx').onclick=()=>{i++;draw()};if($('spk2'))$('spk2').onclick=()=>say(it.w);$('nx').focus({preventScroll:true})})}
+  KEYH=e=>{if(e.key===' '){e.preventDefault();const p=$('play');if(p)p.click();return}
+    if(e.key==='Enter'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}return}
+    const d=+e.key;if(d&&!done){const b=box.querySelectorAll('.opt')[d-1];if(b){e.preventDefault();b.click()}}};
+  draw()}
+
+/* =================== match =================== */
+function viewMatch(v){const re=()=>go('match');lvChips(v,re);
+  const box=document.createElement('div');v.appendChild(box);
+  /* 4–6 words from one or two groups, so the look-alike sounds sit side by side */
+  const gs=shuffle([...new Set(pool().map(it=>it.g))]);if(!gs.length){box.innerHTML='<p class="sub">No words here yet.</p>';return}
+  let set=[];for(const g of gs){if(set.length+g.it.length<=6)set=set.concat(g.it);if(set.length>=4)break}
+  if(set.length<2)set=gs[0].it.slice(0,6);
+  const L=shuffle(set),R=shuffle(set);let sel=null,left=set.length,miss=0;
+  box.innerHTML='<div class="card"><div class="sub">Tap a word, then its meaning.</div><div class="match"><div class="col" id="ml">'+L.map((x,k)=>'<button type="button" class="w" data-l="'+k+'">'+esc(x.w)+'</button>').join('')+'</div>'+
+    '<div class="col" id="mr">'+R.map((x,k)=>'<button type="button" data-r="'+k+'">'+esc(x.en)+'</button>').join('')+'</div></div><div id="fb"></div></div>';
+  box.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),r=e.target.closest('[data-r]');
+    if(l&&!l.classList.contains('done')){box.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));l.classList.add('sel');sel=L[+l.dataset.l];say(sel.w);return}
+    if(r&&sel&&!r.classList.contains('done')){const t=R[+r.dataset.r],lb=box.querySelector('[data-l].sel');
+      if(t===sel){r.classList.add('done');lb.classList.remove('sel');lb.classList.add('done');lb.insertAdjacentHTML('beforeend','<div class="py">'+esc(sel.py)+'</div>');mark(sel.id,!sel._m);sel=null;
+        if(--left===0){$('fb').innerHTML='<div class="fb good"><b class="v">All matched'+(miss?' ('+miss+' wrong '+(miss>1?'tries':'try')+')':'')+'.</b>'+[...new Set(set.map(x=>x.g))].map(g=>g.note?'<p class="note">'+esc(g.note)+'</p>':'').join('')+'</div><div class="row" style="margin-top:10px"><button class="btn pri" id="nx" type="button">New set →</button></div>';$('nx').onclick=re;$('nx').focus({preventScroll:true})}}
+      else{miss++;if(!sel._m){sel._m=1;mark(sel.id,false)}r.classList.remove('no');void r.offsetWidth;r.classList.add('no')}}});
+  KEYH=e=>{if(e.key==='Enter'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}}}}
+
+/* ---------- keys & boot ---------- */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&tg.tagName==='INPUT'&&tg.id!=='ans')return;if(KEYH)KEYH(e)});
+function boot(){D.g.forEach(g=>g.it.forEach(it=>{it.g=g;BYID[it.id]=it;ITEMS.push(it)}));
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();
+  S.res=S.res||{};S.miss=S.miss||{};S.o=Object.assign({lv:'all',hint:'tone',pm:'choose'},S.o||{});S.tab=S.tab||'pick';
+  tabs();stats();go(TABS.some(t=>t[0]===S.tab)?S.tab:'pick')}
+function get(u){return fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
+get('zhhom-data.json').catch(()=>get('../zhhom-data.json')).then(d=>{D=d;boot()},()=>{$('app').innerHTML='<p class="fb bad">zhhom-data.json could not be loaded.</p>'});
+</script>
+</body></html>
