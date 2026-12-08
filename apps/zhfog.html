@@ -965,6 +965,8 @@ window.addEventListener('hashchange',route);route();zBadge();
 .zw-top{display:flex;align-items:flex-start;gap:10px}
 .zw-h{font-family:var(--f-han);font-size:34px;line-height:1.15;font-weight:600;flex:1;min-width:0;word-break:keep-all}
 .zw-x{appearance:none;border:0;background:none;color:var(--muted);font-size:24px;line-height:1;padding:4px 8px;cursor:pointer;border-radius:8px;min-width:40px;min-height:40px}
+#main .w.zw-sel{display:inline;margin:0;gap:0}
+.zw-nav{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 22px/1 var(--f-ui);min-width:44px;min-height:40px;border-radius:10px;cursor:pointer;touch-action:manipulation}.zw-nav:disabled{opacity:.3;cursor:default}.zw-nav+.zw-nav{margin-left:-4px}
 .zw-py{font-size:19px;color:var(--jade);font-weight:600;margin:2px 0 0}
 .zw-py small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
 .zw-en{font-size:16px;margin:6px 0 0}
@@ -1081,7 +1083,7 @@ function openSheet(rec){/* rec: {w, ctxSyl (array per char), pid, s, e, h, p, en
   const many=[...rec.w].length>1;
   let parts=d.parts||null;if(!parts&&many)parts=[...rec.w];
   const alt=(d.alt||[]).filter(a=>a[1]);
-  sheet.innerHTML=`<div class="zw-top"><div class="zw-h" lang="zh">${esc(rec.w)}</div><button class="zw-x" type="button" aria-label="Close">×</button></div>`+
+  sheet.innerHTML=`<div class="zw-top"><div class="zw-h" lang="zh">${esc(rec.w)}</div>${navH()}<button class="zw-x" type="button" aria-label="Close">×</button></div>`+
     `<div class="zw-py">${esc(d.py||'')}${rec.ctxSyl&&d.py?'<small>as read here</small>':''}</div>`+
     (d.en?`<div class="zw-en">${esc(d.en)}</div><div class="zw-src">${d.course?'From the course word list':'Dictionary (CC-CEDICT)'}</div>`:(parts?'':'<div class="zw-en" style="color:var(--muted)">Not in the dictionary.</div>'))+
     (alt.length?`<div class="zw-alt">Also read: ${alt.slice(0,3).map(a=>`<b>${esc(a[0])}</b>${esc(a[1])}`).join(' · ')}</div>`:'')+
@@ -1089,7 +1091,7 @@ function openSheet(rec){/* rec: {w, ctxSyl (array per char), pid, s, e, h, p, en
     `<div class="zw-row">${rec.ws!=null?`<button class="zw-btn" type="button" data-zw="pw">${PLAY} Word</button>`:''}${rec.s!=null?`<button class="zw-btn" type="button" data-zw="pl">${PLAY} Line</button>`:''}`+
     `<button class="zw-btn star" type="button" data-zw="star" aria-pressed="${on}">${on?'★ In my words · tap to remove':'☆ I don’t know this · add to my words'}</button></div>`;
   sheet.querySelector('.zw-x').onclick=closeSheet;
-  sheet.onclick=e=>{const b=e.target.closest('[data-zw]'),pt=e.target.closest('.zw-part');
+  sheet.onclick=e=>{const nv=e.target.closest('[data-nav]');if(nv){stepWord(+nv.dataset.nav);return}const b=e.target.closest('[data-zw]'),pt=e.target.closest('.zw-part');
     if(pt){const w=pt.dataset.w,py=pt.dataset.py;openSheet({w,ctxSyl:py?sylFrom(w,py):null,pid:rec.pid,s:rec.s,e:rec.e,h:rec.h,p:rec.p,en:rec.en,parent:rec});return}
     if(!b)return;const a=b.dataset.zw;
     if(a==='pw')clip(rec.pid,rec.ws,rec.we,null,0.05);
@@ -1097,6 +1099,17 @@ function openSheet(rec){/* rec: {w, ctxSyl (array per char), pid, s, e, h, p, en
     else if(a==='star'){toggle(rec,d);openSheet(rec)}};
   sheet.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closeSheet()}};
   setTimeout(()=>{const x=sheet&&sheet.querySelector('.star');if(x)x.focus({preventScroll:true})},30)}
+/* ‹ › in the word sheet: step to the previous / next word of the transcript without closing the sheet (also ← →) */
+function navList(){const nh=document.body.classList.contains('no-han');return [...document.querySelectorAll('#main .w')].filter(x=>{if(!hanOnly(x.textContent)||x.closest('.hidden-line'))return false;
+  const hz=x.closest('.han');if(hz&&nh&&!hz.classList.contains('peek'))return false;return x.getClientRects().length>0})}
+function navH(){if(!selEl)return '';const L=navList(),i=L.indexOf(selEl);if(i<0)return '';
+  return `<button class="zw-nav" type="button" data-nav="-1" aria-label="Previous word" title="Previous word (←)"${i>0?'':' disabled'}>‹</button><button class="zw-nav" type="button" data-nav="1" aria-label="Next word" title="Next word (→)"${i<L.length-1?'':' disabled'}>›</button>`}
+function stepWord(d){if(!selEl)return;const L=navList(),sp=L[L.indexOf(selEl)+d];if(!sp)return;const rec=recFromSpan(sp);if(!rec||!rec.w)return;
+  selEl.classList.remove('zw-sel');selEl=sp;sp.classList.add('zw-sel');
+  const r=sp.getBoundingClientRect(),top=sheet?sheet.getBoundingClientRect().top:innerHeight;if(r.top<70||r.bottom>top-10)scrollBy({top:r.top-Math.max(70,(top-r.height)/2.6)});
+  lex().then(()=>{addCtx(rec);openSheet(rec);if(selEl!==sp){selEl=sp;sp.classList.add('zw-sel')}const n=sheet&&sheet.querySelector('[data-nav="'+d+'"]');if(n&&!n.disabled)n.focus({preventScroll:true})})}
+document.addEventListener('keydown',e=>{if(!sheet||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  e.preventDefault();e.stopPropagation();stepWord(e.key==='ArrowRight'?1:-1)});
 function sylFrom(w,py){const s=split(py.replace(/[\s']/g,''));return s&&s.length===[...w].length?s:null}
 function toggle(rec,d){const W=wLoad();
   if(W[rec.w]){delete W[rec.w]}

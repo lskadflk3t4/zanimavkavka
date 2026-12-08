@@ -132,6 +132,7 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid va
 .zw-top{display:flex;justify-content:space-between;align-items:start;gap:8px}
 .zw-h{font-family:var(--f-read);font-size:28px;font-weight:600;line-height:1.2}
 .zw-x{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--muted);padding:0 4px}
+.zw-nav{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 22px/1 system-ui,sans-serif;min-width:44px;min-height:40px;border-radius:10px;cursor:pointer;touch-action:manipulation}.zw-nav:disabled{opacity:.3;cursor:default}.zw-top .zw-navs{display:flex;gap:4px;margin-left:auto}
 .zw-lem{font-size:15px;color:var(--jade);margin-top:4px;font-weight:600}
 .zw-en{font-size:16px;margin-top:4px}
 .zw-ctx{font-family:var(--f-read);font-size:14.5px;color:var(--muted);margin-top:10px;font-style:italic}
@@ -484,7 +485,7 @@ function openSheet(el,ctx){closeSheet();selEl=el;el.classList.add('sel');
   back=document.createElement('div');back.className='zw-back';back.onclick=closeSheet;document.body.appendChild(back);
   sheet=document.createElement('div');sheet.className='zw-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Wort');
   const head=g?g[0]:lem;
-  sheet.innerHTML=`<div class="zw-top"><div class="zw-h" lang="de">${esc(w)}</div><button class="zw-x" type="button" aria-label="Schließen">×</button></div>
+  sheet.innerHTML=`<div class="zw-top"><div class="zw-h" lang="de">${esc(w)}</div>${navH(el)}<button class="zw-x" type="button" aria-label="Schließen">×</button></div>
    ${head&&head!==w?`<div class="zw-lem">${esc(head)}</div>`:''}
    <div class="zw-en">${g?esc(g[1]):'<span style="color:var(--muted)">Kein Eintrag im Wörterbuch dieses Kurses.</span>'}</div>
    <div class="zw-ctx">${esc(ctx.t)}</div>
@@ -492,9 +493,19 @@ function openSheet(el,ctx){closeSheet();selEl=el;el.classList.add('sel');
    <div class="zw-links">Online: <a href="https://www.dwds.de/wb/${encodeURIComponent(lem)}" target="_blank" rel="noopener">DWDS</a> · <a href="https://www.dict.cc/?s=${encodeURIComponent(lem)}" target="_blank" rel="noopener">dict.cc</a> · <a href="https://de.wiktionary.org/wiki/${encodeURIComponent(lem)}" target="_blank" rel="noopener">Wiktionary</a></div>`;
   document.body.appendChild(sheet);
   sheet.querySelector('.zw-x').onclick=closeSheet;
+  sheet.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>stepWord(+b.dataset.nav));
   sheet.querySelector('[data-z="play"]').onclick=()=>playSeg(ctx.pid,ctx.s,ctx.e);
   sheet.querySelector('[data-z="mark"]').onclick=()=>{const W=wLoad();if(W[lem])delete W[lem];else W[lem]={w,h:head,g:g?g[1]:'',c:[{pid:ctx.pid,s:ctx.s,e:ctx.e,t:ctx.t,w}],pid:ctx.pid,t:Date.now(),b:0,d:today()};wSave(W);paintUnk();closeSheet()};
 }
+/* ‹ › in the word sheet: step to the previous / next word of the transcript without closing it (also ← →) */
+function navList(){return [...document.querySelectorAll('#main .ln .w')].filter(x=>{const ln=x.closest('.ln');if(!S.tr&&!ln.classList.contains('peek'))return false;return x.getClientRects().length>0})}
+function navH(el){const L=navList(),i=L.indexOf(el);if(i<0)return '';
+  return `<span class="zw-navs"><button class="zw-nav" type="button" data-nav="-1" aria-label="Vorheriges Wort" title="Vorheriges Wort (←)"${i>0?'':' disabled'}>‹</button><button class="zw-nav" type="button" data-nav="1" aria-label="Nächstes Wort" title="Nächstes Wort (→)"${i<L.length-1?'':' disabled'}>›</button></span>`}
+function stepWord(d){if(!selEl||!part)return;const L=navList(),el=L[L.indexOf(selEl)+d];if(!el)return;const ln=el.closest('.ln'),X=LINES[+ln.dataset.k];if(!X)return;
+  openSheet(el,{pid:part.id,s:X.s,e:X.e,t:X.t});
+  const r=el.getBoundingClientRect(),top=sheet?sheet.getBoundingClientRect().top:innerHeight;if(r.top<70||r.bottom>top-10)scrollBy({top:r.top-Math.max(70,(top-r.height)/2.6)})}
+document.addEventListener('keydown',e=>{if(!sheet||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();e.stopPropagation();stepWord(e.key==='ArrowRight'?1:-1)});
 function paintUnk(){const W=wLoad();document.querySelectorAll('#main .w').forEach(x=>x.classList.toggle('unk',!!W[lemmaOf(x.textContent)]))}
 /* ---------- mistakes view ---------- */
 function setTab(id,remember=true){const panes=[...document.querySelectorAll('#main .tabpane')];if(!panes.length)return;
