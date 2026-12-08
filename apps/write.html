@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Письмо · Writing</title>
+<style>
+:root{
+  --bg:#F3F4F1;--surface:#FFFFFF;--ink:#1D2320;--muted:#5E6A64;--line:#D9DFDB;
+  --jade:#2B6F8F;--jade-soft:#E2EEF4;--seal:#B5442F;--seal-soft:#F7E5E0;--gold:#9A6A12;--gold-soft:#F6ECD6;--ok:#2B7A5E;--ok-soft:#E1EFE9;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121615;--surface:#1A201E;--ink:#E3EBE7;--muted:#93A39C;--line:#2C3633;
+  --jade:#7CC0E0;--jade-soft:#1C2C34;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121615;--surface:#1A201E;--ink:#E3EBE7;--muted:#93A39C;--line:#2C3633;
+  --jade:#7CC0E0;--jade-soft:#1C2C34;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input,textarea,select{font:inherit;color:inherit}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 90px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+h1 small{font-size:.55em;color:var(--muted);font-weight:400}
+.lede{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#sdue{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.intro{color:var(--muted);font-size:14px;margin:0 0 12px;max-width:68ch}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.chip small{color:var(--muted);font-weight:400}
+select.sel{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;min-height:38px;max-width:100%;font-size:14px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:13.5px}
+.btn.warn{border-color:var(--seal);color:var(--seal)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.q{font-family:var(--f-read);font-size:17px;line-height:1.5}
+.q.src{border-left:3px solid var(--jade);padding:4px 0 4px 12px}
+.sub{font-size:12.5px;color:var(--muted)}
+.fb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.fb.good{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.fb.info{background:var(--gold-soft);border:1px solid var(--gold)}
+.fb b.v{display:block;margin-bottom:2px}
+input.txt,textarea.txt{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-family:var(--f-read);font-size:16px}
+textarea.txt{min-height:110px;resize:vertical;line-height:1.55}
+textarea.txt.big{min-height:220px}
+textarea.txt.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:140px}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin:22px 0 6px;font-weight:700}
+.player{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.player .pc{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* comparison */
+.diff{font-family:var(--f-read);font-size:17px;line-height:2;word-spacing:.05em}
+.diff .eq{}
+.diff .cs{border-bottom:2px dotted var(--gold)}
+.diff .mi{color:var(--ok);background:var(--ok-soft);border-radius:4px;padding:0 3px;font-weight:600}
+.diff .ex{color:var(--seal);text-decoration:line-through;text-decoration-thickness:1.5px;padding:0 2px}
+.diff .rp{border:1px dashed var(--line);padding:1px 3px;border-radius:6px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.diff .rp .ex{padding:0}
+.diff .rp:hover{border-color:var(--jade)}
+.diff .rp.pk{border:1px solid var(--jade);background:var(--jade-soft)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend span b{font-weight:600}
+.score{font-size:26px;font-family:var(--f-read);color:var(--jade);line-height:1}
+.orig{font-family:var(--f-read);font-size:15.5px;line-height:1.6;display:grid;gap:6px}
+.orig .tr{color:var(--muted);font-size:14px}
+.py{font-family:var(--f-ui);font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+details.tx{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px}
+details.tx summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style:none}
+details.tx summary::-webkit-details-marker{display:none}
+details.tx .ln{padding:6px 0;border-top:1px solid var(--line)}
+details.tx .ln .tr{color:var(--muted);font-size:14px}
+.wc{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wc.ok{color:var(--ok);font-weight:700}.wc.over{color:var(--gold);font-weight:700}
+.check{display:grid;gap:2px}
+.check div{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:3px 0;color:var(--muted)}
+.check div::before{content:"○";flex:none;width:16px;text-align:center}
+.check div.on{color:var(--ok);font-weight:600}.check div.on::before{content:"✓"}
+.check div button{border:0;background:none;padding:0;cursor:pointer;color:inherit;text-align:left;font:inherit}
+.items{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px}
+.it .w{font-family:var(--f-read);color:var(--seal);text-decoration:line-through;text-decoration-thickness:1px}
+.it .r{font-family:var(--f-read);color:var(--ok);font-weight:600}
+.it .x{grid-column:2/4;font-size:13px;color:var(--muted)}
+.it .c{grid-column:2/4;font-size:13px;color:var(--muted);font-family:var(--f-read)}
+.it input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--jade)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);white-space:nowrap}
+.tag.due{border-color:var(--gold);color:var(--gold)}
+.ctx{font-family:var(--f-read);font-size:17px;line-height:1.6}
+.ctx mark{background:var(--seal-soft);color:var(--seal);border-radius:4px;padding:0 3px;text-decoration:line-through;text-decoration-thickness:1px}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.kbh{font-size:12px;color:var(--muted);margin:18px 0 0}
+@media (hover:none){.kbh{display:none}}
+@media (max-width:640px){.wrap{padding-bottom:110px}.stat{min-width:54px}.q{font-size:16px}.diff{font-size:16px}.card{padding:14px}.card .card{padding:12px;border-radius:12px}.player .chip{min-height:32px;padding:4px 10px}}
+pre.pv{white-space:pre-wrap;font-size:12.5px;max-height:220px;overflow:auto;background:var(--bg);border-radius:8px;padding:10px;margin:6px 0 0}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow" id="eyebrow"></div><h1 id="h1"></h1><p class="lede" id="lede"></p></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span id="lDue"></span></div><div class="stat"><b id="sKnown">0</b><span id="lKnown"></span></div><div class="stat"><b id="sMiss">0</b><span id="lMiss"></span></div></div>
+  <button type="button" id="sdue" tabindex="-1" aria-hidden="true">due</button>
+</header>
+<nav class="seg" role="tablist" id="tabs"></nav>
+<main id="app"></main>
+<p class="kbh" id="kb"></p>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+/* ===== Письмо · Schreiben · 写作 — writing practice, one page, three instances (ruwr · dewr · zhwr) =====
+   1 Dictogloss: listen to a passage from your listenings, write it from memory, compare word by word with the transcript.
+   2 Back-translation: write the original sentence from its translation, compare.
+   3 Rewrite: transformation tasks (passive, reported speech, participles, 把/被 …), marked automatically.
+   4 Summary & response: write about a listening, with word count, a phrase checklist and saved drafts.
+   5 Correction: copy any text with a ready correction prompt (Claude / a teacher); optional LanguageTool check (RU/DE, online).
+   6 Error log: corrections become cards with spaced repetition and an Anki export. */
+const INST={ruwr:'ru',dewr:'de',zhwr:'zh'};
+const UIS={
+ru:{lang:'ru',title:'Русский · Письмо',eyebrow:'Русский · письмо',h1:'Письмо',lede:'Пишите сами: диктоглосс и обратный перевод по вашим записям, перефразирование, пересказ, исправление и журнал ошибок.',
+ due:'К повтору',known:'Усвоено',miss:'Ошибок',
+ tDg:'Диктоглосс',tBt:'Обратный перевод',tRw:'Перефразирование',tSum:'Пересказ',tFix:'Исправление',tLog:'Мои ошибки',
+ src:'Источник',ep:'Запись',any:'— любая —',len:'Отрывок',check:'Проверить',next:'Дальше',rand:'Случайный',play:'▶ Слушать',plays:'прослушиваний',speed:'Скорость',
+ show:'Показать',hide:'Скрыть',yours:'Ваш текст',orig:'Оригинал',okToo:'Мой вариант тоже верен',toLog:'В журнал ошибок',added:'Добавлено в журнал',addSel:'Добавить выбранные',
+ copyFb:'Скопировать для проверки',copied:'Скопировано — вставьте в чат с Claude или отправьте преподавателю',copyFail:'Не удалось скопировать: выделите текст ниже вручную.',dl:'Скачать .txt',clear:'Очистить',sure:'Точно удалить?',
+ loading:'Загрузка…',loadErr:'Не удалось загрузить данные. Откройте приложение один раз с интернетом.',none:'Здесь пока ничего нет.',words:'слов',
+ recovered:'слов восстановлено',lgEq:'совпало',lgMi:'не хватает',lgEx:'лишнее / иначе',lgCs:'регистр букв',pickHint:'Нажмите на исправление, чтобы выбрать его для журнала.',
+ dgLede:'Прослушайте отрывок 2–3 раза, не глядя в текст. Потом запишите его по памяти — смысл важнее точных слов. Проверка покажет, чего не хватает.',
+ dgSizes:[['1','1 предложение'],['3','2–3'],['5','4–5']],dgPh:'Запишите то, что услышали…',dgSeq:'По порядку',
+ btLede:'Перед вами перевод фразы из ваших записей. Напишите оригинал по-русски, затем сравните.',btFrom:'Перевод (FR)',btLens:[['s','короткие'],['m','средние'],['l','длинные']],btPh:'Напишите фразу по-русски…',btHint:'Подсказка',btPerfect:'Точно как в оригинале!',btHintTxt:(n,f)=>n+' слов, начало: «'+f+' …»',
+ rwLede:'Преобразуйте предложение по заданию. Ответ проверяется автоматически; в творческих заданиях сравните с образцом и оцените себя.',rwAll:'Все',rwPh:'Ваш вариант…',rwModel:'Образец',rwRight:'Верно!',rwWrong:'Не совсем.',rwSelf:'Оцените себя:',rwGot:'Получилось',rwNot:'Не совсем',rwProg:(a,b)=>a+' из '+b+' решено',rwAlt:'Другие верные варианты',
+ sumLede:'Выберите запись и задание. Пишите, не открывая текст; потом проверьте факты по расшифровке и отправьте текст на проверку.',sumTask:'Задание',sumOwn:'Своя тема',sumOwnPh:'Например: проанализируйте образ главного героя повести…',sumPh:'Ваш текст…',sumPhr:'Фразы-помощники (отмечаются сами)',sumTr:'Расшифровка записи',sumTrWarn:'Откройте после того, как напишете.',target:'цель',
+ fixLede:'Напишите любой текст (или вставьте пересказ). Кнопка копирует его вместе с готовым заданием для проверки: вставьте в Claude или отправьте преподавателю. Ответ с исправлениями вставьте ниже — ошибки станут карточками.',
+ fixText:'1. Текст',fixPh:'Ваш текст…',fixLvl:'Уровень',fixTask:'О чём текст (необязательно)',fixTaskPh:'Например: эссе о фильме «Брат»',fixPrompt:'Показать задание для проверки',
+ fixLT:'Проверить онлайн (LanguageTool)',fixLTnote:'Нужен интернет; текст отправляется на languagetool.org. Находит в основном грамматику и орфографию, не стиль.',fixLTerr:'LanguageTool недоступен (нет сети?).',fixLTnone:'LanguageTool ничего не нашёл.',
+ fixPaste:'2. Вставьте ответ с исправлениями',fixPastePh:'Вставьте сюда ответ Claude или преподавателя. Строки вида  ERR: неверно => верно | тип | объяснение  станут карточками.',fixParse:'Найти исправления',fixFound:n=>'Найдено исправлений: '+n,fixNone:'Строк «ERR: … => …» не найдено. Можно добавить ошибку вручную в «Мои ошибки».',
+ logLede:'Ваши ошибки — лучшие карточки. Повторяйте их по графику; экспорт в Anki — с колодой по типам.',logReview:'Повторить',logPractice:'Повторить все',logList:'Список',logNew:'Добавить вручную',
+ logW:'Как было (ошибка)',logR:'Как правильно',logX:'Объяснение',logC:'Контекст (необязательно)',logSave:'Сохранить',logEmpty:'Журнал пуст. Ошибки появятся из диктоглосса, обратного перевода, перефразирования и исправлений.',logDone:'На сегодня всё! Следующие карточки — завтра.',
+ logFixQ:'Исправьте выделенное:',logTrQ:'Напишите по-русски:',logPh:'Правильный вариант…',again:'Ещё раз',good:'Знаю',answer:'Ответ:',logDel:'Удалить',anki:'Экспорт в Anki',due2:'к повтору',all:'Все',
+ tp:{grammar:'грамматика',vocab:'лексика',spelling:'орфография',order:'порядок слов',style:'стиль',punct:'пунктуация',dg:'диктоглосс',bt:'перевод',rw:'перефраз.',other:'другое'},
+ keys:'Клавиши: Ctrl+Enter — проверить / дальше в поле ввода · Enter — то же вне поля · Alt+R — слушать · [ ] — раздел'},
+de:{lang:'de',title:'Deutsch · Schreiben',eyebrow:'Deutsch · Schreiben',h1:'Schreiben',lede:'Selbst schreiben: Diktogloss und Rückübersetzung aus Ihrem Material, Umformungen, Zusammenfassungen, Korrektur und Fehlerkartei.',
+ due:'Fällig',known:'Sicher',miss:'Fehler',
+ tDg:'Diktogloss',tBt:'Rückübersetzung',tRw:'Umformen',tSum:'Zusammenfassen',tFix:'Korrektur',tLog:'Meine Fehler',
+ src:'Quelle',ep:'Aufnahme',any:'— beliebig —',len:'Abschnitt',check:'Prüfen',next:'Weiter',rand:'Zufällig',play:'▶ Anhören',plays:'Mal gehört',speed:'Tempo',
+ show:'Zeigen',hide:'Ausblenden',yours:'Ihr Text',orig:'Original',okToo:'Meine Version ist auch richtig',toLog:'In die Fehlerkartei',added:'In die Fehlerkartei übernommen',addSel:'Ausgewählte übernehmen',
+ copyFb:'Zur Korrektur kopieren',copied:'Kopiert — in den Chat mit Claude einfügen oder an die Lehrkraft schicken',copyFail:'Kopieren nicht möglich: Text unten bitte von Hand markieren.',dl:'.txt herunterladen',clear:'Leeren',sure:'Wirklich löschen?',
+ loading:'Wird geladen…',loadErr:'Daten konnten nicht geladen werden. Öffnen Sie die App einmal mit Internet.',none:'Hier gibt es noch nichts.',words:'Wörter',
+ recovered:'der Wörter getroffen',lgEq:'gleich',lgMi:'fehlt',lgEx:'zu viel / anders',lgCs:'Groß-/Kleinschreibung',pickHint:'Tippen Sie auf eine Korrektur, um sie für die Fehlerkartei auszuwählen.',
+ dgLede:'Hören Sie den Abschnitt 2–3 Mal, ohne mitzulesen. Schreiben Sie ihn dann aus dem Gedächtnis auf — der Inhalt zählt mehr als jedes Wort. Die Prüfung zeigt, was fehlt.',
+ dgSizes:[['1','1 Satz'],['3','2–3'],['5','4–5']],dgPh:'Schreiben Sie auf, was Sie gehört haben…',dgSeq:'Der Reihe nach',
+ btLede:'Sie sehen die englische Übersetzung eines Satzes aus dem Satzbau-Drill. Schreiben Sie den deutschen Satz und vergleichen Sie.',btFrom:'Englisch',btLens:[['B1','B1'],['B2','B2'],['C1','C1'],['C2','C2']],btPh:'Schreiben Sie den Satz auf Deutsch…',btHint:'Tipp',btPerfect:'Genau wie im Original!',btHintTxt:(n,f)=>n+' Wörter, Anfang: „'+f+' …“',
+ rwLede:'Formen Sie den Satz nach der Anweisung um. Die Lösung wird automatisch geprüft; bei freien Aufgaben vergleichen Sie mit dem Muster und bewerten sich selbst.',rwAll:'Alle',rwPh:'Ihre Version…',rwModel:'Muster',rwRight:'Richtig!',rwWrong:'Noch nicht ganz.',rwSelf:'Selbsteinschätzung:',rwGot:'Gelungen',rwNot:'Noch nicht',rwProg:(a,b)=>a+' von '+b+' gelöst',rwAlt:'Weitere richtige Lösungen',
+ sumLede:'Wählen Sie eine Aufnahme und eine Aufgabe. Schreiben Sie ohne Transkript; prüfen Sie danach die Fakten und schicken Sie den Text zur Korrektur.',sumTask:'Aufgabe',sumOwn:'Eigenes Thema',sumOwnPh:'Zum Beispiel: Analysieren Sie die Rolle der Erzählerin …',sumPh:'Ihr Text…',sumPhr:'Redemittel (werden automatisch abgehakt)',sumTr:'Transkript der Aufnahme',sumTrWarn:'Erst nach dem Schreiben öffnen.',target:'Ziel',
+ fixLede:'Schreiben Sie einen beliebigen Text (oder fügen Sie eine Zusammenfassung ein). Die Taste kopiert ihn zusammen mit einem fertigen Korrekturauftrag: in Claude einfügen oder an die Lehrkraft schicken. Die Antwort mit den Korrekturen fügen Sie unten ein — die Fehler werden zu Karten.',
+ fixText:'1. Text',fixPh:'Ihr Text…',fixLvl:'Niveau',fixTask:'Worum geht es? (optional)',fixTaskPh:'Zum Beispiel: Erörterung zum Thema Grundeinkommen',fixPrompt:'Korrekturauftrag anzeigen',
+ fixLT:'Online prüfen (LanguageTool)',fixLTnote:'Braucht Internet; der Text wird an languagetool.org geschickt. Findet vor allem Grammatik und Rechtschreibung, keinen Stil.',fixLTerr:'LanguageTool nicht erreichbar (kein Netz?).',fixLTnone:'LanguageTool hat nichts gefunden.',
+ fixPaste:'2. Antwort mit Korrekturen einfügen',fixPastePh:'Antwort von Claude oder der Lehrkraft hier einfügen. Zeilen wie  ERR: falsch => richtig | Typ | Erklärung  werden zu Karten.',fixParse:'Korrekturen finden',fixFound:n=>'Gefundene Korrekturen: '+n,fixNone:'Keine Zeilen „ERR: … => …“ gefunden. Fehler lassen sich auch unter „Meine Fehler“ von Hand anlegen.',
+ logLede:'Ihre eigenen Fehler sind die besten Karten. Wiederholen Sie sie nach Plan; der Anki-Export legt pro Fehlertyp ein Unterdeck an.',logReview:'Wiederholen',logPractice:'Alle üben',logList:'Liste',logNew:'Von Hand anlegen',
+ logW:'Falsch',logR:'Richtig',logX:'Erklärung',logC:'Kontext (optional)',logSave:'Speichern',logEmpty:'Noch keine Fehler. Sie kommen aus Diktogloss, Rückübersetzung, Umformen und Korrektur.',logDone:'Für heute fertig! Die nächsten Karten kommen morgen.',
+ logFixQ:'Korrigieren Sie die markierte Stelle:',logTrQ:'Auf Deutsch:',logPh:'Richtige Version…',again:'Nochmal',good:'Gewusst',answer:'Lösung:',logDel:'Löschen',anki:'Anki-Export',due2:'fällig',all:'Alle',
+ tp:{grammar:'Grammatik',vocab:'Wortschatz',spelling:'Rechtschreibung',order:'Wortstellung',style:'Stil',punct:'Zeichensetzung',dg:'Diktogloss',bt:'Übersetzung',rw:'Umformung',other:'Sonstiges'},
+ keys:'Tasten: Strg+Enter — prüfen / weiter im Textfeld · Enter — dasselbe außerhalb · Alt+R — anhören · [ ] — Abschnitt'},
+zh:{lang:'zh',title:'中文 · 写作 Writing',eyebrow:'中文 · 写作 writing',h1:'写作 <small>Writing</small>',lede:'Write it yourself: dictogloss and back-translation from your listenings, rewriting drills, summaries, correction and an error log.',
+ due:'Due',known:'Solid',miss:'Errors',
+ tDg:'听写 Dictogloss',tBt:'回译 Back-translate',tRw:'改写 Rewrite',tSum:'复述 Summary',tFix:'批改 Correction',tLog:'错题本 Errors',
+ src:'Source',ep:'Recording',any:'— any —',len:'Passage',check:'Check',next:'Next',rand:'Random',play:'▶ Listen',plays:'plays',speed:'Speed',
+ show:'Show',hide:'Hide',yours:'Your text',orig:'Original',okToo:'My version is right too',toLog:'Add to error log',added:'Added to the error log',addSel:'Add selected',
+ copyFb:'Copy for correction',copied:'Copied — paste it into a chat with Claude or send it to your teacher',copyFail:'Could not copy: select the text below by hand.',dl:'Download .txt',clear:'Clear',sure:'Really delete?',
+ loading:'Loading…',loadErr:'Could not load the data. Open the app once while online.',none:'Nothing here yet.',words:'字',
+ recovered:'of the original recovered',lgEq:'same',lgMi:'missing',lgEx:'extra / different',lgCs:'',pickHint:'Tap a correction to select it for the error log.',
+ dgLede:'Listen to the passage 2–3 times without reading. Then write it down from memory — meaning matters more than every word. Type characters, or toneless pinyin (switch below).',
+ dgSizes:[['1','1 sentence'],['3','2–3'],['5','4–5']],dgPh:'写下你听到的内容…',dgSeq:'In order',
+ btLede:'You see the English translation of a line from your listenings. Write the Chinese original, then compare. Characters or toneless pinyin.',btFrom:'English',btLens:[['s','short'],['m','medium'],['l','long']],btPh:'用中文写…',btHint:'Hint',btPerfect:'Exactly like the original!',btHintTxt:(n,f)=>n+' characters, starts with “'+f+'…”',
+ rwLede:'Rewrite the sentence as instructed. Answers are checked automatically; for free tasks compare with the model and grade yourself.',rwAll:'All',rwPh:'你的句子…',rwModel:'Model',rwRight:'对了！',rwWrong:'不太对。',rwSelf:'Grade yourself:',rwGot:'Got it',rwNot:'Not quite',rwProg:(a,b)=>a+' of '+b+' solved',rwAlt:'Other correct answers',
+ sumLede:'Choose a recording and a task. Write without the transcript; then check the facts against it and send your text for correction.',sumTask:'Task',sumOwn:'Own topic',sumOwnPh:'e.g. 分析小说主人公的性格…',sumPh:'你的文章…',sumPhr:'Useful phrases (ticked automatically)',sumTr:'Transcript',sumTrWarn:'Open it after writing.',target:'target',
+ fixLede:'Write any text (or paste a summary). The button copies it together with a ready correction request: paste it into Claude or send it to your teacher. Paste the corrected answer below — the errors become cards.',
+ fixText:'1. Text',fixPh:'你的文章…',fixLvl:'Level',fixTask:'What is it about? (optional)',fixTaskPh:'e.g. a review of 《黑球》',fixPrompt:'Show the correction request',
+ fixLT:'',fixLTnote:'',fixLTerr:'',fixLTnone:'',
+ fixPaste:'2. Paste the answer with corrections',fixPastePh:'Paste the answer from Claude or your teacher. Lines like  ERR: wrong => right | type | explanation  become cards.',fixParse:'Find corrections',fixFound:n=>'Corrections found: '+n,fixNone:'No “ERR: … => …” lines found. You can add an error by hand under Errors.',
+ logLede:'Your own mistakes make the best cards. Review them on schedule; the Anki export makes one subdeck per error type.',logReview:'Review',logPractice:'Practise all',logList:'List',logNew:'Add by hand',
+ logW:'Wrong',logR:'Right',logX:'Explanation',logC:'Context (optional)',logSave:'Save',logEmpty:'No errors yet. They come from dictogloss, back-translation, rewriting and correction.',logDone:'Done for today! The next cards are due tomorrow.',
+ logFixQ:'Fix the marked part:',logTrQ:'In Chinese:',logPh:'Correct version…',again:'Again',good:'Knew it',answer:'Answer:',logDel:'Delete',anki:'Anki export',due2:'due',all:'All',
+ tp:{grammar:'grammar',vocab:'vocabulary',spelling:'characters',order:'word order',style:'style',punct:'punctuation',dg:'dictogloss',bt:'translation',rw:'rewrite',other:'other'},
+ keys:'Keys: Ctrl+Enter — check / next in a text box · Enter — the same outside · Alt+R — listen · [ ] — section'}
+};
+const LNAME={ru:'Russian',de:'German',zh:'Chinese (Mandarin, simplified characters)'};
+const LVLS={ru:['B2','C1','C2'],de:['B2','C1','C2'],zh:['HSK 3','HSK 4','HSK 5']};
+const SRCS={
+ ru:[{k:'rul',n:'Аудирование',kind:'rul'}],
+ de:[{k:'dehoer',n:'Hören',kind:'dehoer'}],
+ zh:[{k:'zhl',n:'听力 1',url:'listening-data.json',au:id=>'audio-'+(+id<=68?1:2)+'/'+id+'.webm'},
+     {k:'zhl2',n:'听力 2',url:'listening2-data.json',au:id=>'audio-'+(+id<=87?3:4)+'/'+id+'.webm'},
+     {k:'zhpod',n:'播客 Podcasts',url:'podcast-data.json',au:id=>'audio-6/'+id+'.webm'},
+     {k:'zhmy',n:'神秘的电话',url:'story-data.json',au:id=>'audio-5/'+id+'.webm'},
+     {k:'zhalien',n:'外星人在上海',url:'alien-data.json',au:id=>'audio-8/'+id+'.webm'},
+     {k:'zhfog',n:'雾中的第十三封信',url:'fog-data.json',au:id=>'audio-7/'+id+'.webm'}]
+};
+const SYL=new Set(["a","ai","an","ang","ba","bai","ban","bang","bao","bei","ben","bi","bia","bian","biao","bie","bing","bo","bu","ca","cai","can","cao","ce","cen","ceng","cha","chai","chan","chang","chao","che","chen","cheng","chi","chong","chou","chu","chuan","chuang","chui","chun","ci","cong","cu","cun","cuo","da","dai","dan","dang","dao","de","dei","deng","di","dian","diao","ding","diu","dong","dou","du","duan","dui","dun","duo","e","eng","er","fa","fan","fang","fei","fen","feng","fu","ga","gai","gan","gang","gao","ge","gei","gen","geng","gong","gou","gu","gua","guai","guan","guang","gui","guo","ha","hai","han","hang","hao","he","hei","hen","heng","hm","hong","hou","hu","hua","huai","huan","huang","hui","hun","huo","ji","jia","jian","jiang","jiao","jie","jin","jing","jiu","ju","jue","jun","ka","kai","kan","kang","kao","ke","ken","kong","kou","ku","kua","kuai","kuan","kuang","kun","kuo","la","lai","lan","lang","lao","le","lei","leng","li","lia","lian","liang","liao","lie","lin","ling","liu","long","lou","lu","luan","lue","lun","luo","m","ma","mai","man","mang","mao","me","mei","men","meng","mi","mian","miao","min","ming","mo","mu","n","na","nai","nan","nao","ne","nei","neng","ng","ni","nian","niang","nin","niu","nong","nu","nuan","nue","nuo","o","ou","pa","pai","pan","pang","pao","pei","peng","pi","pian","piao","pin","ping","po","pu","qi","qia","qian","qiang","qiao","qie","qin","qing","qiong","qiu","qu","quan","que","qun","r","ran","rang","rao","re","ren","reng","ri","rong","rou","ru","ruan","sai","san","sang","sao","se","sha","shai","shan","shang","shao","she","shei","shen","sheng","shi","shou","shu","shua","shuang","shui","shun","shuo","si","song","sou","su","suan","sui","sun","suo","ta","tai","tan","tang","tao","te","teng","ti","tian","tiao","tie","ting","tong","tou","tu","tuan","tui","tun","tuo","wa","wai","wan","wang","wei","wen","wo","wu","xi","xia","xian","xiang","xiao","xie","xin","xing","xiong","xiu","xu","xuan","xue","ya","yan","yang","yao","ye","yi","yin","ying","yo","yong","you","yu","yuan","yue","yun","za","zai","zan","zang","zao","zen","zeng","zha","zhan","zhang","zhao","zhe","zhei","zhen","zheng","zhi","zhong","zhou","zhu","zhua","zhuai","zhuan","zhuang","zhui","zhun","zhuo","zi","zong","zou","zu","zui","zun","zuo"]);
+const BASE=/\/apps\/[^/]*$/.test(location.pathname)?'../':'';
+const IV=[0,1,3,7,16,35],DAY=864e5,today=()=>Math.floor(Date.now()/DAY);
+let L='ru',U=UIS.ru,W=null,S=null,LSK='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+function get(u,txt){const f=x=>fetch(x).then(r=>{if(!r.ok)throw new Error(r.status);return txt?r.text():r.json()});return f(BASE+u)}
+function el(h){const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild}
+function dlFile(name,text,type){const b=new Blob([text],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function copyText(t,okEl,fallbackBox){const done=()=>{if(okEl){okEl.textContent=U.copied;okEl.className='fb good';okEl.hidden=false}},
+  fail=()=>{if(okEl){okEl.textContent=U.copyFail;okEl.className='fb bad';okEl.hidden=false}if(fallbackBox){fallbackBox.open=true;const p=fallbackBox.querySelector('pre');if(p){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}}};
+  try{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done,()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();ok?done():fail()}catch(e){fail()}})}catch(e){fail()}}
+
+/* ---------- text normalisation and comparison ---------- */
+function stripTone(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ü|ü/g,'u')}
+function normW(w){let s=String(w).normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/ß/g,'ss').replace(/[’‘`´]/g,"'").replace(/­/g,'');return s}
+function tokWords(text){const out=[];const re=/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;let m;while((m=re.exec(text)))out.push({s:m[0],n:normW(m[0])});return out}
+function tokHan(text){const out=[];const re=/\p{Script=Han}|[A-Za-z0-9]+/gu;let m;while((m=re.exec(text)))out.push({s:m[0],n:m[0].toLowerCase()});return out}
+function sylSplit(word){/* greedy longest match on pinyin syllables (toneless) */const w=stripTone(word).toLowerCase().replace(/v/g,'u').replace(/[^a-z]/g,'');const out=[];let i=0;
+  while(i<w.length){let k=Math.min(6,w.length-i),hit='';for(;k>0;k--){const c=w.substr(i,k);if(SYL.has(c)){
+      /* don't swallow the initial of the next syllable (xian|g… vs xi|ang…): prefer a split that lets the rest parse */
+      hit=c;const rest=w.slice(i+k);if(!rest||SYL.has(rest.slice(0,1))||[...Array(6)].some((_,j)=>SYL.has(rest.slice(0,j+1))))break}}
+    if(!hit){hit=w[i]}out.push(hit);i+=hit.length}return out}
+function tokPy(text){const out=[];const re=/[A-Za-zÀ-ɏüǛ-ͯ]+/g;let m;while((m=re.exec(String(text).normalize('NFD'))))sylSplit(m[0]).forEach(s=>out.push({s:s,n:s,p:1}));return out}
+function toks(text,mode){if(L!=='zh')return tokWords(text);return mode==='py'?tokPy(text):tokHan(text)}
+/* LCS alignment → segments: e (equal), m (missing from yours), x (extra in yours), r (replaced) */
+function align(A,B){const n=A.length,m=B.length;if(n*m>900000){/* very long: fall back to a greedy comparison */return A.map(a=>({t:'e',a:[a],b:[a]}))}
+  const dp=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=A[i].n===B[j].n?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const ops=[];let i=0,j=0;while(i<n&&j<m){if(A[i].n===B[j].n){ops.push({t:'e',a:[A[i]],b:[B[j]]});i++;j++}else if(dp[i+1][j]>=dp[i][j+1]){ops.push({t:'m',a:[A[i]],b:[]});i++}else{ops.push({t:'x',a:[],b:[B[j]]});j++}}
+  while(i<n)ops.push({t:'m',a:[A[i++]],b:[]});while(j<m)ops.push({t:'x',a:[],b:[B[j++]]});
+  /* merge runs: missing+extra next to each other = a replacement */
+  const out=[];for(const o of ops){const p=out[out.length-1];
+    if(p&&o.t!=='e'&&p.t!=='e'){p.a=p.a.concat(o.a);p.b=p.b.concat(o.b);p.t=p.a.length&&p.b.length?'r':(p.a.length?'m':'x')}
+    else if(p&&o.t==='e'&&p.t==='e'){p.a=p.a.concat(o.a);p.b=p.b.concat(o.b)}
+    else out.push({t:o.t,a:o.a.slice(),b:o.b.slice()})}
+  return out}
+function sepOf(ts){return L==='zh'&&!(ts&&ts[0]&&ts[0].p)?'':' '}
+function joinT(ts){return ts.map(t=>t.s).join(sepOf(ts))}
+function compare(orig,yours,mode){const A=toks(orig,mode),B=toks(yours,mode);const seg=align(A,B);const eq=seg.filter(s=>s.t==='e').reduce((n,s)=>n+s.a.length,0);
+  return {seg,A,B,eq,score:A.length?eq/Math.max(A.length,B.length):0,exact:A.length===B.length&&eq===A.length}}
+function renderDiff(cmp,pickable){let h='<div class="diff">';cmp.seg.forEach((s,i)=>{
+  if(s.t==='e'){h+=s.a.map((t,k)=>{const y=s.b[k];const cs=L==='de'&&y&&y.s!==t.s&&y.s.toLowerCase()===t.s.toLowerCase();return '<span class="'+(cs?'cs':'eq')+'"'+(cs?' title="'+esc(y.s)+'"':'')+'>'+esc(t.s)+'</span>'}).join(sepOf(s.a))}
+  else if(s.t==='m')h+='<span class="mi">'+esc(joinT(s.a))+'</span>';
+  else if(s.t==='x')h+='<span class="ex">'+esc(joinT(s.b))+'</span>';
+  else h+=(pickable?'<span role="button" tabindex="0" class="rp" data-i="'+i+'">':'<span>')+'<span class="ex">'+esc(joinT(s.b))+'</span> <span class="mi">'+esc(joinT(s.a))+'</span>'+'</span>';
+  h+=sepOf(s.a.length?s.a:s.b)});
+  return h+'</div><div class="legend"><span><b class="diff mi" style="font-size:12px">abc</b> '+esc(U.lgMi)+'</span><span><b class="diff ex" style="font-size:12px;color:var(--seal);text-decoration:line-through">abc</b> '+esc(U.lgEx)+'</span>'+(L==='de'?'<span><b style="border-bottom:2px dotted var(--gold)">abc</b> '+esc(U.lgCs)+'</span>':'')+'</div>'}
+function countWords(t){if(L==='zh')return (String(t).match(/\p{Script=Han}/gu)||[]).length;return tokWords(t).length}
+
+/* ---------- listening material (read lazily from the bundle's own data) ---------- */
+const CACHE={};
+function loadSrc(src){if(CACHE[src.k])return CACHE[src.k];let p;
+  if(src.kind==='rul')p=get('apps/rul.html',true).then(h=>{const a=h.indexOf('<script id="lessonsData" type="application/json">');if(a<0)throw new Error('no data');const st=h.indexOf('>',a)+1,en=h.indexOf('<\/script>',st);
+    return JSON.parse(h.slice(st,en)).map(l=>({key:'rul:'+l.id,id:l.id,title:l.title,sub:l.titleFr||'',au:'audio-ru/'+l.id+'.mp3',
+      lines:l.sents.filter(x=>x.t==='n'||x.t==='q').map((x,i)=>({s:x.s,e:x.e,t:x.ru,tr:x.fr,b:0}))})).filter(e=>e.lines.length)});
+  else if(src.kind==='dehoer')p=get('dehoer-data.json').then(d=>d.parts.filter(p=>p.id!=='01').map(p=>{const lines=[];(p.blocks||[]).forEach((b,bi)=>(b.lines||[]).forEach(l=>{if(l[3]==='*'||!l[2])return;lines.push({s:l[0],e:l[1],t:l[2],b:bi})}));
+      return {key:'dehoer:'+p.id,id:p.id,title:p.title,sub:p.ex,au:p.video?'video-de/'+p.id+'.mp4':'audio-de/'+p.id+'.webm',lines}}).filter(e=>e.lines.length));
+  else p=get(src.url).then(d=>Object.values(d.p).filter(p=>p.kind!=='list').map(p=>{const lines=[];(p.blocks||[]).forEach((b,bi)=>(b.lines||[]).forEach(l=>{if(!l[2])return;lines.push({s:l[0],e:l[1],t:l[2],py:l[3]||'',tr:l[4]||'',b:bi})}));
+      return {key:src.k+':'+p.id,id:p.id,title:(p.zh?p.zh+' · ':'')+(p.title||''),sub:p.sub||'',au:src.au(p.id),lines}}).filter(e=>e.lines.length));
+  CACHE[src.k]=p.catch(e=>{delete CACHE[src.k];throw e});return CACHE[src.k]}
+function srcList(){return SRCS[L]}
+function curSrc(k){return srcList().filter(s=>s.k===(k||S.o.src))[0]||srcList()[0]}
+/* source + recording pickers; calls back with (episodes, chosen episode or null for any) */
+function pickers(v,key,cb){const box=el('<div class="opts"></div>');v.appendChild(box);
+  const ss=srcList();let sel=S.o[key]||{};if(!ss.some(s=>s.k===sel.src))sel={src:ss[0].k,ep:''};S.o[key]=sel;
+  let h='';if(ss.length>1)h+='<select class="sel" id="'+key+'-s" aria-label="'+esc(U.src)+'">'+ss.map(s=>'<option value="'+s.k+'"'+(s.k===sel.src?' selected':'')+'>'+esc(s.n)+'</option>').join('')+'</select>';
+  h+='<select class="sel" id="'+key+'-e" aria-label="'+esc(U.ep)+'" style="flex:1;min-width:0"><option>'+esc(U.loading)+'</option></select>';box.innerHTML=h;
+  const fill=()=>{const src=ss.filter(s=>s.k===sel.src)[0];const es=$(key+'-e');es.disabled=true;
+    loadSrc(src).then(eps=>{es.disabled=false;es.innerHTML=(cb.noAny?'':'<option value="">'+esc(U.any)+'</option>')+eps.map(e=>'<option value="'+esc(e.key)+'"'+(e.key===sel.ep?' selected':'')+'>'+esc(e.title)+'</option>').join('');
+      if(cb.noAny&&!eps.some(e=>e.key===sel.ep)){sel.ep=eps[0]&&eps[0].key||'';es.value=sel.ep}
+      if(!cb.noAny&&sel.ep&&!eps.some(e=>e.key===sel.ep))sel.ep='';
+      cb(eps,eps.filter(e=>e.key===sel.ep)[0]||null)},err=>{try{console.warn('write: could not load',src.k,err)}catch(x){}es.innerHTML='<option>'+esc(U.loadErr)+'</option>';cb(null,null)})};
+  if(ss.length>1)$(key+'-s').onchange=e=>{sel.src=e.target.value;sel.ep='';save();fill()};
+  $(key+'-e').onchange=e=>{sel.ep=e.target.value;save();fill()};
+  fill()}
+
+/* ---------- audio: play one clip of a recording ---------- */
+const AU=$('au');let stopAt=null,clipRate=1;
+AU.addEventListener('timeupdate',()=>{if(stopAt!=null&&AU.currentTime>=stopAt){AU.pause();stopAt=null}});
+function tick(){if(stopAt!=null&&!AU.paused){if(AU.currentTime>=stopAt){AU.pause();stopAt=null;return}requestAnimationFrame(tick)}}
+function playClip(url,s,e){const go=()=>{try{AU.currentTime=Math.max(0,s-0.05)}catch(x){}AU.playbackRate=clipRate;stopAt=e+0.15;AU.play().then(()=>requestAnimationFrame(tick),()=>{})};
+  if(AU.dataset.u!==url){AU.dataset.u=url;AU.src=BASE+url;AU.preload='auto';AU.addEventListener('loadedmetadata',go,{once:true});AU.load()}else go()}
+function stopClip(){stopAt=null;try{AU.pause()}catch(e){}}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang={ru:'ru-RU',de:'de-DE',zh:'zh-CN'}[L];u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- error log (cards) ---------- */
+function cards(){return S.log}
+function addCard(c){c.id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);c.at=Date.now();c.srs={b:0,d:today()};c.t=c.t||'other';
+  if(cards().some(x=>x.w===c.w&&x.r===c.r&&x.k===c.k))return false;cards().unshift(c);save();stats();return true}
+function dueCards(){const t=today();return cards().filter(c=>(c.srs||{}).d<=t)}
+function stats(){$('sDue').textContent=dueCards().length;$('sKnown').textContent=cards().filter(c=>(c.srs||{}).b>=3).length;$('sMiss').textContent=cards().length}
+window.__dpDue=()=>S?dueCards().length:0;
+function sentOf(text,frag){if(!text||!frag)return '';const i=text.indexOf(frag);if(i<0)return '';
+  const re=L==='zh'?/[。！？!?\n]/:/[.!?\n]/;let a=i,b=i+frag.length;while(a>0&&!re.test(text[a-1]))a--;while(b<text.length&&!re.test(text[b]))b++;return text.slice(a,Math.min(text.length,b+1)).trim()}
+function tagType(s){s=String(s||'').toLowerCase();
+  if(/gramm|грамм|语法|case|tense|aspect|agreement|падеж|вид/.test(s))return 'grammar';if(/vocab|word choice|лекс|wort|词汇|用词|colloc/.test(s))return 'vocab';
+  if(/spell|орфогр|recht|错别字|character|汉字|typo/.test(s))return 'spelling';if(/order|порядок|stellung|语序/.test(s))return 'order';
+  if(/punct|пункт|zeichen|标点/.test(s))return 'punct';if(/style|register|стил|stil|语体|风格/.test(s))return 'style';return 'other'}
+
+/* ---------- correction request (for Claude or a teacher) ---------- */
+function fbPrompt(task,text,extra){const lv=S.o.lvl||LVLS[L][1];
+  return 'You are an experienced, strict but encouraging teacher of '+LNAME[L]+'. Correct the text below, written by a learner aiming at level '+lv+'.\n'+
+  (task?'Task: '+task+'\n':'')+(extra?extra+'\n':'')+
+  '\nPlease answer in this order:\n1. The corrected text in full (keep my meaning; only change what is wrong or clearly unnatural).\n'+
+  '2. EVERY correction on its own line, exactly in this format, nothing else on the line:\nERR: <my wrong fragment, copied exactly> => <corrected fragment> | <type: grammar / vocabulary / spelling / word order / style / punctuation> | <short explanation in English>\n'+
+  '3. Two or three sentences of overall feedback: is it clear and coherent, is the register right, and what one thing should I work on next?'+
+  (L==='zh'?'\nFor Chinese, add pinyin in brackets after any new word you suggest.':'')+
+  '\n\nMy text:\n<<<\n'+text.trim()+'\n>>>'}
+function parseErr(txt){const out=[];String(txt).split(/\r?\n/).forEach(line=>{const l=line.replace(/\*\*|`/g,'').trim();
+  const m=l.match(/^(?:[-*•\d.)\s]*)ERR\s*:\s*(.+?)\s*(?:=>|⇒|->|→)\s*(.+?)\s*(?:\|\s*(.*?)\s*(?:\|\s*(.*))?)?$/i);if(!m)return;
+  const q=s=>String(s||'').trim().replace(/^["«„“'‘]+|["»“”'’]+$/g,'').trim();const w=q(m[1]),r=q(m[2]);if(!w&&!r)return;if(normW(w)===normW(r))return;
+  out.push({w,r,t:tagType(m[3]),x:(m[4]||(m[3]&&tagType(m[3])==='other'?m[3]:'')||'').trim()})});return out}
+
+/* =================== tabs =================== */
+let KEYH=null;
+const TABS=[['dg','tDg'],['bt','tBt'],['rw','tRw'],['sum','tSum'],['fix','tFix'],['log','tLog']];
+function tabs(){$('tabs').innerHTML=TABS.map(t=>'<button type="button" role="tab" data-t="'+t[0]+'">'+esc(U[t[1]])+'</button>').join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)}}
+function go(t,arg){S.tab=t;save();stopClip();KEYH=null;[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+  const v=$('app');v.innerHTML='';({dg:viewDg,bt:viewBt,rw:viewRw,sum:viewSum,fix:viewFix,log:viewLog})[t](v,arg);scrollTo(0,0)}
+function chips(label,list,cur,on){const d=document.createElement('div');d.className='opts';
+  d.innerHTML=(label?'<span class="lab">'+esc(label)+'</span>':'')+list.map(x=>'<button type="button" class="chip" data-v="'+esc(x[0])+'" aria-pressed="'+(String(x[0])===String(cur))+'">'+x[1]+'</button>').join('');
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)on(b.dataset.v)});return d}
+function intro(v,t){v.appendChild(el('<p class="intro">'+esc(t)+'</p>'))}
+function modeChips(v,re){if(L!=='zh')return;v.appendChild(chips('',[['hz','汉字 characters'],['py','pinyin (no tones)']],S.o.zm,x=>{S.o.zm=x;save();re()}))}
+function ctrlEnter(ta,fn){ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();fn()}})}
+/* shared result box: diff, score, pick corrections for the log */
+function resultBox(box,cmp,orig,yours,kind,ctxText,extraBtns){
+  const pct=Math.round(cmp.score*100);
+  box.innerHTML='<div class="row" style="align-items:baseline;gap:10px"><span class="score">'+pct+'%</span><span class="sub">'+esc(U.recovered)+'</span></div>'+renderDiff(cmp,true)+
+   (cmp.seg.some(s=>s.t==='r')?'<p class="sub" style="margin:0">'+esc(U.pickHint)+'</p>':'')+
+   '<div class="row" id="rbtn"><button type="button" class="btn sm" id="addsel" disabled>'+esc(U.addSel)+'</button>'+(extraBtns||'')+'</div><div class="fb good" id="rmsg" hidden></div>';
+  const picked=new Set();
+  box.querySelectorAll('.rp').forEach(b=>{const t=()=>{const i=+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);b.classList.toggle('pk');box.querySelector('#addsel').disabled=!picked.size};b.onclick=t;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();t()}}});
+  box.querySelector('#addsel').onclick=()=>{let n=0;picked.forEach(i=>{const s=cmp.seg[i];if(addCard({k:'fix',w:joinT(s.b),r:joinT(s.a),c:ctxText||orig,t:kind}))n++});
+    picked.clear();box.querySelectorAll('.rp.pk').forEach(b=>b.classList.remove('pk'));box.querySelector('#addsel').disabled=true;const m=box.querySelector('#rmsg');m.hidden=false;m.textContent=U.added+' (+'+n+')'};
+}
+
+/* =================== 1. dictogloss =================== */
+function viewDg(v){const re=()=>go('dg');intro(v,U.dgLede);
+  const opts=el('<div></div>');v.appendChild(opts);
+  pickers(opts,'dgp',(eps,ep)=>{if(!eps){card.innerHTML='<p class="fb bad">'+esc(U.loadErr)+'</p>';return}draw(eps,ep)});
+  opts.appendChild(chips(U.len,U.dgSizes,S.o.dgn,x=>{S.o.dgn=x;save();re()}));modeChips(opts,re);
+  const card=el('<div class="card"><p class="sub">'+esc(U.loading)+'</p></div>');v.appendChild(card);
+  let cur=null,plays=0;
+  function chunk(eps,ep){const n=+S.o.dgn||3;let e=ep||rnd(eps),start;
+    if(ep){S.dgPos=S.dgPos||{};start=S.dgPos[e.key]||0;if(start>=e.lines.length)start=0}else start=Math.floor(Math.random()*e.lines.length);
+    const b=e.lines[start].b,ls=[];for(let i=start;i<e.lines.length&&ls.length<n&&e.lines[i].b===b;i++){ls.push(e.lines[i]);
+      if(L!=='zh'&&ls.reduce((k,x)=>k+tokWords(x.t).length,0)>70)break;if(L==='zh'&&ls.reduce((k,x)=>k+countWords(x.t),0)>110)break}
+    return {e,start,ls}}
+  function draw(eps,ep){cur=chunk(eps,ep);plays=0;const c=cur,url=c.e.au,s=c.ls[0].s,en=c.ls[c.ls.length-1].e;
+    card.innerHTML='<div class="prog"><span>'+esc(c.e.title)+'</span><span>'+(c.start+1)+'–'+(c.start+c.ls.length)+' / '+c.e.lines.length+'</span></div>'+
+      '<div class="player"><button type="button" class="btn pri" id="pl">'+esc(U.play)+'</button><span class="pc" id="pc">0 '+esc(U.plays)+'</span>'+
+      '<span style="flex:1"></span><span class="sub">'+esc(U.speed)+'</span>'+[['0.8','0.8×'],['1','1×']].map(r=>'<button type="button" class="chip" data-r="'+r[0]+'" aria-pressed="'+(String(clipRate)===r[0])+'">'+r[1]+'</button>').join('')+'</div>'+
+      '<textarea class="txt" id="ans" placeholder="'+esc(U.dgPh)+'" lang="'+(L==='zh'?'zh-CN':L)+'"></textarea>'+
+      '<div class="row end"><button type="button" class="btn" id="nx">'+esc(ep?U.next:U.rand)+' ›</button><button type="button" class="btn pri" id="chk">'+esc(U.check)+'</button></div><div id="res"></div>';
+    $('pl').onclick=()=>{plays++;$('pc').textContent=plays+' '+U.plays;playClip(url,s,en)};
+    card.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{clipRate=+b.dataset.r;card.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+    const next=()=>{if(ep){S.dgPos=S.dgPos||{};S.dgPos[c.e.key]=c.start+c.ls.length;save()}stopClip();draw(eps,ep)};
+    $('nx').onclick=next;
+    const check=()=>{const y=$('ans').value.trim();if(!y){$('ans').focus();return}
+      const orig=c.ls.map(x=>x.t).join(L==='zh'?'':' '),origPy=c.ls.map(x=>x.py).join(' ');
+      const cmp=compare(L==='zh'&&S.o.zm==='py'?origPy:orig,y,S.o.zm);
+      S.hist=S.hist||[];S.hist.push({d:today(),k:'dg',s:Math.round(cmp.score*100)});if(S.hist.length>400)S.hist=S.hist.slice(-400);save();
+      const res=$('res');res.className='card';res.style.marginTop='4px';
+      resultBox(res,cmp,orig,y,'dg',null,'<button type="button" class="btn sm" id="fbc">'+esc(U.copyFb)+'</button>');
+      res.insertAdjacentHTML('beforeend','<h2 style="margin-top:6px">'+esc(U.orig)+'</h2><div class="orig">'+c.ls.map(x=>'<div><div lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(x.t)+'</div>'+(x.py?'<div class="py">'+esc(x.py)+'</div>':'')+(x.tr?'<div class="tr">'+esc(x.tr)+'</div>':'')+'</div>').join('')+'</div>'+
+        '<details class="tx" id="pvb"><summary>'+esc(U.fixPrompt)+'</summary><pre class="pv"></pre></details>');
+      const pr=fbPrompt('Dictogloss: I listened to a short passage and rewrote it from memory. Judge whether my version is correct '+LNAME[L]+' and keeps the meaning; a correct paraphrase is fine, only mark real errors and important missing content.',y,'Original passage (for reference):\n'+orig);
+      res.querySelector('pre').textContent=pr;res.querySelector('#fbc').onclick=()=>copyText(pr,res.querySelector('#rmsg'),res.querySelector('#pvb'));
+      $('chk').hidden=true;$('nx').classList.add('pri');setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+    $('chk').onclick=check;ctrlEnter($('ans'),()=>{$('chk').hidden?next():check()});
+    stats()}
+}
+
+/* =================== 2. back-translation =================== */
+let BTQ=null;
+function viewBt(v){const re=()=>go('bt');intro(v,U.btLede);
+  const card=el('<div class="card"><p class="sub">'+esc(U.loading)+'</p></div>');
+  if(L==='de'){v.appendChild(chips('',U.btLens,S.o.btl||'B2',x=>{S.o.btl=x;save();BTQ=null;re()}));v.appendChild(card);
+    const pool=W.debt.filter(d=>d.lv===(S.o.btl||'B2')).map(d=>({t:d.de,alts:d.alts,tr:d.en,n:d.n,id:'de:'+d.de}));drawBt(card,pool,null);return}
+  const opts=el('<div></div>');v.appendChild(opts);
+  pickers(opts,'btp',(eps,ep)=>{if(!eps){card.innerHTML='<p class="fb bad">'+esc(U.loadErr)+'</p>';return}
+    const lenOk=x=>{const n=L==='zh'?countWords(x.t):tokWords(x.t).length,l=S.o.btl||'m';return L==='zh'?(l==='s'?n>=4&&n<=10:l==='m'?n>10&&n<=20:n>20&&n<=40):(l==='s'?n>=4&&n<=8:l==='m'?n>8&&n<=15:n>15&&n<=28)};
+    const pool=[];(ep?[ep]:eps).forEach(e=>e.lines.forEach(x=>{if(x.tr&&!/^\[/.test(x.tr)&&lenOk(x))pool.push({t:x.t,py:x.py,tr:x.tr,au:e.au,s:x.s,e:x.e,src:e.title,id:e.key+':'+x.s})}));
+    drawBt(card,pool,ep)});
+  opts.appendChild(chips(U.len,U.btLens,S.o.btl||'m',x=>{S.o.btl=x;save();re()}));modeChips(opts,re);v.appendChild(card)}
+function drawBt(card,pool,ep){if(!pool.length){card.innerHTML='<p class="empty">'+esc(U.none)+'</p>';return}
+  const it=rnd(pool),py=L==='zh'&&S.o.zm==='py';
+  card.innerHTML='<div class="prog"><span>'+esc(U.btFrom)+(it.src?' · '+esc(it.src):'')+'</span><span>'+pool.length+'</span></div><div class="q src">'+esc(it.tr)+'</div>'+
+    '<textarea class="txt" id="ans" placeholder="'+esc(U.btPh)+'" lang="'+(L==='zh'?'zh-CN':L)+'" style="min-height:90px"></textarea>'+
+    '<div class="row end"><button type="button" class="btn" id="hint">'+esc(U.btHint)+'</button><button type="button" class="btn" id="nx">'+esc(U.next)+' ›</button><button type="button" class="btn pri" id="chk">'+esc(U.check)+'</button></div><div id="hn" class="sub" hidden></div><div id="res"></div>';
+  $('hint').onclick=()=>{const t=toks(py?it.py:it.t,S.o.zm);$('hn').hidden=false;$('hn').textContent=U.btHintTxt(t.length,(L==='zh'&&!py)?t.slice(0,2).map(x=>x.s).join(''):t.slice(0,py?2:1).map(x=>x.s).join(' '))};
+  const next=()=>{stopClip();drawBt(card,pool,ep)};$('nx').onclick=next;
+  const check=()=>{const y=$('ans').value.trim();if(!y){$('ans').focus();return}
+    const cands=[py?it.py:it.t].concat(py?[]:(it.alts||[]));let best=null;cands.forEach(c=>{const r=compare(c,y,S.o.zm);if(!best||(r.exact&&!best.exact)||(!best.exact&&r.score>best.score))best=r});
+    const res=$('res');res.className='card';
+    const playBtn=it.au?'<button type="button" class="btn sm" id="pl">'+esc(U.play)+'</button>':'<button type="button" class="btn sm" id="pl">🔊</button>';
+    if(best.exact){res.innerHTML='<div class="fb good"><b class="v">'+esc(U.btPerfect)+'</b><span lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(it.t)+'</span>'+(it.py?'<div class="py">'+esc(it.py)+'</div>':'')+'</div><div class="row">'+playBtn+'</div>'}
+    else{resultBox(res,best,it.t,y,'bt',it.t,'<button type="button" class="btn sm" id="ok2">'+esc(U.okToo)+'</button><button type="button" class="btn sm" id="tolog">'+esc(U.toLog)+'</button>'+playBtn);
+      res.insertAdjacentHTML('beforeend','<h2 style="margin-top:6px">'+esc(U.orig)+'</h2><div class="orig"><div lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(it.t)+'</div>'+(it.py?'<div class="py">'+esc(it.py)+'</div>':'')+
+        ((it.alts||[]).length?'<div class="sub">'+esc(U.rwAlt)+': '+it.alts.map(esc).join(' · ')+'</div>':'')+(it.n?'<div class="sub">'+esc(it.n)+'</div>':'')+'</div>');
+      res.querySelector('#ok2').onclick=next;
+      res.querySelector('#tolog').onclick=e=>{addCard({k:'tr',q:it.tr,w:y,r:it.t,py:it.py||'',t:'bt',x:(it.alts||[]).join(' · ')});e.target.disabled=true;const m=res.querySelector('#rmsg');m.hidden=false;m.textContent=U.added}}
+    const pb=res.querySelector('#pl');if(pb)pb.onclick=()=>it.au?playClip(it.au,it.s,it.e):say(it.t);
+    $('chk').hidden=true;$('nx').classList.add('pri')};
+  $('chk').onclick=check;ctrlEnter($('ans'),()=>{$('chk').hidden?next():check()})}
+
+/* =================== 3. rewrite =================== */
+function viewRw(v){const re=()=>go('rw');intro(v,U.rwLede);const R=W.rw[L],ty=S.o.rwt||'all';
+  v.appendChild(chips('',[['all',esc(U.rwAll)]].concat(Object.keys(R.types).map(k=>[k,esc(R.types[k])])),ty,x=>{S.o.rwt=x;save();re()}));
+  const items=R.items.map((x,i)=>Object.assign({id:L+':'+i},x)).filter(x=>ty==='all'||x.k===ty);
+  S.rw=S.rw||{};const done=items.filter(x=>S.rw[x.id]===1).length;
+  const card=el('<div class="card"></div>');v.appendChild(card);
+  const order=shuffle(items.filter(x=>S.rw[x.id]!==1)).concat(shuffle(items.filter(x=>S.rw[x.id]===1)));let i=0;
+  function draw(){const it=order[i%order.length];
+    card.innerHTML='<div class="prog"><span class="tag">'+esc(R.types[it.k])+'</span><span>'+esc(U.rwProg(items.filter(x=>S.rw[x.id]===1).length,items.length))+'</span></div>'+
+      '<div class="q src" lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(it.src)+'</div><textarea class="txt" id="ans" placeholder="'+esc(U.rwPh)+'" style="min-height:80px" lang="'+(L==='zh'?'zh-CN':L)+'"></textarea>'+
+      '<div class="row end"><button type="button" class="btn" id="nx">'+esc(U.next)+' ›</button><button type="button" class="btn pri" id="chk">'+esc(U.check)+'</button></div><div id="res"></div>';
+    const next=()=>{i++;draw()};$('nx').onclick=next;
+    const check=()=>{const y=$('ans').value.trim();if(!y){$('ans').focus();return}const res=$('res');
+      const exact=it.ans.some(a=>compare(a,y).exact);
+      if(it.open){res.innerHTML='<div class="fb info"><b class="v">'+esc(U.rwModel)+'</b><span lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(it.ans[0])+'</span><div class="sub" style="margin-top:4px">'+esc(it.n||'')+'</div></div>'+
+          '<div class="row"><span class="sub">'+esc(U.rwSelf)+'</span><button type="button" class="btn sm" id="sg1">'+esc(U.rwGot)+'</button><button type="button" class="btn sm" id="sg0">'+esc(U.rwNot)+'</button><button type="button" class="btn sm" id="fbc">'+esc(U.copyFb)+'</button></div><div class="fb good" id="rmsg" hidden></div>';
+        $('sg1').onclick=()=>{S.rw[it.id]=1;save();next()};
+        $('sg0').onclick=()=>{S.rw[it.id]=0;save();addCard({k:'fix',w:y,r:it.ans[0],c:it.src,t:'rw',x:it.n||''});const m=$('rmsg');m.hidden=false;m.textContent=U.added;$('sg0').disabled=true;$('sg1').disabled=true}
+        $('fbc').onclick=()=>copyText(fbPrompt('Rewrite task ('+R.types[it.k]+'). Original sentence: '+it.src+'. Is my version correct and does it do what the task asks?',y),$('rmsg'))}
+      else if(exact){S.rw[it.id]=1;save();res.innerHTML='<div class="fb good"><b class="v">'+esc(U.rwRight)+'</b>'+esc(it.n||'')+(it.ans.length>1?'<div class="sub" style="margin-top:4px">'+esc(U.rwAlt)+': '+it.ans.filter(a=>!compare(a,y).exact).map(esc).join(' · ')+'</div>':'')+'</div>'}
+      else{S.rw[it.id]=0;save();let best=null;it.ans.forEach(a=>{const r=compare(a,y);if(!best||r.score>best.score)best=r});
+        res.innerHTML='<div class="fb bad"><b class="v">'+esc(U.rwWrong)+'</b>'+esc(it.n||'')+'</div>';const box=el('<div style="display:grid;gap:10px;margin-top:10px"></div>');res.appendChild(box);
+        resultBox(box,best,it.ans[0],y,'rw',it.src,'<button type="button" class="btn sm" id="ok2">'+esc(U.okToo)+'</button><button type="button" class="btn sm" id="tolog">'+esc(U.toLog)+'</button>');
+        box.insertAdjacentHTML('beforeend','<div class="orig"><div><b>'+esc(U.rwModel)+':</b> '+it.ans.map(esc).join(' · ')+'</div></div>');
+        box.querySelector('#ok2').onclick=()=>{S.rw[it.id]=1;save();next()};
+        box.querySelector('#tolog').onclick=e=>{addCard({k:'fix',w:y,r:it.ans[0],c:it.src,t:'rw',x:it.n||''});e.target.disabled=true;const m=box.querySelector('#rmsg');m.hidden=false;m.textContent=U.added}}
+      $('chk').hidden=true;$('nx').classList.add('pri')};
+    $('chk').onclick=check;ctrlEnter($('ans'),()=>{$('chk').hidden?next():check()})}
+  if(!order.length){card.innerHTML='<p class="empty">'+esc(U.none)+'</p>';return}draw()}
+
+/* =================== 4. summary & response =================== */
+function viewSum(v){const re=()=>go('sum');intro(v,U.sumLede);
+  const opts=el('<div></div>');v.appendChild(opts);const body=el('<div style="display:grid;gap:12px"><p class="sub">'+esc(U.loading)+'</p></div>');
+  const draw=(eps,ep)=>{body.innerHTML='';if(!ep){body.innerHTML='<p class="fb bad">'+esc(U.loadErr)+'</p>';return}
+    const PRs=W.pr[L],pid=S.o.sp||'sum';
+    body.appendChild(chips(U.sumTask,PRs.map(p=>[p.id,esc(p.t.length>34?p.t.slice(0,32)+'…':p.t)]).concat([['own','✎ '+esc(U.sumOwn)]]),pid,x=>{S.o.sp=x;save();draw(eps,ep)}));
+    const P=PRs.filter(p=>p.id===pid)[0]||{id:'own',t:'',min:150,max:450};
+    S.drafts=S.drafts||{};S.own=S.own||'';const dk=ep.key+'|'+P.id;
+    const c=el('<div class="card"></div>');body.appendChild(c);
+    c.innerHTML=(P.id==='own'?'<input class="txt" id="own" placeholder="'+esc(U.sumOwnPh)+'">':'<div class="q src">'+esc(P.t)+'</div>')+
+      '<div class="sub">'+esc(ep.title)+(ep.sub?' · '+esc(ep.sub):'')+'</div><textarea class="txt big" id="ans" placeholder="'+esc(U.sumPh)+'" lang="'+(L==='zh'?'zh-CN':L)+'"></textarea>'+
+      '<div class="row" style="justify-content:space-between"><span class="wc" id="wc"></span><span class="row"><button type="button" class="btn sm" id="dl">'+esc(U.dl)+'</button><button type="button" class="btn sm" id="cl">'+esc(U.clear)+'</button><button type="button" class="btn pri sm" id="fbc">'+esc(U.copyFb)+'</button></span></div>'+
+      '<div class="fb good" id="rmsg" hidden></div><details class="tx" id="pvb"><summary>'+esc(U.fixPrompt)+'</summary><pre class="pv"></pre></details>'+
+      '<h2 style="margin:4px 0 0">'+esc(U.sumPhr)+'</h2><div class="check" id="phr"></div>';
+    const ta=$('ans');ta.value=S.drafts[dk]||'';if(P.id==='own'){$('own').value=S.own;$('own').oninput=e=>{S.own=e.target.value;save()}}
+    const task=()=>P.id==='own'?(S.own||'Free writing about this recording'):P.t;
+    const transcript=()=>{let t=ep.lines.map(x=>x.t).join(L==='zh'?'':' ');if(t.length>8000)t=t.slice(0,8000)+' […]';return t};
+    const prompt=()=>fbPrompt(task()+' (about the recording “'+ep.title+'”)',ta.value,'Check the facts against this transcript of the recording:\n'+transcript());
+    const upd=()=>{S.drafts[dk]=ta.value;save();const n=countWords(ta.value),wc=$('wc');wc.textContent=n+' / '+P.min+'–'+P.max+' '+U.words;wc.className='wc'+(n>=P.min&&n<=P.max?' ok':n>P.max?' over':'');
+      const low=ta.value.toLowerCase().replace(/ё/g,'е');$('phr').innerHTML=W.ph[L].map((p,i)=>'<div class="'+(p.m.some(m=>low.includes(m.replace(/ё/g,'е')))?'on':'')+'"><button type="button" data-i="'+i+'">'+esc(p.t)+'</button></div>').join('');
+      c.querySelector('pre').textContent=prompt()};
+    ta.oninput=upd;upd();
+    $('phr').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=W.ph[L][+b.dataset.i].t.split(' / ')[0].replace(/\s*…\s*$/,'').replace(/……$/,'');
+      const s=ta.selectionStart==null?ta.value.length:ta.selectionStart;const pre=ta.value.slice(0,s),sp=pre&&!/\s$/.test(pre)&&L!=='zh'?' ':'';ta.value=pre+sp+p+(L==='zh'?'':' ')+ta.value.slice(ta.selectionEnd||s);ta.focus();upd()};
+    $('fbc').onclick=()=>{if(!ta.value.trim()){ta.focus();return}copyText(prompt(),$('rmsg'),c.querySelector('#pvb'))};
+    $('dl').onclick=()=>dlFile((ep.title||'text').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40)+'.txt',task()+'\n\n'+ta.value);
+    $('cl').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=U.sure;b.classList.add('warn');setTimeout(()=>{delete b.dataset.sure;b.textContent=U.clear;b.classList.remove('warn')},3000);return}ta.value='';upd()};
+    const tx=el('<details class="tx"><summary>'+esc(U.sumTr)+' <span class="sub">· '+esc(U.sumTrWarn)+'</span></summary></details>');body.appendChild(tx);
+    tx.addEventListener('toggle',()=>{if(!tx.open||tx.dataset.f)return;tx.dataset.f=1;tx.insertAdjacentHTML('beforeend',ep.lines.map(x=>'<div class="ln"><div lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(x.t)+'</div>'+(x.tr?'<div class="tr">'+esc(x.tr)+'</div>':'')+'</div>').join(''))})};
+  const p2=draw;p2.noAny=true;pickers(opts,'smp',p2);v.appendChild(body)}
+
+/* =================== 5. correction =================== */
+function viewFix(v){intro(v,U.fixLede);S.free=S.free||{task:'',text:'',reply:''};const F=S.free;
+  v.appendChild(chips(U.fixLvl,LVLS[L].map(x=>[x,x]),S.o.lvl||LVLS[L][1],x=>{S.o.lvl=x;save();go('fix')}));
+  const c=el('<div class="card"></div>');v.appendChild(c);
+  c.innerHTML='<h2 style="margin:0">'+esc(U.fixText)+'</h2><input class="txt" id="ftask" placeholder="'+esc(U.fixTaskPh)+'" aria-label="'+esc(U.fixTask)+'"><textarea class="txt big" id="ftext" placeholder="'+esc(U.fixPh)+'" lang="'+(L==='zh'?'zh-CN':L)+'"></textarea>'+
+    '<div class="row" style="justify-content:space-between"><span class="wc" id="wc"></span><span class="row">'+(L!=='zh'?'<button type="button" class="btn sm" id="lt">'+esc(U.fixLT)+'</button>':'')+'<button type="button" class="btn pri sm" id="fbc">'+esc(U.copyFb)+'</button></span></div>'+
+    '<div class="fb good" id="rmsg" hidden></div>'+(L!=='zh'?'<p class="sub" style="margin:0">'+esc(U.fixLTnote)+'</p><div id="ltres"></div>':'')+
+    '<details class="tx" id="pvb"><summary>'+esc(U.fixPrompt)+'</summary><pre class="pv"></pre></details>';
+  const c2=el('<div class="card" style="margin-top:14px"></div>');v.appendChild(c2);
+  c2.innerHTML='<h2 style="margin:0">'+esc(U.fixPaste)+'</h2><textarea class="txt mono" id="frep" placeholder="'+esc(U.fixPastePh)+'"></textarea><div class="row end"><button type="button" class="btn pri" id="parse">'+esc(U.fixParse)+'</button></div><div id="found"></div>';
+  const ta=$('ftext'),tk=$('ftask'),rp=$('frep');ta.value=F.text;tk.value=F.task;rp.value=F.reply;
+  const prompt=()=>fbPrompt(F.task||'',F.text);
+  const upd=()=>{F.text=ta.value;F.task=tk.value;F.reply=rp.value;save();$('wc').textContent=countWords(ta.value)+' '+U.words;c.querySelector('pre').textContent=prompt()};
+  ta.oninput=upd;tk.oninput=upd;rp.oninput=upd;upd();
+  $('fbc').onclick=()=>{if(!ta.value.trim()){ta.focus();return}copyText(prompt(),$('rmsg'),$('pvb'))};
+  if($('lt'))$('lt').onclick=()=>{const t=ta.value.trim();if(!t){ta.focus();return}const box=$('ltres');box.innerHTML='<p class="sub">'+esc(U.loading)+'</p>';
+    fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text:t,language:L==='ru'?'ru-RU':'de-DE'})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+      const ms=(d.matches||[]).filter(m=>m.length>0);if(!ms.length){box.innerHTML='<p class="fb good">'+esc(U.fixLTnone)+'</p>';return}
+      const its=ms.map(m=>{const w=t.substr(m.offset,m.length),r=(m.replacements||[])[0];return {w,r:r?r.value:'',x:m.message,t:tagType((m.rule&&m.rule.category&&m.rule.category.id)||m.rule&&m.rule.issueType||''),c:sentOf(t,w)}}).filter(x=>x.r);
+      showFound(box,its)},()=>{box.innerHTML='<p class="fb bad">'+esc(U.fixLTerr)+'</p>'})};
+  $('parse').onclick=()=>{const its=parseErr(rp.value).map(x=>Object.assign(x,{c:sentOf(F.text,x.w)}));const box=$('found');
+    if(!its.length){box.innerHTML='<p class="fb info">'+esc(U.fixNone)+'</p>';return}showFound(box,its)}}
+function showFound(box,its){box.innerHTML='<p class="sub">'+esc(U.fixFound(its.length))+'</p><div class="items">'+its.map((x,i)=>'<label class="it"><input type="checkbox" data-i="'+i+'" checked><span><span class="w">'+esc(x.w||'∅')+'</span> → <span class="r">'+esc(x.r)+'</span></span><span class="tag">'+esc(U.tp[x.t]||x.t)+'</span>'+(x.x?'<span class="x">'+esc(x.x)+'</span>':'')+(x.c?'<span class="c">'+esc(x.c)+'</span>':'')+'</label>').join('')+'</div>'+
+  '<div class="row end" style="margin-top:8px"><button type="button" class="btn pri" id="addf">'+esc(U.addSel)+'</button></div><div class="fb good" id="fmsg" hidden></div>';
+  box.querySelector('#addf').onclick=()=>{let n=0;box.querySelectorAll('input[data-i]').forEach(cb=>{if(!cb.checked)return;const x=its[+cb.dataset.i];if(addCard({k:'fix',w:x.w,r:x.r,x:x.x,t:x.t,c:x.c}))n++;cb.checked=false;cb.disabled=true});
+    const m=box.querySelector('#fmsg');m.hidden=false;m.textContent=U.added+' (+'+n+')'}}
+
+/* =================== 6. error log =================== */
+function viewLog(v,arg){intro(v,U.logLede);const mode=arg||S.o.lm||'rev';S.o.lm=mode==='all'?'rev':mode;save();
+  const due=dueCards().length;
+  v.appendChild(chips('',[['rev',esc(U.logReview)+' <small>'+due+'</small>'],['list',esc(U.logList)+' <small>'+cards().length+'</small>'],['new','＋ '+esc(U.logNew)]],mode==='all'?'rev':mode,x=>go('log',x)));
+  const box=el('<div></div>');v.appendChild(box);
+  if(mode==='list')return logList(box);if(mode==='new')return logNew(box);
+  let q=mode==='all'?shuffle(cards()):shuffle(dueCards());
+  if(!cards().length){box.innerHTML='<p class="empty">'+esc(U.logEmpty)+'</p>';return}
+  if(!q.length){box.innerHTML='<p class="empty">'+esc(U.logDone)+'</p><div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn" id="pall">'+esc(U.logPractice)+'</button></div>';$('pall').onclick=()=>go('log','all');return}
+  const card=el('<div class="card"></div>');box.appendChild(card);let i=0;
+  function rate(c,ok){if(mode!=='all'){const r=c.srs||{b:0};r.b=ok?Math.min(5,(r.b||0)+1):0;r.d=today()+(ok?IV[r.b]:0);c.srs=r;save();stats()}if(!ok)q.push(c);i++;draw()}
+  function draw(){if(i>=q.length){card.innerHTML='<p class="empty" style="border:0">'+esc(U.logDone)+'</p>';return}const c=q[i];
+    let ask='';if(c.k==='tr')ask='<div class="sub">'+esc(U.logTrQ)+'</div><div class="q src">'+esc(c.q)+'</div>';
+    else{const ctx=c.c&&c.w&&c.c.includes(c.w)?esc(c.c).replace(esc(c.w),'<mark>'+esc(c.w)+'</mark>'):(c.c?esc(c.c)+'<br>':'')+(c.c&&c.c.includes(c.w)?'':'<mark>'+esc(c.w||'∅')+'</mark>');
+      ask='<div class="sub">'+esc(U.logFixQ)+'</div><div class="ctx" lang="'+(L==='zh'?'zh-CN':L)+'">'+ctx+'</div>'}
+    card.innerHTML='<div class="prog"><span class="tag">'+esc(U.tp[c.t]||c.t)+'</span><span>'+(i+1)+' / '+q.length+'</span></div>'+ask+
+      '<textarea class="txt" id="ans" style="min-height:'+(c.k==='tr'?90:60)+'px" placeholder="'+esc(U.logPh)+'" lang="'+(L==='zh'?'zh-CN':L)+'"></textarea>'+
+      '<div class="row end"><button type="button" class="btn" id="show">'+esc(U.show)+'</button><button type="button" class="btn pri" id="chk">'+esc(U.check)+'</button></div><div id="res"></div>';
+    const fin=(ok,y)=>{const res=$('res');$('chk').hidden=true;$('show').hidden=true;
+      let h='<div class="fb '+(ok?'good':'bad')+'"><b class="v">'+esc(ok?U.rwRight:U.answer)+'</b><span lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(c.r)+'</span>'+(c.py?'<div class="py">'+esc(c.py)+'</div>':'')+(c.x?'<div class="sub" style="margin-top:4px">'+esc(c.x)+'</div>':'')+'</div>';
+      res.innerHTML=h;if(y&&!ok){const pyIn=L==='zh'&&!!c.py&&/^[\x00-\x7f\s]+$/.test(y);const cmp=compare(pyIn?c.py:c.r,y,pyIn?'py':'hz');const d=el('<div style="margin-top:8px"></div>');d.innerHTML=renderDiff(cmp,false);res.appendChild(d)}
+      res.insertAdjacentHTML('beforeend','<div class="row end" style="margin-top:10px"><button type="button" class="btn" id="r0">'+esc(U.again)+'</button><button type="button" class="btn pri" id="nx">'+esc(U.good)+' ›</button></div>');
+      $('r0').onclick=()=>rate(c,false);$('nx').onclick=()=>rate(c,true);if(!ok)$('nx').classList.remove('pri'),$('r0').classList.add('pri')};
+    const check=()=>{const y=$('ans').value.trim();if(!y){$('ans').focus();return}fin(compare(c.r,y).exact||(L==='zh'&&compare(c.py||'',y,'py').exact&&!!c.py),y)};
+    $('chk').onclick=check;$('show').onclick=()=>fin(false,'');
+    ctrlEnter($('ans'),()=>{if(!$('chk').hidden)check();else $('nx').click()})}
+  draw()}
+function logList(box){const ty=S.o.lt||'all';const types=[...new Set(cards().map(c=>c.t))];
+  box.appendChild(chips('',[['all',esc(U.all)]].concat(types.map(t=>[t,esc(U.tp[t]||t)])),ty,x=>{S.o.lt=x;save();go('log','list')}));
+  const list=cards().filter(c=>ty==='all'||c.t===ty);
+  const tools=el('<div class="row end" style="margin-bottom:8px"><button type="button" class="btn sm" id="anki">'+esc(U.anki)+'</button></div>');box.appendChild(tools);
+  $('anki').onclick=()=>{const deck={ru:'Writing::Русский',de:'Writing::Deutsch',zh:'Writing::中文'}[L];
+    const rows=list.map(c=>{const front=c.k==='tr'?esc(c.q):(c.c&&c.c.includes(c.w)?esc(c.c).replace(esc(c.w),'<u>'+esc(c.w)+'</u>'):esc(c.c||'')+' <u>'+esc(c.w)+'</u>');
+      const back=esc(c.r)+(c.py?'<br><small>'+esc(c.py)+'</small>':'')+(c.x?'<br><small>'+esc(c.x)+'</small>':'');
+      return [front,back,'writing::'+L+'::'+c.t,deck+'::'+(U.tp[c.t]||c.t)].map(x=>String(x).replace(/\t|\n/g,' ')).join('\t')});
+    dlFile('writing-'+L+'-errors.txt','#separator:tab\n#html:true\n#tags column:3\n#deck column:4\n'+rows.join('\n'),'text/tab-separated-values')};
+  if(!list.length){box.appendChild(el('<p class="empty">'+esc(U.logEmpty)+'</p>'));return}
+  const t=today(),wrap=el('<div class="items"></div>');box.appendChild(wrap);
+  wrap.innerHTML=list.map(c=>'<div class="it" style="grid-template-columns:minmax(0,1fr) auto"><span>'+(c.k==='tr'?'<span class="sub">'+esc(c.q)+'</span><br>':'')+'<span class="w">'+esc(c.w||'∅')+'</span> → <span class="r">'+esc(c.r)+'</span></span>'+
+    '<span class="row" style="gap:4px;justify-content:flex-end">'+((c.srs||{}).d<=t?'<span class="tag due">'+esc(U.due2)+'</span>':'')+'<span class="tag">'+esc(U.tp[c.t]||c.t)+'</span><button type="button" class="btn sm" data-del="'+c.id+'" aria-label="'+esc(U.logDel)+'">✕</button></span>'+
+    (c.x?'<span class="x" style="grid-column:1/3">'+esc(c.x)+'</span>':'')+(c.c&&c.k!=='tr'?'<span class="c" style="grid-column:1/3">'+esc(c.c)+'</span>':'')+'</div>').join('');
+  wrap.onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=U.sure;b.classList.add('warn');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕';b.classList.remove('warn')}},3000);return}
+    S.log=cards().filter(c=>c.id!==b.dataset.del);save();stats();go('log','list')}}
+function logNew(box){const c=el('<div class="card"></div>');box.appendChild(c);
+  c.innerHTML='<div class="grid2"><input class="txt" id="nw" placeholder="'+esc(U.logW)+'"><input class="txt" id="nr" placeholder="'+esc(U.logR)+'"></div><input class="txt" id="nx2" placeholder="'+esc(U.logX)+'"><input class="txt" id="nc" placeholder="'+esc(U.logC)+'">'+
+    '<select class="sel" id="nt">'+['grammar','vocab','spelling','order','style','punct','other'].map(t=>'<option value="'+t+'">'+esc(U.tp[t])+'</option>').join('')+'</select><div class="row end"><button type="button" class="btn pri" id="nsave">'+esc(U.logSave)+'</button></div><div class="fb good" id="nmsg" hidden></div>';
+  $('nsave').onclick=()=>{const w=$('nw').value.trim(),r=$('nr').value.trim();if(!r){$('nr').focus();return}
+    addCard({k:'fix',w,r,x:$('nx2').value.trim(),c:$('nc').value.trim(),t:$('nt').value});['nw','nr','nx2','nc'].forEach(id=>$(id).value='');const m=$('nmsg');m.hidden=false;m.textContent=U.added;$('nw').focus()}}
+
+/* ---------- boot ---------- */
+function boot(){const fid=window.__dpFID||'';let l=INST[fid];
+  if(!l){try{l=new URLSearchParams(location.search).get('l')}catch(e){}}
+  L=UIS[l]?l:'ru';U=UIS[L];LSK='write-'+L+'-v1';
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();
+  S.tab=S.tab||'dg';S.log=S.log||[];S.o=Object.assign({dgn:'3',zm:'hz',lvl:LVLS[L][1]},S.o||{});
+  document.documentElement.lang=L==='zh'?'zh-CN':L;document.title=U.title;
+  $('eyebrow').textContent=U.eyebrow;$('h1').innerHTML=U.h1;$('lede').textContent=U.lede;$('kb').textContent=U.keys;
+  $('lDue').textContent=U.due;$('lKnown').textContent=U.known;$('lMiss').textContent=U.miss;
+  $('sdue').onclick=()=>go('log','rev');
+  tabs();stats();go(S.tab)}
+get('write-data.json').then(d=>{W=d;boot()},()=>{$('app').innerHTML='<p class="fb bad">write-data.json could not be loaded.</p>'});
+</script>
+</body></html>
