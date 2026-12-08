@@ -78,7 +78,10 @@ body.hidefr .reveal.rfr, body.hideru .reveal.rru{display:inline}
 #ov.on{display:flex}
 .sheet{background:var(--paper);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
 @media (min-width:700px){#ov{align-items:center}.sheet{border-radius:16px}}
-.sheet h2{font-family:var(--ru);font-size:1.7rem;margin:0}
+.sheet h2{font-family:var(--ru);font-size:1.7rem;margin:0;flex:1;min-width:0}
+.shtop{display:flex;align-items:flex-start;gap:6px}
+.wnav{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px/1 system-ui,sans-serif;min-width:44px;min-height:40px;border-radius:10px;cursor:pointer;touch-action:manipulation}.wnav:disabled{opacity:.3;cursor:default}
+.w.cur{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
 .lem{color:var(--muted);margin-top:2px}
 .lem b{font-family:var(--ru);color:var(--ink);font-size:1.1rem}
 .gram{display:inline-block;margin-top:8px;background:var(--bg);border-radius:6px;padding:3px 8px;font-size:.82rem;color:var(--muted)}
@@ -666,6 +669,7 @@ let rafOn=false;
 function rafLoop(){if(rafOn)return;rafOn=true;const f=()=>{tick(false);if(!A.paused)requestAnimationFrame(f);else rafOn=false};requestAnimationFrame(f)}
 document.addEventListener("keydown",e=>{
   if(!L||e.target.matches("input,textarea,select"))return;
+  if($("#ov").classList.contains("on")&&curEl&&(e.code==="ArrowLeft"||e.code==="ArrowRight")&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();stepWord(e.code==="ArrowRight"?1:-1);return}
   if(e.code==="Space"){e.preventDefault();playBtn.click()}
   else if(e.code==="ArrowLeft")$("#back5").click();
   else if(e.code==="ArrowRight")$("#fwd5").click();
@@ -679,13 +683,21 @@ document.addEventListener("keydown",e=>{
 /* =================== WORD SHEET & VOCAB =================== */
 function markSaved(){const set=new Set(vocab.map(v=>vkey(v.lemma)));words.forEach(w=>w.el.classList.toggle("saved",set.has(vkey(L.forms[w.fi][1]))))}
 function ctxHtml(ru,a,b){return esc(ru.slice(0,a))+"<mark>"+esc(ru.slice(a,b))+"</mark>"+esc(ru.slice(b))}
+/* ‹ › in the word sheet: previous / next word of the text without closing the sheet (also ← →) */
+let curEl=null;
+function navList(){const hr=document.body.classList.contains("hideru");return [...$("#text").querySelectorAll(".w")].filter(x=>{if(hr&&!x.closest(".s").classList.contains("showru"))return false;return x.getClientRects().length>0})}
+function stepWord(d){const NL=navList(),el=NL[NL.indexOf(curEl)+d];if(!el)return;openWord(+el.dataset.i,+el.dataset.k);
+  const r=el.getBoundingClientRect(),sh=$("#sheet").getBoundingClientRect(),top=innerWidth>=700?innerHeight:sh.top;if(r.top<70||r.bottom>top-10)scrollBy({top:r.top-Math.max(70,(top-r.height)/2.6)})}
+$("#sheet").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b)stepWord(+b.dataset.nav)});
 function openWord(si,k){
+  if(curEl)curEl.classList.remove("cur");curEl=$("#text").querySelector('.w[data-i="'+si+'"][data-k="'+k+'"]');if(curEl)curEl.classList.add("cur");
   const s=L.sents[si],w=s.w[k],f=L.forms[w[4]],form=s.ru.slice(w[0],w[1]);
   if(prefs.pause&&!A.paused)A.pause();
   const sh=$("#sheet");
   const draw=()=>{
     const v=inVocab(f[1]);
-    sh.innerHTML='<h2>'+esc(form)+'</h2>'+(vkey(f[1])!==vkey(form)?'<div class="lem">forme de base : <b>'+esc(f[1])+'</b></div>':'')+
+    const NL=navList(),ni=NL.indexOf(curEl);
+    sh.innerHTML='<div class="shtop"><h2>'+esc(form)+'</h2>'+(ni>=0?'<button class="wnav" type="button" data-nav="-1" aria-label="Mot précédent" title="Mot précédent (←)"'+(ni>0?'':' disabled')+'>‹</button><button class="wnav" type="button" data-nav="1" aria-label="Mot suivant" title="Mot suivant (→)"'+(ni<NL.length-1?'':' disabled')+'>›</button>':'')+'</div>'+(vkey(f[1])!==vkey(form)?'<div class="lem">forme de base : <b>'+esc(f[1])+'</b></div>':'')+
       (f[3]?'<span class="gram">'+esc(f[3])+'</span>':'')+'<div class="gloss">'+esc(f[2])+'</div>'+
       '<div class="ctx"><div class="cru">'+ctxHtml(s.ru,w[0],w[1])+'</div><div class="cfr">'+esc(s.fr)+'</div></div>'+
       (v?'<textarea class="note" id="vnote" rows="2" placeholder="Note personnelle (facultatif)">'+esc(v.note)+'</textarea>':'')+
@@ -704,7 +716,7 @@ function openWord(si,k){
   };
   draw();$("#ov").classList.add("on");
 }
-function closeOv(){$("#ov").classList.remove("on")}
+function closeOv(){$("#ov").classList.remove("on");if(curEl){curEl.classList.remove("cur");curEl=null}}
 $("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
 
 function vFiltered(){return $("#vFilter").value==="this"&&L?vocab.filter(v=>v.lesson===L.id):vocab}
