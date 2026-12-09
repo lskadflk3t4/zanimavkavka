@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Окончания и предлоги</title>
+<style>
+:root{
+  --bg:#F2F4F0;--surface:#FFFFFF;--ink:#1C2421;--muted:#5D6B65;--line:#D5DDD8;
+  --jade:#2F7A5F;--jade-soft:#E2EFE9;--seal:#B4442F;--seal-soft:#F8E6E1;--gold:#8C6512;--gold-soft:#F6ECD6;--ok:#2F7A4A;--ok-soft:#E1EFE6;--blue:#2B6F8F;--blue-soft:#E2EEF4;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141816;--surface:#1C211F;--ink:#E6ECE8;--muted:#9AA8A1;--line:#323A36;
+  --jade:#6CC6A2;--jade-soft:#1D3129;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#7FCF9C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--surface:#1C211F;--ink:#E6ECE8;--muted:#9AA8A1;--line:#323A36;
+  --jade:#6CC6A2;--jade-soft:#1D3129;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#7FCF9C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 110px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+.lede{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.sel{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;min-height:40px;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn.sm{padding:5px 11px;min-height:34px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prog .pbar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.sub{font-size:12.5px;color:var(--muted)}
+.ru{font-family:var(--f-read);font-size:20px;line-height:2.05}
+.fr{font-family:var(--f-read);font-size:14.5px;color:var(--muted);line-height:1.5}
+.q{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+/* a gap: an input that sits inside the word */
+.g{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;position:relative}
+.g input{font:inherit;font-family:var(--f-read);border:0;border-bottom:2px solid var(--jade);background:var(--jade-soft);border-radius:4px 4px 0 0;padding:0 2px;margin:0 1px;text-align:center;line-height:1.25;color:var(--ink);min-width:1.6em}
+.g.p input{border-bottom-color:var(--blue);background:var(--blue-soft)}
+.g input.ok{border-bottom-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+.g input.bad{border-bottom-color:var(--seal);background:var(--seal-soft);color:var(--seal);text-decoration:line-through}
+.g input.near{border-bottom-color:var(--gold);background:var(--gold-soft)}
+.g .fix{position:absolute;top:100%;left:50%;transform:translate(-50%,-3px);font:700 12.5px/1 var(--f-ui);color:var(--ok);white-space:nowrap;pointer-events:none}
+.g .hint{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px);font:600 11px/1.15 var(--f-ui);color:var(--muted);white-space:nowrap;background:var(--surface);padding:1px 4px;border-radius:4px;border:1px solid var(--line)}
+.g .hint b{color:var(--jade);font-weight:700}
+.g sup.n{position:absolute;top:-.55em;left:-.2em;font:700 10px/1 var(--f-ui);color:var(--muted)}
+ol.hl{margin:4px 0 0;padding-left:22px;font-size:13px;color:var(--muted);columns:2 220px;column-gap:18px}
+ol.hl li{break-inside:avoid}ol.hl b{color:var(--ink);font-family:var(--f-read);font-weight:600}
+details.op{margin:0 0 10px}details.op>summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;list-style:none;padding:4px 0}
+details.op>summary::-webkit-details-marker{display:none}details.op[open]>summary{margin-bottom:6px}
+.fb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.fb.good{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.fb.info{background:var(--gold-soft);border:1px solid var(--gold)}
+.play{border:0;background:var(--jade-soft);color:var(--jade);border-radius:8px;padding:2px 9px;font-weight:700;cursor:pointer;font-size:13px;min-height:28px}
+.full .s{padding:10px 0;border-bottom:1px solid var(--line)}
+.full .s:last-child{border-bottom:0}
+.full .s .ru{font-size:18.5px}
+.full .s .meta{display:flex;gap:8px;align-items:center;margin-bottom:2px}
+.full .s .sc{font-size:12px;color:var(--muted);margin-left:auto}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.dock .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dock .sc{font-weight:700;font-variant-numeric:tabular-nums;margin-right:auto}
+.mlist .it{padding:10px 0;border-bottom:1px solid var(--line)}
+.mlist .it .ru{font-size:17.5px;line-height:1.7}
+.mlist .it mark{background:var(--seal-soft);color:var(--seal);border-radius:3px;padding:0 2px}
+.mlist .it .yours{color:var(--seal);text-decoration:line-through}
+.kbh{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+@media (max-width:520px){.ru{font-size:18.5px}.full .s .ru{font-size:17px}}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow">Русский · грамматика по аудированию</div><h1>Окончания и предлоги</h1>
+  <p class="lede">The transcripts of the Аудирование recordings with the endings of nouns, adjectives, pronouns and verbs hidden, and the prepositions taken out. Type them back in — phrase by phrase with the audio, or the whole text in one go.</p></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span>Gaps done</span></div><div class="stat"><b id="sKnown">–</b><span>Correct</span></div><div class="stat"><b id="sMiss">0</b><span>Mistakes</span></div></div>
+</header>
+<nav class="seg" role="tablist" id="tabs"></nav>
+<main id="app"><p class="sub">Loading the transcripts…</p></main>
+<p class="kbh" id="kbh">Enter: check · Enter again: next phrase · Tab: next gap · ё can be typed as е</p>
+</div>
+<div class="dock" id="dock" hidden><div class="in" id="dockIn"></div></div>
+<script>
+/* ===== Окончания и предлоги — gap-fill on the Русский → Аудирование transcripts =====
+   Text, translation and timings come from apps/rul.html (lessonsData); the gap positions come from
+   ruend-data.json, built offline with pymorphy3: for each word, the inflectional ending (kept only when
+   swapping it for another ending gives a real form of the same word), and every preposition. */
+const LSK='ruend-v1';
+const BASE=/\/apps\/[^/]*$/.test(location.pathname)?'../':'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
+const VAR={'в':['во'],'во':['в'],'с':['со'],'со':['с'],'к':['ко'],'ко':['к'],'о':['об','обо'],'об':['о','обо'],'обо':['о','об'],'из':['изо'],'изо':['из'],'от':['ото'],'над':['надо'],'под':['подо'],'перед':['передо'],'без':['безо']};
+let G=null,LES=[],BYID={},S=null,KEYH=null,AU=null,auStop=null;
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+function get(u,txt){const f=x=>fetch(x).then(r=>{if(!r.ok)throw new Error(r.status);return txt?r.text():r.json()});return f(BASE+u).catch(()=>f(u)).catch(()=>f('../'+u))}
+
+/* ---------- data ---------- */
+function build(rul){
+  rul.forEach(l=>{const gl=G.L[l.id],m=G.meta[l.id];if(!gl||!gl.length)return;
+    if(!m||m[0]!==l.sents.length)return;            /* transcript changed since ruend-data.json was built: skip */
+    const items=gl.map(([si,gaps])=>{const s=l.sents[si];if(!s)return null;
+      const gg=[];gaps.forEach(([k,off,ans,li,gi])=>{const w=s.w[k];if(!w)return;const a=w[0]+off;
+        if(s.ru.slice(a,a+ans.length)!==ans)return;gg.push({a,b:a+ans.length,ans,lem:G.lem[li],gram:G.gram[gi],p:gi===0,k})});
+      return gg.length?{si,ru:s.ru,fr:s.fr,s:s.s,e:s.e,q:s.t==='q',g:gg}:null}).filter(Boolean);
+    if(!items.length)return;
+    const L={id:l.id,n:l.n,title:l.title,sub:l.titleFr||'',video:!!l.video,items};LES.push(L);BYID[l.id]=L});
+  LES.sort((a,b)=>a.n-b.n)}
+function gkey(L,it,g){return L.id+':'+it.si+':'+g.a}
+
+/* which gaps are hidden in a phrase, given the options (seeded so the same phrase keeps its gaps) */
+function rnd(seed){let x=seed|0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return((x>>>0)%10000)/10000}}
+function pickGaps(L,it,only){
+  if(only)return it.g.filter(g=>only.has(gkey(L,it,g)));
+  const o=S.o;let gs=it.g.filter(g=>g.p?o.prep:o.end);
+  if(o.dens<1){const r=rnd(it.si*7919+L.n*104729+(S.seed||1));gs=gs.filter(()=>r()<o.dens);if(!gs.length&&it.g.length){const all=it.g.filter(g=>g.p?o.prep:o.end);if(all.length)gs=[all[Math.floor(r()*all.length)]]}}
+  return gs}
+
+/* ---------- render a phrase with inputs ---------- */
+function phraseHTML(it,gs,idp,hints){
+  let h='',p=0;const set=new Set(gs);
+  gs.slice().sort((x,y)=>x.a-y.a).forEach((g,j)=>{h+=esc(it.ru.slice(p,g.a));
+    const w=Math.max(g.ans.length,2)+.6;
+    h+='<span class="g'+(g.p?' p':'')+'">'+(hints?'<sup class="n">'+(j+1)+'</sup>':'')+
+      '<input data-i="'+idp+'-'+j+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ru" aria-label="'+(g.p?'preposition':'ending')+'" style="width:'+w+'ch"></span>';p=g.b});
+  h+=esc(it.ru.slice(p));
+  if(hints)h+='</div><ol class="hl">'+gs.slice().sort((x,y)=>x.a-y.a).map(g=>'<li>'+(g.p?'<i>preposition</i>':'<b>'+esc(g.lem)+'</b> · '+esc(g.gram))+'</li>').join('')+'</ol><div>';
+  return h}
+function sortedGaps(gs){return gs.slice().sort((x,y)=>x.a-y.a)}
+function judge(g,val){const v=norm(val),a=norm(g.ans);if(!v)return 'empty';if(v===a)return 'ok';
+  if(g.p&&(VAR[g.ans.toLowerCase()]||[]).includes(v))return 'near';return 'bad'}
+function markInput(inp,g,res){inp.classList.remove('ok','bad','near');inp.readOnly=true;
+  if(res==='ok'){inp.classList.add('ok');inp.value=g.ans}
+  else{inp.classList.add(res==='near'?'near':'bad');if(res==='empty')inp.value='';
+    const f=document.createElement('span');f.className='fix';f.textContent=g.ans;inp.parentNode.appendChild(f)}}
+function grow(inp){inp.addEventListener('input',()=>{inp.style.width=Math.max(inp.value.length+.6,parseFloat(inp.style.width)||2)+'ch'})}
+
+/* ---------- audio: plays a phrase from the lesson's recording ---------- */
+function play(L,it){try{if(!AU||AU._id!==L.id){if(AU)AU.pause();AU=new Audio(BASE+'audio-ru/'+L.id+'.mp3');AU._id=L.id;
+    AU.addEventListener('timeupdate',()=>{if(auStop!=null&&AU.currentTime>=auStop){AU.pause();auStop=null}})}
+  const go=()=>{AU.currentTime=Math.max(0,it.s-.05);auStop=it.e+.15;AU.play().catch(()=>{})};
+  if(AU.readyState>=1)go();else AU.addEventListener('loadedmetadata',go,{once:true});AU.load&&AU.readyState<1&&AU.load()}catch(e){}}
+
+/* ---------- results ---------- */
+function record(L,it,g,res){S.n++;if(res==='ok'||res==='near')S.ok++;const k=gkey(L,it,g);
+  if(res==='bad'||res==='empty'){S.miss[k]={l:L.id,si:it.si,a:g.a,y:res==='empty'?'':'?'}}else if(S.miss[k])delete S.miss[k]}
+function stats(){$('sDue').textContent=S.n;$('sKnown').textContent=S.n?Math.round(S.ok*100/S.n)+'%':'–';$('sMiss').textContent=Object.keys(S.miss).length}
+
+/* ---------- options ---------- */
+function lessonSel(){return '<select class="sel" id="les" aria-label="Recording" style="flex:1;min-width:0">'+LES.map(L=>'<option value="'+L.id+'"'+(L.id===S.les?' selected':'')+'>'+L.n+' · '+esc(L.title)+(L.video?' 🎬':'')+'</option>').join('')+'</select>'}
+function optsHTML(){const o=S.o,c=(k,v,t)=>'<button class="chip" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(String(o[k])===String(v))+'">'+t+'</button>';
+  const on=[o.end&&o.prep?'endings + prepositions':o.end?'endings':'prepositions',o.dens<1?(o.dens===.5?'half':'a quarter'):'all gaps',o.fr?'translation':'',o.hint?'hints':''].filter(Boolean).join(' · ');
+  return '<div class="opts">'+lessonSel()+'</div><details class="op"'+(S.opOpen?' open':'')+' id="opd"><summary>⚙ Options — '+on+'</summary>'+
+   '<div class="opts"><span class="lab">Hide</span><button class="chip" data-t="end" aria-pressed="'+o.end+'">Endings</button><button class="chip" data-t="prep" aria-pressed="'+o.prep+'">Prepositions</button></div>'+
+   '<div class="opts"><span class="lab">How many</span>'+c('dens',1,'All')+c('dens',.5,'Half')+c('dens',.25,'A quarter')+'<button class="chip" id="reshuf" title="Hide a different selection">↻ Other gaps</button></div>'+
+   '<div class="opts"><span class="lab">Help</span><button class="chip" data-t="fr" aria-pressed="'+o.fr+'">French translation</button><button class="chip" data-t="hint" aria-pressed="'+o.hint+'">Hints: dictionary form + grammar</button></div></details>'}
+function wireOpts(after){const d=$('opd');if(d)d.ontoggle=()=>{S.opOpen=d.open;save()};$('les').onchange=e=>{S.les=e.target.value;save();after()};
+  document.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.o[t]=!S.o[t];if(!S.o.end&&!S.o.prep)S.o[t==='end'?'prep':'end']=true;save();after()});
+  document.querySelectorAll('.chip[data-k]').forEach(b=>b.onclick=()=>{S.o[b.dataset.k]=+b.dataset.v;save();after()});
+  const r=$('reshuf');if(r){r.hidden=S.o.dens>=1;r.onclick=()=>{S.seed=(S.seed||1)+1;save();after()}}}
+function cur(){return BYID[S.les]||LES[0]}
+
+/* ---------- tab: phrase by phrase ---------- */
+function vPhrase(){const L=cur();S.les=L.id;const v=$('app');$('dock').hidden=true;
+  let pos=Math.min(S.pos[L.id]||0,L.items.length-1);
+  v.innerHTML=optsHTML()+'<div class="card" id="pc"></div>';wireOpts(vPhrase);
+  const show=()=>{const it=L.items[pos];S.pos[L.id]=pos;save();const gs=sortedGaps(pickGaps(L,it));
+    const pc=$('pc');
+    if(!gs.length){pc.innerHTML='<p class="sub">Nothing hidden in this phrase with the current options.</p><div class="row"><button class="btn pri" id="nx">Next ›</button></div>';$('nx').onclick=()=>{pos=Math.min(pos+1,L.items.length-1);show()};KEYH=e=>{if(e.key==='Enter')$('nx').click()};return}
+    pc.innerHTML='<div class="prog"><span>Phrase '+(pos+1)+' / '+L.items.length+'</span><span class="pbar"><i style="width:'+((pos+1)*100/L.items.length)+'%"></i></span><button class="play" id="pl" title="Listen (Space in an empty gap)">▶ listen</button></div>'+
+      '<div class="ru'+(S.o.hint?' hints':'')+'">'+(it.q?'<span class="q">extrait</span>':'')+phraseHTML(it,gs,'p',S.o.hint)+'</div>'+
+      (S.o.fr?'<div class="fr">'+esc(it.fr)+'</div>':'')+
+      '<div id="fb"></div><div class="row"><button class="btn" id="pv"'+(pos?'':' disabled')+'>‹</button><button class="btn pri" id="ck">Check</button><button class="btn" id="sh">Show answers</button><button class="btn" id="sk">Skip ›</button>'+
+      '<span class="sub" style="margin-left:auto">'+gs.length+' gap'+(gs.length>1?'s':'')+'</span></div>';
+    const ins=[...pc.querySelectorAll('input')];ins.forEach(grow);
+    let done=false;
+    const check=(reveal)=>{if(done)return;done=true;let ok=0;
+      ins.forEach((inp,j)=>{const g=gs[j],res=reveal?'empty':judge(g,inp.value);markInput(inp,g,res);if(!reveal)record(L,it,g,res);if(res==='ok'||res==='near')ok++});
+      if(!reveal){stats();save()}
+      $('fb').innerHTML=reveal?'':'<div class="fb '+(ok===gs.length?'good':'bad')+'"><b>'+ok+' / '+gs.length+'</b>'+(ok===gs.length?' — all correct.':'')+
+        (gs.some((g,j)=>judge(g,ins[j].value)==='near')?' <span class="sub">(yellow: right preposition, but here it takes the form shown)</span>':'')+'</div>';
+      $('ck').textContent='Next ›';$('ck').onclick=next;$('sh').disabled=true;$('ck').focus()};
+    const next=()=>{if(pos<L.items.length-1){pos++;show()}else{$('fb').innerHTML='<div class="fb good">End of the recording. 🎉</div>'}};
+    $('pl').onclick=()=>play(L,it);$('ck').onclick=()=>check(false);$('sh').onclick=()=>check(true);$('sk').onclick=next;
+    $('pv').onclick=()=>{if(pos){pos--;show()}};
+    ins.forEach((inp,j)=>inp.addEventListener('keydown',e=>{if(e.key===' '&&!inp.value){e.preventDefault();play(L,it)}}));
+    KEYH=e=>{if(e.key==='Enter'){e.preventDefault();if(done)next();else check(false)}};
+    if(ins[0])ins[0].focus({preventScroll:true})};
+  show()}
+
+/* ---------- tab: whole text ---------- */
+function vFull(){const L=cur();S.les=L.id;const v=$('app');KEYH=null;
+  v.innerHTML=optsHTML()+'<div class="legend"><span><i style="background:var(--jade-soft);border-bottom:2px solid var(--jade)"></i>ending</span><span><i style="background:var(--blue-soft);border-bottom:2px solid var(--blue)"></i>preposition</span><span>▶ plays the phrase</span></div>'+
+    '<div class="card full" id="ft" style="margin-top:10px"></div>';wireOpts(vFull);
+  const ft=$('ft');const rows=[];let h='';
+  L.items.forEach((it,i)=>{const gs=sortedGaps(pickGaps(L,it));rows.push(gs);
+    h+='<div class="s" data-i="'+i+'"><div class="meta"><button class="play" data-p="'+i+'">▶</button>'+(it.q?'<span class="q">extrait</span>':'')+'<span class="sc" id="sc'+i+'"></span></div>'+
+      '<div class="ru'+(S.o.hint?' hints':'')+'">'+(gs.length?phraseHTML(it,gs,'f'+i,S.o.hint):esc(it.ru))+'</div>'+(S.o.fr?'<div class="fr">'+esc(it.fr)+'</div>':'')+'</div>'});
+  ft.innerHTML=h;ft.querySelectorAll('input').forEach(grow);
+  ft.onclick=e=>{const b=e.target.closest('[data-p]');if(b)play(L,L.items[+b.dataset.p])};
+  ft.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const all=[...ft.querySelectorAll('input:not([readonly])')];const i=all.indexOf(e.target);if(all[i+1])all[i+1].focus()}});
+  const total=rows.reduce((a,r)=>a+r.length,0);
+  const dock=$('dock');dock.hidden=false;
+  const upd=()=>{const filled=[...ft.querySelectorAll('input')].filter(x=>x.value.trim()).length;$('dsc').textContent=filled+' / '+total+' filled'};
+  $('dockIn').innerHTML='<span class="sc" id="dsc"></span><button class="btn" id="dsh">Show answers</button><button class="btn pri" id="dck">Check</button>';
+  ft.addEventListener('input',upd);upd();
+  const run=reveal=>{let n=0,ok=0;
+    L.items.forEach((it,i)=>{const gs=rows[i];if(!gs.length)return;const ins=[...ft.querySelectorAll('.s[data-i="'+i+'"] input')];let so=0,sn=0;
+      ins.forEach((inp,j)=>{if(inp.readOnly)return;const g=gs[j];const res=reveal?'empty':judge(g,inp.value);
+        if(!reveal&&res==='empty')return;               /* empty gaps stay open for later */
+        markInput(inp,g,res);if(!reveal){record(L,it,g,res);n++;sn++;if(res!=='bad'){ok++;so++}}});
+      if(sn)$('sc'+i).textContent=so+' / '+sn});
+    stats();save();if(!reveal)$('dsc').textContent=n?('Checked '+n+': '+ok+' correct ('+Math.round(ok*100/n)+'%)'):'Fill in some gaps first'};
+  $('dck').onclick=()=>run(false);$('dsh').onclick=()=>{if(confirm('Show all the answers that are still empty or unchecked?'))run(true)}}
+
+/* ---------- tab: mistakes ---------- */
+function vMiss(){$('dock').hidden=true;KEYH=null;const v=$('app');const M=Object.entries(S.miss);
+  if(!M.length){v.innerHTML='<p class="sub">No mistakes yet. Gaps you get wrong land here; answer them correctly to clear them.</p>';return}
+  /* group by phrase */
+  const by={};M.forEach(([k,m])=>{const L=BYID[m.l];if(!L)return;const it=L.items.find(x=>x.si===m.si);if(!it)return;const key=m.l+':'+m.si;(by[key]=by[key]||{L,it,keys:new Set()}).keys.add(k)});
+  const list=Object.values(by);
+  v.innerHTML='<div class="row" style="margin-bottom:10px"><button class="btn pri" id="mgo">Practise '+M.length+' mistake'+(M.length>1?'s':'')+' ('+list.length+' phrase'+(list.length>1?'s':'')+')</button><button class="btn" id="mclr">Clear list</button></div><div class="card mlist" id="ml"></div>';
+  $('ml').innerHTML=list.slice(0,200).map(({L,it,keys})=>{let h='',p=0;it.g.filter(g=>keys.has(gkey(L,it,g))).sort((x,y)=>x.a-y.a).forEach(g=>{h+=esc(it.ru.slice(p,g.a))+'<mark>'+esc(g.ans)+'</mark>';p=g.b});
+    return '<div class="it"><div class="sub">'+L.n+' · '+esc(L.title)+'</div><div class="ru">'+h+esc(it.ru.slice(p))+'</div></div>'}).join('')+(list.length>200?'<p class="sub">… and '+(list.length-200)+' more.</p>':'');
+  $('mclr').onclick=()=>{if(confirm('Clear the mistakes list?')){S.miss={};save();stats();vMiss()}};
+  $('mgo').onclick=()=>{let q=shuffle(list),i=0;const pc=document.createElement('div');pc.className='card';v.innerHTML='';v.appendChild(pc);
+    const show=()=>{if(i>=q.length){pc.innerHTML='<div class="fb good">Done — '+q.length+' phrase'+(q.length>1?'s':'')+' reviewed.</div><div class="row"><button class="btn pri" id="bk">Back to the list</button></div>';$('bk').onclick=vMiss;KEYH=null;return}
+      const {L,it,keys}=q[i];const gs=sortedGaps(pickGaps(L,it,keys));
+      pc.innerHTML='<div class="prog"><span>'+(i+1)+' / '+q.length+' · '+L.n+' · '+esc(L.title)+'</span><button class="play" id="pl">▶ listen</button></div><div class="ru'+(S.o.hint?' hints':'')+'">'+phraseHTML(it,gs,'m',S.o.hint)+'</div>'+(S.o.fr?'<div class="fr">'+esc(it.fr)+'</div>':'')+'<div id="fb"></div><div class="row"><button class="btn pri" id="ck">Check</button></div>';
+      const ins=[...pc.querySelectorAll('input')];ins.forEach(grow);let done=false;
+      const check=()=>{if(done){i++;show();return}done=true;let ok=0;ins.forEach((inp,j)=>{const res=judge(gs[j],inp.value);markInput(inp,gs[j],res);record(L,it,gs[j],res);if(res!=='bad'&&res!=='empty')ok++});stats();save();
+        $('fb').innerHTML='<div class="fb '+(ok===gs.length?'good':'bad')+'"><b>'+ok+' / '+gs.length+'</b></div>';$('ck').textContent='Next ›'};
+      $('ck').onclick=check;$('pl').onclick=()=>play(L,it);KEYH=e=>{if(e.key==='Enter'){e.preventDefault();check()}};if(ins[0])ins[0].focus()};
+    show()}}
+
+/* ---------- tabs & boot ---------- */
+const TABS=[['phrase','Phrase by phrase',vPhrase],['full','Whole text',vFull],['miss','Mistakes',vMiss]];
+function tabs(){$('tabs').innerHTML=TABS.map(t=>'<button role="tab" data-t="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+'</button>').join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.t)}}
+function go(t){S.tab=t;save();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$('kbh').hidden=t!=='phrase';if(AU)AU.pause();TABS.find(x=>x[0]===t)[2]()}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(KEYH)KEYH(e)});
+function boot(rul){build(rul);
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();
+  S.o=Object.assign({end:true,prep:true,dens:1,fr:true,hint:false},S.o||{});S.pos=S.pos||{};S.miss=S.miss||{};S.n=S.n||0;S.ok=S.ok||0;S.tab=S.tab||'phrase';
+  if(!BYID[S.les])S.les=LES[0]&&LES[0].id;
+  if(!LES.length){$('app').innerHTML='<p class="fb bad">No transcripts matched ruend-data.json — it needs to be rebuilt from apps/rul.html.</p>';return}
+  tabs();stats();go(TABS.some(t=>t[0]===S.tab)?S.tab:'phrase')}
+Promise.all([get('ruend-data.json'),get('apps/rul.html',true)]).then(([d,h])=>{G=d;
+  const a=h.indexOf('<script id="lessonsData" type="application/json">');const st=h.indexOf('>',a)+1,en=h.indexOf('<\/script>',st);
+  boot(JSON.parse(h.slice(st,en)))}).catch(e=>{$('app').innerHTML='<p class="fb bad">The transcripts could not be loaded ('+esc(e.message||e)+').</p>'});
+</script>
+</body></html>
