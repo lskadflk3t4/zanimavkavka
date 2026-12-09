@@ -1285,6 +1285,58 @@ body.dp-today #tabs .t[aria-selected="true"]{background:none;box-shadow:none;col
 .td-rev .rv-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.td-rev .rv-top .tx{flex:1 1 180px;min-width:0}
 .td-rev .ses-min select{appearance:none;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;min-height:40px;padding:0 12px;font:600 .88rem system-ui,sans-serif}
 .rv-by{margin-top:10px}.rv-by>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.86rem;padding:4px 0}
+/* Today v3 (Dec 2026): mistakes, pinned drills, pin picker */
+.td6-mis{border-color:color-mix(in srgb,#b4442f 35%,var(--line));box-shadow:inset 4px 0 0 #b4442f}
+.td6-mis h2::before{content:"✗ ";color:#b4442f}
+.td6-mis .td-list{margin-top:8px}
+.td-rev.td6-ok{border-color:var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 16px;box-shadow:none}
+.td-rev.td6-ok h2{font-size:.95rem}.td-rev.td6-ok h2::before{content:none}.td-rev.td6-ok p{margin:0;color:var(--accent);font-weight:600}
+.td6-mix{margin:8px 0 0!important}
+.td6-link{appearance:none;border:0;background:none;color:var(--accent);font:600 .86rem/1.3 system-ui,sans-serif;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.td6-pins{margin:0 0 14px}
+.td6-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.td6-h h2.sec{margin:20px 0 10px}
+.td6-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.td6-pin{position:relative;display:flex}
+.td6-pin .pmain{appearance:none;flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--bar);color:var(--fg);border-radius:14px;
+  padding:10px 38px 10px 12px;min-height:64px;cursor:pointer;font:600 .9rem/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:manipulation}
+.td6-pin .pmain:hover{border-color:var(--accent)}
+.td6-pin .nm{min-width:0;flex:1}.td6-pin .nm b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.td6-pin .nm small{display:block;font-weight:400;font-size:.74rem;color:var(--muted);margin-top:1px}
+.td6-pin .bds{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.td6-pin .bd{font:700 .7rem/1 system-ui,sans-serif;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.td6-pin .bd.m{background:color-mix(in srgb,#b4442f 14%,transparent);color:#b4442f}
+.td6-pin .bd.d{background:var(--accent-soft);color:var(--accent)}
+.td6-pin .punpin{position:absolute;top:4px;right:4px;appearance:none;border:0;background:none;color:#c99a2e;font-size:17px;line-height:1;width:32px;height:32px;border-radius:8px;cursor:pointer}
+.td6-pin .punpin:hover{background:var(--accent-soft)}
+.td6-add,.td6-empty{appearance:none;border:1.5px dashed var(--line);background:transparent;color:var(--accent);border-radius:14px;min-height:64px;padding:10px 14px;cursor:pointer;font:600 .9rem/1.3 system-ui,sans-serif;text-align:center}
+.td6-add:hover,.td6-empty:hover{border-color:var(--accent)}
+.td6-empty{width:100%;text-align:left}.td6-empty small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;margin-top:3px}
+.pk6-back{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;padding:16px}
+.pk6-back[hidden]{display:none}
+.pk6{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:18px;width:min(560px,100%);max-height:min(720px,calc(100vh - 32px));display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.3);
+  font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pk6-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 8px}
+.pk6-top h2{margin:0;font-size:1.2rem}.pk6-top small{color:var(--muted);font-size:.8rem}
+.pk6-q{margin:4px 18px 8px;border:1.5px solid var(--line);background:var(--bar);color:var(--fg);border-radius:10px;min-height:42px;padding:0 12px;font:inherit}
+.pk6-list{overflow:auto;padding:0 18px 18px}
+.pk6-list h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+.pk6-list ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pk6-row{appearance:none;width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:var(--bar);color:var(--fg);border-radius:10px;padding:8px 10px;min-height:46px;cursor:pointer;font:500 .9rem/1.25 system-ui,sans-serif}
+.pk6-row:hover{border-color:var(--line)}
+.pk6-row .nm{flex:1;min-width:0}
+.pk6-row .st{font-size:20px;color:var(--muted);width:28px;text-align:center}
+.pk6-row[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.pk6-row[aria-pressed="true"] .st{color:#c99a2e}
+.pk6-none{color:var(--muted)}.pk6-row .ic{position:relative;flex:none;display:inline-flex}.pk6-row .ic svg{display:block;width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.pk6-row .ic .bdg{position:absolute;right:-6px;bottom:-6px;width:14px;height:14px;border-radius:50%;background:var(--accent);color:var(--bar);font:800 8px/14px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 1.5px var(--bar)}
+
+@media (max-width:640px){
+  .td6-grid{grid-template-columns:1fr 1fr}
+  .td6-pin .pmain{padding-right:30px;min-height:60px;font-size:.86rem}
+  .td6-pin .punpin{width:28px;height:28px;font-size:15px}
+  .pk6-back{padding:0;align-items:flex-end}
+  .pk6{width:100%;max-height:88vh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+}
 .td-hello{margin-bottom:14px}.td-hello p{margin:4px 0 0;color:var(--muted)}
 .td-new{list-style:none;margin:0;padding:0;background:var(--bar);border:1px solid var(--line);border-radius:16px}
 .td-new li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}.td-new li:first-child{border-top:0}
@@ -1593,19 +1645,23 @@ function renderToday(){var S=streak(),F=allFids(),data=F.map(function(f){return 
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td">';
   var bits=['<span class="'+(S.today?'ok':'')+'">'+(S.n?'🔥 '+S.n+'-day streak':'No streak yet')+(S.today?' ✓':'')+'</span>',fmtMin(M.today)+' today',fmtMin(M.week)+' this week'];
   h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-line">'+bits.join('<i aria-hidden="true">·</i>')+'</p></div>';
-  /* 1. continue */
+  /* a running session stays on top */
+  if(SES)h+=sesHTML();
+  /* 1. mistakes to redo */
+  h+=misHTML(mis,totM);
+  /* 2. pinned drills */
+  h+=pinHTML(data);
+  /* 3. continue */
   if(W){var L=langOf(W.f),dn=(W.l?shortName(baseOf(W.f)):nameOf(W.f))+(L&&L.ms.length>1?' · '+L.label:'');
     h+='<button type="button" class="td-cont2" data-go="1"><span class="ic" aria-hidden="true">'+iconOf(W.f)+'</span><span class="tx"><small>Continue · '+esc(rel(W.t))+(W.l?' · '+esc(dn):'')+'</small><b>'+esc(W.l||dn)+'</b>'+
       (W.x?'<span class="wh">at '+esc(W.x)+'</span>':'')+'</span><span class="go" aria-hidden="true">▶</span></button>'}
   else h+='<div class="td-card td-hello"><b>Welcome!</b><p>Pick a language with the flag button below to start. Your place, reviews and new lessons will show up here.</p></div>';
-  /* 2. one Review button */
-  if(SES)h+=sesHTML();
-  else if(totD+totM){var langsN={};due.concat(mis).forEach(function(x){var L=langOf(x.f);langsN[L?L.label:x.f]=1});var ln=Object.keys(langsN);
-    h+='<section class="td-rev"><div class="rv-top"><div class="tx"><h2>Review</h2><p>'+[totD?totD+' due':'',totM?totM+' mistake'+(totM>1?'s':''):''].filter(Boolean).join(' · ')+' · '+esc(ln.join(', '))+'</p></div>'+
+  /* 4. reviews due */
+  if(!SES){if(totD)h+='<section class="td-rev"><div class="rv-top"><div class="tx"><h2>Reviews due</h2><p>'+plural(totD,'card')+' in '+plural(due.length,'drill')+'</p></div>'+
       '<label class="ses-min"><select data-ses-min aria-label="Session length">'+[10,15,20,30,45].map(function(m){return '<option value="'+m+'"'+(m===SESMIN?' selected':'')+'>'+m+' min</option>'}).join('')+'</select></label>'+
-      '<button type="button" class="td-btn" data-ses="start">Start ▸</button></div>'+
-      '<details class="rv-by"><summary>By drill</summary><ul class="td-list">'+due.map(function(x){return row(x.f,x.o.d+' due','open','Review')}).concat(mis.map(function(x){return row(x.f,x.o.m+' mistakes','redo','Redo')})).join('')+'</ul></details></section>'}
-  else h+='<section class="td-rev ok"><h2>Review</h2><p>All caught up — nothing due and no mistakes waiting.</p></section>';
+      '<button type="button" class="td-btn" data-ses="due">Review ▸</button></div>'+(totM?'<p class="td6-mix"><button type="button" class="td6-link" data-ses="start">Or mix reviews and mistakes in one session</button></p>':'')+
+      '<details class="rv-by"><summary>By drill</summary><ul class="td-list">'+due.map(function(x){return row(x.f,x.o.d+' due','open','Review')}).join('')+'</ul></details></section>';
+    else h+='<section class="td-rev td6-ok"><h2>Reviews due</h2><p>Nothing due for review ✓</p></section>'}
   /* 3. new */
   var N=newItems();
   if(N.length)h+='<h2 class="sec">New</h2><ul class="td-new">'+N.slice(0,6).map(function(it,i){var L=langOf(it.f);
@@ -1615,6 +1671,46 @@ function renderToday(){var S=streak(),F=allFids(),data=F.map(function(f){return 
 function row(fid,n,act,lab){var L=langOf(fid);
   return '<li><span class="ic" aria-hidden="true">'+iconOf(fid)+'</span><span class="nm"><b>'+esc(nameOf(fid))+'</b><small>'+esc(L?L.label:'')+' · '+esc(n)+'</small></span>'+
     '<button type="button" class="td-btn g" data-'+act+'="'+esc(fid)+'">'+lab+'</button></li>'}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+/* ===== Today (Dec 2026 v3): mistakes first, then your pinned drills ===== */
+function misHTML(mis,totM){
+  if(!totM)return '<section class="td-rev td6-mis td6-ok"><h2>Mistakes</h2><p>No mistakes waiting ✓</p></section>';
+  var li=function(x){return row(x.f,plural(x.o.m,'mistake'),'redo','Redo')},top=mis.slice(0,5),rest=mis.slice(5);
+  return '<section class="td-rev td6-mis"><div class="rv-top"><div class="tx"><h2>Mistakes to redo</h2><p>'+plural(totM,'mistake')+' in '+plural(mis.length,'drill')+'</p></div>'+
+    '<button type="button" class="td-btn" data-ses="redo">Redo all ▸</button></div><ul class="td-list">'+top.map(li).join('')+'</ul>'+
+    (rest.length?'<details class="rv-by"><summary>'+plural(rest.length,'more drill')+'</summary><ul class="td-list">'+rest.map(li).join('')+'</ul></details>':'')+'</section>'}
+function pinHTML(data){var a=pins(),by={};data.forEach(function(x){by[x.f]=x.o});
+  var h='<section class="td6-pins"><div class="td6-h"><h2 class="sec">Pinned drills</h2>'+(a.length?'<button type="button" class="td6-link" data-pk="1">Edit pins</button>':'')+'</div>';
+  if(!a.length)return h+'<button type="button" class="td6-empty" data-pk="1"><b>＋ Pin the drills you use most</b><small>They wait for you here with their reviews and mistakes, one tap away.</small></button></section>';
+  return h+'<div class="td6-grid">'+a.map(function(b){var o=by[b]||{},L=langOf(b),nm=nameOf(b),bd='';
+    if(o.m>0)bd+='<span class="bd m">'+plural(o.m,'mistake')+'</span>';if(o.d>0)bd+='<span class="bd d">'+o.d+' due</span>';
+    return '<div class="td6-pin"><button type="button" class="pmain" data-open="'+esc(b)+'"><span class="ic" aria-hidden="true">'+iconOf(b)+'</span><span class="nm"><b>'+esc(nm)+'</b>'+
+      (L&&L.label!==nm?'<small>'+esc(L.label)+'</small>':'')+(bd?'<span class="bds">'+bd+'</span>':'')+'</span></button>'+
+      '<button type="button" class="punpin" data-unpin="'+esc(b)+'" title="Unpin" aria-label="Unpin '+esc(nm)+'">★</button></div>'}).join('')+
+    '<button type="button" class="td6-add" data-pk="1"><span aria-hidden="true">＋</span> Pin a drill</button></div></section>'}
+/* choose drills to pin: every drill, grouped by language, a star on each */
+var pk=null;
+function pickGroups(){var out=[],gi={};appIds().forEach(function(id){var t=T(id);if(!t||t===tb)return;
+  if(t.hidden&&!GROUPS.some(function(g){return g.ms.some(function(m){return m[0]===id})}))return;var L=langOf(id),k=L?L.label:id;
+  if(!(k in gi)){gi[k]=out.length;out.push({l:k,ids:[]})}out[gi[k]].ids.push(id)});return out}
+function pickPaint(){if(!pk)return;var a=pins(),G=pickGroups(),q=(pk._q||'').toLowerCase(),list=pk.querySelector('.pk6-list');
+  pk.querySelector('.pk6-n').textContent=a.length+' of '+MAXPIN+' pinned';
+  list.innerHTML=G.map(function(g){var ids=g.ids.filter(function(id){return !q||(nameOf(id)+' '+g.l+' '+id).toLowerCase().indexOf(q)>=0});if(!ids.length)return '';
+    return '<h3>'+esc(g.l)+'</h3><ul>'+ids.map(function(id){var on=a.indexOf(id)>=0,nm=nameOf(id);
+      return '<li><button type="button" class="pk6-row" data-tg="'+esc(id)+'" aria-pressed="'+on+'"><span class="ic" aria-hidden="true">'+iconOf(id)+'</span><span class="nm">'+esc(nm)+'</span><span class="st" aria-hidden="true">'+(on?'★':'☆')+'</span></button></li>'}).join('')+'</ul>'}).join('')||'<p class="pk6-none">No drill matches.</p>'}
+function pickOpen(){if(!pk){pk=D.createElement('div');pk.className='pk6-back';pk.hidden=true;
+    pk.innerHTML='<div class="pk6" role="dialog" aria-modal="true" aria-labelledby="pk6t"><div class="pk6-top"><div><h2 id="pk6t">Pin drills</h2><small class="pk6-n"></small></div><button type="button" class="td-btn" data-pkx="1">Done</button></div>'+
+      '<input type="search" class="pk6-q" placeholder="Find a drill…" aria-label="Find a drill"><div class="pk6-list"></div></div>';
+    D.body.appendChild(pk);
+    pk.addEventListener('click',function(e){if(e.target===pk||e.target.closest('[data-pkx]')){pickClose();return}var b=e.target.closest('[data-tg]');if(b){togglePin(b.dataset.tg);pickPaint();if(todayOn)renderToday()}});
+    pk.querySelector('.pk6-q').addEventListener('input',function(e){pk._q=e.target.value;pickPaint()});
+    pk.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();pickClose()}})}
+  pk._q='';pk.querySelector('.pk6-q').value='';pickPaint();pk.hidden=false;D.body.classList.add('pk6-on');pk.querySelector('.pk6-list').scrollTop=0;
+  setTimeout(function(){try{(matchMedia('(max-width:640px)').matches?pk.querySelector('[data-pkx]'):pk.querySelector('.pk6-q')).focus()}catch(e){}},30)}
+function pickClose(){if(!pk||pk.hidden)return;pk.hidden=true;D.body.classList.remove('pk6-on');var b=pg.querySelector('[data-pk]');if(b)try{b.focus({preventScroll:true})}catch(e){}}
+window.__dpPickPins=pickOpen;
+pg.addEventListener('click',function(e){var p=e.target.closest('[data-pk]');if(p){pickOpen();return}
+  var u=e.target.closest('[data-unpin]');if(u){e.stopPropagation();togglePin(u.dataset.unpin);renderToday()}});
 function whenReady(id,test,fn){var n=0;(function poll(){var f=frameOf(id),w=null,ok=false;try{w=f&&f.contentWindow;ok=!!(w&&w.document.readyState==='complete'&&test(w))}catch(e){}
   if(ok){setTimeout(function(){fn(w)},80);return}if(++n<120)setTimeout(poll,100)})()}
 function openFid(fid,redo){var b=baseOf(fid),k=fid!==b?String(fid).split('-')[0]:null,t=T(b);if(!t)return;t.click();
@@ -1655,13 +1751,13 @@ function scanNote(){var n=D.getElementById('tdScan');if(!n)return;n.textContent=
 
 /* ---------- 2b. one button: today's session — reviews and mistakes from every language, mixed, about 15 minutes ---------- */
 var SES=null,sesBar=null,SESMIN=15;
-function sesSteps(){var F=allFids(),steps=[];
-  F.forEach(function(f){var o=sumOf(f)||{};if(o.d>0)steps.push({f:f,k:'due',n:o.d});if(o.m>0)steps.push({f:f,k:'redo',n:o.m})});
+function sesSteps(only){var F=allFids(),steps=[];
+  F.forEach(function(f){var o=sumOf(f)||{};if(o.d>0&&only!=='redo')steps.push({f:f,k:'due',n:o.d});if(o.m>0&&only!=='due')steps.push({f:f,k:'redo',n:o.m})});
   var by={},order=[];steps.forEach(function(s){var L=langOf(s.f),id=L?L.id:s.f;if(!by[id]){by[id]=[];order.push(id)}by[id].push(s)});
   order.forEach(function(id){by[id].sort(function(a,b){return (a.k===b.k?0:a.k==='due'?-1:1)||b.n-a.n})});
   order.sort(function(a,b){return by[b].reduce(function(s,x){return s+x.n},0)-by[a].reduce(function(s,x){return s+x.n},0)});
   var out=[],more=true;for(var r=0;more;r++){more=false;order.forEach(function(id){if(by[id][r]){out.push(by[id][r]);more=true}})}
-  return out.slice(0,12)}
+  return out.slice(0,only?30:12)}
 function sesHTML(){var S=sesSteps();
   if(SES)return '<div class="td-ses on"><span class="ses-ic" aria-hidden="true">▶</span><div class="tx"><b>Today’s session is running</b><small>Step '+(SES.i+1)+' of '+SES.q.length+' · '+fmtLeft()+' left</small></div><button type="button" class="td-btn" data-ses="resume">Resume</button><button type="button" class="td-btn g" data-ses="stop">End</button></div>';
   if(!S.length)return '';
@@ -1673,7 +1769,7 @@ function sesHTML(){var S=sesSteps();
     '<button type="button" class="td-btn" data-ses="start">Start ▸</button></div>'}
 try{SESMIN=+lg('drillpack:shell:sesmin')||15}catch(e){}
 function fmtLeft(){if(!SES)return '';var s=Math.max(0,Math.round((SES.end-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function sesStart(){var q=sesSteps();if(!q.length)return;SES={q:q,i:0,end:Date.now()+SESMIN*60000,t0:Date.now(),done:0};sesRun()}
+function sesStart(only){var q=sesSteps(only);if(!q.length)return;SES={q:q,i:0,end:Date.now()+SESMIN*60000,t0:Date.now(),done:0};sesRun()}
 function sesRun(){if(!SES)return;var s=SES.q[SES.i];if(!s){sesFinish(true);return}
   s.start=s.n;openFid(s.f,s.k==='redo');
   if(s.k==='due'&&!/^(wf|case)-/.test(s.f))whenReady(baseOf(s.f),function(w){return typeof w.__dpStartDue==='function'},function(w){try{w.__dpStartDue()}catch(e){}});
@@ -1697,21 +1793,21 @@ setInterval(function(){if(!SES)return;var s=SES.q[SES.i],c=sesCount(s);
   if(s.zero&&Date.now()-s.zero>1600){s.zero=0;sesNext(true);return}
   sesPaint();if(todayOn){var r=D.querySelector('.td-ses.on small');if(r)r.textContent='Step '+(SES.i+1)+' of '+SES.q.length+' · '+fmtLeft()+' left'}},1000);
 pg.addEventListener('click',function(e){var b=e.target.closest('[data-ses]');if(!b)return;e.stopPropagation();var a=b.dataset.ses;
-  if(a==='start')sesStart();else if(a==='resume'){var s=SES&&SES.q[SES.i];if(s)openFid(s.f,false)}else if(a==='stop'){SES=null;sesPaint();renderToday()}},true);
+  if(a==='start')sesStart();else if(a==='redo')sesStart('redo');else if(a==='due')sesStart('due');else if(a==='resume'){var s=SES&&SES.q[SES.i];if(s)openFid(s.f,false)}else if(a==='stop'){SES=null;sesPaint();renderToday()}},true);
 pg.addEventListener('change',function(e){var s=e.target.closest('[data-ses-min]');if(!s)return;SESMIN=+s.value||15;try{localStorage.setItem('drillpack:shell:sesmin',String(SESMIN))}catch(x){}renderToday()});
 addEventListener('drillpack:switch',function(){setTimeout(sesPaint,50)});
 
 /* ---------- 4. pinned drills: up to 6, in the top bar (computer) and at the top of the language sheet (phone) ---------- */
-var PINK='drillpack:shell:pins';
+var PINK='drillpack:shell:pins',MAXPIN=12;
 function pins(){try{var a=JSON.parse(lg(PINK)||'[]');return Array.isArray(a)?a.filter(function(x){return T(x)}):[]}catch(e){return []}}
 function setPins(a){try{localStorage.setItem(PINK,JSON.stringify(a))}catch(e){}paintPins()}
 function isPinned(b){return pins().indexOf(b)>=0}
-function togglePin(b){b=baseOf(b);var a=pins(),i=a.indexOf(b);if(i>=0){a.splice(i,1);sesToast('Unpinned '+nameOf(b))}else{a.push(b);if(a.length>6){var old=a.shift();sesToast('Pinned '+nameOf(b)+' · unpinned '+nameOf(old)+' (6 at most)')}else sesToast('Pinned '+nameOf(b)+' to the top bar')}setPins(a);lastHtml=null;render()}
+function togglePin(b){b=baseOf(b);var a=pins(),i=a.indexOf(b);if(i>=0){a.splice(i,1);sesToast('Unpinned '+nameOf(b))}else{a.push(b);if(a.length>MAXPIN){var old=a.shift();sesToast('Pinned '+nameOf(b)+' · unpinned '+nameOf(old)+' ('+MAXPIN+' at most)')}else sesToast('Pinned '+nameOf(b))}setPins(a);lastHtml=null;render()}
 window.__dpPins=pins;window.__dpTogglePin=togglePin;
 var pinBox=D.createElement('span');pinBox.className='pins';pinBox.setAttribute('aria-label','Pinned drills');
 tabs.parentNode.insertBefore(pinBox,tabs.nextSibling);
 function shortName(b){var L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0];return m?m[2]:nameOf(b)}
-function paintPins(){var a=pins(),cur=curFrame(),cb=cur&&!todayOn?baseOf(cur.dataset.id):null;
+function paintPins(){var a=pins().slice(0,6),cur=curFrame(),cb=cur&&!todayOn?baseOf(cur.dataset.id):null;
   pinBox.innerHTML=a.map(function(b){return '<button type="button" class="pin" data-pin="'+esc(b)+'" title="'+esc(nameOf(b))+(langOf(b)?' · '+esc(langOf(b).label):'')+'" aria-current="'+(b===cb)+'"><span class="ic" aria-hidden="true">'+iconOf(b)+'</span><span>'+esc(shortName(b))+'</span></button>'}).join('');
   pinBox.hidden=!a.length}
 pinBox.addEventListener('click',function(e){var b=e.target.closest('[data-pin]');if(!b)return;var t=T(b.dataset.pin);if(t)t.click()});
@@ -2078,7 +2174,7 @@ if(back)new MutationObserver(function(){if(back.hidden)return;var g=back.querySe
 var pg=D.getElementById('today');
 function homeExtra(){if(!pg||pg.hidden)return;var td=pg.querySelector('.td');if(!td||td.querySelector('.v3home'))return;
   var F=favs(),box=D.createElement('div');box.className='v3home';var h='';
-  if(F.length)h+='<h2 class="sec">Your drills</h2><div class="v3fav">'+F.map(function(id){var L=window.__dpLangOf?window.__dpLangOf(id):null;
+  if(false&&F.length)h+='<h2 class="sec">Your drills</h2><div class="v3fav">'+F.map(function(id){var L=window.__dpLangOf?window.__dpLangOf(id):null;
     return '<button type="button" data-go="'+esc(id)+'"><span class="ic" aria-hidden="true">'+icon(T(id))+'</span><span>'+esc(window.__dpNameOf?window.__dpNameOf(id):id)+'<small>'+esc(L&&L.label!==(window.__dpNameOf&&window.__dpNameOf(id))?L.label:'')+'</small></span></button>'}).join('')+'</div>';
   h+='<div class="v3all"><h2 class="sec">All languages</h2>'+dirHTML(null)+'</div>';
   box.innerHTML=h;var note=td.querySelector('.td-note');td.insertBefore(box,note||null);
