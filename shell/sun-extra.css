@@ -24,3 +24,28 @@ html.dp-sun .ses-bar .sb-n{color:#c98a0b}
   html.dp-sun:not(.dp-eink) .td-ses:not(.on) .td-btn:not(.g){color:#3f7f2f}
 }
 @media (prefers-color-scheme:dark) and (min-width:561px){html.dp-sun:not(.dp-eink) .brand{color:#f5c242}}
+
+/* 🌸 Spring morning: dew, blossom and a pale morning sky */
+html.dp-spring header.bar{background:linear-gradient(90deg,#fdfffc 0%,#eef8f1 55%,#fde8f0 100%)}
+html.dp-spring .brand::before{content:"✿";color:#ec7fa3;margin-right:6px}
+html.dp-spring #today{background:radial-gradient(700px 360px at 95% -120px,rgba(253,196,214,.55),rgba(253,220,230,.2) 48%,transparent 72%),radial-gradient(600px 320px at -10% 110%,rgba(170,215,240,.35),transparent 70%),radial-gradient(420px 220px at 30% -60px,rgba(255,240,180,.35),transparent 70%),var(--bg)}
+html.dp-spring .td h1{color:#1f2b26}
+html.dp-spring .td6-pin .punpin,html.dp-spring .v3st[aria-pressed="true"]{color:#ec7fa3}
+html.dp-spring .ses-bar{border-color:#ec7fa3;box-shadow:0 8px 24px rgba(236,127,163,.22)}
+html.dp-spring .ses-bar .sb-n{color:#d0577f}
+html.dp-spring .v3side{background:linear-gradient(180deg,#fdfffc,#f2f8f3)}
+/* 🌌 Cosmic violet: black space, violet nebula, a few stars */
+html.dp-cosmic header.bar{background:linear-gradient(90deg,#120d20 0%,#1a1030 55%,#26123c 100%)}
+html.dp-cosmic .brand::before{content:"✦";color:#c9b6ff;margin-right:6px;text-shadow:0 0 8px rgba(179,155,255,.9)}
+html.dp-cosmic #today{background:
+  radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.9),transparent 60%),radial-gradient(1px 1px at 38% 8%,rgba(255,255,255,.8),transparent 60%),
+  radial-gradient(1.5px 1.5px at 71% 26%,rgba(220,210,255,.9),transparent 60%),radial-gradient(1px 1px at 86% 62%,rgba(255,255,255,.7),transparent 60%),
+  radial-gradient(1px 1px at 22% 74%,rgba(255,255,255,.6),transparent 60%),radial-gradient(1.5px 1.5px at 55% 88%,rgba(200,180,255,.8),transparent 60%),
+  radial-gradient(760px 400px at 95% -120px,rgba(140,90,255,.38),rgba(200,80,220,.12) 48%,transparent 72%),
+  radial-gradient(620px 340px at -10% 110%,rgba(60,90,220,.25),transparent 70%),var(--bg);background-attachment:local}
+html.dp-cosmic .td h1{color:#f1ecff;text-shadow:0 0 18px rgba(179,155,255,.35)}
+html.dp-cosmic .td6-pin .pmain,html.dp-cosmic .td-rev{box-shadow:0 0 0 1px rgba(179,155,255,.08),0 6px 20px rgba(0,0,0,.35)}
+html.dp-cosmic .td6-pin .punpin,html.dp-cosmic .v3st[aria-pressed="true"]{color:#f0c46a}
+html.dp-cosmic .ses-bar{border-color:#b39bff;box-shadow:0 8px 24px rgba(120,80,255,.3)}
+html.dp-cosmic .ses-bar .sb-n{color:#c9b6ff}
+html.dp-cosmic .v3side{background:linear-gradient(180deg,#140f24,#0c0915)}

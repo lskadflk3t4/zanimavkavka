@@ -76,13 +76,4 @@ if(back)new MutationObserver(function(){if(back.hidden)return;var g=back.querySe
   var hh=g.previousElementSibling;if(hh&&hh.tagName==='H2'&&!hh.dataset.v3){hh.dataset.v3='1';hh.textContent='Languages · tap a drill'}
   dir.addEventListener('click',function(e){var st=e.target.closest('[data-star]');if(st){e.preventDefault();starClick(st);return}var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();var id=b.dataset.go;closeSheetThen(function(){go(id)})})}).observe(back,{attributes:true,attributeFilter:['hidden']});
 
-/* ---------- home: your drills + every language at a glance ---------- */
-var pg=D.getElementById('today');
-function homeExtra(){if(!pg||pg.hidden)return;var td=pg.querySelector('.td');if(!td||td.classList.contains('lib')||td.querySelector('.v3home'))return;
-  var box=D.createElement('div');box.className='v3home';var h='';
-  h+='<div class="v3all"><h2 class="sec">All languages</h2>'+dirHTML(null)+'</div>';
-  box.innerHTML=h;var note=td.querySelector('.td-note');td.insertBefore(box,note||null);
-  box.addEventListener('click',function(e){var st=e.target.closest('[data-star]');if(st){e.preventDefault();e.stopPropagation();starClick(st);return}var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();go(b.dataset.go)})}
-if(pg)new MutationObserver(function(){homeExtra()}).observe(pg,{childList:true,attributes:true,attributeFilter:['hidden']});
-homeExtra();
 })();

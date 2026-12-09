@@ -266,58 +266,34 @@ function startedItem(fid,id){var W=jget(WK,null);if(W&&W.f===fid&&W.r&&(W.r.h===
   if(fid==='rul')return lg('drillpack:rul:ruLearn.pos.'+id)!=null||lg('drillpack:rul:ruLearn.quiz.'+id)!=null;
   if(fid==='dehoer'){var S=jget('drillpack:dehoer:dh-state',{});return !!(S.ans&&S.ans[id]&&Object.keys(S.ans[id]).length)||S.last===id}
   var P=jget('drillpack:'+fid+':dp-parts',{});return !!(P&&P[id])}
-function newItems(){var by=[];['rul','dehoer','zhalien','zhfog','zhpod','zhmy','zhl2','zhl'].forEach(function(fid){var out=[];by.push(out);if(!T(fid))return;var L=items(fid);if(!L)return;
-  var sk='drillpack:shell:seen:'+fid,seen=jget(sk,null);
-  if(!seen){var sd=NEWSEED[fid]||[];seen=L.map(function(x){return x[0]}).filter(function(id){return sd.indexOf(id)<0});jset(sk,seen)}
-  var set={};seen.forEach(function(x){set[x]=1});
-  L.forEach(function(x){if(!set[x[0]]){if(startedItem(fid,x[0])){seen.push(x[0]);jset(sk,seen)}else out.push({f:fid,id:x[0],l:x[1],g:x[2]})}});out.reverse()});
-  var res=[],more=true;for(var r=0;more;r++){more=false;by.forEach(function(a){if(a[r]){res.push(a[r]);more=true}})}return res}
 function itemGo(it){if(it.f==='rul')goTo('rul',{h:'#l/'+it.id});else if(it.f==='dehoer')goTo('dehoer',{dh:it.id,ex:it.g});else goTo(it.f,{h:'#p'+it.id})}
-function renderToday(){if(LIB){libRender();return}var S=streak(),F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}}),M=minutes();
+function renderToday(){if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
   var due=data.filter(function(x){return x.o.d>0}).sort(function(a,b){return b.o.d-a.o.d}),
-      mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m}),
-      totD=due.reduce(function(s,x){return s+x.o.d},0),totM=mis.reduce(function(s,x){return s+x.o.m},0);
-  var W=jget(WK,null);if(W&&!T(baseOf(W.f)))W=null;
-  var last=data.filter(function(x){return x.o.t}).sort(function(a,b){return b.o.t-a.o.t})[0];
-  if(!W&&last)W={f:last.f,t:last.o.t};else if(W&&last&&last.o.t>W.t+600000&&baseOf(last.f)!==baseOf(W.f))W={f:last.f,t:last.o.t};
-  var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td">';
-  var bits=['<span class="'+(S.today?'ok':'')+'">'+(S.n?'🔥 '+S.n+'-day streak':'No streak yet')+(S.today?' ✓':'')+'</span>',fmtMin(M.today)+' today',fmtMin(M.week)+' this week'];
-  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-line">'+bits.join('<i aria-hidden="true">·</i>')+'</p></div>';
-  /* a running session stays on top */
-  if(SES)h+=sesHTML();
-  /* 1. mistakes to redo */
-  h+=misHTML(mis,totM);
-  /* 2. pinned drills */
+      mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m});
+  var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td td7">';
+  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1></div>';
+  /* the front page has two things only: your pinned drills, and what is waiting to be reviewed */
   h+=pinHTML(data);
-  h+=libHTML();
-  /* 3. continue */
-  if(W){var L=langOf(W.f),dn=(W.l?shortName(baseOf(W.f)):nameOf(W.f))+(L&&L.ms.length>1?' · '+L.label:'');
-    h+='<button type="button" class="td-cont2" data-go="1"><span class="ic" aria-hidden="true">'+iconOf(W.f)+'</span><span class="tx"><small>Continue · '+esc(rel(W.t))+(W.l?' · '+esc(dn):'')+'</small><b>'+esc(W.l||dn)+'</b>'+
-      (W.x?'<span class="wh">at '+esc(W.x)+'</span>':'')+'</span><span class="go" aria-hidden="true">▶</span></button>'}
-  else h+='<div class="td-card td-hello"><b>Welcome!</b><p>Pick a language with the flag button below to start. Your place, reviews and new lessons will show up here.</p></div>';
-  /* 4. reviews due */
-  if(!SES){if(totD)h+='<section class="td-rev"><div class="rv-top"><div class="tx"><h2>Reviews due</h2><p>'+plural(totD,'card')+' in '+plural(due.length,'drill')+'</p></div>'+
-      '<label class="ses-min"><select data-ses-min aria-label="Session length">'+[10,15,20,30,45].map(function(m){return '<option value="'+m+'"'+(m===SESMIN?' selected':'')+'>'+m+' min</option>'}).join('')+'</select></label>'+
-      '<button type="button" class="td-btn" data-ses="due">Review ▸</button></div>'+(totM?'<p class="td6-mix"><button type="button" class="td6-link" data-ses="start">Or mix reviews and mistakes in one session</button></p>':'')+
-      '<details class="rv-by"><summary>By drill</summary><ul class="td-list">'+due.map(function(x){return row(x.f,x.o.d+' due','open','Review')}).join('')+'</ul></details></section>';
-    else h+='<section class="td-rev td6-ok"><h2>Reviews due</h2><p>Nothing due for review ✓</p></section>'}
-  /* 3. new */
-  var N=newItems();
-  if(N.length)h+='<h2 class="sec">New</h2><ul class="td-new">'+N.slice(0,6).map(function(it,i){var L=langOf(it.f);
-    return '<li><span class="ic" aria-hidden="true">'+iconOf(it.f)+'</span><span class="nm"><b>'+esc(it.l)+'</b><small>'+esc(shortName(it.f))+(L?' · '+esc(L.label):'')+'</small></span><button type="button" class="td-btn g" data-new="'+i+'">Start</button></li>'}).join('')+'</ul>';
+  if(SES)h+=sesHTML();else h+=revHTML(mis,due);
   h+='<p class="td-note"><span id="tdScan" hidden></span></p></div>';
-  pg._new=N;pg._w=W;pg.innerHTML=h;scanNote();if(!scanning)setTimeout(scanNext,500)}
+  pg.innerHTML=h;scanNote();if(!scanning)setTimeout(scanNext,500)}
+function revHTML(mis0,due){var mis=mis0.filter(function(x){return misPass(x.f)}),sum=function(a,k){return a.reduce(function(s,x){return s+x.o[k]},0)},
+    totM0=sum(mis0,'m'),totM=sum(mis,'m'),totD=sum(due,'d'),filt=!!(MISF.l||(MISF.a!==''&&MISF.a!=null));
+  var h='<section class="td7-rev"><h2 class="sec">To review</h2>';
+  if(!totM0&&!totD)return h+'<div class="td-rev td6-ok"><p>Nothing waiting — no mistakes and nothing due ✓</p></div></section>';
+  var list=function(arr,fn){var top=arr.slice(0,4),rest=arr.slice(4);return '<ul class="td-list">'+top.map(fn).join('')+'</ul>'+(rest.length?'<details class="rv-by"><summary>'+plural(rest.length,'more drill')+'</summary><ul class="td-list">'+rest.map(fn).join('')+'</ul></details>':'')};
+  if(totM0)h+='<div class="td-rev td6-mis"><div class="rv-top"><div class="tx"><h2>Mistakes</h2><p>'+plural(totM,'mistake')+' in '+plural(mis.length,'drill')+(filt?' · filtered':'')+'</p></div>'+
+    '<button type="button" class="td6-link" data-mfo="1" aria-expanded="'+!!(MISF.open||filt)+'">Filter</button><button type="button" class="td-btn" data-ses="redo"'+(totM?'':' disabled')+'>Redo ▸</button></div>'+
+    (MISF.open||filt?misChips(mis0):'')+(totM?list(mis,function(x){return row(x.f,plural(x.o.m,'mistake'),'redo','Redo')}):'<p class="mf-none">No mistakes in this filter.</p>')+'</div>';
+  if(totD)h+='<div class="td-rev td7-due"><div class="rv-top"><div class="tx"><h2>Due for review</h2><p>'+plural(totD,'card')+' in '+plural(due.length,'drill')+'</p></div>'+
+    '<button type="button" class="td-btn" data-ses="due">Review ▸</button></div>'+list(due,function(x){return row(x.f,x.o.d+' due','open','Review')})+'</div>';
+  return h+'</section>'}
+pg.addEventListener('click',function(e){var b=e.target.closest('[data-mfo]');if(!b)return;MISF.open=!MISF.open;if(!MISF.open){MISF.l='';MISF.a=''}jset('drillpack:shell:misf',MISF);renderToday()});
 function row(fid,n,act,lab){var L=langOf(fid);
   return '<li><span class="ic" aria-hidden="true">'+iconOf(fid)+'</span><span class="nm"><b>'+esc(nameOf(fid))+'</b><small>'+esc(L?L.label:'')+' · '+esc(n)+'</small></span>'+
     '<button type="button" class="td-btn g" data-'+act+'="'+esc(fid)+'">'+lab+'</button></li>'}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 /* ===== Today (Dec 2026 v3): mistakes first, then your pinned drills ===== */
-function misHTML(mis0,totM0){var mis=mis0.filter(function(x){return misPass(x.f)}),totM=mis.reduce(function(a,x){return a+x.o.m},0),chips=misChips(mis0);
-  if(!totM0)return '<section class="td-rev td6-mis td6-ok"><h2>Mistakes</h2><p>No mistakes waiting ✓</p></section>';
-  var li=function(x){return row(x.f,plural(x.o.m,'mistake'),'redo','Redo')},top=mis.slice(0,5),rest=mis.slice(5);
-  return '<section class="td-rev td6-mis"><div class="rv-top"><div class="tx"><h2>Mistakes to redo</h2><p>'+plural(totM,'mistake')+' in '+plural(mis.length,'drill')+(totM!==totM0?' · '+totM0+' in all':'')+'</p></div>'+
-    '<button type="button" class="td-btn" data-ses="redo"'+(totM?'':' disabled')+'>'+(MISF.l||MISF.a?'Redo these ▸':'Redo all ▸')+'</button></div>'+chips+(totM?'':'<p class="mf-none">No mistakes in this filter.</p>')+'<ul class="td-list">'+top.map(li).join('')+'</ul>'+
-    (rest.length?'<details class="rv-by"><summary>'+plural(rest.length,'more drill')+'</summary><ul class="td-list">'+rest.map(li).join('')+'</ul></details>':'')+'</section>'}
 function pinHTML(data){var a=pins(),by={};data.forEach(function(x){by[x.f]=x.o});
   var h='<section class="td6-pins"><div class="td6-h"><h2 class="sec">Pinned drills</h2>'+(a.length?'<button type="button" class="td6-link" data-pk="1">Edit pins</button>':'')+'</div>';
   if(!a.length)return h+'<button type="button" class="td6-empty" data-pk="1"><b>＋ Pin the drills you use most</b><small>They wait for you here with their reviews and mistakes, one tap away.</small></button></section>';
@@ -448,9 +424,6 @@ pg.addEventListener('click',function(e){if(!LIB)return;
   var r=e.target.closest('[data-lp]');if(r){var a=r.dataset.lp.split('|');libOpen(a[0],a.slice(1).join('|'))}});
 pg.addEventListener('change',function(e){if(!LIB)return;var s=e.target.closest('select[data-lf]');if(!s)return;LIB[s.dataset.lf]=s.value;if(s.dataset.lf==='src')LIB.lv='';libSave();renderToday()});
 pg.addEventListener('input',function(e){if(!LIB)return;var q=e.target.closest('input[data-lf="q"]');if(!q)return;LIB.q=q.value;libSave();libList()});
-function libHTML(){var have={};Object.keys(LIBSRC).forEach(function(f){var L=T(f)&&langOf(f);if(L)have[L.id]=L});var ks=Object.keys(have);if(!ks.length)return '';
-  return '<section class="td6-lib"><h2 class="sec">Listening library</h2><div class="td6-libs">'+ks.map(function(k){var L=have[k];return '<button type="button" data-golib="'+esc(k)+'"><span class="ic" aria-hidden="true">'+(L.btn&&L.btn.querySelector('.ic')?L.btn.querySelector('.ic').innerHTML:'')+'</span><span><b>'+esc(L.label)+'</b><small>All recordings · filters</small></span></button>'}).join('')+'</div></section>'}
-pg.addEventListener('click',function(e){var b=e.target.closest('[data-golib]');if(b)libOpenLang(b.dataset.golib)});
 function whenReady(id,test,fn){var n=0;(function poll(){var f=frameOf(id),w=null,ok=false;try{w=f&&f.contentWindow;ok=!!(w&&w.document.readyState==='complete'&&test(w))}catch(e){}
   if(ok){setTimeout(function(){fn(w)},80);return}if(++n<120)setTimeout(poll,100)})()}
 function openFid(fid,redo){var b=baseOf(fid),k=fid!==b?String(fid).split('-')[0]:null,t=T(b);if(!t)return;t.click();
