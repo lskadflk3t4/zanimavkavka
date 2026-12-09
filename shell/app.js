@@ -286,7 +286,19 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function hash(s){if(s==null)return NULLH;var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length}
   var DAYS=PFX+'shell:days';
-  var SHSYNC={};SHSYNC[PFX+'shell:libpins']=1;SHSYNC[PFX+'shell:libplists']=1;
+  var SHSYNC={};['libpins','libplists','pins','mlog','mlog-ev','libdone'].forEach(function(n){SHSYNC[PFX+'shell:'+n]=1});
+  /* keys that two devices both change: combined entry by entry instead of the newest copy winning */
+  function jp(v,d){try{var o=JSON.parse(v);return o==null?d:o}catch(e){return d}}
+  function mlTouch(x){if(!x)return 0;if(x.del)return x.del;var h=x.h&&x.h.length?x.h[x.h.length-1][0]:0;return Math.max(+x.t||0,+x.gone||0,+x.u||0,+h||0)}
+  var MERGERS={};
+  MERGERS[DAYS]=function(a,b){var u={};days(a).concat(days(b)).forEach(function(d){if(typeof d==='string')u[d]=1});return JSON.stringify(Object.keys(u).sort().slice(-400))};
+  MERGERS[PFX+'shell:mlog']=function(a,b){var A=jp(a,{}),B=jp(b,{}),o={};if(typeof A!=='object'||Array.isArray(A))A={};if(typeof B!=='object'||Array.isArray(B))B={};
+    Object.keys(A).concat(Object.keys(B)).forEach(function(k){if(o[k])return;var x=A[k],y=B[k];o[k]=!x?y:!y?x:(mlTouch(y)>mlTouch(x)?y:x)});
+    var ks=Object.keys(o).sort();var out={};ks.forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
+  MERGERS[PFX+'shell:mlog-ev']=function(a,b){var A=jp(a,[]),B=jp(b,[]),seen={},out=[];[].concat(Array.isArray(A)?A:[],Array.isArray(B)?B:[]).forEach(function(e){if(!Array.isArray(e))return;var k=e[0]+'|'+e[1];if(seen[k]){if(e[3]===2)seen[k][3]=2;return}seen[k]=e.slice();out.push(seen[k])});
+    out.sort(function(x,y){return x[0]-y[0]});if(out.length>6000)out=out.slice(-6000);return JSON.stringify(out)};
+  MERGERS[PFX+'shell:libdone']=function(a,b){var A=jp(a,{}),B=jp(b,{}),o={};[A,B].forEach(function(S){if(S&&typeof S==='object')Object.keys(S).forEach(function(k){o[k]=Math.max(+o[k]||0,+S[k]||0)})});var out={};Object.keys(o).sort().forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
+
   function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!SHSYNC[k])||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
   function localKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0&&!skip(k))a.push(k)}}catch(e){}return a}
   function enc(k){var b=new TextEncoder().encode(k),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -379,22 +391,23 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
       out.push({k:o.k,v:v===undefined?null:v,t:+o.t||0})});return out}
   function apply(r){try{if(r.v==null)localStorage.removeItem(r.k);else localStorage.setItem(r.k,r.v)}catch(e){return false}meta[r.k]={t:r.t,h:hash(r.v)};return true}
   function days(v){try{var a=JSON.parse(v||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-  function mergeDays(r){var lv=lsg(DAYS),u={};days(lv).concat(days(r.v)).forEach(function(d){if(typeof d==='string')u[d]=1});
-    var v=JSON.stringify(Object.keys(u).sort().slice(-400)),now=Date.now();
-    if(v!==lv){try{localStorage.setItem(DAYS,v)}catch(e){}}
-    if(v!==r.v){meta[DAYS]={t:now,h:hash(v),p:1};queue[DAYS]=1}else meta[DAYS]={t:r.t,h:hash(v)}}
+  var shellChanged=false;
+  function mergeKey(r){var lv=lsg(r.k),v,now=Date.now();if(lv==null)v=r.v;else if(r.v==null)v=lv;else{try{v=MERGERS[r.k](lv,r.v)}catch(e){v=r.v}}
+    if(v!==lv&&v!=null){try{localStorage.setItem(r.k,v);if(r.k!==DAYS)shellChanged=true}catch(e){}}
+    if(v!==r.v){meta[r.k]={t:now,h:hash(v),p:1};queue[r.k]=1}else meta[r.k]={t:r.t,h:hash(v)}}
   function merge(list,initial){var changed={},conflicts=[],remote={};
     list.forEach(function(r){remote[r.k]=r.t});
     /* entries this device believes are synced but the gist lost (two devices saved at the same moment): send them again */
     Object.keys(meta).forEach(function(k){var m=meta[k];if(m.p||skip(k)||k.indexOf(PFX)!==0)return;
       if(remote[k]===undefined?m.h!==NULLH:remote[k]<m.t){if(hash(lsg(k))===m.h){m.p=1;queue[k]=1}}});
-    list.forEach(function(r){if(skip(r.k)||r.k.indexOf(PFX)!==0)return;if(r.k===DAYS){mergeDays(r);return}var lv=lsg(r.k),lh=hash(lv),rh=hash(r.v),m=meta[r.k];
+    list.forEach(function(r){if(skip(r.k)||r.k.indexOf(PFX)!==0)return;if(MERGERS[r.k]){if(hash(lsg(r.k))!==hash(r.v)||!meta[r.k])mergeKey(r);return}var lv=lsg(r.k),lh=hash(lv),rh=hash(r.v),m=meta[r.k];
       if(lh===rh){if(!m||m.h!==lh||m.t<r.t){meta[r.k]={t:Math.max(r.t,m?m.t:0),h:lh}}return}
       if(!m){if(lv==null){if(apply(r))changed[fidOf(r.k)]=1}else if(initial)conflicts.push({r:r,lv:lv});else{meta[r.k]={t:Date.now(),h:lh,p:1};queue[r.k]=1}return}
       var dirty=lh!==m.h||m.p,lt=lh!==m.h?Date.now():m.t;
       var win=dirty?r.t>lt:r.t>=m.t;
       if(win){if(apply(r))changed[fidOf(r.k)]=1}else{meta[r.k]={t:lt,h:lh,p:1};queue[r.k]=1}});
-    saveMeta();return {changed:Object.keys(changed),conflicts:conflicts}}
+    saveMeta();var shc=shellChanged||Object.keys(changed).indexOf('shell')>=0;shellChanged=false;if(shc&&window.__dpShellSynced)setTimeout(function(){try{window.__dpShellSynced()}catch(e){}},0);
+    return {changed:Object.keys(changed).filter(function(f){return f!=='shell'}),conflicts:conflicts}}
   /* first sync on a device that already has its own progress */
   var NAMES={ru:'Русский',de:'Deutsch',satz:'Satzbau',hsk:'HSK 4',fr:'Français',en:'English C2',where:'Today · where you left off',mins:'Today · minutes practised'};
   function askConflicts(cs){return new Promise(function(res){
@@ -1382,8 +1395,10 @@ addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='n2r'){lastHtml
    A drill reports  __dpLog.wrong({f,k, pre,post,stem,tail | q, a, y, acc,loose,opts, ty,tl, src, ex, au, card})  and  __dpLog.right({f,k}).
    A mistake "graduates" only after it is right three times, spaced: now → 1 day later → 4 days later. A wrong answer starts it over. */
 var MLK='drillpack:shell:mlog',MLE='drillpack:shell:mlog-ev',MLV=null;
-function mlLoad(){return jget(MLK,{})||{}}
-function mlSave(o){jset(MLK,o)}
+/* a mistake removed as a typo leaves a small marker {del:time}, so a synced device does not bring it back */
+function mlLoad(){var r=jget(MLK,{})||{},o={};for(var k in r)if(r[k]&&!r[k].del)o[k]=r[k];return o}
+function mlSave(o){var r=jget(MLK,{})||{},now=Date.now();for(var k in r)if(r[k]&&r[k].del&&!(k in o)&&now-r[k].del<90*864e5)o[k]=r[k];jset(MLK,o)}
+window.__dpShellSynced=function(){try{paintPins();if(todayOn)renderToday();if(window.__dpSidePaint)window.__dpSidePaint()}catch(e){}};
 function dayN(t){var d=new Date(t);return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
 function mlEv(f,tl,ok,t){var e=jget(MLE,[])||[];e.push([t||Date.now(),f,tl||'',ok?1:0]);if(e.length>6000)e=e.slice(-6000);jset(MLE,e)}
 var MLF=['q','pre','post','stem','tail','a','acc','loose','opts','ty','tl','src','ex','au','card','sub'];
@@ -1509,10 +1524,10 @@ pg.addEventListener('click',function(e){if(!MLV)return;var t=e.target,c=function
   if(!id)return;o=mlLoad();x=o[id];if(!x)return;
   if(c('[data-mla]')){mlAudio(x);return}
   if(c('[data-mle]')){var p=li.querySelector('.ml-ex');if(p)p.remove();else li.querySelector('.ml-act').insertAdjacentHTML('beforebegin','<p class="ml-ex">'+esc(x.ex)+'</p>');return}
-  if(c('[data-mln]')){var n=prompt('Note for this mistake (empty to remove):',x.note||'');if(n==null)return;x.note=n.trim();if(!x.note)delete x.note;o[id]=x;mlSave(o);renderToday();return}
+  if(c('[data-mln]')){var n=prompt('Note for this mistake (empty to remove):',x.note||'');if(n==null)return;x.note=n.trim();if(!x.note)delete x.note;x.u=Date.now();o[id]=x;mlSave(o);renderToday();return}
   if(c('[data-mlc]')){mlAddCard(x);renderToday();return}
-  if(c('[data-mlt0]')){var ev=jget(MLE,[])||[];for(var i=ev.length-1;i>=0;i--){if(ev[i][1]===x.f&&!ev[i][3]&&Math.abs(ev[i][0]-(x.t||0))<1500){ev.splice(i,1);break}}jset(MLE,ev);
-    if((x.n||0)>1){x.n--;var hh=x.h||[];for(var j=hh.length-1;j>=0;j--)if(!hh[j][1]){hh.splice(j,1);break}x.st=Math.max(x.st||0,1);x.due=dayN(Date.now())+1;o[id]=x}else delete o[id];
+  if(c('[data-mlt0]')){var ev=jget(MLE,[])||[];for(var i=ev.length-1;i>=0;i--){if(ev[i][1]===x.f&&!ev[i][3]&&Math.abs(ev[i][0]-(x.t||0))<1500){ev[i][3]=2;break}}jset(MLE,ev);
+    if((x.n||0)>1){x.n--;var hh=x.h||[];for(var j=hh.length-1;j>=0;j--)if(!hh[j][1]){hh.splice(j,1);break}x.st=Math.max(x.st||0,1);x.due=dayN(Date.now())+1;x.u=Date.now();o[id]=x}else o[id]={del:Date.now()};
     mlSave(o);sesToast('Removed from the log (typo)');renderToday();return}});
 pg.addEventListener('change',function(e){if(!MLV)return;var l=e.target.closest('[data-mll]'),t=e.target.closest('[data-mlt]');if(l){MLV.l=l.value;renderToday()}if(t){MLV.ty=t.value;renderToday()}});
 pg.addEventListener('keydown',function(e){if(!MLV||!MLV.rv||e.key!=='Enter')return;var nx=pg.querySelector('[data-mlnx]');if(nx){e.preventDefault();nx.click();return}var k=pg.querySelector('[data-mlk]');if(k&&e.target.closest('.ml-in')){e.preventDefault();k.click()}});
