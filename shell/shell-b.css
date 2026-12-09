@@ -3,7 +3,7 @@
 .bk-sec h3{margin:0 0 8px;font:700 .74rem/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .bk-sec .row{margin-bottom:8px}
 .gh-how>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
-.look{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px}
+.look{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px}
 .look button{appearance:none;border:0;background:none;color:var(--fg);font:600 .88rem/1.1 system-ui,sans-serif;min-height:40px;border-radius:9px;cursor:pointer}
 .look button[aria-checked="true"]{background:var(--accent);color:var(--bar,#fff)}
 /* ---------- desktop sidebar: languages → activities → drills ---------- */
@@ -212,3 +212,11 @@
 .v6sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .15s}
 .v6sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}.v6sw[aria-checked="true"]::after{transform:translateX(20px);background:var(--bar)}
 .v6desk{display:none}@media (hover:hover) and (min-width:900px){.v6desk{display:flex}}
+
+/* Today (Dec 2026 v3): pinned drills, then one "To review" block */
+.td7 .td-top{margin-bottom:6px}
+.td7 .td6-h h2.sec{margin-top:10px}
+.td7-rev .td-rev{margin-bottom:10px}
+.td7-due{box-shadow:inset 4px 0 0 var(--accent)}
+.td7-rev .rv-top .td6-link{margin-right:2px}
+.td7-rev .td-rev.td6-ok p{margin:0}
