@@ -307,7 +307,8 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     if(opt.body)h['Content-Type']='application/json';var r;
     try{r=await fetch('https://api.github.com'+path,{method:opt.method||'GET',headers:h,body:opt.body,cache:'no-store'})}catch(e){throw ghE('unavailable')}
     if(r.status===401)throw ghE('not_granted');
-    if(r.status===403||r.status===429){if(r.headers.get('x-ratelimit-remaining')==='0'||r.status===429)throw ghE('unavailable');throw ghE('not_granted')}
+    if(r.status===403||r.status===429){if(r.headers.get('x-ratelimit-remaining')==='0'||r.status===429||r.headers.get('retry-after'))throw ghE('unavailable');
+      var bt='';try{bt=await r.clone().text()}catch(e){}if(/rate limit|abuse|try again/i.test(bt))throw ghE('unavailable');throw ghE('not_granted')}
     if(r.status===404)throw ghE('not_found');
     if(r.status===422)throw ghE('invalid_argument');
     if(!r.ok)throw ghE('unavailable');return r}
@@ -332,6 +333,9 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
         async function check(){if(document.visibilityState==='hidden')return;try{emit(await read())}catch(e){if(e.code==='not_granted'||e.code==='not_found')err(e)}}
         timer=setInterval(check,30000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});addEventListener('focus',check);addEventListener('online',check)}
     };return col}
+  /* is the token really refused? (a single 401/403/404 can be a hiccup) */
+  async function ghReallyRefused(cfg){try{await ghFetch(cfg.token,'/user');}catch(e){return e&&e.code==='not_granted'?'not_granted':null}
+    try{await ghFetch(cfg.token,'/gists/'+cfg.id);return null}catch(e){return e&&(e.code==='not_found'||e.code==='not_granted')?e.code:null}}
   async function ghConnect(token){
     var me=await (await ghFetch(token,'/user')).json(),id=null;
     for(var page=1;page<=5&&!id;page++){var list=await (await ghFetch(token,'/gists?per_page=100&page='+page)).json();
@@ -413,7 +417,9 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     col.batch(items).then(function(){busy=false;lastOk=Date.now();items.forEach(function(x){if(meta[x.k]&&meta[x.k].t===x.t)delete meta[x.k].p});saveMeta();
         if(Object.keys(queue).length)pump(false);else setState('ok',okText())},
       function(e){busy=false;items.forEach(function(x){queue[x.k]=1});var c=e&&e.code;
-        if(c==='not_granted'||c==='not_found'){col=null;setState('off',c==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.')}
+        if(c==='not_granted'||c==='not_found'){var cf=ghCfg();setState('wait','Checking the connection to GitHub…');
+          (cf?ghReallyRefused(cf):Promise.resolve(c)).then(function(real){if(real){col=null;setState('off',real==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.')}
+            else{setState('wait','GitHub was busy — trying again shortly');setTimeout(function(){pump(true)},60000)}})}
         else if(c==='invalid_argument'){setState('err','Sync problem: GitHub would not save the data')}
         else{setState('wait','Offline — changes are kept and will sync later');setTimeout(function(){pump(true)},20000+Math.random()*5000)}})}
   function pump(force){if(busy||!col)return;if(col.batch)return pumpBatch(force);var now=Date.now(),k=null;
@@ -434,6 +440,7 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
   async function start(){
     ghUI();
     if(!(window.claude&&window.claude.use)){var cfg=ghCfg();
+      if(!cfg&&window.__dpStore&&window.__dpStore.getSecretAsync){setState('busy','Looking for your sync key…');try{var sv=await window.__dpStore.getSecretAsync(GHK);cfg=sv?JSON.parse(sv):null;if(!(cfg&&cfg.token&&cfg.id))cfg=null}catch(e){cfg=null}}
       if(!cfg){setState('off','Saved on this device only. Connect GitHub below to sync between devices.');return}
       SRC='your GitHub ('+(cfg.login||'gist')+')';setState('busy','Connecting to GitHub…');col=ghCol(cfg)}
     else{
@@ -442,7 +449,9 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     var uid=null;try{uid=user?await user.id():null}catch(e){}
     if(!db||!uid){setState('off','Sync is unavailable here (sign in to Claude and open the page from your account). Progress is saved on this device.');return}
     col=db.collection('data/users/'+uid);}
-    var snap=null;for(var i=0;i<3&&!snap;i++){try{snap=await col.get()}catch(e){var c=e&&e.code;if(c!=='unavailable'){setState('off',col&&col.batch?(c==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.'):'Sync is unavailable here — progress is saved on this device.');col=null;return}await new Promise(function(r){setTimeout(r,1500)})}}
+    var snap=null;for(var i=0;i<3&&!snap;i++){try{snap=await col.get()}catch(e){var c=e&&e.code;
+      if(c!=='unavailable'&&col&&col.batch){var real=await ghReallyRefused(ghCfg()||{});if(!real){setState('wait','GitHub was busy — trying again shortly');col=null;setTimeout(start,60000);return}}
+      if(c!=='unavailable'){setState('off',col&&col.batch?(c==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.'):'Sync is unavailable here — progress is saved on this device.');col=null;return}await new Promise(function(r){setTimeout(r,1500)})}}
     if(!snap){setState('wait','Offline — will try again');setTimeout(start,30000);col=null;return}
     var res=merge(assemble(snap.docs),true);
     if(res.conflicts.length){var how=await askConflicts(res.conflicts),ch={};
@@ -453,7 +462,8 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     Object.keys(meta).forEach(function(k){if(meta[k].p)queue[k]=1});
     ready=true;lastOk=Date.now();setState('ok',okText());poll();
     col.onSnapshot(function(s){if(s.metadata&&s.metadata.hasPendingWrites)return;var r=merge(assemble(s.docs),false);if(r.changed.length)refresh(r.changed);lastOk=Date.now();if(!busy&&!Object.keys(queue).length)setState('ok',okText());pump(false)},
-      function(e){setState('wait','Live sync paused — reload to reconnect');});
+      function(e){var cf=ghCfg();if(!cf){setState('wait','Live sync paused — reload to reconnect');return}
+        ghReallyRefused(cf).then(function(real){if(real){col=null;setState('off',real==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.')}})});   /* a hiccup: the 30-second check simply goes on */
     setInterval(poll,2500);
     function flush(){poll();pump(true)}
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});

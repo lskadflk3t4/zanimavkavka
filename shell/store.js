@@ -123,6 +123,11 @@ store.getSecret=function(k){if(secrets[k]!=null)return secrets[k];return mode===
 store.setSecret=function(k,v){if(v==null)delete secrets[k];else secrets[k]=String(v);rlDel(k);
   if(mode==='idb')return putSecret(k,v==null?null:String(v));if(v==null)return Promise.resolve(true);
   return Promise.resolve(rlSet(k,String(v)))};                     /* no database: keep the old place */
+/* the GitHub key, also when the database was slow to open at start-up: open it again (patiently) and read just the key */
+store.getSecretAsync=async function(k){if(secrets[k]!=null)return secrets[k];if(!('indexedDB' in window))return rlGet(k);
+  for(var t=0;t<3;t++){try{var d=db||await withTimeout(openDB(),8000+t*4000);var v=await new Promise(function(res,rej){var tx=d.transaction('secret','readonly'),rq=tx.objectStore('secret').get(k);rq.onsuccess=function(){res(rq.result)};tx.onerror=tx.onabort=function(){rej(tx.error)}});
+    if(!db)try{d.close()}catch(e){}if(v!=null){secrets[k]=String(v);return secrets[k]}return rlGet(k)}catch(e){await new Promise(function(r){setTimeout(r,1500)})}}
+  return rlGet(k)};
 store.info=function(){return {mode:mode,keys:pKeys().length,pending:queue.size,failing:failing}};
 window.__dpStore=store;
 try{Object.defineProperty(window,'localStorage',{configurable:true,get:function(){return store}})}catch(e){}
