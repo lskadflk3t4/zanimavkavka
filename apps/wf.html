@@ -2784,7 +2784,7 @@ function answer(inp,btn){
   if(!gave)r={ok:false,shown:true};
   else{r=judge(inp,x);if(!r){$("#ans")&&$("#ans").focus();return}}
   answered=true;
-  record(cur.k,r.ok,gave?inp:"—");
+  record(cur.k,r.ok,gave?inp:"—");try{const lg=(function(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null})(),f=window.__dpFID||'wf',k=cur.k;if(lg){if(r.ok)lg.right({f,k});else{const p=String(x.s).split("___"),ch=S.mode==="choose";lg.wrong({f,k,pre:p[0],post:p.slice(1).join("___"),a:ch?opts.indexOf(x.a[0]):x.a[0],acc:ch?null:x.a,opts:ch?opts.slice():null,y:ch?(btn?opts.indexOf(inp):null):(gave?inp:null),tl:(typeof CATN!=="undefined"&&CATN[x.c])||"Word formation",src:"Word formation",ex:x.e||null})}}}catch(e){}
   const sent=$("#sent");sent.innerHTML=sentenceHTML(x,r.ok?r.hit:x.a[0],r.ok?"ok":"bad");
   if(S.mode==="choose"){document.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(opts[i]===x.a[0])b.classList.add("ok");else if(b===btn)b.classList.add("bad")})}
   else{const a=$("#ans");a.readOnly=true;a.classList.add(r.ok?"ok":"bad")}

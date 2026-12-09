@@ -1411,7 +1411,8 @@ function mlDiff(y,a){y=String(y||'');a=String(a||'');var n=y.length,m=a.length,L
   var Y='',A='';i=0;j=0;while(i<n||j<m){if(i<n&&j<m&&y[i]===a[j]){Y+=esc(y[i]);A+=esc(a[j]);i++;j++}
     else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){A+='<ins>'+esc(a[j])+'</ins>';j++}else{Y+='<del>'+esc(y[i])+'</del>';i++}}
   return {y:Y.replace(/<\/del><del>/g,''),a:A.replace(/<\/ins><ins>/g,'')}}
-function mlLang(x){var L=langOf(x.f);return L?L.label:''}
+function mlName(f){f=String(f);var m=/^(wf|case)-/.exec(f);if(m)return SUBN[m[1]]+' · '+shortName(baseOf(f));if(f==='derupre')return 'Präp. DE↔RU';return shortName(f)}
+function mlLang(x){var L=langOf(x.f==='derupre'?'de':x.f);return L?L.label:''}
 function mlCtx(x,mode,val){var gap;
   if(mode==='input')gap='<input class="ml-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" style="width:'+Math.max(3,String(x.a||'').length+2)+'ch">';
   else if(mode==='blank')gap='<span class="ml-gap">'+(x.stem||x.tail?'':'＿＿')+'</span>';
@@ -1432,7 +1433,7 @@ window.__dpMlog=mlOpen;
 function mlRender(){var o=mlLoad(),S=mlStats(o),ev=jget(MLE,[])||[],td=dayN(Date.now());var all=Object.keys(o).map(function(k){var x=o[k];x.id=k;return x});
   var h='<div class="td ml"><div class="td-top"><div><p class="td-date"><button type="button" class="td6-link" data-mlx="1">‹ Today</button></p><h1>Mistakes log</h1>'+
     '<p class="td-line">'+S.now+' to redo now · '+S.back+' coming back · '+S.done+' learned</p></div>'+(S.now?'<button type="button" class="td-btn" data-mlr="1">Review '+S.now+' ▸</button>':'')+'</div>';
-  if(!all.length)return pg.innerHTML=h+'<div class="td-rev td6-ok"><p>No mistakes logged yet. They appear here as you make them in the connected drills (Окончания, Аудирование, the Chinese listening drills, Hören and the grammar drills).</p></div></div>';
+  if(!all.length)return pg.innerHTML=h+'<div class="td-rev td6-ok"><p>No mistakes logged yet. Every wrong answer in any drill appears here.</p></div></div>';
   var W=mlWeak(ev);if(W.length)h+='<h2 class="sec">Weak spots · last 7 days</h2><ul class="ml-weak">'+W.map(function(w){var d=w.n-w.p;return '<li><span>'+esc(w.k)+'</span><b>'+w.n+'</b><small class="'+(d>0?'up':d<0?'down':'')+'">'+(w.p?(d>0?'▲ '+d:d<0?'▼ '+(-d):'='):'new')+'</small></li>'}).join('')+'</ul>';
   var B=mlWeekly(ev),mx=Math.max(1,Math.max.apply(null,B.map(function(b){return Object.keys(b).reduce(function(s,k){return s+b[k]},0)}))),langsU={};B.forEach(function(b){for(var k in b)langsU[k]=1});
   h+='<h2 class="sec">Mistakes per week</h2><div class="ml-chart" role="img" aria-label="Mistakes per week, last 8 weeks">'+B.map(function(b,i){var tot=0,seg='';Object.keys(b).forEach(function(k){tot+=b[k];seg+='<i style="height:'+(b[k]/mx*100)+'%;background:'+(MLC[k]||'#888')+'" title="'+esc(k)+': '+b[k]+'"></i>'});
@@ -1451,7 +1452,7 @@ function mlItem(x){var d=x.y!=null&&x.y!==''&&!x.opts?mlDiff(x.y,x.a):null,flag=
   var you=x.opts&&x.y!=null&&x.y!==''?'<p class="ml-you">You chose <s>'+esc(x.opts[+x.y]!=null?x.opts[+x.y]:x.y)+'</s> · answer <b>'+esc(x.opts[+x.a]!=null?x.opts[+x.a]:x.a)+'</b></p>':
     d?'<p class="ml-you"><span>You: <span class="ml-d">'+esc(st)+d.y+esc(tl)+'</span></span><span>Right: <span class="ml-d">'+esc(st)+d.a+esc(tl)+'</span></span></p>':
     (x.y===''?'<p class="ml-you">Left empty · right: <b>'+esc(st+x.a+tl)+'</b></p>':'');
-  return '<li class="ml-it'+(flag?' flag':'')+(x.gone?' gone':'')+'" data-mid="'+esc(x.id)+'"><div class="ml-h"><span class="ic" aria-hidden="true">'+iconOf(x.f)+'</span><span class="ml-src">'+esc(shortName(baseOf(x.f)))+(x.src?' · '+esc(x.src):'')+'</span>'+
+  return '<li class="ml-it'+(flag?' flag':'')+(x.gone?' gone':'')+'" data-mid="'+esc(x.id)+'"><div class="ml-h"><span class="ic" aria-hidden="true">'+iconOf(x.f)+'</span><span class="ml-src">'+esc(mlName(x.f))+(x.src?' · '+esc(x.src):'')+'</span>'+
     (x.tl?'<span class="ml-ty">'+esc(x.tl)+'</span>':'')+(flag?'<span class="ml-flag" title="Wrong '+x.n+' times">⚑ '+x.n+'×</span>':'')+'<span class="ml-when">'+mlWhen(x)+'</span></div>'+
     '<p class="ml-ctx" lang="'+(/^zh/.test(x.f)?'zh':/^(ru|rul)/.test(x.f)?'ru':/^de/.test(x.f)?'de':'')+'">'+mlCtx(x,'show')+'</p>'+(x.sub?'<p class="ml-sub">'+esc(x.sub)+'</p>':'')+you+
     (x.note?'<p class="ml-note">✎ '+esc(x.note)+'</p>':'')+(x.ex&&flag?'<p class="ml-ex">'+esc(x.ex)+'</p>':'')+
@@ -1481,7 +1482,7 @@ function mlRvShow(){var R=MLV.rv,o=mlLoad();while(R.i<R.q.length&&!o[R.q[R.i]])R
   if(R.i>=R.q.length){MLV.rv=null;pg.innerHTML='<div class="td ml"><h1>Done ✓</h1><p class="td-line">'+R.ok+' of '+R.done+' right. Those come back tomorrow, then in four days.</p><button type="button" class="td-btn" data-mlback="1">Back to the log</button></div>';return}
   var x=o[R.q[R.i]];x.id=R.q[R.i];var mode=x.opts?'opts':(x.a!=null&&x.a!==''&&(x.pre!=null||x.post!=null||x.acc||x.loose))?'input':'self';
   var h='<div class="td ml ml-rv"><p class="td-date"><button type="button" class="td6-link" data-mlback="1">‹ Log</button> · '+(R.i+1)+' / '+R.q.length+'</p>'+
-    '<div class="td-rev" data-rid="'+esc(x.id)+'"><div class="ml-h"><span class="ic" aria-hidden="true">'+iconOf(x.f)+'</span><span class="ml-src">'+esc(shortName(baseOf(x.f)))+(x.src?' · '+esc(x.src):'')+'</span>'+(x.tl?'<span class="ml-ty">'+esc(x.tl)+'</span>':'')+'</div>'+
+    '<div class="td-rev" data-rid="'+esc(x.id)+'"><div class="ml-h"><span class="ic" aria-hidden="true">'+iconOf(x.f)+'</span><span class="ml-src">'+esc(mlName(x.f))+(x.src?' · '+esc(x.src):'')+'</span>'+(x.tl?'<span class="ml-ty">'+esc(x.tl)+'</span>':'')+'</div>'+
     '<p class="ml-ctx big">'+mlCtx(x,mode==='input'?'input':'blank')+'</p>'+(x.sub?'<p class="ml-sub">'+esc(x.sub)+'</p>':'')+
     (mode==='opts'?'<div class="ml-opts">'+x.opts.map(function(t,i){return '<button type="button" data-mlo="'+i+'">'+esc(t)+'</button>'}).join('')+'</div>':'')+
     '<div class="ml-res" hidden></div><div class="ml-act">'+(x.au?'<button type="button" data-mla="1">▶ Listen</button>':'')+

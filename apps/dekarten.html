@@ -543,7 +543,10 @@ function learn(){const M=document.getElementById('main');
     else if(a==='hint'){hintOn=true;learn()}
     else if(a==='pl')play(w.ctx[+b.dataset.i],b);
     else if(a==='yes'||a==='no')grade(k,a==='yes')}}
-function grade(k,ok){const s=st(k);s.n=(s.n||0)+1;
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpCard(k,ok){try{const lg=dpLog();if(!lg)return;const f=window.__dpFID||'dekarten',kk='card:'+k;if(ok){lg.right({f,k:kk});return}const w=W[k]||{};const c=(w.ctx||[])[0];const word=String(w.form||k).split('|')[0];
+  lg.wrong({f,k:kk,q:String(w.tgt||k)+(w.py?' · '+w.py:''),a:w.en||'—',tl:'Word card',src:'Word cards',ex:c&&c.text?String(c.text):null,y:null})}catch(e){}}
+function grade(k,ok){dpCard(k,ok);const s=st(k);s.n=(s.n||0)+1;
   if(ok)sess.ok++;else sess.no++;
   if(FCS.grade(s,ok,today()))FCS.requeue(Q,qi,k);
   S[k]=s;saveS();au.pause();qi++;shown=false;hintOn=OPT.hint;refresh();learn()}

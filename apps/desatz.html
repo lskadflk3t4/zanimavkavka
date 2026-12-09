@@ -309,7 +309,10 @@ function check(){const c=R.cur;if(c.done)return;const it=c.it;
     $('fb').innerHTML=`<div class="fb bad"><span class="v">Noch nicht ganz</span><div class="small">Deine Antwort – grün stimmt, rot gehört nicht hinein:</div><div class="han">${r.yours||'—'}</div><div class="small">${r.miss?`${r.miss} ${r.miss>1?'Wörter fehlen':'Wort fehlt'} noch. `:''}${r.extra&&!r.miss?'Streiche die roten Wörter. ':''}Hör noch einmal hin und verbessere, oder tippe auf „Zeigen“.</div></div>`;
   }
 }
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
 function finish(g,note){const c=R.cur,it=c.it;if(c.done)return;c.done=true;
+  try{const lg=dpLog();if(lg){const f=window.__dpFID||'desatz',k=ik(it);if(g===2)lg.right({f,k});else{const ta=$('ta');
+    lg.wrong({f,k,q:'🎧 '+(it.prev?'… '+it.prev+' → ':'')+'Satz nachbauen ('+toks(it.t).length+' Wörter)',a:it.t,acc:ta?[it.t]:null,y:ta?ta.value.trim()||null:null,tl:S.opt.mode==='blocks'?'Bausteine':'Diktat',src:[it.set,it.spk].filter(Boolean).join(' · '),au:{u:'audio-de/'+it.set+'.webm',s:it.s,e:it.e}})}}}catch(e){}
   S.res[ik(it)]=g;save();R.log.push([it,g]);
   if(S.opt.mode==='blocks'){c.placed=c.blocks.map((b,i)=>i);c.given=0;drawAns();$('ans').querySelectorAll('.tile').forEach(b=>b.classList.add(g?'ok':'given'))}
   let extra='';const tv=S.opt.mode==='type'?$('ta').value.trim():'';

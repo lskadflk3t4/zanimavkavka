@@ -302,6 +302,13 @@ function finish(g){const c=R.cur,it=c.it;if(c.done)return;c.done=true;S.res[rk(i
     ${it.tr?`<div class="en">${esc(it.tr)}</div>`:''}<div class="small"><b>${esc(cn.f)}</b> — ${esc(cn.m)}${cn.nt?'. '+esc(cn.nt):''}</div></div>`;
   $('acts').innerHTML=`${it.clip?`<button class="btn" id="pl2" type="button">🔊</button>`:''}<span class="sp"></span><button class="btn pri" id="nx" type="button">${R.k+1<R.items.length?esc(C.ui.next)+' →':esc(C.ui.finish)}</button>`;
   if($('pl2'))$('pl2').onclick=()=>playClip(it,$('pl'));$('nx').onclick=next;setTimeout(()=>{try{$('nx').focus({preventScroll:true})}catch(e){}},30)}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpText(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
+function dpQ(){const k=document.querySelector('#app .card');if(!k)return '';const c=k.cloneNode(true);c.querySelectorAll('#fb,#acts,.prog,.opts,.bank,.ans,.play,textarea,input,button,.back,#oc,.pyhint,.tag,.ab b,.en,.ch-hint,.prompt-en').forEach(e=>e.remove());c.querySelectorAll('*').forEach(e=>e.after(' '));return dpText(c)}
+function dpWrap(F){return function(g){const c=R.cur;if(!c||c.done)return F.apply(this,arguments);const q=dpQ(),ta=$('ta')||$('ti'),y=ta?ta.value.trim():'',m=S.opt.mode,it=c.it;const r=F.apply(this,arguments);
+  try{const lg=dpLog();if(lg){const f=window.__dpFID||'ruconn',k=rk(it,m);if(g===2)lg.right({f,k});else{const fb=$('fb'),h=fb&&fb.querySelector('.han');const cn=CONN[it.c]||{};
+    lg.wrong({f,k,q:m==='comb'&&it.a?it.a+' / '+it.b+' → '+(cn.f||''):q,sub:it.tr||null,a:h?dpText(h):dpText(fb).replace(/^[^ ]+ /,''),y:y||null,tl:cn.f||m,src:((typeof XM!=='undefined'&&XM[m])||MODES[m]||[])[1]||m,ex:[cn.f,cn.m].filter(Boolean).join(' — ')})}}}catch(e){}return r}}
+finish=dpWrap(finish);xFinish=dpWrap(xFinish);
 function next(){R.k++;if(R.k<R.items.length)item();else summary()}
 function summary(){const L=R.log,f=L.filter(x=>x[1]===2).length;const wrong=L.filter(x=>x[1]!==2).map(x=>x[0]);const ff=R.f;
   $('app').innerHTML=`<button class="back" type="button" id="bk">← ${esc(C.ui.back)}</button><div class="card"><div class="done"><div class="big">${f}/${L.length}</div><div>${esc(C.ui.firstTryCount)}</div>

@@ -651,6 +651,8 @@ function grade(ok,revealed,ty){
   if(ok&&!revealed){if(!S.spd||typeof S.spd!=="object")S.spd={};if(!S.spd[it.id]||ms<S.spd[it.id])S.spd[it.id]=Math.round(ms);if(fast)stats.fast=(stats.fast||0)+1}
   const pin=(!ok&&!revealed&&!typed)?pinpoint(it,used):null;
   const snap=rec(it.id,ok);window.__satzFast=null;
+  try{const lg=(function(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null})();if(lg){const f=window.__dpFID||'satz',k=String(it.id);
+    if(ok&&!revealed)lg.right({f,k});else{const A=[it.disp].concat(it.alts||[]).map(a=>a+it.end);lg.wrong({f,k,q:it.en,a:it.disp+it.end,acc:A,y:revealed?null:typed?typedTxt:(used.length?used.map(t=>t.x).join(' '):null),tl:it.p||'Satzbau',src:'Satzbau'+(it.lv?' · '+it.lv:''),ex:it.n||null})}}}catch(e){}
   $("answer").className="answer "+(ok?"ok":"bad");render();
   const ti=$("typein");ti.readOnly=true;
   if(S.opt.type){ti.className=ok?"ok":"bad";

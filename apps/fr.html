@@ -323,7 +323,15 @@ function renderStats(){
   $('#stAcc').textContent=sess.done?Math.round(sess.correct/sess.done*100)+'%':'–';
   $('#stStreak').textContent=sess.streak;
 }
-function record(ok,ans){cur.prevStreak=sess.streak;recordId(cur.id,ok,ans);}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpRec(ok,ans){try{const lg=dpLog();if(!lg||!cur||!cur.e)return;const e=cur.e,it=e.it,f=window.__dpFID||'fr',k=cur.id;if(ok){lg.right({f,k});return}
+  const r={f,k,tl:e.ex.title||it.t,src:'§'+e.u.n+' '+e.u.title,sub:e.ex.ins||null,ex:it.n||null};
+  if(it.t==='mc'){r.q=it.q;r.opts=it.o;r.a=it.a;r.y=it.o.indexOf(ans)}
+  else if(it.t==='gap'){const p=String(it.q).split('__');if(p.length===2){r.pre=p[0];r.post=p[1];r.a=it.a[0].split('|')[0];r.acc=it.a[0].split('|')}else{r.q=it.q.replace(/__/g,'＿');r.a=answerText(it)}r.y=ans}
+  else if(it.t==='tr'||it.t==='err'){r.q=it.q;r.a=canon(it.a[0]);r.acc=it.a.map(canon);r.y=ans}
+  else{r.q=it.q;r.a=answerText(it);r.y=ans}
+  if(/^\(|\d+\/\d+ fixed$/.test(String(r.y||'')))r.y=null;lg.wrong(r)}catch(x){}}
+function record(ok,ans){cur.prevStreak=sess.streak;dpRec(ok,ans);recordId(cur.id,ok,ans);}
 function recordId(id,ok,ans){
   sess.done++;
   if(ok){sess.correct++;sess.streak++;sess.best=Math.max(sess.best,sess.streak);delete mistakes[id];}

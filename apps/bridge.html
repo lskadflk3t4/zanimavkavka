@@ -236,7 +236,10 @@ function finish(){var redo=Q.wrong.slice();main.innerHTML='<div class="card done
   '<div class="row" style="justify-content:center">'+(redo.length?'<button class="btn pri" id="again">Practise the '+redo.length+' mistakes <span class="kbd">Enter</span></button>':'')+'<button class="btn'+(redo.length?'':' pri')+'" id="more">New round'+(redo.length?'':' <span class="kbd">Enter</span>')+'</button></div></div>';
   $('#more').onclick=function(){render()};if(redo.length)$('#again').onclick=function(){startRound(Q.kind,shuffle(redo))}}
 function nextQ(){if(Q.i>=Q.items.length)return finish();({pick:askPick,traps:askPick,gap:askGap})[Q.kind]()}
-function mark(it,ok){var k=ikey(it);if(ok){Q.ok++;if(S.miss[k])S.miss[k]=Math.max(0,S.miss[k]-1)}else{S.miss[k]=(S.miss[k]||0)+1;Q.wrong.push(it);
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+var DPX=null;function dpMark(it,ok){try{var lg=dpLog();if(!lg)return;var f=window.__dpFID||'bridge',k=ikey(it)+'>'+S.to;if(ok){lg.right({f:f,k:k});return}
+  var r={f:f,k:k,q:tx(it,S.from),a:tx(it,S.to),tl:(LN[S.from]||S.from)+' → '+(LN[S.to]||S.to),src:it._s||'',sub:it._st||null,ex:it.def||null};if(DPX)for(var x in DPX)r[x]=DPX[x];lg.wrong(r)}catch(e){}finally{DPX=null}}
+function mark(it,ok){dpMark(it,ok);var k=ikey(it);if(ok){Q.ok++;if(S.miss[k])S.miss[k]=Math.max(0,S.miss[k]-1)}else{S.miss[k]=(S.miss[k]||0)+1;Q.wrong.push(it);
   if(!S.srs[k])S.srs[k]={d:today(),i:0,e:2.5,r:0}}save()}
 function roundItems(n,filter){var p=pool().filter(function(it){return it[S.from]&&it[S.to]&&(!filter||filter(it))});
   /* mistakes first, then unseen, then the rest */
@@ -311,7 +314,7 @@ function askGap(){var it=Q.items[Q.i],g=gapOf(it,S.to);if(!g){Q.i++;return nextQ
     '<div id="fb"></div></div>';
   if($('#gm'))$('#gm').onclick=function(){S.gapMode=S.gapMode==='choose'?'type':'choose';save();askGap()};
   var done=false;
-  function result(ok,given){if(done)return;done=true;mark(it,ok);
+  function result(ok,given){if(done)return;DPX={pre:g.pre,post:g.post,a:g.ans,acc:[g.ans],loose:g.py?[g.ans,g.py]:null,y:given||null,q:tx(it,S.from)};if(done)return;done=true;mark(it,ok);
     var gl=main.querySelector('.gap');gl.textContent=g.ans;
     $('#fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><div class="v">'+(ok?'Right':'Answer: '+esc(g.ans))+(given&&!ok?' <span class="small">(you: '+esc(given)+')</span>':'')+'</div>'+full(it,S.to)+'</div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn pri" id="nx">Next <span class="kbd">Enter</span></button></div>';
     $('#fb').onclick=function(e){var b=e.target.closest('.say');if(b)say(tx(it,b.dataset.say),b.dataset.say)};
@@ -343,7 +346,7 @@ function showCard(){if(C.i>=C.list.length){C=null;return renderCards()}var it=C.
   var shown=false;function flip(){if(shown)return;shown=true;var iv=ivs(r);
     $('#back').outerHTML='<div>'+full(it,S.to,S.from)+'</div><div class="grades">'+['Again','Hard','Good','Easy'].map(function(n,i){return '<button class="btn g" data-g="'+(i+1)+'"><span class="kbd">'+(i+1)+'</span> '+n+'<small>'+iv[i]+'</small></button>'}).join('')+'</div>';
     $('#fc').classList.remove('flip');$('#fc').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.classList.contains('say'))say(tx(it,b.dataset.say),b.dataset.say);if(b.dataset.g)grade(+b.dataset.g)}}
-  function grade(g){S.srs[k]=sched(r,g);if(g===1)C.list.push(it);save();C.i++;showCard()}
+  function grade(g){dpMark(it,g>1);S.srs[k]=sched(r,g);if(g===1)C.list.push(it);save();C.i++;showCard()}
   $('#fc').onclick=flip;Q={key:function(e){if(!shown&&(e.key===' '||e.key==='Enter')){flip();return true}if(shown&&/^[1-4]$/.test(e.key)){grade(+e.key);return true}}}}
 function sched(r,g){var e=r.e||2.5,i=r.i||0;if(g===1){i=0;e=Math.max(1.3,e-.2)}else if(g===2){i=Math.max(1,Math.round(i*1.2));e=Math.max(1.3,e-.15)}else if(g===3){i=i?Math.round(i*e):1}else{i=i?Math.round(i*e*1.3):4;e+=.15}
   return {d:today()+i,i:i,e:e,r:(r.r||0)+1}}

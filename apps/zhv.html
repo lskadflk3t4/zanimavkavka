@@ -1805,7 +1805,11 @@ function newLeft(){return Math.max(0,S.set.newPerDay-newToday())}
 function queued(){return Object.keys(S.cards).filter(function(h){return S.cards[h].q}).sort(function(a,b){return S.cards[a].f-S.cards[b].f})}
 function introduce(h){if(!WORDS[h]||S.cards[h])return;var now=Date.now();S.cards[h]={n:0,e:2.5,i:0,d:0,l:0,s:0,ok:0,bad:0,t:0,f:now,q:1}}
 /* grade: q = 0 wrong, 1 recognised, 2 produced (typed / built) */
-function grade(h,ok,q,type){if(!WORDS[h])return;introduce(h);var c=S.cards[h],now=Date.now();c.s++;c.t=now;
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+var DPTY={see:'Was siehst du?',find:'Finden',name:'Benennen',where:'Wo?',pos:'Wo?',color:'Farben',count:'Zählen',mw:'Zählwörter',tone:'Töne',listen:'Hören',lis:'Hören',hoer:'Hören',build:'Sätze bauen',describe:'Beschreiben',desc:'Beschreiben',who:'Wer?',doing:'Was macht er/sie?',tf:'Richtig/Falsch',type:'Tippen',typ:'Tippen',emo:'Gefühle',wx:'Wetter',match:'Zuordnen',say:'Sprechen',pair:'Paare',context:'Kontext',mid:'Kontext'};
+function dpGrade(h,ok,type){try{var lg=dpLog();if(!lg)return;var f=window.__dpFID||'zhv',k='w:'+h;if(ok){lg.right({f:f,k:k});return}var w=WORDS[h]||{},x=(w.x||[])[0];
+  lg.wrong({f:f,k:k,q:mean(h)||h,a:h,acc:[h],loose:[h,w.p||''].filter(Boolean),tl:DPTY[type]||type||'看图',src:'看图 Picture words',ex:[w.p,x&&x[0],x&&x[2]].filter(Boolean).join(' · ')||null})}catch(e){}}
+function grade(h,ok,q,type){if(!WORDS[h])return;dpGrade(h,ok,type);introduce(h);var c=S.cards[h],now=Date.now();c.s++;c.t=now;
   var d=S.days[today()]=S.days[today()]||{a:0,c:0,n:0,ty:{}};d.a++;var t=d.ty[type]=d.ty[type]||[0,0];t[0]++;
   if(c.q){delete c.q;c.d=0;S.nd[today()]=newToday()+1;d.n=(d.n||0)+1}
   if(!ok){c.bad++;c.l=(c.l||0)+1;c.st=0;c.n=0;c.i=0;c.e=Math.max(1.3,c.e-.2);c.d=now+10*60000;S.miss[h]=(S.miss[h]||0)+1}
