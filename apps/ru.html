@@ -2414,7 +2414,10 @@ function pRecOf(mode,it,p){
   return {m:mode,w:p.w||it.word,tags:(p.tags||it.tags||[]).slice(0,4),gloss:it.isPair?'':(it.gloss||''),note,pre:it.pre||'',isVerb:!!it.isVerb,
     p:{t:p.t,s:p.s,a:p.a,choice:p.choice||null,endParts:p.endParts||null,preps:p.preps||null}};
 }
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
 function pAnswer(mode,key,rec,ok,val){
+  try{const lg=dpLog();if(lg){const p=rec&&rec.p||{};if(ok)lg.right({f:'ru',k:key});else{const ch=p.choice;lg.wrong({f:'ru',k:key,q:(rec.w?rec.w+' → ':'')+(p.t||'')+(p.s?' · '+p.s:''),a:ch?ch.indexOf(p.a):p.a,opts:ch||null,
+    y:ch?ch.indexOf(val):val,acc:ch?null:String(p.a).split(/\s*\/\s*/),ty:mode,tl:p.t||mode,src:(typeof ML!=='undefined'&&ML[mode])||mode,ex:[rec.gloss,rec.note].filter(Boolean).join(' · ')})}}}catch(e){}
   const d=pDay();const D=PG.days[d]||(PG.days[d]={n:0,c:0});D.n++;if(ok)D.c++;
   const st=PG.stats[mode]||(PG.stats[mode]={n:0,c:0});st.n++;if(ok)st.c++;
   if(ok){PG.run++;PG.best=Math.max(PG.best,PG.run);}else PG.run=0;

@@ -431,8 +431,17 @@ function paintQ(p,i,root){const q=p.q[i],box=(root||document).querySelector(`.q[
   const t=norm(A.txt),hits=(q.k||[]).map(k=>new RegExp(k[1],'i').test(t));
   ex.innerHTML=`<ul class="kp">${(q.k||[]).map((k,j)=>`<li class="${hits[j]?'hit':''}">${esc(k[0])}</li>`).join('')}</ul>${q.m?`<p><b>Musterantwort:</b> ${esc(q.m)}</p>`:''}${quote(p,q)}${refBtn(p,q)}
   <div class="rate"><span>Ihre Antwort war:</span>${[[2,'richtig'],[1,'teilweise'],[0,'falsch']].map(r=>`<button type="button" class="r${r[0]}" data-r="${r[0]}" aria-pressed="${A.r===r[0]}">${r[1]}</button>`).join('')}</div><button class="mini" type="button" data-a="redo">Neu schreiben</button>`}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
 function setAns(pid,i,v){(S.ans[pid]=S.ans[pid]||{})[i]=v;const key=pid+':'+i,q=pById(pid).q[i];
   const wrong=CHOICE(q)?!v.ok:MARK(q)?(v.shown&&v.sc<1):(q.t==='open'&&v.r!=null&&v.r<2);const right=CHOICE(q)?v.ok:MARK(q)?(v.shown&&v.sc>=1):v.r===2;
+  try{const lg=dpLog();if(lg&&(wrong||right)&&q.t!=='op'){if(right)lg.right({f:'dehoer',k:key});else{const p=pById(pid),RF=['r','f','n'],TL={rfn:'Richtig / falsch',mc:'Multiple choice',gap:'Lückentext',err:'Fehler finden',open:'Offene Frage'},
+    clean=x=>String(x||'').replace(/\{([^}]*)\}/g,(m,g)=>'［'+String(g).split('=>')[0].split('/')[0]+'］'),ans=x=>(String(x||'').match(/\{([^}]*)\}/g)||[]).map(m=>{const g=m.slice(1,-1);return g.includes('=>')?g.split('=>')[1]:g.split('/')[0]}).join(' · ');
+    const base={f:'dehoer',k:key,ty:q.t,tl:TL[q.t]||q.t,src:p.id+' · '+(p.title||''),ex:q.why||'',au:q.at?{u:'audio-de/'+pid+'.webm',s:q.at[0],e:q.at[1]}:null};
+    if(q.t==='rfn')lg.wrong(Object.assign(base,{q:q.s,opts:['richtig','falsch','nicht im Text'],a:RF.indexOf(q.a),y:RF.indexOf(v.v)}));
+    else if(q.t==='mc')lg.wrong(Object.assign(base,{q:q.q,opts:q.o,a:q.a,y:v.v}));
+    else if(q.t==='gap')lg.wrong(Object.assign(base,{q:clean(q.x).replace(/［[^］]*］/g,'＿＿'),a:ans(q.x),y:(v.v||[]).join(' · ')}));
+    else if(q.t==='err')lg.wrong(Object.assign(base,{q:clean(q.x).replace(/［([^］]*)］/g,'$1'),a:ans(q.x)}));
+    else lg.wrong(Object.assign(base,{q:q.q,a:q.m||'',y:v.txt||''}))}}}catch(e){}
   if(wrong)S.miss[key]=1;else if(right)delete S.miss[key];save();badge()}
 function paintScore(){if(!part)return;const el=$('score');if(!el)return;const sc=pScore(part);
   el.innerHTML=sc.done?`<span class="big">${Math.round(sc.pts*10)/10} / ${sc.max}</span><span>${sc.done<sc.max?`${sc.max-sc.done} noch offen`:'Alle Aufgaben bearbeitet.'}</span><button class="mini" type="button" data-a="resetp">Alle Antworten löschen</button>`:`<span style="color:var(--muted)">Noch keine Antworten in diesem Teil.</span>`;

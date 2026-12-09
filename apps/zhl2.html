@@ -681,7 +681,7 @@ function setupBuild(){
     const ex=explain();const a=box.querySelector('.bld-ans'),h=box.querySelector('.bhint');
     if(ex.mark!=null){a.classList.add('bad');draw(ex.mark);a.classList.add('bad')}
     h.innerHTML=ex.msg;h.hidden=false;
-    if(ex.mark!=null&&!cur.tried){cur.tried=true;R.n++;if(!R.miss.includes(R.q[R.i]))R.miss.push(R.q[R.i]);zMiss('b',cur.e.pid,cur.e.i,false);srMark(cur.key,false);savePart()}
+    if(ex.mark!=null&&!cur.tried){cur.tried=true;R.n++;if(!R.miss.includes(R.q[R.i]))R.miss.push(R.q[R.i]);zMiss('b',cur.e.pid,cur.e.i,false,got());srMark(cur.key,false);savePart()}
     upTop()}
   function upTop(){const x=box.querySelector('.bscore');if(x)x.textContent=`${R.ok} right first time · ${R.n} answered`}
   function finish(){
@@ -759,7 +759,7 @@ function setupGaps(){
   $('bank').innerHTML=words.map(w=>`<button class="chip" type="button">${esc(w)}</button>`).join('');
   const inputs=()=>[...gapsEl.querySelectorAll('input')];
   $('bank').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const t=lastInput&&!lastInput.value?lastInput:inputs().find(x=>!x.value);if(!t)return;t.value=b.textContent;b.classList.add('used');const nx=inputs().find(x=>!x.value);if(nx){nx.focus();lastInput=nx}};
-  $('chk').onclick=()=>{let ok=0;G.forEach((g,i)=>{const el=inputs()[i],v=el.value.trim(),good=v===g[1]||strip(v)===g[3];if(good)zMiss('g',part.id,i,true);else if(v)zMiss('g',part.id,i,false);el.classList.toggle('ok',good);el.classList.toggle('bad',!!v&&!good);if(good)ok++});$('sc').textContent=ok+' / '+G.length+' correct'};
+  $('chk').onclick=()=>{let ok=0;G.forEach((g,i)=>{const el=inputs()[i],v=el.value.trim(),good=v===g[1]||strip(v)===g[3];if(good)zMiss('g',part.id,i,true);else if(v)zMiss('g',part.id,i,false,v);el.classList.toggle('ok',good);el.classList.toggle('bad',!!v&&!good);if(good)ok++});$('sc').textContent=ok+' / '+G.length+' correct'};
   $('shw').onclick=()=>{G.forEach((g,i)=>{const el=inputs()[i];el.value=g[1];el.className='ok'});$('sc').textContent=''};
   $('rst').onclick=()=>{inputs().forEach(el=>{el.value='';el.className=''});document.querySelectorAll('#bank .chip').forEach(c=>c.classList.remove('used'));$('sc').textContent=''};
 }
@@ -807,7 +807,12 @@ au.addEventListener('seeked',()=>{lastLive=null;if(au.paused)tick()});
 const ZK='zhl-miss';let MV=false,MVret=null,bCache={};
 const zLoad=()=>{try{const o=JSON.parse(localStorage.getItem(ZK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const zSave=o=>{try{localStorage.setItem(ZK,JSON.stringify(o))}catch(e){}};
-function zMiss(type,pid,i,ok){const o=zLoad(),k=`${type}:${pid}:${i}`;
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+async function zLog(type,pid,i,ok,y){const lg=dpLog();if(!lg)return;const f=window.__dpFID||'zhl2',k=`${type}:${pid}:${i}`;if(ok){lg.right({f,k});return}
+  const x=await zItem(k);if(!x)return;const src='#'+pid+(typeof PT!=='undefined'&&PT[pid]?' · '+PT[pid]:'');
+  if(type==='g'){const g=x.g;lg.wrong({f,k,pre:g[0],post:g[2],a:g[1],y:y==null?null:y,loose:[g[3]],ty:'word',tl:'Missing word',src,card:{lang:'zh',fid:f,w:g[1],pid}})}
+  else{const it=x.it;lg.wrong({f,k,q:it.en,sub:it.py,a:it.zh,y:y==null?null:y,ty:'order',tl:'Word order',src})}}
+function zMiss(type,pid,i,ok,y){try{zLog(type,pid,i,ok,y).catch(()=>{})}catch(e){}const o=zLoad(),k=`${type}:${pid}:${i}`;
   if(ok){if(!o[k])return;delete o[k]}else{const r=o[k]||{n:0};r.n++;r.t=Date.now();o[k]=r}
   zSave(o);zBadge()}
 function zCount(){return Object.keys(zLoad()).length}
