@@ -258,7 +258,19 @@
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function hash(s){if(s==null)return NULLH;var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length}
   var DAYS=PFX+'shell:days';
-  var SHSYNC={};SHSYNC[PFX+'shell:libpins']=1;SHSYNC[PFX+'shell:libplists']=1;
+  var SHSYNC={};['libpins','libplists','pins','mlog','mlog-ev','libdone'].forEach(function(n){SHSYNC[PFX+'shell:'+n]=1});
+  /* keys that two devices both change: combined entry by entry instead of the newest copy winning */
+  function jp(v,d){try{var o=JSON.parse(v);return o==null?d:o}catch(e){return d}}
+  function mlTouch(x){if(!x)return 0;if(x.del)return x.del;var h=x.h&&x.h.length?x.h[x.h.length-1][0]:0;return Math.max(+x.t||0,+x.gone||0,+x.u||0,+h||0)}
+  var MERGERS={};
+  MERGERS[DAYS]=function(a,b){var u={};days(a).concat(days(b)).forEach(function(d){if(typeof d==='string')u[d]=1});return JSON.stringify(Object.keys(u).sort().slice(-400))};
+  MERGERS[PFX+'shell:mlog']=function(a,b){var A=jp(a,{}),B=jp(b,{}),o={};if(typeof A!=='object'||Array.isArray(A))A={};if(typeof B!=='object'||Array.isArray(B))B={};
+    Object.keys(A).concat(Object.keys(B)).forEach(function(k){if(o[k])return;var x=A[k],y=B[k];o[k]=!x?y:!y?x:(mlTouch(y)>mlTouch(x)?y:x)});
+    var ks=Object.keys(o).sort();var out={};ks.forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
+  MERGERS[PFX+'shell:mlog-ev']=function(a,b){var A=jp(a,[]),B=jp(b,[]),seen={},out=[];[].concat(Array.isArray(A)?A:[],Array.isArray(B)?B:[]).forEach(function(e){if(!Array.isArray(e))return;var k=e[0]+'|'+e[1];if(seen[k]){if(e[3]===2)seen[k][3]=2;return}seen[k]=e.slice();out.push(seen[k])});
+    out.sort(function(x,y){return x[0]-y[0]});if(out.length>6000)out=out.slice(-6000);return JSON.stringify(out)};
+  MERGERS[PFX+'shell:libdone']=function(a,b){var A=jp(a,{}),B=jp(b,{}),o={};[A,B].forEach(function(S){if(S&&typeof S==='object')Object.keys(S).forEach(function(k){o[k]=Math.max(+o[k]||0,+S[k]||0)})});var out={};Object.keys(o).sort().forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
+
   function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!SHSYNC[k])||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
   function localKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0&&!skip(k))a.push(k)}}catch(e){}return a}
   function enc(k){var b=new TextEncoder().encode(k),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -351,22 +363,23 @@
       out.push({k:o.k,v:v===undefined?null:v,t:+o.t||0})});return out}
   function apply(r){try{if(r.v==null)localStorage.removeItem(r.k);else localStorage.setItem(r.k,r.v)}catch(e){return false}meta[r.k]={t:r.t,h:hash(r.v)};return true}
   function days(v){try{var a=JSON.parse(v||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-  function mergeDays(r){var lv=lsg(DAYS),u={};days(lv).concat(days(r.v)).forEach(function(d){if(typeof d==='string')u[d]=1});
-    var v=JSON.stringify(Object.keys(u).sort().slice(-400)),now=Date.now();
-    if(v!==lv){try{localStorage.setItem(DAYS,v)}catch(e){}}
-    if(v!==r.v){meta[DAYS]={t:now,h:hash(v),p:1};queue[DAYS]=1}else meta[DAYS]={t:r.t,h:hash(v)}}
+  var shellChanged=false;
+  function mergeKey(r){var lv=lsg(r.k),v,now=Date.now();if(lv==null)v=r.v;else if(r.v==null)v=lv;else{try{v=MERGERS[r.k](lv,r.v)}catch(e){v=r.v}}
+    if(v!==lv&&v!=null){try{localStorage.setItem(r.k,v);if(r.k!==DAYS)shellChanged=true}catch(e){}}
+    if(v!==r.v){meta[r.k]={t:now,h:hash(v),p:1};queue[r.k]=1}else meta[r.k]={t:r.t,h:hash(v)}}
   function merge(list,initial){var changed={},conflicts=[],remote={};
     list.forEach(function(r){remote[r.k]=r.t});
     /* entries this device believes are synced but the gist lost (two devices saved at the same moment): send them again */
     Object.keys(meta).forEach(function(k){var m=meta[k];if(m.p||skip(k)||k.indexOf(PFX)!==0)return;
       if(remote[k]===undefined?m.h!==NULLH:remote[k]<m.t){if(hash(lsg(k))===m.h){m.p=1;queue[k]=1}}});
-    list.forEach(function(r){if(skip(r.k)||r.k.indexOf(PFX)!==0)return;if(r.k===DAYS){mergeDays(r);return}var lv=lsg(r.k),lh=hash(lv),rh=hash(r.v),m=meta[r.k];
+    list.forEach(function(r){if(skip(r.k)||r.k.indexOf(PFX)!==0)return;if(MERGERS[r.k]){if(hash(lsg(r.k))!==hash(r.v)||!meta[r.k])mergeKey(r);return}var lv=lsg(r.k),lh=hash(lv),rh=hash(r.v),m=meta[r.k];
       if(lh===rh){if(!m||m.h!==lh||m.t<r.t){meta[r.k]={t:Math.max(r.t,m?m.t:0),h:lh}}return}
       if(!m){if(lv==null){if(apply(r))changed[fidOf(r.k)]=1}else if(initial)conflicts.push({r:r,lv:lv});else{meta[r.k]={t:Date.now(),h:lh,p:1};queue[r.k]=1}return}
       var dirty=lh!==m.h||m.p,lt=lh!==m.h?Date.now():m.t;
       var win=dirty?r.t>lt:r.t>=m.t;
       if(win){if(apply(r))changed[fidOf(r.k)]=1}else{meta[r.k]={t:lt,h:lh,p:1};queue[r.k]=1}});
-    saveMeta();return {changed:Object.keys(changed),conflicts:conflicts}}
+    saveMeta();var shc=shellChanged||Object.keys(changed).indexOf('shell')>=0;shellChanged=false;if(shc&&window.__dpShellSynced)setTimeout(function(){try{window.__dpShellSynced()}catch(e){}},0);
+    return {changed:Object.keys(changed).filter(function(f){return f!=='shell'}),conflicts:conflicts}}
   /* first sync on a device that already has its own progress */
   var NAMES={ru:'Русский',de:'Deutsch',satz:'Satzbau',hsk:'HSK 4',fr:'Français',en:'English C2',where:'Today · where you left off',mins:'Today · minutes practised'};
   function askConflicts(cs){return new Promise(function(res){
