@@ -258,7 +258,8 @@
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function hash(s){if(s==null)return NULLH;var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length}
   var DAYS=PFX+'shell:days';
-  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS)||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
+  var SHSYNC={};SHSYNC[PFX+'shell:libpins']=1;SHSYNC[PFX+'shell:libplists']=1;
+  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!SHSYNC[k])||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
   function localKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0&&!skip(k))a.push(k)}}catch(e){}return a}
   function enc(k){var b=new TextEncoder().encode(k),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   var meta={};try{meta=JSON.parse(lsg(META)||'{}')||{}}catch(e){meta={}}
