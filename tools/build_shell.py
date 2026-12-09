@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Builds shell/app.js from the source files in shell/src (in this order) — the program's code outside the drills.
+One bundle on purpose: the parts run back to back exactly as before, with no timers firing in between.
+Edit the files in shell/src, then run:  python3 tools/build_shell.py   (and raise VERSION in sw.js)"""
+ORDER = ['drill-code', 'core', 'desk', 'mobile', 'today', 'theme', 'side', 'phone-bar', 'phone-fold', 'display']
+DESC = {'drill-code': 'code and fonts injected into every drill', 'core': 'flags, tab groups, app shortcuts, keyboard mode, sync, language picker, storage, offline',
+        'desk': 'computer: Ctrl+K palette, keys, text size', 'mobile': 'phone: bars', 'today': 'navigation bar, Today, sessions, mistakes, pins, Listen library',
+        'theme': 'Sun theme, focus mode, look switch', 'side': 'side menu (computer) and drill list (phone)', 'phone-bar': 'phone: main button, menu tab, gestures',
+        'phone-fold': 'phone: bottom bar folds while you work', 'display': 'Settings → Display'}
+out = ['/* Language Drills — shell code. Built by tools/build_shell.py from shell/src/*.js; do not edit by hand. */']
+for n in ORDER:
+    src = open(f'shell/src/{n}.js', encoding='utf-8').read().strip()
+    out.append(f'\n/* ======================= {n}.js — {DESC[n]} ======================= */\n{src}\n;')
+open('shell/app.js', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+print('shell/app.js', sum(len(x) for x in out), 'chars')

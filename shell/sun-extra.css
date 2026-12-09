@@ -1,0 +1,26 @@
+/* ☀ Sun theme: decorations (colours themselves are swapped by the theme script) */
+html.dp-sun header.bar{background:linear-gradient(90deg,#fffaf0 0%,#fff2de 55%,#ffe4c4 100%)}
+@media (min-width:561px){html.dp-sun .brand{display:inline-flex;align-items:center;gap:6px;color:#a2650b}}
+html.dp-sun .brand::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff3b0 0,#ffd04d 38%,#f5a524 72%,#ec8a1c 100%);box-shadow:0 0 0 3px rgba(255,205,80,.28),0 0 10px 3px rgba(255,176,60,.45)}
+html.dp-sun #today{background:radial-gradient(760px 380px at 92% -110px,rgba(255,206,92,.55),rgba(255,176,120,.22) 46%,transparent 72%),radial-gradient(520px 300px at -8% 108%,rgba(140,190,90,.16),transparent 70%),var(--bg)}
+html.dp-sun .td h1{color:#33281c}
+html.dp-sun .td-ses:not(.on){background:linear-gradient(118deg,#4a8636 0%,#6f9a3a 52%,#d9962a 100%);box-shadow:0 8px 22px rgba(201,138,40,.28)}
+html.dp-sun .td-ses .ses-ic{background:radial-gradient(circle at 40% 38%,#fff3b0,#ffd04d 45%,#f5a524);color:#5a3d06;box-shadow:0 0 12px rgba(255,190,70,.6)}
+html.dp-sun .td-ses:not(.on) .td-btn:not(.g){color:#4a8636}
+
+
+html.dp-sun .td-card,html.dp-sun .td-lang,html.dp-sun .td-kpi{box-shadow:0 1px 0 rgba(201,150,80,.12)}
+
+html.dp-sun .pin[aria-current="true"],html.dp-sun .t[aria-selected="true"],html.dp-sun .t.t-today[aria-pressed="true"]{background:#fde2cc}
+html.dp-sun .n2pin[aria-pressed="true"]{color:#e6a313}
+html.dp-sun .ses-bar{border-color:#e6a313;box-shadow:0 8px 24px rgba(201,138,40,.22)}
+html.dp-sun .ses-bar .sb-n{color:#c98a0b}
+@media (prefers-color-scheme:dark){
+  html.dp-sun:not(.dp-eink) header.bar{background:linear-gradient(90deg,#271f17 0%,#2e2318 55%,#3a2a19 100%)}
+  html.dp-sun:not(.dp-eink) #today{background:radial-gradient(760px 380px at 92% -110px,rgba(245,194,66,.22),rgba(240,150,90,.08) 46%,transparent 72%),var(--bg)}
+  html.dp-sun:not(.dp-eink) .td h1{color:#f4e7d2}
+  
+  html.dp-sun:not(.dp-eink) .pin[aria-current="true"],html.dp-sun:not(.dp-eink) .t[aria-selected="true"],html.dp-sun:not(.dp-eink) .t.t-today[aria-pressed="true"]{background:#4a2f22}
+  html.dp-sun:not(.dp-eink) .td-ses:not(.on) .td-btn:not(.g){color:#3f7f2f}
+}
+@media (prefers-color-scheme:dark) and (min-width:561px){html.dp-sun:not(.dp-eink) .brand{color:#f5c242}}

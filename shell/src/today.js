@@ -1,0 +1,583 @@
+(function(){
+var D=document,stage=D.getElementById('stage'),bar=D.querySelector('header.bar'),tabs=D.getElementById('tabs'),rv=D.getElementById('rv');
+if(!stage||!bar||!tabs)return;
+var PHONE=matchMedia('(max-width:640px)');
+function T(id){return D.getElementById('t-'+id)}
+function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function curFrame(){return stage.querySelector('iframe:not([hidden])')}
+function frameOf(id){return stage.querySelector('iframe[data-id="'+id+'"]')}
+
+/* ---------- names: one name per drill, the same in the strip, the header and Today ---------- */
+var GROUPS=window.__dpGroups||[];
+function lb(b){var l=b&&b.querySelector('.lb');return l?l.textContent:(b?b.textContent.trim():'')}
+function baseOf(fid){return String(fid).replace(/^(wf|case)-/,'')}
+function langOf(fid){var b=baseOf(fid);
+  for(var i=0;i<GROUPS.length;i++){var g=GROUPS[i];if(g.ms.some(function(m){return m[0]===b}))return {id:g.id,label:g.label,btn:g.btn,ms:g.ms}}
+  var t=T(b);return t?{id:b,label:lb(t),btn:t,ms:[[b,lb(t),lb(t)]]}:null}
+var SUBN={wf:'Word formation','case':'Prepositions + case'};
+var CATN=['Learn','Words','Listen','Write'];window.__dpCATN=CATN;
+function nameOf(fid){var b=baseOf(fid),L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0],n=m?m[1]:fid;
+  if(L&&L.ms.length<2)n=L.label;var k=String(fid).split('-')[0];if(SUBN[k]&&k!==fid)n+=' · '+SUBN[k];return n}
+function iconOf(fid){var t=T(baseOf(fid)),ic=t&&t.querySelector('.ic');return ic?ic.innerHTML:''}
+
+/* ---------- which tab row inside each drill is its list of sections ---------- */
+function liftList(doc){var t=doc.querySelector('[role=tablist][data-dp-lifted]');if(t)return t;
+  t=doc.querySelector('[role=tablist]');if(t)t.setAttribute('data-dp-lifted','');return t}
+function secLabel(b){var te=b.querySelector('.te');if(te)return {l:te.textContent.trim()};
+  var c=b.cloneNode(true);[].forEach.call(c.querySelectorAll('small,.n,sup'),function(x){x.remove()});
+  var s=c.textContent.replace(/\s+/g,' ').trim().replace(/^[^\p{L}\p{N}]+/u,'');
+  var m=s.match(/^(.*?)\s+(\d+)$/);if(!m)return {l:s};var l=m[1].replace(/[\s·:]+$/,'');return {l:l,n:m[2]==='0'?'':m[2],bad:/mistake|fehler|ошибк|错/i.test(l)}}
+var curTabs=[];
+function sections(f){curTabs=[];var doc=null;try{doc=f.contentDocument}catch(e){}if(!doc||!doc.body)return [];
+  var tl=liftList(doc);if(!tl)return [];var out=[];
+  [].forEach.call(tl.querySelectorAll('[role=tab]'),function(b){if(b.hidden||b.style.display==='none')return;var s=secLabel(b);if(!s.l)return;
+    s.on=b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-current')==='page';curTabs.push(b);out.push(s)});
+  return out}
+
+/* ---------- level 2 strip ---------- */
+var wrap=D.createElement('div');wrap.id='nav2';wrap.className='nav2';wrap.setAttribute('role','navigation');wrap.setAttribute('aria-label','Drills and sections');
+wrap.innerHTML='<div class="n2s"></div>';var sc=wrap.firstChild,lastHtml=null,todayOn=false;
+function place(){if(PHONE.matches){if(wrap.parentNode!==bar)bar.insertBefore(wrap,rv||D.getElementById('menu'))}
+  else if(wrap.parentNode!==bar.parentNode||wrap.previousElementSibling!==bar)bar.parentNode.insertBefore(wrap,bar.nextSibling)}
+function fade(){var m=sc.scrollWidth-sc.clientWidth;sc.classList.toggle('dp-more-r',m>4&&sc.scrollLeft<m-4);sc.classList.toggle('dp-more-l',m>4&&sc.scrollLeft>4)}
+function reveal(){if(!PHONE.matches)return;var a=sc.querySelector('.n2x[aria-pressed="true"]')||sc.querySelector('.n2d[aria-current="page"]');if(!a)return;
+  var sr=sc.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<sr.left+8||ar.right>sr.right-8)sc.scrollLeft+=ar.left-sr.left-(sr.width-ar.width)/2;fade()}
+sc.addEventListener('scroll',fade,{passive:true});
+function render(){place();
+  var f=curFrame();if(todayOn||!f){wrap.hidden=true;return}
+  var fid=f.dataset.id,L=langOf(fid);if(!L){wrap.hidden=true;return}
+  var narrow=PHONE.matches,secs=sections(f),html='';
+  var cm=L.ms.filter(function(m){return m[0]===baseOf(fid)})[0]||L.ms[0];
+  if(L.ms.length>1)html+='<button type="button" class="n2d" aria-haspopup="menu" aria-expanded="'+(!menu.hidden)+'" title="'+esc(cm[1])+' — switch to another '+esc(L.label)+' drill (Alt+[ / Alt+])">'+
+    '<span>'+esc(narrow?cm[2]:cm[1])+'</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>';
+  else if(secs.length)html+='<span class="n2t">'+esc(cm[1])+'</span>';
+  if(secs.length&&narrow){var ci=Math.max(0,secs.findIndex(function(s){return s.on})),cs=secs[ci];
+    html+='<button type="button" class="n2x n2p" aria-haspopup="menu" aria-pressed="true" title="Sections of '+esc(cm[1])+' — or swipe this bar sideways">'+'<span class="n2l">'+esc(cs.l)+'</span>'+(cs.n?'<b'+(cs.bad?' class="bad"':'')+'>'+esc(cs.n)+'</b>':'')+
+      '<small>'+(ci+1)+'/'+secs.length+'</small><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>'}
+  else if(secs.length)html+='<span class="n2g" role="group" aria-label="Sections of '+esc(cm[1])+'">'+secs.map(function(s,i){
+      return '<button type="button" class="n2x" data-i="'+i+'" aria-pressed="'+(s.on?'true':'false')+'">'+esc(s.l)+(s.n?'<b'+(s.bad?' class="bad"':'')+'>'+esc(s.n)+'</b>':'')+'</button>'}).join('')+'</span>';
+  if(html&&!narrow){var pn=isPinned(baseOf(fid));html+='<button type="button" class="n2pin" aria-pressed="'+pn+'" title="'+(pn?'Unpin':'Pin')+' '+esc(cm[1])+(pn?'':' to the top bar')+'">'+(pn?'★':'☆')+'</button>'}
+  wrap.hidden=!html;
+  if(html!==lastHtml){var keep=sc.scrollLeft;sc.innerHTML=html;lastHtml=html;sc.scrollLeft=keep;reveal()}fade()}
+sc.addEventListener('click',function(e){var pp=e.target.closest('.n2p');if(pp){if(menu.hidden)openSecs(pp);else closeMenu();return}
+  var pn=e.target.closest('.n2pin');if(pn){var cf=curFrame();if(cf)togglePin(cf.dataset.id);return}
+  var d=e.target.closest('.n2d');
+  if(d){closeMenu();var lp=D.getElementById('lp');if(lp)lp.click();return}
+  var x=e.target.closest('.n2x');if(!x)return;var b=curTabs[+x.dataset.i];if(!b)return;
+  b.click();var f=curFrame();setTimeout(function(){render();try{f.contentWindow.focus()}catch(err){}},40)});
+/* drill switcher: the language's drills in a small menu (opens upwards from the phone's bottom bar) */
+var menu=D.createElement('div');menu.className='n2m';menu.setAttribute('role','menu');menu.hidden=true;D.body.appendChild(menu);
+function closeMenu(back){if(menu.hidden)return;menu.hidden=true;var b=sc.querySelector('.n2d');if(b){b.setAttribute('aria-expanded','false');if(back)b.focus()}}
+function openSecs(btn){var f=curFrame();if(!f)return;var secs=sections(f);if(!secs.length)return;
+  menu.innerHTML='<p class="n2m-h">Sections · or swipe the bottom bar ← →</p>'+secs.map(function(s,i){return '<button type="button" role="menuitem" data-s="'+i+'"'+(s.on?' aria-current="true"':'')+'><span>'+esc(s.l)+'</span>'+(s.n?'<small>'+esc(s.n)+'</small>':'')+'</button>'}).join('');
+  menu.hidden=false;var r=btn.getBoundingClientRect(),w=menu.offsetWidth;menu.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+  if(PHONE.matches){menu.style.top='';menu.style.bottom=(innerHeight-r.top+8)+'px'}else{menu.style.bottom='';menu.style.top=(r.bottom+6)+'px'}
+  var c=menu.querySelector('[aria-current]')||menu.querySelector('button');if(c)c.focus()}
+menu.addEventListener('click',function(e){var sb=e.target.closest('button[data-s]');if(sb){closeMenu();var tb=curTabs[+sb.dataset.s];if(tb){tb.click();var cf=curFrame();setTimeout(function(){lastHtml=null;render();try{cf.contentWindow.focus()}catch(x){}},40)}return}
+  var pm=e.target.closest('button[data-pinme]');if(pm){closeMenu();togglePin(pm.dataset.pinme);return}});
+menu.addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(!b)return;closeMenu();var t=T(b.dataset.m);if(t&&t.getAttribute('aria-selected')!=='true')t.click()});
+menu.addEventListener('keydown',function(e){var B=[].slice.call(menu.querySelectorAll('button')),i=B.indexOf(D.activeElement);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();B[(i+(e.key==='ArrowDown'?1:-1)+B.length)%B.length].focus()}
+  else if(e.key==='Escape'){e.preventDefault();closeMenu(true)}else if(e.key==='Tab')closeMenu()});
+D.addEventListener('pointerdown',function(e){if(!menu.hidden&&!menu.contains(e.target)&&!e.target.closest('.n2d'))closeMenu()},true);
+addEventListener('blur',function(){closeMenu()});
+/* Alt+[ / Alt+] step to the previous / next drill of the open language */
+window.__dpStepDrill=function(d){var f=curFrame();if(!f||todayOn)return null;var L=langOf(f.dataset.id);if(!L||L.ms.length<2)return null;
+  var i=L.ms.findIndex(function(m){return m[0]===baseOf(f.dataset.id)}),m=L.ms[(Math.max(0,i)+d+L.ms.length)%L.ms.length],t=T(m[0]);if(t)t.click();return m[1]};
+
+/* ---------- shared header + stats inside every drill ---------- */
+var SC4=[['#sc-ok','Correct'],['#sc-all','Answered'],['#sc-pct','Accuracy'],['#sc-streak','Streak']],
+    ST4=[['#stCorrect','Correct'],['#stDone','Answered'],['#stAcc','Accuracy'],['#stStreak','Streak']],
+    DMP=[['#hDue','Due'],['#hMiss','Mistakes'],['#hMet','Practised']],DMS=[['#hDue','Due'],['#hMiss','Mistakes'],['#hSeen','Practised']],
+    CARDS=[['#nDue','Due'],['#nAll','Words']];
+var GRAM={h:'.wrap>header',hide:'.wrap>header',st:SC4},TOP={h:'header.top',hide:'header.top',st:DMS},HD={h:'header#hd',hide:'header#hd>.eyebrow,header#hd>h1'},LIS={h:'header.top'};
+var ADAPT={ru:GRAM,de:GRAM,by:GRAM,
+  cu:{h:'.wrap>header',hide:'.wrap>header>.brand,.wrap>header .score',st:SC4},
+  satz:{h:'#app>header',hide:'#app>header',st:[['#sc-right','Correct'],['#sc-done','Answered'],['#sc-streak','Streak']]},
+  hsk:{h:'#app>header',hide:'#app>header',st:[['#stats .stat:nth-child(1)>b','Points'],['#stats .stat:nth-child(2)>b','Day streak'],['#stats .stat:nth-child(3)>b','Today'],['#stats .stat:nth-child(4)>b','Words','of']]},
+  fr:{h:'body>header.top',hide:'body>header.top',st:ST4},en:{h:'body>header.top',hide:'body>header.top',st:ST4},
+  zhl:LIS,zhl2:LIS,zhmy:LIS,zhpod:LIS,zhfog:LIS,zhalien:LIS,dehoer:LIS,
+  zhv:{h:'header.top',hide:'header.top>h1,header.top>.stats',st:[['#hDue','Due'],['#hMiss','Mistakes'],['#hNew','New']]},
+  deirr:{h:'header.top',hide:'header.top',st:DMP},derek:{h:'header.top',hide:'header.top',st:DMP},
+  zhprep:TOP,rudeprep:TOP,derupre:TOP,
+  bridge:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},
+  deakad:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},frakad:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},ruan:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},dean:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},fran:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},zhan:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},ruwr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},dewr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},zhwr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},desatz:HD,zhsent:HD,zhtone:HD,ruconn:HD,deconn:HD,frconn:HD,enconn:HD,zhconn:HD,zhpart:{h:'header#hd',hide:'header#hd>.eyebrow,header#hd>h1,.stats',pairs:'.stats>div'},zhhom:{h:'header#hd',hide:'header#hd',st:[['#sDue','Practised'],['#sKnown','Mastered'],['#sMiss','Mistakes']]},ruend:{h:'header#hd',hide:'header#hd',st:[['#sDue','Gaps done'],['#sKnown','Correct'],['#sMiss','Mistakes']]},
+  dekarten:{h:'header.top',hide:'header.top',st:CARDS},zhkarten:{h:'header.top',hide:'header.top',st:CARDS}};
+var FCSS='[data-dp-lifted]{display:none!important}nav.bnav{display:none!important}html{--bnav-h:0px!important}'+
+  '.dp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;box-sizing:border-box;margin:0 0 14px;padding:18px 0 12px;'+
+  'border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}'+
+  '.dp-head .dph-h{margin:0;min-width:0;font:700 1.6rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}'+
+  '.dp-head .dph-s{display:flex;gap:6px;flex-wrap:wrap}.dp-head .dph-s:empty{display:none}'+
+  '.dp-head .dph-p{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:66px;padding:6px 10px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:10px}'+
+  '.dp-head .dph-p b{font:700 1.05rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}'+
+  '.dp-head .dph-p span{font:600 .64rem/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;opacity:.62;white-space:nowrap}'+
+  '@media (max-width:640px){.dp-head{display:block;padding:10px 0 9px;margin-bottom:10px}'+
+  '.dp-head .dph-h{font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  '.dp-head .dph-s{gap:2px 14px;margin-top:4px}.dp-head .dph-p{flex-direction:row;align-items:baseline;gap:4px;min-width:0;padding:0;border:0;border-radius:0}'+
+  '.dp-head .dph-p b{font-size:.92rem}.dp-head .dph-p span{font-size:.74rem;text-transform:none;letter-spacing:0;font-weight:500}}';
+var CANON={correct:'Correct',answered:'Answered',accuracy:'Accuracy',streak:'Streak',due:'Due',mistakes:'Mistakes',practised:'Practised',words:'Words'};
+function canon(t){t=String(t||'').trim();var k=t.toLowerCase();return CANON[k]||(t.charAt(0).toUpperCase()+t.slice(1))}
+var INNER={h:'.wrap>header',hide:'.wrap>header',pairs:'#stats>div'};
+function readStats(f,A){var doc=f.contentDocument,out=[];
+  if(A.pairs){[].forEach.call(doc.querySelectorAll(A.pairs),function(d){var b=d.querySelector('b'),l=d.querySelector('span');if(b)out.push({v:b.textContent.trim()||'–',l:canon(l?l.textContent:'')})});return out}
+  (A.st||[]).forEach(function(s){var e=doc.querySelector(s[0]);if(!e)return;var v=e.textContent.trim();
+    if(s[2]==='of'){var p=e.parentNode,rest=p?p.textContent.replace(e.textContent,''):'',n=rest.match(/\d[\d,.]*/);if(n)v+='/'+n[0]}
+    out.push({v:v||'–',l:s[1]})});
+  if(!(A.st&&A.st.length)){var w=f.contentWindow;
+    try{if(typeof w.__dpDue==='function'){var d=w.__dpDue();if(d!=null)out.push({v:String(d),l:'Due'})}}catch(e){}
+    try{if(w.__mgate&&typeof w.__mgate.count==='function')out.push({v:String(w.__mgate.count()),l:'Mistakes'})}catch(e){}}
+  return out}
+var PHRBTN={dekarten:'Phrasen',zhkarten:'Phrases'};
+var GEARRE=/settings|r[ée]glages|einstellung|настройк|filter|how it works|mode d.emploi|hilfe|anleitung|so geht|how to use|help|设置|说明|用法/i,
+    GEARID='#settings,#cfg,#manual,#helpBox',GEARNOT='#allparts,#rail,.ref,.mw-paste,.dp-note,.rules,.dpg *';
+var GCSS='.dp-head{display:flex!important;align-items:center!important;gap:10px;order:-99}.dp-head .dph-tt{flex:1;min-width:0}.dp-head .dph-h{flex:none}.dp-head .dph-line{margin:3px 0 0;font:500 .8rem/1.3 system-ui,sans-serif;opacity:.65;font-variant-numeric:tabular-nums}.dp-head .dph-line:empty{display:none}'+
+  '.dph-phr{flex:none;appearance:none;border:1.5px solid color-mix(in srgb,currentColor 18%,transparent);background:none;color:inherit;border-radius:12px;height:40px;padding:0 12px;font:600 .85rem system-ui,sans-serif;cursor:pointer}.dph-phr:hover{background:color-mix(in srgb,currentColor 7%,transparent)}#phrFab{display:none!important}'+
+  '.dph-g{flex:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1.5px solid color-mix(in srgb,currentColor 18%,transparent);background:none;color:inherit;cursor:pointer;padding:0;touch-action:manipulation}'+
+  '.dph-g svg{width:20px;height:20px}.dph-g:hover{background:color-mix(in srgb,currentColor 7%,transparent)}'+
+  '.dpg-back{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.32);display:flex;align-items:flex-end;justify-content:center}.dpg-back[hidden]{display:none!important}'+
+  '.dpg{box-sizing:border-box;width:100%;max-width:640px;max-height:82vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--sheet,var(--paper,var(--bg,#fff)));color:var(--ink,var(--fg,inherit));border-radius:18px 18px 0 0;padding:6px 16px calc(84px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 34px rgba(0,0,0,.25);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'+
+  '@media (min-width:641px){.dpg-back{align-items:stretch;justify-content:flex-end}.dpg{max-width:420px;max-height:none;height:100%;border-radius:0;padding-top:12px}}'+
+  '.dpg-h{position:sticky;top:-6px;z-index:2;display:flex;align-items:center;gap:8px;background:inherit;padding:10px 0 8px;margin-bottom:4px;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}'+
+  '.dpg-h b{flex:1;font:700 1.05rem/1.2 system-ui,sans-serif}.dpg-x{appearance:none;border:0;background:none;color:inherit;font:400 1.5rem/1 system-ui;width:40px;height:40px;cursor:pointer;border-radius:10px}'+
+  '.dpg-sh{margin:14px 0 6px;font:700 .72rem/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.6}'+
+  '.dpg-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px}.dpg-st:empty,.dpg-st:empty+.dpg-sh{display:none}'+
+  '.dpg-st div{border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:10px;padding:8px 6px;text-align:center}'+
+  '.dpg-st b{display:block;font:700 1.15rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}.dpg-st span{font:600 .66rem/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;opacity:.62}'+
+  '.dpg-body>details{margin:8px 0!important;max-width:none!important;width:auto!important;position:static!important}.dpg-body:empty{display:none}';
+var GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+function gearItems(doc){var out=[];[].forEach.call(doc.querySelectorAll('details'),function(d){if(d.dataset.dpg||d.closest(GEARNOT)||d.matches(GEARNOT))return;
+  if(d.closest('details:not([data-dpg])')!==d)return;      /* only outermost boxes */
+  var su=d.querySelector(':scope>summary');var t=su?su.textContent.replace(/\s+/g,' ').trim():'';
+  if(d.matches(GEARID)||(t&&t.length<60&&GEARRE.test(t)))out.push(d)});return out}
+function decorate(f,o){o=o||{};var doc=null;try{doc=f.contentDocument}catch(e){}if(!doc||!doc.body)return;
+  var fid=o.fid||f.dataset.id,A=o.A||ADAPT[fid]||{h:null};
+  if(!doc.getElementById('dp-u-css')){var s=doc.createElement('style');s.id='dp-u-css';s.textContent=FCSS+GCSS+(A.hide?A.hide+'{display:none!important}':'');(doc.head||doc.documentElement).appendChild(s)}
+  if(!o.inner)liftList(doc);
+  var anchor=A.h?doc.querySelector(A.h):null,head=doc.getElementById('dp-head');
+  if(!head){head=doc.createElement('div');head.id='dp-head';head.className='dp-head';
+    head.innerHTML='<div class="dph-tt"><p class="dph-h" role="heading" aria-level="1"></p><p class="dph-line"></p></div>'+(PHRBTN[fid]?'<button type="button" class="dph-phr" title="My phrases (saved in the listenings)">⧉ '+PHRBTN[fid]+'</button>':'')+'<button type="button" class="dph-g" aria-haspopup="dialog" aria-label="Settings and score" title="Settings and score">'+GEAR+'</button>';
+    if(PHRBTN[fid])head.querySelector('.dph-phr').addEventListener('click',function(){try{f.contentWindow.__phr.open()}catch(e){}});
+    head.lastChild.addEventListener('click',function(){openGear(f,o)})}
+  var par=anchor?anchor.parentNode:doc.body;
+  if(par.firstElementChild!==head)par.insertBefore(head,par.firstElementChild);
+  if(anchor&&anchor.classList.contains('wrap')&&!head.classList.contains('wrap'))head.classList.add('wrap');
+  var h=head.querySelector('.dph-h'),t=o.title||nameOf(fid);if(h.textContent!==t)h.textContent=t;
+  var ln=head.querySelector('.dph-line');if(ln){var stx=readStats(f,A).filter(function(x){return x.v&&x.v!=='–'&&x.v!=='-'&&!/^0(\D|$)/.test(String(x.v).trim())}).slice(0,3).map(function(x){return x.v+' '+String(x.l).toLowerCase()}).join(' · ');if(ln.textContent!==stx)ln.textContent=stx}
+  var back=doc.getElementById('dpg-back');
+  if(!back){back=doc.createElement('div');back.id='dpg-back';back.className='dpg-back';back.hidden=true;
+    back.innerHTML='<div class="dpg" role="dialog" aria-modal="true" aria-label="Settings and score"><div class="dpg-h"><b></b><button type="button" class="dpg-x" aria-label="Close">×</button></div><p class="dpg-sh">Your score</p><div class="dpg-st"></div><div class="dpg-body"></div></div>';
+    back.addEventListener('click',function(e){if(e.target===back||e.target.closest('.dpg-x'))closeGear(doc)});
+    doc.addEventListener('keydown',function(e){if(e.key==='Escape'&&!back.hidden){e.stopPropagation();closeGear(doc)}},true);
+    doc.body.appendChild(back)}
+  var body=back.querySelector('.dpg-body');
+  gearItems(doc).forEach(function(d){var par=d.parentNode;d.dataset.dpg='1';body.appendChild(d);
+    /* the box was a column of a grid (grammar drills on a computer): the exercise takes the whole width */
+    try{if(par&&par.nodeType===1&&doc.defaultView.getComputedStyle(par).display==='grid')par.style.setProperty('grid-template-columns','minmax(0,1fr)','important')}catch(e){}});
+  head.lastChild.hidden=!body.children.length&&!readStats(f,A).length}
+function openGear(f,o){var doc=f.contentDocument,A=o.A||ADAPT[o.fid||f.dataset.id]||{},back=doc.getElementById('dpg-back');if(!back)return;
+  back.querySelector('.dpg-h b').textContent=o.title||nameOf(o.fid||f.dataset.id);
+  back.querySelector('.dpg-st').innerHTML=readStats(f,A).map(function(x){return '<div><b>'+esc(x.v)+'</b><span>'+esc(x.l)+'</span></div>'}).join('');
+  [].forEach.call(back.querySelectorAll('.dpg-body>details'),function(d){if(d.matches(GEARID+',[data-dpg]')&&back.querySelectorAll('.dpg-body>details').length<3)d.open=true});
+  back.hidden=false;try{back.querySelector('.dpg-x').focus()}catch(e){}}
+function closeGear(doc){var b=doc.getElementById('dpg-back');if(b)b.hidden=true;var g=doc.querySelector('#dp-head .dph-g');try{if(g)g.focus()}catch(e){}}
+
+/* ---------- keep every drill frame decorated and the strip in step ---------- */
+function setup(f){var doc=null;try{doc=f.contentDocument}catch(e){}if(!doc||!doc.body)return;
+  if(doc._dpU)return;doc._dpU=1;var t=0;
+  var run=function(){t=0;if(f===curFrame())actDom=Date.now();decorate(f);[].forEach.call(doc.querySelectorAll('#dpHost iframe[data-kind]'),hookInner);if(f===curFrame())render()};
+  new MutationObserver(function(){if(!t)t=setTimeout(run,90)}).observe(doc.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-selected','aria-current','hidden']});
+  run();setTimeout(run,400);setTimeout(run,1500)}
+/* word formation / prepositions + case open as a page inside the Russian and German drills: same header there */
+function setupInner(fi){var doc=null;try{doc=fi.contentDocument}catch(e){}if(!doc||!doc.body||doc._dpU)return;doc._dpU=1;var t=0,k=fi.dataset.kind;
+  var run=function(){t=0;var w=fi.contentWindow,lang=(w&&(w.WF_LANG||w.CASE_LANG))||'';decorate(fi,{inner:1,A:INNER,fid:k+'-'+lang,title:SUBN[k]||k})};
+  new MutationObserver(function(){if(!t)t=setTimeout(run,90)}).observe(doc.body,{childList:true,subtree:true,characterData:true});run();setTimeout(run,500)}
+function hookInner(fi){if(fi._dpH)return;fi._dpH=1;fi.addEventListener('load',function(){setupInner(fi)});try{if(fi.contentDocument&&fi.contentDocument.readyState==='complete')setupInner(fi)}catch(e){}}
+function hook(f){if(f._dpH)return;f._dpH=1;f.addEventListener('load',function(){setup(f)});
+  try{if(f.contentDocument&&f.contentDocument.readyState==='complete')setup(f)}catch(e){}}
+[].forEach.call(stage.querySelectorAll('iframe'),hook);
+new MutationObserver(function(){[].forEach.call(stage.querySelectorAll('iframe'),hook)}).observe(stage,{childList:true});
+var bootSw=true;setTimeout(function(){bootSw=false},5000);['pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){bootSw=false},true)});   /* a real tap is never the start-up restore */
+addEventListener('drillpack:switch',function(){closeMenu();if(todayOn&&!bootSw)setToday(false);bootSw=false;lastHtml=null;render();var f=curFrame();if(f){hook(f);try{if(f.contentDocument.readyState==='complete')setup(f)}catch(e){}}});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){lastHtml=null;render()},150)});
+PHONE.addEventListener&&PHONE.addEventListener('change',function(){lastHtml=null;render()});
+
+/* ---------- Today ---------- */
+var HOUSE='<svg class="hm" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 12 2l6.5 5.5"/><path d="M7.5 6.3V14h9V6.3"/><path d="M10.5 14v-4h3v4"/></svg>';
+var tb=D.createElement('button');tb.type='button';tb.className='t t-today';tb.id='t-today';tb.setAttribute('aria-pressed','false');
+tb.title='Today — reviews due, mistakes to redo, streak · Alt+0';tb.innerHTML='<span class="ic" aria-hidden="true">'+HOUSE+'</span><span class="lb">Today</span>';
+tabs.insertBefore(tb,tabs.firstChild);
+var pg=D.createElement('section');pg.id='today';pg.hidden=true;pg.tabIndex=-1;pg.setAttribute('aria-label','Today');stage.appendChild(pg);
+function rel(t){if(!t)return 'not yet';var m=Math.round((Date.now()-t)/60000);if(m<2)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+' h ago';var d=Math.round(h/24);return d===1?'yesterday':d+' days ago'}
+function sumOf(fid){var o=null;try{o=JSON.parse(lg('drillpack:shell:sum:'+fid)||'null')}catch(e){}
+  var f=frameOf(fid);if(f){try{var w=f.contentWindow;if(w.__mgate){o=o||{};o.m=w.__mgate.count()}if(typeof w.__dpDue==='function'){o=o||{};o.d=w.__dpDue()}}catch(e){}}return o}
+function dayKey(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function streak(){var days=[];try{days=JSON.parse(lg('drillpack:shell:days')||'[]')}catch(e){}var set={};days.forEach(function(d){set[d]=1});
+  var n=0,d=new Date();if(!set[dayKey(d)])d.setDate(d.getDate()-1);while(set[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return {n:n,total:days.length,today:!!set[dayKey(new Date())]}}
+function appIds(){return [].slice.call(tabs.querySelectorAll('[role=tab][id^="t-"]')).map(function(b){return b.id.slice(2)})}
+function allFids(){var a=appIds(),out=a.slice();a.forEach(function(id){['wf','case'].forEach(function(k){if(lg('drillpack:shell:sum:'+k+'-'+id))out.push(k+'-'+id)})});return out}
+function langs(){return [].slice.call(tabs.querySelectorAll('.t')).filter(function(b){return b!==tb&&!b.classList.contains('tm')&&!b.hidden})}
+function langKey(b){return b.id.slice(2)}
+/* ===== Today (Nov 2026 v2): where you left off, one Review button, what is new, time practised ===== */
+var ST=window.__dpStore;
+function jget(k,d){try{var v=JSON.parse(lg(k)||'null');return v==null?d:v}catch(e){return d}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function devId(){var d=null;try{d=window.localStorage.getItem('dpsync:dev')}catch(e){}if(!d){d=Math.random().toString(36).slice(2,10);try{window.localStorage.setItem('dpsync:dev',d)}catch(e){}}return d}
+/* activity: input, saved progress or playing audio in the open drill */
+var actIn=0,actSave={},actDom=0;
+['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){actIn=Date.now()},{capture:true,passive:true})});
+if(ST&&ST.setItem&&!ST.__dpAct){var _set=ST.setItem;ST.__dpAct=1;ST.setItem=function(k,v){_set.apply(ST,arguments);var m=/^drillpack:([^:]+):(?!__dp_)/.exec(String(k));if(m&&!/^(shell|dp|where|mins)$/.test(m[1]))actSave[m[1]]=Date.now()}}
+function playing(f){try{return [].some.call(f.contentDocument.querySelectorAll('audio,video'),function(a){return !a.paused&&!a.ended})}catch(e){return false}}
+function hookInput(f){try{var d=f.contentDocument;if(!d||d._dpIn)return;d._dpIn=1;['pointerdown','keydown','touchstart'].forEach(function(ev){d.addEventListener(ev,function(){actIn=Date.now()},{capture:true,passive:true})})}catch(e){}}
+function active(){if(D.visibilityState!=='visible'||todayOn)return false;var f=curFrame(),now=Date.now();if(!f)return false;hookInput(f);
+  return now-actIn<120000||now-(actSave[baseOf(f.dataset.id)]||0)<120000||playing(f)||(now-actDom<20000&&now-actIn<1800000)}
+/* minutes practised, per device (synced, so every device shows the total) */
+var MK='drillpack:mins:'+devId();
+setInterval(function(){if(!active())return;var o=jget(MK,{}),k=dayKey(new Date());o[k]=(o[k]||0)+1;var dd=jget('drillpack:shell:days',[]);if(Array.isArray(dd)&&dd.indexOf(k)<0){dd.push(k);jset('drillpack:shell:days',dd.slice(-400))}
+  var ks=Object.keys(o).sort();while(ks.length>70)delete o[ks.shift()];jset(MK,o)},60000);
+function minutes(){var tot={},keys=[];try{keys=ST&&ST.keys?ST.keys('drillpack:mins:'):[]}catch(e){}
+  keys.forEach(function(k){var o=jget(k,{});Object.keys(o).forEach(function(d){tot[d]=(tot[d]||0)+(+o[d]||0)})});
+  var t=new Date(),today=tot[dayKey(t)]||0,week=0;for(var i=0;i<7;i++){var d=new Date(t);d.setDate(t.getDate()-i);week+=tot[dayKey(d)]||0}return {today:today,week:week}}
+function fmtMin(m){if(m<60)return m+' min';var h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
+/* where you are in the open drill (synced: Continue works from any device) */
+var WK='drillpack:where';
+function q1(d,sel){var e=d.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+function tfmt(t){t=Math.floor(t||0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function whereOf(f){var fid=f.dataset.id,w=f.contentWindow,d=f.contentDocument,h='',o={f:fid,t:Date.now()};if(!d)return null;
+  try{h=w.location.hash||''}catch(e){}
+  var ps=d.getElementById('psel'),opt=ps&&ps.selectedOptions&&ps.selectedOptions[0];
+  if(fid==='rul'){if(!/^#l\//.test(h))return null;var tf=q1(d,'#titleFr'),m=/Leçon\s*\d+/.exec(tf);o.l=(m?m[0]+' · ':'')+q1(d,'#title');o.x=q1(d,'#tCur');o.r={h:h};return o}
+  if(fid==='dehoer'){if(!opt)return null;o.l=opt.text;var au=d.querySelector('audio');if(au&&au.currentTime>5)o.x=tfmt(au.currentTime);o.r={dh:ps.value};return o}
+  if(ps&&opt&&/^#p/.test(h)){o.l=opt.text;var a2=d.querySelector('audio');if(a2&&a2.currentTime>5)o.x=tfmt(a2.currentTime);o.r={h:h};return o}
+  var sc=sections(f),on=sc.filter(function(x){return x.on})[0];if(on){o.l=on.l;o.r={s:on.l}}return o}
+var lastW='';
+setInterval(function(){if(!active())return;var f=curFrame();if(!f)return;var o=null;try{o=whereOf(f)}catch(e){}if(!o)return;
+  var k=JSON.stringify([o.f,o.l,o.x,o.r]);if(k===lastW)return;lastW=k;jset(WK,o)},5000);
+/* go to a saved place, or start an item */
+function goTo(fid,r){openFid(fid,false);if(!r)return;
+  if(r.dh){try{var k='drillpack:dehoer:dh-state',S=jget(k,{});if(S.last!==r.dh){S.last=r.dh;if(r.ex){S.ex=r.ex;S['last:'+r.ex]=r.dh}jset(k,S);if(window.__dpRefresh)window.__dpRefresh(['dehoer'])}}catch(e){}return}
+  whenReady(fid,function(w){return !!w.document.body},function(w){
+    if(r.h){try{if(w.location.hash!==r.h)w.location.hash=r.h}catch(e){}}
+    else if(r.s){var f=frameOf(fid);if(f){var sc=sections(f),i=sc.findIndex(function(x){return x.l===r.s});if(i>=0&&curTabs[i])curTabs[i].click();setTimeout(function(){lastHtml=null;render()},60)}}})}
+/* new lessons: items added to a listening course that you have not started */
+var NEWSEED={rul:['dima-nova-26','locked-club-tehno-25','locked-club-24','varna-23','bratushki-22','maidan-21','video-poezd-taiga-30','video-elektrichka-29','video-staraya-kvartira-28','video-chat-podezda-27','video-babushka-pakety-26','video-ne-otkryvai-25','video-zombi-apokalipsis-24','video-matvei-larek-23','video-kotenok-luchshaya-versiya-22','video-koty-sovety-21','referendumy-donbass-20','putch-19'],dehoer:['v18','v17','v16','s21','s01'],zhpod:['065','064','063','062','061','060','059','058','057','056','055','054','053','052','051','050','049','048'],zhfog:['002','001'],zhalien:['012','011','010','009','008','007','006','005','004','003','002','001']};
+function items(fid){var ix=jget('drillpack:shell:idx:'+fid,null);return ix&&ix.p&&ix.p.length?ix.p:null}
+function startedItem(fid,id){var W=jget(WK,null);if(W&&W.f===fid&&W.r&&(W.r.h==='#l/'+id||W.r.h==='#p'+id||W.r.dh===id))return true;
+  if(fid==='rul')return lg('drillpack:rul:ruLearn.pos.'+id)!=null||lg('drillpack:rul:ruLearn.quiz.'+id)!=null;
+  if(fid==='dehoer'){var S=jget('drillpack:dehoer:dh-state',{});return !!(S.ans&&S.ans[id]&&Object.keys(S.ans[id]).length)||S.last===id}
+  var P=jget('drillpack:'+fid+':dp-parts',{});return !!(P&&P[id])}
+function newItems(){var by=[];['rul','dehoer','zhalien','zhfog','zhpod','zhmy','zhl2','zhl'].forEach(function(fid){var out=[];by.push(out);if(!T(fid))return;var L=items(fid);if(!L)return;
+  var sk='drillpack:shell:seen:'+fid,seen=jget(sk,null);
+  if(!seen){var sd=NEWSEED[fid]||[];seen=L.map(function(x){return x[0]}).filter(function(id){return sd.indexOf(id)<0});jset(sk,seen)}
+  var set={};seen.forEach(function(x){set[x]=1});
+  L.forEach(function(x){if(!set[x[0]]){if(startedItem(fid,x[0])){seen.push(x[0]);jset(sk,seen)}else out.push({f:fid,id:x[0],l:x[1],g:x[2]})}});out.reverse()});
+  var res=[],more=true;for(var r=0;more;r++){more=false;by.forEach(function(a){if(a[r]){res.push(a[r]);more=true}})}return res}
+function itemGo(it){if(it.f==='rul')goTo('rul',{h:'#l/'+it.id});else if(it.f==='dehoer')goTo('dehoer',{dh:it.id,ex:it.g});else goTo(it.f,{h:'#p'+it.id})}
+function renderToday(){if(LIB){libRender();return}var S=streak(),F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}}),M=minutes();
+  var due=data.filter(function(x){return x.o.d>0}).sort(function(a,b){return b.o.d-a.o.d}),
+      mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m}),
+      totD=due.reduce(function(s,x){return s+x.o.d},0),totM=mis.reduce(function(s,x){return s+x.o.m},0);
+  var W=jget(WK,null);if(W&&!T(baseOf(W.f)))W=null;
+  var last=data.filter(function(x){return x.o.t}).sort(function(a,b){return b.o.t-a.o.t})[0];
+  if(!W&&last)W={f:last.f,t:last.o.t};else if(W&&last&&last.o.t>W.t+600000&&baseOf(last.f)!==baseOf(W.f))W={f:last.f,t:last.o.t};
+  var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td">';
+  var bits=['<span class="'+(S.today?'ok':'')+'">'+(S.n?'🔥 '+S.n+'-day streak':'No streak yet')+(S.today?' ✓':'')+'</span>',fmtMin(M.today)+' today',fmtMin(M.week)+' this week'];
+  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-line">'+bits.join('<i aria-hidden="true">·</i>')+'</p></div>';
+  /* a running session stays on top */
+  if(SES)h+=sesHTML();
+  /* 1. mistakes to redo */
+  h+=misHTML(mis,totM);
+  /* 2. pinned drills */
+  h+=pinHTML(data);
+  h+=libHTML();
+  /* 3. continue */
+  if(W){var L=langOf(W.f),dn=(W.l?shortName(baseOf(W.f)):nameOf(W.f))+(L&&L.ms.length>1?' · '+L.label:'');
+    h+='<button type="button" class="td-cont2" data-go="1"><span class="ic" aria-hidden="true">'+iconOf(W.f)+'</span><span class="tx"><small>Continue · '+esc(rel(W.t))+(W.l?' · '+esc(dn):'')+'</small><b>'+esc(W.l||dn)+'</b>'+
+      (W.x?'<span class="wh">at '+esc(W.x)+'</span>':'')+'</span><span class="go" aria-hidden="true">▶</span></button>'}
+  else h+='<div class="td-card td-hello"><b>Welcome!</b><p>Pick a language with the flag button below to start. Your place, reviews and new lessons will show up here.</p></div>';
+  /* 4. reviews due */
+  if(!SES){if(totD)h+='<section class="td-rev"><div class="rv-top"><div class="tx"><h2>Reviews due</h2><p>'+plural(totD,'card')+' in '+plural(due.length,'drill')+'</p></div>'+
+      '<label class="ses-min"><select data-ses-min aria-label="Session length">'+[10,15,20,30,45].map(function(m){return '<option value="'+m+'"'+(m===SESMIN?' selected':'')+'>'+m+' min</option>'}).join('')+'</select></label>'+
+      '<button type="button" class="td-btn" data-ses="due">Review ▸</button></div>'+(totM?'<p class="td6-mix"><button type="button" class="td6-link" data-ses="start">Or mix reviews and mistakes in one session</button></p>':'')+
+      '<details class="rv-by"><summary>By drill</summary><ul class="td-list">'+due.map(function(x){return row(x.f,x.o.d+' due','open','Review')}).join('')+'</ul></details></section>';
+    else h+='<section class="td-rev td6-ok"><h2>Reviews due</h2><p>Nothing due for review ✓</p></section>'}
+  /* 3. new */
+  var N=newItems();
+  if(N.length)h+='<h2 class="sec">New</h2><ul class="td-new">'+N.slice(0,6).map(function(it,i){var L=langOf(it.f);
+    return '<li><span class="ic" aria-hidden="true">'+iconOf(it.f)+'</span><span class="nm"><b>'+esc(it.l)+'</b><small>'+esc(shortName(it.f))+(L?' · '+esc(L.label):'')+'</small></span><button type="button" class="td-btn g" data-new="'+i+'">Start</button></li>'}).join('')+'</ul>';
+  h+='<p class="td-note"><span id="tdScan" hidden></span></p></div>';
+  pg._new=N;pg._w=W;pg.innerHTML=h;scanNote();if(!scanning)setTimeout(scanNext,500)}
+function row(fid,n,act,lab){var L=langOf(fid);
+  return '<li><span class="ic" aria-hidden="true">'+iconOf(fid)+'</span><span class="nm"><b>'+esc(nameOf(fid))+'</b><small>'+esc(L?L.label:'')+' · '+esc(n)+'</small></span>'+
+    '<button type="button" class="td-btn g" data-'+act+'="'+esc(fid)+'">'+lab+'</button></li>'}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+/* ===== Today (Dec 2026 v3): mistakes first, then your pinned drills ===== */
+function misHTML(mis0,totM0){var mis=mis0.filter(function(x){return misPass(x.f)}),totM=mis.reduce(function(a,x){return a+x.o.m},0),chips=misChips(mis0);
+  if(!totM0)return '<section class="td-rev td6-mis td6-ok"><h2>Mistakes</h2><p>No mistakes waiting ✓</p></section>';
+  var li=function(x){return row(x.f,plural(x.o.m,'mistake'),'redo','Redo')},top=mis.slice(0,5),rest=mis.slice(5);
+  return '<section class="td-rev td6-mis"><div class="rv-top"><div class="tx"><h2>Mistakes to redo</h2><p>'+plural(totM,'mistake')+' in '+plural(mis.length,'drill')+(totM!==totM0?' · '+totM0+' in all':'')+'</p></div>'+
+    '<button type="button" class="td-btn" data-ses="redo"'+(totM?'':' disabled')+'>'+(MISF.l||MISF.a?'Redo these ▸':'Redo all ▸')+'</button></div>'+chips+(totM?'':'<p class="mf-none">No mistakes in this filter.</p>')+'<ul class="td-list">'+top.map(li).join('')+'</ul>'+
+    (rest.length?'<details class="rv-by"><summary>'+plural(rest.length,'more drill')+'</summary><ul class="td-list">'+rest.map(li).join('')+'</ul></details>':'')+'</section>'}
+function pinHTML(data){var a=pins(),by={};data.forEach(function(x){by[x.f]=x.o});
+  var h='<section class="td6-pins"><div class="td6-h"><h2 class="sec">Pinned drills</h2>'+(a.length?'<button type="button" class="td6-link" data-pk="1">Edit pins</button>':'')+'</div>';
+  if(!a.length)return h+'<button type="button" class="td6-empty" data-pk="1"><b>＋ Pin the drills you use most</b><small>They wait for you here with their reviews and mistakes, one tap away.</small></button></section>';
+  return h+'<div class="td6-grid">'+a.map(function(b){var o=by[b]||{},L=langOf(b),nm=nameOf(b),bd='';
+    if(o.m>0)bd+='<span class="bd m">'+plural(o.m,'mistake')+'</span>';if(o.d>0)bd+='<span class="bd d">'+o.d+' due</span>';
+    return '<div class="td6-pin" data-pid="'+esc(b)+'"><button type="button" class="pmain" data-open="'+esc(b)+'"><span class="ic" aria-hidden="true">'+iconOf(b)+'</span><span class="nm"><b>'+esc(nm)+'</b>'+
+      (L&&L.label!==nm?'<small>'+esc(L.label)+'</small>':'')+(bd?'<span class="bds">'+bd+'</span>':'')+'</span></button>'+
+      '<button type="button" class="punpin" data-unpin="'+esc(b)+'" title="Unpin" aria-label="Unpin '+esc(nm)+'">★</button></div>'}).join('')+
+    '<button type="button" class="td6-add" data-pk="1"><span aria-hidden="true">＋</span> Pin a drill</button></div>'+(a.length>1?'<p class="td6-hint">Drag a card to change the order (on a phone: hold it, then drag).</p>':'')+'</section>'}
+/* choose drills to pin: every drill, grouped by language, a star on each */
+var pk=null;
+function pickGroups(){var out=[],gi={};appIds().forEach(function(id){var t=T(id);if(!t||t===tb)return;
+  if(t.hidden&&!GROUPS.some(function(g){return g.ms.some(function(m){return m[0]===id})}))return;var L=langOf(id),k=L?L.label:id;
+  if(!(k in gi)){gi[k]=out.length;out.push({l:k,ids:[]})}out[gi[k]].ids.push(id)});return out}
+function pickPaint(){if(!pk)return;var a=pins(),G=pickGroups(),q=(pk._q||'').toLowerCase(),list=pk.querySelector('.pk6-list');
+  pk.querySelector('.pk6-n').textContent=a.length+' of '+MAXPIN+' pinned';
+  var ord=(!q&&a.length>1)?'<h3>Order on Today</h3><ol class="pk6-ord">'+a.map(function(id,i){return '<li><span class="ic" aria-hidden="true">'+iconOf(id)+'</span><span class="nm">'+esc(nameOf(id))+'</span><button type="button" data-mv="'+esc(id)+'|-1"'+(i?'':' disabled')+' aria-label="Move up">↑</button><button type="button" data-mv="'+esc(id)+'|1"'+(i<a.length-1?'':' disabled')+' aria-label="Move down">↓</button></li>'}).join('')+'</ol>':'';
+  list.innerHTML=ord+(G.map(function(g){var ids=g.ids.filter(function(id){return !q||(nameOf(id)+' '+g.l+' '+id).toLowerCase().indexOf(q)>=0});if(!ids.length)return '';
+    var lastA=-1;ids.sort(function(x,y){return actOf(x)-actOf(y)});
+    return '<h3>'+esc(g.l)+'</h3><ul>'+ids.map(function(id){var on=a.indexOf(id)>=0,nm=nameOf(id),ac=actOf(id),hd='';if(g.ids.length>3&&ac!==lastA){lastA=ac;hd='<li class="pk6-act">'+ACTN[ac]+'</li>'}
+      return hd+'<li><button type="button" class="pk6-row" data-tg="'+esc(id)+'" aria-pressed="'+on+'"><span class="ic" aria-hidden="true">'+iconOf(id)+'</span><span class="nm">'+esc(nm)+'</span><span class="st" aria-hidden="true">'+(on?'★':'☆')+'</span></button></li>'}).join('')+'</ul>'}).join('')||'<p class="pk6-none">No drill matches.</p>')}
+function pickOpen(){if(!pk){pk=D.createElement('div');pk.className='pk6-back';pk.hidden=true;
+    pk.innerHTML='<div class="pk6" role="dialog" aria-modal="true" aria-labelledby="pk6t"><div class="pk6-top"><div><h2 id="pk6t">Pin drills</h2><small class="pk6-n"></small></div><button type="button" class="td-btn" data-pkx="1">Done</button></div>'+
+      '<input type="search" class="pk6-q" placeholder="Find a drill…" aria-label="Find a drill"><div class="pk6-list"></div></div>';
+    D.body.appendChild(pk);
+    pk.addEventListener('click',function(e){if(e.target===pk||e.target.closest('[data-pkx]')){pickClose();return}var mv=e.target.closest('[data-mv]');if(mv){var p=mv.dataset.mv.split('|');movePin(p[0],+p[1]);return}var b=e.target.closest('[data-tg]');if(b){togglePin(b.dataset.tg);pickPaint();if(todayOn)renderToday()}});
+    pk.querySelector('.pk6-q').addEventListener('input',function(e){pk._q=e.target.value;pickPaint()});
+    pk.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();pickClose()}})}
+  pk._q='';pk.querySelector('.pk6-q').value='';pickPaint();pk.hidden=false;D.body.classList.add('pk6-on');pk.querySelector('.pk6-list').scrollTop=0;
+  setTimeout(function(){try{(matchMedia('(max-width:640px)').matches?pk.querySelector('[data-pkx]'):pk.querySelector('.pk6-q')).focus()}catch(e){}},30)}
+function pickClose(){if(!pk||pk.hidden)return;pk.hidden=true;D.body.classList.remove('pk6-on');var b=pg.querySelector('[data-pk]');if(b)try{b.focus({preventScroll:true})}catch(e){}}
+window.__dpPickPins=pickOpen;
+pg.addEventListener('click',function(e){var p=e.target.closest('[data-pk]');if(p){pickOpen();return}
+  var u=e.target.closest('[data-unpin]');if(u){e.stopPropagation();togglePin(u.dataset.unpin);renderToday()}});
+/* ===== v6 (Dec 2026): mistake filters, Listen library, pin order ===== */
+var ACTN=['Learn','Words','Listen','Write'];
+function actOf(fid){if(/^(wf|case)-/.test(fid))return 0;var b=baseOf(fid),L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0];return m&&m[3]!=null?m[3]:0}
+var MISF=jget('drillpack:shell:misf',{l:'',a:''})||{l:'',a:''};
+function misPass(f){var L=langOf(f);if(MISF.l&&(!L||L.id!==MISF.l))return false;if(MISF.a!==''&&MISF.a!=null&&String(actOf(f))!==String(MISF.a))return false;return true}
+function misChips(all){var ls=[],li={},as={};all.forEach(function(x){var L=langOf(x.f);if(L&&!(L.id in li)){li[L.id]=1;ls.push(L)}as[actOf(x.f)]=1});
+  if(ls.length<2&&Object.keys(as).length<2)return '';
+  var h='<div class="mf" role="group" aria-label="Filter mistakes">';
+  if(ls.length>1)h+='<button type="button" data-mfl="" aria-pressed="'+(!MISF.l)+'">All languages</button>'+ls.map(function(L){return '<button type="button" data-mfl="'+esc(L.id)+'" aria-pressed="'+(MISF.l===L.id)+'">'+esc(L.label)+'</button>'}).join('');
+  var ak=Object.keys(as).sort();if(ak.length>1)h+='<span class="mf-sep" aria-hidden="true"></span><button type="button" data-mfa="" aria-pressed="'+(MISF.a===''||MISF.a==null)+'">All types</button>'+ak.map(function(a){return '<button type="button" data-mfa="'+a+'" aria-pressed="'+(String(MISF.a)===a)+'">'+ACTN[+a]+'</button>'}).join('');
+  return h+'</div>'}
+pg.addEventListener('click',function(e){var l=e.target.closest('[data-mfl]'),a=e.target.closest('[data-mfa]');if(!l&&!a)return;
+  if(l)MISF.l=l.dataset.mfl;if(a)MISF.a=a.dataset.mfa;jset('drillpack:shell:misf',MISF);renderToday()});
+
+/* ---------- pins: drag to reorder (mouse: drag; touch: hold, then drag) ---------- */
+(function(){var drag=null,hold=0,sx=0,sy=0,moved=false,justDragged=0;
+  function cards(){return [].slice.call(pg.querySelectorAll('.td6-pin'))}
+  function start(c){drag={el:c};c.classList.add('dragging');pg.classList.add('pin-dragging');if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}}
+  function over(x,y){var C=cards();for(var i=0;i<C.length;i++){var r=C[i].getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return C[i]}return null}
+  function end(save){clearTimeout(hold);hold=0;if(!drag)return;var el=drag.el;el.classList.remove('dragging');pg.classList.remove('pin-dragging');drag=null;justDragged=Date.now();
+    if(save){var order=cards().map(function(c){return c.dataset.pid});try{localStorage.setItem('drillpack:shell:pins',JSON.stringify(order))}catch(x){}paintPins();sesToast('Pin order saved')}}
+  pg.addEventListener('pointerdown',function(e){var c=e.target.closest('.td6-pin');if(!c||e.target.closest('.punpin')||e.button>0)return;sx=e.clientX;sy=e.clientY;moved=false;
+    if(e.pointerType==='mouse')drag=null;else hold=setTimeout(function(){start(c)},380);
+    pg._pc=c});
+  pg.addEventListener('pointermove',function(e){if(!pg._pc)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!drag){if(e.pointerType==='mouse'&&Math.abs(dx)+Math.abs(dy)>6&&e.buttons===1)start(pg._pc);else{if(Math.abs(dx)+Math.abs(dy)>8){clearTimeout(hold);hold=0}return}}
+    moved=true;var t=over(e.clientX,e.clientY);if(t&&t!==drag.el){var C=cards();if(C.indexOf(t)>C.indexOf(drag.el))t.after(drag.el);else t.before(drag.el)}});
+  pg.addEventListener('touchmove',function(e){if(drag)e.preventDefault()},{passive:false});
+  addEventListener('pointerup',function(){if(pg._pc){pg._pc=null;end(moved)}});
+  addEventListener('pointercancel',function(){if(pg._pc){pg._pc=null;end(false)}});
+  pg.addEventListener('click',function(e){if(Date.now()-justDragged<350&&e.target.closest('.td6-pin')){e.stopPropagation();e.preventDefault()}},true);
+  pg.addEventListener('contextmenu',function(e){if(e.target.closest('.td6-pin')&&(hold||drag))e.preventDefault()})})();
+function movePin(id,d){var a=pins(),i=a.indexOf(id),j=i+d;if(i<0||j<0||j>=a.length)return;a.splice(j,0,a.splice(i,1)[0]);setPins(a);if(todayOn)renderToday();pickPaint()}
+
+/* ---------- Listen library: every recording of a language, one list, one set of filters ---------- */
+var LIB=null,LIBX=null,LIBSRC={zhl:1,zhl2:1,zhmy:1,zhpod:1,zhfog:1,zhalien:1,dehoer:1,rul:1};
+window.__dpLibSrc=LIBSRC;
+function libLoad(cb){if(LIBX){cb();return}fetch('listen-index.json').then(function(r){return r.json()}).then(function(d){LIBX=(d.items||[]).filter(function(x){return T(x.f)});cb()}).catch(function(){LIBX=[];cb()})}
+function fmtD(s){s=Math.round(s||0);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0')}
+function fmtH(s){var h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+' h '+m+' min':m+' min'}
+var LIBLEN=[['','Any length'],['s','Under 5 min',0,300],['m','5–15 min',300,900],['l','15–30 min',900,1800],['x','Over 30 min',1800,1e9]];
+var LIBST=[['','All'],['0','New'],['1','Started'],['2','Done']];
+function libState(){var mk=jget('drillpack:shell:libdone',{})||{},PS={};
+  return function(it){var k=it.f+'|'+it.p;if(mk[k])return {s:2,t:mk[k]};
+    if(it.f==='rul'){var p=parseFloat(lg('drillpack:rul:ruLearn.pos.'+it.p));if(!(p>3))return {s:0};return {s:it.d&&p>=it.d*0.85?2:1,t:0,pos:p}}
+    if(!PS[it.f])PS[it.f]=jget('drillpack:'+it.f+':dp-parts',{})||{};var r=PS[it.f][it.p];return r?{s:r.s===2?2:(r.s||r.c?1:0),t:r.t||0}:{s:0}}}
+function libGroups(){var out=[],by={};LIBX.forEach(function(it){var L=langOf(it.f);if(!L)return;if(!by[L.id]){by[L.id]={id:L.id,label:L.label,btn:L.btn,items:[]};out.push(by[L.id])}by[L.id].items.push(it)});return {list:out,by:by}}
+function libOpenLang(lang){LIB=LIB&&LIB.lang===lang?LIB:{lang:lang,src:'',lv:'',len:'',st:'',q:''};var x=jget('drillpack:shell:libf',null);if(x&&x.lang===lang&&!LIB._set){LIB=x}LIB._set=1;setToday(true)}
+window.__dpLib=libOpenLang;
+function libSave(){var c={};for(var k in LIB)if(k!=='_set')c[k]=LIB[k];jset('drillpack:shell:libf',c)}
+function libRender(){
+  if(!LIBX){pg.innerHTML='<div class="td lib"><p class="td-date">Listening library</p><h1>Loading…</h1></div>';libLoad(function(){if(LIB&&todayOn)renderToday()});return}
+  var G=libGroups();if(!G.list.length){pg.innerHTML='<div class="td lib"><h1>Listen</h1><p>No recordings found.</p></div>';return}
+  if(!G.by[LIB.lang])LIB.lang=G.list[0].id;
+  var g=G.by[LIB.lang],st=libState();g.items.forEach(function(it){var o=st(it);it._s=o.s;it._t=o.t||0});
+  var srcs=[],si={};g.items.forEach(function(it){if(!(it.f in si)){si[it.f]=1;srcs.push(it.f)}});
+  var lvls=[],lvi={};g.items.forEach(function(it){if(it.lv&&(!LIB.src||it.f===LIB.src)&&!(it.lv in lvi)){lvi[it.lv]=1;lvls.push(it.lv)}});if(LIB.lv&&!lvi[LIB.lv])LIB.lv='';
+  var tot=g.items.reduce(function(a,it){return a+it.d},0),done=g.items.filter(function(it){return it._s===2}).length;
+  var h='<div class="td lib"><div class="td-top"><div><p class="td-date">Listening library</p><h1>Listen</h1><p class="td-line">'+g.items.length+' recordings · '+fmtH(tot)+' · '+done+' done</p></div></div>';
+  if(G.list.length>1)h+='<div class="lib-langs" role="tablist" aria-label="Language">'+G.list.map(function(x){return '<button type="button" role="tab" data-lib-lang="'+esc(x.id)+'" aria-selected="'+(x.id===g.id)+'"><span class="ic" aria-hidden="true">'+(x.btn&&x.btn.querySelector('.ic')?x.btn.querySelector('.ic').innerHTML:'')+'</span>'+esc(x.label)+'<small>'+x.items.length+'</small></button>'}).join('')+'</div>';
+  var last=g.items.filter(function(it){return it._s===1&&it._t}).sort(function(a,b){return b._t-a._t})[0];
+  if(last)h+='<button type="button" class="td-cont2 lib-cont" data-lp="'+esc(last.f+'|'+last.p)+'"><span class="ic" aria-hidden="true">'+iconOf(last.f)+'</span><span class="tx"><small>Continue listening · '+esc(rel(last._t))+'</small><b>'+esc(last.t)+'</b><span class="wh">'+esc(shortName(last.f))+(last.e?' · '+esc(last.e):'')+'</span></span><span class="go" aria-hidden="true">▶</span></button>';
+  h+='<div class="lib-f">'+
+    '<label><span>Source</span><select data-lf="src"><option value="">All sources</option>'+srcs.map(function(f){return '<option value="'+esc(f)+'"'+(LIB.src===f?' selected':'')+'>'+esc(nameOf(f))+'</option>'}).join('')+'</select></label>'+
+    (lvls.length>1?'<label><span>Level / set</span><select data-lf="lv"><option value="">All</option>'+lvls.map(function(v){return '<option'+(LIB.lv===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'</select></label>':'')+
+    '<label><span>Length</span><select data-lf="len">'+LIBLEN.map(function(x){return '<option value="'+x[0]+'"'+(LIB.len===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>'+
+    '<div class="lib-st" role="group" aria-label="Status">'+LIBST.map(function(x){return '<button type="button" data-lst="'+x[0]+'" aria-pressed="'+(LIB.st===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+    '<input type="search" class="lib-q" data-lf="q" placeholder="Find a title…" aria-label="Find a title" value="'+esc(LIB.q||'')+'"></div>';
+  h+='<div class="lib-out"></div></div>';
+  pg.innerHTML=h;pg._libg=g;libList()}
+function libList(){var g=pg._libg,out=pg.querySelector('.lib-out');if(!g||!out)return;var q=(LIB.q||'').toLowerCase().trim(),len=LIBLEN.filter(function(x){return x[0]===LIB.len})[0];
+  var it=g.items.filter(function(x){if(LIB.src&&x.f!==LIB.src)return false;if(LIB.lv&&x.lv!==LIB.lv)return false;if(len&&len[0]&&(x.d<len[2]||x.d>=len[3]))return false;if(LIB.st!==''&&String(x._s)!==LIB.st)return false;
+    if(q&&(x.t+' '+x.e+' '+x.g+' '+x.p).toLowerCase().indexOf(q)<0)return false;return true});
+  var tot=it.reduce(function(a,x){return a+x.d},0);
+  var h=it.length===g.items.length?'':'<p class="lib-n">'+it.length+' of '+g.items.length+' · '+fmtH(tot)+'</p>';
+  if(!it.length){out.innerHTML=h+'<p class="lib-none">Nothing matches these filters.</p>';return}
+  var cur='';var groups=[];it.forEach(function(x){var k=x.f+'|'+(LIB.src?x.g:'');if(k!==cur){cur=k;groups.push({f:x.f,g:LIB.src?x.g:'',l:[]})}groups[groups.length-1].l.push(x)});
+  h+=groups.map(function(gr){return '<h2 class="sec">'+esc(LIB.src?(gr.g||nameOf(gr.f)):nameOf(gr.f))+' <small>'+gr.l.length+'</small></h2><ul class="lib-list">'+gr.l.map(function(x){var S=['○','◐','✓'][x._s]||'○';
+    return '<li class="s'+x._s+'"><button type="button" class="lib-row" data-lp="'+esc(x.f+'|'+x.p)+'"><span class="st" aria-label="'+['New','Started','Done'][x._s]+'">'+S+'</span><span class="nm"><b>'+esc(x.t||x.e)+'</b>'+(x.e&&x.t?'<small>'+esc(x.e)+'</small>':'')+
+      '<small class="mt">'+esc(x.p)+(LIB.src?'':(x.g?' · '+esc(x.g):''))+(x.lv&&x.lv!==x.g&&!LIB.lv?' · '+esc(x.lv):'')+'</small></span><span class="dur">'+fmtD(x.d)+'</span></button>'+
+      '<button type="button" class="lib-mk" data-lmk="'+esc(x.f+'|'+x.p)+'" aria-pressed="'+(x._s===2)+'" title="'+(x._s===2?'Mark as not done':'Mark as done')+'" aria-label="'+(x._s===2?'Mark as not done':'Mark as done')+'">✓</button></li>'}).join('')+'</ul>'}).join('');
+  out.innerHTML=h}
+function libOpen(f,p){var b=baseOf(f);openFid(f,false);
+  if(f==='rul')whenReady(b,function(w){return w.document.getElementById('lessonList')},function(w){w.location.hash='#l/'+encodeURIComponent(p)});
+  else whenReady(b,function(w){var s=w.document.getElementById('psel');return s&&s.options.length>1},function(w){var s=w.document.getElementById('psel');
+    if(w.document.getElementById('allparts')||/^#p/.test(w.location.hash||'')){w.location.hash='#p'+p;return}
+    s.value=p;s.dispatchEvent(new Event('change',{bubbles:true}))})}
+pg.addEventListener('click',function(e){if(!LIB)return;
+  var lg_=e.target.closest('[data-lib-lang]');if(lg_){LIB={lang:lg_.dataset.libLang,src:'',lv:'',len:LIB.len,st:LIB.st,q:'',_set:1};libSave();renderToday();return}
+  var s=e.target.closest('[data-lst]');if(s){LIB.st=s.dataset.lst;libSave();pg.querySelectorAll('[data-lst]').forEach(function(b){b.setAttribute('aria-pressed',String(b===s))});libList();return}
+  var mk=e.target.closest('[data-lmk]');if(mk){var M=jget('drillpack:shell:libdone',{})||{},k=mk.dataset.lmk,on=mk.getAttribute('aria-pressed')==='true';
+    if(on){delete M[k];var pr=k.split('|');try{var P=jget('drillpack:'+pr[0]+':dp-parts',{})||{};if(P[pr[1]]&&P[pr[1]].s===2){P[pr[1]].s=1;localStorage.setItem('drillpack:'+pr[0]+':dp-parts',JSON.stringify(P))}}catch(x){}}else M[k]=Date.now();
+    jset('drillpack:shell:libdone',M);var g=pg._libg,st=libState();g.items.forEach(function(it){var o=st(it);it._s=o.s;it._t=o.t||0});libList();return}
+  var r=e.target.closest('[data-lp]');if(r){var a=r.dataset.lp.split('|');libOpen(a[0],a.slice(1).join('|'))}});
+pg.addEventListener('change',function(e){if(!LIB)return;var s=e.target.closest('select[data-lf]');if(!s)return;LIB[s.dataset.lf]=s.value;if(s.dataset.lf==='src')LIB.lv='';libSave();renderToday()});
+pg.addEventListener('input',function(e){if(!LIB)return;var q=e.target.closest('input[data-lf="q"]');if(!q)return;LIB.q=q.value;libSave();libList()});
+function libHTML(){var have={};Object.keys(LIBSRC).forEach(function(f){var L=T(f)&&langOf(f);if(L)have[L.id]=L});var ks=Object.keys(have);if(!ks.length)return '';
+  return '<section class="td6-lib"><h2 class="sec">Listening library</h2><div class="td6-libs">'+ks.map(function(k){var L=have[k];return '<button type="button" data-golib="'+esc(k)+'"><span class="ic" aria-hidden="true">'+(L.btn&&L.btn.querySelector('.ic')?L.btn.querySelector('.ic').innerHTML:'')+'</span><span><b>'+esc(L.label)+'</b><small>All recordings · filters</small></span></button>'}).join('')+'</div></section>'}
+pg.addEventListener('click',function(e){var b=e.target.closest('[data-golib]');if(b)libOpenLang(b.dataset.golib)});
+function whenReady(id,test,fn){var n=0;(function poll(){var f=frameOf(id),w=null,ok=false;try{w=f&&f.contentWindow;ok=!!(w&&w.document.readyState==='complete'&&test(w))}catch(e){}
+  if(ok){setTimeout(function(){fn(w)},80);return}if(++n<120)setTimeout(poll,100)})()}
+function openFid(fid,redo){var b=baseOf(fid),k=fid!==b?String(fid).split('-')[0]:null,t=T(b);if(!t)return;t.click();
+  if(k)whenReady(b,function(w){return w.document.querySelector('[data-dp-alt="'+k+'"]')},function(w){var x=w.document.querySelector('[data-dp-alt="'+k+'"]');if(x)x.click()});
+  else if(redo)whenReady(b,function(w){return w.__mgate},function(w){try{w.__mgate.start()}catch(e){}})}
+pg.addEventListener('click',function(e){var g=e.target.closest('[data-go]'),nw=e.target.closest('[data-new]');if(g&&pg._w){goTo(pg._w.f,pg._w.r);return}if(nw&&pg._new){var it=pg._new[+nw.dataset.new];if(it)itemGo(it);return}
+  var o=e.target.closest('[data-open]'),r=e.target.closest('[data-redo]'),l=e.target.closest('[data-lang]');
+  if(o)openFid(o.dataset.open,false);else if(r)openFid(r.dataset.redo,true);else if(l){var b=T(l.dataset.lang);if(b){if(b.getAttribute('aria-selected')==='true')setToday(false);else b.click()}}});
+function setToday(on){todayOn=!!on;pg.hidden=!on;D.body.classList.toggle('dp-today',todayOn);tb.setAttribute('aria-pressed',String(todayOn));
+  if(on){renderToday();pg.scrollTop=0;D.title='Today · Language Drills';try{pg.focus({preventScroll:true})}catch(e){}}
+  else{var f=curFrame();if(f)D.title=f.title}
+  render()}
+/* ===== interface upgrade (Nov 2026), in the bundle: Today reads every drill, today's session, pinned drills ===== */
+window.__dpNameOf=nameOf;window.__dpLangOf=langOf;
+/* ---------- 2a. Today knows every drill: drills with saved progress are opened quietly in the background
+   (once a day, or after 6 hours) so their reviews and mistakes are counted without you opening them ---------- */
+var scanBox=D.createElement('div');scanBox.setAttribute('aria-hidden','true');scanBox.inert=true;
+scanBox.style.cssText='position:fixed;left:-30000px;top:0;width:1100px;height:800px;opacity:0;pointer-events:none;overflow:hidden';D.body.appendChild(scanBox);
+var scanning=null,scanned={},scanLeft=0;
+function sumRaw(fid){try{return JSON.parse(lg('drillpack:shell:sum:'+fid)||'null')}catch(e){return null}}
+function hasProgress(fid){var S=window.__dpStore;try{if(S&&S.keys)return S.keys('drillpack:'+fid+':').length>0}catch(e){}
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('drillpack:'+fid+':')===0)return true}}catch(e){}return false}
+function scanFids(){var a=appIds(),out=a.slice();a.forEach(function(id){['wf','case'].forEach(function(k){var f=k+'-'+id;if(hasProgress(f))out.push(f)})});return out}
+function needs(fid){if(scanned[fid]||frameOf(fid))return false;  var o=sumRaw(fid),now=Date.now();
+  if(hasProgress(fid)&&(!o||!o.u||dayKey(new Date(o.u))!==dayKey(new Date())||now-o.u>6*36e5))return 2;
+  if(!/^(wf|case)-/.test(fid)&&!lg('drillpack:shell:idx:'+fid)){var c=navigator.connection;if(c&&c.saveData)return false;return 1}
+  return false}
+function scanList(){return scanFids().map(function(f){return {f:f,n:needs(f)}}).filter(function(x){return x.n}).sort(function(a,b){return b.n-a.n})}
+var SCANPRE='<script>window.__dpScan=1;try{HTMLMediaElement.prototype.play=function(){return Promise.resolve()};if(window.speechSynthesis)speechSynthesis.speak=function(){};window.focus=function(){};HTMLElement.prototype.focus=function(){}}catch(e){}<\/script>';
+function scanNext(){if(scanning||!todayOn||!window.__dpMake)return;var L=scanList();scanLeft=L.filter(function(x){return x.n===2}).length;
+  if(!L.length){scanNote();return}var x=L[0],fid=x.f,t0=Date.now(),f=D.createElement('iframe');scanning=fid;f.tabIndex=-1;f.title='';scanBox.appendChild(f);scanNote();
+  var end=function(){if(scanning!==fid)return;scanning=null;scanned[fid]=1;try{f.src='about:blank'}catch(e){}f.remove();if(todayOn){renderToday();setTimeout(scanNext,250)}};
+  window.__dpMake(fid,SCANPRE).then(function(h){f.srcdoc=h},end);
+  (function poll(){if(scanning!==fid)return;var o=sumRaw(fid),ix=null;try{ix=JSON.parse(lg('drillpack:shell:idx:'+fid)||'null')}catch(e){}
+    var okS=x.n!==2||(o&&o.u>=t0),okI=/^(wf|case)-/.test(fid)||(ix&&ix.at>=t0);
+    if((okS&&okI)||Date.now()-t0>14000){end();return}setTimeout(poll,300)})()}
+function scanNote(){var n=D.getElementById('tdScan');if(!n)return;n.textContent=scanLeft?'Checking '+scanLeft+' drill'+(scanLeft>1?'s':'')+' for reviews…':'';n.hidden=!scanLeft}
+
+/* ---------- 2b. one button: today's session — reviews and mistakes from every language, mixed, about 15 minutes ---------- */
+var SES=null,sesBar=null,SESMIN=15;
+function sesSteps(only){var F=allFids(),steps=[];
+  F.forEach(function(f){var o=sumOf(f)||{};if(o.d>0&&only!=='redo')steps.push({f:f,k:'due',n:o.d});if(o.m>0&&only!=='due'&&(only!=='redo'||misPass(f)))steps.push({f:f,k:'redo',n:o.m})});
+  var by={},order=[];steps.forEach(function(s){var L=langOf(s.f),id=L?L.id:s.f;if(!by[id]){by[id]=[];order.push(id)}by[id].push(s)});
+  order.forEach(function(id){by[id].sort(function(a,b){return (a.k===b.k?0:a.k==='due'?-1:1)||b.n-a.n})});
+  order.sort(function(a,b){return by[b].reduce(function(s,x){return s+x.n},0)-by[a].reduce(function(s,x){return s+x.n},0)});
+  var out=[],more=true;for(var r=0;more;r++){more=false;order.forEach(function(id){if(by[id][r]){out.push(by[id][r]);more=true}})}
+  return out.slice(0,only?30:12)}
+function sesHTML(){var S=sesSteps();
+  if(SES)return '<div class="td-ses on"><span class="ses-ic" aria-hidden="true">▶</span><div class="tx"><b>Today’s session is running</b><small>Step '+(SES.i+1)+' of '+SES.q.length+' · '+fmtLeft()+' left</small></div><button type="button" class="td-btn" data-ses="resume">Resume</button><button type="button" class="td-btn g" data-ses="stop">End</button></div>';
+  if(!S.length)return '';
+  var nd=S.filter(function(s){return s.k==='due'}).reduce(function(a,s){return a+s.n},0),nm=S.filter(function(s){return s.k==='redo'}).reduce(function(a,s){return a+s.n},0),
+      langsN={};S.forEach(function(s){var L=langOf(s.f);langsN[L?L.label:s.f]=1});var ln=Object.keys(langsN);
+  var bits=[];if(nd)bits.push(nd+' review'+(nd>1?'s':''));if(nm)bits.push(nm+' mistake'+(nm>1?'s':''));
+  return '<div class="td-ses"><span class="ses-ic" aria-hidden="true">▶</span><div class="tx"><b>Start today’s session</b><small>About '+SESMIN+' min · '+esc(bits.join(' and '))+' from '+S.length+' step'+(S.length>1?'s':'')+' in '+ln.length+' language'+(ln.length>1?'s':'')+': '+esc(ln.join(', '))+'</small></div>'+
+    '<label class="ses-min" title="Length of the session">'+'<select data-ses-min aria-label="Session length">'+[10,15,20,30,45].map(function(m){return '<option value="'+m+'"'+(m===SESMIN?' selected':'')+'>'+m+' min</option>'}).join('')+'</select></label>'+
+    '<button type="button" class="td-btn" data-ses="start">Start ▸</button></div>'}
+try{SESMIN=+lg('drillpack:shell:sesmin')||15}catch(e){}
+function fmtLeft(){if(!SES)return '';var s=Math.max(0,Math.round((SES.end-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sesStart(only){var q=sesSteps(only);if(!q.length)return;SES={q:q,i:0,end:Date.now()+(only==='redo'?240:SESMIN)*60000,t0:Date.now(),done:0,only:only||'',open:!matchMedia('(max-width:640px)').matches};sesRun()}
+function sesRun(){if(!SES)return;var s=SES.q[SES.i];if(!s){sesFinish(true);return}
+  s.start=s.n;openFid(s.f,s.k==='redo');
+  if(s.k==='due'&&!/^(wf|case)-/.test(s.f))whenReady(baseOf(s.f),function(w){return typeof w.__dpStartDue==='function'},function(w){try{w.__dpStartDue()}catch(e){}});
+  sesPaint()}
+function sesCount(s){var f=frameOf(baseOf(s.f));if(!f)return null;var o=sumOf(s.f)||{};var v=s.k==='due'?o.d:o.m;return typeof v==='number'?v:null}
+function sesNext(auto){if(!SES)return;var c0=sesCount(SES.q[SES.i]);if(c0!=null)SES.q[SES.i].left=c0;SES.done++;SES.i++;if(SES.i>=SES.q.length||(auto&&Date.now()>SES.end)){sesFinish(true);return}sesRun()}
+function sesFinish(ok){if(!SES)return;var m=Math.max(1,Math.round((Date.now()-SES.t0)/60000)),n=SES.done;SES=null;if(sesBar)sesBar.hidden=true;setToday(true);
+  if(ok)sesToast('Session done · '+n+' step'+(n===1?'':'s')+' in '+m+' min. 加油!')}
+function sesToast(t){var el=D.getElementById('sesT');if(!el){el=D.createElement('div');el.id='sesT';el.className='ses-toast';el.setAttribute('role','status');D.body.appendChild(el)}
+  el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(function(){el.hidden=true},3500)}
+function MISL(){if(!SES||!SES.open)return '';return '<ol class="ses-list">'+SES.q.map(function(q,k){var c=k===SES.i?sesCount(q):null,n=c!=null?c:(q.left!=null?q.left:q.n);
+  return '<li'+(k===SES.i?' aria-current="true"':'')+(n===0?' class="ok"':'')+'><button type="button" data-sbj="'+k+'"><span class="ic" aria-hidden="true">'+iconOf(q.f)+'</span><span class="nm">'+esc(nameOf(q.f))+'</span><b>'+(n===0?'✓':n)+'</b></button></li>'}).join('')+'</ol>'}
+function sesPaint(){if(!SES){if(sesBar)sesBar.hidden=true;return}
+  if(!sesBar){sesBar=D.createElement('div');sesBar.className='ses-bar';sesBar.setAttribute('role','region');sesBar.setAttribute('aria-label','Today’s session');D.body.appendChild(sesBar);
+    sesBar.addEventListener('click',function(e){var b=e.target.closest('button[data-sb]');if(!b)return;var a=b.dataset.sb;if(a==='next')sesNext(false);else if(a==='end')sesFinish(false);else if(a==='today')setToday(true);else if(a==='list'){SES.open=!SES.open;sesPaint()}})
+    sesBar.addEventListener('click',function(e){var j=e.target.closest('[data-sbj]');if(!j||!SES)return;var c=sesCount(SES.q[SES.i]);if(c!=null)SES.q[SES.i].left=c;SES.i=+j.dataset.sbj;sesRun()})}
+  var s=SES.q[SES.i],L=langOf(s.f),c=sesCount(s),over=Date.now()>SES.end;
+  if(SES.only==='redo')sesBar.innerHTML='<span class="sb-n">'+(SES.i+1)+'/'+SES.q.length+'</span><span class="sb-t"><b>Mistakes to redo</b><small>'+(c!=null?c+' left in this drill':esc(nameOf(s.f)))+'</small></span>'+
+    '<button type="button" data-sb="list" class="sb-l" aria-expanded="'+!!SES.open+'" title="All drills in this run">☰</button>'+
+    '<button type="button" data-sb="next" class="sb-go">'+(SES.i+1>=SES.q.length?'Finish':'Next ▸')+'</button><button type="button" data-sb="end" class="sb-x" title="End" aria-label="End">✕</button>'+MISL();
+  else sesBar.innerHTML='<span class="sb-n">'+(SES.i+1)+'/'+SES.q.length+'</span><span class="ic" aria-hidden="true">'+iconOf(s.f)+'</span><span class="sb-t"><b>'+esc(nameOf(s.f))+'</b><small>'+(s.k==='due'?'Reviews':'Mistakes')+(c!=null?' · '+c+' left':'')+'</small></span>'+
+    '<span class="sb-time'+(over?' over':'')+'" title="Time left in the session">'+(over?'Time’s up':fmtLeft())+'</span>'+
+    '<button type="button" data-sb="next" class="sb-go">'+(SES.i+1>=SES.q.length||over?'Finish':'Next ▸')+'</button><button type="button" data-sb="end" class="sb-x" title="End the session" aria-label="End the session">✕</button>';
+  sesBar.classList.toggle('ses-mis',SES.only==='redo');
+  sesBar.hidden=todayOn}
+setInterval(function(){if(!SES)return;var s=SES.q[SES.i],c=sesCount(s);
+  if(c===0&&!s.zero){s.zero=Date.now();sesToast('✓ '+nameOf(s.f)+' — done')}
+  if(s.zero&&Date.now()-s.zero>1600){s.zero=0;sesNext(true);return}
+  sesPaint();if(todayOn){var r=D.querySelector('.td-ses.on small');if(r)r.textContent='Step '+(SES.i+1)+' of '+SES.q.length+' · '+fmtLeft()+' left'}},1000);
+pg.addEventListener('click',function(e){var b=e.target.closest('[data-ses]');if(!b)return;e.stopPropagation();var a=b.dataset.ses;
+  if(a==='start')sesStart();else if(a==='redo')sesStart('redo');else if(a==='due')sesStart('due');else if(a==='resume'){var s=SES&&SES.q[SES.i];if(s)openFid(s.f,false)}else if(a==='stop'){SES=null;sesPaint();renderToday()}},true);
+pg.addEventListener('change',function(e){var s=e.target.closest('[data-ses-min]');if(!s)return;SESMIN=+s.value||15;try{localStorage.setItem('drillpack:shell:sesmin',String(SESMIN))}catch(x){}renderToday()});
+addEventListener('drillpack:switch',function(){setTimeout(sesPaint,50)});
+
+/* ---------- 4. pinned drills: up to 6, in the top bar (computer) and at the top of the language sheet (phone) ---------- */
+var PINK='drillpack:shell:pins',MAXPIN=12;
+function pins(){try{var a=JSON.parse(lg(PINK)||'[]');return Array.isArray(a)?a.filter(function(x){return T(x)}):[]}catch(e){return []}}
+function setPins(a){try{localStorage.setItem(PINK,JSON.stringify(a))}catch(e){}paintPins()}
+function isPinned(b){return pins().indexOf(b)>=0}
+function togglePin(b){b=String(b).replace(/^(wf|case)-/,'');var a=pins(),i=a.indexOf(b);if(i>=0){a.splice(i,1);sesToast('Unpinned '+nameOf(b))}else{a.push(b);if(a.length>MAXPIN){var old=a.shift();sesToast('Pinned '+nameOf(b)+' · unpinned '+nameOf(old)+' ('+MAXPIN+' at most)')}else sesToast('Pinned '+nameOf(b))}setPins(a);lastHtml=null;render();if(todayOn&&!LIB)renderToday()}
+window.__dpPins=pins;window.__dpTogglePin=togglePin;
+function shortName(b){var L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0];return m?m[2]:nameOf(b)}
+function paintPins(){if(window.__dpSidePaint)window.__dpSidePaint()}
+addEventListener('drillpack:switch',function(){setTimeout(paintPins,30)});
+/* phone: pinned drills on top of the language sheet */
+var lpkBack=D.getElementById('lpkBack');
+if(lpkBack)new MutationObserver(function(){if(lpkBack.hidden)return;var g=lpkBack.querySelector('.lpk-grid');if(!g)return;var old=lpkBack.querySelector('.lpk-pins');if(old)old.remove();var a=pins();if(!a.length)return;
+  var box=D.createElement('div');box.className='lpk-pins';box.innerHTML='<h2>Pinned</h2><div class="lpk-pg">'+a.map(function(b){return '<button type="button" data-pin="'+esc(b)+'"><span class="ic" aria-hidden="true">'+iconOf(b)+'</span><span>'+esc(shortName(b))+'<small>'+esc(langOf(b)?langOf(b).label:'')+'</small></span></button>'}).join('')+'</div>';
+  g.parentNode.insertBefore(box,g.previousElementSibling&&g.previousElementSibling.tagName==='H2'?g.previousElementSibling:g);
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-pin]');if(!b)return;var t=T(b.dataset.pin);lpkBack.hidden=true;try{if(history.state&&history.state.lpk)history.back()}catch(x){}setTimeout(function(){if(t)t.click()},250)})}).observe(lpkBack,{attributes:true,attributeFilter:['hidden']});
+paintPins();
+addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='n2r'){lastHtml=null;render()}});
+/* ---------- 9. phones: swipe the bottom bar sideways to step through the open drill's sections
+   (swiping the exercise itself keeps its own meaning: next question / explanation) ---------- */
+(function(){var x0=0,y0=0,t0=0,ok=false;
+  bar.addEventListener('touchstart',function(e){ok=false;if(!PHONE.matches||e.touches.length!==1||todayOn)return;if(e.target.closest('.n2m'))return;
+    if(sc.scrollWidth>sc.clientWidth+4&&sc.contains(e.target))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();ok=true},{passive:true});
+  bar.addEventListener('touchend',function(e){if(!ok)return;ok=false;var c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;
+    if(Date.now()-t0>700||Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;var f=curFrame();if(!f)return;
+    var w=null;try{w=f.contentWindow;var inner=w.document.querySelector('#dpHost iframe:not([hidden])');if(inner&&w.document.body.classList.contains('dp-alt'))w=inner.contentWindow}catch(x){}
+    try{if(w&&w.__dpStepSection&&w.__dpStepSection(dx<0?1:-1)){closeMenu();setTimeout(function(){lastHtml=null;render()},80);if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}}}catch(x){}},{passive:true})})();
+/* ===== end upgrade ===== */
+window.__dpToday=function(){LIB=null;setToday(true)};
+tb.addEventListener('click',function(){LIB=null;setToday(true)});
+addEventListener('keydown',function(e){if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='Digit0'){e.preventDefault();LIB=null;setToday(true)}});
+addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='today'){LIB=null;setToday(true)}});
+addEventListener('storage',function(){if(todayOn)renderToday()});
+/* the app opens on Today, unless it was opened from an app shortcut (?open=…) */
+var viaShortcut=false;try{var nv=performance.getEntriesByType('navigation')[0];viaShortcut=!!(nv&&/[?&]open=/.test(nv.name))}catch(e){}
+render();if(!viaShortcut)setToday(true);
+})();
