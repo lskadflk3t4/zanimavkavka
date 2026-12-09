@@ -38,13 +38,14 @@ function applySide(){var on=sideOn();D.body.classList.toggle('v3s',on);D.body.cl
 opener.addEventListener('click',function(){ls(SK,'on');applySide();paintSide()});
 var openL={};
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
-  var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button><div class="v3sep"></div>';
+  var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button><div class="v3sep"></div>';
   var P=pinsNow();if(P.length)h+='<p class="v3h v3ph">Pinned</p>'+P.map(function(id){var nm=window.__dpNameOf?window.__dpNameOf(id):id;return '<div class="v3r"><button type="button" class="v3d v3pd" data-go="'+esc(id)+'" aria-current="'+(id===c)+'"><span class="ic" aria-hidden="true">'+icon(T(id))+'</span><span>'+esc(nm)+'</span></button>'+star(id,nm)+'</div>'}).join('')+'<div class="v3sep"></div>';
+  h+='<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&!!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button>';
   langs().forEach(function(L){
     if(!L.ms){h+='<button type="button" class="v3a" data-go="'+esc(L.id)+'" aria-current="'+(c===L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span></button>';return}
     var open=openL[L.id]!=null?openL[L.id]:L.id===cl;
     h+='<details class="v3l" data-l="'+esc(L.id)+'"'+(open?' open':'')+'><summary class="v3a" aria-current="'+(L.id===cl)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><span class="chev" aria-hidden="true">▶</span></summary><div class="v3body">';
-    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<p class="v3h">'+esc(ACT[a]||'')+'</p>'+(a===2&&hasLib(L)?'<div class="v3r"><button type="button" class="v3d v3lib" data-go="lib:'+esc(L.id)+'"><span aria-hidden="true">🎧</span> Library · all recordings</button></div>':'')+
+    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<p class="v3h">'+esc(ACT[a]||'')+'</p>'+
       list.map(function(m){return '<div class="v3r"><button type="button" class="v3d" data-go="'+esc(m[0])+'" aria-current="'+(m[0]===c)+'">'+esc(m[1])+'</button>'+star(m[0],m[1])+'</div>'}).join('')});
     h+='</div></details>'});
   return h}
@@ -61,11 +62,12 @@ applySide();paintSide();
 
 /* ---------- phone: the language sheet becomes one directory ---------- */
 function dirHTML(openId,cls){var c=cur();var h='<div class="v3dir'+(cls?' '+cls:'')+'">';
+  h+='<div class="v3dl"><button type="button" class="v3one v3libtop" data-go="lib:"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span><small>中文 · Deutsch · Русский ›</small></button></div>';
   langs().forEach(function(L){
     if(!L.ms){h+='<div class="v3dl"><button type="button" class="v3one" data-go="'+esc(L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>open ›</small></button></div>';return}
     var n=L.ms.length;
     h+='<details class="v3dl"'+(L.id===openId?' open':'')+'><summary><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>'+n+' drills</small></summary><div class="v3dr">';
-    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<b>'+esc(ACT[a]||'')+'</b><div class="v3rows">'+(a===2&&hasLib(L)?'<div class="v3r"><button type="button" class="v3c v3lib" data-go="lib:'+esc(L.id)+'"><span aria-hidden="true">🎧</span> Library · all recordings</button></div>':'')+
+    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<b>'+esc(ACT[a]||'')+'</b><div class="v3rows">'+
       list.map(function(m){return '<div class="v3r"><button type="button" class="v3c" data-go="'+esc(m[0])+'" aria-current="'+(m[0]===c)+'">'+esc(m[1])+'</button>'+star(m[0],m[1])+'</div>'}).join('')+'</div>'});
     h+='</div></details>'});
   return h+'</div>'}

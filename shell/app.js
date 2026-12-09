@@ -989,7 +989,7 @@ function startedItem(fid,id){var W=jget(WK,null);if(W&&W.f===fid&&W.r&&(W.r.h===
   if(fid==='dehoer'){var S=jget('drillpack:dehoer:dh-state',{});return !!(S.ans&&S.ans[id]&&Object.keys(S.ans[id]).length)||S.last===id}
   var P=jget('drillpack:'+fid+':dp-parts',{});return !!(P&&P[id])}
 function itemGo(it){if(it.f==='rul')goTo('rul',{h:'#l/'+it.id});else if(it.f==='dehoer')goTo('dehoer',{dh:it.id,ex:it.g});else goTo(it.f,{h:'#p'+it.id})}
-function renderToday(){if(MLV){if(!MLV.rv)mlRender();return}if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
+function renderToday(){if(!LIB&&window.__dpLibOn){window.__dpLibOn=0;setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}if(MLV){if(!MLV.rv)mlRender();return}if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
   var due=data.filter(function(x){return x.o.d>0}).sort(function(a,b){return b.o.d-a.o.d}),
       mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td td7">';
@@ -1084,68 +1084,84 @@ pg.addEventListener('click',function(e){var l=e.target.closest('[data-mfl]'),a=e
   pg.addEventListener('contextmenu',function(e){if(e.target.closest('.td6-pin')&&(hold||drag))e.preventDefault()})})();
 function movePin(id,d){var a=pins(),i=a.indexOf(id),j=i+d;if(i<0||j<0||j>=a.length)return;a.splice(j,0,a.splice(i,1)[0]);setPins(a);if(todayOn)renderToday();pickPaint()}
 
-/* ---------- Listen library: every recording of a language, one list, one set of filters ---------- */
+/* ---------- Listening library (Dec 2026 v2): category tabs + your pinned recordings; a tab opens its recordings in a drawer ---------- */
 var LIB=null,LIBX=null,LIBSRC={zhl:1,zhl2:1,zhmy:1,zhpod:1,zhfog:1,zhalien:1,dehoer:1,rul:1};
 window.__dpLibSrc=LIBSRC;
 function libLoad(cb){if(LIBX){cb();return}fetch('listen-index.json').then(function(r){return r.json()}).then(function(d){LIBX=(d.items||[]).filter(function(x){return T(x.f)});cb()}).catch(function(){LIBX=[];cb()})}
 function fmtD(s){s=Math.round(s||0);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0')}
 function fmtH(s){var h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+' h '+m+' min':m+' min'}
-var LIBLEN=[['','Any length'],['s','Under 5 min',0,300],['m','5–15 min',300,900],['l','15–30 min',900,1800],['x','Over 30 min',1800,1e9]];
-var LIBST=[['','All'],['0','New'],['1','Started'],['2','Done']];
 function libState(){var mk=jget('drillpack:shell:libdone',{})||{},PS={};
   return function(it){var k=it.f+'|'+it.p;if(mk[k])return {s:2,t:mk[k]};
     if(it.f==='rul'){var p=parseFloat(lg('drillpack:rul:ruLearn.pos.'+it.p));if(!(p>3))return {s:0};return {s:it.d&&p>=it.d*0.85?2:1,t:0,pos:p}}
     if(!PS[it.f])PS[it.f]=jget('drillpack:'+it.f+':dp-parts',{})||{};var r=PS[it.f][it.p];return r?{s:r.s===2?2:(r.s||r.c?1:0),t:r.t||0}:{s:0}}}
+/* the category tabs: level for 播客, the coursebooks and audiobooks by name, the exam or series for Hören, audio / video for Аудирование */
+var CATORD=['HSK 3','HSK 4','HSK 5+','Native · intermediate','Native · hard','听力 1 · coursebook','听力 2 · coursebook','Audiobooks','Your story'];
+var CATNOTE={'HSK 3':'播客 · short recordings, slow','HSK 4':'播客 · dramas, announcements, talks','HSK 5+':'播客 · longer and more formal','Native · intermediate':'播客 · real podcasts, natural speed','Native · hard':'播客 · fast, news, interviews',
+  '听力 1 · coursebook':'136 parts in 14 lessons','听力 2 · coursebook':'174 parts in 12 lessons','Audiobooks':'神秘的电话 · 外星人在上海','Your story':'雾中的第十三封信 · read by you'};
+function libCat(it){if(it.f==='zhpod')return it.lv||'播客';if(it.f==='zhl')return '听力 1 · coursebook';if(it.f==='zhl2')return '听力 2 · coursebook';if(it.f==='zhmy'||it.f==='zhalien')return 'Audiobooks';if(it.f==='zhfog')return 'Your story';
+  if(it.f==='dehoer')return it.lv||'Hören';if(it.f==='rul')return it.g==='Video'?'Videos':'Audio lessons';return nameOf(it.f)}
+function libSub(it){if(it.f==='zhl'||it.f==='zhl2'||it.f==='dehoer')return it.g||'';if(it.f==='zhmy'||it.f==='zhalien')return nameOf(it.f);return ''}
 function libGroups(){var out=[],by={};LIBX.forEach(function(it){var L=langOf(it.f);if(!L)return;if(!by[L.id]){by[L.id]={id:L.id,label:L.label,btn:L.btn,items:[]};out.push(by[L.id])}by[L.id].items.push(it)});return {list:out,by:by}}
-function libOpenLang(lang){LIB=LIB&&LIB.lang===lang?LIB:{lang:lang,src:'',lv:'',len:'',st:'',q:''};var x=jget('drillpack:shell:libf',null);if(x&&x.lang===lang&&!LIB._set){LIB=x}LIB._set=1;setToday(true)}
+var LPK='drillpack:shell:libpins';
+function libPins(){var a=jget(LPK,[]);return Array.isArray(a)?a:[]}
+function libPinToggle(k){var a=libPins(),i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.unshift(k);jset(LPK,a);return i<0}
+function libOpenLang(lang){var last=jget('drillpack:shell:liblang',null);LIB={lang:lang||last||'g-zh',cat:null,q:'',st:''};MLV=null;setToday(true)}
 window.__dpLib=libOpenLang;
-function libSave(){var c={};for(var k in LIB)if(k!=='_set')c[k]=LIB[k];jset('drillpack:shell:libf',c)}
-function libRender(){
+function flagOf(L){return L&&L.btn&&L.btn.querySelector('.ic')?L.btn.querySelector('.ic').innerHTML:''}
+function libRender(){if(!window.__dpLibOn){window.__dpLibOn=1;setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}
   if(!LIBX){pg.innerHTML='<div class="td lib"><p class="td-date">Listening library</p><h1>Loading…</h1></div>';libLoad(function(){if(LIB&&todayOn)renderToday()});return}
   var G=libGroups();if(!G.list.length){pg.innerHTML='<div class="td lib"><h1>Listen</h1><p>No recordings found.</p></div>';return}
-  if(!G.by[LIB.lang])LIB.lang=G.list[0].id;
-  var g=G.by[LIB.lang],st=libState();g.items.forEach(function(it){var o=st(it);it._s=o.s;it._t=o.t||0});
-  var srcs=[],si={};g.items.forEach(function(it){if(!(it.f in si)){si[it.f]=1;srcs.push(it.f)}});
-  var lvls=[],lvi={};g.items.forEach(function(it){if(it.lv&&(!LIB.src||it.f===LIB.src)&&!(it.lv in lvi)){lvi[it.lv]=1;lvls.push(it.lv)}});if(LIB.lv&&!lvi[LIB.lv])LIB.lv='';
-  var tot=g.items.reduce(function(a,it){return a+it.d},0),done=g.items.filter(function(it){return it._s===2}).length;
-  var h='<div class="td lib"><div class="td-top"><div><p class="td-date">Listening library</p><h1>Listen</h1><p class="td-line">'+g.items.length+' recordings · '+fmtH(tot)+' · '+done+' done</p></div></div>';
-  if(G.list.length>1)h+='<div class="lib-langs" role="tablist" aria-label="Language">'+G.list.map(function(x){return '<button type="button" role="tab" data-lib-lang="'+esc(x.id)+'" aria-selected="'+(x.id===g.id)+'"><span class="ic" aria-hidden="true">'+(x.btn&&x.btn.querySelector('.ic')?x.btn.querySelector('.ic').innerHTML:'')+'</span>'+esc(x.label)+'<small>'+x.items.length+'</small></button>'}).join('')+'</div>';
-  var last=g.items.filter(function(it){return it._s===1&&it._t}).sort(function(a,b){return b._t-a._t})[0];
-  if(last)h+='<button type="button" class="td-cont2 lib-cont" data-lp="'+esc(last.f+'|'+last.p)+'"><span class="ic" aria-hidden="true">'+iconOf(last.f)+'</span><span class="tx"><small>Continue listening · '+esc(rel(last._t))+'</small><b>'+esc(last.t)+'</b><span class="wh">'+esc(shortName(last.f))+(last.e?' · '+esc(last.e):'')+'</span></span><span class="go" aria-hidden="true">▶</span></button>';
-  h+='<div class="lib-f">'+
-    '<label><span>Source</span><select data-lf="src"><option value="">All sources</option>'+srcs.map(function(f){return '<option value="'+esc(f)+'"'+(LIB.src===f?' selected':'')+'>'+esc(nameOf(f))+'</option>'}).join('')+'</select></label>'+
-    (lvls.length>1?'<label><span>Level / set</span><select data-lf="lv"><option value="">All</option>'+lvls.map(function(v){return '<option'+(LIB.lv===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'</select></label>':'')+
-    '<label><span>Length</span><select data-lf="len">'+LIBLEN.map(function(x){return '<option value="'+x[0]+'"'+(LIB.len===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>'+
-    '<div class="lib-st" role="group" aria-label="Status">'+LIBST.map(function(x){return '<button type="button" data-lst="'+x[0]+'" aria-pressed="'+(LIB.st===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
-    '<input type="search" class="lib-q" data-lf="q" placeholder="Find a title…" aria-label="Find a title" value="'+esc(LIB.q||'')+'"></div>';
-  h+='<div class="lib-out"></div></div>';
-  pg.innerHTML=h;pg._libg=g;libList()}
-function libList(){var g=pg._libg,out=pg.querySelector('.lib-out');if(!g||!out)return;var q=(LIB.q||'').toLowerCase().trim(),len=LIBLEN.filter(function(x){return x[0]===LIB.len})[0];
-  var it=g.items.filter(function(x){if(LIB.src&&x.f!==LIB.src)return false;if(LIB.lv&&x.lv!==LIB.lv)return false;if(len&&len[0]&&(x.d<len[2]||x.d>=len[3]))return false;if(LIB.st!==''&&String(x._s)!==LIB.st)return false;
-    if(q&&(x.t+' '+x.e+' '+x.g+' '+x.p).toLowerCase().indexOf(q)<0)return false;return true});
-  var tot=it.reduce(function(a,x){return a+x.d},0);
-  var h=it.length===g.items.length?'':'<p class="lib-n">'+it.length+' of '+g.items.length+' · '+fmtH(tot)+'</p>';
-  if(!it.length){out.innerHTML=h+'<p class="lib-none">Nothing matches these filters.</p>';return}
-  var cur='';var groups=[];it.forEach(function(x){var k=x.f+'|'+(LIB.src?x.g:'');if(k!==cur){cur=k;groups.push({f:x.f,g:LIB.src?x.g:'',l:[]})}groups[groups.length-1].l.push(x)});
-  h+=groups.map(function(gr){return '<h2 class="sec">'+esc(LIB.src?(gr.g||nameOf(gr.f)):nameOf(gr.f))+' <small>'+gr.l.length+'</small></h2><ul class="lib-list">'+gr.l.map(function(x){var S=['○','◐','✓'][x._s]||'○';
-    return '<li class="s'+x._s+'"><button type="button" class="lib-row" data-lp="'+esc(x.f+'|'+x.p)+'"><span class="st" aria-label="'+['New','Started','Done'][x._s]+'">'+S+'</span><span class="nm"><b>'+esc(x.t||x.e)+'</b>'+(x.e&&x.t?'<small>'+esc(x.e)+'</small>':'')+
-      '<small class="mt">'+esc(x.p)+(LIB.src?'':(x.g?' · '+esc(x.g):''))+(x.lv&&x.lv!==x.g&&!LIB.lv?' · '+esc(x.lv):'')+'</small></span><span class="dur">'+fmtD(x.d)+'</span></button>'+
-      '<button type="button" class="lib-mk" data-lmk="'+esc(x.f+'|'+x.p)+'" aria-pressed="'+(x._s===2)+'" title="'+(x._s===2?'Mark as not done':'Mark as done')+'" aria-label="'+(x._s===2?'Mark as not done':'Mark as done')+'">✓</button></li>'}).join('')+'</ul>'}).join('');
-  out.innerHTML=h}
+  if(!G.by[LIB.lang])LIB.lang=G.list[0].id;jset('drillpack:shell:liblang',LIB.lang);
+  var g=G.by[LIB.lang],st=libState();g.items.forEach(function(it){var o=st(it);it._s=o.s;it._t=o.t||0;it._c=libCat(it)});
+  var cats=[],ci={};g.items.forEach(function(it){if(!(it._c in ci)){ci[it._c]={n:it._c,items:[]};cats.push(ci[it._c])}ci[it._c].items.push(it)});
+  cats.sort(function(a,b){var A=CATORD.indexOf(a.n),B=CATORD.indexOf(b.n);return (A<0?99:A)-(B<0?99:B)});
+  var h='<div class="td lib lib2"><div class="td-top"><div><p class="td-date">Listening library</p><h1>Listen</h1></div></div>';
+  if(G.list.length>1)h+='<div class="lib-langs" role="tablist" aria-label="Language">'+G.list.map(function(x){return '<button type="button" role="tab" data-lib-lang="'+esc(x.id)+'" aria-selected="'+(x.id===g.id)+'"><span class="ic" aria-hidden="true">'+flagOf(x)+'</span>'+esc(x.label)+'</button>'}).join('')+'</div>';
+  /* 1. the category tabs */
+  h+='<h2 class="sec">Categories</h2><div class="lib-cats">'+cats.map(function(c){var done=c.items.filter(function(it){return it._s===2}).length,tot=c.items.reduce(function(a,it){return a+it.d},0),pc=Math.round(done*100/c.items.length);
+    return '<button type="button" class="lib-cat" data-cat="'+esc(c.n)+'"><b>'+esc(c.n)+'</b><small>'+(CATNOTE[c.n]?esc(CATNOTE[c.n])+' · ':'')+c.items.length+' · '+fmtH(tot)+'</small><span class="lib-pc" aria-label="'+done+' of '+c.items.length+' done"><i style="width:'+pc+'%"></i></span><span class="lib-cn">'+(done?done+' / '+c.items.length+' done':'not started')+'</span></button>'}).join('')+'</div>';
+  /* 2. your pinned recordings */
+  var P=libPins(),byK={};LIBX.forEach(function(it){byK[it.f+'|'+it.p]=it});var mine=P.map(function(k){return byK[k]}).filter(function(it){return it&&langOf(it.f)&&langOf(it.f).id===g.id});
+  h+='<h2 class="sec">Pinned recordings</h2>';
+  h+=mine.length?'<ul class="lib-list lib-pinned">'+mine.map(function(it){if(it._c==null){var o=st(it);it._s=o.s;it._c=libCat(it)}return libRow(it,true)}).join('')+'</ul>':
+    '<p class="lib-empty">Open a category and tap ☆ next to a recording to keep it here.</p>';
+  h+='</div>';pg.innerHTML=h;pg._libcats=ci;if(LIB.cat&&ci[LIB.cat]&&(!ldr||ldr.hidden))libDrawer(LIB.cat)}
+function libRow(it,showCat){var pinned=libPins().indexOf(it.f+'|'+it.p)>=0,S=['○','◐','✓'][it._s]||'○';
+  return '<li class="s'+it._s+'"><button type="button" class="lib-row" data-lp="'+esc(it.f+'|'+it.p)+'"><span class="st" aria-label="'+['New','Started','Done'][it._s]+'">'+S+'</span><span class="nm"><b>'+esc(it.t||it.e)+'</b>'+(it.e&&it.t?'<small>'+esc(it.e)+'</small>':'')+
+    '<small class="mt">'+esc(it.p)+(showCat?' · '+esc(it._c):'')+'</small></span><span class="dur">'+fmtD(it.d)+'</span></button>'+
+    '<button type="button" class="lib-pin" data-lpin="'+esc(it.f+'|'+it.p)+'" aria-pressed="'+pinned+'" title="'+(pinned?'Unpin':'Pin')+'" aria-label="'+(pinned?'Unpin ':'Pin ')+esc(it.t||it.e)+'">'+(pinned?'★':'☆')+'</button></li>'}
+/* the drawer: one category's recordings */
+var ldr=null;
+function libDrawer(cat){var c=pg._libcats&&pg._libcats[cat];if(!c)return;LIB.cat=cat;
+  if(!ldr){ldr=D.createElement('div');ldr.className='ldr-back';ldr.hidden=true;D.body.appendChild(ldr);
+    ldr.addEventListener('click',function(e){if(e.target===ldr||e.target.closest('[data-ldx]')){libDrawerClose();return}
+      var s=e.target.closest('[data-lst]');if(s){LIB.st=s.dataset.lst;libDrawerList();ldr.querySelectorAll('[data-lst]').forEach(function(b){b.setAttribute('aria-pressed',String(b===s))});return}
+      var pn=e.target.closest('[data-lpin]');if(pn){var on=libPinToggle(pn.dataset.lpin);pn.setAttribute('aria-pressed',String(on));pn.textContent=on?'★':'☆';pn.title=on?'Unpin':'Pin';sesToast(on?'Pinned':'Unpinned');ldr._dirty=1;return}
+      var r=e.target.closest('[data-lp]');if(r){var a=r.dataset.lp.split('|');libDrawerClose(true);libOpen(a[0],a.slice(1).join('|'))}});
+    ldr.addEventListener('input',function(e){if(e.target.closest('.ldr-q')){LIB.q=e.target.value;libDrawerList()}});
+    ldr.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();libDrawerClose()}})}
+  var done=c.items.filter(function(it){return it._s===2}).length;LIB.q='';
+  ldr.innerHTML='<div class="ldr" role="dialog" aria-modal="true" aria-label="'+esc(cat)+'"><div class="ldr-grip" aria-hidden="true"></div><div class="ldr-top"><div><h2>'+esc(cat)+'</h2><small>'+c.items.length+' recordings · '+fmtH(c.items.reduce(function(a,it){return a+it.d},0))+' · '+done+' done</small></div><button type="button" class="ldr-x" data-ldx="1" aria-label="Close">✕</button></div>'+
+    '<div class="ldr-f">'+(c.items.length>12?'<input type="search" class="ldr-q lib-q" placeholder="Find a title…" aria-label="Find a title">':'')+'<div class="lib-st" role="group" aria-label="Status">'+[['','All'],['0','New'],['1','Started'],['2','Done']].map(function(x){return '<button type="button" data-lst="'+x[0]+'" aria-pressed="'+((LIB.st||'')===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div><div class="ldr-list"></div></div>';
+  ldr._c=c;ldr.hidden=false;D.body.classList.add('ldr-on');libDrawerList();ldr.querySelector('.ldr-list').scrollTop=0;
+  setTimeout(function(){try{ldr.querySelector('.ldr-x').focus({preventScroll:true})}catch(e){}},30)}
+function libDrawerList(){var c=ldr._c,q=(LIB.q||'').toLowerCase().trim(),out=ldr.querySelector('.ldr-list');
+  var it=c.items.filter(function(x){if(LIB.st&&String(x._s)!==LIB.st)return false;if(q&&(x.t+' '+x.e+' '+x.g+' '+x.p).toLowerCase().indexOf(q)<0)return false;return true});
+  if(!it.length){out.innerHTML='<p class="lib-none">Nothing matches.</p>';return}
+  var G=[],gi={};it.forEach(function(x){var s=libSub(x);if(!(s in gi)){gi[s]=G.length;G.push({s:s,l:[]})}G[gi[s]].l.push(x)});
+  out.innerHTML=G.map(function(g){return (g.s?'<h3>'+esc(g.s)+' <small>'+g.l.length+'</small></h3>':'')+'<ul class="lib-list">'+g.l.map(function(x){return libRow(x,false)}).join('')+'</ul>'}).join('')}
+function libDrawerClose(keep){if(!ldr||ldr.hidden)return;ldr.hidden=true;D.body.classList.remove('ldr-on');if(!keep){LIB.cat=null;if(ldr._dirty&&todayOn&&LIB)renderToday()}ldr._dirty=0}
 function libOpen(f,p){var b=baseOf(f);openFid(f,false);
   if(f==='rul')whenReady(b,function(w){return w.document.getElementById('lessonList')},function(w){w.location.hash='#l/'+encodeURIComponent(p)});
   else whenReady(b,function(w){var s=w.document.getElementById('psel');return s&&s.options.length>1},function(w){var s=w.document.getElementById('psel');
     if(w.document.getElementById('allparts')||/^#p/.test(w.location.hash||'')){w.location.hash='#p'+p;return}
     s.value=p;s.dispatchEvent(new Event('change',{bubbles:true}))})}
+addEventListener('drillpack:switch',function(){if(ldr&&!ldr.hidden)libDrawerClose(true)});
 pg.addEventListener('click',function(e){if(!LIB)return;
-  var lg_=e.target.closest('[data-lib-lang]');if(lg_){LIB={lang:lg_.dataset.libLang,src:'',lv:'',len:LIB.len,st:LIB.st,q:'',_set:1};libSave();renderToday();return}
-  var s=e.target.closest('[data-lst]');if(s){LIB.st=s.dataset.lst;libSave();pg.querySelectorAll('[data-lst]').forEach(function(b){b.setAttribute('aria-pressed',String(b===s))});libList();return}
-  var mk=e.target.closest('[data-lmk]');if(mk){var M=jget('drillpack:shell:libdone',{})||{},k=mk.dataset.lmk,on=mk.getAttribute('aria-pressed')==='true';
-    if(on){delete M[k];var pr=k.split('|');try{var P=jget('drillpack:'+pr[0]+':dp-parts',{})||{};if(P[pr[1]]&&P[pr[1]].s===2){P[pr[1]].s=1;localStorage.setItem('drillpack:'+pr[0]+':dp-parts',JSON.stringify(P))}}catch(x){}}else M[k]=Date.now();
-    jset('drillpack:shell:libdone',M);var g=pg._libg,st=libState();g.items.forEach(function(it){var o=st(it);it._s=o.s;it._t=o.t||0});libList();return}
+  var lg_=e.target.closest('[data-lib-lang]');if(lg_){LIB={lang:lg_.dataset.libLang,cat:null,q:'',st:''};renderToday();return}
+  var c=e.target.closest('[data-cat]');if(c){libDrawer(c.dataset.cat);return}
+  var pn=e.target.closest('[data-lpin]');if(pn){libPinToggle(pn.dataset.lpin);renderToday();return}
   var r=e.target.closest('[data-lp]');if(r){var a=r.dataset.lp.split('|');libOpen(a[0],a.slice(1).join('|'))}});
-pg.addEventListener('change',function(e){if(!LIB)return;var s=e.target.closest('select[data-lf]');if(!s)return;LIB[s.dataset.lf]=s.value;if(s.dataset.lf==='src')LIB.lv='';libSave();renderToday()});
-pg.addEventListener('input',function(e){if(!LIB)return;var q=e.target.closest('input[data-lf="q"]');if(!q)return;LIB.q=q.value;libSave();libList()});
 function whenReady(id,test,fn){var n=0;(function poll(){var f=frameOf(id),w=null,ok=false;try{w=f&&f.contentWindow;ok=!!(w&&w.document.readyState==='complete'&&test(w))}catch(e){}
   if(ok){setTimeout(function(){fn(w)},80);return}if(++n<120)setTimeout(poll,100)})()}
 function openFid(fid,redo){var b=baseOf(fid),k=fid!==b?String(fid).split('-')[0]:null,t=T(b);if(!t)return;t.click();
@@ -1570,13 +1586,14 @@ function applySide(){var on=sideOn();D.body.classList.toggle('v3s',on);D.body.cl
 opener.addEventListener('click',function(){ls(SK,'on');applySide();paintSide()});
 var openL={};
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
-  var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button><div class="v3sep"></div>';
+  var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button><div class="v3sep"></div>';
   var P=pinsNow();if(P.length)h+='<p class="v3h v3ph">Pinned</p>'+P.map(function(id){var nm=window.__dpNameOf?window.__dpNameOf(id):id;return '<div class="v3r"><button type="button" class="v3d v3pd" data-go="'+esc(id)+'" aria-current="'+(id===c)+'"><span class="ic" aria-hidden="true">'+icon(T(id))+'</span><span>'+esc(nm)+'</span></button>'+star(id,nm)+'</div>'}).join('')+'<div class="v3sep"></div>';
+  h+='<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&!!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button>';
   langs().forEach(function(L){
     if(!L.ms){h+='<button type="button" class="v3a" data-go="'+esc(L.id)+'" aria-current="'+(c===L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span></button>';return}
     var open=openL[L.id]!=null?openL[L.id]:L.id===cl;
     h+='<details class="v3l" data-l="'+esc(L.id)+'"'+(open?' open':'')+'><summary class="v3a" aria-current="'+(L.id===cl)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><span class="chev" aria-hidden="true">▶</span></summary><div class="v3body">';
-    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<p class="v3h">'+esc(ACT[a]||'')+'</p>'+(a===2&&hasLib(L)?'<div class="v3r"><button type="button" class="v3d v3lib" data-go="lib:'+esc(L.id)+'"><span aria-hidden="true">🎧</span> Library · all recordings</button></div>':'')+
+    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<p class="v3h">'+esc(ACT[a]||'')+'</p>'+
       list.map(function(m){return '<div class="v3r"><button type="button" class="v3d" data-go="'+esc(m[0])+'" aria-current="'+(m[0]===c)+'">'+esc(m[1])+'</button>'+star(m[0],m[1])+'</div>'}).join('')});
     h+='</div></details>'});
   return h}
@@ -1593,11 +1610,12 @@ applySide();paintSide();
 
 /* ---------- phone: the language sheet becomes one directory ---------- */
 function dirHTML(openId,cls){var c=cur();var h='<div class="v3dir'+(cls?' '+cls:'')+'">';
+  h+='<div class="v3dl"><button type="button" class="v3one v3libtop" data-go="lib:"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span><small>中文 · Deutsch · Русский ›</small></button></div>';
   langs().forEach(function(L){
     if(!L.ms){h+='<div class="v3dl"><button type="button" class="v3one" data-go="'+esc(L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>open ›</small></button></div>';return}
     var n=L.ms.length;
     h+='<details class="v3dl"'+(L.id===openId?' open':'')+'><summary><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>'+n+' drills</small></summary><div class="v3dr">';
-    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<b>'+esc(ACT[a]||'')+'</b><div class="v3rows">'+(a===2&&hasLib(L)?'<div class="v3r"><button type="button" class="v3c v3lib" data-go="lib:'+esc(L.id)+'"><span aria-hidden="true">🎧</span> Library · all recordings</button></div>':'')+
+    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<b>'+esc(ACT[a]||'')+'</b><div class="v3rows">'+
       list.map(function(m){return '<div class="v3r"><button type="button" class="v3c" data-go="'+esc(m[0])+'" aria-current="'+(m[0]===c)+'">'+esc(m[1])+'</button>'+star(m[0],m[1])+'</div>'}).join('')+'</div>'});
     h+='</div></details>'});
   return h+'</div>'}
