@@ -2155,7 +2155,7 @@ function check(){
   if(!cur||cur.checked)return;
   const it=cur.item;let allOk=true;cur.res=[];
   cur.prompts.forEach((p,i)=>{
-    const r=p.parts.map((pt,j)=>checkPart(pt,i,j));const ok=r.every(x=>x[0]);const val=r.map(x=>x[1]).filter(Boolean).join(' · ');
+    const r=p.parts.map((pt,j)=>checkPart(pt,i,j));const ok=r.every(x=>x[0]);const val=r.map(x=>x[1]).filter(Boolean).join(' · ');p._y=val;
     cur.res[i]=ok;score.all++;
     if(ok)score.ok++;else{allOk=false;log.unshift({w:p.w||it.word,label:p.t+(p.s&&!p.w?' · '+p.s:''),you:val,right:String(p.a).split('/').join(' / ')});}
     const fx=document.getElementById('fix-'+i);if(fx&&!ok){fx.hidden=false;fx.textContent='→ '+String(p.a).split('/').join(' / ');}
@@ -2830,6 +2830,7 @@ function pgSnap(it,p,m){
   return {m,w:p.w||it.word,sent:!!(p.sent||(it.multi&&(m==='pron'||m==='lass'))),t:p.t,s,a:p.a,parts:JSON.parse(JSON.stringify(p.parts)),
     tags:(p.tags||it.tags||[]).slice(0,3),gloss:it.multi?(p.gloss||''):(it.gloss||''),why:why||'',de:!!(it.isVerb||(m==='gov'&&p.parts.length>1))};
 }
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
 function pgMark(k,ok,snap){
   const tn=pgTn();let r=PG.items[k];
   if(!ok){if(!r)r=PG.items[k]={d:snap,n:0,b:0,due:0,ok:0};r.d=snap;r.n=(r.n||0)+1;r.b=0;r.due=tn+1;r.ok=0;r.last=tn;return;}
@@ -2858,6 +2859,7 @@ check=function(){
     const snap=inRv?p._d:pgSnap(it,p,m);
     const k=inRv?p._k:`${m}|${snap.w}|${p.t}|${p.s||''}|${String(p.a)}`;
     pgMark(k,ok,snap);
+    try{const lg=dpLog();if(lg){if(ok)lg.right({f:'de',k});else lg.wrong({f:'de',k,q:(snap.w?snap.w+' → ':'')+(snap.t||'')+(snap.s?' · '+snap.s:''),a:String(snap.a).split('/')[0],acc:String(snap.a).split('/'),y:p._y||'',ty:m,tl:snap.t||m,src:m,ex:[snap.gloss,snap.why].filter(Boolean).join(' · ')})}}catch(e){}
     const d=PG.days[t]=PG.days[t]||{a:0,c:0};d.a++;if(ok)d.c++;
     const ms=PG.modes[inRv?'miss':m]=PG.modes[inRv?'miss':m]||{a:0,c:0};ms.a++;if(ok)ms.c++;
     PG.run=ok?(PG.run||0)+1:0;PG.best=Math.max(PG.best||0,PG.run);

@@ -801,9 +801,19 @@ function renderGaps(){
     return '<div class="card0" data-i="'+i+'"><div class="tools" style="margin:0"><span class="qn">'+(i+1)+'.</span><span class="spacer"></span>'+(canPlay?'<button class="ib" data-a="play">▶ phrase</button>':'')+'<button class="ib" data-a="tr">FR</button></div>'+
       '<div class="qru">'+sent+'</div><div class="qfr">'+esc(it.fr)+'</div>'+body+'</div>'}).join("");
 }
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function ruTypeR(gram,isP){if(isP)return 'Preposition';const s=String(gram||'').toLowerCase(),
+  C=[['nominatif','Nominative'],['génitif','Genitive'],['genitif','Genitive'],['datif','Dative'],['accusatif','Accusative'],['instrumental','Instrumental'],['prépositionnel','Prepositional'],['locatif','Prepositional'],
+     ['nom.','Nominative'],['gen.','Genitive'],['dat.','Dative'],['acc.','Accusative'],['instr.','Instrumental'],['prep.','Prepositional']].find(c=>s.includes(c[0]));
+  const pl=/plur|\bpl\b/.test(s);if(C)return C[1]+' '+(pl?'plural':'singular');
+  if(/verbe|verb/.test(s)){const t=[['passé','past'],['past','past'],['présent','present'],['present','present'],['futur','future'],['future','future'],['impératif','imperative'],['imperative','imperative'],['infinitif','infinitive'],['infinitive','infinitive'],['gérondif','gerund']].find(c=>s.includes(c[0]));return 'Verb · '+(t?t[1]:'form')}
+  return (s.split(/[,·]/)[0]||'Form').trim().replace(/^./,c=>c.toUpperCase())||'Form'}
 function gAnswer(i,val){
   const it=gItems()[i],st=gAnsStore();if(st[it.id])return;
-  st[it.id]={v:val,ok:norm(val)===norm(it.ans)};gSave(st);renderGaps();kbHide();
+  st[it.id]={v:val,ok:norm(val)===norm(it.ans)};gSave(st);
+  try{const lg=dpLog();if(lg&&gSrc==='lesson'){const k=L.id+':g:'+it.id;if(st[it.id].ok)lg.right({f:'rul',k});else lg.wrong({f:'rul',k,pre:it.ru.slice(0,it.a),post:it.ru.slice(it.b),a:it.ans,y:val,ty:'form',tl:ruTypeR(it.gram),
+    src:(L.n?L.n+' · ':'')+L.title,ex:it.lemma+' — '+it.gloss+' · '+it.gram,sub:it.fr,au:{u:'audio-ru/'+L.id+'.mp3',s:it.ss,e:it.se},
+    card:{lang:'ru',w:it.lemma,form:it.ans,gloss:it.gloss,gram:it.gram,ru:it.ru,fr:it.fr,a:it.a,b:it.b,lesson:L.id,lessonTitle:L.title,s:it.ss,e:it.se}})}}catch(e){}renderGaps();kbHide();
   const card=$('#gList .card0[data-i="'+i+'"]');if(card&&card.getBoundingClientRect().top<80)card.scrollIntoView({block:"center"});
 }
 $("#gList").addEventListener("click",e=>{

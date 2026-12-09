@@ -267,7 +267,7 @@ function startedItem(fid,id){var W=jget(WK,null);if(W&&W.f===fid&&W.r&&(W.r.h===
   if(fid==='dehoer'){var S=jget('drillpack:dehoer:dh-state',{});return !!(S.ans&&S.ans[id]&&Object.keys(S.ans[id]).length)||S.last===id}
   var P=jget('drillpack:'+fid+':dp-parts',{});return !!(P&&P[id])}
 function itemGo(it){if(it.f==='rul')goTo('rul',{h:'#l/'+it.id});else if(it.f==='dehoer')goTo('dehoer',{dh:it.id,ex:it.g});else goTo(it.f,{h:'#p'+it.id})}
-function renderToday(){if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
+function renderToday(){if(MLV){if(!MLV.rv)mlRender();return}if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
   var due=data.filter(function(x){return x.o.d>0}).sort(function(a,b){return b.o.d-a.o.d}),
       mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td td7">';
@@ -279,8 +279,8 @@ function renderToday(){if(LIB){libRender();return}var F=allFids(),data=F.map(fun
   pg.innerHTML=h;scanNote();if(!scanning)setTimeout(scanNext,500)}
 function revHTML(mis0,due){var mis=mis0.filter(function(x){return misPass(x.f)}),sum=function(a,k){return a.reduce(function(s,x){return s+x.o[k]},0)},
     totM0=sum(mis0,'m'),totM=sum(mis,'m'),totD=sum(due,'d'),filt=!!(MISF.l||(MISF.a!==''&&MISF.a!=null));
-  var h='<section class="td7-rev"><h2 class="sec">To review</h2>';
-  if(!totM0&&!totD)return h+'<div class="td-rev td6-ok"><p>Nothing waiting — no mistakes and nothing due ✓</p></div></section>';
+  var h='<section class="td7-rev"><h2 class="sec">To review</h2>'+mlTodayHTML(),mlNow=mlStats(mlLoad()).now;
+  if(!totM0&&!totD)return h+(mlNow?'':'<div class="td-rev td6-ok"><p>Nothing waiting — no mistakes and nothing due ✓</p></div>')+'</section>';
   var list=function(arr,fn){var top=arr.slice(0,4),rest=arr.slice(4);return '<ul class="td-list">'+top.map(fn).join('')+'</ul>'+(rest.length?'<details class="rv-by"><summary>'+plural(rest.length,'more drill')+'</summary><ul class="td-list">'+rest.map(fn).join('')+'</ul></details>':'')};
   if(totM0)h+='<div class="td-rev td6-mis"><div class="rv-top"><div class="tx"><h2>Mistakes</h2><p>'+plural(totM,'mistake')+' in '+plural(mis.length,'drill')+(filt?' · filtered':'')+'</p></div>'+
     '<button type="button" class="td6-link" data-mfo="1" aria-expanded="'+!!(MISF.open||filt)+'">Filter</button><button type="button" class="td-btn" data-ses="redo"'+(totM?'':' disabled')+'>Redo ▸</button></div>'+
@@ -545,10 +545,151 @@ addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='n2r'){lastHtml
     var w=null;try{w=f.contentWindow;var inner=w.document.querySelector('#dpHost iframe:not([hidden])');if(inner&&w.document.body.classList.contains('dp-alt'))w=inner.contentWindow}catch(x){}
     try{if(w&&w.__dpStepSection&&w.__dpStepSection(dx<0?1:-1)){closeMenu();setTimeout(function(){lastHtml=null;render()},80);if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}}}catch(x){}},{passive:true})})();
 /* ===== end upgrade ===== */
-window.__dpToday=function(){LIB=null;setToday(true)};
-tb.addEventListener('click',function(){LIB=null;setToday(true)});
-addEventListener('keydown',function(e){if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='Digit0'){e.preventDefault();LIB=null;setToday(true)}});
-addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='today'){LIB=null;setToday(true)}});
+/* ===== Mistakes log (Dec 2026): one record per mistake from every connected drill =====
+   A drill reports  __dpLog.wrong({f,k, pre,post,stem,tail | q, a, y, acc,loose,opts, ty,tl, src, ex, au, card})  and  __dpLog.right({f,k}).
+   A mistake "graduates" only after it is right three times, spaced: now → 1 day later → 4 days later. A wrong answer starts it over. */
+var MLK='drillpack:shell:mlog',MLE='drillpack:shell:mlog-ev',MLV=null;
+function mlLoad(){return jget(MLK,{})||{}}
+function mlSave(o){jset(MLK,o)}
+function dayN(t){var d=new Date(t);return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function mlEv(f,tl,ok,t){var e=jget(MLE,[])||[];e.push([t||Date.now(),f,tl||'',ok?1:0]);if(e.length>6000)e=e.slice(-6000);jset(MLE,e)}
+var MLF=['q','pre','post','stem','tail','a','acc','loose','opts','ty','tl','src','ex','au','card','sub'];
+function mlCap(o){var ks=Object.keys(o);if(ks.length<=3000)return;ks.sort(function(a,b){var A=o[a],B=o[b];return (A.gone?0:1)-(B.gone?0:1)||(A.t||0)-(B.t||0)});ks.slice(0,ks.length-3000).forEach(function(k){delete o[k]})}
+function mlStep(x,ok){var td=dayN(Date.now());x.h=x.h||[];x.h.push([Date.now(),ok?1:0]);if(x.h.length>14)x.h=x.h.slice(-14);
+  if(!ok){x.st=0;x.due=td;x.n=(x.n||0)+1;x.t=Date.now();delete x.gone;return}
+  x.ok=(x.ok||0)+1;if(td<(x.due||0))return;               /* right again before it is due: counted, no step */
+  x.st=(x.st||0)+1;if(x.st>=3){x.gone=Date.now();return}x.due=td+(x.st===1?1:4)}
+var mlT=0;function mlChanged(){clearTimeout(mlT);mlT=setTimeout(function(){if(todayOn&&!LIB)renderToday();if(window.__dpSidePaint)window.__dpSidePaint()},400)}
+window.__dpLog={
+  wrong:function(r){try{if(!r||!r.f||r.k==null)return;var o=mlLoad(),id=r.f+'|'+r.k,x=o[id]||{f:r.f,k:String(r.k),n:0,ok:0,t0:Date.now(),h:[]};
+    MLF.forEach(function(k){if(r[k]!=null)x[k]=r[k]});if(r.y!=null)x.y=String(r.y);x.n++;x.t=Date.now();x.st=0;x.due=dayN(x.t);delete x.gone;
+    x.h.push([x.t,0,r.y!=null?String(r.y).slice(0,60):null]);if(x.h.length>14)x.h=x.h.slice(-14);
+    o[id]=x;mlCap(o);mlSave(o);mlEv(r.f,x.tl,0,x.t);mlChanged()}catch(e){}},
+  right:function(r){try{if(!r||!r.f||r.k==null)return;var o=mlLoad(),id=r.f+'|'+r.k,x=o[id];if(!x||x.gone)return;mlStep(x,true);o[id]=x;mlSave(o);mlEv(r.f,x.tl,1);mlChanged()}catch(e){}}};
+function mlStats(o){var td=dayN(Date.now()),now=0,back=0,done=0,flag=0;for(var k in o){var x=o[k];if(x.gone){done++;continue}if((x.due||0)<=td)now++;else back++;if(x.n>=3)flag++}return {now:now,back:back,done:done,flag:flag}}
+/* comparing answers: case, spaces, ё/е and punctuation don't matter; pinyin may be typed without tones */
+function mlNorm(s){return String(s==null?'':s).toLowerCase().replace(/ё/g,'е').replace(/[\s.,!?;:«»"'“”„()\[\]…–—-]+/g,' ').trim()}
+function mlLoose(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ü/g,'v').replace(/[^a-z一-鿿]/gi,'').toLowerCase()}
+function mlOk(x,v){var n=mlNorm(v);if(!n)return false;if([x.a].concat(x.acc||[]).some(function(a){return mlNorm(a)===n}))return true;
+  return (x.loose||[]).some(function(a){return mlLoose(a)===mlLoose(v)})}
+/* what you wrote next to what was right, the difference marked */
+function mlDiff(y,a){y=String(y||'');a=String(a||'');var n=y.length,m=a.length,L=[];for(var i=0;i<=n;i++){L.push(new Array(m+1).fill(0))}
+  for(i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)L[i][j]=y[i]===a[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var Y='',A='';i=0;j=0;while(i<n||j<m){if(i<n&&j<m&&y[i]===a[j]){Y+=esc(y[i]);A+=esc(a[j]);i++;j++}
+    else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){A+='<ins>'+esc(a[j])+'</ins>';j++}else{Y+='<del>'+esc(y[i])+'</del>';i++}}
+  return {y:Y.replace(/<\/del><del>/g,''),a:A.replace(/<\/ins><ins>/g,'')}}
+function mlLang(x){var L=langOf(x.f);return L?L.label:''}
+function mlCtx(x,mode,val){var gap;
+  if(mode==='input')gap='<input class="ml-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" style="width:'+Math.max(3,String(x.a||'').length+2)+'ch">';
+  else if(mode==='blank')gap='<span class="ml-gap">'+(x.stem||x.tail?'':'＿＿')+'</span>';
+  else gap='<mark>'+esc(val!=null?val:x.a)+'</mark>';
+  if(x.pre!=null||x.post!=null){var pre=String(x.pre||''),post=String(x.post||''),st=x.stem||'',tl=x.tail||'';
+    if(st&&pre.slice(-st.length)===st)pre=pre.slice(0,-st.length);if(tl&&post.slice(0,tl.length)===tl)post=post.slice(tl.length);
+    return esc(pre)+'<b class="ml-w">'+esc(st)+gap+esc(tl)+'</b>'+esc(post)}
+  return esc(x.q||'')+(mode==='input'?'<div class="ml-qin">'+gap+'</div>':'')}
+function mlWhen(x){var td=dayN(Date.now());if(x.gone)return 'learned ✓';if((x.due||0)<=td)return 'redo now';var d=x.due-td;return d===1?'back tomorrow':'back in '+d+' days'}
+var MLWK=['mlweek'];
+function mlWeekly(ev){var now=Date.now(),wk=6048e5,start=now-8*wk,B=[];for(var i=0;i<8;i++)B.push({});
+  ev.forEach(function(e){if(e[3]||e[0]<start)return;var i=Math.min(7,Math.floor((e[0]-start)/wk));var L=langOf(e[1]),l=L?L.label:'other';B[i][l]=(B[i][l]||0)+1});return B}
+function mlWeak(ev){var now=Date.now(),wk=6048e5,A={},P={};ev.forEach(function(e){if(e[3]||!e[2])return;var L=langOf(e[1]),k=(L?L.label+' · ':'')+e[2];if(e[0]>now-wk)A[k]=(A[k]||0)+1;else if(e[0]>now-2*wk)P[k]=(P[k]||0)+1});
+  return Object.keys(A).map(function(k){return {k:k,n:A[k],p:P[k]||0}}).sort(function(a,b){return b.n-a.n}).slice(0,6)}
+var MLC={'中文':'#d0463b','Русский':'#3b6fd0','Deutsch':'#d9a520','Français':'#6a4fc4','English C2':'#2f9a7a'};
+function mlOpen(){LIB=null;MLV=MLV||{f:'now',l:'',ty:''};setToday(true)}
+window.__dpMlog=mlOpen;
+function mlRender(){var o=mlLoad(),S=mlStats(o),ev=jget(MLE,[])||[],td=dayN(Date.now());var all=Object.keys(o).map(function(k){var x=o[k];x.id=k;return x});
+  var h='<div class="td ml"><div class="td-top"><div><p class="td-date"><button type="button" class="td6-link" data-mlx="1">‹ Today</button></p><h1>Mistakes log</h1>'+
+    '<p class="td-line">'+S.now+' to redo now · '+S.back+' coming back · '+S.done+' learned</p></div>'+(S.now?'<button type="button" class="td-btn" data-mlr="1">Review '+S.now+' ▸</button>':'')+'</div>';
+  if(!all.length)return pg.innerHTML=h+'<div class="td-rev td6-ok"><p>No mistakes logged yet. They appear here as you make them in the connected drills (Окончания, Аудирование, the Chinese listening drills, Hören and the grammar drills).</p></div></div>';
+  var W=mlWeak(ev);if(W.length)h+='<h2 class="sec">Weak spots · last 7 days</h2><ul class="ml-weak">'+W.map(function(w){var d=w.n-w.p;return '<li><span>'+esc(w.k)+'</span><b>'+w.n+'</b><small class="'+(d>0?'up':d<0?'down':'')+'">'+(w.p?(d>0?'▲ '+d:d<0?'▼ '+(-d):'='):'new')+'</small></li>'}).join('')+'</ul>';
+  var B=mlWeekly(ev),mx=Math.max(1,Math.max.apply(null,B.map(function(b){return Object.keys(b).reduce(function(s,k){return s+b[k]},0)}))),langsU={};B.forEach(function(b){for(var k in b)langsU[k]=1});
+  h+='<h2 class="sec">Mistakes per week</h2><div class="ml-chart" role="img" aria-label="Mistakes per week, last 8 weeks">'+B.map(function(b,i){var tot=0,seg='';Object.keys(b).forEach(function(k){tot+=b[k];seg+='<i style="height:'+(b[k]/mx*100)+'%;background:'+(MLC[k]||'#888')+'" title="'+esc(k)+': '+b[k]+'"></i>'});
+    return '<div class="ml-bar"><span class="ml-col">'+seg+'</span><small>'+(tot||'')+'</small><em>'+(i===7?'this wk':(7-i)+' wk')+'</em></div>'}).join('')+'</div><p class="ml-leg">'+Object.keys(langsU).map(function(k){return '<span><i style="background:'+(MLC[k]||'#888')+'"></i>'+esc(k)+'</span>'}).join('')+'</p>';
+  var F=MLV;var langs={},types={};all.forEach(function(x){langs[mlLang(x)]=1;if(x.tl)types[x.tl]=1});
+  h+='<div class="ml-f"><div class="mf">'+[['now','To redo'],['back','Coming back'],['flag','⚑ Repeat'],['gone','Learned'],['all','All']].map(function(s){return '<button type="button" data-mlf="'+s[0]+'" aria-pressed="'+(F.f===s[0])+'">'+s[1]+'</button>'}).join('')+'</div>'+
+    '<label><select data-mll aria-label="Language"><option value="">All languages</option>'+Object.keys(langs).filter(Boolean).map(function(l){return '<option'+(F.l===l?' selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select></label>'+
+    '<label><select data-mlt aria-label="Type"><option value="">All types</option>'+Object.keys(types).sort().map(function(t){return '<option'+(F.ty===t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></label></div>';
+  var L=all.filter(function(x){if(F.l&&mlLang(x)!==F.l)return false;if(F.ty&&x.tl!==F.ty)return false;
+    if(F.f==='now')return !x.gone&&(x.due||0)<=td;if(F.f==='back')return !x.gone&&(x.due||0)>td;if(F.f==='flag')return !x.gone&&x.n>=3;if(F.f==='gone')return !!x.gone;return true})
+    .sort(function(a,b){return (b.n>=3)-(a.n>=3)||(b.t||0)-(a.t||0)});
+  h+='<ul class="ml-list">'+L.slice(0,200).map(mlItem).join('')+'</ul>'+(L.length>200?'<p class="lib-n">Showing 200 of '+L.length+'.</p>':'')+(L.length?'':'<p class="lib-none">Nothing here.</p>');
+  h+='<p class="ml-foot"><button type="button" class="td-btn g" data-mlcsv="1">⬇ Export for Anki (CSV)</button> <small>A mistake leaves the log after it is right three times: now, a day later and four days after that. A wrong answer starts it over.</small></p></div>';
+  pg.innerHTML=h}
+function mlItem(x){var d=x.y!=null&&x.y!==''&&!x.opts?mlDiff(x.y,x.a):null,flag=x.n>=3&&!x.gone,st=x.stem||'',tl=x.tail||'';
+  var you=x.opts&&x.y!=null&&x.y!==''?'<p class="ml-you">You chose <s>'+esc(x.opts[+x.y]!=null?x.opts[+x.y]:x.y)+'</s> · answer <b>'+esc(x.opts[+x.a]!=null?x.opts[+x.a]:x.a)+'</b></p>':
+    d?'<p class="ml-you"><span>You: <span class="ml-d">'+esc(st)+d.y+esc(tl)+'</span></span><span>Right: <span class="ml-d">'+esc(st)+d.a+esc(tl)+'</span></span></p>':
+    (x.y===''?'<p class="ml-you">Left empty · right: <b>'+esc(st+x.a+tl)+'</b></p>':'');
+  return '<li class="ml-it'+(flag?' flag':'')+(x.gone?' gone':'')+'" data-mid="'+esc(x.id)+'"><div class="ml-h"><span class="ic" aria-hidden="true">'+iconOf(x.f)+'</span><span class="ml-src">'+esc(shortName(baseOf(x.f)))+(x.src?' · '+esc(x.src):'')+'</span>'+
+    (x.tl?'<span class="ml-ty">'+esc(x.tl)+'</span>':'')+(flag?'<span class="ml-flag" title="Wrong '+x.n+' times">⚑ '+x.n+'×</span>':'')+'<span class="ml-when">'+mlWhen(x)+'</span></div>'+
+    '<p class="ml-ctx" lang="'+(/^zh/.test(x.f)?'zh':/^(ru|rul)/.test(x.f)?'ru':/^de/.test(x.f)?'de':'')+'">'+mlCtx(x,'show')+'</p>'+(x.sub?'<p class="ml-sub">'+esc(x.sub)+'</p>':'')+you+
+    (x.note?'<p class="ml-note">✎ '+esc(x.note)+'</p>':'')+(x.ex&&flag?'<p class="ml-ex">'+esc(x.ex)+'</p>':'')+
+    '<div class="ml-act">'+(x.au?'<button type="button" data-mla="1">▶ Listen</button>':'')+'<button type="button" data-mln="1">✎ Note</button>'+
+    (x.ex&&!flag?'<button type="button" data-mle="1">Explain</button>':'')+(x.card&&mlCardOk(x)?'<button type="button" data-mlc="1"'+(mlHasCard(x)?' disabled':'')+'>'+(mlHasCard(x)?'✓ Word card':'＋ Word card')+'</button>':'')+
+    (x.gone?'':'<button type="button" class="ml-typo" data-mlt0="1" title="Remove it from the log: it was only a typo">Typo</button>')+'</div></li>'}
+/* word cards: Chinese → 生词卡 (through the listening drill's word list), Russian → Аудирование vocabulary (and its cards), German → Meine Wörter */
+function mlCardOk(x){return x.card&&/^(zh|ru|de)$/.test(x.card.lang)}
+function mlCardKey(x){var c=x.card;return c.lang==='zh'?'drillpack:'+(c.fid||'zhpod')+':zhl-words':c.lang==='ru'?'drillpack:rul:ruLearn.vocab.v1':'drillpack:dehoer:dh-words'}
+function mlHasCard(x){var c=x.card,v=jget(mlCardKey(x),c.lang==='ru'?[]:{});if(c.lang==='ru')return (v||[]).some(function(e){return e&&e.lemma===c.w});return !!(v&&v[c.w])}
+function mlAddCard(x){var c=x.card,k=mlCardKey(x);
+  if(c.lang==='ru'){var v=jget(k,[])||[];v.unshift({lemma:c.w,form:c.form||c.w,gloss:c.gloss||'',gram:c.gram||'',alts:[],ru:c.ru||'',fr:c.fr||'',a:c.a||0,b:c.b||0,lesson:c.lesson||'',lessonTitle:c.lessonTitle||'',t:c.s||0,te:c.e||0,ss:c.s||0,se:c.e||0,added:Date.now(),note:x.note||'',box:0});jset(k,v)}
+  else{var W=jget(k,{})||{};W[c.w]=c.lang==='zh'?{py:c.py||'',en:c.en||'',c:[],pid:c.pid||'',t:Date.now(),b:0,d:0}:Object.assign({t:Date.now(),b:0,d:0},c.rec||{});jset(k,W)}
+  sesToast('Added '+c.w+' to your word cards')}
+function mlAudio(x){var a=x.au;if(!a||!a.u)return;try{if(!mlAudio.el)mlAudio.el=new Audio();var el=mlAudio.el;if(el._u!==a.u){el.src=a.u;el._u=a.u}
+  var go=function(){el.currentTime=Math.max(0,(a.s||0)-.05);el.play().catch(function(){});clearTimeout(mlAudio.t);mlAudio.t=setTimeout(function(){el.pause()},Math.max(800,((a.e||a.s+4)-(a.s||0)+.3)*1000))};
+  if(el.readyState>=1)go();else el.addEventListener('loadedmetadata',go,{once:true})}catch(e){}}
+function mlCSV(){var o=mlLoad(),rows=[['Front','Back','Tags']],q=function(s){return '"'+String(s).replace(/"/g,'""')+'"'};
+  Object.keys(o).forEach(function(k){var x=o[k];if(x.gone)return;var front=x.pre!=null||x.post!=null?String(x.pre||'')+'[…]'+String(x.post||''):String(x.q||'');
+    var ans=x.opts?(x.opts[+x.a]!=null?x.opts[+x.a]:x.a):x.a,back=ans+(x.y!=null&&x.y!==''&&!x.opts?'<br>(I wrote: '+x.y+')':'')+(x.ex?'<br>'+x.ex:'')+(x.note?'<br>✎ '+x.note:'');
+    rows.push([front+(x.tl?' ('+x.tl+')':''),back,['mistakes',mlLang(x).replace(/\s+/g,'_'),baseOf(x.f),(x.tl||'').replace(/[\s·]+/g,'_')].filter(Boolean).join(' ')])});
+  var csv=rows.map(function(r){return r.map(q).join(',')}).join('\n'),b=new Blob(['﻿'+csv],{type:'text/csv'}),u=URL.createObjectURL(b),a=D.createElement('a');a.href=u;a.download='mistakes-log-'+new Date().toISOString().slice(0,10)+'.csv';D.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+/* review inside the log: the mistakes due today, one after another */
+function mlReview(){var o=mlLoad(),td=dayN(Date.now());var q=Object.keys(o).filter(function(k){var x=o[k];return !x.gone&&(x.due||0)<=td});
+  q.sort(function(a,b){return (o[b].n||0)-(o[a].n||0)});MLV.rv={q:q,i:0,ok:0,done:0};mlRvShow()}
+function mlRvShow(){var R=MLV.rv,o=mlLoad();while(R.i<R.q.length&&!o[R.q[R.i]])R.i++;
+  if(R.i>=R.q.length){MLV.rv=null;pg.innerHTML='<div class="td ml"><h1>Done ✓</h1><p class="td-line">'+R.ok+' of '+R.done+' right. Those come back tomorrow, then in four days.</p><button type="button" class="td-btn" data-mlback="1">Back to the log</button></div>';return}
+  var x=o[R.q[R.i]];x.id=R.q[R.i];var mode=x.opts?'opts':(x.a!=null&&x.a!==''&&(x.pre!=null||x.post!=null||x.acc||x.loose))?'input':'self';
+  var h='<div class="td ml ml-rv"><p class="td-date"><button type="button" class="td6-link" data-mlback="1">‹ Log</button> · '+(R.i+1)+' / '+R.q.length+'</p>'+
+    '<div class="td-rev" data-rid="'+esc(x.id)+'"><div class="ml-h"><span class="ic" aria-hidden="true">'+iconOf(x.f)+'</span><span class="ml-src">'+esc(shortName(baseOf(x.f)))+(x.src?' · '+esc(x.src):'')+'</span>'+(x.tl?'<span class="ml-ty">'+esc(x.tl)+'</span>':'')+'</div>'+
+    '<p class="ml-ctx big">'+mlCtx(x,mode==='input'?'input':'blank')+'</p>'+(x.sub?'<p class="ml-sub">'+esc(x.sub)+'</p>':'')+
+    (mode==='opts'?'<div class="ml-opts">'+x.opts.map(function(t,i){return '<button type="button" data-mlo="'+i+'">'+esc(t)+'</button>'}).join('')+'</div>':'')+
+    '<div class="ml-res" hidden></div><div class="ml-act">'+(x.au?'<button type="button" data-mla="1">▶ Listen</button>':'')+
+    (mode==='input'?'<button type="button" class="td-btn" data-mlk="1">Check</button>':'')+(mode==='self'?'<button type="button" class="td-btn" data-mls="1">Show answer</button>':'')+'</div></div></div>';
+  pg.innerHTML=h;pg._x=x;pg._mode=mode;var inp=pg.querySelector('.ml-in');if(inp)setTimeout(function(){try{inp.focus()}catch(e){}},50)}
+function mlRvAnswer(ok,y){var R=MLV.rv,x=pg._x,o=mlLoad(),r=o[x.id];if(!r)return;if(y!=null&&!ok)r.y=String(y);mlStep(r,ok);o[x.id]=r;mlSave(o);mlEv(r.f,r.tl,ok?1:0);R.done++;if(ok)R.ok++;
+  var res=pg.querySelector('.ml-res'),d=!ok&&y!=null&&!x.opts?mlDiff(y,x.a):null;res.hidden=false;
+  res.innerHTML=(ok?'<b class="ok">✓ Right</b>':'<b class="bad">✗ Not yet</b>')+(d?'<p class="ml-you"><span>You: <span class="ml-d">'+esc(x.stem||'')+d.y+esc(x.tail||'')+'</span></span><span>Right: <span class="ml-d">'+esc(x.stem||'')+d.a+esc(x.tail||'')+'</span></span></p>':'')+
+    (!ok&&x.opts?'<p>Answer: <b>'+esc(x.opts[+x.a])+'</b></p>':'')+(x.ex?'<p class="ml-ex">'+esc(x.ex)+'</p>':'')+'<p><button type="button" class="td-btn" data-mlnx="1">Next ▸</button></p>';
+  pg.querySelectorAll('.ml-act [data-mlk],.ml-act [data-mls]').forEach(function(b){b.remove()});pg.querySelectorAll('[data-mlo]').forEach(function(b){b.disabled=true;if(+b.dataset.mlo===+x.a)b.classList.add('ok');else if(String(b.dataset.mlo)===String(y))b.classList.add('bad')});
+  var inp=pg.querySelector('.ml-in');if(inp){inp.readOnly=true;inp.classList.add(ok?'ok':'bad')}var nx=pg.querySelector('[data-mlnx]');if(nx)try{nx.focus()}catch(e){}}
+pg.addEventListener('click',function(e){if(!MLV)return;var t=e.target,c=function(s){return t.closest(s)},li=c('[data-mid]'),id=li&&li.dataset.mid,o,x;
+  if(c('[data-mlx]')){MLV=null;renderToday();return}
+  if(c('[data-mlback]')){MLV.rv=null;renderToday();return}
+  if(c('[data-mlr]')){mlReview();return}
+  if(c('[data-mlcsv]')){mlCSV();return}
+  var f=c('[data-mlf]');if(f){MLV.f=f.dataset.mlf;renderToday();return}
+  if(MLV.rv){x=pg._x;if(c('[data-mla]')){mlAudio(x);return}
+    if(c('[data-mlk]')){var inp=pg.querySelector('.ml-in');mlRvAnswer(mlOk(x,inp.value),inp.value);return}
+    var op=c('[data-mlo]');if(op&&!op.disabled){mlRvAnswer(String(op.dataset.mlo)===String(x.a),op.dataset.mlo);return}
+    if(c('[data-mls]')){var res=pg.querySelector('.ml-res');res.hidden=false;res.innerHTML='<p>'+mlCtx(x,'show')+'</p>'+(x.ex?'<p class="ml-ex">'+esc(x.ex)+'</p>':'')+'<p><button type="button" class="td-btn" data-mlself="1">I knew it</button> <button type="button" class="td-btn g" data-mlself="0">Not yet</button></p>';c('[data-mls]').remove();return}
+    var sf=c('[data-mlself]');if(sf){mlRvAnswer(sf.dataset.mlself==='1',null);return}
+    if(c('[data-mlnx]')){MLV.rv.i++;mlRvShow();return}return}
+  if(!id)return;o=mlLoad();x=o[id];if(!x)return;
+  if(c('[data-mla]')){mlAudio(x);return}
+  if(c('[data-mle]')){var p=li.querySelector('.ml-ex');if(p)p.remove();else li.querySelector('.ml-act').insertAdjacentHTML('beforebegin','<p class="ml-ex">'+esc(x.ex)+'</p>');return}
+  if(c('[data-mln]')){var n=prompt('Note for this mistake (empty to remove):',x.note||'');if(n==null)return;x.note=n.trim();if(!x.note)delete x.note;o[id]=x;mlSave(o);renderToday();return}
+  if(c('[data-mlc]')){mlAddCard(x);renderToday();return}
+  if(c('[data-mlt0]')){var ev=jget(MLE,[])||[];for(var i=ev.length-1;i>=0;i--){if(ev[i][1]===x.f&&!ev[i][3]&&Math.abs(ev[i][0]-(x.t||0))<1500){ev.splice(i,1);break}}jset(MLE,ev);
+    if((x.n||0)>1){x.n--;var hh=x.h||[];for(var j=hh.length-1;j>=0;j--)if(!hh[j][1]){hh.splice(j,1);break}x.st=Math.max(x.st||0,1);x.due=dayN(Date.now())+1;o[id]=x}else delete o[id];
+    mlSave(o);sesToast('Removed from the log (typo)');renderToday();return}});
+pg.addEventListener('change',function(e){if(!MLV)return;var l=e.target.closest('[data-mll]'),t=e.target.closest('[data-mlt]');if(l){MLV.l=l.value;renderToday()}if(t){MLV.ty=t.value;renderToday()}});
+pg.addEventListener('keydown',function(e){if(!MLV||!MLV.rv||e.key!=='Enter')return;var nx=pg.querySelector('[data-mlnx]');if(nx){e.preventDefault();nx.click();return}var k=pg.querySelector('[data-mlk]');if(k&&e.target.closest('.ml-in')){e.preventDefault();k.click()}});
+function mlTodayHTML(){var o=mlLoad(),S=mlStats(o);if(!S.now&&!S.back&&!S.done)return '';
+  return '<button type="button" class="td-rev ml-card" data-mlopen="1"><span class="ml-ic" aria-hidden="true">📒</span><span class="tx"><b>Mistakes log</b><small>'+S.now+' to redo now · '+S.back+' coming back'+(S.flag?' · ⚑ '+S.flag+' repeat':'')+' · '+S.done+' learned</small></span><span class="go" aria-hidden="true">›</span></button>'+(S.now?'<p class="ml-quick"><button type="button" class="td-btn" data-mlgo="1">Review '+S.now+' now ▸</button></p>':'')}
+pg.addEventListener('click',function(e){if(e.target.closest('[data-mlopen]'))mlOpen();else if(e.target.closest('[data-mlgo]')){mlOpen();setTimeout(mlReview,30)}});
+
+window.__dpToday=function(){LIB=null;MLV=null;setToday(true)};
+tb.addEventListener('click',function(){LIB=null;MLV=null;setToday(true)});
+addEventListener('keydown',function(e){if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='Digit0'){e.preventDefault();LIB=null;MLV=null;setToday(true)}});
+addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='today'){LIB=null;MLV=null;setToday(true)}});
 addEventListener('storage',function(){if(todayOn)renderToday()});
 /* the app opens on Today, unless it was opened from an app shortcut (?open=…) */
 var viaShortcut=false;try{var nv=performance.getEntriesByType('navigation')[0];viaShortcut=!!(nv&&/[?&]open=/.test(nv.name))}catch(e){}

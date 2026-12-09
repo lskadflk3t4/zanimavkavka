@@ -14,7 +14,7 @@ function langs(){var G=window.__dpGroups||[];
 function cur(){if(D.body.classList.contains('dp-today'))return null;var f=stage.querySelector('iframe:not([hidden])');return f?String(f.dataset.id).replace(/^(wf|case)-/,''):null}
 function curLang(c){c=c||cur();if(!c)return null;var L=langs();for(var i=0;i<L.length;i++){if(L[i].id===c||(L[i].ms&&L[i].ms.some(function(m){return m[0]===c})))return L[i].id}return null}
 function byAct(ms){var out=[];ms.forEach(function(m){var a=m[3]||0;(out[a]=out[a]||[]).push(m)});return out}
-function go(id){if(/^lib:/.test(id)){if(window.__dpLib)window.__dpLib(id.slice(4));return}var t=T(id);if(t)t.click()}
+function go(id){if(id==='mlog'){if(window.__dpMlog)window.__dpMlog();return}if(/^lib:/.test(id)){if(window.__dpLib)window.__dpLib(id.slice(4));return}var t=T(id);if(t)t.click()}
 /* ---------- v6: a star on every drill (pin from anywhere), the Listen library per language ---------- */
 function pinsNow(){return window.__dpPins?window.__dpPins():[]}
 function star(id,nm){var on=pinsNow().indexOf(id)>=0;return '<button type="button" class="v3st" data-star="'+esc(id)+'" aria-pressed="'+on+'" title="'+(on?'Unpin':'Pin to Today')+'" aria-label="'+(on?'Unpin ':'Pin ')+esc(nm||id)+'">'+(on?'★':'☆')+'</button>'}
@@ -38,7 +38,7 @@ function applySide(){var on=sideOn();D.body.classList.toggle('v3s',on);D.body.cl
 opener.addEventListener('click',function(){ls(SK,'on');applySide();paintSide()});
 var openL={};
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
-  var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><div class="v3sep"></div>';
+  var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button><div class="v3sep"></div>';
   var P=pinsNow();if(P.length)h+='<p class="v3h v3ph">Pinned</p>'+P.map(function(id){var nm=window.__dpNameOf?window.__dpNameOf(id):id;return '<div class="v3r"><button type="button" class="v3d v3pd" data-go="'+esc(id)+'" aria-current="'+(id===c)+'"><span class="ic" aria-hidden="true">'+icon(T(id))+'</span><span>'+esc(nm)+'</span></button>'+star(id,nm)+'</div>'}).join('')+'<div class="v3sep"></div>';
   langs().forEach(function(L){
     if(!L.ms){h+='<button type="button" class="v3a" data-go="'+esc(L.id)+'" aria-current="'+(c===L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span></button>';return}

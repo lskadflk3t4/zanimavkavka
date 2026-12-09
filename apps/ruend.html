@@ -149,7 +149,11 @@ function phraseHTML(it,gs,idp,hints){
   if(hints)h+='</div><ol class="hl">'+gs.slice().sort((x,y)=>x.a-y.a).map(g=>'<li>'+(g.p?'<i>preposition</i>':'<b>'+esc(g.lem)+'</b> · '+esc(g.gram))+'</li>').join('')+'</ol><div>';
   return h}
 function sortedGaps(gs){return gs.slice().sort((x,y)=>x.a-y.a)}
-function judge(g,val){const v=norm(val),a=norm(g.ans);if(!v)return 'empty';if(v===a)return 'ok';
+let LASTY='';
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function ruType(gram,isP){if(isP)return 'Preposition';const s=String(gram||''),C={nom:'Nominative',gen:'Genitive',dat:'Dative',acc:'Accusative',instr:'Instrumental',prep:'Prepositional'},m=s.match(/\b(nom|gen|dat|acc|instr|prep)\.\s*(?:[mfn]\.\s*)?(sg|pl)/);
+  if(m)return C[m[1]]+' '+(m[2]==='pl'?'plural':'singular');if(/verb/.test(s)){const t=s.match(/(past|present|future|imperative|infinitive|gerund)/);return 'Verb · '+(t?t[1]:'form')}return (s.split('·')[0]||'Ending').trim()||'Ending'}
+function judge(g,val){LASTY=val;const v=norm(val),a=norm(g.ans);if(!v)return 'empty';if(v===a)return 'ok';
   if(g.p&&(VAR[g.ans.toLowerCase()]||[]).includes(v))return 'near';return 'bad'}
 function markInput(inp,g,res){inp.classList.remove('ok','bad','near');inp.readOnly=true;
   if(res==='ok'){inp.classList.add('ok');inp.value=g.ans}
@@ -165,7 +169,10 @@ function play(L,it){try{if(!AU||AU._id!==L.id){if(AU)AU.pause();AU=new Audio(BAS
 
 /* ---------- results ---------- */
 function record(L,it,g,res){S.n++;if(res==='ok'||res==='near')S.ok++;const k=gkey(L,it,g);
-  if(res==='bad'||res==='empty'){S.miss[k]={l:L.id,si:it.si,a:g.a,y:res==='empty'?'':'?'}}else if(S.miss[k])delete S.miss[k]}
+  if(res==='bad'||res==='empty'){S.miss[k]={l:L.id,si:it.si,a:g.a,y:res==='empty'?'':'?'}}else if(S.miss[k])delete S.miss[k];
+  try{const lg=dpLog();if(lg){if(res==='ok'||res==='near')lg.right({f:'ruend',k});else{const pre=it.ru.slice(0,g.a),post=it.ru.slice(g.b),stem=g.p?'':(pre.match(/[А-Яа-яЁё]*$/)||[''])[0],tail=g.p?'':(post.match(/^[А-Яа-яЁё]*/)||[''])[0];
+    lg.wrong({f:'ruend',k,pre,post,stem,tail,a:g.ans,y:res==='empty'?'':LASTY,acc:g.p?(VAR[g.ans.toLowerCase()]||[]):[],ty:g.p?'prep':'end',tl:ruType(g.gram,g.p),src:L.n+' · '+L.title,
+      ex:g.p?'Preposition':(g.lem+' · '+g.gram),sub:it.fr,au:{u:'audio-ru/'+L.id+'.mp3',s:it.s,e:it.e},card:g.p?null:{lang:'ru',w:g.lem,form:stem+g.ans+tail,gram:g.gram,ru:it.ru,fr:it.fr,lesson:L.id,lessonTitle:L.title,s:it.s,e:it.e}})}}}catch(e){}}
 function stats(){$('sDue').textContent=S.n;$('sKnown').textContent=S.n?Math.round(S.ok*100/S.n)+'%':'–';$('sMiss').textContent=Object.keys(S.miss).length}
 
 /* ---------- options ---------- */
