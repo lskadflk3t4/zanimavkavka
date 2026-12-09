@@ -227,17 +227,23 @@ function item(){const it=R.items[R.k];R.cur={it,done:false};let h;
   document.querySelectorAll('.ftok').forEach(b=>b.onclick=()=>fixTap(+b.dataset.f));
   const nb=$('none');if(nb)nb.onclick=()=>fixTap(-1);
   $('next').onclick=next;scrollTo(0,0)}
-function answer(j){const c=R.cur,it=c.it;if(c.done)return;const o=c.opts[j];
+function answer(j){const c=R.cur,it=c.it;if(c.done)return;const o=c.opts[j];c.y=j;
   const good=it.k==='c'?it.ok.includes(o):o===it.a;
   document.querySelectorAll('#oc .opt').forEach((b,k)=>{const v=c.opts[k];const right=it.k==='c'?it.ok.includes(v):v===it.a;
     if(right)b.classList.add('ok');else if(k===j)b.classList.add('bad');b.disabled=true});
   finish(good)}
-function fixTap(j){const c=R.cur,it=c.it;if(c.done)return;const errs=it.toks.map((t,k)=>t[1]?k:-1).filter(k=>k>=0);
+function fixTap(j){const c=R.cur,it=c.it;if(c.done)return;c.y=j;const errs=it.toks.map((t,k)=>t[1]?k:-1).filter(k=>k>=0);
   const good=j<0?!errs.length:errs.includes(j);
   document.querySelectorAll('.ftok').forEach((b,k)=>{if(errs.includes(k))b.classList.add('err');else if(k===j)b.classList.add('bad');b.disabled=true});
   const nb=$('none');if(nb){nb.disabled=true;if(!errs.length)nb.classList.add('pri')}
   finish(good)}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
 function finish(good){const c=R.cur,it=c.it;c.done=true;
+  try{const lg=dpLog();if(lg){const f=window.__dpFID||'zhpart',k=it.id;if(good)lg.right({f,k});else{const t=TOP[it.t]||{};const r={f,k,tl:t.zh||it.t,src:[t.zh,t.en].filter(Boolean).join(' · '),sub:it.en||null,ex:it.why||null};
+    if(it.k==='c'){const p=it.s.split('__');r.pre=p[0];r.post=p[1];r.opts=c.opts;r.a=c.opts.indexOf(it.ok[0]);r.y=c.y}
+    else if(it.k==='m'){r.q=String(it.s).replace(/\*\*/g,'')+' — '+it.q;r.opts=c.opts;r.a=c.opts.indexOf(it.a);r.y=c.y}
+    else{r.q='Find the mistake: '+it.toks.map(x=>x[0]).join('');r.a=it.full||it.toks.map(x=>x[0]).join('')}
+    lg.wrong(r)}}}catch(e){}
   S.res[it.id]=good?2:0;S.stat.all++;if(good){S.stat.ok++;S.stat.streak++}else S.stat.streak=0;save();
   R.log.push([it,good]);if(!good&&!R.again.has(it.id)){R.again.add(it.id);R.items.push(it)}
   const also=it.k==='c'&&it.ok.length>1?`<div>Also right: <span class="zh">${it.ok.map(esc).join(' · ')}</span></div>`:'';

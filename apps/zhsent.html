@@ -330,7 +330,10 @@ function toneCheck(v,it){const hz=[...it.zh].filter(ch=>/[\u3400-\u9fff]/.test(c
     if(okT)return `<span class="g">${esc(PYT.mark(sy,t))}</span>`;wrongT++;return `<span class="tw">${esc(PYT.mark(sy,t))}</span>`}).join(' ');
   const miss=m-map.size;const ok=!bad&&!miss&&!wrongT;
   return {ok,pairs,html:`<div class="small">Your pinyin — green is right, orange has the wrong tone, red isn't in the sentence:</div><div class="han">${html}</div><div class="small">${wrongT?`${wrongT} tone${wrongT>1?'s':''} to fix. `:''}${miss?`${miss} syllable${miss>1?'s':''} missing. `:''}Listen again (🐢 0.65× helps), or tap Show.</div>`}}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
 function finish(g,shown){const c=R.cur,it=c.it;if(c.done)return;c.done=true;
+  try{const lg=dpLog();if(lg){const f=window.__dpFID||'zhsent',k=ik(it);if(g===2)lg.right({f,k});else{const ta=$('ta'),set=BYKEY[it.set]||{};
+    lg.wrong({f,k,q:'🎧 '+(it.en||'Rebuild the sentence you hear'),a:it.zh,acc:[it.zh],loose:[it.zh,it.py||''].filter(Boolean),y:ta&&ta.value.trim()?ta.value.trim():null,tl:S.opt.mode==='blocks'?'Blocks':'Dictation',src:set.t||set.title||it.set,au:set.app?{u:audioURL(set.app,set.id),s:it.s,e:it.e}:null})}}}catch(e){}
   const prev=S.res[ik(it)];
   /* a sentence stays ✓ only if you get it first try again; showing it marks it to practise */
   S.res[ik(it)]=g;save();R.log.push([it,g]);

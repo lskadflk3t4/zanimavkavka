@@ -153,7 +153,18 @@ reg('sty',C.style);reg('pun',C.punct);reg('cit',C.cite);reg('key',C.keys);reg('p
 /* ---------- stats ---------- */
 function srsDue(){const t=today();let n=0;PH.forEach(p=>{const r=S.srs[p.id];if(r&&r.d<=t)n++});return n}
 function stats(){$('sDue').textContent=srsDue();$('sKnown').textContent=PH.filter(p=>(S.srs[p.id]||{}).b>=3).length;$('sMiss').textContent=Object.keys(S.miss).length}
-function mark(id,ok){const r=S.res[id]||(S.res[id]={n:0,k:0});r.n++;if(ok){r.k++;delete S.miss[id]}else S.miss[id]=1;r.l=ok?1:0;save();stats()}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpT(e,drop){if(!e)return '';const c=e.cloneNode(true);c.querySelectorAll('button,.prog,input,textarea,.row,#fb,#res,.list-opts,.opts,.fb'+(drop||'')).forEach(x=>x.remove());c.querySelectorAll('*').forEach(x=>x.after(' '));return c.textContent.replace(/\s+/g,' ').trim()}
+function dpCardEl(){const fb=document.querySelector('#fb');return document.querySelector('#card')||(fb&&fb.closest('.card'))||document.querySelector('.card')}
+function dpMark(id,ok){if(ok==null)return;try{const lg=dpLog();if(!lg)return;const f=window.__dpFID||'deakad',k=String(id);if(ok){lg.right({f,k});return}
+  setTimeout(()=>{try{const c=dpCardEl();if(!c)return;const pr=c.querySelector('.prog span:last-child');const r={f,k,q:dpT(c),tl:pr?pr.textContent.trim():'',src:pr?pr.textContent.trim():''};
+    const os=[...c.querySelectorAll('.opt')];if(os.length){r.opts=os.map(o=>dpT(o,',.k'));r.a=os.findIndex(o=>o.classList.contains('good')||o.classList.contains('ok')||o.classList.contains('right'));r.y=os.findIndex(o=>o.classList.contains('bad'));if(r.a<0){delete r.opts;r.a=''}}
+    const fb=c.querySelector('#fb .fb,#fb,.fb');if(fb){const d=fb.cloneNode(true);d.querySelectorAll('.v,button,.row').forEach(x=>x.remove());const t=d.textContent.replace(/\s+/g,' ').trim();if(r.opts)r.ex=t||null;else r.a=t}
+    const inp=c.querySelector('#ans,input.txt,textarea');if(inp&&inp.value&&!r.opts)r.y=inp.value.trim();
+    if(!r.q&&!r.a)return;lg.wrong(r)}catch(e){}},0)}catch(e){}}
+function dpFlip(id,ok){try{const lg=dpLog();if(!lg)return;const f=window.__dpFID||'deakad',k=String(id);if(ok){lg.right({f,k});return}const c=dpCardEl();if(!c)return;const pr=c.querySelector('.prog span:last-child');
+  lg.wrong({f,k,q:dpT(c.querySelector('.front')),a:dpT(c.querySelector('.back')),ex:dpT(c.querySelector('.note'))||null,tl:pr?pr.textContent.trim():'Phrases',src:pr?pr.textContent.trim():''})}catch(e){}}
+function mark(id,ok){dpMark(id,ok);const r=S.res[id]||(S.res[id]={n:0,k:0});r.n++;if(ok){r.k++;delete S.miss[id]}else S.miss[id]=1;r.l=ok?1:0;save();stats()}
 
 /* ---------- tabs ---------- */
 const TABS=[['phr',U.tPhr],['sty',U.tSty],['pun',U.tPun],['cit',U.tCit],['key',U.tKey],['pro',U.tPro],['ws',U.tWs]];
@@ -194,7 +205,7 @@ function phrCards(box){
     const p=q[i];box.innerHTML='<div class="card flip"><div class="prog"><span>'+(i+1)+' / '+q.length+'</span><span class="pbar"><i style="width:'+Math.round(i/q.length*100)+'%"></i></span><span>'+esc(C.cats[p.c])+'</span></div>'+
       '<div class="front">'+esc(strip(p.a))+'</div>'+(shown?'<div class="back">'+bold(p.t)+'</div>'+(p.n?'<div class="note">'+esc(p.n)+'</div>':'')+'<div class="row" style="justify-content:center"><button class="btn" id="again" type="button">1 · '+esc(U.again)+'</button><button class="btn pri" id="good" type="button">2 · '+esc(U.good)+'</button></div>':'<div class="row" style="justify-content:center"><button class="btn pri" id="show" type="button">'+esc(U.flip)+'</button></div>')+'</div>';
     if(!shown)$('show').onclick=()=>{shown=true;draw()};else{$('again').onclick=()=>rate(0);$('good').onclick=()=>rate(1)}}
-  function rate(ok){const p=q[i],r=S.srs[p.id]||{b:0};r.b=ok?Math.min(5,(r.b||0)+1):0;r.d=today()+(ok?IV[r.b]:0);S.srs[p.id]=r;if(!ok){S.miss['ph:'+p.id]=1;q.push(p)}else delete S.miss['ph:'+p.id];save();stats();i++;shown=false;draw()}
+  function rate(ok){dpFlip('ph:'+q[i].id,ok);const p=q[i],r=S.srs[p.id]||{b:0};r.b=ok?Math.min(5,(r.b||0)+1):0;r.d=today()+(ok?IV[r.b]:0);S.srs[p.id]=r;if(!ok){S.miss['ph:'+p.id]=1;q.push(p)}else delete S.miss['ph:'+p.id];save();stats();i++;shown=false;draw()}
   KEYH=e=>{if(e.key===' '||e.key==='Enter'){if(!shown&&i<q.length){e.preventDefault();shown=true;draw()}else if(shown&&e.key==='Enter'){e.preventDefault();rate(1)}}else if(shown&&(e.key==='1'||e.key==='2')){e.preventDefault();rate(e.key==='2'?1:0)}};
   draw()}
 function phrPick(box){

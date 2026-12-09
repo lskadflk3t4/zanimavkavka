@@ -145,7 +145,19 @@ function answer(si,oi){if(CUR.fin||CUR.ans[si]!=null)return;var s=CUR.slots[si],
     if(j===oi)b.classList.add(f===2?'right':f===1?'alt':'wrong');else if(f===2)b.classList.add('right');else if(f===1)b.classList.add('alt');else b.classList.add('dim')});
   if(s.s){var best=s.o.filter(function(z){return z[1]===2})[0][0],e=VP.querySelector('#sent'+si);if(e)e.innerHTML=gapHTML(s.s,good?o[0]==='∅'?'':o[0]:best==='∅'?'':best,good?'ok':'bad')}
   if(Object.keys(CUR.ans).length===CUR.slots.length)finish()}
-function finish(){CUR.fin=true;var x=CUR.x,ok=CUR.okAll;grade(x.id,ok);RUN.res.push([x,ok]);
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpTxt(h){return String(h||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim()}
+function dpRec(x,ok,slot,info){try{var lg=dpLog();if(!lg)return;var f=window.__dpFID||'zhprep',k=x.id+(slot?'|'+slot:'');
+  if(ok){lg.right({f:f,k:k});return}var sec=SEC[x.sec]||{};
+  lg.wrong(Object.assign({f:f,k:k,tl:sec.t||x.sec,src:sec.t||'',sub:x.en||'',ex:dpTxt(x.note)},info))}catch(e){}}
+function dpSlots(x){try{CUR.slots.forEach(function(s,i){var typ=!!CUR.typ,ok,sent,y,acc,a,opts=null;
+    if(typ){var g=CUR.got[i]||{};ok=!!g.hit;sent=tSent(s);acc=tAns(s).map(function(z){return z[0]});a=(g.best||[acc[0]])[0];y=g.v==null?'':g.v}
+    else{var o=s.o[CUR.ans[i]];ok=!!(o&&o[1]>0);sent=s.s;opts=s.o.map(function(z){return z[0]});a=s.o.map(function(z){return z[1]}).indexOf(2);y=CUR.ans[i]}
+    var p=sent&&sent.indexOf('＿')>=0?sent.split('＿'):null,info={a:a,y:y};
+    if(p){info.pre=p[0];info.post=p.slice(1).join('＿')}else info.q=s.q||sent||x.en;
+    if(opts)info.opts=opts;else{info.acc=acc}
+    dpRec(x,ok,x.k==='dual'?s.lang:'',info)})}catch(e){}}
+function finish(){CUR.fin=true;var x=CUR.x,ok=CUR.okAll;grade(x.id,ok);dpSlots(x);RUN.res.push([x,ok]);
   var h='<b>'+(ok?'✓ Right':'✗ Not quite')+'</b>';
   CUR.slots.forEach(function(s,i){var pickd=s.o[CUR.ans[i]];
     if(pickd&&pickd[1]===1&&s.altn)h+='<div class="note">'+s.altn+'</div>';
@@ -172,7 +184,7 @@ function buildWire(x){var ta=VP.querySelector('#ta'),tp=VP.querySelector('#tp');
 function bCheck(x,gave){if(CUR.fin)return;var mine=CUR.seq.map(function(j){return x.t[j]}).join('');
   var hit=!gave&&x.ans.some(function(a){return norm(a)===norm(mine)});CUR.okAll=hit;CUR.fin=true;
   VP.querySelector('#ta').classList.add(hit?'ok':'bad');VP.querySelectorAll('#chk,#clr,#shw').forEach(function(b){b.disabled=true});
-  grade(x.id,hit);RUN.res.push([x,hit]);
+  grade(x.id,hit);dpRec(x,hit,'',{q:x.en,a:x.ans[0],acc:x.ans,loose:x.ans,y:mine});RUN.res.push([x,hit]);
   var h='<b>'+(hit?'✓ Right':'✗ Not quite')+'</b>';
   var others=x.ans.filter(function(a){return norm(a)!==norm(mine)});
   h+='<div class="full zh">'+esc(hit?x.ans.filter(function(a){return norm(a)===norm(mine)})[0]:x.ans[0])+'</div>';

@@ -213,7 +213,7 @@ const TN={1:'1',2:'2',3:'3',4:'4',5:'轻'};
 
 /* ---------- audio ---------- */
 const au=$('au');let stopAt=0,cur='',onEnd=null;
-function play(c,btn,rate,then){if(!c)return;const u=url(c);if(cur!==u){au.src=u;cur=u}au.playbackRate=rate||S.opt.rate;onEnd=then||null;
+function play(c,btn,rate,then){if(!c)return;const u=url(c);if(!ROUND||!ROUND._done)DPC={u:u,s:c[2],e:c[3]};if(cur!==u){au.src=u;cur=u}au.playbackRate=rate||S.opt.rate;onEnd=then||null;
   const go=()=>{try{au.currentTime=Math.max(0,c[2]-0.04)}catch(e){}stopAt=c[3]+0.06;document.querySelectorAll('.pb.on').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');const p=au.play();if(p&&p.catch)p.catch(()=>{})};
   if(au.readyState>=1&&au.currentSrc)go();else{au.addEventListener('loadedmetadata',go,{once:true});au.load()}}
 au.addEventListener('timeupdate',()=>{if(stopAt&&au.currentTime>=stopAt){au.pause();stopAt=0;const f=onEnd;onEnd=null;if(f)setTimeout(f,350)}});
@@ -257,8 +257,13 @@ function home(){document.body.classList.remove('inround');
 function startRound(m){ROUND={m,k:0,n:10,log:[]};document.body.classList.add('inround');nextItem()}
 function frame(body,acts){const r=ROUND;return `<button class="back" type="button" id="bk">← ${MODES.find(x=>x[0]===r.m)[1]}</button>
   <div class="card"><div class="prog"><span>${r.k+1} / ${r.n}</span><span class="pbar"><i style="width:${Math.round(100*r.k/r.n)}%"></i></span></div>${body}<div id="fb"></div><div class="row" id="acts">${acts}</div></div>`}
-function nextItem(){const r=ROUND;if(r.k>=r.n)return summary();({id:itemId,pair:itemPair,odd:itemOdd,chg:itemChg})[r.m]()}
-function after(ok,fbHTML,nextLabel){const r=ROUND;r.log.push(ok);stat(r.m,ok);
+function nextItem(){const r=ROUND;DPC=null;if(r.k>=r.n)return summary();({id:itemId,pair:itemPair,odd:itemOdd,chg:itemChg})[r.m]()}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+let DPC=null;
+function dpAfter(r,ok,html){try{const lg=dpLog();if(!lg||!r)return;const d=document.createElement('div');d.innerHTML=html;const hn=d.querySelector('.han');const ans=(hn?hn.textContent:d.textContent).replace(/\s+/g,' ').trim();
+  const f=window.__dpFID||'zhtone',k=r.m+':'+(hn?hn.childNodes[0].textContent.trim():ans).slice(0,40);if(ok){lg.right({f,k});return}const ml=(MODES.find(x=>x[0]===r.m)||[])[1]||r.m;
+  const v=d.querySelector('.v');if(v)v.remove();d.querySelectorAll('*').forEach(x=>x.after(' '));lg.wrong({f,k,q:'🎧 '+ml+' — listen and name the tones',a:ans,tl:ml,src:'声调 Tones',ex:d.textContent.replace(/\s+/g,' ').trim().slice(0,300)||null,au:DPC})}catch(e){}}
+function after(ok,fbHTML,nextLabel){const r=ROUND;dpAfter(r,ok,fbHTML);r.log.push(ok);stat(r.m,ok);
   $('fb').innerHTML=fbHTML;$('acts').innerHTML=`<span class="sp"></span><button class="btn pri" id="nx" type="button">${r.k+1<r.n?'Next →':'Finish'}</button>`;
   $('nx').onclick=()=>{r.k++;nextItem()};setTimeout(()=>{try{$('nx').focus({preventScroll:true})}catch(e){}},30)}
 function bindCommon(){$('bk').onclick=()=>{ROUND=null;au.pause();home()}}

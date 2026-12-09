@@ -345,7 +345,12 @@ function intro(v,t){v.appendChild(el('<p class="intro">'+esc(t)+'</p>'))}
 function modeChips(v,re){if(L!=='zh')return;v.appendChild(chips('',[['hz','汉字 characters'],['py','pinyin (no tones)']],S.o.zm,x=>{S.o.zm=x;save();re()}))}
 function ctrlEnter(ta,fn){ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();fn()}})}
 /* shared result box: diff, score, pick corrections for the log */
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+var DPK={dg:'Dictogloss',bt:'Back-translation',rw:'Rewrite',log:'My mistakes'};
+function dpW(kind,key,ok,r){try{var lg=dpLog();if(!lg)return;var f=window.__dpFID||'write',k=kind+':'+String(key).slice(0,80);if(ok){lg.right({f:f,k:k});return}
+  lg.wrong(Object.assign({f:f,k:k,tl:DPK[kind]||kind,src:DPK[kind]||kind},r))}catch(e){}}
 function resultBox(box,cmp,orig,yours,kind,ctxText,extraBtns){
+  if(kind!=='rw')dpW(kind,orig,!!cmp.exact,{q:kind==='dg'?'🎧 Write down what you heard':(ctxText&&ctxText!==orig?ctxText:'Translate back'),a:orig,y:yours||null});
   const pct=Math.round(cmp.score*100);
   box.innerHTML='<div class="row" style="align-items:baseline;gap:10px"><span class="score">'+pct+'%</span><span class="sub">'+esc(U.recovered)+'</span></div>'+renderDiff(cmp,true)+
    (cmp.seg.some(s=>s.t==='r')?'<p class="sub" style="margin:0">'+esc(U.pickHint)+'</p>':'')+
@@ -417,7 +422,7 @@ function drawBt(card,pool,ep){if(!pool.length){card.innerHTML='<p class="empty">
     const res=$('res');res.className='card';
     const playBtn=it.au?'<button type="button" class="btn sm" id="pl">'+esc(U.play)+'</button>':'<button type="button" class="btn sm" id="pl">🔊</button>';
     if(best.exact){res.innerHTML='<div class="fb good"><b class="v">'+esc(U.btPerfect)+'</b><span lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(it.t)+'</span>'+(it.py?'<div class="py">'+esc(it.py)+'</div>':'')+'</div><div class="row">'+playBtn+'</div>'}
-    else{resultBox(res,best,it.t,y,'bt',it.t,'<button type="button" class="btn sm" id="ok2">'+esc(U.okToo)+'</button><button type="button" class="btn sm" id="tolog">'+esc(U.toLog)+'</button>'+playBtn);
+    else{resultBox(res,best,it.t,y,'bt',it.tr||it.t,'<button type="button" class="btn sm" id="ok2">'+esc(U.okToo)+'</button><button type="button" class="btn sm" id="tolog">'+esc(U.toLog)+'</button>'+playBtn);
       res.insertAdjacentHTML('beforeend','<h2 style="margin-top:6px">'+esc(U.orig)+'</h2><div class="orig"><div lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(it.t)+'</div>'+(it.py?'<div class="py">'+esc(it.py)+'</div>':'')+
         ((it.alts||[]).length?'<div class="sub">'+esc(U.rwAlt)+': '+it.alts.map(esc).join(' · ')+'</div>':'')+(it.n?'<div class="sub">'+esc(it.n)+'</div>':'')+'</div>');
       res.querySelector('#ok2').onclick=next;
@@ -442,11 +447,11 @@ function viewRw(v){const re=()=>go('rw');intro(v,U.rwLede);const R=W.rw[L],ty=S.
       const exact=it.ans.some(a=>compare(a,y).exact);
       if(it.open){res.innerHTML='<div class="fb info"><b class="v">'+esc(U.rwModel)+'</b><span lang="'+(L==='zh'?'zh-CN':L)+'">'+esc(it.ans[0])+'</span><div class="sub" style="margin-top:4px">'+esc(it.n||'')+'</div></div>'+
           '<div class="row"><span class="sub">'+esc(U.rwSelf)+'</span><button type="button" class="btn sm" id="sg1">'+esc(U.rwGot)+'</button><button type="button" class="btn sm" id="sg0">'+esc(U.rwNot)+'</button><button type="button" class="btn sm" id="fbc">'+esc(U.copyFb)+'</button></div><div class="fb good" id="rmsg" hidden></div>';
-        $('sg1').onclick=()=>{S.rw[it.id]=1;save();next()};
-        $('sg0').onclick=()=>{S.rw[it.id]=0;save();addCard({k:'fix',w:y,r:it.ans[0],c:it.src,t:'rw',x:it.n||''});const m=$('rmsg');m.hidden=false;m.textContent=U.added;$('sg0').disabled=true;$('sg1').disabled=true}
+        $('sg1').onclick=()=>{dpW('rw',it.id,true);S.rw[it.id]=1;save();next()};
+        $('sg0').onclick=()=>{dpW('rw',it.id,false,{q:(R.types&&R.types[it.k]?R.types[it.k]+': ':'')+it.src,a:it.ans[0],y:y,ex:it.n||null});S.rw[it.id]=0;save();addCard({k:'fix',w:y,r:it.ans[0],c:it.src,t:'rw',x:it.n||''});const m=$('rmsg');m.hidden=false;m.textContent=U.added;$('sg0').disabled=true;$('sg1').disabled=true}
         $('fbc').onclick=()=>copyText(fbPrompt('Rewrite task ('+R.types[it.k]+'). Original sentence: '+it.src+'. Is my version correct and does it do what the task asks?',y),$('rmsg'))}
-      else if(exact){S.rw[it.id]=1;save();res.innerHTML='<div class="fb good"><b class="v">'+esc(U.rwRight)+'</b>'+esc(it.n||'')+(it.ans.length>1?'<div class="sub" style="margin-top:4px">'+esc(U.rwAlt)+': '+it.ans.filter(a=>!compare(a,y).exact).map(esc).join(' · ')+'</div>':'')+'</div>'}
-      else{S.rw[it.id]=0;save();let best=null;it.ans.forEach(a=>{const r=compare(a,y);if(!best||r.score>best.score)best=r});
+      else if(exact){dpW('rw',it.id,true);S.rw[it.id]=1;save();res.innerHTML='<div class="fb good"><b class="v">'+esc(U.rwRight)+'</b>'+esc(it.n||'')+(it.ans.length>1?'<div class="sub" style="margin-top:4px">'+esc(U.rwAlt)+': '+it.ans.filter(a=>!compare(a,y).exact).map(esc).join(' · ')+'</div>':'')+'</div>'}
+      else{dpW('rw',it.id,false,{q:(R.types&&R.types[it.k]?R.types[it.k]+': ':'')+it.src,a:it.ans[0],acc:it.ans,y:y,ex:it.n||null});S.rw[it.id]=0;save();let best=null;it.ans.forEach(a=>{const r=compare(a,y);if(!best||r.score>best.score)best=r});
         res.innerHTML='<div class="fb bad"><b class="v">'+esc(U.rwWrong)+'</b>'+esc(it.n||'')+'</div>';const box=el('<div style="display:grid;gap:10px;margin-top:10px"></div>');res.appendChild(box);
         resultBox(box,best,it.ans[0],y,'rw',it.src,'<button type="button" class="btn sm" id="ok2">'+esc(U.okToo)+'</button><button type="button" class="btn sm" id="tolog">'+esc(U.toLog)+'</button>');
         box.insertAdjacentHTML('beforeend','<div class="orig"><div><b>'+esc(U.rwModel)+':</b> '+it.ans.map(esc).join(' · ')+'</div></div>');
@@ -524,7 +529,7 @@ function viewLog(v,arg){intro(v,U.logLede);const mode=arg||S.o.lm||'rev';S.o.lm=
   if(!cards().length){box.innerHTML='<p class="empty">'+esc(U.logEmpty)+'</p>';return}
   if(!q.length){box.innerHTML='<p class="empty">'+esc(U.logDone)+'</p><div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn" id="pall">'+esc(U.logPractice)+'</button></div>';$('pall').onclick=()=>go('log','all');return}
   const card=el('<div class="card"></div>');box.appendChild(card);let i=0;
-  function rate(c,ok){if(mode!=='all'){const r=c.srs||{b:0};r.b=ok?Math.min(5,(r.b||0)+1):0;r.d=today()+(ok?IV[r.b]:0);c.srs=r;save();stats()}if(!ok)q.push(c);i++;draw()}
+  function rate(c,ok){dpW('log',c.id||c.r,ok,{q:c.k==='tr'?c.q:(c.c||c.w||''),a:c.r,acc:[c.r],tl:(U.tp&&U.tp[c.t])||c.t||'My mistakes',src:'My mistakes',ex:c.x||null});if(mode!=='all'){const r=c.srs||{b:0};r.b=ok?Math.min(5,(r.b||0)+1):0;r.d=today()+(ok?IV[r.b]:0);c.srs=r;save();stats()}if(!ok)q.push(c);i++;draw()}
   function draw(){if(i>=q.length){card.innerHTML='<p class="empty" style="border:0">'+esc(U.logDone)+'</p>';return}const c=q[i];
     let ask='';if(c.k==='tr')ask='<div class="sub">'+esc(U.logTrQ)+'</div><div class="q src">'+esc(c.q)+'</div>';
     else{const ctx=c.c&&c.w&&c.c.includes(c.w)?esc(c.c).replace(esc(c.w),'<mark>'+esc(c.w)+'</mark>'):(c.c?esc(c.c)+'<br>':'')+(c.c&&c.c.includes(c.w)?'':'<mark>'+esc(c.w||'∅')+'</mark>');

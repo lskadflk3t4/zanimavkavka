@@ -694,7 +694,16 @@ function specOf(k){
 const keyOf=sp=>sp.k==='t'?`§t${sp.i}|${sp.f}|${sp.g}`:sp.k==='m'?'§m'+sp.w:'§'+sp.k+sp.i;
 function dayStreak(){const t=new Date();if(!S.days[dstr(t)])t.setDate(t.getDate()-1);let n=0;while(S.days[dstr(t)]){n++;t.setDate(t.getDate()-1)}return n}
 /* one answer: points, today's count, word score, review schedule */
-function rec(key,ok,words){
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpSp(key){const k=key.charAt(1),v=key.slice(2);if(k==='t'){const p=v.split('|');return {k,i:+p[0],f:+p[1],g:+p[2]}}if(k==='m')return {k,w:v};return {k,i:isNaN(+v)?v:+v}}
+function dpRec(key,ok){try{const lg=dpLog();if(!lg||typeof key!=='string'||key.charAt(0)!=='§')return;const f=window.__dpFID||'hsk',k=key;if(ok){lg.right({f,k});return}
+  const sp=dpSp(key),d=describe(sp);let q=d.b||'';if((sp.k==='b'||sp.k==='l')&&D[sp.i])q=D[sp.i].en||q;if(sp.k==='c'){const r=CFD[sp.i];q=r[2]+'＿＿'+r[3]+(r[7]?' · '+r[7]:'')}
+  if(sp.k==='m'){const v=byW[sp.w]||{};q=v.en||q}if(sp.k==='e'){const x=DE[sp.i];q=x?x.d:q}
+  const r={f,k,q,a:d.a,tl:d.t||'HSK 4',src:d.t||''};if(sp.k==='m'||sp.k==='e'){r.loose=[d.a.split('：')[0]];r.acc=[d.a.split('：')[0]];r.a=d.a.split('：')[0]}
+  if(sp.k==='c'){const x=CFD[sp.i];r.q=null;r.pre=x[2];r.post=x[3];r.a=x[4][0][0];r.acc=[x[4][0][0]];r.sub=x[7]||null;r.ex=x[8]||null}
+  if(sp.k==='b'||sp.k==='l'){const x=D[sp.i];r.acc=x.ans.map(a=>a+x.end);r.loose=x.ans;r.ex=x.p||null}
+  lg.wrong(r)}catch(e){}}
+function rec(key,ok,words){dpRec(key,ok);
   if(ok){S.xp+=10;S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;
   const t=today();S.days[t]=(S.days[t]||0)+1;
   const ds=Object.keys(S.days).sort();if(ds.length>200)ds.slice(0,ds.length-200).forEach(d=>delete S.days[d]);
@@ -1455,7 +1464,7 @@ function flashDeck(box,items,cfg){
   function flip(){if(!card)return;flipped=!flipped;card.classList.remove('enter');card.classList.toggle('flipped',flipped);
     card.children[0].setAttribute('aria-hidden',String(flipped));card.children[1].setAttribute('aria-hidden',String(!flipped));
     if(flipped&&!zhFirst&&cfg.say)say(cfg.say(deck[queue[0]]));paint()}
-  function grade(ok){if(!flipped||!queue.length)return;const i=queue.shift();
+  function grade(ok){if(!flipped||!queue.length)return;const i=queue.shift();try{const v=deck[i];if(v&&v.w&&byW[v.w])dpRec('§m'+v.w,ok)}catch(e){}
     if(ok){known++}else{again.add(i);queue.splice(Math.min(queue.length,3+Math.floor(Math.random()*3)),0,i)}
     vib(ok);show()}
   function done(){card=null;flipped=false;stage.replaceChildren();flipB.hidden=true;paint();
