@@ -286,7 +286,8 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function hash(s){if(s==null)return NULLH;var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length}
   var DAYS=PFX+'shell:days';
-  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS)||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
+  var SHSYNC={};SHSYNC[PFX+'shell:libpins']=1;SHSYNC[PFX+'shell:libplists']=1;
+  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!SHSYNC[k])||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
   function localKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0&&!skip(k))a.push(k)}}catch(e){}return a}
   function enc(k){var b=new TextEncoder().encode(k),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   var meta={};try{meta=JSON.parse(lsg(META)||'{}')||{}}catch(e){meta={}}
@@ -1115,6 +1116,39 @@ function libGroups(){var out=[],by={};LIBX.forEach(function(it){var L=langOf(it.
 var LPK='drillpack:shell:libpins';
 function libPins(){var a=jget(LPK,[]);return Array.isArray(a)?a:[]}
 function libPinToggle(k){var a=libPins(),i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.unshift(k);jset(LPK,a);return i<0}
+/* playlists of pinned recordings: [{id, n:name, k:[recording keys]}] */
+var LPL='drillpack:shell:libplists',PLAY=null,plBar=null;
+function plAll(){var a=jget(LPL,[]);return Array.isArray(a)?a.filter(function(x){return x&&x.id&&Array.isArray(x.k)}):[]}
+function plSave(a){jset(LPL,a)}
+function plGet(id){return plAll().filter(function(x){return x.id===id})[0]||null}
+function plEdit(id,fn){var a=plAll(),x=a.filter(function(y){return y.id===id})[0];if(!x)return null;fn(x,a);plSave(a);return x}
+function plByK(){var m={};(LIBX||[]).forEach(function(it){m[it.f+'|'+it.p]=it});return m}
+function plItems(x){var m=plByK();return x.k.map(function(k){return m[k]}).filter(Boolean)}
+function plName(x){return x.n||'Playlist'}
+function plMeta(x){var it=plItems(x);return it.length+(it.length===1?' recording':' recordings')+' · '+fmtH(it.reduce(function(a,b){return a+(b.d||0)},0))}
+/* play: open the recording, press its Play, and go on to the next one when it has been listened to the end */
+function plStart(id,i){var x=plGet(id);if(!x)return;var it=plItems(x);if(!it.length){sesToast('This playlist is empty');return}
+  i=Math.max(0,Math.min(i||0,it.length-1));PLAY={id:id,i:i,ks:it.map(function(r){return r.f+'|'+r.p})};plPlayCur()}
+function plPlayCur(){if(!PLAY)return;var m=plByK(),k=PLAY.ks[PLAY.i],it=m[k];if(!it){plStop();return}
+  if(ldr&&!ldr.hidden)libDrawerClose(true);PLAY.min=Infinity;PLAY.cur=k;plPaint();libOpen(it.f,it.p);var b=baseOf(it.f),my=k;
+  whenReady(b,function(w){return w.document.getElementById('au')},function(w){
+    if(!w.__dpPlHook){w.__dpPlHook=1;var d=w.document;
+      d.addEventListener('play',function(e){if(PLAY&&e.target&&e.target.id==='au')PLAY.min=Math.min(PLAY.min,e.target.currentTime||0)},true);
+      d.addEventListener('ended',function(e){if(!PLAY||!e.target||e.target.id!=='au')return;var du=e.target.duration||0;
+        if(PLAY.min<=Math.max(3,du*0.5))setTimeout(plNext,1200)},true)}
+    setTimeout(function(){if(!PLAY||PLAY.cur!==my)return;try{var a=w.document.getElementById('au'),pm=w.document.getElementById('pm');
+      if(a&&a.paused){if(pm)pm.click();else{var r=a.play();if(r&&r.catch)r.catch(function(){})}}}catch(e){}},700)})}
+function plNext(){if(!PLAY)return;if(PLAY.i+1>=PLAY.ks.length){var x=plGet(PLAY.id);sesToast('Playlist finished'+(x?' · '+plName(x):''));plStop();return}PLAY.i++;plPlayCur()}
+function plPrev(){if(!PLAY)return;if(PLAY.i>0)PLAY.i--;plPlayCur()}
+function plStop(){PLAY=null;plPaint()}
+function plPaint(){if(!PLAY){if(plBar){plBar.hidden=true;D.body.classList.remove('pl-on')}return}
+  if(!plBar){plBar=D.createElement('div');plBar.className='plbar';plBar.setAttribute('role','region');plBar.setAttribute('aria-label','Playlist');var st=D.getElementById('stage');if(st&&st.parentNode)st.parentNode.insertBefore(plBar,st.nextSibling);else D.body.appendChild(plBar);
+    plBar.addEventListener('click',function(e){var b=e.target.closest('[data-plb]');if(!b)return;var a=b.dataset.plb;if(a==='prev')plPrev();else if(a==='next')plNext();else if(a==='stop')plStop();else if(a==='list'&&PLAY)plOpenView(PLAY.id)})}
+  var x=plGet(PLAY.id),it=plByK()[PLAY.ks[PLAY.i]];
+  plBar.innerHTML='<button type="button" class="plb-i" data-plb="list" title="Show the playlist"><span class="plb-n">♫ '+esc(x?plName(x):'Playlist')+' · '+(PLAY.i+1)+' / '+PLAY.ks.length+'</span><b>'+esc(it?(it.t||it.e):'')+'</b></button>'+
+    '<button type="button" data-plb="prev" aria-label="Previous recording"'+(PLAY.i?'':' disabled')+'>⏮</button><button type="button" data-plb="next" aria-label="Next recording">⏭</button><button type="button" data-plb="stop" aria-label="Stop the playlist">✕</button>';
+  plBar.hidden=false;D.body.classList.add('pl-on')}
+window.__dpPlay=function(){return PLAY};
 function libOpenLang(lang){var last=jget('drillpack:shell:liblang',null);LIB={lang:lang||last||'g-zh',cat:null,q:'',st:''};MLV=null;setToday(true)}
 window.__dpLib=libOpenLang;
 function flagOf(L){return L&&L.btn&&L.btn.querySelector('.ic')?L.btn.querySelector('.ic').innerHTML:''}
@@ -1130,37 +1164,84 @@ function libRender(){if(!window.__dpLibOn){window.__dpLibOn=1;setTimeout(functio
   /* 1. the category tabs */
   h+='<h2 class="sec">Categories</h2><div class="lib-cats">'+cats.map(function(c){var done=c.items.filter(function(it){return it._s===2}).length,tot=c.items.reduce(function(a,it){return a+it.d},0),pc=Math.round(done*100/c.items.length);
     return '<button type="button" class="lib-cat" data-cat="'+esc(c.n)+'"><b>'+esc(c.n)+'</b><small>'+(CATNOTE[c.n]?esc(CATNOTE[c.n])+' · ':'')+c.items.length+' · '+fmtH(tot)+'</small><span class="lib-pc" aria-label="'+done+' of '+c.items.length+' done"><i style="width:'+pc+'%"></i></span><span class="lib-cn">'+(done?done+' / '+c.items.length+' done':'not started')+'</span></button>'}).join('')+'</div>';
-  /* 2. your pinned recordings */
+  /* 2. your playlists */
+  var PLs=plAll();h+='<h2 class="sec">Playlists'+(PLs.length?' <small>'+PLs.length+'</small>':'')+'</h2><div class="pl-grid">'+PLs.map(function(x){var n=plItems(x).length;
+    return '<div class="pl-card'+(PLAY&&PLAY.id===x.id?' on':'')+'"><button type="button" class="pl-open" data-pl="'+esc(x.id)+'"><b>'+esc(plName(x))+'</b><small>'+esc(plMeta(x))+'</small></button><button type="button" class="pl-play" data-plplay="'+esc(x.id)+'" aria-label="Play '+esc(plName(x))+'"'+(n?'':' disabled')+'>▶</button></div>'}).join('')+
+    '<button type="button" class="pl-new" data-plnew="1">＋ New playlist</button></div>';
+  /* 3. your pinned recordings */
   var P=libPins(),byK={};LIBX.forEach(function(it){byK[it.f+'|'+it.p]=it});var mine=P.map(function(k){return byK[k]}).filter(function(it){return it&&langOf(it.f)&&langOf(it.f).id===g.id});
   h+='<h2 class="sec">Pinned recordings</h2>';
-  h+=mine.length?'<ul class="lib-list lib-pinned">'+mine.map(function(it){if(it._c==null){var o=st(it);it._s=o.s;it._c=libCat(it)}return libRow(it,true)}).join('')+'</ul>':
+  h+=mine.length?'<ul class="lib-list lib-pinned">'+mine.map(function(it){if(it._c==null){var o=st(it);it._s=o.s;it._c=libCat(it)}return libRow(it,true,true)}).join('')+'</ul>':
     '<p class="lib-empty">Open a category and tap ☆ next to a recording to keep it here.</p>';
   h+='</div>';pg.innerHTML=h;pg._libcats=ci;if(LIB.cat&&ci[LIB.cat]&&(!ldr||ldr.hidden))libDrawer(LIB.cat)}
-function libRow(it,showCat){var pinned=libPins().indexOf(it.f+'|'+it.p)>=0,S=['○','◐','✓'][it._s]||'○';
+function libRow(it,showCat,canAdd){var pinned=libPins().indexOf(it.f+'|'+it.p)>=0,S=['○','◐','✓'][it._s]||'○';
   return '<li class="s'+it._s+'"><button type="button" class="lib-row" data-lp="'+esc(it.f+'|'+it.p)+'"><span class="st" aria-label="'+['New','Started','Done'][it._s]+'">'+S+'</span><span class="nm"><b>'+esc(it.t||it.e)+'</b>'+(it.e&&it.t?'<small>'+esc(it.e)+'</small>':'')+
     '<small class="mt">'+esc(it.p)+(showCat?' · '+esc(it._c):'')+'</small></span><span class="dur">'+fmtD(it.d)+'</span></button>'+
+    (canAdd?'<button type="button" class="lib-add" data-pladd="'+esc(it.f+'|'+it.p)+'" title="Add to a playlist" aria-label="Add '+esc(it.t||it.e)+' to a playlist">＋</button>':'')+
     '<button type="button" class="lib-pin" data-lpin="'+esc(it.f+'|'+it.p)+'" aria-pressed="'+pinned+'" title="'+(pinned?'Unpin':'Pin')+'" aria-label="'+(pinned?'Unpin ':'Pin ')+esc(it.t||it.e)+'">'+(pinned?'★':'☆')+'</button></li>'}
 /* the drawer: one category's recordings */
 var ldr=null;
-function libDrawer(cat){var c=pg._libcats&&pg._libcats[cat];if(!c)return;LIB.cat=cat;
-  if(!ldr){ldr=D.createElement('div');ldr.className='ldr-back';ldr.hidden=true;D.body.appendChild(ldr);
+function ldrMake(){if(ldr)return;ldr=D.createElement('div');ldr.className='ldr-back';ldr.hidden=true;D.body.appendChild(ldr);
     ldr.addEventListener('click',function(e){if(e.target===ldr||e.target.closest('[data-ldx]')){libDrawerClose();return}
+      if(plClick(e))return;
       var s=e.target.closest('[data-lst]');if(s){LIB.st=s.dataset.lst;libDrawerList();ldr.querySelectorAll('[data-lst]').forEach(function(b){b.setAttribute('aria-pressed',String(b===s))});return}
       var pn=e.target.closest('[data-lpin]');if(pn){var on=libPinToggle(pn.dataset.lpin);pn.setAttribute('aria-pressed',String(on));pn.textContent=on?'★':'☆';pn.title=on?'Unpin':'Pin';sesToast(on?'Pinned':'Unpinned');ldr._dirty=1;return}
       var r=e.target.closest('[data-lp]');if(r){var a=r.dataset.lp.split('|');libDrawerClose(true);libOpen(a[0],a.slice(1).join('|'))}});
     ldr.addEventListener('input',function(e){if(e.target.closest('.ldr-q')){LIB.q=e.target.value;libDrawerList()}});
-    ldr.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();libDrawerClose()}})}
+    ldr.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();libDrawerClose();return}
+      if(e.key==='Enter'&&e.target.closest('.pl-name')){e.preventDefault();var b=ldr.querySelector('[data-plmk],[data-plrnok]');if(b)b.click()}})}
+function ldrShow(html){ldrMake();ldr.innerHTML='<div class="ldr" role="dialog" aria-modal="true">'+html+'</div>';ldr.hidden=false;D.body.classList.add('ldr-on');
+  setTimeout(function(){try{var f=ldr.querySelector('.pl-name')||ldr.querySelector('.ldr-x');f.focus({preventScroll:true})}catch(e){}},30)}
+function ldrTop(t,sub){return '<div class="ldr-grip" aria-hidden="true"></div><div class="ldr-top"><div><h2>'+esc(t)+'</h2>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div><button type="button" class="ldr-x" data-ldx="1" aria-label="Close">✕</button></div>'}
+function libDrawer(cat){var c=pg._libcats&&pg._libcats[cat];if(!c)return;LIB.cat=cat;ldrMake();ldr._mode='cat';
   var done=c.items.filter(function(it){return it._s===2}).length;LIB.q='';
   ldr.innerHTML='<div class="ldr" role="dialog" aria-modal="true" aria-label="'+esc(cat)+'"><div class="ldr-grip" aria-hidden="true"></div><div class="ldr-top"><div><h2>'+esc(cat)+'</h2><small>'+c.items.length+' recordings · '+fmtH(c.items.reduce(function(a,it){return a+it.d},0))+' · '+done+' done</small></div><button type="button" class="ldr-x" data-ldx="1" aria-label="Close">✕</button></div>'+
     '<div class="ldr-f">'+(c.items.length>12?'<input type="search" class="ldr-q lib-q" placeholder="Find a title…" aria-label="Find a title">':'')+'<div class="lib-st" role="group" aria-label="Status">'+[['','All'],['0','New'],['1','Started'],['2','Done']].map(function(x){return '<button type="button" data-lst="'+x[0]+'" aria-pressed="'+((LIB.st||'')===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div><div class="ldr-list"></div></div>';
-  ldr._c=c;ldr.hidden=false;D.body.classList.add('ldr-on');libDrawerList();ldr.querySelector('.ldr-list').scrollTop=0;
+  ldr._c=c;ldr._mode='cat';ldr.hidden=false;D.body.classList.add('ldr-on');libDrawerList();ldr.querySelector('.ldr-list').scrollTop=0;
   setTimeout(function(){try{ldr.querySelector('.ldr-x').focus({preventScroll:true})}catch(e){}},30)}
 function libDrawerList(){var c=ldr._c,q=(LIB.q||'').toLowerCase().trim(),out=ldr.querySelector('.ldr-list');
   var it=c.items.filter(function(x){if(LIB.st&&String(x._s)!==LIB.st)return false;if(q&&(x.t+' '+x.e+' '+x.g+' '+x.p).toLowerCase().indexOf(q)<0)return false;return true});
   if(!it.length){out.innerHTML='<p class="lib-none">Nothing matches.</p>';return}
   var G=[],gi={};it.forEach(function(x){var s=libSub(x);if(!(s in gi)){gi[s]=G.length;G.push({s:s,l:[]})}G[gi[s]].l.push(x)});
   out.innerHTML=G.map(function(g){return (g.s?'<h3>'+esc(g.s)+' <small>'+g.l.length+'</small></h3>':'')+'<ul class="lib-list">'+g.l.map(function(x){return libRow(x,false)}).join('')+'</ul>'}).join('')}
-function libDrawerClose(keep){if(!ldr||ldr.hidden)return;ldr.hidden=true;D.body.classList.remove('ldr-on');if(!keep){LIB.cat=null;if(ldr._dirty&&todayOn&&LIB)renderToday()}ldr._dirty=0}
+function libDrawerClose(keep){if(!ldr||ldr.hidden)return;ldr.hidden=true;D.body.classList.remove('ldr-on');if(!keep){LIB.cat=null;if(ldr._dirty&&todayOn&&LIB)renderToday()}ldr._dirty=0;ldr._mode=null}
+/* the playlist sheets: one playlist · add a recording to playlists · new / rename · add recordings to a playlist */
+function plRowHTML(it,i,n){return '<li><button type="button" class="lib-row" data-plgo="'+i+'"><span class="st pl-no">'+(i+1)+'</span><span class="nm"><b>'+esc(it.t||it.e)+'</b><small class="mt">'+esc(it.p)+' · '+esc(libCat(it))+'</small></span><span class="dur">'+fmtD(it.d)+'</span></button>'+
+  '<span class="pl-ed"><button type="button" data-plmv="-1" data-i="'+i+'" aria-label="Move up"'+(i?'':' disabled')+'>↑</button><button type="button" data-plmv="1" data-i="'+i+'" aria-label="Move down"'+(i<n-1?'':' disabled')+'>↓</button><button type="button" data-plrm="'+i+'" aria-label="Remove from the playlist">✕</button></span></li>'}
+function plOpenView(id){var x=plGet(id);if(!x){libDrawerClose();return}var it=plItems(x);
+  if(it.length!==x.k.length)plEdit(id,function(y){var m=plByK();y.k=y.k.filter(function(k){return m[k]})});
+  ldrShow(ldrTop(plName(x),plMeta(x))+'<div class="ldr-f pl-act"><button type="button" class="pl-go" data-plgo="0"'+(it.length?'':' disabled')+'>▶ Play</button><button type="button" data-plshuf="1"'+(it.length>1?'':' disabled')+'>⇄ Shuffle</button><button type="button" data-pladdto="1">＋ Add recordings</button><button type="button" data-plren="1">Rename</button><button type="button" class="pl-del" data-pldel="1">Delete</button></div>'+
+    '<div class="ldr-list">'+(it.length?'<ul class="lib-list pl-list">'+it.map(function(r,i){return plRowHTML(r,i,it.length)}).join('')+'</ul>':'<p class="lib-empty">No recordings yet. Tap “＋ Add recordings”, or ＋ next to a pinned recording.</p>')+'</div>');
+  ldr._mode='pl';ldr._pl=id;ldr.querySelector('.ldr').setAttribute('aria-label',plName(x))}
+function plNameSheet(title,val,btn,attr,sub){ldrShow(ldrTop(title,sub)+'<div class="ldr-f pl-nm"><input type="text" class="pl-name lib-q" maxlength="60" placeholder="Playlist name" aria-label="Playlist name" value="'+esc(val||'')+'"><button type="button" class="pl-go" '+attr+'>'+btn+'</button></div>')}
+function plNew(addK){ldr&&(ldr._addK=null);plNameSheet('New playlist','','Create','data-plmk="1"',addK?'The recording will be added to it':'');ldr._mode='plnew';ldr._addK=addK||null}
+function plAddSheet(k){var it=plByK()[k],P=plAll();
+  ldrShow(ldrTop('Add to a playlist',it?(it.t||it.e):'')+'<div class="ldr-list">'+(P.length?'<ul class="lib-list pl-pick">'+P.map(function(x){var on=x.k.indexOf(k)>=0;
+    return '<li><button type="button" class="lib-row" data-plt="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="st">'+(on?'✓':'＋')+'</span><span class="nm"><b>'+esc(plName(x))+'</b><small class="mt">'+esc(plMeta(x))+'</small></span></button></li>'}).join('')+'</ul>':'')+
+    '<button type="button" class="pl-new" data-plnew="1">＋ New playlist</button></div>');ldr._mode='pladd';ldr._addK=k;ldr.querySelector('.ldr').setAttribute('aria-label','Add to a playlist')}
+function plAddTo(id){var x=plGet(id);if(!x)return;var m=plByK(),P=libPins().map(function(k){return m[k]}).filter(Boolean);
+  ldrShow(ldrTop('Add to '+plName(x),'Your pinned recordings')+'<div class="ldr-list">'+(P.length?'<ul class="lib-list pl-pick">'+P.map(function(it){var k=it.f+'|'+it.p,on=x.k.indexOf(k)>=0;
+    return '<li><button type="button" class="lib-row" data-plt2="'+esc(k)+'" aria-pressed="'+on+'"><span class="st">'+(on?'✓':'＋')+'</span><span class="nm"><b>'+esc(it.t||it.e)+'</b><small class="mt">'+esc(it.p)+' · '+esc(libCat(it))+'</small></span><span class="dur">'+fmtD(it.d)+'</span></button></li>'}).join('')+'</ul>':'<p class="lib-empty">Pin recordings first: open a category and tap ☆.</p>')+
+    '<div class="pl-done"><button type="button" class="pl-go" data-plback="1">Done</button></div></div>');ldr._mode='pladdto';ldr._pl=id}
+function plClick(e){var t=e.target,b;if(!ldr||!ldr._mode||ldr._mode==='cat')return false;var id=ldr._pl;
+  if((b=t.closest('[data-plmk]'))){var v=(ldr.querySelector('.pl-name').value||'').trim()||'Playlist '+(plAll().length+1),nx={id:'pl'+Date.now().toString(36),n:v,k:ldr._addK?[ldr._addK]:[]},a=plAll();a.push(nx);plSave(a);ldr._dirty=1;
+    sesToast(ldr._addK?'Added to '+v:'Playlist created');if(ldr._addK)libDrawerClose();else plOpenView(nx.id);return true}
+  if(t.closest('[data-plnew]')){plNew(ldr._mode==='pladd'?ldr._addK:null);return true}
+  if((b=t.closest('[data-plt]'))){var on;plEdit(b.dataset.plt,function(x){var i=x.k.indexOf(ldr._addK);if(i>=0)x.k.splice(i,1);else x.k.push(ldr._addK);on=i<0});ldr._dirty=1;plAddSheet(ldr._addK);sesToast(on?'Added':'Removed');return true}
+  if((b=t.closest('[data-plt2]'))){var k=b.dataset.plt2,on2;plEdit(id,function(x){var i=x.k.indexOf(k);if(i>=0)x.k.splice(i,1);else x.k.push(k);on2=i<0});ldr._dirty=1;b.setAttribute('aria-pressed',String(on2));b.querySelector('.st').textContent=on2?'✓':'＋';return true}
+  if(t.closest('[data-plback]')){plOpenView(id);return true}
+  if((b=t.closest('[data-plgo]'))){plStart(id,+b.dataset.plgo);return true}
+  if(t.closest('[data-plshuf]')){var x=plGet(id);if(x){var ks=plItems(x).map(function(r){return r.f+'|'+r.p});for(var i=ks.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=ks[i];ks[i]=ks[j];ks[j]=tmp}
+    if(ks.length){PLAY={id:id,i:0,ks:ks};plPlayCur()}}return true}
+  if((b=t.closest('[data-plmv]'))){var i0=+b.dataset.i,d=+b.dataset.plmv;plEdit(id,function(x){var j=i0+d;if(j<0||j>=x.k.length)return;var q=x.k[i0];x.k[i0]=x.k[j];x.k[j]=q});ldr._dirty=1;plOpenView(id);
+    var f=ldr.querySelector('[data-plmv="'+d+'"][data-i="'+(i0+d)+'"]');if(f&&!f.disabled)try{f.focus({preventScroll:false})}catch(e){}return true}
+  if((b=t.closest('[data-plrm]'))){plEdit(id,function(x){x.k.splice(+b.dataset.plrm,1)});ldr._dirty=1;plOpenView(id);sesToast('Removed from the playlist');return true}
+  if(t.closest('[data-pladdto]')){plAddTo(id);return true}
+  if(t.closest('[data-plren]')){var x2=plGet(id);plNameSheet('Rename playlist',x2?plName(x2):'','Save','data-plrnok="1"');ldr._mode='plren';ldr._pl=id;return true}
+  if(t.closest('[data-plrnok]')){var v2=(ldr.querySelector('.pl-name').value||'').trim();if(v2)plEdit(id,function(x){x.n=v2});ldr._dirty=1;plOpenView(id);if(PLAY&&PLAY.id===id)plPaint();return true}
+  if((b=t.closest('[data-pldel]'))){if(b.dataset.sure){var a2=plAll().filter(function(x){return x.id!==id});plSave(a2);if(PLAY&&PLAY.id===id)plStop();ldr._dirty=1;libDrawerClose();sesToast('Playlist deleted');}
+    else{b.dataset.sure='1';b.textContent='Tap again to delete';b.classList.add('sure')}return true}
+  return false}
 function libOpen(f,p){var b=baseOf(f);openFid(f,false);
   if(f==='rul')whenReady(b,function(w){return w.document.getElementById('lessonList')},function(w){w.location.hash='#l/'+encodeURIComponent(p)});
   else whenReady(b,function(w){var s=w.document.getElementById('psel');return s&&s.options.length>1},function(w){var s=w.document.getElementById('psel');
@@ -1171,6 +1252,10 @@ pg.addEventListener('click',function(e){if(!LIB)return;
   var lg_=e.target.closest('[data-lib-lang]');if(lg_){LIB={lang:lg_.dataset.libLang,cat:null,q:'',st:''};renderToday();return}
   var c=e.target.closest('[data-cat]');if(c){libDrawer(c.dataset.cat);return}
   var pn=e.target.closest('[data-lpin]');if(pn){libPinToggle(pn.dataset.lpin);renderToday();return}
+  var q;if((q=e.target.closest('[data-pladd]'))){plAddSheet(q.dataset.pladd);return}
+  if((q=e.target.closest('[data-plplay]'))){plStart(q.dataset.plplay,0);return}
+  if((q=e.target.closest('[data-pl]'))){plOpenView(q.dataset.pl);return}
+  if(e.target.closest('[data-plnew]')){plNew(null);return}
   var r=e.target.closest('[data-lp]');if(r){var a=r.dataset.lp.split('|');libOpen(a[0],a.slice(1).join('|'))}});
 function whenReady(id,test,fn){var n=0;(function poll(){var f=frameOf(id),w=null,ok=false;try{w=f&&f.contentWindow;ok=!!(w&&w.document.readyState==='complete'&&test(w))}catch(e){}
   if(ok){setTimeout(function(){fn(w)},80);return}if(++n<120)setTimeout(poll,100)})()}
