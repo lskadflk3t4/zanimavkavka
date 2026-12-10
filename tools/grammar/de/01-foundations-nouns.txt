@@ -1,0 +1,243 @@
+// ===================== Deutsch 1–2: foundations, nouns =====================
+# Foundations: how German grammar works | The building blocks: word classes, inflection, the four cases, gender, number, valency, sentence parts
+
+@ wortarten | A1 | Wortarten | Parts of speech (word classes) | word classes parts of speech Wortarten flektierbar unflektierbar
+German grammar divides words into inflecting and non-inflecting classes. Knowing which class a word belongs to tells you which endings it can take.
+- Inflecting (flektierbar): Verb (conjugated: person, number, tense, mood, voice), Substantiv/Nomen, Artikel(wort), Pronomen, Adjektiv (all declined: case, number, gender).
+- Non-inflecting (unflektierbar): Adverb, Präposition, Konjunktion (coordinating and subordinating), Partikel (modal, focus, degree, answer, negation particles), Interjektion.
+- Some words change class without changing form: lesen (verb) → das Lesen (noun); schnell (adjective) used as an adverb: Er läuft schnell.
+~ German adjectives used as adverbs stay uninflected and have no -ly: gut = good AND well. Adverbs proper (gern, oft, hier) cannot be declined at all: *ein oftes Problem.
+= Der kleine Hund schläft heute leider im Garten. | Article – adjective – noun – verb – adverb – particle – preposition+article – noun.
+= Sie singt schön. | She sings beautifully. (adjective used adverbially, no ending)
+> kasus-ueberblick, flexion
+
+@ flexion | A1 | Flexion: Deklination und Konjugation | Inflection: declension and conjugation | inflection declension conjugation endings Flexion
+German shows grammatical relations mostly through endings, which is why word order can be freer than in English.
+- Konjugation (verbs): person (1/2/3), number (sg/pl), tense, mood (Indikativ, Konjunktiv I/II, Imperativ), voice (Aktiv/Passiv).
+- Deklination (nouns, articles, pronouns, adjectives): case, number, gender. The information is spread over the whole noun phrase: often the article carries it, not the noun (den Männern: article and noun both mark dative plural).
+- Monoflexion principle: in a noun phrase the case/gender signal usually appears once, strongly — on the article, or on the adjective if there is no article: der gute Wein / guter Wein.
+~ Because of syncretism (one form, several functions), the same ending can be ambiguous: die = nom/acc fem and plural; der = nom masc, dat/gen fem, gen pl. Context and word order resolve it.
+= Den Hund beißt der Mann. | The man bites the dog. (den = accusative: the dog is the object even in first position)
+= Guter Wein ist teuer. / Der gute Wein ist teuer. | Good wine is expensive. (strong ending on the adjective when there is no article)
+> adj-dekl-ueberblick, kasus-ueberblick, monoflexion
+
+@ kasus-ueberblick | A1 | Die vier Fälle | The four cases (overview) | cases Nominativ Akkusativ Dativ Genitiv Kasus overview
+German has four cases. Each noun phrase's case is decided by its role (subject, object…), by the verb, by a preposition, or by an adjective.
+- Nominativ: subject; predicate noun after sein, werden, bleiben, heißen (Er ist Lehrer).
+- Akkusativ: direct object; after Akk-prepositions (durch, für, gegen, ohne, um…); many time expressions (jeden Tag, den ganzen Abend); measure (einen Meter lang).
+- Dativ: indirect object (recipient, beneficiary); objects of dative verbs (helfen, danken, gefallen); after Dat-prepositions (aus, bei, mit, nach, seit, von, zu…); "free" datives (Ethical dative, possessor: Mir tut der Kopf weh).
+- Genitiv: possessor/attribute (das Auto meines Vaters); after Gen-prepositions (wegen, trotz, während); objects of a few verbs and adjectives (gedenken, bedürfen; bewusst, sicher); adverbial time (eines Tages).
+! English has lost case on nouns; German makes you mark it on articles, adjectives and pronouns. "The man" is der/den/dem/des Mann(es) depending on its role.
+= Der Lehrer gibt dem Schüler das Buch des Bruders. | The teacher gives the pupil the brother's book. (Nom – Dat – Akk – Gen)
+= Wir bleiben den ganzen Tag zu Hause. | We're staying at home all day. (time: accusative)
+> nominativ, akkusativ, dativ, genitiv-funktion, rektion
+
+@ nominativ | A1 | Nominativ | Nominative case | Nominativ subject predicative Gleichsetzungsnominativ wer
+The case of the subject, of predicate nouns after copula verbs (sein, werden, bleiben, scheinen, heißen, gelten als), of address and of naming. Question: Wer/Was?
+- Gleichsetzungsnominativ: Mein Bruder ist Arzt. Sie wird Ingenieurin. Er bleibt mein Freund.
+- Appositions agree in case: Herr Müller, unser Chef, …
+x Er ist einen guten Freund. => Er ist ein guter Freund. | after sein the predicate noun is nominative, not accusative
+= Das ist der neue Kollege. | This is the new colleague.
+> kasus-ueberblick, apposition
+
+@ akkusativ | A1 | Akkusativ | Accusative case | Akkusativ direct object wen den einen
+The case of the direct object and of everything governed by accusative verbs, prepositions and some adjectives (wert, gewohnt, los, satt, leid: Ich bin das leid). Question: Wen/Was? Only masculine singular differs visibly from the nominative: der → den, ein → einen, er → ihn.
+- Double accusative: lehren, kosten, nennen, fragen, abfragen: Das kostet mich viel Geld; Er nannte ihn einen Lügner.
+- Adverbial accusative: time and measure (jeden Montag, einen Moment, zwei Kilo schwer).
+~ Feminine, neuter and plural look the same in Nom and Akk — so the "accusative problem" is only masculine singular (and the pronouns ich/mich, du/dich, er/ihn, wir/uns, ihr/euch).
+x Ich habe ein Bruder. => Ich habe einen Bruder. | masculine accusative: einen
+= Ich sehe den Mann, die Frau, das Kind. | I see the man, the woman, the child.
+> kasus-ueberblick, rektion, n-deklination
+
+@ dativ | A1 | Dativ | Dative case | Dativ indirect object wem dem der den -n plural
+The case of the indirect object (usually a person: recipient, beneficiary, experiencer) and of dative verbs, prepositions and adjectives (ähnlich, dankbar, fremd, treu, nützlich, egal). Question: Wem?
+- Endings: dem (m/n), der (f), den + -n (pl): mit den Kindern. Plural nouns add -n unless they end in -n or -s: den Autos.
+- Dative verbs (intransitive, one object in dative): helfen, danken, gefallen, gehören, gratulieren, antworten, folgen, glauben (a person), vertrauen, begegnen, schmecken, passen, fehlen, wehtun.
+- Free datives: Dativus commodi (Ich trage dir den Koffer), possessive dative (Er wäscht sich die Hände), ethical dative (Komm mir ja pünktlich!), judicantis (Das ist mir zu laut).
+- The old dative -e (dem Manne, im Jahre, zu Hause, nach Hause) survives in set phrases.
+! English "help him" is direct object; German helfen takes the dative: Ich helfe ihm. English "I like it" turns round: Es gefällt mir.
+x Ich helfe dich. => Ich helfe dir. | helfen + dative
+x mit den Kinder => mit den Kindern | dative plural adds -n
+= Ich habe meiner Mutter Blumen geschenkt. | I gave my mother flowers.
+= Mir ist kalt. | I'm cold. (experiencer dative, no subject)
+> kasus-ueberblick, rektion, freier-dativ, objektreihenfolge
+
+@ genitiv-funktion | A2 | Genitiv | Genitive case | Genitiv possession wessen des der -s -es attributive
+The case of the possessor or attribute of a noun (die Farbe des Autos), of genitive prepositions (wegen, trotz, während, statt, innerhalb…), of a few verbs (gedenken, bedürfen, sich erinnern [archaic], anklagen + Gen) and adjectives (bewusst, sicher, schuldig, müde, mächtig), and of adverbial expressions (eines Tages, meines Wissens, letzten Endes). Question: Wessen?
+- Masc/neut nouns take -s or -es: des Vaters, des Hauses, des Mannes; -es after -s, -ß, -x, -z, -sch, -st and often after one-syllable nouns.
+- Proper names: Annas Buch (no apostrophe in standard spelling, except after s/x/z: Hans' Auto).
+- Order: the genitive normally FOLLOWS its noun (das Haus meines Vaters); only names and some fixed phrases precede (Peters Haus, Gottes Segen).
+% In everyday speech the genitive is in retreat: von + dative replaces it (das Auto von meinem Vater), dative after wegen/trotz is common (wegen dem Wetter). In writing, the genitive is still expected; Duden accepts the dative after wegen only as colloquial.
+~ A genitive plural without any article must be replaced: *der Preis Bücher → der Preis von Büchern (no visible genitive marker otherwise).
+= Das ist das Auto meines Vaters. | That's my father's car.
+= Trotz des Regens gingen wir spazieren. | Despite the rain we went for a walk.
+= Er wurde des Mordes angeklagt. | He was charged with murder.
+x die Mutter von Peter's Freund => die Mutter von Peters Freund / die Mutter des Freundes von Peter | no apostrophe in the genitive -s
+> kasus-ueberblick, praep-genitiv, genitiv-schwund, genitiv-schwund
+
+@ genus | A1 | Genus | Grammatical gender | gender Genus maskulin feminin neutrum der die das
+Every German noun has one of three genders: masculine (der), feminine (die), neuter (das). Gender is a property of the word, not of the thing: das Mädchen (girl) is neuter, der Löffel masculine, die Gabel feminine, das Messer neuter. In the plural all genders share die.
+- Learn every noun with its article. The rules (by meaning and by ending) cover a large part of the vocabulary — see "Gender rules".
+- Pronouns follow the grammatical gender: Wo ist der Löffel? — Er liegt dort (not "es").
+! English "it" covers all things; German uses er/sie/es by gender: Der Tisch? Er ist neu.
+% With people, natural gender often wins in pronouns a little later in the text: Das Mädchen … sie hat … (accepted, especially at a distance from the noun).
+= der Tisch, die Lampe, das Buch – die Tische, die Lampen, die Bücher | the table, the lamp, the book – plurals all with die
+= Wo ist meine Tasche? – Sie liegt auf dem Stuhl. | Where's my bag? – It's on the chair.
+> genus-regeln, genus-doppelt, kongruenz-pronomen
+
+@ numerus | A1 | Numerus | Number: singular and plural | singular plural Numerus Einzahl Mehrzahl
+German has singular and plural. Plural is marked on the noun (five main patterns, often with Umlaut), on the article (die, den…) and on the verb.
+- Some nouns exist only in the plural (Pluralia tantum: Eltern, Leute, Ferien, Kosten, Geschwister, Lebensmittel, Shorts) or practically only in the singular (Singularia tantum: Milch, Obst, Gepäck, Durst, Hunger, Polizei, Glück).
+- Measure nouns after numbers usually stay singular: zwei Kilo, drei Glas Bier, fünf Euro, zehn Grad; but feminine ones in -e pluralize: zwei Tassen Kaffee, drei Flaschen.
+! English "the police are", "my trousers are", "information is"… German Polizei is singular, Hose is singular (eine Hose = one pair), Informationen is plural.
+= Die Polizei ist schon da. | The police are already here.
+= Ich hätte gern zwei Kilo Äpfel und drei Glas Wein. | Two kilos of apples and three glasses of wine, please.
+> plural, plural-tantum
+
+@ valenz | B1 | Valenz | Valency (how many and which complements a verb needs) | valency Valenz Ergänzung Angabe complement adjunct argument structure
+A verb "opens slots" for complements (Ergänzungen) — subject, objects in particular cases, prepositional objects, directional or situative complements — and these are obligatory or optional. Free adjuncts (Angaben: time, cause, manner) can always be added.
+- Zero-place: es regnet. One-place: Er schläft. Two-place: Sie liest ein Buch / Ich helfe dir. Three-place: Ich gebe dir das Buch. Four-place (rare): Ich übersetze dir den Text aus dem Englischen ins Deutsche.
+- Complement types: E-nom, E-akk, E-dat, E-gen, E-präp (warten auf), E-sit (wohnen in), E-dir (fahren nach), E-adj/prädikativ (Er ist krank), E-verb (lässt ihn kommen).
+~ The same verb can have different valencies with different meanings: denken (think) / denken an + Akk (think of) / denken über + Akk (have an opinion on).
+= Er wohnt in Hamburg. | He lives in Hamburg. (wohnen needs a place complement: *Er wohnt.)
+= Ich erinnere dich an den Termin. | I'm reminding you of the appointment. (E-nom, E-akk, E-präp)
+> rektion, praep-verben, satzglieder
+
+@ satzglieder | B1 | Satzglieder | Sentence constituents (syntactic functions) | Subjekt Prädikat Objekt Adverbial Attribut constituents Umstellprobe
+Satzglieder are the parts of a clause that can be moved as a block into the first position (Umstellprobe/Verschiebeprobe). The verb (Prädikat) is not a Satzglied but the frame.
+- Subjekt, Prädikat (finite verb + non-finite parts), Objekte (Akk, Dat, Gen, Präpositionalobjekt), Adverbiale (Lokal-, Temporal-, Modal-, Kausal-, Final-, Konzessiv-, Konditional-), Prädikativ (Er ist müde; Sie wird Ärztin).
+- Attribute are NOT Satzglieder but parts of them: [Das Haus meines Vaters] steht am See.
+- Test: what can stand alone before the finite verb in a main clause is one Satzglied.
+= [Gestern] [hat] [mein Bruder] [im Garten] [einen Igel] [gefunden]. | Yesterday my brother found a hedgehog in the garden.
+= [Einen Igel] hat mein Bruder gestern im Garten gefunden. | (the object can move to the front as a whole)
+> verbzweit, vorfeld, valenz
+
+# Nouns (Substantive) | Gender rules, plural formation, n-declension, declension of names, nominalisation, compounds
+
+@ genus-regeln | A2 | Genusregeln | Rules for predicting gender | gender rules suffix -ung -heit -keit -chen -lein meaning masculine feminine neuter
+Gender can be predicted for many nouns from meaning or ending.
+- Masculine by ending: -er (agent: der Lehrer, der Computer), -ling (Frühling), -ig (Honig), -ich (Teppich), -ismus, -or (Motor), -ant/-ent (Student), -ast, -us. By meaning: male persons, days, months, seasons (der Montag, der Mai, der Winter), compass points, weather (Regen, Schnee, Wind), most alcoholic drinks (der Wein; but das Bier), car makes (der BMW), rocks and minerals.
+- Feminine by ending: -ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ie, -ur, -enz, -anz, -ei, -in (female persons). Most nouns in -e (die Lampe; ~90 %). By meaning: female persons (except Mädchen, Weib), most trees and flowers (die Eiche, die Rose), numbers as nouns (die Drei), motorbike and aircraft makes, ship names.
+- Neuter by ending: -chen, -lein (diminutives: das Mädchen, das Fräulein), -ment (Dokument), -um (Museum), -ma (Thema), Ge-…-e (Gebirge), -tum (mostly: das Eigentum; but der Reichtum, der Irrtum). By meaning: nominalised verbs and adjectives (das Lesen, das Gute), metals and chemical elements (das Gold; but der Stahl, die Bronze), colours (das Blau), languages (das Deutsche), hotels, cinemas, cafés, most countries and cities (das schöne Berlin), young of animals (das Kalb, das Lamm).
++ Countries with an article: die Schweiz, die Türkei, die Ukraine, die USA (pl), der Iran, der Irak, der Libanon, die Niederlande (pl).
++ Exceptions to -e: der Käse, der Junge, der Name, der Gedanke, das Auge, das Ende, das Interesse.
+~ Compounds take the gender of the LAST element: das Haus + die Tür → die Haustür; die Hand + der Schuh → der Handschuh.
+= die Zeitung, die Freiheit, die Möglichkeit, die Nation | all feminine by their ending
+= der Sommer, der Montag, der Regen, der Lehrer | all masculine by meaning or ending
+x der Mädchen => das Mädchen | -chen is always neuter
+> genus, genus-doppelt, komposita
+
+@ genus-doppelt | B2 | Doppeltes Genus | Nouns with two genders (and two meanings) | homonyms gender der See die See der Band das Band
+Some nouns have two genders with different meanings (and often different plurals); a few vary regionally with the same meaning.
+- der See (lake) / die See (sea); der Band (volume, pl. Bände) / das Band (ribbon, pl. Bänder; bond, pl. Bande) / die Band (music band); der Leiter (leader) / die Leiter (ladder); das Steuer (steering wheel) / die Steuer (tax); der Gehalt (content) / das Gehalt (salary); der Kiefer (jaw) / die Kiefer (pine); der Tor (fool) / das Tor (gate, goal); die Mark (currency) / das Mark (marrow); der Verdienst (earnings) / das Verdienst (merit); der Erbe (heir) / das Erbe (inheritance); der Bund (alliance) / das Bund (bunch); die Heide (heath) / der Heide (heathen); der Kunde (customer) / die Kunde (news, archaic).
+- Same meaning, two genders (regional or free): der/das Joghurt, der/das Teller (das in Switzerland), der/das Virus (das in medicine), die/das Cola (das in the South), der/das Liter, das/der Radio (der in Switzerland), der/das Bonbon, der/das Keks (das in Austria), der/das E-Mail (das in South Germany, Austria, Switzerland).
+= Wir segeln auf der See, nicht auf dem See. | We're sailing on the sea, not on the lake.
+= Die Steuer ist zu hoch, er sitzt am Steuer. | The tax is too high; he's at the wheel.
+> genus-regeln, variation-regional
+
+@ plural | A1 | Pluralbildung | Plural formation | plural endings -e -er -en -n -s Umlaut Pluraltypen
+German has five plural markers, some with Umlaut. Gender and ending give strong tendencies:
+- -e (often with Umlaut for masc.): der Tag → Tage, der Stuhl → Stühle, die Hand → Hände (one-syllable fem. with Umlaut), das Jahr → Jahre.
+- -er (always Umlaut if possible): mostly neuter one-syllable nouns: das Kind → Kinder, das Buch → Bücher, das Haus → Häuser; some masculine: der Mann → Männer, der Wald → Wälder.
+- -(e)n (no Umlaut): almost all feminines: die Frau → Frauen, die Lampe → Lampen, die Zeitung → Zeitungen; weak masculines: der Student → Studenten.
+- zero plural (sometimes Umlaut): masculine and neuter in -er, -el, -en and -chen/-lein: der Lehrer → Lehrer, der Vater → Väter, das Mädchen → Mädchen, der Garten → Gärten.
+- -s: loanwords, abbreviations, names, words ending in a full vowel: Autos, Kameras, LKWs, die Müllers, Omas, Hotels.
++ Feminine -in doubles the n: die Lehrerin → Lehrerinnen. Nouns in -nis: das Ergebnis → Ergebnisse.
++ Greek/Latin plurals: das Museum → Museen, das Thema → Themen/Themata, das Visum → Visa/Visen, das Praktikum → Praktika, der Atlas → Atlanten/Atlasse, das Lexikon → Lexika.
+~ Double plurals with different meanings: Worte (coherent words, sayings) vs Wörter (single words); Banken (banks) vs Bänke (benches); Mütter (mothers) vs Muttern (nuts for bolts); Strauße (bouquets) vs Strauße (ostriches; same form, different singular gender: der Strauß).
+= der Apfel → die Äpfel, das Auto → die Autos, die Stadt → die Städte | three patterns
+= Seine Worte haben mich berührt. Das Wörterbuch hat 50.000 Wörter. | His words moved me. The dictionary has 50,000 words.
+x die Kinds => die Kinder | -s plural is only for loanwords, names, abbreviations and vowel-final words
+> numerus, dativ, plural-tantum
+
+@ plural-tantum | B1 | Pluralia und Singularia tantum | Nouns with only a plural or only a singular | pluralia tantum singularia tantum Eltern Leute Ferien Obst Gepäck
+- Only plural: Eltern, Leute, Geschwister, Ferien, Kosten, Lebensmittel, Möbel (rare sg Möbelstück), Spirituosen, Trümmer, Alpen, USA, Niederlande, Masern, Pocken, Jeans (also sg), Leute.
+- Only singular (mass and collective nouns): Obst, Gemüse, Gepäck, Besteck, Geschirr, Milch, Fleisch, Hunger, Durst, Polizei, Publikum, Vieh, Glück, Mut, Liebe (as concept). Plural through compounds: Obstsorten, Gepäckstücke, Ratschläge (der Rat → Ratschläge).
+- Some plural-only meanings: der Rat (advice) — Ratschläge; das Unglück — Unglücksfälle; der Tod — Todesfälle; der Streit — Streitigkeiten; der Sport — Sportarten.
+! English "furniture" (sg) = German Möbel (pl); English "the news is" = die Nachrichten sind (pl); English "advice" (uncountable) = ein Rat / Ratschläge (countable).
+= Meine Eltern wohnen in Wien. | My parents live in Vienna.
+= Er gab mir zwei gute Ratschläge. | He gave me two good pieces of advice.
+> numerus, plural
+
+@ n-deklination | B1! | n-Deklination | Weak masculine nouns (n-declension) | n-Deklination schwache Maskulina Student Junge Herr Name -en accusative dative genitive
+A group of masculine nouns takes -(e)n in EVERY case except the nominative singular: der Student, den Studenten, dem Studenten, des Studenten.
+- Masculines in -e for living beings: der Junge, Kollege, Kunde, Löwe, Neffe, Affe, Franzose, Russe.
+- Foreign words in -ant, -ent, -ist, -at, -oge, -soph, -graf, -et: der Praktikant, Student, Journalist, Soldat, Biologe, Philosoph, Fotograf, Planet.
+- Others: der Mensch, Herr (den Herrn, pl. die Herren), Nachbar, Bauer, Bär, Held, Prinz, Graf, Fürst, Narr, Spatz.
+- A few take -ens in the genitive: der Name → des Namens; also Buchstabe, Gedanke, Funke, Friede, Glaube, Wille, Same, Haufe. And das Herz: des Herzens, dem Herzen, das Herz (acc).
+% In casual speech the ending is often dropped (*Ich habe einen Student gefragt, *mit dem Kollege) — this is noticed as incorrect in writing and exams.
+~ Without an article, the noun after a preposition loses the ending in the dative/acc singular in some set phrases and before names: Herrn Müller (letter address) keeps it: Sehr geehrter Herr Müller / an Herrn Müller.
+x Ich kenne den Student. => Ich kenne den Studenten. | weak masculine: -en in the accusative
+x Gib das dem Junge. => Gib das dem Jungen. | dative -n
+= Wir haben unseren neuen Nachbarn kennengelernt. | We've met our new neighbour.
+= Das ist das Auto des Kollegen. | That's the colleague's car.
+> akkusativ, dativ, adj-nomen
+
+@ eigennamen | B2 | Deklination von Eigennamen | Declension of proper names and titles | names genitive Goethes Herrn Müller Titel Peters
+- Personal names without article take only the genitive -s: Goethes Werke, Marias Fahrrad, Frau Meiers Büro. Names in -s, -ß, -x, -z take an apostrophe: Hans' Buch, Max' Freundin (spoken: das Buch von Hans).
+- With article or determiner the name is uninflected: die Werke des jungen Goethe, die Schwester der Anna.
+- Several name parts: only the last is inflected: Johann Wolfgang von Goethes Gedichte.
+- Titles: Herr is always inflected (an Herrn Schmidt); other titles before the name are not when the name follows without article: Professor Webers Vorlesung; but die Vorlesung des Professors Weber.
+- Geographic names: neuter/masculine take -s: die Hauptstadt Deutschlands, die Gipfel des Himalaja(s); feminines take nothing: die Berge der Schweiz.
+% Spoken German prefers von: die Freundin von Max, das Auto von Frau Meier; southern colloquial "dem Peter sein Auto" (possessive dative) is non-standard.
+= Das ist Annas Wohnung. | That's Anna's flat.
+= Brief an Herrn Dr. Klein | Letter to Dr Klein (Herr declined)
+> genitiv-funktion, possessiver-dativ
+
+@ substantivierung | B1 | Substantivierung (Nominalisierung) | Nominalisation of verbs and adjectives | nominalisation conversion das Lesen das Gute der Deutsche capital letter
+Any verb infinitive and any adjective can become a noun (Konversion); it is then capitalised.
+- Verb → neuter noun: lesen → das Lesen; beim Autofahren, zum Schlafen, das Zusammenleben.
+- Adjective / participle → noun with ADJECTIVE endings: der Kranke, ein Kranker, die Angestellten, mein Bekannter, etwas Neues, nichts Gutes, alles Gute.
+- After etwas, nichts, viel, wenig, allerlei: strong neuter (etwas Schönes); after alles: weak (alles Schöne).
+- Other parts of speech: das Ja, das Wenn und Aber, das Hin und Her, das Du (anbieten).
+~ Nominalisation is the backbone of written "Nominalstil": Nach dem Erhalt der Unterlagen… instead of Nachdem wir die Unterlagen erhalten haben…
+= Beim Kochen höre ich Musik. | I listen to music while cooking.
+= Ich wünsche dir alles Gute und viel Erfolg! | I wish you all the best and lots of success!
+= Er hat nichts Neues erzählt. | He didn't tell us anything new.
+x etwas neues => etwas Neues | the nominalised adjective is capitalised
+> adj-nomen, nominalstil, gross-klein
+
+@ adj-nomen | B1! | Substantivierte Adjektive und Partizipien | Adjectival nouns (der Deutsche, ein Deutscher) | adjectival noun der Deutsche ein Deutscher der Angestellte Bekannter Beamte Verwandte
+Nouns made from adjectives and participles keep ADJECTIVE declension, so the ending changes with the article: der Deutsche – ein Deutscher; die Deutschen – Deutsche; der Angestellte – ein Angestellter – mit einem Angestellten.
+- Common ones: der/die Deutsche, Bekannte, Verwandte, Erwachsene, Jugendliche, Angestellte, Arbeitslose, Kranke, Tote, Fremde, Abgeordnete, Vorsitzende, Reisende, Studierende, Beamte (but die Beamtin!).
+- Feminine forms are regular adjective forms: die Bekannte, eine Bekannte.
+~ "Gender-fair" participle nouns (die Studierenden, die Lehrenden) avoid -innen in the plural because the adjectival noun has no gender in the plural.
+x Er ist ein Deutsche. => Er ist ein Deutscher. | after ein: strong ending -er
+x Die Angestellter sind gekommen. => Die Angestellten sind gekommen. | after die: weak ending -en
+= Mein Bekannter arbeitet als Beamter. | An acquaintance of mine works as a civil servant.
+= Viele Reisende warteten am Bahnhof. | Many travellers were waiting at the station. (no article: strong -e)
+> adj-dekl-ueberblick, substantivierung, gender-sprache
+
+@ komposita | A2 | Komposita | Compound nouns | compounds Komposita Fugenelement Fugen-s Bestimmungswort Grundwort
+German builds new nouns by joining words into one word; the last part (Grundwort) gives the gender, plural and basic meaning, the first part (Bestimmungswort) specifies it: die Haus|tür = a door of a house; der Tür|griff.
+- Linking elements (Fugenelemente): -s- (Arbeitszeit, Liebesbrief, Geburtstag; after -ung, -heit, -keit, -ion, -tät: Zeitungsartikel), -es- (Tagesschau), -n-/-en- (Sonnenbrille, Studentenausweis), -e- (Hundeleine), -er- (Kinderzimmer), zero (Haustür), deletion (Schul-buch: Schule → Schul-).
+- Compounds can be very long: Donaudampfschifffahrtsgesellschaft. Hyphens are used for clarity or with abbreviations: UV-Strahlung, 3-Zimmer-Wohnung.
+- Adjective + noun, verb stem + noun: Großstadt, Schreibtisch, Waschmaschine.
+~ The first element carries the main stress: HAUStür. And word order inverts English: Kinderbuch (children's book), Buchkinder would be "book children".
+~ Fugen-s is not a genitive: die Liebe has no -s genitive, but Liebesbrief; and it appears where no genitive -s exists.
+= die Kinder + der Garten → der Kindergarten; die Arbeit + der Platz → der Arbeitsplatz | the last element decides the gender
+x die Haustür → das Haustür => die Haustür | gender from the last part (die Tür)
+> genus-regeln, wortbildung-ueberblick
+
+@ deklination-substantiv | A2 | Deklinationsklassen der Substantive | Noun declension classes | declension strong weak mixed des -s -es -en Herzens
+Nouns fall into declension classes by their singular endings:
+- Strong (most masculines and neuters): gen sg -(e)s, otherwise no ending in the singular: der Tag, des Tag(e)s.
+- Weak (n-declension, masculine only): -en everywhere except nom sg (der Mensch, den Menschen).
+- Mixed: strong in the singular, -en plural: das Auge, des Auges, die Augen; also Bett, Ohr, Staat, Schmerz, Nerv; and the -ens type: der Name, des Namens.
+- Feminine nouns never take a singular ending: die Frau, der Frau.
+- In the plural, only the dative is marked (-n), except -s plurals and plurals already in -n.
+= Der Name des Kindes, der Name des Menschen, der Name des Gedankens | strong, weak and mixed genitives
+> n-deklination, genitiv-funktion
+
+@ freier-dativ | C1! | Freie Dative | "Free" datives (not required by the verb) | free dative Dativus commodi possessive dative ethical dative Pertinenzdativ judicantis
+Many datives are not demanded by the verb but add a person who is affected:
+- Pertinenzdativ (possessive dative, body parts and belongings): Ich wasche mir die Haare. Er hat mir auf den Fuß getreten. Mir ist das Handy runtergefallen. — English uses "my": I wash MY hair.
+- Dativus commodi/incommodi (for someone's benefit or harm): Ich trage dir die Tasche. Der Kuchen ist mir verbrannt.
+- Dativus ethicus (emotional involvement, spoken, unstressed): Dass du mir ja pünktlich bist! Fall mir nicht hin!
+- Dativus iudicantis (in someone's judgement, with zu/genug): Das ist mir zu teuer. Der Mantel ist ihr zu groß.
+- Experiencer datives: Mir ist kalt / schlecht / langweilig. Mir tut der Rücken weh.
+! English possessives with body parts become datives + definite article in German: Er brach sich das Bein (not *sein Bein).
+x Ich putze meine Zähne. => Ich putze mir die Zähne. | body parts: dative + article
+= Mir ist schwindlig. | I feel dizzy.
+= Der Pullover ist mir zu klein. | The jumper is too small for me.
+> dativ, reflexiv

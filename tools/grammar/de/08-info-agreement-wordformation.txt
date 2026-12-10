@@ -1,0 +1,200 @@
+// ===================== Deutsch 20–22: information structure, agreement, word formation =====================
+# Information structure and advanced constructions | Topicalisation, clefts, dislocation, ellipsis, apposition, parenthesis, nominal style
+
+@ informationsstruktur | C1! | Thema und Rhema | Information structure: given before new | Thema Rhema theme rheme given new focus topic comment Fokus
+German word order is driven by information structure more than by grammar alone:
+- Thema (topic, given, known) tends to come early: in the Vorfeld or at the start of the Mittelfeld.
+- Rhema (new, focus) tends to come late: at the end of the Mittelfeld, just before the right bracket, and carries the main stress.
+- The focus is identified by sentence stress and by focus particles (nur, auch, sogar).
+- Thematic progression in texts: the rheme of one sentence often becomes the theme of the next (linear progression): Ich habe einen Hund. Der Hund heißt Bello.
+~ Compare: Den Schlüssel hat Peter gefunden (topic: the key; new: Peter) vs Peter hat den Schlüssel gefunden (neutral). In English this needs a cleft or passive.
+= Wer hat das Fenster kaputt gemacht? – Das Fenster hat der NACHBARSJUNGE kaputt gemacht. | Who broke the window? – It was the neighbour's boy who broke the window.
+> vorfeld, mittelfeld, spaltsatz, textkohaerenz
+
+@ topikalisierung | C1 | Topikalisierung und Kontrastfokus | Fronting for topic and contrast | topicalisation fronting contrast Vorfeld emphasis object first
+Moving an object, predicate, adverbial or verb phrase into the Vorfeld makes it the topic or puts it in contrast:
+- Object: Diesen Film kenne ich schon.
+- Predicative: Müde war ich nicht, nur gelangweilt.
+- Infinitive or participle (split topicalisation): Gesehen habe ich ihn nicht, nur gehört. Bücher hat er viele (split noun phrase: "As for books, he has many").
+- Whole VP: Ein Auto kaufen wollen wir nicht.
+~ "Split" noun phrases (Bücher hat er viele / Geld habe ich keins) are typically German and impossible in English.
+= Kaffee trinke ich nur morgens. | Coffee I only drink in the morning.
+= Geld hat er keins, aber Zeit hat er genug. | He hasn't got any money, but he's got plenty of time.
+> vorfeld, informationsstruktur
+
+@ spaltsatz | C1 | Spaltsatz und Sperrsatz | Cleft and pseudo-cleft sentences | cleft sentence Spaltsatz es war … der pseudo-cleft Sperrsatz was ich brauche ist
+- Spaltsatz (cleft): Es ist/war X, der/die/das …: Es war mein Bruder, der angerufen hat. Less common than in English, because German can simply stress or front: MEIN BRUDER hat angerufen.
+- Sperrsatz (pseudo-cleft): Was ich brauche, ist Ruhe. Wer das gesagt hat, war Peter. Das, worauf es ankommt, ist …
+- Agreement: the copula agrees with the focused noun: Es waren die Kinder, die … (plural).
+~ English learners overuse clefts ("Es ist das Wetter, das mich stört"); natural German: Das Wetter stört mich / Mich stört das Wetter.
+= Es war Goethe, der diesen Satz geschrieben hat. | It was Goethe who wrote this sentence.
+= Was mich wirklich ärgert, ist seine Unpünktlichkeit. | What really annoys me is his unpunctuality.
+> informationsstruktur, relativ-wer
+
+@ linksversetzung | C2 | Links- und Rechtsversetzung | Left and right dislocation | left dislocation right dislocation den Peter den kenne ich resumptive pronoun spoken
+- Linksversetzung (spoken): a phrase before the Vorfeld, resumed by a d-pronoun: Den Peter, den kenne ich gut. Mein Bruder, der wohnt in Wien. The topic is announced, then commented on.
+- Freies Thema (hanging topic, nominative, looser): Der Peter – mit dem rede ich nicht mehr.
+- Rechtsversetzung: the referent named afterwards: Der ist echt nett, der neue Kollege. Ich hab ihn gestern gesehen, deinen Bruder.
+% Typical of spoken German; in formal writing replaced by normal fronting.
+= Die Wohnung, die gefällt mir überhaupt nicht. | That flat — I don't like it at all.
+= Die kenne ich schon lange, deine Schwester. | I've known her for a long time, your sister.
+> topikalisierung, gesprochene-syntax
+
+@ ellipse | C1 | Ellipse | Ellipsis (leaving out recoverable words) | ellipsis Ellipse gapping Koordinationsellipse Vorfeldellipse answers
+German omits recoverable material in several ways:
+- Koordinationsellipse: Ich fahre nach Rom und (ich fahre) dann nach Neapel. Er trinkt Wein, sie (trinkt) Bier (gapping).
+- Right node raising: Er kauft und sie verkauft Autos.
+- Answers: Wann kommst du? – Morgen.
+- Vorfeldellipse (spoken): (Das) Weiß ich nicht. (Ich) Hab keine Zeit. (Das) Kann sein.
+- Fixed elliptic formulas: Guten Morgen! Alles klar? Na und? Je früher, desto besser. Wozu das alles?
+~ Gapping requires parallel structure and the same verb form: *Ich habe Wein und er Bier getrunken — acceptable; but *Ich trinke Wein und er Bier trank is impossible (different tense).
+= Sie studiert Medizin, ihr Bruder Jura. | She's studying medicine, her brother law.
+= Weiß ich nicht. Muss ich mal schauen. | Dunno. I'll have to have a look.
+> gesprochene-syntax, koordination
+
+@ attribute | B2 | Attribute | Attributes (types of noun modifiers) | attributes Attribut Genitivattribut Präpositionalattribut Adjektivattribut Relativsatz Linksattribut Rechtsattribut noun phrase
+A noun can be expanded on both sides:
+- Left (Linksattribute): article/determiner, adjectives and participles (also extended), Saxon genitive of names (Annas).
+- Right (Rechtsattribute): genitive attribute (das Haus meines Vaters), prepositional attribute (die Frau mit dem Hut, die Angst vor Spinnen), adverb (das Haus dort), apposition, relative clause, infinitive clause (der Wunsch, zu reisen), dass-clause (die Tatsache, dass …).
+- Order on the right: genitive → prepositional phrase → relative clause: das Haus meines Vaters am See, das wir verkaufen.
+~ Complex noun phrases are the core of formal German: die gestern vom Ministerium veröffentlichten Zahlen zur Arbeitslosigkeit in Ostdeutschland.
+= Die Angst vor dem Fliegen, die viele Menschen haben, ist meist unbegründet. | The fear of flying that many people have is usually unfounded.
+> erweitertes-attribut, relativsatz, genitiv-funktion, nominalstil
+
+@ apposition | B2 | Apposition | Apposition | apposition case agreement Herr Müller unser Chef als
+An apposition (a noun phrase explaining another) agrees in CASE with its head: Ich sprach mit Herrn Müller, unserem Chef (Dat). Wir besuchten Wien, die Hauptstadt Österreichs.
+- Loose appositions are set off by commas; close appositions are not: Kaiser Karl, die Stadt Berlin, ein Glas Wein.
+- With als the noun also agrees: Ich kenne ihn als guten Arzt (Akk). Sein Ruf als Arzt.
+- Dates: am Montag, dem (or den) 3. Mai — both accepted (dem = apposition, den = accusative time).
+% In speech and journalism the apposition is often left in the nominative: *mit Herrn Müller, unser Chef — considered incorrect.
+x Ich gratuliere Anna, meine beste Freundin. => …, meiner besten Freundin. | apposition in the same case (dative)
+= Das Buch gehört Peter, meinem Nachbarn. | The book belongs to Peter, my neighbour.
+> kasus-ueberblick, komma
+
+@ parenthese | C1 | Parenthese und Einschub | Parenthesis and inserted remarks | parenthesis Einschub Gedankenstrich insertion aside so glaube ich wie gesagt
+A complete remark inserted into a sentence without being part of its structure, marked by dashes, brackets or commas: Er hat – das muss man ihm lassen – sehr gut gespielt. Ein Kommentar wie gesagt, glaube ich, meines Erachtens, so scheint es.
+- Comment clauses don't affect word order around them: Morgen, glaube ich, kommt er (verb second preserved).
+= Die Ergebnisse sind – und das überrascht kaum – sehr gut ausgefallen. | The results are — and this is hardly surprising — very good.
+> komma, zeichensetzung-sonstige
+
+@ nominalstil | C1! | Nominalstil vs Verbalstil | Nominal style vs verbal style | nominal style Nominalstil Verbalstil nominalisation academic German formal register
+Formal written German packs information into nouns: Nach Prüfung der Unterlagen und Rücksprache mit der Abteilung erfolgt die Benachrichtigung der Bewerber. (Verbal: Wenn wir die Unterlagen geprüft und mit der Abteilung gesprochen haben, benachrichtigen wir die Bewerber.)
+- Tools: nominalisations (-ung, -heit, -keit, nominalised infinitives), genitive chains, prepositional phrases (bei, nach, zur, aufgrund), Funktionsverbgefüge, extended attributes.
+- Transforming between the styles is a key C1/C2 skill: Bei Regen → Wenn es regnet; Zur Vermeidung von Fehlern → Um Fehler zu vermeiden; nach Erhalt → nachdem wir … erhalten haben.
+~ Good style balances the two: too nominal = Amtsdeutsch (heavy, impersonal); too verbal = informal.
+= Die Einführung der neuen Software führte zu einer Verbesserung der Kommunikation. | Introducing the new software improved communication.
+= Wegen der Erkrankung des Kollegen wird die Sitzung verschoben. → Weil der Kollege krank ist, verschieben wir die Sitzung. | nominal → verbal
+> substantivierung, funktionsverbgefuege, erweitertes-attribut, register
+
+@ parallelismus | C2 | Parallelismus und Chiasmus | Parallelism, chiasmus and rhetorical structures | parallelism chiasmus anaphora rhetoric Rhetorik Klimax
+Stylistic structures used in literary, political and persuasive texts:
+- Parallelismus: same structure repeated: Er kam, er sah, er siegte. Je mehr …, desto mehr …
+- Chiasmus: mirrored order: Die Kunst ist lang, und kurz ist unser Leben.
+- Anapher: repeated beginning: Wir wollen … Wir wollen … Wir wollen …
+- Trikolon, Klimax, Antithese, rhetorische Frage.
+- Word order exploits the Vorfeld for parallels: Mehr Geld fordern die Gewerkschaften, mehr Leistung die Arbeitgeber.
+= Der Mensch denkt, Gott lenkt. | Man proposes, God disposes.
+> stil-literarisch, informationsstruktur
+
+# Agreement and reference (Kongruenz) | Subject–verb agreement, pronoun agreement, collective nouns, polite forms, gender-fair language
+
+@ kongruenz-subjekt | B1 | Subjekt-Verb-Kongruenz | Subject–verb agreement | agreement subject verb Kongruenz plural singular collective
+The finite verb agrees in person and number with the subject (nominative).
+- Coordinated subjects with und → plural: Peter und Anna kommen. Mixed persons: the "lowest" person wins: Du und ich (= wir) gehen; Du und er (= ihr) geht.
+- Quantities and measure nouns: Eine Menge Leute war/waren da (both; singular is formal, plural by sense); Ein Kilo Äpfel kostet …; Die Hälfte der Studenten ist/sind …; Zwei Drittel der Bevölkerung sind …
+- Collective nouns are singular: Die Familie ist… Das Team hat gewonnen. Die Polizei kommt.
+- With oder, weder … noch, entweder … oder: verb agrees with the nearest subject (or plural is common): Entweder du oder ich muss gehen.
+- Sie (formal) is always plural: Sie sind.
+- Predicative plural with es/das: Das sind meine Kinder. Es sind viele Leute hier (es is not the subject).
+x Meine Familie sind groß. => Meine Familie ist groß. | collective noun: singular
+x Das ist meine Eltern. => Das sind meine Eltern. | with das/es + plural noun the verb is plural
+= Viele Leute denken, dass das zu teuer ist. | Many people think it's too expensive.
+= Das sind meine Freunde Tom und Lisa. | These are my friends Tom and Lisa.
+> zweiteilig, es-funktionen, constructio-ad-sensum
+
+@ constructio-ad-sensum | C2 | Constructio ad sensum | Agreement by meaning vs by form | constructio ad sensum agreement by meaning eine Reihe von Menschen sind Mädchen sie
+When form and meaning conflict, both kinds of agreement occur:
+- Number: Eine Reihe von Teilnehmern hat/haben protestiert; Ein Paar Schuhe kostet…; Die Mehrheit der Befragten ist/sind dafür. Prescriptive grammar prefers agreement with the head noun (singular); usage often follows the plural sense.
+- Gender: das Mädchen … es (grammatical) / sie (natural, especially at a distance); das Fräulein … sie; das Opfer (masc./fem. person) — pronoun es only for close reference.
+- Polite Sie with a singular addressee keeps plural verb but singular predicate nouns: Sie sind ein guter Mensch.
+% Duden accepts plural verbs after "eine Reihe / eine Menge / die Mehrzahl + plural noun" as correct by sense.
+= Eine Gruppe von Touristen stand/standen vor dem Museum. | A group of tourists was/were standing in front of the museum.
+= Das Mädchen nahm ihre Tasche. (common) / Das Mädchen nahm seine Tasche. (strictly grammatical) | The girl took her bag.
+> kongruenz-subjekt, kongruenz-pronomen
+
+@ kongruenz-pronomen | B1 | Pronominale Kongruenz und Bezug | Pronoun agreement and reference | pronoun agreement reference antecedent gender number sein ihr dessen
+Pronouns agree in gender and number with their antecedent; possessives choose sein/ihr by the possessor's gender, then take the ending of the possessed noun.
+- Ambiguity with two possible antecedents is solved with dessen/deren or der/die: Peter traf Paul und dessen Schwester.
+- Reflexive sich refers to the subject; ihn/ihm to someone else: Er sieht sich im Spiegel / Er sieht ihn.
+- After man: man → sein / sich / einen (never er).
+~ With mixed-gender groups, the masculine plural (sie, ihr) is used; for an unknown person, er/sein has been the default ("generisches Maskulinum"), increasingly replaced by er oder sie or plural rephrasing.
+= Jeder muss seine Meinung sagen dürfen. | Everyone must be allowed to say what they think.
+> possessiv, demonstrativ-der, gender-sprache
+
+@ gender-sprache | N | Geschlechtergerechte Sprache | Gender-fair language and the generic masculine | gendern Gendersternchen generisches Maskulinum Studierende Lehrerinnen und Lehrer Binnen-I Doppelpunkt
+The use of masculine forms for mixed or unknown groups (die Lehrer = teachers) is debated. Options in use:
+- Pair forms: Lehrerinnen und Lehrer, Kolleginnen und Kollegen (widely accepted, also in formal speech).
+- Participles and neutral nouns: die Studierenden, die Lehrkräfte, das Personal, die Fachleute.
+- Typographic forms: Lehrer*innen, Lehrer:innen, Lehrer_innen, LehrerInnen (Binnen-I); spoken with a glottal stop.
+% The official spelling council (Rat für deutsche Rechtschreibung) does not include the asterisk or colon in the standard orthography; some states and institutions forbid them in official documents, while many universities, media and companies use them. Choose by context and audience.
+~ Agreement problems: Jede*r Student*in muss seine*ihre … — many writers avoid such chains by rephrasing in the plural.
+= Liebe Kolleginnen und Kollegen, … | Dear colleagues, …
+= Alle Studierenden müssen sich bis Freitag anmelden. | All students must register by Friday.
+> kongruenz-pronomen, register
+
+# Word formation (Wortbildung) | Compounding, derivation with prefixes and suffixes, conversion, abbreviation — how German builds words
+
+@ wortbildung-ueberblick | B2 | Wortbildung: Überblick | Word formation: the main processes | Wortbildung Komposition Derivation Konversion Kurzwort compounding derivation conversion clipping
+- Komposition (compounding): Haus + Tür → Haustür; very productive for nouns, also adjectives (hellblau, eiskalt) and verbs (kennenlernen, spazieren gehen).
+- Derivation (affixes): prefixes (un-, ver-, be-, ent-, Ur-, Miss-) and suffixes (-ung, -heit, -keit, -bar, -lich, -ig, -isch, -er, -in, -chen).
+- Konversion: change of word class without affix: lesen → das Lesen, laufen → der Lauf, grün → das Grün, ernst → der Ernst.
+- Kurzwörter: clipping and acronyms: Uni, Kita, Abi, LKW, die Bahn, Ufo; Kunstwörter (Haribo).
+- Rückbildung: notlanden (from Notlandung), bausparen.
+~ Word-formation patterns signal meaning and register: -ung nouns are formal/abstract, -erei is often pejorative (die Fragerei = annoying questioning), -chen is diminutive or affectionate.
+= unverständlich = un- + verständ- + -lich | not understandable
+> komposita, wortbildung-nomen, wortbildung-adjektiv, wortbildung-verb
+
+@ wortbildung-nomen | B2 | Nominale Suffixe | Noun-forming suffixes | suffixes -ung -heit -keit -schaft -er -in -chen -lein -ei -erei -nis -tum -ling -e
+- From verbs: -ung (action/result: Lösung), -er (agent/instrument: Lehrer, Bohrer), -e (Suche, Reise), -nis (Ergebnis, Erlaubnis), -erei (repeated, often annoying: Raserei), Ge-…-e (Gerede, pejorative/collective), zero (Lauf, Schlaf, Fang).
+- From adjectives: -heit (Freiheit, Krankheit), -keit (after -ig, -lich, -bar, -sam: Möglichkeit, Einsamkeit), -igkeit (Müdigkeit), -e (Größe, Wärme).
+- From nouns: -schaft (collective/relation: Freundschaft, Mannschaft), -tum (Christentum, Reichtum), -ei (place/business: Bäckerei), -in (female: Ärztin), -chen/-lein (diminutive, always neuter, with Umlaut: Häuschen, Fräulein), -ling (often pejorative or young: Feigling, Lehrling).
+~ -ung nouns are usually feminine and countable (Wohnung → Wohnungen); nominalised infinitives (das Wohnen) express the activity in general.
+= Die Lösung des Problems erfordert viel Geduld und Freundlichkeit. | Solving the problem takes a lot of patience and friendliness.
+> wortbildung-ueberblick, genus-regeln
+
+@ wortbildung-adjektiv | B2 | Adjektivische Suffixe und Präfixe | Adjective-forming affixes | -bar -lich -ig -isch -los -voll -haft -sam -frei -reich un- ur- erz- adjective suffixes
+- -bar (can be done: machbar, essbar), -lich (many senses: freundlich, verständlich, täglich), -ig (sonnig, eilig), -isch (politisch, kindisch [pejorative] vs kindlich [neutral]), -los (arbeitslos), -voll (liebevoll), -haft (fehlerhaft, ernsthaft), -sam (sparsam, langsam), -mäßig (regelmäßig; colloquial "in terms of": wettermäßig), -frei, -reich, -arm, -fähig, -wert (lesenswert), -würdig (sehenswürdig).
+- Prefixes: un- (unklar), ur- (uralt), erz- (erzkonservativ), miss- (missgünstig), hoch-/tief-/super-/top- (intensifying).
+~ Minimal pairs: kindisch (childish, negative) / kindlich (childlike); geistig (mental) / geistlich (religious); sinnlich (sensual) / sinnvoll (meaningful); verständlich (understandable) / verständig (sensible); zweitägig (lasting two days) / zweitäglich (every two days).
+= Dieser Film ist sehenswert, aber die Handlung ist etwas unglaubwürdig. | This film is worth seeing, but the plot is a bit implausible.
+> wortbildung-ueberblick, negation-praefixe, passiversatz
+
+@ wortbildung-verb | C1 | Verbale Präfixe und ihre Bedeutungen | Verb prefixes and their meanings | verb prefixes be- ver- er- ent- zer- an- auf- aus- meaning Präfixverben Partikelverben
+Prefixes change meaning systematically:
+- be-: makes verbs transitive: antworten auf + Akk → beantworten + Akk; malen → bemalen (paint all over).
+- ver-: wrong/excess (verschlafen = oversleep, sich verlaufen = get lost), transformation (verbessern), using up (verbrauchen), away (verreisen).
+- er-: achievement or result (erreichen, erkämpfen), death (erschießen, ertrinken), beginning (erblühen).
+- ent-: removal (entfernen, entkommen), beginning (entstehen).
+- zer-: into pieces (zerbrechen, zerreißen).
+- Separable particles: an- (begin, contact: anfangen, anrufen), auf- (open, up: aufmachen), aus- (out, end: ausgehen, austrinken), ein- (in: einsteigen), ab- (off, away: abfahren), nach- (after, check: nachdenken, nachprüfen), weg-, mit-, zu- (close: zumachen), los- (start: losfahren).
+~ One base, many verbs: kommen → ankommen, bekommen (receive!), entkommen, verkommen, mitkommen, umkommen (die), vorkommen (occur), auskommen (get by), zurechtkommen (cope).
+! bekommen = receive, not "become" (= werden).
+= Er hat verschlafen und den Zug verpasst. | He overslept and missed the train.
+= Wir sind gut in Wien angekommen. | We arrived safely in Vienna.
+> trennbar, aspekt, wortbildung-ueberblick
+
+@ kurzwoerter | B2 | Kurzwörter und Abkürzungen | Clippings, acronyms and abbreviations | Kurzwort Abkürzung Akronym Uni Kita LKW z.B. usw. bzw.
+- Clippings: Uni(versität), Abi(tur), Kita (Kindertagesstätte), Lok, Auto(mobil), Bus, Foto, Info, Azubi (Auszubildende/r), Promi.
+- Acronyms (spoken as letters or as a word): LKW, PKW, WG (Wohngemeinschaft), EU, GmbH; Ufo, Nato, Aids.
+- Gender follows the full word: die Uni (Universität), der LKW (Lastkraftwagen), die WG.
+- Written abbreviations: z. B., usw., bzw., d. h., u. a., ca., ggf., evtl., Nr., S., vgl., sog., inkl., zzgl., Mio., Mrd.
+= Ich wohne in einer WG in der Nähe der Uni. | I live in a flat-share near the uni.
+> wortbildung-ueberblick, rechtschreibung
+
+@ kollokation | C1 | Kollokationen | Collocations (words that go together) | collocations Kollokation Entscheidung treffen Fehler machen Rolle spielen
+Words combine in fixed, conventional ways that can't be predicted from meaning: eine Entscheidung treffen (make), einen Fehler machen, eine Rolle spielen, eine Frage stellen, Kritik üben, Rücksicht nehmen, einen Antrag stellen, Bescheid geben, starker Raucher, schwerer Fehler, heftiger Regen, dichter Verkehr, sich die Zähne putzen.
+~ Native-like German depends more on collocations than on rare grammar. Collect them in chunks, not single words.
+x einen Fehler tun => einen Fehler machen | fixed collocation
+x eine Entscheidung machen => eine Entscheidung treffen | fixed collocation
+= Das spielt keine Rolle. | That doesn't matter.
+> funktionsverbgefuege

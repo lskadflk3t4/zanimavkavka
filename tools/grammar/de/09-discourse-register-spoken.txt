@@ -1,0 +1,270 @@
+// ===================== Deutsch 23–27: discourse, pragmatics, register, spoken German, spelling and punctuation, variation =====================
+# Discourse grammar (Textgrammatik) | Cohesion, reference, text deixis, connectors, discourse markers
+
+@ textkohaerenz | C1 | Kohäsion und Kohärenz | Cohesion and coherence | cohesion coherence Kohäsion Kohärenz reference connectors text Thema-Progression
+A text holds together through:
+- Reference: pronouns (er, dieser, der), synonyms and hypernyms (der Hund … das Tier), definite articles for known things, pronominal adverbs (darüber, dabei).
+- Connectors: konjunktionen and adverbs (deshalb, außerdem, jedoch, zunächst, schließlich).
+- Thematic progression: the end (rheme) of one sentence becomes the start (theme) of the next, using the Vorfeld: … ein neues Gesetz. Dieses Gesetz regelt …
+- Tense consistency, parallel structures, lexical fields.
+~ The Vorfeld is the main tool of cohesion in German: putting the "link" to the previous sentence first makes a text flow.
+= Wir haben ein Haus gekauft. Es liegt am Stadtrand. Dort ist es ruhig, deshalb gefällt es uns. | We bought a house. It's on the edge of town. It's quiet there, which is why we like it.
+> textverweis, konjunktionaladverb, informationsstruktur
+
+@ textverweis | C1 | Textdeixis: Anapher und Katapher | Anaphora, cataphora and text deixis | anaphora cataphora deixis dieser jener ersterer letzterer folgend obig
+- Anaphora (backward reference): er, sie, dieser, der, das, dies, derselbe; letzterer/ersterer (the latter/the former, formal).
+- Cataphora (forward reference): Folgendes, Folgendes muss beachtet werden: …; Es war einmal ein König …; Korrelat-es: Es freut mich, dass …
+- Text-deictic expressions: oben genannt, im Folgenden, wie bereits erwähnt, s. o., vgl. unten, dies, hierbei, dabei.
+- dies (uninflected) = this (fact): Dies zeigt, dass …
+~ dieser (the latter, most recently mentioned) vs jener (the former) is formal and rare; spoken German uses der zweite / der erste or names again.
+= Peter und Hans kamen; letzterer war krank. | Peter and Hans came; the latter was ill.
+= Im Folgenden werden die wichtigsten Ergebnisse dargestellt. | The most important results are presented below.
+> textkohaerenz, demonstrativ-der, korrelat
+
+@ diskursmarker | C1 | Diskursmarker | Discourse markers | discourse markers also na ja übrigens jedenfalls nun ja immerhin sozusagen ehrlich gesagt
+Words that organise talk and signal the speaker's moves, mostly before the Vorfeld (no inversion) or as comments:
+- Opening/transition: also, so, nun, gut, okay, na: Also, wo waren wir?
+- Topic change: übrigens, apropos, by the way: Übrigens, hast du schon gehört?
+- Reformulation: das heißt, sprich, sozusagen, besser gesagt, genauer gesagt.
+- Concluding: jedenfalls, auf jeden Fall, kurz und gut, im Endeffekt.
+- Hedging: irgendwie, quasi, gewissermaßen, sozusagen, eigentlich.
+- Concession: immerhin, wenigstens, zumindest, na ja.
+~ "also" + pause = so/well (marker); "also" in the Vorfeld + V2 = therefore: Also, ich finde … vs Also finde ich …
+= Also, ich muss jetzt los. Wir sehen uns jedenfalls morgen. | Right, I've got to go now. See you tomorrow anyway.
+> modalpartikeln, gespraechspartikeln, konjunktionaladverb
+
+# Pragmatics and register | Politeness, indirectness, implicature, formal/informal/academic/journalistic styles
+
+@ hoeflichkeit | B2 | Höflichkeit | Politeness strategies | politeness Höflichkeit Konjunktiv II modal particles würden könnten bitte indirect requests
+German politeness combines:
+- The address system (Sie/du, titles: Herr/Frau + surname, Herr Doktor).
+- Konjunktiv II and modal verbs: Könnten Sie …? Würden Sie bitte …? Ich hätte gern … Dürfte ich …?
+- Modal particles that soften: mal, doch, vielleicht, eventuell, bitte: Könnten Sie mir vielleicht mal helfen?
+- Indirect requests: Es zieht hier ein bisschen (= please close the window); Hätten Sie kurz Zeit?
+- Hedging: Ich würde sagen…, Ich fände es gut, wenn …, Es wäre schön, wenn …
+~ German is often more direct than English in content (Das ist falsch) but indirect in form (particles, Konjunktiv). Directness about facts is not rudeness; missing softeners in requests can be.
+= Könnten Sie mir bitte sagen, wie ich zum Bahnhof komme? | Could you tell me how to get to the station, please?
+= Ich hätte da mal eine Frage. | I've got a question, if I may.
+> du-sie, konj2-gebrauch, modalpartikeln
+
+@ implikatur | C2 | Implikatur und Präsupposition | Implicature and presupposition | implicature presupposition schon wieder auch noch erst indirect meaning
+- Presupposition: what a sentence takes for granted: Er hat wieder geraucht (he smoked before); Auch Peter kam (someone else came); Er hat aufgehört zu rauchen (he used to smoke); Bedauerst du, dass …? (it's true that …).
+- Implicature: what is meant beyond the words: Einige Studenten haben bestanden (= not all); Das Essen war … interessant (= not good); Es ist schon spät (= let's go).
+- Particles and focus words carry presuppositions: erst (later than expected), schon (earlier), sogar (unexpected), noch (continuation), ausgerechnet (annoying choice).
+= Er ist erst um Mitternacht gekommen. | He didn't come until midnight. (presupposes: later than expected)
+> fokuspartikeln, modalpartikeln
+
+@ register | C1 | Register und Stilebenen | Registers: formal, neutral, colloquial | register formal informal colloquial Stilebene gehoben umgangssprachlich salopp vulgär
+German has clear stylistic levels:
+- gehoben (elevated): sich begeben, speisen, entschlafen, Haupt, Antlitz, Konjunktiv I, Genitiv.
+- formell/neutral: gehen, essen, sterben, Kopf, Gesicht.
+- umgangssprachlich (colloquial): abhauen, futtern, Birne (head), kriegen, gucken/schauen, Perfekt instead of Präteritum, Dativ after wegen, Kurzformen (hab, is, nich).
+- salopp/vulgär: abkratzen (die), fressen (of people), Fresse.
+- Fachsprache (technical) and Amtsdeutsch (bureaucratic: Nominalstil, Passiv, Funktionsverbgefüge).
+~ Mixing registers is a hallmark of non-native speech: "Ich habe ihn gekriegt" (colloquial) in a formal letter, or "Ich begebe mich nun zum Supermarkt" in casual talk.
+= Er ist gestern verstorben (formal) / gestorben (neutral) / abgekratzt (vulgar). | He passed away / died / kicked the bucket yesterday.
+> nominalstil, amtsdeutsch, wissenschaftssprache, gesprochene-syntax
+
+@ wissenschaftssprache | C1 | Wissenschaftssprache | Academic German | academic writing passive man impersonal Nominalstil Konjunktiv I citation hedging
+Typical features: impersonal constructions (Passiv, man, sich lassen, sein + zu, es wird gezeigt), Nominalstil, Konjunktiv I for reporting others' views (X behauptet, die These sei …), cautious modality (dürfte, scheint, möglicherweise, in gewisser Weise), precise connectors (folglich, demgegenüber, insofern, hinsichtlich), extended attributes, and text deixis (im Folgenden, wie oben gezeigt).
+- The first person "ich" is increasingly accepted in the humanities but still avoided in many fields ("Die vorliegende Arbeit untersucht …").
+= In der vorliegenden Arbeit wird untersucht, inwiefern … | This paper examines the extent to which …
+= Müller (2020) zufolge sei dieser Ansatz überholt. | According to Müller (2020), this approach is outdated.
+> nominalstil, indirekte-rede, passiversatz, register
+
+@ amtsdeutsch | C2 | Amts- und Rechtssprache | Bureaucratic and legal German | Amtsdeutsch legal language Behörde Passiv Nominalstil Funktionsverbgefüge
+Typical features: long nominal phrases, chains of genitives, Funktionsverbgefüge (zur Anwendung bringen, in Kenntnis setzen), passives and "ist zu"-constructions (Der Antrag ist bis … einzureichen), compound nouns (Personenkraftwagen, Wertstoffsammelbehälter), formulas (hiermit, gemäß, im Rahmen, unter Berücksichtigung), modal "haben … zu" (Der Mieter hat … zu entrichten).
+= Der Antrag ist unter Beifügung der erforderlichen Unterlagen fristgerecht einzureichen. | The application must be submitted on time with the necessary documents.
+> nominalstil, passiversatz, register
+
+@ journalistisch | C1 | Pressesprache | Journalistic German | journalistic press headlines Konjunktiv I Präteritum Perfekt Lead
+Headlines drop articles and auxiliaries (Kanzlerin trifft Präsidenten; Zug entgleist – zwei Verletzte); the lead uses the Perfekt for news, the body the Präteritum; reported speech in Konjunktiv I signals distance; quotes are introduced with sagte, erklärte, betonte, zufolge, laut; extended attributes and appositions pack information.
+= Laut Polizei soll der Fahrer zu schnell gewesen sein. | According to the police, the driver is said to have been going too fast.
+> indirekte-rede, modal-subjektiv
+
+@ stil-literarisch | C2 | Literarische Sprache | Literary German | literary style Präteritum Konjunktiv inversion archaic Genitiv erlebte Rede
+Literary texts use the Präteritum, synthetic Konjunktiv II forms (ginge, käme, wüsste), Genitive constructions, inversion and verb-first for effect, archaic forms (dem Manne, ward), free indirect speech (erlebte Rede: third person, past tense, the character's thoughts: Morgen würde er es ihr sagen. Ja, morgen.), and inner monologue.
+- Erlebte Rede mixes narrator and character: Präteritum + würde-future + questions and particles of the character.
+= Sollte sie wirklich gehen? Nein, sie würde bleiben, morgen wäre alles anders. | Should she really go? No, she'd stay; tomorrow everything would be different. (free indirect speech)
+> praeteritum, konj2-formen, register
+
+# Spoken German (gesprochene Sprache) | Contractions, reductions, spoken syntax, discourse particles
+
+@ gesprochene-formen | B2 | Verkürzungen und Klitika | Spoken reductions and clitics | spoken reductions hab ich haste gibt's isses nich ne 'n
+Everyday speech reduces and fuses forms:
+- -e dropped in 1st sg: ich hab, ich mach, ich geh.
+- Clitic pronouns: hast du → haste, bist du → biste, gibt es → gibt's, ist es → isses, hat er → hatter (spoken).
+- Articles: ein/eine → 'n/'ne: Hast du 'nen Stift? So 'ne Frage!
+- nicht → nich/net (south), etwas → was, einmal → mal, herein → rein, heraus → raus.
+- Final -t dropped: is (ist), nich.
+- Pronoun dropping at the start: (Ich) Weiß nicht. (Das) Macht nichts.
+% Written chat and informal emails reflect these: "Hab grad keine Zeit, meld mich später."
+= Haste mal 'nen Moment Zeit? | Have you got a sec?
+> gesprochene-syntax, register
+
+@ gesprochene-syntax | C1 | Syntax der gesprochenen Sprache | Syntax of spoken German | spoken syntax Herausstellung Ellipse weil V2 Apokoinu Anakoluth incomplete sentences
+Features of spontaneous speech that are normal, not errors, in conversation:
+- Left and right dislocation (Der Peter, der …), hanging topics.
+- weil/obwohl/wobei + V2.
+- Ellipsis and Vorfeld ellipsis (Weiß nicht.).
+- Ausklammerung into the Nachfeld (Ich hab ihn gesehen gestern).
+- Anakoluth (broken constructions), restarts, self-repairs.
+- Apokoinu (one element shared by two clauses): Da ist ein Mann ist da gekommen.
+- tun-periphrasis (dialect/colloquial): Ich tu grad kochen.
+- Possessive dative: dem Peter sein Auto.
+- am-progressive.
+% These are part of spoken competence at native level; avoid them in writing except to imitate speech.
+= Mein Chef, der ist heute echt schlecht drauf. | My boss is in a really bad mood today.
+> linksversetzung, weil-v2, ellipse, possessiver-dativ, aspekt
+
+@ gespraechspartikeln | B2 | Gesprächspartikeln und Rückmeldesignale | Conversational particles and backchannels | ne gell oder halt eben genau ach so hm ja echt tag questions fillers
+- Tag questions: ne? (north), gell/gelle? (south), oder?, nicht wahr? (formal).
+- Backchannels: hm, ja, genau, stimmt, echt?, ach so, aha, okay.
+- Fillers and hesitation: äh, ähm, also, sozusagen, quasi, halt, irgendwie, keine Ahnung (as a filler: "dann so, keine Ahnung, …").
+- Youth/colloquial intensifiers and markers: voll, krass, Alter, digga (north), so (quotative: und er so: "…").
+% Overusing fillers sounds unprepared; using none can sound stiff. genau is the commonest German "yes, exactly / right" in conversation.
+= Das ist ja eigentlich ganz schön hier, ne? – Hm, genau. | It's actually quite nice here, isn't it? – Mm, yeah.
+> modalpartikeln, diskursmarker, interjektionen
+
+@ possessiver-dativ | N | Possessiver Dativ: dem Peter sein Auto | Possessive dative (dialectal/colloquial) | possessive dative dem Peter sein Auto colloquial dialect von
+Dative + possessive pronoun to express possession: dem Peter sein Auto, der Anna ihre Tasche, wem sein Buch ist das? Widespread in spoken southern and western German and in dialects.
+% Clearly non-standard; in writing use the genitive (Peters Auto) or von (das Auto von Peter). Famous joke: "Der Dativ ist dem Genitiv sein Tod" (Bastian Sick).
+= Das ist dem Thomas seine Jacke. (colloquial) → Das ist Thomas' Jacke. | That's Thomas's jacket.
+> genitiv-funktion, genitiv-schwund, gesprochene-syntax
+
+# Spelling and punctuation (Rechtschreibung und Zeichensetzung) | Capital letters, ß/ss, compounds and spacing, the comma rules, quotation marks
+
+@ gross-klein | A2 | Groß- und Kleinschreibung | Capitalisation | capital letters nouns nominalisation Sie sentence start adjectives
+- All nouns and nominalised words are capitalised: das Haus, das Lesen, das Gute, im Allgemeinen, beim Essen, nichts Neues, alles Gute.
+- Sentence starts, polite Sie/Ihr/Ihnen; proper names including adjectives in them (das Rote Kreuz, der Kalte Krieg, die Deutsche Bahn).
+- Not capitalised: adjectives of nationality (deutsch, englisch — but das Deutsche, auf Deutsch), du/dein (optional in letters), days with -s used as adverbs (montags, abends), heute Morgen (Morgen capital!), am besten (superlative with am), ein bisschen, ein paar.
+- After a colon: capital if a full sentence follows.
+~ "Ich lerne Deutsch / Ich spreche deutsch?" → standard: Ich spreche Deutsch (noun: the language); "deutsch" lower case only as an adjective or adverb (deutsch sprechen = in a German manner, rare).
+x heute morgen => heute Morgen | time nouns after heute/gestern/morgen are capitalised
+x Ich mag das lesen. (activity) => Ich mag das Lesen. | nominalised infinitive
+= Am Montagabend lese ich gern etwas Spannendes. | On Monday evenings I like reading something exciting.
+> substantivierung, rechtschreibung
+
+@ rechtschreibung | B1 | ß und ss, Getrennt- und Zusammenschreibung | ß/ss, writing words together or apart | ß ss Eszett Getrennt- Zusammenschreibung kennenlernen Rad fahren Reform 1996
+- ß after a long vowel or diphthong (Straße, groß, heißen, Fuß); ss after a short vowel (Fluss, muss, dass, Kuss). Switzerland and Liechtenstein write ss everywhere. Capital ẞ exists (STRASSE / STRAẞE).
+- dass (conjunction) vs das (article/pronoun): Ich weiß, dass das stimmt.
+- Writing apart or together: verb + verb usually apart (spazieren gehen, kennenlernen also kennen lernen); noun + verb apart (Rad fahren, Auto fahren) but some together (eislaufen, kopfstehen, teilnehmen); adjective + verb together when the meaning is new (krankschreiben, schwarzfahren = ride without a ticket) or as result (kaputtmachen also kaputt machen).
+- Since the 1996/2006 reform many variants are allowed; Duden marks recommended spellings in yellow.
+x Ich weiß das er kommt. => Ich weiß, dass er kommt. | conjunction: dass, with comma
+x die Strasse (Germany) => die Straße | long vowel: ß (except in Switzerland)
+= Wir haben uns im Urlaub kennengelernt. | We met on holiday.
+> gross-klein, komma
+
+@ komma | B2 | Kommaregeln | Comma rules | comma rules Komma subordinate clause infinitive group apposition und
+German commas follow grammar, not pauses:
+- Always between main and subordinate clauses (including relative and indirect questions): Ich weiß, dass … / Der Mann, der …, ist …
+- Between main clauses joined by aber, denn, sondern, doch; optional before und/oder joining main clauses.
+- Infinitive groups: comma required if introduced by um, ohne, statt, anstatt, außer, als; if dependent on a noun (die Idee, …); if anticipated by a correlate (es, darauf); otherwise optional but recommended.
+- Appositions, parentheses, addresses, interjections: Peter, mein Bruder, kommt. Ja, gern. Anna, komm her!
+- Enumerations of equal parts (not before und/oder/sowie).
+- Before comparisons with als/wie only if a clause follows: Er ist größer als ich / Er ist größer, als ich dachte.
+- Not between subject and verb, before dass-less "dass" etc.
+! English uses no comma before "that" or after short introductory clauses; German always separates clauses: Ich glaube, dass… / Wenn es regnet, …
+x Ich hoffe dass du kommst. => Ich hoffe, dass du kommst. | comma before every subordinate clause
+x Der Mann der dort steht ist mein Vater. => Der Mann, der dort steht, ist mein Vater. | relative clause: commas on both sides
+= Ich habe vergessen, dich anzurufen, weil ich so viel zu tun hatte. | I forgot to call you because I had so much to do.
+> relativsatz, infinitiv-komma, apposition
+
+@ infinitiv-komma | C1 | Komma bei Infinitivgruppen | Commas with infinitive groups | comma infinitive group um zu ohne zu Korrelat obligatory optional
+Since 2006 a comma is REQUIRED with infinitive groups when: (1) introduced by um, ohne, statt, anstatt, außer, als; (2) they depend on a noun (Er hatte den Plan, nach Rom zu fahren); (3) a correlate or reference word points to them (Er dachte nicht daran, zu kommen; Es ist schön, dich zu sehen); (4) they are out of normal order (Dich zu sehen, das freut mich). Otherwise optional: Er versuchte(,) zu helfen.
+~ Comma placement can disambiguate: Er versprach, ihr zu helfen (he'll help her) vs Er versprach ihr, zu helfen.
+= Sie ging, ohne sich zu verabschieden. | She left without saying goodbye.
+> komma, zu-infinitiv
+
+@ zeichensetzung-sonstige | B2 | Weitere Satzzeichen | Other punctuation: quotation marks, colon, dash, semicolon, apostrophe | quotation marks „ " » « colon dash semicolon apostrophe Anführungszeichen
+- Quotation marks: „…“ (German typographic, low–high), also »…« in books; ‚…‘ for quotes inside quotes. Punctuation after a quote: „Ich komme“, sagte er. / Er sagte: „Ich komme.“
+- Colon before direct speech, lists and explanations; capital letter after it if a full sentence follows.
+- Gedankenstrich (–) for parentheses and pauses; Bindestrich (-) for compounds with figures and abbreviations (3-mal, UV-Licht, Ost-West-Konflikt).
+- Semicolon between closely related main clauses.
+- Apostrophe only for omitted letters (wie geht's, Hans' Buch); never for the plural or the genitive of normal names (*Anna's → Annas; *CD's → CDs).
+x Anna's Café => Annas Café | no apostrophe for the genitive -s (only allowed to mark the name in shop signs, but not recommended)
+= Sie fragte: „Kommst du heute Abend?“ – „Vielleicht“, antwortete er. | She asked, "Are you coming tonight?" – "Maybe," he answered.
+> komma, parenthese
+
+# Variation, history and native-level nuances | Regional grammar (Austria, Switzerland, South vs North), language change, doubtful cases, false friends in grammar
+
+@ variation-regional | C2 | Regionale Grammatik | Regional grammar: Austria, Switzerland, North and South | regional variation Austrian Swiss German north south Präteritum sein ist gesessen Dativ
+Standard German is pluricentric (German, Austrian, Swiss standards) with real grammatical differences:
+- Perfekt with sein for stehen, sitzen, liegen (bin gesessen) in the South, Austria and Switzerland.
+- Loss of the Präteritum in southern speech (except war, wollte…).
+- Gender: das Cola, der/das Joghurt, das E-Mail (south/Austria/Switzerland), der Teller in Germany vs das Teller (Switzerland, dialects).
+- Plurals: die Wägen (Austria/South) vs die Wagen; die Krägen.
+- Articles before names: der Peter (south) vs Peter (north).
+- Prepositions: auf Urlaub (Austria) vs in Urlaub; am Wochenende vs übers Wochenende; zum/zur vs auf der Post.
+- Words with grammatical effects: Jänner (Austria), heuer (this year, Austria/Bavaria), parkieren (Switzerland).
+- Switzerland: no ß; also Helvetismen like "Ich habe Freude an …" and "es hat" for "es gibt" (also in the southwest: Es hat noch Kuchen).
+~ None of these are "wrong": they are standard in their region. In exams, be consistent with one variety.
+= Ich bin den ganzen Tag im Büro gesessen. (Austria/South) = Ich habe den ganzen Tag im Büro gesessen. (North) | I sat in the office all day.
+> perfekt-hilfsverb, genus-doppelt, praeteritum
+
+@ genitiv-schwund | C2 | Genitivschwund und Sprachwandel | The decline of the genitive and other language change | genitive decline language change Sprachwandel Dativ wegen dem Konjunktiv würde
+Ongoing changes in German grammar:
+- The genitive is retreating to formal writing; von + Dativ and dative after wegen/trotz spread in speech; genitive objects of verbs are almost extinct (sich erinnern an instead of sich erinnern + Gen).
+- Synthetic Konjunktiv II forms give way to würde + infinitive.
+- The Präteritum is replaced by the Perfekt in speech.
+- Weak masculine endings are dropped (den Student).
+- Strong verbs become weak: backen (buk → backte), melken (molk → melkte), saugen (sog/saugte), glimmen.
+- New constructions: am-Progressiv, bekommen-Passiv, weil-V2, "Ich bin am Überlegen".
+% Prescriptive grammar (Duden "Richtiges und gutes Deutsch", Zweifelsfälle) describes norms; descriptive grammar (Duden-Grammatik, IDS) records usage. Native speakers vary by situation.
+= Wegen dem Stau bin ich zu spät. (spoken) / Wegen des Staus habe ich mich verspätet. (written) | Because of the traffic jam I'm late.
+> genitiv-funktion, praeteritum-perfekt, konj2-formen, n-deklination, grammatikalisierung
+
+@ grammatikalisierung | N | Grammatikalisierung | Grammaticalisation in German | grammaticalisation werden kriegen am Progressiv tun haben Partikel
+Full words turning into grammar words — visible in German history and today:
+- werden (become) → future and passive auxiliary.
+- haben/sein → perfect auxiliaries (from possession/state).
+- kriegen/bekommen → recipient passive (Ich krieg das geschenkt).
+- am + Infinitiv → progressive aspect.
+- Modal particles from adverbs and conjunctions (doch, ja, denn, halt, eben).
+- Prepositions from nouns: kraft, dank, laut, trotz, mithilfe, zwecks.
+- weil + V2 developing into a discourse marker.
+= Das wird schon klappen. (werden: from "become" to future/probability) | It'll work out.
+> bekommen-passiv, aspekt, modalpartikeln, genitiv-schwund
+
+@ zweifelsfaelle | N | Zweifelsfälle der Grammatik | Doubtful cases natives disagree on | Zweifelsfälle the same derselbe gleiche einzigste optimalste worden geworden dem/den 3. Mai
+Points where even native speakers hesitate or disagree:
+- derselbe (identical object) vs der gleiche (similar) — often mixed in speech.
+- am Montag, dem 3. Mai vs den 3. Mai — both correct.
+- Das größte, was / das Größte, das? → Das Größte, was … (standard).
+- trotz + Dativ/Genitiv; wegen + Dativ.
+- "Sinn machen" (anglicism; traditional: Sinn ergeben/haben) — now widespread and accepted by Duden.
+- "einzigste", "optimalste" (superlative of absolute adjectives) — criticised but common.
+- Agreement: Eine Reihe von … ist/sind.
+- brauchen with/without zu; "Ich bin am Arbeiten".
+- Strong/weak forms: gesendet/gesandt, gewinkt/gewunken (gewunken colloquial), fragte/frug (archaic).
+% Native-level mastery means knowing which variant fits which situation, not just one "correct" form.
+= Das macht keinen Sinn. (common) / Das ergibt keinen Sinn. (traditional) | That doesn't make sense.
+> genitiv-schwund, constructio-ad-sensum, artikelwoerter
+
+@ false-friends-grammatik | B2! | Grammatische Falsche Freunde (Englisch–Deutsch) | False friends between English and German grammar | false friends will become bekommen also eventuell sensibel since seit when wenn
+Similar-looking words and structures with different meanings:
+- will = want (not future): Ich will gehen = I want to go; future = werden.
+- bekommen = get/receive (not become = werden).
+- also = so, therefore (not also = auch).
+- eventuell = possibly (not eventually = schließlich).
+- aktuell = current (not actual = tatsächlich).
+- sensibel = sensitive (not sensible = vernünftig).
+- bald = soon (not bald = glatzköpfig).
+- Chef = boss; Handy = mobile phone.
+- "since" = seit (time) or da (because).
+- Grammar: "I am here since" → Ich bin seit … hier (present); "I go" vs "I'm going" are both Präsens; "the man I saw" needs a relative pronoun.
+x Ich will morgen regnen. (meaning future) => Es wird morgen regnen. | will = want; future = werden
+x Ich bekomme müde. => Ich werde müde. | become = werden
+= Ich will Arzt werden. | I want to become a doctor.
+> modal-bedeutung, futur, vermutung
+
+@ satzlaenge | N | Natürliche Satzgestaltung | Writing natural German sentences | natural German style rhythm sentence length bracket heavy last Behaghel
+Native-like German follows tendencies beyond grammar rules:
+- Behaghel's law: heavier (longer) constituents go later; light elements (pronouns, particles) early.
+- Keep the verbal bracket manageable: move long infinitive and dass-clauses to the Nachfeld; avoid stacking several subordinate clauses before the main verb.
+- Vary the Vorfeld (don't always start with the subject): time, place, connectors, objects that link to the previous sentence.
+- Prefer verbs to nouns in neutral prose; nominal style only where the genre needs it.
+- Use modal particles in speech and informal writing; avoid them in formal writing.
+- Choose idiomatic collocations and fixed phrases over literal translations from English.
+= Gestern habe ich in der Stadt zufällig einen alten Schulfreund getroffen, den ich seit Jahren nicht gesehen hatte. | Yesterday in town I happened to meet an old school friend I hadn't seen for years.
+> informationsstruktur, nachfeld, vorfeld, kollokation, nominalstil

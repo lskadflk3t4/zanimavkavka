@@ -1,0 +1,367 @@
+// ===================== Русский 6–8: verbs, aspect, motion, participles, voice =====================
+# Verb forms (Глагол) | Conjugation I and II, consonant alternations, irregular verbs, past tense, imperative, -ся verbs, government
+
+@ spryazhenie | A1 | Спряжение глаголов (I и II) | Present-tense conjugation: first and second conjugation | conjugation спряжение I II -ешь -ишь -ут -ят ending
+- I conjugation (-ешь/-ёшь, -ут/-ют): читать → читаю, читаешь, читает, читаем, читаете, читают; жить → живу, живёшь, живут.
+- II conjugation (-ишь, -ат/-ят): говорить → говорю, говоришь, говорит, говорим, говорите, говорят; видеть, смотреть, слышать, держать, дышать, зависеть, обидеть, терпеть, вертеть, ненавидеть, гнать (exceptions in -еть/-ать).
+- Rule of thumb: most verbs in -ить are II; most others are I. But many stems change: писать → пишу, пишешь; мочь → могу, можешь, могут; брать → беру; ждать → жду; давать → даю; рисовать → рисую.
+- Irregular (mixed): хотеть (хочу, хочешь, хочет, хотим, хотите, хотят), бежать (бегу, бежишь, бегут), есть (ем, ешь, ест, едим, едите, едят), дать (дам, дашь, даст, дадим, дадите, дадут), быть (буду…).
+x он хочит => он хочет | хотеть: singular like I, plural like II
+x они говорют => они говорят | II conjugation: -ят
+= Ты понимаешь, что я говорю? | Do you understand what I'm saying?
+> cheredovaniya, proshedshee, vid-obzor
+
+@ cheredovaniya | B1 | Чередования согласных | Consonant alternations in verbs | alternations чередование видеть вижу писать пишу любить люблю мочь могу
+Many verbs change the final consonant of the stem:
+- II conjugation: only in the 1st person singular: видеть → вижу (д→ж), сидеть → сижу, платить → плачу (т→ч), просить → прошу (с→ш), возить → вожу (з→ж), чистить → чищу (ст→щ); labials add л: любить → люблю, спать → сплю, купить → куплю, готовить → готовлю.
+- I conjugation: in ALL present forms: писать → пишу, пишешь; плакать → плачу, плачешь; резать → режу; искать → ищу, ищешь.
+- -чь verbs: мочь → могу, можешь, могут (г/ж); печь → пеку, печёшь, пекут.
+- -овать/-евать → -у-: рисовать → рисую, танцевать → танцую.
+- -авать → -а-: давать → даю, вставать → встаю, узнавать → узнаю.
+x я видю => я вижу | д → ж in 1st person
+x я любю => я люблю | labial + л
+x они рисоват => они рисуют | -овать → -ую
+= Я сейчас сижу дома и пишу письмо. | I'm sitting at home writing a letter.
+> spryazhenie
+
+@ proshedshee | A1 | Прошедшее время | Past tense | past tense -л -ла -ло -ли был была gender
+Formed from the infinitive stem + -л, agreeing in GENDER and NUMBER (not person): читал, читала, читало, читали. Я читал (man) / Я читала (woman); Вы читали (polite, plural).
+- Irregular: идти → шёл, шла, шли; мочь → мог, могла; есть → ел; нести → нёс, несла; умереть → умер, умерла; лечь → лёг, легла; расти → рос, росла.
+- Aspect decides the meaning: НСВ (process, habit, fact) vs СВ (completed result).
+- Stress shifts in some feminine forms: была́, начала́, поняла́, жила́, дала́.
+x Я была (said by a man) => Я был | past agrees with the speaker's sex
+= Вчера мы долго гуляли, а потом пошли в кафе. | Yesterday we walked for a long time and then went to a café.
+> vid-obzor, vid-proshedshee
+
+@ budushchee | A2 | Будущее время | Future tense (simple and compound) | future буду читать прочитаю simple compound aspect
+- Imperfective: compound future буду/будешь… + infinitive: Я буду читать (I'll be reading / I'll read regularly).
+- Perfective: simple future = the present-tense forms of a perfective verb: прочитаю (I'll read it / finish reading), скажу, приду.
+- Perfective verbs have NO present: their "present" forms are future.
+! *Я буду прочитать is impossible: буду combines only with imperfective infinitives.
+x Я буду сделать это завтра. => Я сделаю это завтра. | perfective future: simple form
+= Завтра я буду работать весь день, но вечером позвоню тебе. | Tomorrow I'll be working all day, but I'll call you in the evening.
+> vid-obzor, vid-budushchee
+
+@ povelitelnoe | A2 | Повелительное наклонение | Imperative | imperative -и -й -ь читай говори скажи давай пусть
+- From the present/future stem (3rd pl without -ут/-ят): + -й after vowels (читай, рисуй, открывай), + -и after a consonant when the 1st sg ending is stressed or after two consonants (говори, пиши, скажи, помни), + -ь when the stem stress is fixed and one consonant (будь, встань, ешь [есть], поставь, верь).
+- Plural/polite: + -те: читайте, скажите.
+- Irregular: дай (дать), ешь (есть), пей (пить), лей, бей, будь, поезжай/езжай (ехать), ляг (лечь).
+- 1st person "let's": давай(те) + infinitive (НСВ) or + 1st pl future (СВ): Давай читать / Давай прочитаем; or just Пойдём! Идём!
+- 3rd person "let him": пусть + present/future: Пусть он придёт.
+- Aspect in imperatives: see "Aspect in the imperative".
+x ехай => поезжай / езжай | imperative of ехать
+x Давайте будем пойти. => Давайте пойдём. | let's + perfective: 1st plural future
+= Садитесь, пожалуйста, и расскажите, что случилось. | Sit down, please, and tell me what happened.
+> vid-imperativ, vezhlivost
+
+@ uslovnoe | B1 | Сослагательное (условное) наклонение | Conditional / subjunctive mood with бы | conditional subjunctive бы если бы would past tense
+бы + past-tense form (no tense distinction: present, past or future unreal): Я бы пошёл, если бы у меня было время. (I would go / would have gone.)
+- Uses: unreal conditions (если бы), wishes (Хорошо бы поехать на море! Если бы я знал!), polite requests (Я бы хотел… Вы не могли бы…?), advice (Я бы на твоём месте…), purpose with чтобы (Я пришёл, чтобы помочь), after verbs of wanting for a different subject (Я хочу, чтобы ты пришёл).
+- бы is mobile but usually follows the verb or the first stressed word: Я бы с удовольствием поехал / Я с удовольствием поехал бы.
+! There is no "would have done" form; context decides: Если бы ты позвонил, я бы пришёл = If you called / had called, I would come / would have come.
+x Если бы я знаю => Если бы я знал | бы + past form only
+= Если бы я знал, я бы тебе сказал. | If I'd known, I'd have told you.
+= Я бы хотел заказать столик на двоих. | I'd like to book a table for two.
+> uslovnye-predlozheniya, chto-chtoby
+
+@ sya-glagoly | B1! | Глаголы на -ся | Verbs with -ся/-сь (reflexive, reciprocal, passive, intransitive) | -ся -сь reflexive reciprocal passive intransitive
+-ся (after consonants) / -сь (after vowels) has many functions:
+- Reflexive: мыться, одеваться, бриться (wash oneself…).
+- Reciprocal: встречаться, целоваться, переписываться, знакомиться (with each other).
+- Intransitive counterpart of a transitive verb: начинать / начинаться (Урок начинается), открывать / открываться, возвращать / возвращаться, учить / учиться, кончать / кончаться.
+- Passive (with imperfective verbs): Дом строится рабочими. Здесь продаются билеты.
+- Characteristic property: Собака кусается (bites, is a biter). Крапива жжётся.
+- Impersonal "feel like": Мне не спится (I can't sleep). Ему не работается. Как вам живётся?
+- Lexicalised (no form without -ся): бояться, смеяться, нравиться, улыбаться, надеяться, оставаться, становиться, стараться.
+- Endings: -ся never changes for case; government: бояться + Gen, учиться + Dat, заниматься + Instr.
+! A transitive verb in Russian can't stand without an object: "The lesson begins" = Урок начинается (not *начинает).
+x Фильм начинает в 8. => Фильм начинается в 8. | intransitive: -ся
+x Я учу в университете. => Я учусь в университете. | to study (be a student): учиться
+= Магазин открывается в девять. | The shop opens at nine.
+= Мне сегодня что-то не работается. | I just can't get down to work today.
+> passiv, bezlichnye, sebya
+
+@ upravlenie | B1 | Управление глаголов | Verb government (which case a verb takes) | government управление verbs cases звонить помогать бояться заниматься ждать
+Each verb requires its complement in a fixed case or with a fixed preposition (learn them as pairs):
+- + Acc: читать, любить, видеть, ждать (a person/train), спрашивать (кого), просить (кого).
+- + Gen: бояться, избегать, достигать, касаться, желать, требовать (abstract), ждать (indefinite/abstract: ответа), хотеть (partitive), лишиться.
+- + Dat: помогать, звонить, советовать, верить, мешать, нравиться, радоваться, удивляться, завидовать, отвечать (кому), учиться (чему), улыбаться, принадлежать.
+- + Instr: заниматься, интересоваться, увлекаться, пользоваться, гордиться, руководить, управлять, владеть, обладать, болеть (чем), стать, работать (кем).
+- + Prep (always with a preposition): думать о, мечтать о, говорить о, заботиться о, участвовать в, сомневаться в, нуждаться в, играть в (games) / на (instruments).
+- Prepositional government: ждать (кого/что) / ожидать; надеяться на + Acc, рассчитывать на, жаловаться на, сердиться на, влюбиться в + Acc, похож на + Acc, готовиться к + Dat, привыкнуть к + Dat, относиться к + Dat.
+! English "ask somebody" = спросить КОГО (Acc), "call somebody" = позвонить КОМУ (Dat), "help somebody" = помочь КОМУ (Dat).
+x Я звоню маму. => Я звоню маме. | звонить + dative
+x Я помогаю брата. => Я помогаю брату. | помогать + dative
+x Он интересуется музыку. => Он интересуется музыкой. | интересоваться + instrumental
+= Я горжусь своими детьми. | I'm proud of my children.
+= Мы долго ждали автобуса / автобус. | We waited a long time for the bus. (Gen = any bus, Acc = a specific one)
+> padezhi-obzor, tvoritelnyj, datelnyj, roditelnyj
+
+@ igrat-v-na | A2 | Играть в / на | играть в + game, играть на + instrument | играть в футбол играть на гитаре play
+- играть в + Acc = play a game or sport: играть в футбол, в шахматы, в карты, в компьютерные игры.
+- играть на + Prep = play an instrument: играть на гитаре, на пианино, на скрипке.
+x играть футбол => играть в футбол | game: в + accusative
+x играть гитару => играть на гитаре | instrument: на + prepositional
+= Он хорошо играет на гитаре и в теннис. | He plays the guitar and tennis well.
+> upravlenie
+
+# Aspect (Вид глагола) | Imperfective (НСВ) and perfective (СВ): meanings, formation, use in past, future, imperative, infinitive, negation
+
+@ vid-obzor | A2! | Вид глагола: НСВ и СВ | Verbal aspect: imperfective and perfective | aspect вид совершенный несовершенный perfective imperfective СВ НСВ
+Almost every Russian verb is imperfective (НСВ, несовершенный вид) or perfective (СВ, совершенный вид), usually in pairs: делать/сделать, писать/написать, говорить/сказать, брать/взять.
+- НСВ looks at the action as a process, repetition or simple fact, without its endpoint: Я читал книгу (I was reading / used to read / did read a book).
+- СВ presents the action as a complete, single event with a result or boundary: Я прочитал книгу (I read [finished] the book).
+- СВ has no present tense; its present forms mean future.
+- Aspect is chosen in EVERY form: past, future, infinitive, imperative, participles.
+! English tenses (simple, progressive, perfect) do not map onto Russian aspect. "I have read" may be прочитал (result) or читал (experience).
+= Вчера я весь вечер писал письма и написал три. | Last night I spent the whole evening writing letters and wrote three.
+> vid-obrazovanie, vid-proshedshee, vid-budushchee, vid-imperativ, vid-infinitiv, vid-otricanie
+
+@ vid-obrazovanie | B1 | Образование видовых пар | How aspect pairs are formed | aspect pairs prefixation suffixation с- про- на- по- -ыва- -ива- suppletive
+- Prefixation (НСВ → СВ): делать → сделать, писать → написать, читать → прочитать, есть → съесть, пить → выпить, видеть → увидеть, звонить → позвонить, готовить → приготовить, учить → выучить.
+- Suffixation (СВ → НСВ, secondary imperfectives): -ыва-/-ива-: переписать → переписывать, рассказать → рассказывать, показать → показывать; -ва-: дать → давать, встать → вставать; -а-/-я-: решить → решать, получить → получать, объяснить → объяснять.
+- Different stems (suppletion): говорить → сказать, брать → взять, ловить → поймать, класть → положить, искать → найти (not quite a pair), садиться → сесть, ложиться → лечь, становиться → стать.
+- Stress only: насыпа́ть (НСВ) / насы́пать (СВ).
+- Bi-aspectual (двувидовые): жениться, использовать, организовать, исследовать, ранить, казнить, обещать (also пообещать) — context decides.
+- Single-aspect verbs: НСВ only (находиться, присутствовать, стоить, зависеть, отсутствовать); СВ only (очутиться, ринуться).
+~ A prefix usually adds meaning beyond aspect: писать → переписать (rewrite, copy) creates a new verb with its own НСВ партнёр переписывать.
+= Он долго решал задачу и наконец решил её. | He worked on the problem for a long time and finally solved it.
+> vid-obzor, sposoby-dejstviya, pristavki-glagol
+
+@ vid-proshedshee | B1! | Вид в прошедшем времени | Aspect in the past tense | aspect past tense НСВ СВ result process repetition general-factual
+- СВ: a single completed action with a result, a sequence of events (Он пришёл, сел и начал читать), an action that happened suddenly or reached its limit.
+- НСВ: an action in progress (Когда я читал, позвонил брат), repeated or habitual actions (Каждый день я читал), duration (Я два часа читал), simultaneous actions (Он ел и смотрел телевизор), and the general-factual meaning (see next card).
+- Annulled result (действие с аннулированным результатом): НСВ with motion and reversible actions: Ко мне приходил друг (came and left again); Кто открывал окно? (someone opened it, it's closed now).
+~ Time words point the way: весь день, долго, часто, всегда, каждый раз → НСВ; вдруг, сразу, наконец, уже, за час → СВ.
+x Вчера я долго прочитал книгу. => Вчера я долго читал книгу. | duration: НСВ
+x Каждый день я позвонил маме. => Каждый день я звонил маме. | repetition: НСВ
+= Он открыл окно, потому что было жарко. – Кто-то открывал окно? Здесь холодно. | He opened the window because it was hot. – Did someone open the window? It's cold in here.
+> vid-obshchefakticheskoe, vid-obzor
+
+@ vid-obshchefakticheskoe | C1! | Общефактическое значение НСВ | The general-factual imperfective (Did you ever…?) | general-factual imperfective Ты читал Ты читал эту книгу? experience fact
+The imperfective can simply state THAT an action happened (or not), without focusing on process or result — the "general-factual" meaning:
+- Experience questions: Ты читал «Войну и мир»? (Have you read …?) — Читал.
+- Asking who/when/where about a known completed event (focus on circumstances): Кто писал эту статью? Где ты покупал эту куртку? Когда вы приезжали?
+- Polite questions and offers about facts: Вы заказывали? (Have you ordered?) Вы звонили? (Did you call?)
+- Contrast: Ты прочитал книгу? = Have you finished the book (the result)? / Ты читал книгу? = Have you read it (ever)?
+~ This is the most underused function by learners, who choose СВ for every completed past action. If the result itself is not the point, НСВ is natural.
+= Ты видел этот фильм? – Видел, но давно. | Have you seen this film? – Yes, but a long time ago.
+= Вы уже заказывали? | Have you already ordered?
+> vid-proshedshee, vid-otricanie
+
+@ vid-budushchee | B1 | Вид в будущем времени | Aspect in the future | future aspect буду делать сделаю promise result process
+- СВ simple future: one completed action, promise, result: Я сделаю это завтра. Я тебе позвоню.
+- НСВ compound future: process, duration, repetition, or just the activity without promising completion: Завтра я буду писать курсовую (весь день). Я буду звонить тебе каждый день.
+- In questions НСВ asks about intentions, often politely: Что вы будете пить? (What will you have to drink?) Вы будете заказывать?
+- Russian "present" can express the near future with motion and plans: Завтра я иду в театр.
+= Что ты будешь делать завтра? – Буду готовиться к экзамену. А потом позвоню тебе. | What are you doing tomorrow? – Revising for the exam. And then I'll call you.
+> budushchee, vid-obzor
+
+@ vid-imperativ | B2! | Вид в повелительном наклонении | Aspect in the imperative | imperative aspect скажите говорите садитесь сядьте invitation command politeness
+- СВ: a concrete one-off request or command: Закройте дверь. Скажите, пожалуйста, … Позвони мне завтра.
+- НСВ: invitations and permission (more polite/friendly in many contexts: Садитесь! Проходите! Раздевайтесь! Берите!), urging to start or continue an expected action (Говорите! = go on, speak), repeated actions (Звоните каждый день), general advice, and with НЕ.
+- Negative imperative: almost always НСВ (Не открывай окно!); СВ with не = warning against an accidental action: Не упади! Не забудь! Не опоздай!
+~ Context changes politeness: Садитесь (sit down, please — inviting) vs Сядьте (sit down — a command, firmer).
+x Не скажи ему! (prohibition) => Не говори ему! | prohibition: не + НСВ
+= Проходите, садитесь, чувствуйте себя как дома! | Come in, sit down, make yourselves at home!
+= Смотри, не урони! | Mind you don't drop it!
+> povelitelnoe, vid-otricanie
+
+@ vid-infinitiv | B2 | Вид в инфинитиве | Aspect in the infinitive | infinitive aspect начать кончить надо нельзя можно хотеть
+- After verbs of beginning, ending, continuing (начать, начинать, стать, кончить, закончить, перестать, продолжать, бросить), learning (учиться, научиться), habit (привыкнуть, отвыкнуть), and уставать, надоесть: ALWAYS НСВ: Я начал читать. Он бросил курить.
+- нельзя + НСВ = it is forbidden (Здесь нельзя курить); нельзя + СВ = it's impossible (Окно нельзя открыть — заело).
+- не надо / не нужно / не стоит / незачем + НСВ = no need, don't (Не надо звонить).
+- After forget/manage/succeed (забыть, успеть, удаться): mostly СВ (Я забыл позвонить).
+- Single concrete action after хочу, могу, надо: СВ (Мне надо купить хлеб); general activity: НСВ (Я люблю читать).
+x Я начал прочитать книгу. => Я начал читать книгу. | after начать: НСВ
+x Не надо сказать ему. => Не надо говорить ему. | не надо + НСВ
+= Сюда нельзя входить. – А войти нельзя, дверь заперта. | You're not allowed in here. – You can't get in anyway, the door's locked.
+> vid-obzor, modalnost
+
+@ vid-otricanie | C1! | Вид и отрицание | Aspect under negation | negation aspect не делал не сделал не делай не надо
+- не + НСВ past: the action didn't take place at all (Я не звонил ему = I didn't call him / never called), or a denial of the general fact.
+- не + СВ past: the expected result was not achieved (Я не дозвонился — tried but didn't get through; Я не сделал домашнее задание — expected but not done).
+- Negative imperatives: НСВ (prohibition) vs СВ (warning).
+- нельзя / не надо + aspect: see "Aspect in the infinitive".
+~ "Я не читал эту книгу" (I haven't read it, ever) vs "Я не прочитал эту книгу" (I didn't finish it / didn't manage to read it as required).
+= Ты сделал уроки? – Нет, не сделал, не успел. | Have you done your homework? – No, I didn't manage to.
+= Я не брал твою ручку! | I didn't take your pen!
+> vid-obshchefakticheskoe, vid-imperativ, otricanie-ne
+
+@ vid-nastoyashchee | B2 | Настоящее время НСВ: значения | Meanings of the imperfective present | present tense imperfective actual repeated general historical present future present
+- Actual present (now): Я читаю.
+- Repeated / habitual: Я хожу в бассейн по средам.
+- General truth: Вода кипит при ста градусах.
+- Planned future (esp. motion): Завтра мы едем в Москву.
+- Historical present in narration: Иду я вчера по улице, вдруг вижу…
+- Present perfect continuous of English (= action started in the past and continuing): Я живу здесь пять лет.
+! "I have been living here for five years" = Я живу здесь пять лет (present).
+= Мы знакомы уже десять лет, и всё это время дружим. | We've known each other for ten years and have been friends all this time.
+> vid-obzor, vremya-predlogi
+
+@ sposoby-dejstviya | C1 | Способы глагольного действия | Aktionsarten: how prefixes shape the action | aktionsart способы действия за- по- про- на-…ся раз-…ся от- до- inchoative delimitative
+Prefixes and suffixes create verbs with special temporal meanings (mostly perfective without a true pair):
+- за- (beginning): заплакать, запеть, засмеяться.
+- по- (a little while, delimitative): почитать, поговорить, погулять, поспать.
+- про- (a certain duration): проговорить два часа, проспать всё утро (also: miss by sleeping).
+- на-…-ся (to one's fill): наесться, напиться, наговориться, нагуляться.
+- раз-…-ся (intensifying start): разговориться, раскричаться.
+- до- (to the end): дочитать, доделать; до-…-ся (reach a result after effort): дозвониться, достучаться.
+- от- (finish a phase): отработать, отдохнуть.
+- с-…-нуть / -ну- (semelfactive, once): крикнуть, прыгнуть, мигнуть, чихнуть.
+- по-…-ыва- (now and then, a little): почитывать, поглядывать, покашливать.
+~ These verbs are often the most native-sounding choices: Давай посидим немного (let's sit for a bit) vs Давай сидеть.
+= Мы наговорились и разошлись по домам. | We talked to our hearts' content and went home.
+= Он поработал часок и пошёл спать. | He worked for an hour or so and went to bed.
+> vid-obrazovanie, pristavki-glagol
+
+# Verbs of motion (Глаголы движения) | Unidirectional and multidirectional verbs, идти/ходить, ехать/ездить, prefixed motion verbs
+
+@ dvizhenie-obzor | A2! | Глаголы движения: однонаправленные и разнонаправленные | Verbs of motion: unidirectional vs multidirectional | motion verbs идти ходить ехать ездить лететь летать нести носить unidirectional multidirectional
+Fourteen pairs of imperfective motion verbs distinguish:
+- Unidirectional (однонаправленные: идти, ехать, бежать, лететь, плыть, нести, вести, везти, катить, лезть, ползти, брести, гнать, тащить): motion in one direction, in progress at a given time: Я иду в школу (I'm on my way). Куда ты едешь?
+- Multidirectional (разнонаправленные: ходить, ездить, бегать, летать, плавать, носить, водить, возить, катать, лазить, ползать, бродить, гонять, таскать): repeated trips, round trips (there and back), movement in various directions, ability or habit: Я хожу в школу каждый день. Вчера я ходил в театр (= went and came back). Ребёнок уже ходит. Он плавает в бассейне.
+- On foot vs by vehicle: идти/ходить (walk, go on foot) vs ехать/ездить (go by transport).
+! English "go" covers all of them; Russian forces you to choose: on foot/by vehicle, one direction/round trip.
+x Вчера я шёл в кино. (= went and came back) => Вчера я ходил в кино. | completed round trip: multidirectional
+x Я иду в школу каждый день. => Я хожу в школу каждый день. | habit: multidirectional
+x Я иду в Москву на поезде. => Я еду в Москву на поезде. | by vehicle: ехать
+= Сейчас я еду на работу, а по субботам езжу к родителям. | Right now I'm going to work, and on Saturdays I go to see my parents.
+> dvizhenie-pristavki, dvizhenie-nesti
+
+@ dvizhenie-pristavki | B1! | Приставочные глаголы движения | Prefixed verbs of motion | prefixed motion verbs прийти приходить уйти уходить выйти войти зайти перейти пройти подойти отойти доехать
+Prefixes add direction; with the unidirectional base they make PERFECTIVE verbs, with the multidirectional base IMPERFECTIVE verbs: прийти (СВ) / приходить (НСВ), уехать / уезжать.
+- при- (arrive), у- (leave), в-/во- (enter), вы- (exit), за- (drop in; behind), под-/подо- (approach), от-/ото- (move away), пере- (cross), про- (pass by/through; a distance), до- (reach), об-/обо- (go round; visit all), с-/со- (go down; там-сюда: сходить = go and come back, СВ), раз-…-ся (disperse), вз-/вс- (go up).
+- Stem changes: -йти (прийти, войти, but с идти: прийти → приду), -езжать for -ездить (приезжать, not *приездить), -плывать, -бегать (stress: прибега́ть).
+- Prepositions match the prefix: в → в, вы → из, при → в/на/к, у → из/от/с, под → к, от → от, до → до, пере → через / Acc, про → мимо/через.
+x Он ушёл в дом. => Он вошёл в дом. | into: в-
+x Мы приездили => Мы приезжали | prefixed imperfective of ездить: -езжать
+= Он вышел из дома, перешёл улицу и зашёл в магазин. | He left the house, crossed the street and popped into the shop.
+= Когда ты приедешь? – Я приеду в пятницу, а уеду в воскресенье. | When are you coming? – I'll come on Friday and leave on Sunday.
+> dvizhenie-obzor, pristavki-glagol
+
+@ dvizhenie-nesti | B2 | Нести/носить, вести/водить, везти/возить | Carrying, leading, transporting | нести носить вести водить везти возить carry lead take bring
+- нести/носить: carry on foot (in your hands): Он несёт сумку. Принеси воды.
+- вести/водить: lead, take someone on foot (also drive a car: водить машину; conduct: вести урок, переговоры): Мама ведёт сына в школу.
+- везти/возить: transport by vehicle: Он везёт детей на дачу. Привези мне сувенир.
+- Prefixed: принести, отнести, унести; привести, увести, провести (spend time, conduct); привезти, отвезти.
+! "bring/take" in English: Russian decides by HOW (carried, led, driven) and direction (при- towards, от- to a destination).
+x Я принесу тебя домой на машине. => Я отвезу тебя домой. | by car: везти
+= Я отведу детей в садик, а потом отвезу машину в ремонт. | I'll take the kids to nursery and then take the car in for repair.
+> dvizhenie-obzor, dvizhenie-pristavki
+
+@ dvizhenie-perenosnoe | C1 | Переносные значения глаголов движения | Figurative uses of motion verbs | figurative идёт дождь фильм идёт время идёт ему идёт везёт водить за нос
+Motion verbs have many fixed figurative meanings (usually only the unidirectional verb):
+- идёт дождь / снег (it's raining/snowing), идёт фильм / урок / переговоры (is on), время идёт, часы идут (work), Тебе идёт это платье (suits you), речь идёт о … (it's about), дело идёт (it's going), идти на риск, Как дела идут?
+- ему везёт (he's lucky), не везёт.
+- водить за нос (lead by the nose), нести ответственность (bear), нести чушь (talk nonsense), вести себя (behave), вести дневник (keep a diary).
+- Prefixed: пройти (pass: Боль прошла; take an exam course), произойти (happen), найти (find), прийти в себя (come round), выйти замуж (marry — of a woman), перейти на ты.
+= Тебе очень идёт этот цвет. | That colour really suits you.
+= Мне сегодня везёт! | I'm lucky today!
+> dvizhenie-obzor, idiomy
+
+# Participles and verbal adverbs (Причастия и деепричастия) | The four participles, short passive participles, participial phrases, деепричастия
+
+@ prichastiya | B2 | Причастия | Participles: active and passive, present and past | participles причастие -ущий -ющий -ащий -вший -емый -имый -нный -тый active passive
+Participles are verbal adjectives (they decline and agree):
+- Present active (НСВ): 3rd pl stem + -щий: читающий (who is reading), говорящий, живущий.
+- Past active (НСВ & СВ): past stem + -вший / -ший: читавший, прочитавший, нёсший, пришедший (идти → шедший).
+- Present passive (НСВ transitive, limited): 1st pl + -ый: читаемый, любимый, уважаемый, видимый. Many verbs have none (*пишемый).
+- Past passive (mostly СВ transitive): -нный, -енный, -тый: прочитанный, построенный, открытый, взятый, убитый.
+- Short passive forms (-н, -на, -но, -ны; -т): see next card.
+- Use: formal writing and speech; in conversation a который-clause is preferred: Человек, читающий газету = человек, который читает газету.
+~ The participle agrees with the noun it describes; the tense of a present participle is relative to the main verb.
+= Студенты, сдавшие экзамен, могут уйти. | The students who have passed the exam may leave.
+= Это хорошо известная, всеми уважаемая учёная. | She's a well-known scientist respected by everyone.
+> prichastnyj-oborot, kratkie-prichastiya, deeprichastiya
+
+@ kratkie-prichastiya | B2! | Краткие страдательные причастия | Short passive participles (сделан, открыт) | short passive participle сделано открыт закрыт написан -н -на -но -ны -т passive
+Short past passive participles form the perfective passive: Магазин закрыт. Письмо написано. Работа сделана. Окна открыты. Они were/will be: был закрыт, будет сделано.
+- Agent in the instrumental: Роман написан Толстым.
+- Spelling: one н in short forms (сделана, решено), two н in long forms (сделанная работа).
+- Very frequent in signs and statements: Закрыто. Всё решено. Мест нет — продано.
+~ Магазин закрыт (state: it's closed) vs Магазин закрывается (it's closing / closes) vs Магазин закрыли (they closed it — неопределённо-личное, the most common spoken passive).
+x Двери открыто => Двери открыты | agreement in number
+= Билеты уже куплены, вещи собраны. | The tickets have been bought and the bags packed.
+> prichastiya, passiv, n-nn
+
+@ prichastnyj-oborot | C1 | Причастный оборот | Participial phrases | participial phrase причастный оборот comma запятая position
+A participle with its dependents (причастный оборот):
+- After the noun: set off by commas: Девушка, сидящая у окна, — моя сестра.
+- Before the noun: no comma: Сидящая у окна девушка — моя сестра.
+- It must agree with the noun in gender, number and case: о девушке, сидящей у окна.
+- Style: bookish; in speech use который.
+x Девушка сидящая у окна моя сестра. => Девушка, сидящая у окна, — моя сестра. | participial phrase after the noun: commas
+x о девушке, сидящая у окна => о девушке, сидящей у окна | agreement in case
+= Письмо, полученное вчера, лежит на столе. | The letter received yesterday is on the table.
+> prichastiya, zapyataya
+
+@ deeprichastiya | B2! | Деепричастия | Verbal adverbs (gerunds): читая, прочитав | verbal adverb деепричастие -я -а -в -вши читая прочитав gerund
+Invariable verb forms describing an action of the SAME subject as the main verb:
+- НСВ (simultaneous): present stem + -я/-а: читая, говоря, улыбаясь, держа. Irregular: будучи (быть), давая (давать).
+- СВ (prior action): past stem + -в / -вши (reflexive -вшись): прочитав, сделав, вернувшись; some -я forms: придя, войдя, найдя.
+- Meaning: time, cause, manner, condition, concession: Вернувшись домой, он лёг спать. Не зная языка, трудно жить за границей.
+- Always set off by commas.
+- Common in writing; in speech often replaced by когда/потому что clauses, but some are idiomatic: молча, сидя, лёжа, стоя, не спеша, судя по, благодаря (now a preposition), начиная с, несмотря на.
+! The deeprichastie must have the same subject as the main clause; otherwise a classic error ("dangling gerund"): *Подъезжая к станции, у меня слетела шляпа (Chekhov's famous example).
+x Подъезжая к станции, у меня слетела шляпа. => Когда я подъезжал к станции, у меня слетела шляпа. | the gerund's subject must be the clause's subject
+= Прочитав письмо, она заплакала. | Having read the letter, she burst into tears.
+= Он говорил, не глядя на меня. | He spoke without looking at me.
+> prichastiya, zapyataya
+
+# Voice and impersonal constructions (Залог, безличные предложения) | Passive with -ся and short participles, неопределённо-личные, impersonal sentences
+
+@ passiv | B2 | Страдательный залог | The passive voice | passive страдательный залог -ся НСВ был построен строился instrumental agent
+Two passives, split by aspect:
+- НСВ: verb + -ся: Дом строится. В этом магазине продаются книги. Agent (rare) in the instrumental: Решения принимаются директором.
+- СВ: short past passive participle + быть: Дом был построен в 1990 году. Задача решена.
+- In speech, the passive is rare: Russian prefers the active with an unspecified subject (неопределённо-личное): Дом построили в 1990 году. Здесь продают книги. — or word order: Этот дом построил мой дед.
+! English "The house was built by my grandfather" is most naturally Этот дом построил мой дедушка (object first, subject last for focus).
+% In speech «Этот дом был построен моим дедом» sounds bookish; the natural version is «Этот дом построил мой дед».
+= Этот закон был принят в 2020 году. | This law was passed in 2020.
+= Мне сказали, что концерт отменили. | I was told the concert had been cancelled.
+> kratkie-prichastiya, neopredelenno-lichnye, sya-glagoly, poryadok-slov
+
+@ neopredelenno-lichnye | B1 | Неопределённо-личные предложения | Indefinite-personal sentences ("they say", "you are told") | indefinite personal 3rd plural говорят мне сказали they people passive
+A 3rd-person plural verb without a subject expresses an unspecified agent — the most natural Russian equivalent of the English passive and of "they/people":
+- Говорят, что … (People say / It is said that…). Тебе звонили (Someone called you). Меня зовут Анна (They call me Anna). Здесь не курят (No smoking here). Его уволили (He was fired). В магазине продают хлеб.
+! Use it whenever English has a passive with no agent: "I was invited" = Меня пригласили.
+x Я был приглашён на свадьбу (spoken) => Меня пригласили на свадьбу. | natural spoken equivalent of the passive
+= Меня попросили передать тебе это письмо. | I was asked to give you this letter.
+> passiv, bezlichnye
+
+@ bezlichnye | B1! | Безличные предложения | Impersonal sentences (no subject) | impersonal sentences безличные мне холодно темнеет мне не спится нельзя надо dative experiencer
+Sentences with no grammatical subject, the verb in 3rd singular or neuter past:
+- Nature/weather: Темнеет. Светает. Похолодало. Морозит.
+- State words (категория состояния) + Dat: Мне холодно / скучно / жаль / стыдно / страшно / пора / можно / нельзя / надо / нужно.
+- Impersonal verbs: Мне кажется, хочется, нравится (with subject!), не спится, везёт, удаётся, приходится (have to), следует (should), стоит (it's worth), хватает (+ Gen: Мне не хватает денег), не терпится.
+- Agent removed, natural force in the instrumental: Улицу замело снегом. Его ранило осколком. Лодку унесло ветром. Пахнет цветами.
+- Infinitive sentences: Что делать? Тебе завтра рано вставать. Не курить!
+- Negation of existence: Его нет дома. Денег не было.
+! English "I am cold", "I need", "I have to", "I can't sleep" are all impersonal in Russian: Мне холодно, мне нужно, мне приходится, мне не спится.
+x Я холодно. => Мне холодно. | state: dative + state word
+x Я не хватает времени. => Мне не хватает времени. | хватать: dative person, genitive thing
+= Вчера весь день лило как из ведра. | Yesterday it poured all day.
+= Мне пришлось уехать раньше. | I had to leave early.
+> chasti-rechi, otricanie-roditelnyj, infinitivnye
+
+@ modalnost | B1 | Модальность | Modality: can, must, may, should | modality мочь уметь надо нужно должен можно нельзя следует придётся
+- мочь (can: ability/possibility/permission) vs уметь (know how to, learned skill): Я умею плавать, но сегодня не могу.
+- должен (short adj., agrees: должен/должна/должны) = must/have to; also "should be" (probability: Он должен скоро прийти).
+- надо / нужно + Dat + inf = need to, must (impersonal): Мне надо идти.
+- нужен (нужна, нужно, нужны) + Dat = need (a thing): Мне нужна помощь.
+- можно = may/one can (permission, possibility); нельзя = not allowed / impossible.
+- следует (one should), стоит (it's worth), приходится/пришлось (have to, forced), предстоит (lies ahead).
+- Probability adverbs: наверное, вероятно, видимо, должно быть, может быть, возможно, вряд ли (hardly).
+x Я должна идти (said by a man) => Я должен идти. | должен agrees with the subject
+x Мне нужно новую машину. => Мне нужна новая машина. | нужен agrees with the thing needed (nominative)
+= Мне нужна твоя помощь: я не умею готовить. | I need your help: I can't cook.
+> vid-infinitiv, bezlichnye, kratkie
+
+@ dolzhen | B1 | Должен, нужен, надо | должен vs надо vs нужен | должен надо нужно нужен must need have to
+- должен: obligation of a person (subject in Nom): Я должен работать. Also owing: Ты должен мне сто рублей.
+- надо / нужно: impersonal necessity (subject in Dat), often more spontaneous: Мне надо позвонить.
+- нужен/нужна/нужно/нужны: "is needed" — the needed thing is the subject: Мне нужен словарь.
+- Past/future with быть agreeing: Я должна была уйти. Нам нужно было ехать. Мне будет нужна машина.
+= Ты не должен мне ничего объяснять. – Нет, мне надо всё объяснить. | You don't have to explain anything to me. – No, I need to explain everything.
+> modalnost

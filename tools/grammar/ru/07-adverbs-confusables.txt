@@ -1,0 +1,148 @@
+// ===================== Русский 22–23: adverbs, easily confused words and structures =====================
+# Adverbs (Наречия) | Formation, place adverbs (где/куда/откуда), degree, adverbs vs state words
+
+@ narechiya | A2 | Наречия: образование и типы | Adverbs: formation and types | adverbs -о -е по-русски по-моему быстро хорошо формы наречий
+- From qualitative adjectives: -о/-е: быстрый → быстро, хороший → хорошо, искренний → искренне.
+- по- + -ому/-ему (in a manner): по-новому, по-моему (in my opinion), по-другому; по- + -ски/-цки: по-русски, по-дружески, по-детски.
+- From nouns and prepositional phrases: утром, летом, пешком, вдвоём, наизусть, вдали, сверху, снаружи, домой, издалека.
+- Degree: очень, слишком, совсем, довольно, чуть-чуть, почти, едва, крайне.
+- Comparative of adverbs = comparative of adjectives: быстрее, лучше.
+~ -о forms can be adverbs (Он говорит громко) or state-category predicates (Здесь громко / Мне весело).
+x Он говорит по-русский. => Он говорит по-русски. | adverb: по-…-ски
+x Он говорит хороший по-русски. => Он хорошо говорит по-русски. | adverb, not adjective
+= Он хорошо говорит по-английски и неплохо по-немецки. | He speaks English well and German not badly.
+> chasti-rechi, bezlichnye
+
+@ gde-kuda | A1! | Где / куда / откуда: здесь, сюда, отсюда | Place adverbs: location, direction, origin | где куда откуда здесь сюда отсюда там туда оттуда дома домой из дома location direction
+Russian distinguishes location, destination and origin even in adverbs:
+- Where (location): где? здесь/тут, там, дома, наверху, внизу, впереди, сзади, слева, справа.
+- Where to: куда? сюда, туда, домой, наверх, вниз, вперёд, назад, налево, направо.
+- Where from: откуда? отсюда, оттуда, из дома, сверху, снизу, издалека.
+- With motion verbs use куда-forms; with быть/жить/находиться где-forms.
+! English "here/there/home" covers both location and direction: "come here" = иди сюда (not *здесь); "go home" = идти домой; "be at home" = быть дома.
+x Иди здесь! => Иди сюда! | direction: сюда
+x Я иду дома. => Я иду домой. | direction: домой
+x Я живу домой. => Я живу дома. | location: дома
+= Иди сюда, посмотри, что здесь лежит! | Come here and see what's lying here!
+> voprositelnye, dvizhenie-obzor, v-na
+
+@ stoyat-postavit | B1! | Стоять/ставить, лежать/класть, сидеть/сажать, висеть/вешать | Positional verbs: being vs putting | стоять ставить поставить лежать класть положить сидеть сажать посадить висеть вешать повесить где куда
+Russian distinguishes position and placing (like German):
+- Position (where? + Prep, НСВ only): стоять (upright), лежать (flat), сидеть (sit), висеть (hang).
+- Placing (where to? + Acc, НСВ/СВ): ставить/поставить (upright), класть/положить (flat), сажать/посадить (seat; plant), вешать/повесить (hang).
+- Self-movement: вставать/встать, ложиться/лечь, садиться/сесть.
+- Bottles, glasses, plates, furniture "stand"; books, phones, money "lie"; a bird "sits": Книга лежит на столе, бутылка стоит в холодильнике, птица сидит на ветке.
+! English "put" splits: put the bottle = поставить, put the book = положить, put the coat = повесить. "The plate is on the table" = Тарелка стоит на столе.
+x Положи бутылку на стол. => Поставь бутылку на стол. | upright objects: ставить
+x Я ложу ключи на стол. => Я кладу ключи на стол. | класть (НСВ), not *ложить
+x Он сел на стуле. => Он сел на стул. | movement to a place: Acc
+= Поставь чашку на стол, а книгу положи на полку. | Put the cup on the table and the book on the shelf.
+> v-na, za-pod, normy
+
+@ drug-druga | B1 | Друг друга | Reciprocal pronoun друг друга | each other one another друг друга друг с другом друг о друге reciprocal
+друг друга (each other): the first part never changes, the second takes the case; a preposition goes in the middle: друг друга, друг другу, друг с другом, друг о друге, друг для друга, друг на друга.
+- Often -ся verbs express reciprocity alone: встречаться, целоваться.
+x Они говорят с друг другом. => Они говорят друг с другом. | the preposition goes between
+= Мы давно знаем друг друга и часто помогаем друг другу. | We've known each other for a long time and often help each other.
+> sebya, sya-glagoly
+
+# Easily confused words and structures | Pairs that are one word in English but two in Russian (and vice versa)
+
+@ uchit-izuchat | B1! | Учить, учиться, изучать, заниматься | Learn, study, teach | учить учиться изучать заниматься научиться выучить study learn teach
+- учить + Acc (что) = learn/memorise (выучить): учить слова, учить русский язык; учить + Acc (кого) + Dat (чему) = teach: учить детей музыке.
+- учиться = study (be a student somewhere): учиться в университете, учиться на врача; учиться + Dat / + inf = learn a skill: учиться музыке, учиться плавать (научиться = learn successfully).
+- изучать + Acc = study (a subject, in depth, systematically): изучать историю, изучать проблему.
+- заниматься + Instr = study, do (a subject, a sport) / to do homework: заниматься математикой, заниматься спортом; Я занимаюсь в библиотеке.
+x Я учу в университете. => Я учусь в университете. | being a student: учиться
+x Я изучаю плавать. => Я учусь плавать. | learning a skill: учиться + inf
+= Сестра учится на третьем курсе, изучает химию и учит французский. | My sister is a third-year student; she studies chemistry and is learning French.
+> upravlenie, sya-glagoly
+
+@ govorit-skazat | B1 | Говорить, сказать, рассказать, разговаривать | Say, tell, speak, talk | говорить сказать рассказать разговаривать поговорить say tell talk speak
+- говорить (НСВ) / сказать (СВ) = say, tell (a fact); говорить = also speak (a language: говорить по-русски), talk.
+- рассказывать / рассказать = tell (a story, in detail) о + Prep / про + Acc.
+- разговаривать (НСВ) = talk, converse with someone; поговорить (СВ) = have a talk.
+- сказать кому, что / чтобы (reported command).
+x Расскажи мне, сколько времени. => Скажи мне, сколько времени. | a fact: сказать
+x Я сказал с ним. => Я поговорил с ним. | talk with someone: поговорить
+= Расскажи, как ты съездил! – Потом расскажу, сейчас мне надо поговорить с начальником. | Tell me about your trip! – Later; right now I need to talk to my boss.
+> vid-obzor
+
+@ sprosit-poprosit | A2 | Спрашивать и просить | Ask (a question) vs ask (for something) | спросить попросить спрашивать просить ask question request
+- спрашивать / спросить = ask a question: спросить кого (Acc) о чём (Prep): Я спросил учителя о правиле.
+- просить / попросить = ask for, request: попросить кого (Acc) + inf / о чём / + Acc/Gen (thing): Я попросил его помочь. Попроси счёт.
+x Я спросил его помочь мне. => Я попросил его помочь мне. | request: просить
+x Я попросил его, где он живёт. => Я спросил его, где он живёт. | question: спросить
+= Он спросил, можно ли войти, и попросил стакан воды. | He asked whether he could come in and asked for a glass of water.
+> upravlenie
+
+@ znat-umet-moch | A2 | Знать, уметь, мочь | Know, can (skill), can (ability/possibility) | знать уметь мочь know can be able
+- знать = know (a fact, a person, a language passively): Я знаю его. Я знаю русский.
+- уметь = know how to (skill): Я умею плавать, готовить, водить машину.
+- мочь = be able (physically, circumstances, permission): Я не могу прийти. Можно? (permission impersonal).
+x Я знаю плавать. => Я умею плавать. | skill: уметь
+x Я не умею прийти завтра. => Я не могу прийти завтра. | circumstances: мочь
+= Я умею играть на гитаре, но сегодня не могу: болит рука. | I can play the guitar, but not today — my hand hurts.
+> modalnost
+
+@ pomnit-vspominat | B1 | Помнить, вспоминать, запоминать, напоминать | Remember, recall, memorise, remind | помнить вспомнить запомнить напомнить remember recall memorise remind
+- помнить (НСВ only) = remember (keep in memory).
+- вспоминать / вспомнить = recall, bring back to mind (вспомнил!).
+- запоминать / запомнить = memorise, commit to memory.
+- напоминать / напомнить = remind (кому о чём); resemble (кого).
+x Я не могу помнить его имя. (= recall it now) => Я не могу вспомнить его имя. | recall: вспомнить
+= Напомни мне завтра позвонить маме, а то я не запомню. | Remind me to call Mum tomorrow, or I won't remember.
+> vid-obzor
+
+@ nadet-odet | B1 | Надеть / одеть, одеться | Put on (yourself) vs dress (someone) | надеть одеть одеться put on dress wear носить быть в
+- надевать / надеть + Acc = put on (clothes onto yourself): надеть пальто.
+- одевать / одеть + Acc = dress someone: одеть ребёнка. одеваться / одеться = get dressed.
+- носить = wear (habitually); быть в + Prep = be wearing: Она в красном платье.
+- снимать / снять = take off; раздеваться / раздеться = undress.
+% "Одеть пальто" for "put on a coat" is very widespread but considered a classic error (mnemonic: надеть одежду, одеть Надежду).
+x Одень шапку! => Надень шапку! | put on yourself: надеть
+= Она надела шарф и одела дочку. | She put on a scarf and dressed her daughter.
+> normy
+
+@ vremya-raz | A2 | Время и раз, сутки и день | Time vs times; day vs 24 hours | время раз сутки день час time times occasion
+- время = time (in general, duration): У меня нет времени.
+- раз = time (occasion, how many times): в первый раз, три раза, ни разу, раз в неделю.
+- час = hour; Который час? / Сколько времени? (What time is it?)
+- день = day (daytime or calendar day); сутки (pl. tantum) = 24 hours: двое суток.
+x три времени => три раза | occasions: раз
+= В этот раз у меня совсем не было времени. | This time I had no time at all.
+> sobiratelnye
+
+@ chastye-pary | B2 | Каждый / весь, другой / ещё один, наконец / в конце | Other confusable pairs | каждый весь другой ещё один опять снова наконец в конце сначала
+- каждый (each) / весь (whole) / все (everyone): каждый день (every day) vs весь день (all day).
+- другой (other, different) / второй (second) / ещё один (another one): Дай другую чашку (a different one) / Дай ещё одну чашку (one more).
+- опять / снова / ещё раз: again; ещё раз = once more (request).
+- сначала / сперва (first, at first) / вначале (at the beginning): Сначала подумай, потом говори.
+- наконец (finally) / в конце (at the end): Наконец он пришёл / В конце фильма.
+x Дай мне другой кусок. (= one more) => Дай мне ещё один кусок. | one more: ещё один
+x В конце он пришёл. (= finally, after waiting) => Наконец он пришёл. | finally: наконец
+= Сначала было трудно, но в конце концов я привык. | At first it was hard, but in the end I got used to it.
+> opredelitelnye, fokusnye
+
+@ ehat-idti-transport | A2 | Ехать на / в, идти пешком | Travel by transport: на + Prep, transport phrases | на автобусе на машине пешком ехать лететь самолётом by bus by car on foot
+- By vehicle: на + Prep: ехать на автобусе, на метро, на такси, на поезде, на машине, лететь на самолёте; also Instr: ехать поездом, лететь самолётом.
+- On foot: идти пешком.
+- In/out of a vehicle: сесть в автобус, выйти из автобуса; в автобусе (inside).
+x ехать с автобусом => ехать на автобусе | means of transport: на + Prep
+= Мы поехали на дачу на электричке, а обратно шли пешком до станции. | We went to the dacha by local train and walked back to the station.
+> dvizhenie-obzor, v-na
+
+@ nravitsya-lyubit | A2 | Нравиться и любить | Like vs love; нравиться (dative construction) | нравиться понравиться любить like love dative
+- нравиться / понравиться: the thing liked is the SUBJECT, the person is in the dative: Мне нравится этот фильм. Мне понравилась Москва (I liked Moscow — after a visit).
+- любить + Acc / inf = love, like a lot (people, habits): Я люблю тебя. Я люблю читать.
+- нравиться for people = find attractive, like: Он мне нравится.
+x Я нравлюсь этот фильм. => Мне нравится этот фильм. | the thing is the subject
+x Мне нравится тебя. => Ты мне нравишься. | the person liked is the subject (Nom)
+= Мне понравился спектакль, а сестре нет. | I liked the play but my sister didn't.
+> datelnyj, bezlichnye
+
+@ esli-li | B1 | Если или ли | если (if: condition) vs ли (if: whether) | если ли whether if condition indirect question
+English "if" = если only for conditions. For "whether" in indirect questions Russian uses ли: Спроси, придёт ли он. Я не знаю, правильно ли это.
+x Я не знаю, если он дома. => Я не знаю, дома ли он. | whether: ли
+= Если увидишь его, спроси, получил ли он моё письмо. | If you see him, ask whether he got my letter.
+> li-kosvennyj, uslovnye-predlozheniya

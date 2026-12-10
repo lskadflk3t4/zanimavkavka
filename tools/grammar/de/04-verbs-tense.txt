@@ -1,0 +1,254 @@
+// ===================== Deutsch 7–8: verb forms, tense and aspect =====================
+# Verb forms (Konjugation) | Weak, strong and mixed verbs, prefixes, reflexive verbs, government, prepositional verbs, lassen, brauchen, imperative
+
+@ konjugation-praesens | A1 | Präsens: Konjugation | Present tense conjugation | present tense endings -e -st -t -en ich du er wir ihr sie conjugation
+Stem + endings: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en: ich mache, du machst, er macht, wir machen, ihr macht, sie machen.
+- Stems in -d, -t, -chn, -ffn, -gn (consonant + m/n) add -e-: du arbeitest, er wartet, du öffnest, es regnet.
+- Stems in -s, -ß, -z, -x: du = er form: du heißt, du sitzt, du tanzt.
+- Verbs in -eln/-ern: ich sammle, wir sammeln, sie wandern.
+- Strong verbs change the vowel in du/er only: e → i (geben: du gibst, er gibt; sprechen, helfen, essen, nehmen: du nimmst), e → ie (lesen: du liest; sehen), a → ä (fahren: du fährst; schlafen, tragen, laufen: läufst), au → äu (laufen).
+- Irregular: sein (bin, bist, ist, sind, seid, sind), haben (hast, hat), werden (wirst, wird), wissen (weiß, weißt, weiß), tun.
+x du lest => du liest | e → ie in du/er form
+x er fahrt => er fährt | a → ä
+= Er spricht drei Sprachen und liest viel. | He speaks three languages and reads a lot.
+> stark-schwach, modalverben-formen
+
+@ stark-schwach | A2 | Schwache, starke und gemischte Verben | Weak, strong and mixed verbs; principal parts | weak strong mixed verbs Stammformen Ablaut principal parts machte gemacht ging gegangen brachte gebracht
+- Weak (regular): Präteritum stem + -te, Partizip ge- + stem + -t: machen – machte – gemacht.
+- Strong (irregular): vowel change (Ablaut) in Präteritum and often in the participle, participle -en: gehen – ging – gegangen, schreiben – schrieb – geschrieben, finden – fand – gefunden.
+- Mixed: vowel change AND weak endings: bringen – brachte – gebracht, denken – dachte – gedacht, kennen – kannte – gekannt, nennen, rennen, brennen, senden, wenden, wissen – wusste – gewusst.
+- Ablaut series help memorise strong verbs: ei–ie–ie (bleiben, schreiben), ei–i–i (greifen, schneiden), ie–o–o (fliegen, bieten), i–a–u (finden, singen, trinken), i–a–o (beginnen, schwimmen), e–a–o (helfen, sprechen, nehmen), e–a–e (geben, lesen, sehen), a–u–a (fahren, tragen), a–ie–a (fallen, halten, schlafen).
++ Some verbs have both: hängen (hing / hängte), schaffen (schuf = created / schaffte = managed), bewegen (bewog = persuaded / bewegte = moved), senden (sandte / sendete for broadcasting), wenden (wandte / wendete for turning a car).
+= Wir gingen nach Hause und tranken noch einen Tee. | We went home and drank another tea.
+= Ich habe nicht gewusst, dass du kommst. | I didn't know you were coming.
+> praeteritum, perfekt, partizip-bildung
+
+@ partizip-bildung | A2 | Bildung des Partizips II | Forming the past participle | participle ge- -t -en untrennbar -ieren gemacht studiert verstanden
+- ge- + stem + -t (weak) / -en (strong): gemacht, gesehen.
+- No ge-: verbs with inseparable prefixes (be-, ge-, er-, ver-, zer-, ent-, emp-, miss-): besucht, verstanden, erklärt; and verbs in -ieren: studiert, telefoniert, passiert.
+- Separable verbs put ge- after the prefix: eingekauft, angerufen, aufgestanden.
+~ Stress decides: ge- appears only if the FIRST syllable of the verb is stressed. That's why -ieren verbs (studIEren) and unstressed prefixes have none.
+x Ich habe gestudiert. => Ich habe studiert. | -ieren: no ge-
+x Er hat das Buch geverkauft. => Er hat das Buch verkauft. | inseparable prefix: no ge-
+x Ich habe geangerufen. => Ich habe angerufen. | separable: ge- in the middle
+= Wir haben das Problem verstanden und den Chef angerufen. | We understood the problem and called the boss.
+> trennbar, perfekt
+
+@ trennbar | A2 | Trennbare und untrennbare Verben | Separable and inseparable prefix verbs | separable inseparable prefix an auf aus ein mit zu be ver er zer anrufen verstehen
+- Separable prefixes are stressed and stand at the END of a main clause in the present/past: anrufen → Ich rufe dich morgen an. Common: ab, an, auf, aus, bei, ein, fest, fort, her, hin, los, mit, nach, vor, weg, zu, zurück, zusammen.
+- In subordinate clauses and infinitives they stay together: …, weil ich dich morgen anrufe; anzurufen (zu inside), angerufen (ge inside).
+- Inseparable prefixes are unstressed and never separate: be-, emp-, ent-, er-, ge-, miss-, ver-, zer-.
+- Variable prefixes durch-, über-, um-, unter-, wider-, wieder-, voll- can be either, with a change of meaning: umfahren (separable: knock down: Er fährt das Schild um) vs umfahren (inseparable: drive around: Er umfährt das Hindernis); übersetzen (translate, inseparable) vs übersetzen (ferry across, separable); wiederholen (repeat, insep.) vs wiederholen (fetch back, sep.); unterhalten (entertain) vs unterhalten (hold under).
+~ The separable prefix is part of the verbal bracket (Satzklammer): in long sentences it comes at the very end: Der Zug kommt heute wegen eines technischen Defekts erst um 22 Uhr in Hamburg an.
+x Ich anrufe dich. => Ich rufe dich an. | separable prefix at the end
+x Ich stehe das nicht ver. => Ich verstehe das nicht. | ver- is inseparable: it never splits off
+= Steh bitte früh auf! | Please get up early!
+= Der Übersetzer übersetzte den Text; der Fährmann setzte uns über. | The translator translated the text; the ferryman took us across.
+> satzklammer, partizip-bildung, wortbildung-verb
+
+@ reflexive-verben | B1 | Reflexive Verben | Reflexive verbs: types and cases | reflexive verbs sich freuen sich erinnern sich vorstellen dative accusative echte unechte
+- Echt reflexiv (the reflexive cannot be replaced by another object): sich beeilen, sich erholen, sich verlieben, sich schämen, sich weigern, sich ereignen, sich bedanken, sich befinden, sich irren.
+- Unecht reflexiv (normal transitive verbs used with the subject as object): sich waschen / das Baby waschen; sich anziehen; sich verletzen.
+- With prepositional object: sich freuen auf (future) / über (present, past), sich erinnern an, sich interessieren für, sich ärgern über, sich kümmern um, sich gewöhnen an, sich verlassen auf, sich bewerben um/bei, sich entschuldigen bei/für.
+- Dative reflexives: sich etwas vorstellen, sich etwas merken, sich etwas überlegen, sich etwas leisten, sich etwas wünschen, sich etwas ansehen, sich (D) die Haare kämmen.
+- Meaning change: sich vorstellen + Dat (imagine) vs sich vorstellen + Akk (introduce oneself); sich etwas überlegen (think over) vs überlegen (consider).
+~ Medium/middle constructions: Das Buch liest sich gut (the book reads well); Die Tür öffnet sich; Hier lebt es sich gut — a passive-like use of sich.
+x Ich freue mich für das Wochenende. => Ich freue mich auf das Wochenende. | looking forward: auf; pleased about something present/past: über
+x Ich kann mich das nicht vorstellen. => Ich kann mir das nicht vorstellen. | imagine: dative reflexive
+= Ich habe mich sehr über dein Geschenk gefreut. | I was very pleased with your present.
+= Dieser Wein trinkt sich leicht. | This wine is easy to drink.
+> reflexiv, praep-verben, medium
+
+@ rektion | B1 | Rektion der Verben | Verb government (which case a verb takes) | government Rektion Dativverben Akkusativverben Genitivverben verbs with dative
+Each verb decides the case of its objects:
+- Akkusativ (most transitive verbs): sehen, haben, kaufen, brauchen, besuchen, fragen, anrufen, bitten, kennen.
+- Dativ only: helfen, danken, gefallen, gehören, gratulieren, antworten, folgen, begegnen, vertrauen, glauben (a person), zuhören, zustimmen, widersprechen, schaden, nützen, passen, stehen (suit), schmecken, fehlen, wehtun, ausweichen, drohen, gelingen, misslingen, auffallen, einfallen, passieren.
+- Dativ + Akkusativ (thing): geben, schenken, zeigen, erklären, bringen, schicken, leihen, empfehlen, erzählen, wegnehmen, verbieten, erlauben.
+- Genitiv (formal/archaic): gedenken, bedürfen, sich bedienen, sich enthalten, sich erfreuen, sich schämen (old), anklagen/beschuldigen/verdächtigen + Akk + Gen.
+- Double accusative: lehren, kosten, nennen, abfragen.
+! fragen takes the ACCUSATIVE (Ich frage dich); antworten the DATIVE (Ich antworte dir); anrufen the accusative (Ich rufe dich an — not "dir").
+x Ich frage dir. => Ich frage dich. | fragen + Akk
+x Ich rufe dir an. => Ich rufe dich an. | anrufen + Akk
+x Er hat mich geholfen. => Er hat mir geholfen. | helfen + Dat
+= Das Kleid steht dir gut. | The dress suits you.
+= Die Prüfung ist ihm gelungen. | He managed the exam successfully. (dative experiencer)
+> valenz, dativ, praep-verben, objektreihenfolge
+
+@ praep-verben | B1! | Verben mit Präpositionalobjekt | Verbs with prepositional objects | prepositional verbs warten auf denken an sich freuen auf Angst haben vor abhängen von
+Many verbs take an object introduced by a fixed preposition; the preposition is lexical (must be learned), and its case too.
+- warten auf + A, denken an + A, sich erinnern an + A, sich gewöhnen an + A, glauben an + A, achten auf + A, sich verlassen auf + A, aufpassen auf + A, sich freuen auf/über + A, sich ärgern über + A, sprechen über/von, nachdenken über + A, sich beschweren über + A, sich interessieren für, sich bedanken für, sich entscheiden für/gegen, kämpfen für/gegen/um, bitten um, sich kümmern um, sich bewerben um, es geht um, abhängen von, träumen von, erzählen von, sich verabschieden von, gehören zu, einladen zu, passen zu, teilnehmen an + D, zweifeln an + D, leiden an/unter + D, arbeiten an + D, fragen nach, suchen nach, riechen nach, schmecken nach, sich erkundigen nach, Angst haben vor + D, warnen vor + D, sich fürchten vor + D, schützen vor + D, sich beschäftigen mit, aufhören mit, anfangen mit, rechnen mit, telefonieren mit.
+- Referring back: thing → da(r)+prep (darauf), person → prep + pronoun (auf ihn); questions wo(r)+prep / prep + wen/wem.
+- A clause as object needs the correlate: Ich warte darauf, dass er anruft.
+! English prepositions do not match: wait FOR = warten AUF, be afraid OF = Angst haben VOR, depend ON = abhängen VON, be interested IN = sich interessieren FÜR.
+x Ich warte für den Bus. => Ich warte auf den Bus. | warten auf
+x Ich interessiere mich in Musik. => Ich interessiere mich für Musik. | sich interessieren für
+= Es hängt davon ab, ob es regnet. | It depends on whether it rains.
+= An wen denkst du? – An meine Oma. | Who are you thinking of? – My grandma.
+> pronominaladverb, korrelat, rektion
+
+@ funktionsverbgefuege | C1 | Funktionsverbgefüge | Support-verb constructions | Funktionsverbgefüge in Frage stellen zur Verfügung stellen Entscheidung treffen light verb
+A noun (often deverbal) carries the meaning and a "light" verb adds aspect or voice: eine Entscheidung treffen (= entscheiden), in Frage stellen (= bezweifeln), zur Verfügung stellen, in Betracht ziehen, zum Ausdruck bringen, Kritik üben, Rücksicht nehmen auf, in Kraft treten, zur Sprache kommen, unter Druck setzen, in Gang bringen/kommen, Bescheid geben/sagen, eine Frage stellen, Abschied nehmen.
+- They can express aspect (in Bewegung setzen = start, in Bewegung sein = state), passive (zur Diskussion stehen = is being discussed; Anwendung finden = be applied) or causative (zum Lachen bringen).
+- Typical of formal, administrative and academic style (Nominalstil); overuse is criticised as "Amtsdeutsch".
+~ The noun is often fixed without article or with a fixed contraction (zur, zum, in); changing it breaks the idiom: *eine Frage machen (English "make a question") → eine Frage stellen.
+x Ich muss eine Entscheidung machen. => Ich muss eine Entscheidung treffen. | treffen, not machen
+= Die neue Regelung tritt am 1. Januar in Kraft. | The new rule comes into force on 1 January.
+= Der Vorschlag steht noch zur Diskussion. | The proposal is still being discussed.
+> nominalstil, kollokation
+
+@ lassen | B2! | lassen | lassen: let, leave, have something done, cause | lassen let leave have done causative sich lassen Ersatzinfinitiv
+- leave: Ich lasse den Schlüssel zu Hause. Lass mich in Ruhe!
+- let/allow: Er lässt die Kinder fernsehen.
+- have something done (causative): Ich lasse mir die Haare schneiden. Wir lassen das Auto reparieren.
+- suggestion: Lass uns gehen! (Let's go)
+- sich lassen = can be (passive possibility): Das Fenster lässt sich nicht öffnen. Das lässt sich machen.
+- Perfect with Ersatzinfinitiv when an infinitive depends on it: Ich habe das Auto reparieren lassen (not *gelassen). Alone: Ich habe den Schlüssel zu Hause gelassen.
+! English "have something done" = etwas machen lassen: Ich lasse mein Fahrrad reparieren (not *Ich habe mein Fahrrad repariert, which means I did it myself).
+x Ich habe mein Auto reparieren gelassen. => Ich habe mein Auto reparieren lassen. | Ersatzinfinitiv
+= Lass uns heute Abend essen gehen. | Let's go out for dinner tonight.
+= Dieses Problem lässt sich leicht lösen. | This problem can easily be solved.
+> ersatzinfinitiv, passiversatz
+
+@ ersatzinfinitiv | B2! | Ersatzinfinitiv (doppelter Infinitiv) | Substitute infinitive (double infinitive) | Ersatzinfinitiv doppelter Infinitiv hat kommen müssen habe gehen lassen word order
+In perfect tenses, modal verbs, lassen, and optionally sehen, hören, helfen, brauchen use the INFINITIVE instead of the participle when another infinitive depends on them: Ich habe gehen müssen (not *gemusst). Er hat ihn kommen sehen / gesehen.
+- In subordinate clauses the finite auxiliary goes BEFORE the two infinitives (exception to verb-last): …, weil ich habe arbeiten müssen. Future: …, dass er wird kommen müssen.
+- Without a dependent infinitive the normal participle is used: Ich habe das gemusst / gekonnt.
+% In speech people avoid this structure by using the Präteritum: …, weil ich arbeiten musste.
+x Ich habe ins Büro gehen gemusst. => Ich habe ins Büro gehen müssen. | Ersatzinfinitiv
+x …, weil er nicht kommen können hat. => …, weil er nicht hat kommen können. | the auxiliary goes before the double infinitive
+= Wir hätten früher losfahren sollen. | We should have set off earlier.
+= Ich weiß, dass du das hast machen wollen. | I know that you wanted to do that.
+> modalverben-formen, lassen, nebensatz-wortstellung
+
+@ brauchen-zu | B2 | brauchen + zu, nicht brauchen | brauchen as a modal: "need not" | brauchen nicht brauchen zu nur brauchen zu need not müssen
+nicht/kein/nur + brauchen + zu-Infinitive = need not / only need to; it replaces "nicht müssen": Du brauchst nicht zu kommen (= Du musst nicht kommen). Positive brauchen + zu needs nur/bloß: Du brauchst nur anzurufen.
+% "Wer brauchen ohne zu gebraucht, braucht brauchen gar nicht zu gebrauchen" — the schoolbook rule; in speech zu is often dropped (Du brauchst nicht kommen) and this is increasingly accepted. Perfect: Ersatzinfinitiv (Er hätte nicht zu kommen brauchen).
+! "You mustn't" = Du darfst nicht; "you needn't" = Du musst nicht / brauchst nicht zu.
+= Du brauchst keine Angst zu haben. | You needn't be afraid.
+= Sie brauchen das Formular nur zu unterschreiben. | You only need to sign the form.
+> modalverben-formen, muessen-duerfen-nicht
+
+@ imperativ | A2 | Imperativ | Imperative | imperative command du ihr Sie Komm! Kommt! Kommen Sie! lies nimm sei
+- du: stem (+ -e optional, required after -d/-t/-ig): Komm! Arbeite! Entschuldige! Strong e→i verbs keep the change: Nimm! Gib! Lies! Hilf! but a→ä verbs do not: Fahr! Schlaf!
+- ihr: ihr-form without ihr: Kommt! Lest!
+- Sie: inverted with Sie: Kommen Sie! Nehmen Sie Platz!
+- wir: Gehen wir! (Let's go) / Lass uns gehen!
+- sein: Sei ruhig! Seid ruhig! Seien Sie ruhig!
+- Softening: bitte, mal, doch, doch mal, ruhig, einfach: Komm doch mal vorbei! Setz dich ruhig!
+- Alternatives: infinitive (Bitte nicht rauchen! Einsteigen!), participle (Aufgepasst! Stillgestanden!), passive (Jetzt wird geschlafen!), questions (Kannst du mal…?), Konjunktiv (Würden Sie bitte…?).
+x Nehm das! => Nimm das! | e → i in the du-imperative
+x Fährst du langsam! => Fahr langsam! | du-imperative: no -st, no du
+= Gib mir bitte mal das Salz! | Could you pass me the salt, please?
+= Bitte anschnallen! | Please fasten your seatbelts.
+> modalpartikeln, hoeflichkeit
+
+@ hilfsverben | A2 | Hilfsverben sein, haben, werden | Auxiliary verbs sein, haben, werden | auxiliary sein haben werden Perfekt Futur Passiv
+- haben + Partizip II: Perfekt/Plusquamperfekt of most verbs.
+- sein + Partizip II: Perfekt of movement/change verbs; Zustandspassiv.
+- werden: Futur (werden + Inf), Vorgangspassiv (werden + Partizip II), Konjunktiv II periphrasis (würde + Inf); also full verb "become" (Er wird Arzt).
+~ Three werden participles: geworden (full verb: Er ist Arzt geworden) vs worden (passive auxiliary: Das Haus ist gebaut worden).
+= Er ist krank geworden. / Das Haus ist 1900 gebaut worden. | He became ill. / The house was built in 1900.
+> perfekt-hilfsverb, passiv-vorgang, futur
+
+# Tense and aspect (Tempus und Aspekt) | Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I and II, and how German expresses aspect
+
+@ praesens-gebrauch | A1 | Präsens: Gebrauch | Uses of the present tense | present tense future meaning historical present since seit
+- Now and in general: Ich wohne in Berlin. Wasser kocht bei 100 Grad.
+- Future (very common, with a time word): Morgen fahre ich nach Wien.
+- Duration up to now with seit/schon (English present perfect!): Ich wohne seit drei Jahren hier.
+- Historical / narrative present: 1945 endet der Krieg…
+- Command: Du gehst jetzt sofort ins Bett!
+! "I have been living here for three years" = Ich wohne seit drei Jahren hier — present, not perfect.
+x Ich habe hier seit drei Jahren gewohnt. (still living here) => Ich wohne seit drei Jahren hier. | ongoing: Präsens + seit
+= Wir lernen seit einem Jahr Deutsch. | We've been learning German for a year.
+= Ich rufe dich morgen an. | I'll call you tomorrow.
+> futur, temporal-praep
+
+@ perfekt | A2 | Perfekt | Present perfect (conversational past) | Perfekt present perfect haben sein Partizip spoken past
+haben/sein (finite, position 2) + Partizip II (end): Ich habe gegessen. Er ist gefahren.
+- The normal spoken past in Germany (especially the south), Austria and Switzerland, also for finished events with a time (Ich habe ihn gestern gesehen = I saw him yesterday).
+- Also a "present result" or future perfect meaning with time adverbs: Bis morgen habe ich das gemacht (I'll have done it by tomorrow).
+! Unlike English, Perfekt is fine with past time expressions: Gestern habe ich ihn getroffen. English present perfect is often NOT Perfekt in German (see Präsens + seit).
+= Was hast du am Wochenende gemacht? – Ich bin ins Kino gegangen. | What did you do at the weekend? – I went to the cinema.
+> perfekt-hilfsverb, praeteritum, praeteritum-perfekt
+
+@ perfekt-hilfsverb | A2! | Perfekt mit haben oder sein | haben or sein in the perfect | haben sein Perfekt movement change of state bleiben sein passiert
+sein is used with:
+- intransitive verbs of movement from A to B: gehen, fahren, fliegen, kommen, laufen, reisen, steigen, fallen.
+- intransitive verbs of change of state: werden, aufwachen, einschlafen, sterben, wachsen, entstehen, verschwinden, aufstehen, platzen.
+- sein, bleiben, passieren, geschehen, gelingen, misslingen, begegnen.
+haben is used with everything else: transitive verbs (with an accusative object), reflexive verbs, modal verbs, most verbs of state and activity (schlafen, arbeiten, sitzen in the north).
+- Movement verbs with an accusative object take haben: Ich bin nach Berlin gefahren / Ich habe das Auto in die Garage gefahren.
+- Activity vs movement: Wir haben (= activity) / sind (= movement) zwei Stunden geschwommen — both used; with a goal only sein: Wir sind ans Ufer geschwommen.
+% South Germany, Austria, Switzerland: sein also with stehen, sitzen, liegen (Ich bin gesessen), north: haben.
+x Ich habe nach Hause gegangen. => Ich bin nach Hause gegangen. | movement: sein
+x Er ist mich angerufen. => Er hat mich angerufen. | transitive: haben
+= Wir sind spät aufgestanden und haben lange gefrühstückt. | We got up late and had a long breakfast.
+= Was ist passiert? | What happened?
+> perfekt, variation-regional
+
+@ praeteritum | B1 | Präteritum | Simple past (narrative past) | Präteritum simple past war hatte ging narrative written
+The Präteritum is the tense of written narration (novels, reports, news) and of formal texts. In speech it is used mainly for sein, haben, the modal verbs, werden, wissen, geben (es gab), and some frequent verbs (dachte, fand, hieß, stand, lag, kam, ging in the north).
+- Weak: -te endings (ich machte, du machtest, er machte, wir machten, ihr machtet, sie machten); strong: changed stem, no ending in 1st/3rd sg (ich ging, er ging, du gingst).
+~ Northern German speakers use more Präteritum in speech than southern ones; Swiss German and Bavarian dialects have practically lost it.
+= Es war einmal ein König, der hatte drei Töchter. | Once upon a time there was a king who had three daughters.
+= Ich war gestern krank und konnte nicht kommen. | I was ill yesterday and couldn't come.
+> praeteritum-perfekt, stark-schwach
+
+@ praeteritum-perfekt | B2! | Präteritum oder Perfekt? | Choosing between Präteritum and Perfekt | difference Präteritum Perfekt spoken written register region
+Both refer to past events; the choice is mostly about REGISTER and REGION, not aspect:
+- Spoken: Perfekt (except sein, haben, modals, some frequent verbs).
+- Written narrative, reports, novels: Präteritum.
+- Perfekt can also express that the past event matters now (Die Polizei hat den Täter gefasst — news lead), then the report continues in Präteritum.
+~ Within one text, mixing is normal: an opening Perfekt sets the frame, Präteritum carries the narrative. In conversation, a block of Präteritum sounds like reading aloud.
+= Gestern habe ich Tom getroffen. Er war ganz aufgeregt, weil er eine neue Stelle hatte. | I met Tom yesterday. He was all excited because he had a new job.
+> perfekt, praeteritum, plusquamperfekt
+
+@ plusquamperfekt | B1 | Plusquamperfekt | Past perfect | Plusquamperfekt past perfect hatte gemacht war gegangen nachdem
+hatte/war + Partizip II: an event before another past event: Als ich ankam, war der Zug schon abgefahren. Typical with nachdem.
+~ Unlike English, Plusquamperfekt is not used for an ongoing state up to a past point when the main verb is Präteritum with seit: Er wohnte seit Jahren dort, als… (he had been living there).
+= Nachdem wir gegessen hatten, gingen wir spazieren. | After we had eaten, we went for a walk.
+> nachdem-tempus, praeteritum
+
+@ doppeltes-perfekt | N | Doppeltes Perfekt / Plusquamperfekt | Double perfect (hat gemacht gehabt) | Doppelperfekt Ultra-Perfekt habe gemacht gehabt war gewesen non-standard
+Forms like Ich habe es vergessen gehabt / Er war schon gegangen gewesen are frequent in southern and spoken German, especially where the Präteritum (and so the Plusquamperfekt with hatte) has disappeared. They express anteriority or a completed, now irrelevant state.
+% Standard grammars mark them as colloquial/regional; Duden describes them but advises against them in writing. Recognise them, but don't use them in formal texts.
+= Ich habe das schon gewusst gehabt, aber wieder vergessen. | I had known that before but forgot again. (spoken, southern)
+> plusquamperfekt, variation-regional
+
+@ futur | B1 | Futur I | Future tense (werden + infinitive) | Futur werden future assumption prediction intention
+werden + infinitive. Because the Präsens already covers the future, Futur I is used:
+- for predictions and statements without a time adverb: Es wird regnen.
+- for strong intentions and promises: Ich werde das nie vergessen.
+- for assumptions about the present (very frequent!): Er wird (wohl) krank sein = He's probably ill.
+- for commands: Du wirst jetzt deine Hausaufgaben machen!
+= Morgen wird es schneien. | It'll snow tomorrow.
+= Wo ist Anna? – Sie wird noch im Büro sein. | Where's Anna? – She's probably still at the office.
+> futur-ii, vermutung, praesens-gebrauch
+
+@ futur-ii | C1 | Futur II | Future perfect | Futur II werden gemacht haben assumption past will have done
+werden + Partizip II + haben/sein: Bis morgen werde ich das geschafft haben. Its most common use is an ASSUMPTION about the past: Er wird den Zug verpasst haben = He has probably missed the train.
+= Er wird wohl den Bus verpasst haben. | He'll have missed the bus, I suppose.
+= In zehn Jahren werden wir das Haus abbezahlt haben. | In ten years we'll have paid off the house.
+> futur, vermutung
+
+@ aspekt | C1! | Aspekt im Deutschen | How German expresses aspect (no grammatical aspect) | aspect progressive am Inf Verlaufsform gerade dabei sein perfective Aktionsart
+German verbs have no grammatical aspect (no -ing form, no perfective/imperfective pairs). Ongoing actions are expressed with:
+- gerade / eben: Ich koche gerade.
+- dabei sein, etwas zu tun: Ich bin gerade dabei, das Essen zu machen.
+- am + infinitive (Rheinische Verlaufsform, "am-Progressiv"): Ich bin am Kochen. Spreading from the west and north, now general in speech; with objects inside it is still informal (Ich bin das Auto am Reparieren).
+- beim + infinitive: Ich bin beim Lesen.
+- Aktionsart through prefixes: einschlafen (fall asleep, inchoative) vs schlafen; erblühen, verblühen; aufessen (eat up, completive), erkämpfen; and verbs like anfangen, aufhören, weiter + verb.
+~ Bounded vs unbounded is shown by the object and prefixes: Er las das Buch (could be incomplete) vs Er las das Buch durch / Er hat das Buch ausgelesen (finished).
+% am-Progressiv: Duden accepts am + Inf + sein in standard writing without object (Er ist am Schlafen); with an object inside (am Zeitung lesen) it remains colloquial.
+= Ich kann gerade nicht, ich bin am Arbeiten. | I can't right now, I'm working.
+= Er war gerade dabei, die Tür abzuschließen, als das Telefon klingelte. | He was just locking the door when the phone rang.
+> praesens-gebrauch, wortbildung-verb
+
+@ zeitenfolge | C1 | Zeitenfolge und Tempusgebrauch im Satzgefüge | Sequence of tenses | sequence of tenses consecutio temporum nachdem als bevor tense agreement
+German has no strict "backshift" rule like English reported speech, but relative tense is expressed:
+- nachdem: anteriority: Präsens/Perfekt pairs or Präteritum/Plusquamperfekt pairs: Nachdem ich gegessen habe, gehe ich / Nachdem ich gegessen hatte, ging ich.
+- als (once in the past) + Präteritum; wenn (repeated, present, future).
+- Indirect speech uses Konjunktiv I or the indicative, not a backshifted tense: Er sagte, er sei krank (not *er war krank, though spoken German does that).
+= Nachdem er das Studium beendet hatte, zog er nach München. | After he had finished his degree, he moved to Munich.
+> nachdem-tempus, als-wenn, indirekte-rede

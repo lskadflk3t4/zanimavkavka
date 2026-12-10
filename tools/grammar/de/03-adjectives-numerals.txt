@@ -1,0 +1,157 @@
+// ===================== Deutsch 5–6: adjectives, numerals =====================
+# Adjectives (Adjektive) | Declension (strong, weak, mixed), comparison, government, participles as adjectives, extended attributes
+
+@ adj-dekl-ueberblick | A2! | Adjektivdeklination: das System | Adjective declension: the logic | adjective endings strong weak mixed starke schwache gemischte Deklination
+An adjective BEFORE a noun takes an ending; a predicative adjective (after sein, werden, bleiben) and an adverbial one take none: Der Wein ist gut / Der gute Wein.
+The rule: the gender-case signal must appear once in the noun phrase.
+- Weak (after der, dieser, jeder, jener, welcher, mancher, alle, beide): only -e or -en. -e in nom sg (all genders) and acc sg fem/neut; -en everywhere else. der gute Wein, den guten Wein, die guten Weine.
+- Mixed (after ein, kein, mein…): like strong where ein has no ending (nom m: ein guter Wein; nom/acc n: ein gutes Bier), otherwise like weak (einen guten Wein, mit einem guten Wein).
+- Strong (no article, or after numbers, viele, einige, wenige, etwas, mehr): the adjective takes the article endings: guter Wein, gutes Bier, gute Milch, mit gutem Wein; except genitive masc/neut -en: trotz schlechten Wetters.
+- Several adjectives in a row take the SAME ending: ein großer, schöner Garten.
+~ Shortcut: after a "der-word" the adjective is weak; after ein-words with no ending the adjective shows the gender (-er/-es); with no article the adjective does the article's job.
+x ein kleine Kind => ein kleines Kind | after ein (neuter nom/acc) the adjective shows -es
+x mit kaltes Wasser => mit kaltem Wasser | no article: strong dative -em
+x der neuer Kollege => der neue Kollege | after der: weak -e
+= Ich trinke gern kalten Kaffee mit warmer Milch. | I like cold coffee with warm milk.
+= Das ist ein schönes altes Haus mit einem großen Garten. | It's a lovely old house with a big garden.
+> monoflexion, adj-sonderfaelle, all-beide
+
+@ monoflexion | B2 | Starke und schwache Endungen: Monoflexion | Why the endings work (monoflexion) | monoflexion parallel declension strong signal
+In German the strong, informative ending appears once per noun phrase. When the article already shows it, the adjective takes a weak "default" ending (-e/-en); when it doesn't, the adjective takes it.
+- Article shows it: dem roten Auto; adjective shows it: rotem Wein; ein-word without ending: ein roter Wagen.
+- Exception: masculine/neuter genitive without article: the noun's -s already signals, so the adjective is weak: wegen schlechten Wetters, eines Tages, guten Mutes.
+~ Two adjectives after no article are parallel (both strong): bei gutem, kaltem Wetter; mixed systems occur only in older or special forms (e.g. after manch, welch uninflected: welch schöner Tag).
+= frisches Brot – das frische Brot – mit frischem Brot | strong / weak / strong
+> adj-dekl-ueberblick, flexion
+
+@ adj-sonderfaelle | C1 | Adjektivdeklination: Sonderfälle | Adjective declension: special cases | indeclinable lila rosa Berliner -el -er dunkel teuer hoch höher
+- Adjectives in -el and some in -er drop the e: dunkel → die dunkle Nacht, teuer → ein teures Auto, sauer → saure Gurken.
+- hoch → hoh- before endings: ein hoher Berg.
+- Indeclinable: colour words from nouns (lila, rosa, orange, beige, oliv — spoken often inflected: ein rosanes Kleid, non-standard), city adjectives in -er (die Berliner Mauer, der Wiener Walzer), fractions in -tel, numbers in -er (die achtziger Jahre), prima, klasse, super.
+- Adjectives after personal pronouns: wir jungen Leute / ihr Armen (weak mostly), but ich Armer (strong in nom sg).
+- After uninflected solch, manch, welch: strong: solch schönes Wetter.
+- Adjectives that are only predicative: allein, egal, schuld, pleite, quitt, gewillt, angst (Mir ist angst) — no attributive form.
+% Spoken: ein lila Kleid is standard; *ein lilanes Kleid / ein rosanes Kleid is common colloquially but non-standard.
+= in einer dunklen Ecke, ein hohes Gebäude, die Kölner Altstadt | dropped e, hoch→hoh-, indeclinable -er
+> adj-dekl-ueberblick
+
+@ komparation | A2 | Komparation: Komparativ und Superlativ | Comparison of adjectives | comparative superlative -er am -sten als wie größer am größten
+- Comparative: -er (+ Umlaut for many one-syllable adjectives): schnell → schneller, alt → älter, groß → größer, jung → jünger, warm → wärmer, kalt → kälter, lang → länger, kurz → kürzer, stark → stärker.
+- Superlative: am -(e)sten (predicative/adverbial) or der/die/das -(e)ste (attributive): am schnellsten, der schnellste Läufer; -esten after -d, -t, -s, -ß, -z, -sch: am ältesten, am kürzesten.
+- Irregular: gut – besser – am besten; viel – mehr – am meisten; gern – lieber – am liebsten; hoch – höher – am höchsten; nah – näher – am nächsten; groß – größer – am größten.
+- Compared adjectives before nouns take normal endings: ein besseres Angebot, die jüngeren Kinder.
++ No Umlaut: froh, klar, schlank, voll, rund, bunt, falsch, toll, laut, flach, rasch, stolz. Optional: blass, glatt, nass, schmal, krumm, gesund (gesünder/gesunder).
+! "more" is not used for one-word German comparatives: *mehr interessant → interessanter, even for long adjectives.
+x Er ist mehr intelligent als ich. => Er ist intelligenter als ich. | always -er, never "mehr + adjective"
+x Sie singt die schönste. => Sie singt am schönsten. | adverbial superlative: am …sten
+= Mein Bruder ist zwei Jahre älter als ich. | My brother is two years older than me.
+= Das ist der beste Kaffee, den ich je getrunken habe. | That's the best coffee I've ever drunk.
+> als-wie, je-desto, elativ
+
+@ als-wie | A2! | als oder wie | als vs wie in comparisons | als wie comparison than as so…wie genauso wie
+- Inequality (comparative): als: Er ist größer als ich.
+- Equality (positive): (genau)so … wie, ebenso … wie: Er ist so groß wie ich. Nicht so … wie = not as … as.
+- The noun after als/wie takes the case of the element it is compared with: Ich kenne ihn besser als dich (than I know you) vs … besser als du (than you know him).
+% "größer wie" (comparative + wie) is common in southern speech but non-standard; "als wie" is dialectal.
+~ als is also used after anders, andere, nichts (als), kein … als, umgekehrt: Er ist anders als sein Bruder; nichts als Ärger.
+x Er ist größer wie ich. => Er ist größer als ich. | comparative: als
+x Sie ist so alt als ich. => Sie ist so alt wie ich. | equality: so … wie
+= Berlin ist viel größer als Bonn, aber nicht so alt wie Köln. | Berlin is much bigger than Bonn but not as old as Cologne.
+> komparation, vergleichssatz
+
+@ je-desto | B2 | je … desto / umso | The more…, the more… | je desto umso the more the better
+je + comparative (subordinate clause, verb last), desto/umso + comparative (main clause, verb second right after it): Je länger ich warte, desto nervöser werde ich.
+- Short form: je eher, desto besser; je mehr, umso lieber.
+- umso alone = all the more: Das ist umso wichtiger, als …
+x Je mehr ich lerne, desto ich weiß mehr. => Je mehr ich lerne, desto mehr weiß ich. | desto + comparative, then the verb
+= Je älter man wird, desto weiser wird man (hoffentlich). | The older you get, the wiser you get (hopefully).
+> komparation, nebensatz-konjunktionen
+
+@ elativ | C1 | Elativ und absoluter Superlativ | Absolute superlative and intensification | elative höchst äußerst überaus aufs Beste sehr intensifier
+To say "extremely" without comparing: sehr, äußerst, höchst (formal: höchst interessant), überaus, ausgesprochen, ungemein, aufs/auf das + superlative (aufs Herzlichste), bestens, hochgradig. Colloquial intensifiers: total, voll, mega, echt, super, saumäßig, sau-/stink-/tod- prefixes (saukalt, stinklangweilig, todmüde), irre, krass.
+~ Some adjectives are not gradable (tot, schwanger, einzig, optimal, maximal) — "optimalste" and "einzigste" are common but stylistically criticised.
+= Das ist äußerst wichtig. | That's extremely important.
+= Wir begrüßen Sie aufs Herzlichste. | We welcome you most warmly.
+% "Das war voll gut / mega cool" — youth and casual register; avoid in writing.
+> komparation, gradpartikel
+
+@ adj-rektion | B2 | Adjektive mit Kasus oder Präposition | Adjectives governing a case or preposition | adjective government stolz auf bewusst Genitiv dankbar Dativ abhängig von
+Many adjectives require a complement in a fixed case or with a fixed preposition:
+- + Dativ: ähnlich, bekannt, dankbar, egal, fremd, gleich, nützlich, peinlich, schuldig (Geld), treu, überlegen, zugänglich, willkommen: Er ist seinem Vater ähnlich.
+- + Akkusativ: los, gewohnt, leid, satt, wert, schuldig (eine Antwort): Ich bin den Lärm gewohnt.
+- + Genitiv (formal): bewusst, sicher, schuldig, fähig, müde, würdig, verdächtig, kundig: Er ist sich der Gefahr bewusst.
+- + Präposition: stolz auf, abhängig von, interessiert an, zufrieden mit, verliebt in, böse auf/mit, bereit zu, fähig zu, verantwortlich für, typisch für, überzeugt von, gespannt auf, neugierig auf, enttäuscht von/über, begeistert von.
+~ Complements of adjectives usually precede them in attributive use: der auf seinen Sohn stolze Vater.
+= Ich bin mit dem Ergebnis sehr zufrieden. | I'm very happy with the result.
+= Er war sich seines Fehlers nicht bewusst. | He wasn't aware of his mistake.
+> rektion, praep-verben
+
+@ partizip-adj | B1 | Partizipien als Adjektive | Participles used as adjectives | participle adjective spielende Kinder gekochte Eier Partizip I Partizip II attributive
+- Partizip I (infinitive + -d) = ongoing, active: das weinende Kind (the crying child), kochendes Wasser.
+- Partizip II = completed (transitive verbs: passive) or resulting state (intransitive with sein): das gekochte Ei (the boiled egg), der angekommene Zug (the train that has arrived), gestohlene Autos.
+- They take normal adjective endings and can be extended (see "Erweitertes Partizipialattribut").
+~ Partizip II of transitive verbs is passive: die geschriebene Antwort (the answer that was written); of haben-intransitives it is impossible (*der geschlafene Mann).
+= Das ist ein spannender Film. | That's a gripping film. (spannend = Partizip I)
+= Frisch gepresster Saft schmeckt am besten. | Freshly squeezed juice tastes best.
+> erweitertes-attribut, partizip-konstruktion
+
+@ erweitertes-attribut | C1! | Erweitertes Partizipialattribut | Extended participial (and adjectival) attribute | extended attribute participle phrase before the noun Linksattribut die von ihm geschriebenen Bücher
+In written German a whole phrase can stand between the article and the noun, with the participle (or adjective) at its end: die [von meinem Vater vor zwanzig Jahren gekauften] Bücher = the books (that were) bought by my father twenty years ago.
+- Reading strategy: find the article, jump to the noun it belongs to, then read the inserted phrase backwards from the participle.
+- It is a compressed relative clause: die Bücher, die mein Vater vor zwanzig Jahren gekauft hat.
+- Gerundive (modal Partizip I with zu): das zu lösende Problem = the problem that has to be / can be solved; die nicht zu unterschätzende Gefahr.
+~ Very common in academic, legal and journalistic texts; unusual in speech. English needs a relative or a postposed participle.
+= Die im letzten Jahr deutlich gestiegenen Preise belasten viele Familien. | Prices, which rose sharply last year, are a burden for many families.
+= Das ist eine nicht zu unterschätzende Aufgabe. | It's a task that shouldn't be underestimated.
+x die gekauften von meinem Vater Bücher => die von meinem Vater gekauften Bücher | the participle comes last, right before the noun
+> partizip-adj, nominalstil, modales-partizip
+
+@ adj-reihenfolge | C1 | Reihenfolge mehrerer Adjektive | Order of several adjectives | order of adjectives Reihenfolge Adjektive Komma coordination
+Before a noun, adjectives usually go from subjective/evaluative to objective/classifying: evaluation → size/age/shape → colour → origin → material/type → noun: ein schöner großer alter roter englischer Doppeldeckerbus.
+- Coordinated (equal) adjectives are separated by a comma: ein netter, hilfsbereiter Kollege. Non-coordinate ones (the second forms a unit with the noun) have no comma: ein neues deutsches Auto, dunkles bayerisches Bier.
+- Test: if you can insert "und", use a comma.
+= ein freundlicher, kompetenter Arzt / die erste internationale Konferenz | comma / no comma
+> komma
+
+# Numerals (Zahlwörter) | Cardinal and ordinal numbers, fractions, multiplicatives, dates and time
+
+@ zahlen | A1 | Kardinalzahlen | Cardinal numbers | numbers eins zwei einundzwanzig hundert tausend Million Milliarde
+- Units before tens: einundzwanzig (21), siebenundneunzig (97) — read "one-and-twenty".
+- Written as one word up to a million: dreihundertfünfundsechzig, zweitausendsechsundzwanzig. Million, Milliarde (= billion), Billion (= trillion) are nouns: zwei Millionen.
+- eins when counting; ein before nouns (declined like the article): ein Kind, mit einem Kind; "Es ist eins" (one o'clock).
+- zwei/drei have rare genitive and dative forms (formal: die Aussage zweier Zeugen).
+- Digits: German uses comma for decimals and dot or space for thousands: 3,5 (drei Komma fünf); 1.000.000.
+- zwo instead of zwei on the phone/radio to avoid confusion with drei.
+! "billion" = Milliarde; German Billion = English trillion.
+x zwanzigeins => einundzwanzig | units first
+= Die Stadt hat 2,4 Millionen Einwohner. | The city has 2.4 million inhabitants.
+> ordinalzahlen, uhrzeit-datum
+
+@ ordinalzahlen | A2 | Ordinalzahlen | Ordinal numbers | ordinal erste zweite dritte -te -ste der 1. dates
+Ordinals: number + -te (2–19), + -ste (from 20): der zweite, vierte, neunzehnte, zwanzigste, hundertste. Irregular: erste, dritte, siebte (also siebente), achte. They decline like adjectives: am dritten Tag, mein erstes Auto.
+- Written with a dot: der 3. Oktober, am 1. Mai, Friedrich II. (der Zweite).
+- Dates: Heute ist der dritte Mai / Wir treffen uns am dritten Mai.
+x der zweiundzwanzigte => der zweiundzwanzigste | from 20: -ste
+= Am 24. Dezember feiern wir Heiligabend. | On 24 December we celebrate Christmas Eve.
+> zahlen, uhrzeit-datum
+
+@ bruchzahlen | B1 | Bruchzahlen, Vervielfältigungszahlen, -erlei, -mal | Fractions, multiples and number derivatives | fractions halb Hälfte Drittel Viertel doppelt dreifach zweimal zweierlei erstens
+- Fractions: ordinal stem + -tel: ein Drittel, drei Viertel, ein Hundertstel; ½ = halb (adj: ein halbes Brot) / die Hälfte (noun); 1½ = anderthalb / eineinhalb; 2½ = zweieinhalb.
+- How many times: einmal, zweimal, dreimal (also with -ig: zweimalig); doppelt, dreifach, x-fach, vielfach.
+- Kinds: zweierlei, dreierlei, allerlei, vielerlei (indeclinable): zweierlei Meinungen.
+- Enumeration: erstens, zweitens, drittens.
+- Collective: ein Paar (a pair) vs ein paar (a few); ein Dutzend; beide.
+~ ein paar (lower case) = a few: ein paar Freunde; ein Paar (capital) = a pair: ein Paar Schuhe.
+= Ich habe die Hälfte gegessen; noch ein halbes Stück ist übrig. | I've eaten half; there's half a piece left.
+= Das kostet das Doppelte. | That costs twice as much.
+> zahlen
+
+@ uhrzeit-datum | A1 | Uhrzeit und Datum | Telling the time and dates | time clock halb Viertel nach vor date Uhr um am im
+- Official: 14:30 = vierzehn Uhr dreißig. Colloquial: halb drei (= 2:30! "half to three"), Viertel nach zwei (2:15), Viertel vor drei (2:45), zehn nach drei, fünf vor halb vier (3:25). Regional: viertel drei (2:15), dreiviertel drei (2:45) in the east and south.
+- Prepositions: um drei Uhr; am Montag, am 3. Mai, am Wochenende; im Mai, im Sommer, im Jahr 2020 / 2020 (no "in"); in der Nacht; zu Weihnachten/Ostern.
+- Years: neunzehnhundertneunzig (1990), zweitausendsechsundzwanzig (2026). "in 2026" is an anglicism; standard is 2026 or im Jahr 2026.
+! halb drei = 2:30, not 3:30.
+x Ich komme in 2026. => Ich komme 2026. / im Jahr 2026. | no bare "in" before a year
+= Der Zug fährt um Viertel vor acht. | The train leaves at a quarter to eight.
+= Wir sind am 3. Oktober im Urlaub. | We're on holiday on 3 October.
+> ordinalzahlen, temporal-praep

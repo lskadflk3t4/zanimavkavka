@@ -1,35 +1,46 @@
 #!/usr/bin/env python3
-"""Builds zh-gram.json (中文 → 💡 Quick explanations) from the readable source files in tools/zhgram/*.txt.
+"""Builds the 💡 Quick explanations of the language drills from readable text files:
+  tools/grammar/zh/*.txt → zh-gram.json   (中文, HSK 1–6, pinyin added automatically)
+  tools/grammar/de/*.txt → de-gram.json   (Deutsch, A1 → native)
+  tools/grammar/ru/*.txt → ru-gram.json   (Русский, A1 → native)
 
-Needs:  pip install pypinyin jieba        Run from the repo folder:  python3 tools/build_zhgram.py
-Then raise VERSION in sw.js so installed copies pick up the new file.
+Needs (for Chinese only):  pip install pypinyin jieba
+Run from the repo folder:  python3 tools/build_grammar.py            (all languages)
+                           python3 tools/build_grammar.py de ru      (some of them)
+Then raise VERSION in sw.js so installed copies pick up the new files.
 
 Source format (one file per group of sections, read in file-name order):
   # Section title | one-line description of the section
-  @ id | HSK level 1–6 | term (the Chinese pattern) | English name | extra search words (optional)
+  @ id | level | term (in the language itself) | English / linguistic name | extra search words (optional)
+        level: 中文 1–6 (HSK); Deutsch / Русский A1 A2 B1 B2 C1 C2 or N (native-level nuance).
+        Add ! after the level (C1!) for one of the hardest distinctions for advanced learners.
   plain lines           explanation (a blank line starts a new paragraph)
-  - text                a rule / bullet point
-  ! text                "Not like English" note (a trap for English speakers)
-  = 中文例句。 | English.     example; pinyin is added automatically.
-                        Fix a wrong reading inline: 我得{děi}走了。  (the braces are removed from the text)
-  x 错的句子 => 对的句子 | why     a typical mistake and its correction
-  > id, id              see also (links to other cards)
+  - text                a rule, sub-type or variation (bullet point)
+  + text                an exception or irregularity
+  ! text                "Not like English": a trap for English speakers
+  ~ text                a subtle distinction advanced learners often overlook
+  % text                norm vs real usage (prescriptive rule, what natives actually say, register)
+  = example | English   an example (中文: pinyin is added automatically; fix a reading inline: 我得{děi}走了。)
+  x wrong => right | why     a typical learner mistake and its correction
+  > id, id              see also (links to other cards of the same language)
 """
 import json, re, sys, glob, os, unicodedata
 
+LANGS = ['zh', 'de', 'ru']
+WANT = [a for a in sys.argv[1:] if a in LANGS] or LANGS
 try:
     import jieba, pypinyin
     from pypinyin import Style
+    jieba.setLogLevel(60)
 except ImportError:
-    sys.exit('Please install:  pip install pypinyin jieba')
-
-jieba.setLogLevel(60)
+    if 'zh' in WANT:
+        sys.exit('Please install (for Chinese):  pip install pypinyin jieba     — or build only de / ru:  python3 tools/build_grammar.py de ru')
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'zhgram')
-OUT = os.path.join(HERE, '..', 'zh-gram.json')
+CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'N']
 
 # words jieba should keep together / pypinyin should read correctly
-for w in ['一点儿', '有点儿', '差点儿', '一会儿', '哪儿', '那儿', '这儿', '玩儿', '一下', '看一看', '不得不', '来不及', '受不了',
+if 'zh' in WANT:
+  for w in ['一点儿', '有点儿', '差点儿', '一会儿', '哪儿', '那儿', '这儿', '玩儿', '一下', '看一看', '不得不', '来不及', '受不了',
           '睡不着', '找不着', '用不着', '说不定', '了不起', '对不起', '舍不得', '怪不得', '恨不得', '巴不得', '免不了', '少不了']:
     jieba.add_word(w)
 
@@ -56,20 +67,24 @@ NEUTRAL = """喜欢 东西 朋友 消息 明白 衣服 先生 知道 认识 地�
 馒头 枕头 念头 甜头 苦头 外头 里头 前头 后头 上头 下头 东边 西边 南边 北边 这边 那边 旁边儿 先生们 我们 你们 他们 她们 它们 咱们 人们 孩子们""".split()
 FULL_SECOND = {'时间', '困难', '估计', '实在', '漂亮', '头', '机器', '意识', '部分', '旁边儿', '太阳', '月亮'}  # keep full tones for these
 PH = {}
-for w in NEUTRAL:
-    if w in FULL_SECOND or len(w) < 2:
-        continue
-    full = pypinyin.lazy_pinyin(w, style=Style.TONE)
-    plain = [y.replace('v', 'ü') for y in pypinyin.lazy_pinyin(w, style=Style.NORMAL)]
-    if len(full) != len(w):
-        continue
-    if len(w) == 4 and w[:2] == w[2:]:      # 休息休息: both second syllables light
-        neut = {1, 3}
-    elif w == '为什么':
-        neut = {2}
-    else:                                   # the last syllable is light
-        neut = {len(w) - 1}
-    PH[w] = [[plain[k] if k in neut else full[k]] for k in range(len(w))]
+
+
+def setup_zh():
+    """Chinese only: teach pypinyin the light tones and fixed readings."""
+    for w in NEUTRAL:
+        if w in FULL_SECOND or len(w) < 2:
+            continue
+        full = pypinyin.lazy_pinyin(w, style=Style.TONE)
+        plain = [y.replace('v', 'ü') for y in pypinyin.lazy_pinyin(w, style=Style.NORMAL)]
+        if len(full) != len(w):
+            continue
+        if len(w) == 4 and w[:2] == w[2:]:      # 休息休息: both second syllables light
+            neut = {1, 3}
+        elif w == '为什么':
+            neut = {2}
+        else:                                   # the last syllable is light
+            neut = {len(w) - 1}
+        PH[w] = [[plain[k] if k in neut else full[k]] for k in range(len(w))]
 FIX = {'倒是': [['dào'], ['shì']], '一会儿': [['yí'], ['huìr']], '这儿': [['zhèr']], '那儿': [['nàr']], '哪儿': [['nǎr']],
        '玩儿': [['wánr']], '一点儿': [['yì'], ['diǎnr']], '有点儿': [['yǒu'], ['diǎnr']], '差点儿': [['chà'], ['diǎnr']],
        '一块儿': [['yí'], ['kuàir']], '数一数': [['shǔ'], ['yi'], ['shǔ']], '睡着': [['shuì'], ['zháo']], '着急': [['zháo'], ['jí']],
@@ -82,8 +97,14 @@ FIX.update({'怪不得': [['guài'], ['bu'], ['de']], '舍不得': [['shě'], ['
             '差不多': [['chà'], ['bu'], ['duō']], '恨不得': [['hèn'], ['bu'], ['de']], '巴不得': [['bā'], ['bu'], ['de']],
             '免不了': [['miǎn'], ['bu'], ['liǎo']], '少不了': [['shǎo'], ['bu'], ['liǎo']], '用不着': [['yòng'], ['bu'], ['zháo']],
             '睡不着': [['shuì'], ['bu'], ['zháo']], '谁': [['shéi']], '谁知': [['shéi'], ['zhī']], '谁知道': [['shéi'], ['zhī'], ['dào']]})
-pypinyin.load_phrases_dict({**PH, **FIX})
-pypinyin.load_single_dict({ord('谁'): 'shéi,shuí'})
+
+
+def load_zh_dicts():
+    setup_zh()
+    pypinyin.load_phrases_dict({**PH, **FIX})
+    pypinyin.load_single_dict({ord('谁'): 'shéi,shuí'})
+
+
 DOUBLE_V = set('看说想试等听走问谈尝坐找玩学练歇帮聊逛转拍敲摸笑')
 
 DI_WORDS = set("""地方 地图 地铁 地址 地球 土地 地区 当地 各地 地点 地上 地下 地震 地位 地面 草地 场地 本地 外地 目的地 天地 地理 地板 陆地 地毯 地道
@@ -236,7 +257,8 @@ def strip_braces(t):
     return re.sub(r'\{[^}]*\}', '', t)
 
 
-def parse():
+def parse(lang):
+    src = os.path.join(HERE, 'grammar', lang)
     secs, cur, it, para = [], None, None, []
     errs = []
 
@@ -246,11 +268,11 @@ def parse():
             it['p'].append(' '.join(para).strip())
         para = []
 
-    files = sorted(glob.glob(os.path.join(SRC, '*.txt')))
+    files = sorted(glob.glob(os.path.join(src, '*.txt')))
     for fn in files:
         for ln, raw in enumerate(open(fn, encoding='utf-8'), 1):
             line = raw.rstrip('\n').strip()
-            where = f'{os.path.basename(fn)}:{ln}'
+            where = f'{lang}/{os.path.basename(fn)}:{ln}'
             if line.startswith('//'):
                 continue
             if not line:
@@ -272,28 +294,35 @@ def parse():
                 if len(f) < 4:
                     errs.append(f'{where}: item line needs id | level | term | name')
                     continue
-                try:
-                    lv = int(f[1])
-                except ValueError:
-                    errs.append(f'{where}: level must be 1–6')
-                    lv = 0
-                it = {'id': f[0], 'l': lv, 't': f[2], 'n': f[3], 'k': f[4] if len(f) > 4 else '',
-                      'p': [], 'b': [], 'w': [], 'e': [], 'x': [], 's': [], 'src': where}
+                lv, hard = f[1].rstrip('!'), f[1].endswith('!')
+                if lang == 'zh':
+                    try:
+                        lv = int(lv)
+                    except ValueError:
+                        lv = 0
+                    if not 1 <= lv <= 6:
+                        errs.append(f'{where}: level must be 1–6')
+                elif lv not in CEFR:
+                    errs.append(f'{where}: level must be one of {" ".join(CEFR)}')
+                it = {'id': f[0], 'l': lv, 'h': hard, 't': f[2], 'n': f[3], 'k': f[4] if len(f) > 4 else '',
+                      'p': [], 'b': [], 'c': [], 'w': [], 'f': [], 'u': [], 'e': [], 'x': [], 's': [], 'src': where}
                 cur['i'].append(it)
             elif it is None:
                 errs.append(f'{where}: text outside an item: {line[:40]}')
-            elif tag == '- ':
-                flush_para(); it['b'].append(rest)
-            elif tag == '! ':
-                flush_para(); it['w'].append(rest)
+            elif tag in ('- ', '+ ', '! ', '~ ', '% '):
+                flush_para()
+                it[{'- ': 'b', '+ ': 'c', '! ': 'w', '~ ': 'f', '% ': 'u'}[tag]].append(rest)
             elif tag == '= ':
                 flush_para()
-                zh, _, en = rest.partition('|')
-                zh, en = zh.strip(), en.strip()
+                ex, _, en = rest.partition('|')
+                ex, en = ex.strip(), en.strip()
                 if not en:
-                    errs.append(f'{where}: example without English: {zh}')
-                clean, py = to_pinyin(zh)
-                it['e'].append([clean, py, en])
+                    errs.append(f'{where}: example without English: {ex}')
+                if lang == 'zh':
+                    clean, py = to_pinyin(ex)
+                    it['e'].append([clean, py, en])
+                else:
+                    it['e'].append([ex, en])
             elif tag == 'x ':
                 flush_para()
                 a, _, b = rest.partition('=>')
@@ -309,16 +338,16 @@ def parse():
     return secs, errs
 
 
-def main():
-    secs, errs = parse()
+def build(lang):
+    if lang == 'zh':
+        load_zh_dicts()
+    secs, errs = parse(lang)
     ids = {}
     for s in secs:
         for it in s['i']:
             if it['id'] in ids:
                 errs.append(f"{it['src']}: duplicate id {it['id']} (also {ids[it['id']]})")
             ids[it['id']] = it['src']
-            if not 1 <= it['l'] <= 6:
-                errs.append(f"{it['src']}: level {it['l']}")
             if not it['e'] and not it['x'] and not it['b']:
                 errs.append(f"{it['src']}: {it['id']} has no example")
     for s in secs:
@@ -330,29 +359,40 @@ def main():
         errs = [e for e in errs if 'see-also' not in e]
     if errs:
         print('\n'.join(errs))
-        sys.exit(1)
-    out = {'v': 1, 's': []}
+        return False
+    out = {'v': 1, 'lang': lang, 's': []}
     for s in secs:
         items = []
         for it in s['i']:
-            d = {k: it[k] for k in ('id', 'l', 't', 'n') if it[k]}
-            # toneless pinyin of the term, for searching by pinyin (被 → bei)
-            d['tp'] = ' '.join(pypinyin.lazy_pinyin(''.join(c for c in it['t'] if han(c)), style=Style.NORMAL)).replace('v', 'u')
-            for k in ('k', 'p', 'b', 'w', 'e', 'x', 's'):
+            d = {k: it[k] for k in ('id', 'l', 'h', 't', 'n') if it[k]}
+            if lang == 'zh':  # toneless pinyin of the term, for searching by pinyin (被 → bei)
+                d['tp'] = ' '.join(pypinyin.lazy_pinyin(''.join(c for c in it['t'] if han(c)), style=Style.NORMAL)).replace('v', 'u')
+            for k in ('k', 'p', 'b', 'c', 'w', 'f', 'u', 'e', 'x', 's'):
                 if it[k]:
                     d[k] = it[k]
             items.append(d)
         out['s'].append({'t': s['t'], 'b': s['b'], 'i': items})
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
-    open(OUT, 'w', encoding='utf-8').write(txt)
+    name = f'{lang}-gram.json'
+    open(os.path.join(HERE, '..', name), 'w', encoding='utf-8').write(txt)
     n = sum(len(s['i']) for s in secs)
     ne = sum(len(it['e']) for s in secs for it in s['i'])
-    print(f'zh-gram.json: {len(secs)} sections, {n} cards, {ne} examples, {len(txt.encode())//1024} KB')
-    if '--py' in sys.argv:  # print every example with its pinyin, to proof-read readings
+    print(f'{name}: {len(secs)} sections, {n} cards, {ne} examples, {len(txt.encode())//1024} KB')
+    if '--py' in sys.argv and lang == 'zh':  # print every example with its pinyin, to proof-read readings
         for s in out['s']:
             for it in s['i']:
                 for e in it.get('e', []):
                     print(it['id'], '|', e[0], '|', e[1])
+    return True
+
+
+def main():
+    ok = True
+    for lang in WANT:
+        if os.path.isdir(os.path.join(HERE, 'grammar', lang)):
+            ok = build(lang) and ok
+    if not ok:
+        sys.exit(1)
 
 
 if __name__ == '__main__':

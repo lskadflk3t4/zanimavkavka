@@ -1,0 +1,229 @@
+// ===================== Deutsch 3–4: articles and determiners, pronouns =====================
+# Articles and determiners (Artikelwörter) | der/ein/kein, zero article, dieser, jeder, mancher, all-, beide, possessives, contractions
+
+@ artikel-bestimmt | A1 | Bestimmter Artikel | Definite article: forms and use | definite article der die das den dem des table declension
+Forms: Nom der/die/das/die · Akk den/die/das/die · Dat dem/der/dem/den · Gen des/der/des/der.
+- Used, as in English, for known or unique things; but also where English has none: with abstract nouns in general statements (Das Leben ist schön; Die Zeit vergeht), meals (nach dem Frühstück), months and seasons (im Mai, im Winter), streets and buildings (in der Goethestraße), feminine and plural country names (in der Schweiz, in den USA), body parts with possessive meaning (Er hebt die Hand), institutions (in die Schule, ins Bett), people with adjectives (der kleine Peter).
+- In southern and spoken German also before first names: Der Peter kommt später.
+! English "Life is beautiful", "in May", "after breakfast", "go to school" have no article; German usually has one: Das Leben ist schön, im Mai, nach dem Frühstück, in die Schule.
+= Die Kinder spielen im Garten. | The children are playing in the garden.
+= Ich putze mir die Zähne. | I'm brushing my teeth.
+> artikel-null, praep-artikel, artikel-unbestimmt
+
+@ artikel-unbestimmt | A1 | Unbestimmter Artikel und kein | Indefinite article and kein | indefinite article ein eine einen einem einer eines kein negative article
+ein: Nom ein/eine/ein · Akk einen/eine/ein · Dat einem/einer/einem · Gen eines/einer/eines. No plural: plural indefinite = zero article (Ich habe Bücher gekauft).
+- kein = "not a / no" declines like ein and HAS a plural: keine Bücher, mit keinen Kindern.
+- Without a noun (pronoun use) the endings change in nom masc and nom/acc neuter: Hast du einen Stift? – Ja, ich habe einen / Nein, ich habe keinen. Da liegt eins / keins.
+! Professions, nationalities and religions after sein/werden have no article: Er ist Arzt. Sie ist Deutsche. — English "He's a doctor". With an adjective the article returns: Er ist ein guter Arzt.
+x Ich bin ein Student. => Ich bin Student. | profession after sein: no article
+x Ich habe nicht ein Auto. => Ich habe kein Auto. | negating a noun with ein / zero article: kein
+= Hast du ein Fahrrad? – Nein, ich habe keins. | Do you have a bike? – No, I haven't got one.
+> negation-kein, artikel-null
+
+@ artikel-null | B1 | Nullartikel | Zero article (no article) | zero article no article Nullartikel uncountable plural professions
+No article is used:
+- indefinite plural and uncountable nouns: Ich kaufe Äpfel / Milch / Brot.
+- professions, nationalities, religions, functions after sein, werden, bleiben, als: Sie arbeitet als Lehrerin.
+- names, most countries and cities (neuter): in Deutschland, Berlin ist groß.
+- many fixed phrases: Auto fahren, Klavier spielen, Hunger haben, Angst haben, Recht haben, zu Fuß, nach Hause, bei Tisch, Rad fahren.
+- in headlines, lists, signs, instructions: Kanzler trifft Präsidentin; Eingang links.
+- after measures: ein Glas Wein, zwei Kilo Zucker.
+- in pairs: Mann und Frau, mit Kind und Kegel, Tag und Nacht.
+~ An adjective before such a noun forces the article back with professions: Er ist Lehrer → Er ist ein guter Lehrer.
+= Ich habe Hunger und keine Zeit. | I'm hungry and have no time.
+= Sie spielt Gitarre und fährt Rad. | She plays the guitar and cycles.
+> artikel-unbestimmt, artikel-bestimmt
+
+@ artikelwoerter | A2 | Artikelwörter: dieser, jeder, mancher, welcher, jener, solcher | Determiners declined like der | dieser jeder mancher welcher jener solcher determiner der-words
+These determiners take the endings of der (dieser, diese, dieses; diesen, diesem, dieses…) and make a following adjective weak: dieser gute Wein, jedem neuen Kunden.
+- dieser = this/that (both: German rarely uses jener in speech); jeder = every (singular only; plural: alle); mancher = many a, some; welcher = which (question and relative); jener = that (formal, contrastive); solcher = such (after ein: ein solcher Fehler = so ein Fehler); derselbe = the same one.
+% In speech "der da" or "das hier" replaces dieser/jener: Der da gefällt mir.
+~ derselbe (the very same) vs der gleiche (an identical one): Wir haben dasselbe Auto (shared) / das gleiche Auto (two identical cars). Everyday speech often blurs this.
+= Jeder Teilnehmer bekommt diese kleine Broschüre. | Every participant gets this little brochure.
+= Welches Buch meinst du? – Dieses hier. | Which book do you mean? – This one here.
+= So einen Film habe ich noch nie gesehen. | I've never seen a film like that.
+> adj-dekl-ueberblick, all-beide
+
+@ all-beide | B1 | all-, beide, einige, mehrere, viele, wenige | Quantifiers and their effect on the adjective | all alle beide einige mehrere viele wenige quantifiers alle guten
+- alle and beide act like der (weak adjective after them): alle guten Freunde, beide jungen Leute.
+- einige, mehrere, viele, wenige, manche (plural), etliche, zahlreiche, verschiedene act like adjectives: strong ending on the following adjective: viele gute Freunde, einige neue Ideen.
+- all (uninflected) before an article or possessive: all die Jahre, all meine Freunde (= alle meine Freunde).
+- Singular uses: alles (everything), alles Gute; viel/wenig uninflected with mass nouns: viel Geld, wenig Zeit.
+- alle as a floating quantifier: Die Kinder sind alle gekommen / Alle Kinder sind gekommen.
+~ beide vs die beiden: beide Kinder (both children) – die beiden Kinder (the two children, more specific); Beide sind gekommen.
+x Alle gute Freunde => Alle guten Freunde | after alle: weak -en
+x viele guten Ideen => viele gute Ideen | after viele: strong ending
+= Ich habe mit beiden neuen Kollegen gesprochen. | I spoke to both new colleagues.
+= Wir haben viel Zeit, aber wenig Geld. | We have a lot of time but little money.
+> adj-dekl-ueberblick, artikelwoerter
+
+@ possessiv | A1 | Possessivartikel | Possessive determiners | possessive mein dein sein ihr unser euer Ihr his her its their
+mein, dein, sein, ihr, sein (its), unser, euer, ihr, Ihr (polite) decline like ein/kein: mein Bruder, meinen Bruder, mit meinem Bruder, meine Brüder.
+- sein = his/its (masc./neut. owner), ihr = her/their. The ENDING agrees with the thing owned; the STEM with the owner: Anna und ihr Bruder, Peter und seine Schwester.
+- euer loses the -e- before endings: eure Kinder, euren Garten.
+- Used as pronouns (mine, yours): Das ist meiner / meine / meins (meines). Formal: der/die/das meine.
+! English "his/her" depends on the owner only; German also agrees with the possessed noun in case, number and gender: seine Mutter, sein Vater, seinen Vater.
+x Maria besucht seine Mutter. (meaning her own) => Maria besucht ihre Mutter. | ihr for a female owner
+x Ist das euere Tasche? => Ist das eure Tasche? | euer → eur- before endings
+= Der Hund frisst sein Futter, die Katze ihr Futter. | The dog eats its food, the cat its food. (sein/ihr by grammatical gender of the owner)
+> genus, possessiv-pronomen
+
+@ praep-artikel | A1 | Verschmelzung von Präposition und Artikel | Contraction of preposition + article | am im zum zur beim vom ins ans aufs contraction Verschmelzung
+Some prepositions merge with dem, der (only zur) or das: an dem → am, in dem → im, von dem → vom, zu dem → zum, zu der → zur, bei dem → beim, in das → ins, an das → ans; spoken also aufs, durchs, fürs, ums, übers, unters, hinterm, vorm.
+- The contracted form is required in fixed expressions and with generic/known things: am Montag, im Mai, zum Arzt, ins Kino, am besten, beim Essen, zum Beispiel, im Allgemeinen.
+- The full form is used when the article is stressed or demonstrative, or a relative clause follows: in dem Haus, in dem ich wohne; an dem Tag (= that day).
+x Ich gehe zu der Schule. => Ich gehe zur Schule. | set phrase: contracted
+~ "im Haus" = in the house (generic); "in dem Haus" = in THAT house (pointing).
+= Am Wochenende gehen wir ins Kino. | At the weekend we're going to the cinema.
+> praep-wechsel, artikel-bestimmt
+
+@ demonstrativ-der | B1 | Demonstrativpronomen der, die, das | der/die/das as demonstrative pronouns | demonstrative pronoun der die das dessen deren denen stressed
+der/die/das can replace a noun or personal pronoun with stress or emphasis: Der da? Den kenne ich nicht. The genitive and dative plural are long: dessen, deren, denen (also derer before a relative clause: das Andenken derer, die …).
+- Spoken German uses der/die instead of er/sie at the start of a clause for something already known: Kennst du Tom? – Ja, der wohnt neben mir.
+- das refers to whole statements: Das stimmt. Das weiß ich nicht.
+- dessen / deren resolve ambiguity: Peter traf Paul und dessen Frau (= Paul's wife; "seine" could mean Peter's).
+% Using der/die for people in their presence can sound rude ("Die da hat gesagt…").
+= Mit dem rede ich nicht mehr. | I'm not talking to him any more.
+= Anna kam mit ihrer Freundin und deren Mann. | Anna came with her friend and her (the friend's) husband.
+> personalpronomen, relativpronomen
+
+# Pronouns (Pronomen) | Personal, reflexive, reciprocal, es, man, indefinite, interrogative pronouns and pronominal adverbs
+
+@ personalpronomen | A1 | Personalpronomen | Personal pronouns (all cases) | personal pronouns ich mich mir du dich dir er ihn ihm sie ihr es wir uns ihr euch Sie Ihnen
+Nom ich du er sie es wir ihr sie Sie · Akk mich dich ihn sie es uns euch sie Sie · Dat mir dir ihm ihr ihm uns euch ihnen Ihnen · Gen (rare) meiner deiner seiner ihrer unser euer ihrer Ihrer (Erbarme dich meiner; statt seiner).
+- du/ihr (informal) vs Sie (formal, singular and plural, capitalised, verb in 3rd plural).
+- Pronoun objects come BEFORE noun objects in the Mittelfeld, and accusative pronoun before dative pronoun: Ich gebe es ihm.
+~ The three forms "sie" (she / they / you formal) are told apart by the verb and capitalisation: sie geht / sie gehen / Sie gehen.
+= Ich habe ihn gestern gesehen und ihm das Buch gegeben. | I saw him yesterday and gave him the book.
+= Können Sie mir helfen? | Can you help me? (formal)
+> du-sie, objektreihenfolge, es-funktionen
+
+@ reflexiv | A2 | Reflexivpronomen | Reflexive pronouns (mich/mir, sich) | reflexive sich mich mir dich dir reflexive verbs accusative dative
+The reflexive pronoun refers back to the subject. Only the 3rd person and Sie have a special form, sich; the others use personal pronouns: ich wasche mich, du wäschst dich, er wäscht sich, wir waschen uns, ihr wascht euch, sie/Sie waschen sich.
+- Accusative vs dative: if the clause has another accusative object, the reflexive is dative: Ich wasche mich (Akk) / Ich wasche mir die Hände (Dat). Dative forms differ only for ich and du: mir, dir.
+- Types: truly reflexive verbs (sich beeilen, sich erholen, sich freuen, sich verlieben, sich irren — no other object possible); reflexive use of transitive verbs (sich waschen vs das Kind waschen); reciprocal (sich treffen, sich kennen); dative reflexive verbs (sich etwas vorstellen, sich etwas merken, sich etwas leisten, sich etwas ansehen).
+! Many German reflexive verbs are not reflexive in English: sich freuen (be glad), sich setzen (sit down), sich erinnern (remember), sich entscheiden (decide), sich beeilen (hurry).
+~ selbst/selber after the reflexive adds emphasis or disambiguates: Er rasiert sich selbst (not the barber).
+x Ich putze mich die Zähne. => Ich putze mir die Zähne. | dative reflexive when there is an accusative object
+x Er freut ihn. (meaning himself) => Er freut sich. | 3rd person reflexive: sich
+= Ich kann mir das nicht vorstellen. | I can't imagine that.
+= Beeil dich! | Hurry up!
+> reflexive-verben, reziprok, freier-dativ
+
+@ reziprok | B2 | Reziprokpronomen einander | Reciprocal pronoun: einander, sich | each other one another einander miteinander sich gegenseitig
+"Each other" is sich (plural subject), sich gegenseitig (unambiguous) or einander (formal). With prepositions einander fuses: miteinander, aufeinander, voneinander, nebeneinander, auseinander.
+~ Sie waschen sich = they wash (themselves) OR they wash each other; sich gegenseitig / einander removes the ambiguity.
+= Die beiden helfen einander / sich gegenseitig. | The two of them help each other.
+= Wir haben lange miteinander gesprochen. | We talked with each other for a long time.
+x Sie sprechen mit sich. (meaning each other) => Sie sprechen miteinander. | with a preposition: preposition + einander
+> reflexiv
+
+@ es-funktionen | B2! | Das Pronomen es und seine Funktionen | The many jobs of es | es expletive Platzhalter Korrelat impersonal es gibt dummy subject
+es can be a real pronoun (das Kind… es) or one of several grammatical "dummies":
+- Impersonal subject (cannot be omitted): Es regnet. Es klopft. Es geht mir gut. Es gibt (+ Akk) keine Probleme. Es handelt sich um…
+- Vorfeld-es (placeholder): only fills the first position when the real subject follows; disappears when something else is in front: Es kamen viele Gäste → Gestern kamen viele Gäste. The verb agrees with the real subject (kamen).
+- Korrelat-es: announces a following dass/zu-clause: Ich finde es gut, dass du kommst. Es freut mich, dass… It may drop when the clause comes first (Dass du kommst, freut mich).
+- Object es in fixed phrases: es eilig haben, es gut meinen, es schwer haben, es zu etwas bringen.
+- Impersonal passive: Es wird getanzt → Heute wird getanzt (no es).
+! English "there is/are" = es gibt (+ Akk, always singular verb: Es gibt viele Gründe) or es ist/sind (with a location, the verb agrees: Es sind zwei Leute im Zimmer).
+~ es gibt = exists in general / is available; es ist/sind + place = is present somewhere specific: Es gibt in Berlin viele Museen / Es sind noch drei Stühle frei im Saal.
+x Heute es gibt keine Probleme. => Heute gibt es keine Probleme. | verb second: the finite verb comes before es
+x Gestern es kamen viele Gäste. => Gestern kamen viele Gäste. | placeholder es disappears when the Vorfeld is filled
+= Es ist schön, dass du da bist. | It's lovely that you're here.
+= Es wurde viel gelacht. / Viel gelacht wurde nicht. | There was a lot of laughing. / There wasn't much laughing.
+> unpersoenliches-passiv, korrelat, vorfeld
+
+@ man | A2 | man, einen, einem | Generic pronoun man (one, you, people) | man einen einem impersonal generic one you they
+man = people in general ("you", "one", "they"); verb in 3rd singular. Accusative einen, dative einem; possessive sein; reflexive sich.
+- Very often replaces the passive: Hier spricht man Deutsch.
+- man is only a subject; it cannot be referred back to with er: Wenn man müde ist, sollte man (not *er) schlafen.
+! Don't confuse man (one) with der Mann (the man).
+= Das macht man nicht. | That's not done. / You don't do that.
+= Das kann einen schon nerven. | That can get on your nerves.
+x Wenn man Hunger hat, soll er essen. => Wenn man Hunger hat, soll man essen. | repeat man
+> passiversatz, indefinitpronomen
+
+@ indefinitpronomen | B1 | Indefinitpronomen | Indefinite pronouns | jemand niemand etwas nichts irgendwer irgendetwas jemand jemanden irgend- einer keiner
+- jemand / niemand (someone / no one): optional endings jemanden, jemandem (spoken often uninflected); jemand anders / jemand anderer.
+- etwas / nichts (something / nothing), uninflected; spoken etwas → was (Hast du was gesagt?).
+- einer, eine, eins / keiner, keine, keins (one, none): Einer muss es ja machen.
+- irgend- = "some … or other, any": irgendwer, irgendwas, irgendwo, irgendwann, irgendwie, irgendein(e), irgendwelche.
+- welche = some (plural/mass, spoken): Hast du Brötchen? – Ja, ich habe welche.
+- alle, manche, einige, mehrere, viele as pronouns.
+~ irgendjemand vs jemand: irgend- stresses "no matter who, it doesn't matter which".
+= Hat jemand meinen Schlüssel gesehen? | Has anyone seen my key?
+= Ich habe keinen Kaffee mehr. Hast du noch welchen? | I've run out of coffee. Have you got any left?
+= Irgendwann verstehst du das. | Some day you'll understand.
+> negation-kein, man
+
+@ fragepronomen | A1 | Fragepronomen und Fragewörter | Interrogative pronouns and question words | wer wen wem wessen was welcher was für ein wo wann warum wie woher wohin
+- wer (Nom), wen (Akk), wem (Dat), wessen (Gen) for people; was for things (Akk too; Dat replaced by wo(r)+preposition or colloquial mit was).
+- welcher (which, from a known set) vs was für ein (what kind of): Welches Auto gehört dir? / Was für ein Auto hast du? Plural: was für Autos.
+- W-adverbs: wo (where), wohin (where to), woher (where from), wann, warum/wieso/weshalb, wie, wie viel(e), wie lange, wie oft.
+~ In "was für ein", "für" does NOT govern the case; ein takes the case of the noun's role: Mit was für einem Auto fährst du?
+x Mit wem ist das? (thing) => Womit ist das? | for things with a preposition: wo(r)+preposition
+= Wem gehört diese Tasche? | Whose bag is this? (lit. To whom does it belong?)
+= Was für ein Mensch ist er? | What kind of person is he?
+> pronominaladverb, w-fragen
+
+@ pronominaladverb | B1! | Pronominaladverbien: da(r)- und wo(r)- | Pronominal adverbs: darauf, worauf | pronominal adverb darauf damit dafür worauf womit wofür prepositional object things people
+With a preposition, a pronoun referring to a THING becomes da(r)+preposition (statement) or wo(r)+preposition (question/relative); -r- is inserted before a vowel: daran, darauf, darüber, dafür, damit, davon, dazu; woran, worauf, worüber, wofür, womit, wovon, wozu.
+- For PEOPLE use preposition + pronoun: An wen denkst du? – An ihn. / Woran denkst du? – Daran.
+- da(r)- also anticipates a dass-clause or infinitive: Ich freue mich darauf, dass du kommst / dich zu sehen (Korrelat).
+- Not possible with all prepositions: ohne, seit, außer, gegenüber, wegen etc. have no da-form (ohne das, deswegen).
+% Colloquially: Mit was? Auf was wartest du? (instead of womit/worauf) — common in speech, avoided in writing. In northern speech the split "Da habe ich nichts von gewusst" (da … von) is regional.
+x Ich denke an es. => Ich denke daran. | thing + preposition: da(r)-
+x Wovon sprichst du? (about a person) => Von wem sprichst du? | people: preposition + wen/wem
+= Worauf wartest du? – Auf den Bus. / Darauf warte ich auch. | What are you waiting for? – The bus. / I'm waiting for that too.
+= Ich habe nicht damit gerechnet, dass er kommt. | I didn't expect him to come.
+> praep-verben, korrelat, relativ-was-wo
+
+@ du-sie | A1 | du oder Sie | Informal du vs formal Sie | du Sie siezen duzen polite formal address ihr
+- Sie: adults who are not close (strangers, colleagues in many firms, officials, customers, teachers in school). Verb in 3rd plural, possessive Ihr, all forms capitalised.
+- du: family, friends, children, animals, God, in many young workplaces, online, among students and in sports. ihr is the plural of du.
+- Switching: the older or higher-status person offers the du ("Wollen wir uns duzen?" / "Sagen wir du?").
+- Mixed forms: "Hamburger Sie" (first name + Sie: Anna, können Sie…) and "Münchner Du" (surname + du) occur.
+~ Capitalisation: du/dein in letters may be capitalised (Du, Dein) — optional since 2006; Sie/Ihr/Ihnen must always be capitalised.
+= Herr Becker, haben Sie kurz Zeit? | Mr Becker, have you got a moment?
+= Kinder, habt ihr eure Hausaufgaben gemacht? | Kids, have you done your homework?
+> personalpronomen, hoeflichkeit
+
+@ relativpronomen | B1 | Relativpronomen der, die, das, welcher | Relative pronouns | relative pronoun der die das dessen deren denen welcher relative clause
+The relative pronoun has the GENDER and NUMBER of the noun it refers to, but the CASE of its role inside the relative clause. Forms are like the definite article except gen dessen/deren and dat pl denen.
+- Der Mann, der dort steht (Nom) / den ich kenne (Akk) / dem ich helfe (Dat) / dessen Auto dort steht (Gen).
+- With a preposition the preposition comes first: die Frau, mit der ich spreche; das Problem, über das wir reden.
+- welcher (welche, welches) is formal/written, used mainly to avoid "die die" or "der der".
+- The relative clause has the verb at the end and is set off by commas.
+! English can drop "that" (the man I saw); German never drops the relative pronoun: der Mann, den ich gesehen habe. Prepositions never go to the end: *der Mann, den ich mit spreche.
+x Das ist der Mann, wo ich gesehen habe. => Das ist der Mann, den ich gesehen habe. | wo is not a relative pronoun for people in standard German
+x Die Frau, die ich gestern geholfen habe => Die Frau, der ich gestern geholfen habe | helfen takes the dative
+= Das ist das Buch, von dem ich dir erzählt habe. | That's the book I told you about.
+= Kennst du die Leute, deren Haus abgebrannt ist? | Do you know the people whose house burnt down?
+> relativsatz, relativ-was-wo, relativ-wer
+
+@ relativ-was-wo | B2 | Relativ was, wo, wo(r)+Präposition | Relative was, wo and worüber | relative was alles nichts etwas das Beste wo place time worüber
+- was after neuter indefinites and nominalised superlatives: alles, nichts, etwas, vieles, manches, das, das Beste/Erste/Letzte: Das ist alles, was ich weiß; Das Beste, was du tun kannst…
+- was referring to a whole clause: Er kam pünktlich, was selten vorkommt.
+- wo for places (and in speech times): die Stadt, wo ich geboren bin (= in der); in dem Moment, wo… (= als).
+- wo(r)+preposition after was-antecedents and clauses: alles, worüber wir gesprochen haben; Er hat bestanden, worüber sich alle freuen.
+% wo for times (der Tag, wo …) is spoken standard; in formal writing an dem/als is preferred. wo for people (der Mann, wo …) is dialectal (south).
+x Das ist alles, das ich weiß. => Das ist alles, was ich weiß. | after alles: was
+= Das ist das Schönste, was ich je gesehen habe. | That's the most beautiful thing I've ever seen.
+= Er hat die Prüfung bestanden, was mich sehr freut. | He passed the exam, which makes me very happy.
+> relativpronomen, relativ-wer
+
+@ relativ-wer | C1 | Freie Relativsätze mit wer / was | Free relative clauses (Whoever…, What…) | free relative wer was wer…der was…das whoever whatever headless relative
+A relative clause without a head noun begins with wer (whoever) or was (whatever) and often has a resumptive der/das in the main clause, in the case the main verb needs.
+- Wer zu spät kommt, (den) bestraft das Leben. — The correlate is needed when the cases differ: Wer mir hilft, dem helfe ich auch.
+- Was du heute kannst besorgen, das verschiebe nicht auf morgen.
+~ When both cases are the same, the correlate can be omitted: Wer wagt, (der) gewinnt. When they differ it must appear: Wen ich liebe, der darf alles (wen Akk ≠ der Nom).
+= Wer Hunger hat, kann sich etwas aus dem Kühlschrank nehmen. | Whoever is hungry can take something from the fridge.
+= Was er sagt, stimmt nicht immer. | What he says isn't always true.
+> relativpronomen, relativ-was-wo
+
+@ possessiv-pronomen | B1 | Possessivpronomen: meiner, deins | Possessive pronouns (mine, yours) | possessive pronoun meiner meine meins deiner seins mine yours
+Without a noun the possessive takes the full der-ending: meiner (m), meine (f), meins/meines (n), meine (pl): Wessen Schlüssel ist das? – Meiner. Ist das dein Buch? – Ja, das ist meins.
+- Elevated: der/die/das meine, die Meinen (my family).
+= Dein Auto ist schneller als meins. | Your car is faster than mine.
+x Das ist mein. (predicative alone) => Das ist meins / meiner / meine. | the pronoun needs its ending
+> possessiv

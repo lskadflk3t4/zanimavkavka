@@ -1,0 +1,299 @@
+// ===================== Русский 9–12: sentence types, word order, prepositions, negation, questions =====================
+# The simple sentence | Zero copula, existential and possessive sentences, one-member sentences, the instrumental predicate
+
+@ svyazka | A1 | Нулевая связка | Zero copula ("to be" in the present) | zero copula быть есть present tense тире Он врач
+In the present tense "to be" is not expressed: Он врач. Я студент. Москва — большой город. Мне 20 лет.
+- A dash (тире) is written between two nouns in the nominative (Москва — столица России), not between pronoun subject and noun (Он врач), nor with adjectives (Дом большой).
+- In past and future быть appears: Он был врачом. Он будет врачом.
+- есть (3rd sg of быть) appears for emphasis or definitions: Это и есть мой брат. Истина есть истина.
+! English "is/are" has no equivalent in Russian present tense statements: *Он есть врач is wrong.
+x Я есть студент. => Я студент. | no copula in the present
+= Мой брат — инженер, а сестра врач. | My brother is an engineer and my sister is a doctor.
+> tvoritelnyj-predikat, u-menya-est, tire
+
+@ u-menya-est | A1! | У меня есть / У меня … / Нет | Possession and existence: у меня (есть) | у меня есть have possession existence нет + genitive
+Russian has no common verb "have" for possession: у + Gen + (есть) + Nom: У меня есть брат. У тебя есть время?
+- есть is used when existence/presence itself is the point; omitted when the thing is known to exist and its quality or quantity is the point: У меня есть машина (I have a car) vs У меня новая машина (My car is new) / У неё голубые глаза / У меня болит голова / У нас сегодня гости.
+- Negation: у + Gen + нет + Gen: У меня нет машины. Past: не было; future: не будет (always neuter sg).
+- Past/future positive: был/была/было/были, будет/будут agree with the thing: У меня была собака.
+- иметь (to have) is formal/abstract: иметь право, иметь значение, иметь в виду.
+! "I have a cold" = У меня насморк; "I have a meeting" = У меня встреча — no "have" verb.
+x Я имею брата. => У меня есть брат. | possession: у меня есть
+x У меня нет машина. => У меня нет машины. | нет + genitive
+x У меня не была машины. => У меня не было машины. | past negative: не было (neuter)
+= У тебя есть ручка? – Есть, но у неё кончились чернила. | Have you got a pen? – Yes, but it's run out of ink.
+> otricanie-roditelnyj, roditelnyj, imet
+
+@ imet | B2 | Иметь и есть | When to use иметь | иметь have formal abstract иметь право иметь значение
+иметь is used in formal/abstract contexts and fixed expressions: иметь право, иметь значение, иметь успех, иметь возможность, иметь в виду, иметь дело с, иметь представление, иметь отношение к, не иметь понятия. With people and concrete things use у кого-то есть.
+= Это не имеет никакого значения. | That doesn't matter at all.
+= Что ты имеешь в виду? | What do you mean?
+> u-menya-est
+
+@ odnosostavnye | B2 | Односоставные предложения | One-member sentences (types) | one-member sentences односоставные определённо-личные неопределённо-личные обобщённо-личные безличные назывные инфинитивные
+Russian sentences often lack one of the main members:
+- Определённо-личные (definite personal): the verb form shows the subject (1st/2nd person, imperative): Иду! Люблю тебя. Пиши чаще.
+- Неопределённо-личные: 3rd pl, unknown agent: Звонят. Тебя ждут.
+- Обобщённо-личные (generalised personal, "you" in general, proverbs): 2nd sg: Тише едешь — дальше будешь. Что посеешь, то и пожнёшь.
+- Безличные (impersonal): Холодно. Мне не спится.
+- Инфинитивные: Молчать! Что делать? Быть грозе.
+- Назывные (nominative, existential/descriptive): Ночь. Улица. Фонарь. Аптека. (Blok) Весна!
+= Тише едешь — дальше будешь. | More haste, less speed.
+= Зима. Мороз. Солнце. | Winter. Frost. Sunshine.
+> bezlichnye, neopredelenno-lichnye, infinitivnye
+
+@ infinitivnye | B2 | Инфинитивные предложения | Infinitive sentences | infinitive sentences Что делать Молчать Не курить Мне выходить dative infinitive
+An infinitive as predicate (often with a dative subject) expresses necessity, inevitability, possibility, command or a question to oneself:
+- Commands, prohibitions: Молчать! Не курить! Встать!
+- Deliberation: Что делать? Куда идти? Кому верить?
+- Necessity/destiny: Тебе завтра рано вставать. Быть беде. Не видать тебе этого.
+- Wishes with бы: Отдохнуть бы! Мне бы поспать.
+- Questions in transport: Вы на следующей выходите? (Are you getting off at the next stop?)
+= Что мне делать? | What am I supposed to do?
+= Поспать бы ещё часок… | If only I could sleep another hour…
+> bezlichnye, odnosostavnye
+
+@ nominativnye | C1 | Назывные предложения | Nominative (naming) sentences | nominative sentence назывное existence description literary
+A noun (phrase) alone asserts existence or presents a scene; typical of descriptions, stage directions, diaries, headlines: Тишина. Осень. Москва, 1941 год. Вот и дом. Какая красота!
+= Ночь. Улица. Фонарь. Аптека. | Night. Street. Lamp. Chemist's. (Blok)
+> odnosostavnye, imenitelnyj
+
+# Word order (Порядок слов) | Free but meaningful: given → new, the intonation centre, inversion, clitics
+
+@ poryadok-slov | B1! | Порядок слов и актуальное членение | Word order and information structure (theme–rheme) | word order theme rheme актуальное членение тема рема new information end
+Russian word order is free grammatically but not in meaning: known information (тема) comes first, new information (рема) last, where the neutral sentence stress falls.
+- В комнату вошёл человек (A man came into the room — new) vs Человек вошёл в комнату (The man came into the room — known man).
+- Answering a question: the answer goes at the end: Кто это сделал? — Это сделал Петя. Что сделал Петя? — Петя разбил окно.
+- Neutral order SVO; adverbials of time/place often first (scene setting): Вчера в парке я встретил друга.
+- Inversion (verb before subject) for introducing new subjects: На столе лежит книга. Пришла весна. Позвонил Иван.
+! English uses articles (a/the) and stress; Russian uses word order: "A book is lying on the table" = На столе лежит книга; "The book is on the table" = Книга лежит на столе.
+x Книга лежит на столе. (as an answer to "What's on the table?") => На столе лежит книга. | new information at the end
+= В этом году к нам приехали гости из Китая. | This year we had guests from China.
+> intonaciya, inversiya, padezhi-obzor
+
+@ intonaciya | B2 | Интонационные конструкции (ИК) | Intonation constructions | intonation ИК-1 ИК-2 ИК-3 ИК-4 ИК-5 question statement stress
+Russian intonation does grammatical work (yes/no questions have the same word order as statements):
+- ИК-1: falling, statements: Это мой брат.
+- ИК-2: strong fall on the stressed word, question-word questions and emphatic commands: Где ты живёшь? Иди сюда!
+- ИК-3: sharp rise on the stressed syllable then fall: yes/no questions; the rising word is what is being asked: Ты был вчера в театре? (were YOU…) / Ты был вчера в театре? (was it YESTERDAY…).
+- ИК-4: rising, comparative or follow-up questions (А ты?), incomplete enumeration.
+- ИК-5: exclamations of evaluation: Какой красивый город!
+- The position of the intonation centre (main stress) changes meaning: Я не говорил ЭТОГО vs Я не ГОВОРИЛ этого.
+~ The question is carried by the stressed word, not by word order: ВЫ это сделали? (Was it YOU?) vs Вы это СДЕЛАЛИ? (Did you DO it?).
+= Ты придёшь завтра? | Are you coming tomorrow? (rise on придёшь)
+> poryadok-slov, voprosy-da-net
+
+@ inversiya | C1 | Инверсия и стилистический порядок слов | Inversion and stylistic word order | inversion stylistic word order adjective after noun emphasis expressive
+Departures from neutral order create emphasis or style:
+- Adjective after the noun: poetic or emphatic: Ночь тёмная, вьюга злая.
+- Verb first in narrative: Жил-был старик. Решил он как-то… Приходит он домой, а там…
+- Object first for contrast: Этого я не знал.
+- Expressive inversion in speech: Красивая она! Хороший ты человек!
+- Fronting of rheme with strong stress: МАША это сделала (not Petya).
+= Жили-были дед да баба. | Once upon a time there lived an old man and an old woman.
+= Тебя я не забуду никогда. | You I'll never forget.
+> poryadok-slov, intonaciya
+
+@ klitiki | C1 | Порядок клитик: бы, же, ли, ведь | Position of clitics (бы, же, ли, ведь, то) | clitics бы же ли ведь position second position Wackernagel
+Some unstressed particles have fixed positions:
+- ли: right after the word being questioned (usually first): Знаешь ли ты…? Придёт ли он?
+- же, ведь: usually after the first word or phrase: Ты же знаешь! Это ведь правда.
+- бы: after the verb or the first stressed word (mobile): Я бы пошёл / Я пошёл бы; never first.
+- -то as a topic particle after the topic word: Я-то знаю, а ты?
+= Не знаешь ли ты, где он живёт? | Do you happen to know where he lives?
+= Ты же обещал! | But you promised!
+> chasticy-obzor, uslovnoe
+
+# Prepositions (Предлоги) | в or на, из/с/от, к/у, по, за/под, через, для/ради, о/про, при — with their cases
+
+@ predlogi-padezhi | A2 | Предлоги и падежи | Prepositions by case (overview) | prepositions cases genitive dative accusative instrumental prepositional table
+- + Gen: без, для, до, из, из-за, из-под, от, у, около, возле, вокруг, после, кроме, с (from, off, since), среди, мимо, против, вместо, напротив, вдоль, ради, вроде, насчёт, внутри, вне.
+- + Dat: к, по (various), благодаря, согласно, вопреки, навстречу.
+- + Acc: в, на (direction), за (behind with motion; for), под (under with motion), через, про, сквозь, о (against), с (approximately: с километр).
+- + Instr: с (with), за (behind, for = fetch), под, над, перед, между.
+- + Prep: в, на (location), о/об/обо, при.
+- Some prepositions take several cases with different meanings: в/на (Acc direction / Prep location), за/под (Acc direction / Instr location), с (Gen from / Instr with / Acc approx.), по (Dat mostly; Acc "up to": по колено; Prep "after": по приезде).
+= Я пошёл за хлебом и встретил друга у магазина. | I went for bread and met a friend outside the shop.
+> v-na, iz-s-ot, k-u-ot, po-predlog, za-pod
+
+@ v-na | A2! | В или на | в vs на (location and direction) | в на in at on location places events islands Украина Кавказ
+Both mean "in/at/to"; the choice is partly logical, partly lexical:
+- в: enclosed spaces, cities, countries, buildings, institutions: в комнате, в Москве, в России, в школе, в университете, в театре, в магазине.
+- на: open spaces and surfaces (на улице, на площади, на столе), events and activities (на концерте, на уроке, на работе, на лекции, на свадьбе), compass points (на севере), islands and peninsulas (на Кипре, на Камчатке, на Кавказе, на Урале), floors (на третьем этаже), transport (на автобусе — by bus), some fixed nouns: на почте, на вокзале, на заводе, на фабрике, на рынке, на кухне, на стадионе, на факультете, на курсе, на родине, на даче.
+- Matching pairs: в/на → из/с (from): из школы — с работы, из Москвы — с концерта, с Кавказа.
+% "в Украине" vs "на Украине" — a politically charged choice: на Украине is the traditional Russian norm, в Украине is the official usage of Ukraine and is spreading; the choice signals a stance.
+x на школе => в школе | institution: в
+x в работе (= at work) => на работе | на работе (fixed)
+x из работы => с работы | на → с
+= Утром я на работе, а вечером в спортзале. | In the morning I'm at work and in the evening at the gym.
+> iz-s-ot, predlozhnyj, mestnyj
+
+@ iz-s-ot | B1 | Из, с, от | Three kinds of "from": из, с, от | из с от from out of off from someone
+- из: from inside (opposite of в): из дома, из Москвы, из школы.
+- с: from a surface or "на"-place (opposite of на): с работы, с концерта, со стола, с Урала; also "since": с утра.
+- от: from a person or from near something (opposite of к / у): от мамы, от врача, письмо от друга, отойти от окна; also distance: далеко от центра.
+x Я пришёл из врача. => Я пришёл от врача. | from a person: от
+x Я вернулся из работы. => Я вернулся с работы. | на работе → с работы
+= Он вышел из дома, взял письмо от соседа и пошёл с ним на почту. | He left the house, took a letter from his neighbour and went with it to the post office.
+> v-na, k-u-ot
+
+@ k-u-ot | B1 | К, у, от | Going to, being at, coming from a person | к у от person к врачу у врача от врача
+For people (and some places like "к столу"):
+- к + Dat: going to someone: идти к врачу, к бабушке, приехать к другу.
+- у + Gen: at someone's place: быть у врача, жить у бабушки; also possession (у меня есть).
+- от + Gen: from someone: прийти от врача.
+x Я иду в врача. => Я иду к врачу. | to a person: к
+= Вечером я заеду к тебе, а потом поеду к родителям. | I'll drop in on you in the evening and then go to my parents'.
+> iz-s-ot, v-na
+
+@ po-predlog | B1 | Предлог по | The preposition по | по along by via according to по телефону по-русски по понедельникам distribution
+по + Dat:
+- along, around, over a surface: идти по улице, гулять по городу.
+- by means of communication: по телефону, по радио, по почте, по интернету.
+- subject, field: экзамен по истории, специалист по маркетингу, учебник по физике.
+- repeated time: по понедельникам, по утрам, по выходным.
+- according to, because of: по расписанию, по ошибке, по болезни.
+- distribution: по + number: дать всем по яблоку (an apple each).
+- по-русски, по-моему (in my opinion — adverbs).
+x по понедельник => по понедельникам | repeated days: по + dative plural
+= По выходным мы гуляем по парку. | At weekends we walk in the park.
+> predlogi-padezhi
+
+@ za-pod | B2 | За, под, над, перед | Prepositions of position with two cases | за под над перед behind under over in front accusative instrumental
+- за / под + Acc = movement to (Куда?): поставить за дом, положить под стол; + Instr = location (Где?): стоять за домом, лежать под столом.
+- над, перед, между + Instr only.
+- за + Acc: also "for" (спасибо за помощь, платить за квартиру), time to completion (за час), "in favour" (голосовать за); за + Instr: fetching (сходить за хлебом), sequence (один за другим), at a table (за столом).
+- перед: before (time: перед обедом).
+= Кошка залезла под диван и сидит под диваном. | The cat crawled under the sofa and is sitting under the sofa.
+= Спасибо за всё! Я сбегаю за молоком. | Thanks for everything! I'll pop out for some milk.
+> predlogi-padezhi, v-na
+
+@ vremya-predlogi | B1 | Предлоги времени | Prepositions of time | time prepositions в на через за назад до после с по к during ago in
+- в + Acc: days, times (в понедельник, в пять часов, в эту минуту); в + Prep: months, years (в мае, в 2026 году).
+- на + Prep: weeks (на этой неделе); на + Acc: intended duration (поехать на неделю).
+- через + Acc: in (from now), after: через час, через год.
+- (тому) назад: ago: два года назад.
+- за + Acc: (completed) within: сделать за час; before: за день до экзамена.
+- до + Gen: until/before; после + Gen: after; с … до …: from … to.
+- к + Dat: by (a time): к пяти часам.
+- в течение / во время + Gen: during.
+- Duration without preposition: Acc: Я ждал час. Всю неделю шёл дождь.
+x Я приду в час. (= in an hour) => Я приду через час. | "in" (after a period from now): через
+x Я жил там на два года. (completed) => Я жил там два года. | completed duration: accusative without preposition
+= Через неделю я уезжаю на месяц в Сибирь. | In a week I'm going to Siberia for a month.
+> data-vremya, vid-nastoyashchee
+
+@ o-pro | B1 | О, об, обо и про | about: о (+Prep) and про (+Acc) | о об обо про about
+- о + Prep (standard): о книге; об before a vowel sound (об Анне, об этом); обо in fixed forms (обо мне, обо всём, обо что).
+- про + Acc (colloquial): рассказать про отпуск.
+= Расскажи мне про свою поездку. – Об этом потом. | Tell me about your trip. – I'll tell you later.
+> predlozhnyj
+
+@ dlya-radi | B2 | Для, ради, из-за, благодаря, от, по | Purpose and cause prepositions | для ради из-за благодаря от по cause purpose because of thanks to
+- для + Gen: for (purpose, beneficiary): подарок для мамы, для здоровья.
+- ради + Gen: for the sake of (high, emotional): ради детей, ради бога.
+- из-за + Gen: because of (negative cause): из-за дождя.
+- благодаря + Dat: thanks to (positive cause): благодаря тебе.
+- от + Gen: involuntary physical cause: дрожать от холода, плакать от радости.
+- по + Dat: cause in fixed phrases (по ошибке, по болезни).
+- из + Gen: motive: из любопытства, из уважения.
+x благодаря дождю мы опоздали => из-за дождя мы опоздали | negative cause: из-за
+= Благодаря твоей помощи я сдал экзамен. | Thanks to your help I passed the exam.
+> predlogi-padezhi
+
+# Negation (Отрицание) | не and ни, the genitive of negation, double negation, нет
+
+@ otricanie-ne | A1 | Отрицание с не | Negation with не | negation не not position before the word
+не goes directly before the word it negates: Я не знаю. Это не моя книга. Не я это сделал (someone else did). Он пришёл не вовремя.
+- The position decides the scope (like German): Я не был в Москве (sentence) vs Не я был в Москве (constituent).
+- не + verb is stressed on не in some past forms: не́ был, не́ было, не́ дал.
+= Я не люблю кофе, а чай люблю. | I don't like coffee, but I do like tea.
+> otricanie-dvojnoe, otricanie-roditelnyj
+
+@ otricanie-dvojnoe | A2! | Двойное отрицание | Obligatory double negation | double negation никто ничего никогда нигде не ни negative concord
+Every negative pronoun or adverb (ни-words) requires не before the verb; several can combine: Никто никогда ничего мне не говорил (Nobody ever told me anything).
+- ни … ни … = neither … nor (with не on the verb): Я не знаю ни английского, ни немецкого.
+- ни один = not a single: Ни один студент не пришёл.
+! English allows only one negation: "I didn't see anybody" = Я никого не видел. *Я видел никого is wrong.
+x Я никогда был в Японии. => Я никогда не был в Японии. | ни-word + не
+x Никто знает. => Никто не знает. | ни-word + не
+= Мы нигде никого не нашли. | We didn't find anybody anywhere.
+> otricatelnye-mest, ne-ni
+
+@ otricanie-roditelnyj | B1! | Родительный падеж при отрицании | Genitive of negation | genitive of negation нет не было не будет не видел книги/книгу object negation
+- Absence (existential negation): ALWAYS genitive with нет / не было / не будет / не существует / не оказалось: Нет времени. Здесь не было людей.
+- Direct objects of negated verbs: genitive or accusative:
+  - Genitive: abstract, indefinite, generalised objects; "not any": Я не получал писем. Он не обратил внимания. Не имеет значения. Не вижу смысла. Не говори ерунды.
+  - Accusative: concrete, definite, specific objects, people, names: Я не видел Машу. Я не читал эту книгу (also этой книги). Не закрывай дверь.
+- The genitive is obligatory with ни (ни слова не сказал), with not a single (ни одного), and in fixed phrases.
+% The genitive of negation for direct objects is declining in modern speech; the accusative is spreading, especially with concrete things. Bookish style prefers the genitive.
+x Вчера не было снег. => Вчера не было снега. | absence: genitive
+= Он не сказал ни слова. | He didn't say a word.
+= Я не понял вопроса / вопрос. | I didn't understand the question.
+> u-menya-est, roditelnyj, otricanie-ne
+
+@ ne-ni | B2! | Не или ни | не vs ни (spelling and meaning) | не ни spelling particles ни…ни как ни кто бы ни где ни
+- не: negation; also in не-pronouns (некого, нечего) and adverbs (некогда).
+- ни: intensifies negation (ни слова, ни разу, ни капли), in ни … ни (neither … nor), in ни-pronouns (никто).
+- ни in concessive clauses WITHOUT negation: как ни, сколько ни, кто бы ни, что бы ни, где бы ни = however, whoever, whatever: Как он ни старался, ничего не вышло. Что бы ты ни говорил, я не поверю.
+- Double не = positive: не мог не (couldn't help it), нельзя не согласиться.
+~ Кто бы ни пришёл (whoever comes) vs Кто бы не пришёл? (who wouldn't come?! rhetorical).
+x Что бы ты не сказал, я тебе верю. => Что бы ты ни сказал, я тебе верю. | concessive "whatever": ни
+x Как он не старался… => Как он ни старался… | concessive: ни
+= Я не мог не засмеяться. | I couldn't help laughing.
+> otricatelnye-mest, ustupitelnye
+
+@ net | A1 | Нет как частица и предикатив | The many uses of нет | нет no not there is no absence answer
+- "No" as an answer: Ты придёшь? – Нет.
+- Predicate of absence + Gen: Его нет дома. Денег нет.
+- Correction: Не он, а она. / Я не плачу, нет.
+- Tag: Ты придёшь, нет? (spoken)
+~ Answering negative questions: Ты не придёшь? – Нет (= I won't) / Нет, приду (= yes, I will). Russian confirms with the meaning: Да, не приду / Нет, приду.
+= Ты не устал? – Нет, совсем не устал. | Aren't you tired? – No, not at all.
+> otricanie-roditelnyj, otvet-na-otricanie
+
+@ otvet-na-otricanie | B2 | Ответ на отрицательный вопрос | Answering negative questions | answer negative question да нет yes no confirmation
+With a negative question, Russian answers what the speaker means: Ты не голоден? – Нет (= no, I'm not hungry) / Да нет, голоден! or Нет, голоден (= yes, I am). "Да" alone after a negative question can mean "yes, that's right, I'm not".
+~ "Да нет" (literally yes-no) = "no, not really"; "Нет, да" doesn't exist; "Ну да" = sure (ironic: "yeah, right").
+= Ты разве не знал? – Да нет, знал, просто забыл. | Didn't you know? – Well, yes I did, I just forgot.
+> net, voprosy-da-net
+
+# Questions (Вопросительные предложения) | Yes/no questions by intonation, ли, разве/неужели, question words, rhetorical questions
+
+@ voprosy-da-net | A1 | Общие вопросы | Yes/no questions | yes no question intonation ИК-3 ли word order
+Yes/no questions keep statement word order; the rise of intonation (ИК-3) on the questioned word makes the question: Ты говоришь по-русски? In writing only the question mark shows it.
+- With ли (formal or embedded): Знаешь ли ты…? Я не знаю, придёт ли он.
+- Spoken tags: …, да? …, правда? …, не так ли? (formal), …, нет?
+x Говоришь ты по-русски? (as a neutral question) => Ты говоришь по-русски? | normal order + rising intonation
+= Вы будете кофе? | Would you like coffee?
+> intonaciya, li-kosvennyj
+
+@ li-kosvennyj | B1 | Косвенный вопрос с ли | Indirect yes/no questions with ли | ли whether if indirect question
+"whether/if" in indirect questions = ли right after the questioned word (usually the verb): Я не знаю, придёт ли он. Спроси, есть ли у них хлеб.
+! English "if" here is NOT если: *Я не знаю, если он придёт.
+x Я не знаю, если он придёт. => Я не знаю, придёт ли он. | indirect question: ли
+= Не скажете, далеко ли до вокзала? | Could you tell me whether it's far to the station?
+> voprosy-da-net, klitiki
+
+@ razve-neuzheli | B2 | Разве, неужели, ли, а | Question particles of surprise and doubt | разве неужели неужто ли а question particles surprise disbelief
+- неужели (неужто, colloquial): disbelief/surprise ("Really? Is it possible that…?"): Неужели ты не знал?
+- разве: doubt, surprised question expecting the opposite: Разве ты не видишь? (Can't you see?!) Разве это трудно?
+- а: introduces a follow-up or change of topic: А ты? А где Маша?
+- ли as a doubt marker: Сделает ли он это? (I wonder…).
+~ неужели expresses surprise at new information; разве questions an assumption ("surely not…").
+= Неужели уже пять часов? | Is it really five o'clock already?
+= Разве ты не идёшь с нами? | Aren't you coming with us, then?
+> chasticy-obzor, ritoricheskie
+
+@ voprositelnye-slova | A2 | Вопросительные слова | Question words in context | question words как сколько почему зачем откуда куда чей который word order
+Question words stand first; the subject usually follows the verb when it's a noun: Где работает твой брат? Куда ушла Маша? (but with pronouns: Где ты работаешь?).
+- Как тебя зовут? (What's your name?) Как дела? Как пройти к…? Сколько стоит? Который час?
+- Answering, the new information goes at the end.
+= Откуда ты знаешь, куда он поехал? | How do you know where he went?
+> voprositelnye, poryadok-slov
+
+@ ritoricheskie | C1 | Риторические вопросы | Rhetorical questions | rhetorical questions разве кто же как же что за неужели
+Rhetorical questions state the opposite strongly: Кто же этого не знает? (Everybody knows that.) Как я могу забыть? Что я, дурак? Зачем мне это? Кому это нужно?
+- Typical words: разве, неужели, кто же, что же, как же, разве что.
+= Ну кто так делает? | Who on earth does it like that?
+> razve-neuzheli
