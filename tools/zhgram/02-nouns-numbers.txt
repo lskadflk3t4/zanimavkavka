@@ -1,0 +1,298 @@
+// ===================== 2. Pronouns, nouns, numbers, time =====================
+# Pronouns and nouns | 我 你 他, 们, 这 那 哪, 的 for possession, 自己, 大家, 每 各
+
+@ pronouns | 1 | 我 你 他 她 它 | Personal pronouns | I you he she it we they 人称代词 您 咱们
+Pronouns don't change for subject or object: 我 = I and me, 他 = he and him. Add 们 for the plural. 他, 她 and 它 (he, she, it) all sound the same: tā.
+- 我们 (we) can include or exclude the listener; 咱们 (northern, spoken) always includes the listener: "you and me".
+- 您 is the polite you; 它 is for things and animals (and is often just dropped).
+- 他们 is used for a mixed group; 她们 only for all women.
+= 他给我打电话，我没接。 | He called me; I didn't pick up.
+= 咱们走吧！ | Let's go! (you and me)
+= 我们是学生，你们呢？ | We're students. And you?
+> men, prodrop
+
+@ men | 1 | 们 | 们: plural for people | plural 们 我们 朋友们 同学们
+们 is added to pronouns (我们, 你们, 他们) and to nouns for people (朋友们, 同学们, 老师们) when you speak about or to a definite group. It is optional with people and wrong with numbers, with 很多/一些, and with things.
+= 同学们，上课了！ | Class, the lesson is starting!
+= 孩子们在公园里玩儿。 | The children are playing in the park.
+x 很多学生们 => 很多学生 | no 们 after 很多, 一些, 几 or a number
+> noplural
+
+@ de-poss | 1 | 的 (所属) | 的 for possession: "'s" | possessive 的 my your 我的 的 dropped 我妈妈
+Noun/pronoun + 的 + noun = "X's noun": 我的书 (my book), 老师的电脑 (the teacher's computer).
+- 的 is usually dropped between a pronoun and family members, close people or your own group/place: 我妈妈, 我朋友, 我们学校, 他家, 你们公司.
+- The noun after 的 can be left out when it is clear: 这本书是我的 (This book is mine).
+= 这是谁的手机？ — 是我的。 | Whose phone is this? — It's mine.
+= 我爸爸是医生。 | My dad is a doctor.
+= 我们学校很大。 | Our school is big.
+> de-attr, de-nominal
+
+@ zheshi | 1 | 这 / 那 / 哪 | This, that, which: 这 那 哪 + measure word | demonstratives this that which 这个 那个 哪个 这些
+这 (this), 那 (that), 哪 (which) need a measure word before a noun: 这本书, 那个人, 哪件衣服. Plural with 些: 这些, 那些, 哪些. With a number the order is 这/那 + number + measure word + noun: 这三本书.
+- As a subject alone 这 / 那 can stand without a measure word: 这是我的书.
+- In speech 这 is often zhèi and 那 nèi before a measure word: 这个 zhèige.
+= 这三本书都是我的。 | These three books are all mine.
+= 你要哪个？ | Which one do you want?
+= 那些人是谁？ | Who are those people?
+x 这书很好。 => 这本书很好。 | 这 + measure word + noun
+> mw-rule, mw-xie
+
+@ zheli | 1 | 这儿 / 那儿 / 哪儿 | Here, there, where | here there where 这里 那里 哪里 这儿 那儿 哪儿
+Places: 这儿 / 这里 (here), 那儿 / 那里 (there), 哪儿 / 哪里 (where). The forms with 儿 are northern and more spoken; 里 forms are used everywhere and in writing.
+- After a person or a thing they make it a place: 来我这儿 (come to my place), 书在老师那儿 (the book is with the teacher).
+= 你的手机在我这儿。 | Your phone is here with me.
+= 明天到我那儿吃饭吧。 | Come and eat at my place tomorrow.
+> place-word, zai-place
+
+@ ziji | 3 | 自己 | 自己: oneself, own | self oneself own myself himself 自己的
+自己 = "-self" and "own": 我自己 (myself), 他自己 (himself), 自己的房间 (one's own room). It can stand alone as subject or object, refer back to the subject, or mean "by oneself, without help".
+= 这件事我自己做。 | I'll do it myself.
+= 他只关心自己。 | He only cares about himself.
+= 每个人都有自己的想法。 | Everyone has their own ideas.
+= 门自己开了。 | The door opened by itself.
+> dajia
+
+@ dajia | 2 | 大家 / 别人 / 人家 | Everybody, other people | everyone everybody 大家 别人 others 人家
+- 大家 = everybody (in a group, the speaker usually included): 大家好！
+- 别人 = other people: 不要管别人怎么说.
+- 人家 (spoken) = other people; also "I, me" said by a girl in a sulky or cute tone.
+= 大家都同意了。 | Everyone has agreed.
+= 别人的东西不要随便拿。 | Don't just take other people's things.
+= 人家都结婚了，你还在玩儿。 | Other people are already married and you're still just having fun.
+> ziji
+
+@ mei-ge | 3 | 每 / 各 | Every and each: 每 and 各 | every each 每 各 每天 每个 各种 都
+- 每 + (number) + measure word + noun = every: 每天, 每个人, 每两个星期. Very often 都 follows in the predicate: 每个人都…
+- 各 = each, every one of different kinds, used directly before some nouns and measure words (formal): 各国, 各地, 各位, 各种, 各个.
+= 我每天都七点起床。 | I get up at seven every day.
+= 每两个小时吃一次药。 | Take the medicine every two hours.
+= 各位朋友，大家好！ | Friends, good evening everyone!
+= 商店里有各种各样的水果。 | The shop has all kinds of fruit.
+x 每个学生有一本书。 => 每个学生都有一本书。 | 每 usually needs 都 later in the sentence
+> dou, mw-rule
+
+@ renhe | 4 | 任何 | 任何: any (at all) | any 任何 任何人 都 也 no matter
+任何 + noun = any at all; it is followed by 都 or 也, often in negative sentences: 任何人都可以参加 (anyone can take part), 任何问题也没有 (no problem at all).
+= 任何人都不能进去。 | No one may go in.
+= 如果有任何问题，请给我打电话。 | If you have any questions, please call me.
+> qword-indef
+
+@ place-word | 2 | 方位词 | Place words: 上 下 里 外 前 后 旁边 | localizers 方位词 上 里 下 前面 后面 旁边 中间 对面 on in under
+A plain noun is not a place in Chinese. To say "on the table", "in the box", you add a place word (localizer) AFTER the noun: 桌子上 (on the table), 盒子里 (in the box), 床下 (under the bed).
+- One-syllable: 上 里 下 前 后 外 内 中 旁. Two-syllable: 上边/上面, 里边/里面, 外边, 前边, 后边, 旁边, 中间, 对面, 附近, 东边 …
+- Country and city names are already places: 在中国 (NOT *在中国里).
+- 上 is also used for abstract "on": 报纸上 (in the newspaper), 网上 (online), 课上 (in class), 路上 (on the way).
+! English puts the preposition first (in the box); Chinese puts 在 first AND the place word after: 在盒子里.
+= 你的钥匙在桌子上。 | Your keys are on the table.
+= 我在网上买的。 | I bought it online.
+= 银行就在超市对面。 | The bank is right across from the supermarket.
+x 书在书包。 => 书在书包里。 | 书包 is a thing; add 里 to make it a place
+x 我在北京里工作。 => 我在北京工作。 | a city is already a place: no 里
+> zai-place, cunxian, zai-shang
+
+@ zai-shang | 4 | 在…上 / 在…中 / 在…下 | Abstract 在…上 / 中 / 下 | 在…上 在…中 在…下 in terms of under 在…方面 in the process
+These frames express abstract meanings rather than places:
+- 在…上 = in the area of, as regards: 在学习上, 在工作上, 在这个问题上
+- 在…中 = in the course of, among: 在学习中, 在大家的帮助中
+- 在…下 = under (conditions, help, leadership): 在老师的帮助下, 在这种情况下
+= 在学习上，他从来不马虎。 | When it comes to studying, he is never careless.
+= 在老师的帮助下，我通过了考试。 | With the teacher's help, I passed the exam.
+= 在这种情况下，我们只能等。 | In this situation, we can only wait.
+> place-word
+
+# Numbers and amounts | Counting, 二 and 两, big numbers, ordinals, fractions, approximate numbers, money
+
+@ numbers | 1 | 数字 | Numbers 0–99 | numbers 数字 一 二 三 十 十一 二十 零
+零 0, 一 1, 二 2, 三 3, 四 4, 五 5, 六 6, 七 7, 八 8, 九 9, 十 10. Then it is simple multiplication and addition: 十一 11, 二十 20, 二十一 21, 九十九 99.
+- Phone, room, bus and year numbers are read digit by digit: 二〇二六年, 房间三〇五, 一 is often said yāo in phone/room numbers: 幺三八…
+- 一 in counting is yī; before measure words its tone changes (see 变调).
+= 我今年二十五岁。 | I'm 25 this year.
+= 我的电话号码是一三九一二三四五六七八。 | My phone number is 139 1234 5678.
+> bignum, er-liang, sandhi
+
+@ bignum | 2 | 百 千 万 亿 | Big numbers: counted in ten-thousands (万) | hundred thousand ten thousand 万 亿 million billion 百 千
+Chinese groups big numbers in fours, not threes: 万 (10,000) and 亿 (100,000,000) are basic units.
+- 一百 100, 一千 1,000, 一万 10,000, 十万 100,000, 一百万 1,000,000 (a million), 一千万 10 million, 一亿 100 million, 十亿 1 billion.
+- 零 marks a gap: 105 一百零五, 1,008 一千零八; 110 一百一(十), 1,500 一千五(百).
+- 两 is usual before 百, 千, 万, 亿: 两百, 两千, 两万.
+! "A million" is 一百万 (100 × 10,000), not *一千千. Think in 万: 3,500,000 = 350万.
+= 这个城市有八百多万人。 | This city has over eight million people.
+= 一共一千零五块。 | That's 1,005 yuan altogether.
+= 这辆车二十五万。 | This car costs 250,000 (yuan).
+> numbers, er-liang
+
+@ er-liang | 1 | 二 / 两 | 二 or 两: two | two 二 两 liang er 两个 第二
+Both mean "two", but:
+- 两 before a measure word: 两个人, 两本书, 两次; and before 百, 千, 万, 亿 (usually).
+- 二 when counting, in numbers (十二, 二十二), ordinals (第二), dates (二月), decimals and fractions (二分之一), and in 二两 (100 g).
+- Before traditional weights both: 两斤 or 二斤.
+= 我有两个哥哥。 | I have two older brothers.
+= 他住在二十二楼。 | He lives on the 22nd floor.
+= 这是我第二次来中国。 | This is my second time in China.
+x 二个人 => 两个人 | before a measure word: 两
+> numbers, ordinal, liang
+
+@ liang | 2 | 俩 / 仨 | 俩 = 两个, 仨 = 三个 (spoken) | 俩 两个 仨 三个 我们俩 both
+In spoken northern Chinese 俩 (liǎ) is 两个 and 仨 (sā) is 三个. They already contain the measure word, so no 个 after them.
+= 我们俩是好朋友。 | The two of us are good friends.
+= 他们仨一起去的。 | The three of them went together.
+x 俩个人 => 俩人 / 两个人 | 俩 already means 两个
+> er-liang
+
+@ ordinal | 2 | 第 | Ordinal numbers: 第 + number | ordinal first second 第一 第二 第几 头
+第 + number = first, second, …: 第一, 第二课, 第三次. 第几 asks "which number?".
+- Some orders don't need 第: dates (二月, 三号), floors (五楼), classes, years (三年级), sizes and rooms: 二楼 = 2nd floor.
+- 头 means "first" in time: 头三天 (the first three days).
+- 首 (formal) = first: 首次 (the first time).
+= 这是我第一次吃北京烤鸭。 | This is my first time eating Peking duck.
+= 你是第几个到的？ | Where were you in the order of arrival? (lit. you were the which-th to arrive?)
+> er-liang
+
+@ fraction | 3 | 分之 / 百分之 / 点 | Fractions, percentages, decimals | fraction percentage decimal 分之 百分之 点 half 半 倍
+- Fractions: denominator 分之 numerator — the bottom number comes FIRST: 三分之一 = 1/3, 四分之三 = 3/4.
+- Per cent: 百分之 + number: 百分之五十 = 50 %, 百分之百 = 100 %.
+- Decimals: 点: 三点五 = 3.5, 零点二 = 0.2.
+- Half: 半 — before a measure word (半个小时, 半年) or after it with a number (一个半小时 = an hour and a half, 两年半).
+! The order is the reverse of English: "one third" = 三分之一 (of three parts, one).
+= 三分之二的学生通过了考试。 | Two thirds of the students passed the exam.
+= 价格涨了百分之十。 | The price has gone up 10 %.
+= 我等了一个半小时。 | I waited an hour and a half.
+> bei-times, ban
+
+@ ban | 2 | 半 | 半: half | half 半 一半 半个 一个半 两点半
+- 半 + measure word: 半个月, 半天 (half a day; also "a long time"), 半瓶.
+- number + measure word + 半: 一个半月 (one and a half months), 三天半.
+- 一半 = one half (as a noun): 我吃了一半.
+- Clock time: 两点半 (2:30).
+= 我在北京住了半年。 | I lived in Beijing for half a year.
+= 蛋糕我只吃了一半。 | I only ate half of the cake.
+= 他等了半天，车还没来。 | He waited ages and the bus still didn't come.
+> fraction, clock
+
+@ bei-times | 4 | 倍 | 倍: times (multiplying) | times double 倍 两倍 increase by
+倍 = "times": 两倍 (twice as much), 三倍. 比…多/大 + number + 倍 compares.
+- 增加了两倍 is ambiguous for many speakers; 增加到三倍 (increase TO three times) is clear; 增加了一倍 = doubled (increased by 100 %).
+= 他的工资是我的两倍。 | His salary is twice mine.
+= 今年的产量比去年增加了一倍。 | This year's output has doubled compared with last year.
+> fraction, bi
+
+@ approx | 3 | 约数 | Approximate numbers: 多, 几, 左右, 上下, 来, 两三 | about approximately 左右 多 几 上下 来 两三 more than
+- 多 = "more than": after 十, 百, 千… before the measure word (二十多个人 = 20-odd people); after the measure word for single digits + mass (三个多月 = over 3 months, 一斤多).
+- 几 = a few (2–9): 几个人, 十几个 (a dozen or so, 11–19), 几十个 (some tens).
+- 左右 / 上下 after the number = about: 三十岁左右, 五十公斤上下.
+- 来 = "or so" after 十, 百…: 十来个人.
+- Neighbouring numbers: 两三天 (two or three days), 七八个人 (seven or eight people).
+- 大约 / 大概 / 差不多 before the number = about.
+= 来了二十多个人。 | Over twenty people came.
+= 我在中国住了三年多。 | I lived in China for more than three years.
+= 他大概四十岁左右。 | He's about forty.
+= 我们等了两三个小时。 | We waited two or three hours.
+x 二十个多人 => 二十多个人 | after a round number, 多 comes before the measure word
+> ji-duoshao, yinyang-words
+
+@ ji-duoshao | 1 | 几 / 多少 | 几 or 多少: how many | how many how much 几 多少 几个 how old
+- 几 expects a small number (under about 10) and needs a measure word: 你有几个孩子？ Also for dates, times and ages of children: 几点？ 几号？ 你几岁？
+- 多少 is for any number, especially big ones; the measure word can be dropped: 你们学校有多少(个)学生？ 多少钱？
+= 你家有几口人？ | How many people are there in your family?
+= 这件衣服多少钱？ | How much is this piece of clothing?
+= 现在几点？ | What time is it now?
+> approx, qwords, duo-adj
+
+@ money | 1 | 钱 | Money: 块 毛 分 / 元 角 | money yuan kuai mao fen 元 角 块 毛 price
+Spoken: 块 (yuan), 毛 (0.1 yuan), 分 (0.01). Written: 元, 角, 分. The last unit is often dropped: 三块五 = ¥3.50. 两 is used before 块 and 毛: 两块, 两毛.
+- 多少钱？ How much? · 一共 altogether · 便宜一点儿吧 a bit cheaper, please.
+= 一斤苹果五块八。 | Apples are 5.80 a jin (500 g).
+= 一共二十三块五毛。 | That's 23.50 altogether.
+> numbers, er-liang
+
+@ clock | 1 | 点 / 分 / 刻 | Telling the time | time clock 点 分 刻 半 差 o'clock quarter
+- 点 (o'clock), 分 (minutes), 刻 (quarter), 半 (half): 八点 8:00, 八点十分 8:10, 八点一刻 8:15, 八点半 8:30, 八点三刻 8:45.
+- 差 = to: 差五分九点 = five to nine.
+- 零 for single-digit minutes: 八点零五(分).
+- Part of the day goes first: 早上 / 上午 / 中午 / 下午 / 晚上 + time: 下午三点.
+- Time takes the place before the verb: 我七点起床.
+= 我每天早上六点半起床。 | I get up at 6:30 every morning.
+= 现在差一刻十二点。 | It's a quarter to twelve.
+> dates, duration, wordorder
+
+@ dates | 1 | 年 月 日 星期 | Dates and weekdays | date year month day 号 日 星期 周 礼拜 weekday
+- Year read digit by digit: 二〇二六年. Months are numbers: 一月 (January) … 十二月. Day: 号 (spoken) or 日 (written): 十二月十号.
+- Order: year → month → day → weekday: 2026年12月10日 星期四.
+- Weekdays: 星期一 … 星期六, 星期天/星期日. Also 周一…周日 (more formal/written) and 礼拜一 (southern spoken).
+- Relative days: 前天, 昨天, 今天, 明天, 后天; 上个星期 / 这个星期 / 下个星期; 去年 / 今年 / 明年.
+! "Monday" is "week-one": 星期一; the months are just numbers: 一月 (January), not *一个月 (one month).
+= 今天是十二月十号，星期四。 | Today is Thursday, 10 December.
+= 我的生日是五月二十一号。 | My birthday is 21 May.
+= 下个星期三我们考试。 | We have an exam next Wednesday.
+x 我一个月去北京。 => 我一月去北京。 | 一月 = January; 一个月 = one month (a duration)
+> bigsmall, clock, duration
+
+@ duration | 2 | 时段和时点 | Point in time vs length of time | duration time point 时量 时点 一个小时 一天 how long
+- Point in time (when?) goes BEFORE the verb: 我三点吃饭.
+- Length of time (how long?) goes AFTER the verb: 我吃了一个小时.
+- Length words have measure words: 一个小时 (an hour), 一个月, 一个星期; but 一天, 一年, 一分钟 have none.
+! "For" in "for two hours" has no word in Chinese; you just put the duration after the verb.
+= 我每天学习两个小时。 | I study for two hours every day.
+= 他三点来，等了半个小时。 | He came at three and waited half an hour.
+x 我两个小时学习了。 => 我学习了两个小时。 | duration after the verb
+> dur-comp, clock
+
+# Measure words: how they work | The rules behind 个 本 张 …: which word, where, when to leave it out
+
+@ mw-rule | 1 | 量词 | Measure words: number + measure word + noun | measure words classifiers 量词 个 本 张 一个 counter
+Between a number (or 这/那/哪/几/每) and a noun Chinese needs a measure word (classifier). It is like "a piece of paper" or "a cup of tea" in English, but for EVERY countable noun: 一本书, 两只猫, 三张纸.
+- Each noun has its own measure word, chosen by the noun's shape or type: flat things 张, long things 条, books 本, animals 只…
+- 个 is the general measure word; it is right for many nouns and is the safe choice when you don't know.
+- No measure word: before nouns that are units themselves (一天, 一年, 一岁, 一分钟, 一元), and in some fixed phrases.
+! Leaving out the measure word (*三书, *这人) is one of the most noticeable mistakes.
+= 我有一个哥哥。 | I have an older brother.
+= 桌子上有三本书和一张纸。 | There are three books and a sheet of paper on the table.
+= 这只猫是谁的？ | Whose cat is this?
+x 我买了两苹果。 => 我买了两个苹果。 | number + measure word + noun
+> mw-ge, mw-shape, mw-verb, mw-redup
+
+@ mw-ge | 1 | 个 | 个: the general measure word | 个 ge general classifier people things default
+个 (gè, usually light: ge) is used for people (一个人, 两个学生), for many things with no special measure word (一个问题, 一个苹果, 一个国家, 一个星期, 一个月) and, in speech, often instead of the "correct" word. With people, 位 is the polite choice.
+- Common nouns with 个: 人, 朋友, 孩子, 问题, 办法, 机会, 地方, 国家, 城市, 学校, 字, 词, 句子, 苹果, 鸡蛋, 星期, 月, 小时.
+= 我想问你一个问题。 | I'd like to ask you a question.
+= 这个周末你有什么打算？ | What are your plans for this weekend?
+> mw-rule, mw-people
+
+@ mw-noun-alone | 3 | 量词单用 | When the noun is left out | measure word without noun 这个 那本 一个 pronoun one
+The noun can be dropped when it is clear; the measure word then stands for it: 我要这个 (I want this one), 你看哪本？ (Which one are you reading?).
+- 一 + measure word + 一 + measure word = one by one: 一个一个地来.
+= 这件太大了，有没有小一点儿的？ | This one's too big; do you have a smaller one?
+= 两本我都喜欢。 | I like both (books).
+> mw-rule
+
+@ mw-redup | 4 | 量词重叠 | Doubled measure words: 个个, 天天 = every | reduplication 个个 天天 人人 家家 every one 每
+A doubled measure word (or some nouns) means "every, each one": 个个 (every one), 天天 (every day), 人人 (everybody), 家家 (every family), 件件, 条条. It is followed by 都 and usually stands before the verb as subject or time.
+= 他的孩子个个都很聪明。 | His children are all clever, every one of them.
+= 我天天都锻炼身体。 | I exercise every day.
+= 这件事人人都知道。 | Everyone knows about this.
+> mei-ge, dou
+
+@ mw-verb | 2 | 动量词 | Measure words for actions: 次 遍 趟 下 顿 | verbal measure words 动量 次 遍 趟 回 下 顿 times how many times
+How many times you do something is counted with verbal measure words, placed AFTER the verb: 去过两次, 看了三遍.
+- 次 = time, occasion (general): 我来过两次.
+- 遍 = a time from beginning to end: 请再说一遍.
+- 趟 = a trip there and back: 我去了一趟超市.
+- 回 = time (spoken, like 次): 去过一回.
+- 下 = a quick, short action: 敲了三下门, 等一下.
+- 顿 = a meal; a scolding or beating: 吃了一顿饭, 被骂了一顿.
+- 场 = a whole event: 下了一场雨, 看了一场电影.
+- 眼, 口, 脚, 拳 = with the body part used: 看了一眼, 咬了一口, 踢了一脚.
+- With a pronoun object: verb + pronoun + 次 (我见过他两次); with a noun object: verb + 次 + noun (我看过两次京剧) — both 了/过 stay after the verb.
+= 这本书我看了三遍。 | I've read this book three times.
+= 我得{děi}去一趟银行。 | I need to make a trip to the bank.
+= 他拍了拍我的肩膀。 | He patted me on the shoulder. (here doubling = a few light pats)
+x 我两次去过北京。 => 我去过两次北京。 / 北京我去过两次。 | the number of times follows the verb
+> freq-comp, ci-bian
+
+@ mw-mass | 3 | 度量词 | Units and containers: 杯 瓶 斤 公里 | units containers 杯 瓶 碗 斤 公斤 米 公里 一杯水
+Measure words for uncountable things are units (斤, 公斤, 米, 公里, 升) or containers (杯, 瓶, 碗, 盒, 包, 袋, 箱, 盘, 壶): 一杯咖啡, 两瓶水, 三斤苹果. These work exactly like English "a cup of" — without 的.
+- 斤 = 500 g (traditional, used in every market); 两 = 50 g; 公斤 = kg.
+- 一点儿 + mass noun = a little: 喝一点儿水.
+= 我要一碗米饭和两瓶啤酒。 | I'd like a bowl of rice and two bottles of beer.
+= 西瓜多少钱一斤？ | How much is watermelon per jin?
+> mw-rule, mw-container

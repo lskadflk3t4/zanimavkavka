@@ -1,0 +1,244 @@
+// ===================== 5. Modal verbs, adjectives and degree =====================
+# Modal verbs | Can, may, must, want, should: 会 能 可以 要 想 应该 得 必须
+
+@ hui | 1 | 会 | 会: can (learned skill); will (likely) | can know how will likely 会 hui skill future possibility
+- A skill you have learned: 我会说中文, 他会开车, 你会游泳吗？
+- Likelihood, a prediction ("will"): 明天会下雨, 他不会来的 (he won't come). Often with 的 at the end for certainty.
+- Also used as a full verb: 我会一点儿中文.
+= 我会做饭，可是做得不好。 | I can cook, but not very well.
+= 别担心，他会来的。 | Don't worry, he'll come.
+> neng, keyi, hui-neng-keyi
+
+@ neng | 1 | 能 | 能: can (ability, possibility, permission) | can able possible 能 不能 能够 ability
+- Physical ability or capacity: 我能吃三碗饭, 他能游一千米.
+- Conditions allow it: 明天我能来, 这儿能停车吗？
+- Asking permission (like 可以): 我能进来吗？
+- Recovered ability: 他病好了，能走路了.
+= 你明天能来吗？ | Can you come tomorrow?
+= 这儿不能抽烟。 | You can't smoke here.
+> hui, keyi, hui-neng-keyi
+
+@ keyi | 2 | 可以 | 可以: may, can (permission, possibility); not bad | may permission can allowed 可以 不可以 OK
+- Permission: 我可以用你的电脑吗？ — 可以. 这儿不可以拍照.
+- Possibility, it's an option: 你可以坐地铁去.
+- 还可以 = not bad, OK.
+- "Can't" in answers is usually 不行 or 不能 rather than 不可以.
+= 我可以坐这儿吗？ | May I sit here?
+= 你可以先试试。 | You could try it first.
+= 这个菜还可以。 | This dish is OK.
+> neng, hui-neng-keyi
+
+@ hui-neng-keyi | 2 | 会 / 能 / 可以 | 会, 能, 可以: which "can"? | can difference 会 能 可以 ability skill permission
+- 会: learned skill (swim, drive, speak). 我会游泳.
+- 能: ability as capacity, or circumstances allow. 我今天不能游泳，我感冒了.
+- 可以: permission or "it's possible / an option". 这儿可以游泳.
+- 能 and 可以 overlap for permission; 会 never means permission.
+= 我会游泳，可是今天不能游，我感冒了。 | I can swim, but I can't today — I've got a cold.
+= 这儿可以游泳吗？ | Are we allowed to swim here?
+x 我能说汉语。(as a skill) => 我会说汉语。 | a learned skill: 会 (能 = can manage, e.g. 能说一点儿 / 能说三种语言)
+> hui, neng, keyi
+
+@ xiang | 1 | 想 | 想: would like to; think; miss | want would like 想 think miss 想家
+- 想 + verb = would like to (a wish): 我想喝水.
+- 想 + noun/person = to miss: 我想家, 我很想你.
+- 想 = to think: 让我想想, 我想他不会来了.
+= 我想去中国留学。 | I'd like to study in China.
+= 我很想我的家人。 | I really miss my family.
+> yao-want
+
+@ yao-want | 2 | 要 | 要: want; must; will; need | want must need will 要 不要 不用 yao
+- 要 + noun = want, would like (stronger than 想): 我要一杯咖啡.
+- 要 + verb = want to, plan to (firm): 我要学开车.
+- must, have to: 你要多喝水.
+- going to, will: 我明年要去中国.
+- Negation: "don't want" = 不想; "don't need to" = 不用; 不要 = don't (a prohibition!).
+= 我要一个大杯的拿铁。 | I'd like a large latte.
+= 明天要考试，我得{děi}复习。 | There's an exam tomorrow; I have to revise.
+x 我不要去。(= I don't want to go) => 我不想去。 | 不要 + verb = "don't!" (a command)
+> xiang, buyong, bie
+
+@ yinggai | 2 | 应该 / 该 | 应该: should, ought to | should ought 应该 该 不应该 probably should
+- 应该 = should (what is right): 你应该早点儿睡觉.
+- also "should be, probably": 他应该到了 (he should have arrived by now).
+- 该 = should (spoken), also "it's someone's turn": 该你了 (your turn), 我该走了 (I should go).
+= 你不应该一个人去。 | You shouldn't go alone.
+= 都十点了，他应该起床了吧。 | It's already ten; he should be up by now.
+> dei-bixu
+
+@ dei-bixu | 3 | 得 děi / 必须 | Must: 得 děi, 必须, 一定要 | must have to 得 děi 必须 一定要 不得不
+- 得 (děi) = have to (spoken): 我得走了.
+- 必须 = must (strong, a rule): 你必须准时到.
+- 一定要 = must definitely: 你一定要来！
+- Negation is NOT 不得 / 不必须: use 不用 / 不必 (don't need to) or 不能 / 别 (mustn't).
+= 太晚了，我得{děi}回家了。 | It's late; I have to go home.
+= 进实验室必须穿白大褂。 | You must wear a lab coat in the lab.
+x 你不必须来。 => 你不用来。/ 你不必来。 | "don't have to": 不用 / 不必
+> buyong, budebu
+
+@ buyong | 2 | 不用 / 不必 | 不用, 不必: no need to | don't have to need not 不用 不必 不需要 没必要
+不用 + V (spoken) / 不必 + V (more formal) = needn't, there's no need. 不用 alone = "no need; you're welcome": 不用谢.
+= 你不用担心，我自己能行。 | You don't need to worry; I can manage myself.
+= 这件事你不必告诉他。 | You needn't tell him about this.
+> dei-bixu, yao-want
+
+@ budebu | 4 | 不得不 | 不得不: have no choice but to | have no choice must 不得不 forced 只好
+不得不 + V = be forced to, have no choice but. 只好 / 只能 are milder ("so I had to").
+= 车坏了，我们不得不走回去。 | The car broke down so we had to walk back.
+> dei-bixu, zhihao
+
+@ ken-gan | 4 | 敢 / 肯 / 愿意 | 敢, 肯, 愿意: dare, be willing | dare willing 敢 肯 愿意 不敢 不肯
+- 敢 = dare: 我不敢一个人走夜路.
+- 肯 = be willing (agree to do something one might refuse): 他不肯道歉.
+- 愿意 = be willing, like to: 我愿意帮你.
+= 他不肯告诉我真相。 | He refuses to tell me the truth.
+= 你敢吃辣椒吗？ | Do you dare eat chillies?
+= 我很愿意跟你合作。 | I'm very happy to work with you.
+> xiang
+
+@ keneng | 2 | 可能 | 可能: maybe, possible | possible maybe perhaps 可能 不可能 possibility
+可能 is an adverb before the verb (maybe) and an adjective (possible), and a noun (possibility: 有可能).
+= 他可能不来了。 | He might not come.
+= 这不可能！ | That's impossible!
+= 明天有可能下雪。 | It may snow tomorrow.
+> yexu, dagai
+
+@ zhide | 4 | 值得 | 值得: be worth (doing) | worth 值得 不值得 worthwhile deserve
+值得 + V = worth doing: 这本书值得看. 值得 + noun = worth it: 不值得.
+= 这个地方很值得去。 | This place is well worth a visit.
+= 为了这点钱跟他吵架，不值得。 | It's not worth quarrelling with him over this bit of money.
+> keyi
+
+@ modal-pos | 3 | 能愿动词的位置 | Where modal verbs go | modal position before preposition 能 在 把 can't take 了
+A modal verb comes before the whole verb phrase — before 在-, 跟-, 把- phrases too: 我想在家休息, 你能把门关上吗？
+- Modals don't take 了, 着, 过 and don't double.
+- Negation: 不 + modal: 不会, 不能, 不想, 不应该.
+= 我想跟你一起去。 | I'd like to go with you.
+= 你可以把窗户打开吗？ | Could you open the window?
+x 我在家想休息。 => 我想在家休息。 | modal before the 在 phrase
+> ba-basic
+
+# Adjectives and degree | 很, 太…了, 有点儿 vs 一点儿, 极了, doubled adjectives, 越来越
+
+@ hen | 1 | 很 | 很: very — or just "is" | very 很 hen adjective neutral linking
+Before an adjective in a statement, 很 is often just a linker with little meaning: 我很好 = I'm fine. To really say "very", stress it or use 非常, 特别, 真.
+- Without any degree word a plain adjective sounds contrastive: 这个好，那个不好 (this one is good, that one isn't).
+- 很 is not used in questions with 吗 / A-not-A, after 比, or after 不 (不很 is rare: use 不太).
+= 今天天气很好。 | The weather's nice today.
+= 这个电影非常好看。 | This film is really good.
+x 他比我很高。 => 他比我高。/ 他比我高得多。 | no 很 in 比 sentences
+> zerocopula, degree-adv, bi
+
+@ degree-adv | 2 | 非常 / 特别 / 真 / 挺…的 / 十分 / 相当 / 比较 / 最 | Degree adverbs: very, quite, rather, most | very really quite rather most 非常 特别 真 挺 十分 相当 比较 最 太
+- 非常, 特别, 十分 = very, extremely (十分 a bit formal).
+- 真 = really (exclamatory, describes, not used before a noun modifier: *真好的人).
+- 挺 + adj (+ 的) = pretty, quite (spoken): 挺好的.
+- 相当 = fairly, quite (formal).
+- 比较 = relatively, rather (it doesn't need a comparison).
+- 最 = most: 最好, 最喜欢.
+- 太 + adj + 了 = too / so (see 太…了).
+= 这儿的菜挺好吃的。 | The food here is pretty good.
+= 今天真冷！ | It's really cold today!
+= 这个问题比较复杂。 | This problem is rather complicated.
+> hen, tai-le, ji-le
+
+@ tai-le | 1 | 太…了 | 太 + adj + 了: too…; so…! | too so 太…了 太好了 excessive exclamation
+- Too much (a complaint): 太贵了 (too expensive), 太远了.
+- An exclamation of praise: 太好了！太棒了！
+- 不太 + adj = not very: 不太好, 不太远.
+= 这件衣服太大了。 | This piece of clothing is too big.
+= 你能来，太好了！ | It's great that you can come!
+= 我今天不太舒服。 | I'm not feeling too good today.
+> hen, degree-adv
+
+@ youdianr | 2 | 有点儿 | 有点儿 + adj: a bit (unpleasant) | a bit slightly rather 有点儿 negative 有些
+有点儿 (有一点儿) + adjective / verb of feeling = "a bit", usually for something negative or unwanted: 有点儿贵, 有点儿累, 有点儿担心. It goes BEFORE the adjective.
+= 今天有点儿冷。 | It's a bit cold today.
+= 我有点儿不舒服。 | I'm feeling a bit unwell.
+x 这件衣服一点儿贵。 => 这件衣服有点儿贵。 | before an adjective: 有点儿
+> yidianr, yidian-compare
+
+@ yidianr | 2 | 一点儿 | 一点儿: a little (amount); adj + 一点儿 (comparison) | a little bit 一点儿 a bit more comparative 快一点儿
+- 一点儿 + noun = a little (of): 喝一点儿水, 会说一点儿中文.
+- Adjective + 一点儿 = a bit more…: 便宜一点儿吧 (a bit cheaper, please), 快一点儿！ (a bit faster!) — a comparison or a request.
+- 一点儿也不 / 一点儿都不 + adj = not at all: 一点儿也不累.
+= 你能说慢一点儿吗？ | Could you speak a bit more slowly?
+= 我只会说一点儿日语。 | I only speak a little Japanese.
+= 这个菜一点儿也不辣。 | This dish isn't spicy at all.
+> youdianr, yidian-compare, yidian-ye-bu
+
+@ yidian-compare | 3 | 有点儿 / 一点儿 | 有点儿 or 一点儿? | difference 有点儿 一点儿 a bit position
+- 有点儿 + adj = "is a bit (too) …" — a description, usually negative: 这件有点儿贵.
+- adj + 一点儿 = "a bit more …" — compares or asks for a change: 有没有便宜一点儿的？
+- 一点儿 + noun = a small amount.
+= 这件有点儿大，有没有小一点儿的？ | This one's a bit big; do you have a smaller one?
+> youdianr, yidianr
+
+@ ji-le | 3 | 极了 / 得很 / 死了 / 得不得了 / 透了 / 坏了 | Strong degree after the adjective | extremely 极了 得很 死了 得不得了 透了 坏了 太
+These go AFTER the adjective (or verb of feeling) and mean "extremely":
+- 极了: 好极了, 漂亮极了.
+- 得很: 好得很 (very good, a bit emphatic).
+- 死了 (spoken): 累死了, 饿死了, 高兴死了.
+- 得不得了 (spoken): 急得不得了.
+- 坏了 (for unpleasant states): 累坏了, 饿坏了, 吓坏了.
+- 透了 (very negative): 糟糕透了.
+- 得要命 / 得要死: 疼得要命.
+= 这个主意好极了！ | That's a brilliant idea!
+= 我今天累死了。 | I'm dead tired today.
+= 听到这个消息，他高兴得不得了。 | He was thrilled to bits when he heard the news.
+> degree-comp, degree-adv
+
+@ redup-adj | 3 | 形容词重叠 | Doubled adjectives: vivid description | reduplication adjective 高高的 干干净净 慢慢 vivid AABB 雪白
+Doubling an adjective makes the description vivid and slightly affectionate; it can't take 很 any more and usually ends with 的 (or 地 before a verb).
+- AA的: 高高的个子, 红红的脸, 慢慢地走.
+- AABB的: 干干净净的, 高高兴兴地, 清清楚楚.
+- ABAB for "image" adjectives: 雪白雪白, 冰凉冰凉, 通红通红.
+- Negative-sounding ABB: 绿油油, 热乎乎, 黑乎乎, 亮晶晶, 胖乎乎.
+= 她有一双大大的眼睛。 | She has big, big eyes.
+= 房间收拾得干干净净的。 | The room has been tidied spotless.
+= 你慢慢说，别着急。 | Take your time, don't worry.
+x 很干干净净 => 干干净净 | doubled adjectives can't take 很
+> de-di-de, redup-verb
+
+@ adj-attr | 2 | 形容词 + (的) + 名词 | Adjective before a noun: with or without 的 | adjective modifier 的 好人 很好的人 attributive
+- One-syllable adjective + noun: no 的 (好人, 大房子, 新衣服, 小狗).
+- Two-syllable adjective or an adjective with 很/非常: with 的 (漂亮的衣服, 很好的朋友, 非常重要的问题).
+- Some two-syllable ones form set phrases without 的: 聪明人, 重要问题, 干净衣服 (in speech).
+- 多 and 少 can't directly describe a noun: 很多人 (not *多人), 不少书.
+= 我买了一件新衣服。 | I bought a new item of clothing.
+= 他是一个很好的人。 | He's a very good person.
+x 他有多朋友。 => 他有很多朋友。 | 多 needs 很 (很多 / 好多 / 许多) before a noun
+> de-attr, modifier
+
+@ yue-lai-yue | 3 | 越来越 | 越来越: more and more | more and more increasingly 越来越 getting
+越来越 + adj / verb of feeling = more and more, increasingly. No 很 with it.
+= 天气越来越冷了。 | The weather's getting colder and colder.
+= 我越来越喜欢这个城市了。 | I'm liking this city more and more.
+x 越来越很好 => 越来越好 | no degree adverb after 越来越
+> yue-yue, yitianbiyitian
+
+@ yue-yue | 4 | 越…越… | 越 A 越 B: the more A, the more B | the more the more 越…越… yue yue
+越 + V/adj + 越 + V/adj: the more…, the more…. The subjects can be the same or different.
+= 雨越下越大。 | The rain got heavier and heavier.
+= 你越说，他越生气。 | The more you talk, the angrier he gets.
+= 汉语越学越有意思。 | The more you learn Chinese, the more interesting it gets.
+> yue-lai-yue
+
+@ duo-adj | 2 | 多 + adj | 多 + adjective: how (tall, far…)? | how tall how far how old 多 多大 多高 多远 多长时间 how
+多 + adj asks "how + adj?": 多大 (how old / how big), 多高, 多远, 多长, 多重, 多久 (how long). The answer gives a number.
+- 多 + adj also exclaims "how…!": 多漂亮啊！ (see 多么).
+= 你多大了？ | How old are you?
+= 你家离学校多远？ | How far is your home from school?
+= 你学了多长{cháng}时间汉语了？ | How long have you been learning Chinese?
+> ji-duoshao, duome
+
+@ duome | 3 | 多么 / 多 | 多么…啊: how…! | how exclamation 多么 多 多好啊 what a
+多么 / 多 + adj + 啊 = How …! (exclamation). Also 无论多么… (however…).
+= 这儿的风景多么美啊！ | How beautiful the scenery is here!
+= 要是我会说中文，那多好啊！ | How great it would be if I could speak Chinese!
+> duo-adj, a
+
+@ zhen-hao | 3 | 好 + adj | 好 + adj: so, really (spoken) | 好 so really 好多 好久 好冷 spoken
+In speech 好 before an adjective = so, really: 好冷！ 好漂亮！ 好多人, 好久不见.
+= 好久不见！你好吗？ | Long time no see! How are you?
+= 今天好热啊！ | It's so hot today!
+> degree-adv

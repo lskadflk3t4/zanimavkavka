@@ -1,0 +1,268 @@
+// ===================== 1. How Chinese works (things English does not have) =====================
+# What makes Chinese different | The big differences from English, in one place: read these first
+
+@ notense | 1 | 没有时态 | No tenses: time words and aspect instead | tense past future present 时态 时间词
+Chinese verbs never change their form. 去 is "go, goes, went, gone, going". When something happens is shown by time words (昨天, 明天, 以前, 现在) or by context, and whether an action is finished, ongoing or experienced is shown by aspect particles (了, 着, 过) or adverbs (在, 正在, 已经, 要…了).
+- Time is told once, by a time word; it does not have to be repeated in every verb.
+- 了 is NOT a past tense: it marks completion or a change, and many past sentences have no 了 at all.
+! English marks tense on every verb (went, had seen). In Chinese, marking every verb sounds wrong: 我昨天去商店，买东西，回家 — no 了 needed until the "story" is complete.
+= 我昨天去超市了。 | I went to the supermarket yesterday.
+= 我明天去超市。 | I'm going to the supermarket tomorrow.
+= 我每天都去超市。 | I go to the supermarket every day.
+= 以前我住在北京，现在住在上海。 | I used to live in Beijing; now I live in Shanghai.
+> le-verb, le-sentence, guo, zhe, zai-prog
+
+@ noplural | 1 | 没有复数 | No plural: nouns don't change | plural -s 们 many
+A noun is the same for one or many: 一本书, 三本书. Number words, 些, 很多, 几 or the context tell you how many. 们 is only added to people (and pronouns), and only when they are definite; it is never used after a number.
+! You can't say 三个学生们 (number + 们). And 书们, 桌子们 are wrong in normal speech: 们 is for people only.
+= 我买了三本书。 | I bought three books.
+= 这些学生都很认真。 | These students are all very hard-working.
+x 我有两个朋友们。 => 我有两个朋友。 | a number already says "plural" — no 们 after it
+> men, mw-xie
+
+@ noarticle | 1 | 没有冠词 | No articles: no "a" or "the" | article a an the definite indefinite
+Chinese has no words for "a" and "the". Whether a noun is known (the) or new (a) is shown by word order and by 这/那, 一个, 有:
+- Known things tend to come BEFORE the verb (as subject or topic, or with 把); new things AFTER the verb.
+- 一个 + noun often works like "a"; 这个/那个 like "this/the".
+- 有 introduces something new: 有一个人… "There was a man…"
+= 客人来了。 | The guests have arrived. (guests we were expecting: before the verb)
+= 来客人了。 | Some guests have come. (new, unexpected guests: after the verb)
+= 我买了一本书，那本书很有意思。 | I bought a book; the book is very interesting.
+> topic, cunxian, ba-basic
+
+@ zerocopula | 1 | 形容词作谓语 | Adjectives are verbs: no "to be" before adjectives | 是 很 adjective predicate stative verb copula
+In Chinese, adjectives can be the predicate by themselves; they behave like verbs ("to be tall"). So 是 is NOT used before an adjective. In a plain statement a bare adjective sounds like a comparison, so a degree word, normally 很, is put in front; this 很 often means just "is", not "very".
+- 她很高。 = She is tall. (neutral)  她高。 = She is the taller one (contrast).
+- In questions and negation 很 is not needed: 她高吗？ 她不高。
+! Never 是 + adjective: 她是高 is wrong. 是 links two nouns (她是老师), not a noun and an adjective.
+= 今天很冷。 | It's cold today.
+= 这个菜不太辣。 | This dish isn't very spicy.
+= 你忙吗？ | Are you busy?
+x 我是很忙。 => 我很忙。 | no 是 before an adjective (是 + adj only for emphasis: "I really AM busy")
+> hen, shi-copula, shi-emph
+
+@ topic | 2 | 话题—评论 | Topic first, then comment | topic comment 话题 主题 fronting object
+Chinese loves to start with the topic — what the sentence is about — and then say something about it. The topic can be the object, a place, a time, or something only loosely connected. English needs "as for…" or a passive for the same idea.
+= 这本书我已经看完了。 | This book, I've already finished (it).
+= 北京我去过三次。 | Beijing, I've been there three times.
+= 他个子很高。 | He is tall. (lit. He, his height is high.)
+= 水果我最喜欢苹果。 | Of all fruit, I like apples best.
+= 这件事你别管。 | Stay out of this (matter).
+> noarticle, ba-basic, lian-dou
+
+@ wordorder | 1 | 基本语序 | Basic word order: who – when – where – how – verb – what | word order SVO time place manner 状语 位置
+Chinese is SVO like English, but everything that describes the verb (time, place, with whom, how, why) comes BEFORE the verb. Only the object, and complements (how much, how long, the result), come after.
+- Order before the verb: subject → time → place / with whom / how → verb → object
+- Time can also come before the subject: 明天我去。
+! In English place and time come at the end ("I study Chinese at the library tomorrow"). Putting 在图书馆 or 明天 at the end of a Chinese sentence is a very common mistake.
+= 我明天跟朋友在图书馆学习汉语。 | Tomorrow I'll study Chinese with a friend at the library.
+= 他每天坐地铁去公司。 | He takes the metro to the office every day.
+x 我学习汉语在大学。 => 我在大学学习汉语。 | place (在…) before the verb
+x 我去北京明天。 => 我明天去北京。 | time before the verb
+> time-place, adverb-pos, modifier
+
+@ time-place | 1 | 时间在地点前 | Time before place | time place order 时间 地点 when where
+When a sentence has both a time and a place, the time comes first. Bigger units come before smaller ones, for times as well as for places.
+= 我们下午三点在门口见。 | Let's meet at the entrance at 3 pm.
+= 他二〇二〇年在上海工作。 | He worked in Shanghai in 2020.
+x 我们在门口下午三点见。 => 我们下午三点在门口见。 | time first, then place
+> wordorder, dates, address
+
+@ bigsmall | 1 | 从大到小 | From big to small: dates, addresses, names | address date name order surname
+Chinese orders everything from the biggest unit to the smallest: year → month → day → weekday → time; country → province → city → street → number; surname → given name. English usually does the opposite.
+= 二〇二六年十二月十日星期四上午九点 | 9 am, Thursday 10 December 2026
+= 中国北京市海淀区中关村大街27号 | 27 Zhongguancun Street, Haidian District, Beijing, China
+= 我姓王，叫王小明。 | My surname is Wang; my name is Wang Xiaoming.
+> dates, clock, address
+
+@ modifier | 2 | 修饰语在前 | Every modifier goes before what it describes | relative clause 定语 的 modifier before noun who which that
+In Chinese the describing part always comes first and the main word last. This includes whole "relative clauses" (English "the man who…", "the book that…"): they are put before the noun with 的. There are no words for "who/which/that" in such clauses.
+- English: the book [that I bought yesterday] → Chinese: [我昨天买的] 书
+- Long modifiers: the order is usually: possessor → 这/那 + number + measure word → clause with 的 → adjective → noun.
+! Learners often try to put the description after the noun, as in English. It must go before.
+= 我昨天买的书很有意思。 | The book I bought yesterday is very interesting.
+= 站在门口的那个人是我叔叔。 | The man standing at the door is my uncle.
+= 这是我们老师上个月写的文章。 | This is the article our teacher wrote last month.
+x 那个人站在门口是我叔叔。 => 站在门口的那个人是我叔叔。 | the description goes before 人, with 的
+> de-attr, modorder, wordorder
+
+@ prodrop | 1 | 省略主语和宾语 | Leaving out subject and object | pro-drop omit it subject object ellipsis
+When it is clear from context, Chinese simply drops the subject or the object; English must repeat "I", "it", "them". Dropped pronouns are especially common in answers and in a chain of sentences about the same person.
+! Chinese also has no dummy subject "it" for weather or time: 下雨了 (It's raining), 几点了？ (What time is it?).
+= —你吃饭了吗？ —吃了。 | "Have you eaten?" "Yes (I have)."
+= —你看过这本书吗？ —看过，很喜欢。 | "Have you read this book?" "Yes, I loved it."
+= 下雪了。 | It's snowing.
+> yesno
+
+@ yesno | 1 | 怎么回答"是/不是" | No word for "yes" or "no": answer with the verb | yes no answer 对 是 嗯
+Chinese has no all-purpose "yes" and "no". You answer by repeating the verb (or adjective) of the question, positive or with 不/没. 对 (right), 是 (that's so) and 嗯 are used when you confirm a statement, not for every question.
+- 你去吗？ — 去。/ 不去。
+- 你有时间吗？ — 有。/ 没有。
+- 你是老师吗？ — 是。/ 不是。
+- With a negative question, 对 / 是 agree with the statement: 你不去吗？— 对，我不去。 ("Right, I'm not going" = English "No").
+= —你喜欢吃辣的吗？ —喜欢。 | "Do you like spicy food?" "Yes, I do."
+= —你没去吗？ —对，我没去。 | "You didn't go?" "No, I didn't."
+> ma, anota, bu-mei
+
+@ serialverb | 2 | 连动句 | Verbs in a row: one subject, several actions | serial verb construction 连动 去+V 来+V 坐车去
+Chinese can put two or more verb phrases one after the other, with the same subject and no "and" or "to". The order follows the real order of events, or the second verb is the purpose of the first.
+- Means + action: 坐飞机去 (go by plane), 用筷子吃 (eat with chopsticks)
+- Movement + purpose: 去超市买东西 (go to the supermarket to shop)
+- 了 goes after the second verb (or at the end), not after 去/来.
+= 我们坐高铁去上海。 | We're going to Shanghai by high-speed train.
+= 他去银行取钱了。 | He went to the bank to get money.
+= 我用中文写了一封信。 | I wrote a letter in Chinese.
+x 我去了超市买东西。 => 我去超市买了东西。 / 我去超市买东西了。 | 了 belongs to the main (last) action
+> pivot, lai-qu-purpose
+
+@ pivot | 3 | 兼语句 | "Pivot" sentences: ask / let / make someone do | pivotal 兼语 让 叫 请 使 令 make let ask someone to do
+The object of the first verb is at the same time the subject of the second: 我请他吃饭 = I invite him / he eats. There is no "to" before the second verb. Typical first verbs: 让, 叫 (make, tell), 请 (invite, ask), 使, 令 (cause, formal), 要求, 鼓励, 派, 帮, 陪, 劝, 催, 逼, 允许, 禁止, 选…当.
+- Negation goes before the first verb: 妈妈不让我玩游戏。
+= 老师让我们写一篇作文。 | The teacher had us write an essay.
+= 这个消息使大家很高兴。 | The news made everyone very happy.
+= 我们选他当班长。 | We chose him as class monitor.
+x 妈妈让我不玩游戏。 => 妈妈不让我玩游戏。 | "doesn't let" — 不 before 让 (让我不… = tells me not to)
+> rang-jiao, shi-ling, passive-other
+
+@ noun-verb | 3 | 词性灵活 | One word, many jobs: verbs, nouns and adjectives overlap | parts of speech 兼类 学习 研究 发展 conversion
+Many Chinese words are noun and verb (or adjective and verb) at once, with no change of form: 学习 (to study / study), 研究 (to research / research), 发展 (to develop / development), 健康 (healthy / health), 安全 (safe / safety). English needs -ing, -tion, -ness or another word.
+= 他们研究中国历史。 | They research Chinese history.
+= 这项研究很重要。 | This research is very important.
+= 健康最重要。 | Health is the most important thing.
+= 经济发展得很快。 | The economy is developing fast.
+> jinxing
+
+@ disyllable | 4 | 单音节和双音节 | One syllable or two: rhythm matters | monosyllabic disyllabic 双音节 rhythm 节奏
+Modern Chinese prefers two-syllable words, and words often pair with partners of the same length: one syllable with one syllable, two with two. A one-syllable verb sounds odd with a long formal object, and formal two-syllable verbs don't take one-syllable objects.
+- 买书 / 购买图书, but not *购买书
+- 浇水, 浇花 (one + one); 进行研究 (two + two)
+- In writing, 时 replaces 的时候, 前 replaces 以前, 已 replaces 已经 when the rhythm asks for it.
+= 我想买几本书。 | I'd like to buy a few books.
+= 学校购买了一批图书。 | The school purchased a batch of books.
+x 他们进行了谈。 => 他们进行了谈判。/ 他们谈了。 | 进行 needs a two-syllable verb-noun after it
+> jinxing, written-intro
+
+@ yinyang-words | 5 | 汉语的"概括词" | Pairs of opposites make one word | 大小 长短 多少 早晚 东西 compound antonyms
+Chinese often makes an abstract noun by joining two opposites: 大小 (size), 长短 (length), 多少 (how many / amount), 高低 (height, level), 好坏 (quality), 远近 (distance), 早晚 (sooner or later), 左右 (about), 上下 (about; up and down), 东西 (thing, lit. east-west), 买卖 (business).
+= 这双鞋大小正合适。 | These shoes are just the right size.
+= 你早晚会明白的。 | You'll understand sooner or later.
+= 他三十岁左右。 | He's about thirty.
+> approx
+
+@ tones | 1 | 声调 | Tones change the meaning | tones 四声 mā má mǎ mà tone marks
+Every syllable has one of four tones (or the neutral tone). The same syllable in another tone is a different word: 妈 mā (mother), 麻 má (hemp), 马 mǎ (horse), 骂 mà (to scold); 买 mǎi (buy) and 卖 mài (sell). Tones are part of the word, like vowels in English — a wrong tone often makes a different word.
+- 1st tone: high and level (ā) · 2nd: rising (á) · 3rd: low, dipping (ǎ) · 4th: falling (à) · neutral: short and light (a, no mark)
+- The tone mark goes on a, then o or e; in iu / ui on the second letter (liù, guì).
+= 我想买一本书。 | I want to buy a book. (mǎi)
+= 他想卖他的车。 | He wants to sell his car. (mài)
+= 汤很烫。 | The soup is very hot. (tāng hěn tàng)
+> sandhi, neutral, homophone
+
+@ sandhi | 1 | 变调 | Tone changes: 3 + 3, 一 and 不 | tone sandhi 变调 三声 一 不 yí yì bú
+Some tones change in speech (the dictionary and most pinyin still write the original tone):
+- 3rd + 3rd → 2nd + 3rd: 你好 nǐ hǎo is said ní hǎo; 很好 hén hǎo; 我也很好 is said wó yě hén hǎo or wǒ yé hén hǎo.
+- 3rd before 1st, 2nd, 4th, neutral → "half third": only the low part, no rise: 很高, 好吃, 喜欢.
+- 不 bù → bú before a 4th tone: 不是 bú shì, 不对 bú duì, 不去 bú qù.
+- 一 yī → yí before a 4th tone (一个 yí gè, 一样 yíyàng), yì before 1st, 2nd, 3rd (一天 yì tiān, 一年 yì nián, 一起 yìqǐ); yī when counting, in numbers and dates (第一, 十一, 一月).
+- In A-not-A and between doubled verbs 不 / 一 become neutral: 去不去 qù bu qù, 看一看 kàn yi kàn.
+= 你好！ | Hello! (said ní hǎo)
+= 我不去。 | I'm not going. (bú qù)
+= 一起去吧。 | Let's go together. (yìqǐ)
+> tones, neutral
+
+@ neutral | 1 | 轻声 | The neutral tone | neutral tone 轻声 light tone 的 了 吗 子 们
+Some syllables lose their tone and are said short and light: grammar particles (的, 了, 着, 过, 吗, 呢, 吧, 啊), suffixes (子, 们, 头, 么), the second syllable of many common words (东西 dōngxi "thing", 朋友, 先生, 喜欢, 意思, 衣服), doubled kinship words and verbs (妈妈, 看看), and directional complements (进来, 出去).
+- The neutral tone can change meaning: 东西 dōngxī (east and west) vs dōngxi (thing); 大意 dàyì (main idea) vs dàyi (careless).
+= 这是什么东西？ | What is this thing?
+= 你看看这个。 | Take a look at this.
+> tones, erhua
+
+@ erhua | 2 | 儿化 | 儿 at the end of a word (erhua) | erhua 儿化 r sound 一点儿 哪儿 玩儿 northern
+In northern speech, especially Beijing, many words end in an r-sound written 儿: 哪儿 (where), 一点儿, 一会儿, 玩儿, 好玩儿, 小孩儿. It is not an extra syllable: 哪儿 is one syllable, nǎr. Southern speakers and Taiwan mostly don't use it (哪里, 一点, 一下).
+- Sometimes 儿 changes meaning or makes a word small and cute: 头 (head) / 头儿 (boss); 信 (letter) / 信儿 (news); 一点 (one o'clock) / 一点儿 (a little).
+= 你去哪儿？ | Where are you going?
+= 我们玩儿一会儿吧。 | Let's play for a bit.
+> neutral
+
+@ homophone | 4 | 同音字 | Many words sound the same | homophones 同音字 shì 是 事 试 室 context characters
+Mandarin has only about 400 syllables (about 1,300 with tones), so many words sound alike: shì can be 是, 事, 试, 室, 市, 世, 式, 视… Context, two-syllable words and characters keep them apart. This is why Chinese builds most words from two syllables and why puns (谐音) are everywhere: 福 fú sounds like 福 "luck" on the door upside down, 倒 dào = 到 "has arrived" — 福到了.
+= 他是市长，有事请找他。 | He's the mayor; if you have business, go to him.
+= 年年有余（鱼）。 | May you have plenty every year. (余 "surplus" sounds like 鱼 "fish")
+> tones, disyllable
+
+@ characters | 1 | 汉字 | Characters: one character, one syllable | characters 汉字 radical 部首 形声字 stroke
+Chinese is written in characters, each one syllable and usually one meaning. Most characters (about 80 %) combine a meaning part (the radical, 部首) and a sound part: 妈 = 女 (woman) + 马 mǎ (sound). Knowing the common radicals helps to guess and remember: 氵 water (河, 洗, 汤), 扌 hand (打, 拿, 找), 讠 speech (说, 话, 语), 口 mouth (吃, 喝, 叫), 忄/心 heart (情, 想, 怕), 木 wood (树, 桌, 林), 钅 metal (钱, 铁, 银), 艹 grass (花, 茶, 菜), 亻 person (你, 他, 住), 辶 walking (这, 过, 远).
+- Words are written without spaces; you must see where one word ends.
+- Simplified characters (简体, mainland China, Singapore) and traditional (繁體, Taiwan, Hong Kong): 说/說, 学/學, 国/國.
+= 她每天早上喝一杯茶。 | She drinks a cup of tea every morning.
+> polyphone
+
+@ polyphone | 3 | 多音字 | One character, two readings (多音字) | polyphones 多音字 行 长 重 得 还 觉 了 着 便 只 少 好 为
+Some characters have more than one pronunciation, each with its own meaning. The most common ones:
+- 行 xíng (OK; to walk) / háng (row; 银行 bank)
+- 长 cháng (long) / zhǎng (grow; 校长 head)
+- 重 zhòng (heavy; important) / chóng (again: 重新)
+- 得 de (structural) / dé (get: 得到) / děi (must)
+- 还 hái (still; also) / huán (give back)
+- 觉 jué (觉得 feel) / jiào (睡觉 sleep)
+- 了 le (particle) / liǎo (了解; 来不了)
+- 着 zhe (particle) / zháo (睡不着; 着急 zháojí) / zhuó (着装, formal)
+- 便 biàn (方便) / pián (便宜 cheap)
+- 只 zhǐ (only) / zhī (measure word: 一只猫)
+- 少 shǎo (few) / shào (少年 youth)
+- 好 hǎo (good) / hào (爱好 hobby; 好学 love to learn)
+- 为 wèi (for) / wéi (成为 become; 以为 think wrongly)
+- 都 dōu (all) / dū (首都 capital)
+- 地 de (adverb marker) / dì (ground)
+- 种 zhǒng (kind) / zhòng (to plant)
+- 教 jiāo (to teach) / jiào (教室, 教育)
+- 数 shǔ (to count) / shù (number)
+- 倒 dǎo (fall) / dào (pour; on the contrary)
+- 差 chà (bad; lacking) / chā (差别) / chāi (出差)
+- 假 jiǎ (false) / jià (放假 holiday)
+- 应 yīng (应该) / yìng (回应, 应用)
+- 相 xiāng (相信) / xiàng (照相, 相片)
+- 调 diào (调查; tone) / tiáo (空调; adjust)
+- 空 kōng (empty; sky) / kòng (free time: 有空)
+- 发 fā (send) / fà (头发 hair)
+- 乐 lè (happy) / yuè (音乐 music)
+- 和 hé (and) / huo (暖和 nuǎnhuo, warm)
+= 我还没还{huán}他的书。 | I still haven't given his book back. (hái … huán)
+= 我得{děi}走了，得到他的消息再说。 | I have to go; let's talk when I've heard from him. (děi … dé)
+= 银行在前边，走两分钟就行。 | The bank is ahead, two minutes' walk is all it takes. (yínháng … xíng)
+= 他长大以后想当校长。 | When he grows up he wants to be a headmaster. (zhǎng … zhǎng)
+> characters, homophone
+
+@ kinship | 2 | 亲属称谓 | Family words: older / younger, father's side / mother's side | family terms 哥哥 弟弟 叔叔 舅舅 姑姑 阿姨 爷爷 外公 kinship
+Chinese has separate words where English has one: older brother 哥哥 vs younger brother 弟弟, older sister 姐姐 vs younger 妹妹. Uncles, aunts and grandparents differ by side of the family:
+- Father's side: 爷爷 / 奶奶 (grandparents), 伯伯 (father's older brother), 叔叔 (father's younger brother), 姑姑 (father's sister)
+- Mother's side: 外公 / 外婆 or 姥爷 / 姥姥, 舅舅 (mother's brother), 阿姨 / 姨妈 (mother's sister)
+- 叔叔 and 阿姨 are also polite words for any adult of your parents' age; 哥 / 姐 for young adults; 大爷 / 大妈 for older people.
+- Cousins: 堂哥 / 堂妹 (father's brother's children, same surname), 表哥 / 表姐 (all other cousins).
+= 我有一个哥哥和两个妹妹。 | I have an older brother and two younger sisters.
+= 我舅舅是医生，我叔叔是老师。 | My uncle on my mother's side is a doctor; my uncle on my father's side is a teacher.
+= 阿姨，请问洗手间在哪儿？ | Excuse me (ma'am), where is the toilet?
+> address
+
+@ address | 2 | 称呼和礼貌 | Addressing people and politeness | address forms 您 贵姓 先生 小姐 老师 师傅 politeness 礼貌
+- 您 is the polite "you" (to elders, customers, strangers); its plural is 你们 or 各位, not *您们 in careful speech.
+- People are called by surname + title: 王老师, 李经理, 张医生, 刘师傅 (for drivers, workers). The title comes AFTER the name.
+- Asking a name politely: 您贵姓？ — 我姓王。 (never answer *我贵姓王).
+- 老 + surname (老王) for an older friend or colleague; 小 + surname (小李) for a younger one; 老师 is used for any teacher and also out of respect.
+- Thanking and answering: 谢谢 — 不客气 / 不用谢 / 没事儿; 对不起 — 没关系; praise is answered modestly: 哪里哪里 / 还行吧 / 过奖了.
+= —您贵姓？ —我姓李，叫我小李就行。 | "May I ask your surname?" "Li — just call me Xiao Li."
+= 王经理，这是您的咖啡。 | Here's your coffee, Manager Wang.
+= —你的中文说得真好！ —哪里哪里，还差得远呢。 | "Your Chinese is really good!" "Oh no, I still have a long way to go."
+> kinship, qing
+
+@ chengyu-intro | 5 | 成语 | Four-character idioms (成语) | chengyu idiom 成语 four characters 四字
+成语 are fixed four-character expressions, mostly from classical Chinese, each with a story or image behind it. They are very common in writing, speeches and exams (HSK 5–6). They are used like one word — as a verb phrase, adjective or adverb — and can't be changed.
+- 一 + X + 一 + Y: 一心一意 (wholeheartedly), 一模一样 (exactly alike)
+- 不 + X + 不 + Y: 不知不觉 (without noticing), 不三不四 (dubious)
+- 自 + X + 自 + Y: 自言自语 (talk to oneself)
+- 千 + X + 万 + Y: 千方百计 (by every possible means), 千变万化
+- Story idioms: 画蛇添足 (draw a snake and add feet = overdo it), 守株待兔 (wait by the tree for a hare = wait for luck), 半途而废 (give up halfway), 马马虎虎 (so-so; careless)
+= 他们俩长得一模一样。 | The two of them look exactly alike.
+= 不知不觉，我已经在中国住了三年了。 | Before I knew it, I'd lived in China for three years.
+= 学外语不能半途而废。 | You mustn't give up halfway when learning a language.
+> fixed-patterns

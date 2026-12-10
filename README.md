@@ -6,7 +6,7 @@ An installable web app (PWA) with Russian, German, Chinese (HSK), French and Eng
 
 1. Create a new **public** repository on GitHub (for example `language-drills`).
 2. Click **Add file → Upload files** and upload the contents of this folder in three goes, because GitHub's web uploader takes at most 100 files at a time:
-   - all the loose files at the top (`index.html`, `listen-index.json`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `alien-data.json`, `alien-lex.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder and the `shell` folder (the program's own code and styles);
+   - all the loose files at the top (`index.html`, `listen-index.json`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `alien-data.json`, `alien-lex.json`, `zh-gram.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder and the `shell` folder (the program's own code and styles);
    - the `apps` folder (one page per drill) and the `fonts` folder;
    - the `audio-1` folder;
    - the `audio-2` folder;
@@ -44,6 +44,16 @@ From then on it opens from the home screen and works with no connection.
 - **Where progress is kept:** in the browser's IndexedDB database `language-drills` on each device (much roomier than localStorage, and not shared with your other apps' localStorage). A red notice appears if a save ever fails, for example when the device is full; the app keeps your changes and tries again. Updating from an older version moves existing progress over automatically.
 - **Other apps on the same address:** all your GitHub Pages projects share one web address (`<username>.github.io`), so they share the browser's offline storage. This app only touches its own offline files (named `drills-…`). The sync key is stored separately from your progress, is not in backups, and the page only talks to this site and GitHub (a Content-Security-Policy blocks everything else). For full separation, give each app its own address, for example a custom domain per project.
 - `.nojekyll` tells GitHub to serve the files exactly as they are, so keep it.
+
+## 💡 Quick explanations for Chinese (every 中文 drill)
+
+In every Chinese drill a round **💡** button sits at the bottom right (on a phone just above the bottom bar). Tap it — or press **Alt+G** — to open a sheet with 492 short grammar cards covering HSK 1 to 6. It's the same idea as 💡 Бързи обяснения in Инглишко на шиш.
+
+- **What's in it:** 26 topics. What makes Chinese different from English (no tenses, no plural, no articles, topic first, tones and tone changes, characters with two readings, family words). Then pronouns and numbers, measure words (the rules and 60+ words one by one, from 个 to 艘), 是 / 有 / 在, aspect (了 ×2, 过, 着, 在, 要…了), modal verbs, adjectives and degree, every kind of complement, comparison, 把, the passive, 是…的, existential sentences, prepositions, 60 adverbs, negation, questions, sentence-final particles, connectors, time clauses, 27 groups of easily confused words, written Chinese (书面语) and fixed patterns, plus advanced HSK 5–6 words.
+- **Each card** has a short explanation, the rules, a *Not like English* box for the usual traps, examples with pinyin, English and 🔊 (the device's Chinese voice), typical mistakes (✗ → ✓) and *See also* links.
+- **Finding things:** search in characters, English or toneless pinyin (*ba*, *bei*, *yinwei*), filter by HSK level or topic, and ☆ save cards to see them under *★ Saved*. If you select a word in a drill before you tap 💡, the sheet opens with that word already searched. **拼音** shows or hides the pinyin.
+- **Moving the button:** drag it up or down if it covers something; it stays where you put it. Esc, ✕ or Android Back closes the sheet.
+- **Editing the cards:** they are written in plain text in `tools/zhgram/*.txt` (the format is explained at the top of `tools/build_zhgram.py`). Run `pip install pypinyin jieba` once, then `python3 tools/build_zhgram.py` to rebuild `zh-gram.json` — the pinyin is added automatically (fix a reading inline: `我得{děi}走了。`). Then raise `VERSION` in `sw.js`.
 
 ## Flashcards in 说明 (HSK → Explanations & dictionary)
 

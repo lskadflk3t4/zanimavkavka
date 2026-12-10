@@ -1,0 +1,80 @@
+// ===================== 14. Time expressions =====================
+# Time clauses | When, before, after, since, while: 的时候 以前 以后 以来 时 当…的时候
+
+@ deshihou | 2 | …的时候 | …的时候: when, while | when while 的时候 时 when clause
+Clause + 的时候 = when… (the time clause comes FIRST). 时 is the short, written form.
+= 我到的时候，他已经走了。 | When I arrived, he had already left.
+= 吃饭的时候别看手机。 | Don't look at your phone while you eat.
+= 小时候我很喜欢画画儿。 | When I was little I loved drawing.
+x 他已经走了，当我到。 => 我到的时候，他已经走了。 | the "when" clause comes first and ends with 的时候
+> dang, yiqian-yihou
+
+@ dang | 4 | 当…的时候 / 当…时 | 当…的时候: when (formal) | when at the time 当 的时候 当…时 formal
+当 + clause + 的时候 / 时 = at the time when (more formal; 当 is optional).
+= 当我听到这个消息时，我简直不敢相信。 | When I heard the news, I simply couldn't believe it.
+> deshihou
+
+@ yiqian-yihou | 2 | 以前 / 以后 / 之前 / 之后 | Before and after: 以前, 以后 | before after ago later 以前 以后 之前 之后 前 后
+- Clause / time + 以前 / 之前 = before…: 睡觉以前, 三年以前 (three years ago).
+- Clause / time + 以后 / 之后 = after…: 下课以后, 三天以后 (three days later).
+- Alone: 以前 = in the past, before; 以后 = in the future, later.
+- 前 / 后 alone after a time word: 三年前, 一个月后 (more written).
+! "Ago" and "before" are the same word: 三年以前 = three years ago; 吃饭以前 = before eating. They come AFTER the time / clause.
+= 吃饭以前要洗手。 | Wash your hands before eating.
+= 毕业以后你打算做什么？ | What do you plan to do after you graduate?
+= 我两年以前来过这儿。 | I came here two years ago.
+x 以前吃饭 => 吃饭以前 | "before eating": the clause comes first
+> houlai, deshihou
+
+@ houlai | 3 | 后来 / 然后 / 以后 | 后来, 然后, 以后: afterwards | afterwards later then after 后来 然后 以后 difference
+- 后来 = later on, afterwards (only about the PAST, begins a new phase of a story; no clause in front): 后来我们成了好朋友.
+- 然后 = then, next (one step after another; past or future): 先…然后….
+- 以后 = after (a clause/time) or later, in the future (future and past): 以后再说, 下班以后.
+= 我们大学时认识，后来结婚了。 | We met at university and later got married.
+= 你先写作业，然后再玩儿。 | Do your homework first, then play.
+x 后来我会去中国。 => 以后我会去中国。 | 后来 is only for the past
+> yiqian-yihou, xian-ranhou
+
+@ yilai | 4 | 以来 / 自从…以来 | …以来: since (and until now) | since up to now 以来 自从 近年来 since then
+Time / event + 以来 = since (then until now): 改革开放以来, 去年以来, 近年来 (in recent years).
+= 自从开学以来，他一直很忙。 | He has been busy ever since term started.
+= 近年来，中国经济发展很快。 | In recent years China's economy has developed rapidly.
+> zicong, time-since
+
+@ zai-zhiqian | 4 | 在…之前 / 在…之后 / 在…期间 | 在…之前 / 期间: before / during (formal) | before during while 在…之前 在…之后 期间 formal
+在 + event + 之前 / 之后 / 期间 / 以来 = before / after / during / since (formal).
+= 在出国之前，他学了一年英语。 | Before going abroad he studied English for a year.
+= 在春节期间，很多人回老家过年。 | During the Spring Festival many people go back to their home towns.
+> yiqian-yihou
+
+@ congqi | 4 | 从…起 / 从…开始 | 从…起: starting from | starting from from…on 从…起 从…开始 from now on
+从 + time + 起 / 开始 = starting from: 从明天起, 从今天开始, 从小 (since childhood).
+= 从下周起，商店九点开门。 | From next week the shop opens at nine.
+= 他从小就喜欢音乐。 | He has loved music since he was little.
+> cong, zicong
+
+@ cong-ci | 5 | 从此 / 此后 / 至今 / 从而 | 从此: from then on; 至今: until now | from then on until now since then 从此 此后 至今 迄今
+- 从此 / 此后 = from then on, after that (in a story).
+- 至今 / 迄今 = until now, to this day (formal).
+= 他们吵了一架，从此再也不说话了。 | They had a row and never spoke to each other again.
+= 这座桥至今已有八百多年的历史。 | This bridge is over 800 years old.
+> yilai
+
+@ zaojiu | 4 | 早就 / 早已 | 早就: long ago, all along | long ago already all along 早就 早已
+早就…了 (spoken) / 早已 (formal) = long since, already for a long time.
+= 这件事我早就知道了。 | I've known about this for ages.
+= 他早已离开了那家公司。 | He left that company long ago.
+> yijing
+
+@ jiangyao | 5 | 将 / 将要 / 即将 | 将: will (formal) | will shall about to 将 将要 即将 future formal
+将 / 将要 (formal) = will; 即将 = about to, soon (formal).
+= 会议将于明天上午九点举行。 | The meeting will be held at 9 am tomorrow.
+= 新的学期即将开始。 | The new term is about to begin.
+> yao-le, yu-prep
+
+@ shijian-shihou | 2 | 时间 / 时候 | 时间 or 时候: time | time 时间 时候 when period
+- 时间 = time (an amount; a period): 我没有时间, 时间过得真快.
+- 时候 = a point in time, "when": 什么时候？ …的时候.
+= 你什么时候有时间？ | When do you have time?
+x 我没有时候。 => 我没有时间。 | "no time" (amount): 时间
+> deshihou

@@ -1,0 +1,176 @@
+// ===================== 9. Prepositions (coverbs) =====================
+# Prepositions | 在 从 到 往 向 离 跟 给 对 为 关于 按照 通过 … — all stand BEFORE the verb
+
+@ prep-intro | 2 | 介词 | How Chinese prepositions work | preposition coverb 介词 before verb position
+Chinese prepositions come from verbs (coverbs) and their phrase stands BEFORE the main verb: 我在家吃饭, 他从北京来, 我给你打电话. Only a few (在, 到, 给, 向, 于, 自) can also follow the verb as complements: 住在, 走到, 送给, 走向, 来自.
+- Negation, modals and adverbs usually go before the preposition: 我不跟他去, 我想在家休息.
+- Prepositions don't take 了 / 过 (they aren't main verbs): *我跟了他去.
+! English puts these phrases at the end ("I'll call you from the office"); Chinese before the verb: 我从办公室给你打电话.
+= 我从办公室给你打电话。 | I'll call you from the office.
+= 他不跟我们一起去。 | He's not going with us.
+> zai-prep, cong, gen-he, gei-prep
+
+@ zai-prep | 1 | 在 + 地方 + V | 在: at, in (where an action happens) | at in 在 place where action
+在 + place + verb = do something at a place. Remember the place word: 在桌子上写, 在房间里睡觉.
+- 在 + time is formal: 在2020年.
+- After the verb, 在 tells where something/someone ends up: 坐在椅子上, 住在上海.
+= 我在图书馆看书。 | I'm reading in the library.
+= 她住在学校附近。 | She lives near the school.
+> zai-place, place-word, v-zai-dao-gei
+
+@ cong | 2 | 从 | 从: from (place, time, starting point) | from 从 从…到 从…开始 起 since through
+从 + place / time / starting point: 从北京来, 从明天开始, 从这儿走 (go this way, via here).
+- 从…到… = from … to …: 从早到晚, 从北京到上海.
+- 从…起 / 从…开始 = starting from.
+- 从 + person + 那儿/这儿: 我从朋友那儿借了一本书 (from a person: add 那儿).
+= 我从九点到五点上班。 | I work from nine to five.
+= 从下个月起，我要早睡早起。 | Starting next month, I'm going to keep early hours.
+= 这本书是我从图书馆借的。 | I borrowed this book from the library.
+x 我从他借了钱。 => 我从他那儿借了钱。/ 我跟他借了钱。 | from a person: 从 + person + 那儿, or 跟 + person
+> dao, li-cong, zicong
+
+@ dao | 2 | 到 | 到: to, until; arrive | to until arrive reach 到 到…去 到…来
+- 到 + place + 来/去 = come / go to: 到我家来, 到北京去.
+- 从…到… = from … to (until).
+- V + 到 + place/time: 走到门口, 等到晚上.
+- As a verb: arrive: 我到了.
+= 欢迎到我家来玩儿。 | You're welcome to come round to my place.
+= 我们一直等到十二点。 | We waited until twelve.
+> cong, v-zai-dao-gei
+
+@ li-cong | 2 | 离 | 离: distance from | distance from away from 离 how far 离…远 离…近
+离 = (distance) from a place or time: A 离 B + 远/近/number. 从 is "starting from" a movement; 离 is static distance.
+= 我家离学校很近。 | My home is very close to the school.
+= 离考试还有三天。 | There are three days left until the exam.
+x 我家从学校很远。 => 我家离学校很远。 | distance: 离
+> cong
+
+@ wang-xiang-chao | 3 | 往 / 向 / 朝 | 往, 向, 朝: towards | towards to direction 往 向 朝 往前走 向右转
+- 往 + direction / place = (move) towards: 往前走, 往左拐, 往北京开的火车. After a verb: 开往, 寄往, 飞往.
+- 向 = towards (also abstract, people): 向前看, 向你学习 (learn from you), 向他道歉. After a verb: 走向, 奔向, 转向.
+- 朝 = facing towards (physical direction, also posture): 朝门口走, 房子朝南 (faces south), 他朝我笑了笑.
+= 一直往前走，到路口往右拐。 | Go straight ahead and turn right at the junction.
+= 我们应该向他学习。 | We should learn from him.
+= 我的房间朝南，很暖和。 | My room faces south; it's very warm.
+> dao
+
+@ gen-he | 1 | 跟 / 和 / 同 / 与 | 跟, 和, 同, 与: with; and | with and 跟 和 同 与 together together with
+- 跟 / 和 + person (+ 一起) + verb = with: 我跟朋友一起去.
+- They also mean "and" between nouns (和 most of all). 同 and 与 are written/formal.
+- 跟 marks the other side with verbs like 见面, 结婚, 说话, 学习, 借, 比: 跟他说, 跟他借钱 (borrow from him).
+! "and" between verbs or clauses is NOT 和: *我吃饭和睡觉了. Use 还, 也, 又…又, 而且, or nothing.
+= 我想跟你谈谈。 | I'd like to have a talk with you.
+= 我跟他学汉语。 | I'm learning Chinese from him.
+x 我吃了饭和看了电视。 => 我吃了饭，还看了电视。 | 和 links nouns, not verbs or clauses
+> lihe, he-and
+
+@ he-and | 2 | 和 / 还有 / 也 / 又 | How to say "and" | and 和 还 也 又 并且 而且 跟 以及 between verbs
+- Between nouns: 和, 跟, 与, 及, 以及 (formal): 我和你, 苹果和香蕉.
+- Between verbs and clauses: no word, or 也 / 还 / 又 / 并且 / 然后.
+- Lists: 、 between items and 和 before the last: 苹果、香蕉和梨.
+= 我买了苹果、香蕉和葡萄。 | I bought apples, bananas and grapes.
+= 他会唱歌，也会跳舞。 | He can sing and he can dance too.
+> gen-he, yiji
+
+@ gei-prep | 2 | 给 | 给: for, to (someone) | for to 给 give 给你打电话 benefit recipient
+- As a verb: give: 给我一本书.
+- 给 + person + verb: do for / to someone: 给你打电话, 给妈妈写信, 给大家介绍一下.
+- V + 给 + person: hand over to: 送给, 借给, 交给, 还给.
+= 我晚上给你打电话。 | I'll call you tonight.
+= 我给大家介绍一下。 | Let me introduce (someone) to everyone.
+= 这本书送给你。 | This book is for you (as a present).
+> v-zai-dao-gei, wei-ti
+
+@ wei-ti | 3 | 为 / 替 / 给 | 为, 替: for (someone's benefit); instead of | for on behalf of instead of 为 替 给 为了
+- 为 (wèi) + person = for, on behalf of (formal): 为人民服务, 我为你高兴.
+- 替 + person = instead of, in place of; for: 你替我去吧, 我替你高兴.
+- 给 is the most common in speech for "do something for someone".
+= 我真为你高兴！ | I'm really happy for you!
+= 明天你替我去开会吧。 | Go to the meeting for me tomorrow.
+> weile, gei-prep
+
+@ weile | 3 | 为了 | 为了: in order to; for the sake of | in order to for the sake of purpose 为了 so that
+为了 + goal = in order to / for (purpose). It usually starts the sentence. 是为了 = it's in order to (explains a purpose after the fact).
+= 为了学好中文，他每天练习两个小时。 | To learn Chinese well, he practises two hours a day.
+= 我来中国是为了学习中医。 | I came to China to study traditional Chinese medicine.
+> wei-ti, yibian-purpose, weideshi
+
+@ dui | 2 | 对 | 对: to, towards; about (attitude) | to towards 对 对…感兴趣 对…好 对…说 attitude
+对 + person/thing + verb/adj = attitude or action directed at: 对我很好 (nice to me), 对音乐感兴趣 (interested in music), 对他说 (say to him), 吸烟对身体不好 (bad for your health).
+= 他对我非常热情。 | He's very warm towards me.
+= 我对中国历史很感兴趣。 | I'm very interested in Chinese history.
+= 熬夜对身体不好。 | Staying up late is bad for your health.
+x 我感兴趣中国文化。 => 我对中国文化感兴趣。 | 感兴趣 takes its object with 对
+> duiyu, dui-laishuo
+
+@ duiyu | 4 | 对于 / 关于 | 对于 and 关于: about, concerning | about concerning regarding 对于 关于 对 topic
+- 关于 = about, on (the topic, content): 关于中国历史的书, 关于这个问题，我想说两点. 关于 phrases can't follow the subject: *我关于这个问题….
+- 对于 = towards, as for (attitude, treatment): 对于这个问题，大家意见不同. It can follow the subject; 对 can usually replace it.
+= 我买了一本关于中国文化的书。 | I bought a book about Chinese culture.
+= 对于这件事，我没有意见。 | I have no objection to this matter.
+x 我对于中国历史的书很感兴趣。 => 我对关于中国历史的书很感兴趣。 | "a book about": 关于
+> dui, zhiyu
+
+@ anzhao | 4 | 按照 / 根据 / 依照 | 按照, 根据: according to | according to based on 按照 根据 依照 按 依据
+- 按照 / 按 = according to (rules, plan, order): 按照规定, 按时 (on time).
+- 根据 = on the basis of (facts, data, information): 根据调查, 根据天气预报.
+- 依照 / 依据 (formal).
+= 请按照说明书操作。 | Please follow the instructions.
+= 根据天气预报，明天有雨。 | According to the forecast, it'll rain tomorrow.
+> tongguo
+
+@ tongguo | 4 | 通过 / 经过 | 通过, 经过: through, by means of; after | through by means of via 通过 经过 after process
+- 通过 + means = through, by means of: 通过朋友介绍, 通过努力. As a verb: pass (an exam, a law).
+- 经过 + process = after, as a result of: 经过三年的努力. As a verb: pass by, go through (a place).
+= 我们是通过网络认识的。 | We met online.
+= 经过医生的治疗，他的病好了。 | After the doctor's treatment he recovered.
+= 他通过了考试。 | He passed the exam.
+> anzhao
+
+@ you-prep | 5 | 由 | 由: by (who is responsible); from (made of) | by from 由 responsibility 由…组成 由…负责
+- 由 + person + verb = (done) by, it's up to: 这件事由我负责 (I'm responsible for this).
+- 由…组成 / 构成 = consist of; 由…引起 = caused by; 由此可见 = from this we see.
+= 这个会议由王经理主持。 | This meeting is chaired by Manager Wang.
+= 水是由氢和氧组成的。 | Water consists of hydrogen and oxygen.
+> bei
+
+@ zicong | 4 | 自从…(以后 / 以来) | 自从: ever since | since ever since 自从 以后 以来 past start
+自从 + past event (+ 以后 / 以来) = ever since. Only about the past.
+= 自从搬到这儿以后，我每天都走路上班。 | Ever since moving here I've walked to work every day.
+> cong, yilai
+
+@ yanzhe | 5 | 沿着 / 顺着 | 沿着, 顺着: along | along following 沿着 顺着
+沿着 / 顺着 + road, river = along: 沿着河边散步. 顺着 also "following, going with": 顺着他的意思.
+= 我们沿着湖边走了一圈。 | We walked once round the lake.
+> wang-xiang-chao
+
+@ suizhe | 5 | 随着 | 随着: along with, as | along with as following 随着 development change
+随着 + change = with, as (one thing changes, another follows): 随着经济的发展, 随着时间的推移.
+= 随着年龄的增长，他越来越成熟了。 | As he gets older, he's becoming more and more mature.
+> yue-lai-yue
+
+@ zhiyu | 5 | 至于 | 至于: as for | as for as to regarding 至于 another topic
+至于 + new topic = as for (introducing a related but different point). 不至于 = it won't go as far as.
+= 我只负责买票，至于住哪儿，你们决定吧。 | I'll just handle the tickets; as for where to stay, you decide.
+= 他不至于连这个都不知道吧。 | Surely he isn't so ignorant he doesn't even know this.
+> duiyu
+
+@ ping-chen | 6 | 凭 / 趁 / 冲 | 凭: relying on; 趁: while (taking a chance); 冲: towards | 凭 by relying on 趁 take advantage while 冲 at towards
+- 凭 + basis = relying on, with: 凭票入场 (admission by ticket), 凭什么？ (on what grounds?).
+- 趁 + time/chance = while, taking advantage of: 趁热吃 (eat it while it's hot), 趁年轻多学点儿.
+- 冲 (chòng, spoken) = at, towards: 冲我笑了笑.
+= 趁热吃吧，凉了就不好吃了。 | Eat it while it's hot; it's not nice cold.
+= 你凭什么说我错了？ | What makes you say I'm wrong?
+> wang-xiang-chao
+
+@ yi-prep | 5 | 以 | 以: with, by means of (formal) | with by means of 以 formal 以…为 以…的方式
+以 (formal) = with, by, in: 以优异的成绩毕业 (graduate with excellent results), 以…的方式, 以此为例. See also 以…为….
+= 他以第一名的成绩考上了大学。 | He got into university with the top score.
+> yi-wei, written-intro
+
+@ yu-prep | 5 | 于 | 于: at, in, from, than (written) | at in from than 于 written 毕业于 位于 来自 等于 大于
+于 (written) can mean at/in (位于 located in, 生于1990年 born in 1990), from (来自于, 毕业于北京大学), to (有利于 good for, 有助于 helpful for) and than (大于 more than, 高于, 少于).
+= 他毕业于北京大学。 | He graduated from Peking University.
+= 这家公司位于市中心。 | The company is located in the city centre.
+= 多运动有利于健康。 | Exercising more is good for your health.
+> written-intro, lihe

@@ -1,0 +1,262 @@
+// ===================== 6. Complements =====================
+# Complements (补语) | What comes after the verb: result, direction, possibility, degree, duration, frequency
+
+@ comp-intro | 3 | 补语 | What is a complement? | complement 补语 after the verb result direction degree overview
+A complement is a word or phrase right after the verb that adds the RESULT, DIRECTION, POSSIBILITY, DEGREE or QUANTITY of the action. English uses particles, adverbs or other verbs for this (wash clean, find, run in, can't understand, very fast).
+- Result: 洗干净 (wash clean), 看懂 (read and understand)
+- Direction: 走进来 (walk in)
+- Potential: 看得懂 / 看不懂 (can / can't understand)
+- Degree: 跑得很快 (run fast)
+- Duration / frequency: 等了一个小时, 去过三次
+! Chinese verbs only say what you DO; the complement says what HAPPENS. 我找了 = I looked for it; 我找到了 = I found it.
+= 我找了半天，终于找到了。 | I looked for ages and finally found it.
+= 你听懂了吗？ | Did you understand (what you heard)?
+> result-comp, simple-dir, potential, degree-comp, dur-comp
+
+@ result-comp | 2 | 结果补语 | Result complements: V + result | result complement 完 好 到 见 懂 错 对 干净 清楚 resultative
+Verb + verb/adjective that tells the result: 吃完 (eat up), 做好 (do well, finish), 看见 (see), 听懂 (understand), 写错 (write wrongly), 洗干净 (wash clean).
+- 了 goes after the complement: 我吃完了 / 吃完了饭.
+- Negation: 没 + V + result: 我没听懂 (I didn't understand). 不 is used only in conditions: 不做完不能走.
+- Object comes after the complement: 我做完作业了.
+= 我写完作业了。 | I've finished my homework.
+= 对不起，我听错了。 | Sorry, I misheard.
+= 你看见我的钥匙了吗？ | Have you seen my keys?
+x 我听了懂。 => 我听懂了。 | 了 comes after the whole verb + result
+x 我不听懂。 => 我没听懂。/ 我听不懂。 | negation: 没 + V + result, or the potential form
+> res-wan, res-dao, res-jian, res-zhu, potential
+
+@ res-wan | 2 | 完 / 好 | 完 and 好: finished, done | finish done 完 好 做完 做好 吃完 准备好
+- 完 = finished (nothing left to do): 吃完, 看完, 说完.
+- 好 = done properly, ready, settled: 准备好了, 做好饭了, 想好了, 说好了 (agreed).
+= 电影看完了，我们走吧。 | The film's over; let's go.
+= 饭做好了，快来吃吧！ | Dinner's ready, come and eat!
+= 我们说好了明天八点见。 | We've agreed to meet at eight tomorrow.
+> result-comp
+
+@ res-dao | 2 | 到 | V + 到: reach, succeed, get | 到 reach succeed find get 找到 买到 想到 听到 收到
+到 after a verb = reaching a goal or a point: 找到 (find), 买到 (manage to buy), 收到 (receive), 想到 (think of), 学到 (learn), 看到 (see). Also place and time: 走到门口, 学到晚上十点.
+= 你的信我收到了。 | I got your letter.
+= 我没想到你会来。 | I didn't expect you'd come.
+= 我们一直聊到半夜。 | We chatted until midnight.
+> result-comp, res-jian
+
+@ res-jian | 2 | 见 | V + 见: perceive | 见 see hear 看见 听见 meet perceive
+见 after 看, 听, 闻, 遇, 碰 = perceive: 看见 (see), 听见 (hear), 闻见 (smell), 遇见 / 碰见 (run into). 看 is "look", 看见 is "see"; 听 is "listen", 听见 is "hear".
+= 你听见了吗？外面有人叫你。 | Did you hear that? Someone outside is calling you.
+= 我在超市碰见了老同学。 | I ran into an old classmate at the supermarket.
+> res-dao, kan-kanjian
+
+@ res-zhu | 4 | 住 / 掉 / 走 / 开 / 着 zháo / 成 | More result complements: 住, 掉, 走, 开, 着, 成 | 住 firm 掉 off away 走 away 开 open apart 着 zháo succeed 成 into
+- 住 = firmly, stopping in place: 记住 (remember), 站住 (stop!), 抓住, 拿住.
+- 掉 = off, away, gone: 扔掉, 忘掉, 卖掉, 吃掉, 关掉.
+- 走 = away (moved off): 拿走, 带走, 偷走.
+- 开 = open, apart: 打开, 分开, 离开, 想开 (accept it).
+- 着 (zháo) = succeed in: 睡着 (fall asleep), 找着, 猜着.
+- 成 = into, as: 翻译成中文, 变成, 看成, 写成.
+- 在, 到, 给 + place/person (see 在 / 到 / 给 after the verb).
+= 请记住我的电话号码。 | Please remember my phone number.
+= 别把这些旧衣服扔掉。 | Don't throw these old clothes away.
+= 他太累了，一躺下就睡着了。 | He was so tired he fell asleep as soon as he lay down.
+= 请把这句话翻译成中文。 | Please translate this sentence into Chinese.
+> result-comp, potential
+
+@ v-zai-dao-gei | 3 | V + 在 / 到 / 给 | V + 在 / 到 / 给 + place or person | 住在 放在 送到 寄给 交给 after verb location recipient
+- V + 在 + place = where something ends up / is: 住在北京, 放在桌子上, 坐在前面.
+- V + 到 + place = moving to: 送到家, 搬到上海, 走到门口.
+- V + 给 + person = to someone: 送给他, 借给我, 交给老师.
+- 了 goes after 在/到/给: 我把书放在了桌子上 (in speech often dropped).
+= 请把书放在桌子上。 | Please put the book on the table.
+= 我把礼物送给了她。 | I gave the present to her.
+= 他们上个月搬到上海了。 | They moved to Shanghai last month.
+x 我放书桌子上。 => 我把书放在桌子上。 | 在 + place after the verb; the object goes before with 把
+> ba-basic, zai-place, gei-prep
+
+@ simple-dir | 2 | 简单趋向补语 | Direction complements: V + 来 / 去 | direction 来 去 进来 出去 上来 下去 towards away speaker
+来 (towards the speaker) and 去 (away from the speaker) after a verb show direction: 拿来 (bring), 拿去 (take away), 回来 (come back), 进去 (go in).
+- A place object goes BEFORE 来/去: 进教室来, 回家去, 上楼来.
+- A thing object can go before or after: 带来一本书 / 带一本书来.
+= 你快下来吧！ | Come down here quickly!
+= 他回宿舍去了。 | He went back to the dorm.
+= 明天带你的照片来。 | Bring your photos tomorrow.
+x 他进来教室了。 => 他进教室来了。 | a place goes between the verb and 来/去
+> compound-dir, lai-qu-purpose
+
+@ compound-dir | 3 | 复合趋向补语 | Compound direction: 上来 下去 进来 出去 回来 过来 起来 | 上来 下来 进来 出去 回去 过来 起来 compound direction
+Verb + (上/下/进/出/回/过/起) + (来/去): 走上来 (walk up here), 跑下去 (run down there), 拿出来 (take out), 搬进去 (move in), 走过来 (come over), 站起来 (stand up). There is no 起去.
+- Place object goes before 来/去: 走进教室去, 跑上楼来.
+- Thing object: before 来/去 or after the whole thing: 拿出一本书来 / 拿出来一本书.
+= 他从书包里拿出一本书来。 | He took a book out of his schoolbag.
+= 老师走进教室来了。 | The teacher came into the classroom.
+= 请站起来。 | Please stand up.
+> simple-dir, qilai-fig, xialai-fig, chulai-fig
+
+@ qilai-fig | 4 | 起来 (引申) | 起来: start; remember; put together; "when it comes to" | 起来 想起来 看起来 说起来 figurative start recall seem
+起来 has several figurative uses:
+- start (see 起来 — start): 笑起来, 热起来.
+- recall: 想起来 (remember): 我想起来了！ / 想不起来.
+- gather together: 收起来, 藏起来, 加起来 (add up), 联合起来.
+- "when it comes to doing…": 看起来 (looks like), 听起来 (sounds), 说起来容易做起来难 (easier said than done), 用起来很方便.
+= 他的名字我怎么也想不起来了。 | I just can't remember his name.
+= 这个主意听起来不错。 | This idea sounds good.
+= 把玩具收起来吧。 | Put the toys away.
+= 说起来容易，做起来难。 | Easier said than done.
+> qilai-start, compound-dir, kanqilai
+
+@ xialai-fig | 4 | 下来 (引申) | 下来: settle, stay, come to rest | 下来 停下来 留下来 记下来 安静下来 figurative stop remain
+下来 (figurative):
+- coming to a stop, settling: 停下来, 安静下来, 冷静下来, 慢下来.
+- staying, remaining, being preserved: 留下来, 活下来, 传下来, 坚持下来 (to the end).
+- separating, recording: 脱下来, 摘下来, 记下来, 写下来, 拍下来.
+= 车停下来了。 | The car came to a stop.
+= 请把我说的话记下来。 | Please write down what I say.
+= 这个传统一直保留下来了。 | This tradition has been preserved.
+> xiaqu-cont, compound-dir
+
+@ chulai-fig | 4 | 出来 (引申) | 出来: out, identify, produce | 出来 看出来 听出来 想出来 figurative recognise produce
+出来 (figurative):
+- something new appears, is produced: 想出来 (think of), 写出来, 做出来.
+- recognise, make out: 看出来, 听出来, 认出来.
+= 我听出来了，是你的声音。 | I recognised it — it's your voice.
+= 你能想出一个好办法来吗？ | Can you come up with a good idea?
+= 我没认出他来。 | I didn't recognise him.
+> compound-dir, qilai-fig
+
+@ shangqu | 5 | 上 / 上去 / 下去 (引申) | 上: attaching, reaching; 下: holding, removing | 爱上 考上 关上 穿上 写上 住下 坐下 放下 figurative 上 下
+- 上 = closing, attaching (关上, 穿上, 写上), reaching a goal (考上大学, 爱上她, 过上好日子).
+- 下 = leaving, holding, removing: 放下, 坐下, 脱下, 留下, 住下; space for: 这个房间坐得下十个人.
+= 请关上门。 | Please close the door.
+= 他考上了北京大学。 | He got into Peking University.
+= 这辆车坐得下七个人。 | This car seats seven.
+> xialai-fig, potential
+
+@ guolai | 5 | 过来 / 过去 (引申) | 过来 / 过去: recover, pass out; turning | 醒过来 活过来 晕过去 转过来 figurative
+- 过来 = back to normal state: 醒过来 (come round), 明白过来, 改过来 (correct it).
+- 过去 = losing normal state: 晕过去 (faint), 睡过去.
+- turning: 转过来, 翻过去.
+- 忙不过来 = too busy to cope.
+= 他昏迷了三天才醒过来。 | He was unconscious for three days before he came round.
+= 我一个人忙不过来。 | I can't cope on my own.
+> compound-dir, potential
+
+@ potential | 3 | 可能补语 | Potential complements: V 得 / 不 result: can / can't | potential complement 得 不 看得懂 看不懂 听不清楚 买不到 can can't manage
+Put 得 (can) or 不 (can't) between the verb and its result or direction complement: 看得懂 (can understand), 看不懂 (can't understand), 进得去 / 进不去, 听不清楚, 买不到.
+- They say whether the result is possible. The negative is far more common.
+- Questions: 看得懂看不懂？ / 看得懂吗？
+- Compared with 不能: 我不能看 = I'm not allowed / mustn't look; 我看不见 = I can't see (it's impossible).
+! "I can't understand" is 我听不懂 / 我看不懂, not *我不能懂.
+= 老师说得太快，我听不懂。 | The teacher speaks too fast; I can't follow.
+= 这么多菜，我吃不完。 | I can't finish this much food.
+= 门锁了，进不去。 | The door's locked; you can't get in.
+= 黑板上的字你看得清楚吗？ | Can you see the writing on the board clearly?
+x 我不能听懂。 => 我听不懂。 | can't + result: the potential form
+> pot-liao, pot-qi, result-comp
+
+@ pot-liao | 4 | V 得了 / V 不了 | V 得了 / 不了 (liǎo): can / can't manage | 了 liao 不了 得了 来不了 吃不了 can't manage too much
+了 (liǎo) as potential complement = be able to manage, be possible at all: 来不了 (can't come), 吃不了 (can't eat it all), 受不了 (can't stand), 忘不了 (can't forget), 少不了 (can't do without).
+- Adjective + 不了: 好不了 (won't get better), 错不了 (can't go wrong = definitely right).
+= 明天我有事，来不了。 | I've got something on tomorrow; I can't come.
+= 这么热的天，我真受不了。 | I can't stand this hot weather.
+= 放心吧，错不了。 | Don't worry, it can't go wrong.
+> potential, fixed-potentials
+
+@ pot-qi | 4 | V 得起 / V 不起 | V 得起 / 不起: can / can't afford; look up to | afford 买不起 吃不起 看不起 起 money
+起 as potential: 买得起 / 买不起 (can / can't afford), 住不起, 吃不起. 看不起 = look down on; 对不起 = sorry (can't face you).
+= 这么贵的房子我们买不起。 | We can't afford such an expensive house.
+= 你不要看不起别人。 | Don't look down on others.
+> potential
+
+@ fixed-potentials | 4 | 来不及 / 来得及 / 舍不得 / 怪不得 / 说不定 | Set expressions built like potentials | 来不及 来得及 舍不得 怪不得 说不定 用不着 免不了 差不多 了不起 恨不得 巴不得
+- 来得及 / 来不及 = there's (no) time to: 快走吧，还来得及.
+- 舍不得 = can't bear to (part with, spend): 舍不得离开, 舍不得花钱.
+- 怪不得 = no wonder.
+- 说不定 = maybe, perhaps.
+- 用不着 = no need.
+- 免不了 = unavoidable.
+- 了不起 = amazing, terrific.
+- 差不多 = almost; about the same.
+- 恨不得 / 巴不得 = be dying to.
+= 别着急，还来得及。 | Don't worry, there's still time.
+= 我真舍不得离开这儿。 | I can't bear to leave this place.
+= 怪不得他这么高兴，原来考上大学了。 | No wonder he's so happy — he got into university.
+= 说不定他已经到了。 | Maybe he's already there.
+> pot-liao, nanguai
+
+@ degree-comp | 2 | 程度补语 (得) | Degree complements: V 得 + how | degree complement 得 跑得很快 说得好 how well how fast description
+Verb + 得 + adjective phrase says HOW (well, fast, early…) an action is or was done: 他跑得很快 (he runs fast), 你说得很好 (you speak well).
+- Negation goes after 得: 跑得不快 (not *不跑得快).
+- Question: 他跑得快不快？ / 他跑得快吗？ / 他跑得怎么样？
+- With an object: repeat the verb (他说汉语说得很好) or put the object first (他汉语说得很好 / 他的汉语说得很好).
+- No 了 with this pattern: 他昨天来得很早 (not *来了得很早).
+! English adverbs (fast, well, early) usually become a 得 complement after the verb in Chinese.
+= 她汉字写得很漂亮。 | She writes characters beautifully.
+= 你今天来得真早！ | You're really early today!
+= 他说汉语说得不太流利。 | He doesn't speak Chinese very fluently.
+x 他说得汉语很好。 => 他说汉语说得很好。/ 他汉语说得很好。 | object: repeat the verb or put it in front
+x 他不跑得快。 => 他跑得不快。 | negate the complement, not the verb
+> de-di-de, state-comp, potential-vs-degree
+
+@ state-comp | 4 | 状态补语 (得 + 小句) | 得 + a whole phrase: so … that | so that 得 状态补语 累得 高兴得 笑得 result description extent
+得 can be followed by a phrase or clause that describes the extent or effect: 累得走不动了 (so tired I couldn't walk), 高兴得跳了起来 (so happy he jumped up), 笑得肚子疼.
+- Also: V 得 + 让/使 + person + …: 这件事说得我很不好意思.
+= 他累得一句话都不想说。 | He was so tired he didn't want to say a word.
+= 孩子们高兴得跳了起来。 | The children were so happy they jumped up.
+= 她哭得眼睛都红了。 | She cried so much her eyes went red.
+> degree-comp, ji-le
+
+@ potential-vs-degree | 4 | 看得清楚 (可能 / 程度) | Same form, two meanings: potential or degree? | 得 ambiguity potential degree 写得好 看得清楚
+V 得 + adj can be potential (can) or degree (how): 写得好 = "can write it well" or "writes well". The negatives differ: 写不好 (can't write well) vs 写得不好 (doesn't write well). Context and the question form help: 写得好写不好？ (potential) vs 写得好不好？ (degree).
+= 这个字我写不好。 | I can't write this character well.
+= 这个字你写得不好。 | You haven't written this character well.
+> potential, degree-comp
+
+@ de-di-de | 3 | 的 / 地 / 得 | 的, 地, 得: three "de" | de 的 地 得 difference structural particles
+All three are pronounced de, but:
+- 的 before a NOUN: describes it (我的书, 漂亮的衣服, 他买的东西).
+- 地 before a VERB: says how the action is done (认真地学习, 慢慢地走, 高兴地说).
+- 得 after a VERB/adjective: introduces the degree or result (跑得很快, 累得不行).
+= 他是一个认真的学生。 | He's a conscientious student.
+= 他认真地{de}学习。 | He studies conscientiously.
+= 他学习学得很认真。 | He studies very conscientiously. (lit. studies in a conscientious way)
+> de-attr, di-adv, degree-comp
+
+@ di-adv | 3 | 地 | 地: adverbial marker | 地 de adverb manner -ly 慢慢地 认真地 高兴地
+Adjective / phrase + 地 + verb = how the action is done (like English -ly): 高兴地说, 认真地听, 一个一个地检查. One-syllable adjectives usually skip 地 (快走, 慢走), doubled ones often keep it (慢慢地走).
+= 她高兴地{de}告诉我，她通过了考试。 | She told me happily that she had passed the exam.
+= 请大家安静地{de}坐好。 | Everyone sit down quietly, please.
+> de-di-de, redup-adj
+
+@ dur-comp | 2 | 时量补语 | Duration after the verb: for how long | duration complement 一个小时 三年 how long for
+Length of time goes AFTER the verb: 我睡了八个小时. With an object:
+- repeat the verb: 我学汉语学了两年.
+- or put the duration between verb and object, often with 的: 我学了两年(的)汉语.
+- a pronoun object comes before the duration: 我等了你半天.
+- Negative and "since when" sentences: time + 没 + V: 我三天没睡好了 (I haven't slept well for three days).
+= 他在北京住了十年。 | He lived in Beijing for ten years.
+= 我每天看一个小时(的)书。 | I read for an hour every day.
+= 我等你等了半个小时。 | I waited for you for half an hour.
+= 我们三年没见面了。 | We haven't seen each other for three years.
+x 我两个小时学习了汉语。 => 我学了两个小时(的)汉语。 | the duration follows the verb
+> duration, le-double, time-since
+
+@ time-since | 3 | V + 时间 (了) | How long since: 来中国三年了 | since how long ago 毕业两年了 来中国三年了 non-durative
+With verbs that happen at one moment (来, 去, 到, 毕业, 结婚, 死, 离开), the time after the verb means "it's been … since": 他来中国三年了 (he came to China three years ago / has been here three years). Here the object comes BEFORE the time.
+= 他大学毕业已经五年了。 | It's been five years since he graduated.
+= 他们结婚十年了。 | They've been married for ten years.
+= 我来中国快两个月了。 | I've been in China for almost two months.
+> dur-comp, le-double
+
+@ freq-comp | 2 | 动量补语 | Frequency after the verb: how many times | frequency complement 次 遍 下 how many times
+Number + verbal measure word goes after the verb: 去过两次, 看了三遍, 敲了几下.
+- With a noun object: V + 次 + noun (我看过两次京剧) or noun first as topic.
+- With a pronoun object: V + pronoun + 次 (我见过他一次).
+- With a place: before or after (我去过北京两次 / 去过两次北京).
+= 这个电影我看过三遍。 | I've seen this film three times.
+= 我找过他好几次，他都不在。 | I've looked for him several times but he's never in.
+> mw-verb
+
+@ compare-comp | 4 | 数量补语 (比较) | Exact difference after adjective: 高三厘米 | difference amount comparison 比 高三厘米 大两岁 多 一点儿
+In a 比 sentence, the exact difference follows the adjective: 他比我大两岁 (two years older), 这件比那件贵一百块.
+- Vague: 一点儿 / 一些 (a little), 得多 / 多了 (much).
+= 我比我妹妹大三岁。 | I'm three years older than my younger sister.
+= 今天比昨天冷多了。 | Today is much colder than yesterday.
+> bi, bi-de-duo
