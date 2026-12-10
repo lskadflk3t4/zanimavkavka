@@ -560,6 +560,8 @@ function scanNext(){if(scanning||!todayOn||!window.__dpMake)return;var L=scanLis
   (function poll(){if(scanning!==fid)return;var o=sumRaw(fid),ix=null;try{ix=JSON.parse(lg('drillpack:shell:idx:'+fid)||'null')}catch(e){}
     var okS=x.n!==2||(o&&o.u>=t0),okI=/^(wf|case)-/.test(fid)||(ix&&ix.at>=t0);
     if((okS&&okI)||Date.now()-t0>14000){end();return}setTimeout(poll,300)})()}
+/* progress for these drills just arrived from another device: count their reviews and mistakes again */
+window.__dpRescan=function(fids){(fids||[]).forEach(function(f){delete scanned[f];['wf','case'].forEach(function(k){delete scanned[k+'-'+f]})});if(todayOn){renderToday();setTimeout(scanNext,300)}};
 function scanNote(){var n=D.getElementById('tdScan');if(!n)return;n.textContent=scanLeft?'Checking '+scanLeft+' drill'+(scanLeft>1?'s':'')+' for reviews…':'';n.hidden=!scanLeft}
 
 /* ---------- 2b. one button: today's session — reviews and mistakes from every language, mixed, about 15 minutes ---------- */
@@ -652,7 +654,7 @@ var MLK='drillpack:shell:mlog',MLE='drillpack:shell:mlog-ev',MLV=null;
 /* a mistake removed as a typo leaves a small marker {del:time}, so a synced device does not bring it back */
 function mlLoad(){var r=jget(MLK,{})||{},o={};for(var k in r)if(r[k]&&!r[k].del)o[k]=r[k];return o}
 function mlSave(o){var r=jget(MLK,{})||{},now=Date.now();for(var k in r)if(r[k]&&r[k].del&&!(k in o)&&now-r[k].del<90*864e5)o[k]=r[k];jset(MLK,o)}
-window.__dpShellSynced=function(){try{paintPins();if(todayOn)renderToday();if(window.__dpSidePaint)window.__dpSidePaint()}catch(e){}};
+window.__dpShellSynced=function(){try{if(window.__dpLookSync)window.__dpLookSync();paintPins();if(todayOn)renderToday();if(window.__dpSidePaint)window.__dpSidePaint()}catch(e){}};
 function dayN(t){var d=new Date(t);return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
 function mlEv(f,tl,ok,t){var e=jget(MLE,[])||[];e.push([t||Date.now(),f,tl||'',ok?1:0]);if(e.length>6000)e=e.slice(-6000);jset(MLE,e)}
 var MLF=['q','pre','post','stem','tail','a','acc','loose','opts','ty','tl','src','ex','au','card','sub'];
