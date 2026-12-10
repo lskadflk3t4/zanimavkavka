@@ -38,7 +38,7 @@
   var DPG='<script>window.__dpG=function(n){try{if(n==="PARTS")return typeof PARTS!=="undefined"?PARTS:null;if(n==="SECS")return typeof SECTIONS!=="undefined"&&typeof SECLABEL==="function"?SECTIONS.map(function(s,i){return SECLABEL(i+1)}):null}catch(e){}return null}<\/script>';
   function failPage(app){return '<!doctype html><meta charset="utf-8"><body style="font:16px/1.5 system-ui,sans-serif;padding:32px;color:#3b4a44"><h2 style="margin:0 0 8px">Could not open '+String(app.label).replace(/</g,'&lt;')+'</h2><p>This drill has not been saved on this device yet. Connect to the internet once and open it again.</p><button type="button" style="font:inherit;padding:8px 14px;border-radius:10px;border:1.5px solid #2f7a5f;background:#2f7a5f;color:#fff" onclick="parent.location.reload()">Try again</button></body>'}
   function assemble(html,app,fid,pre){
-    var inject=(pre||'')+'<script>'+SHIM.replace('__ID__',fid)+'<\/script><style>'+app.fonts.map(function(f){return FONTCSS[f]}).join('\n')+'<\/style>';
+    var inject='<script>'+DP_MEDIA+'<\/script>'+(pre||'')+'<script>'+SHIM.replace('__ID__',fid)+'<\/script><style>'+app.fonts.map(function(f){return FONTCSS[f]}).join('\n')+'<\/style>';
     var m=html.match(/<meta charset=[^>]*>/i)||html.match(/<head[^>]*>/i);
     if(m){var at=html.indexOf(m[0])+m[0].length;html=html.slice(0,at)+inject+html.slice(at)}else html=inject+html;
     if(THEMES[app.id])html+='<style data-drillpack-theme>'+THEMES[app.id]+'<\/style>';

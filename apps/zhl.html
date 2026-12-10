@@ -941,7 +941,7 @@ $('t-auto').onclick=()=>{const on=!autoOn();$('t-auto').setAttribute('aria-press
 au.addEventListener('ended',()=>{if(!wholePlay||!autoOn()||MV||!part)return;const i=PARTS.findIndex(p=>p[0]===part.id);if(!PARTS[i+1]){wholePlay=false;return}
   autoGo=true;location.hash='#p'+PARTS[i+1][0]});
 function autoStart(){if(!autoGo)return;autoGo=false;wholePlay=true;stopAt=null;au.play().catch(()=>{wholePlay=false})}
-function playOther(pid,s,e){const src=ZHL_AUDIO(pid);if(au.getAttribute('src')!==src){au.src=src;au.addEventListener('loadedmetadata',()=>playSeg(s,e,null),{once:true});try{au.load()}catch(x){}}else playSeg(s,e,null)}
+function playOther(pid,s,e){const src=ZHL_AUDIO(pid);if(!(au.getAttribute('src')||'').endsWith(src)){au.src=src;au.addEventListener('loadedmetadata',()=>playSeg(s,e,null),{once:true});try{au.load()}catch(x){}}else playSeg(s,e,null)}
 const route=()=>{const m=location.hash.match(/^#p(\d{3})$/);if(m)show(m[1]);else if(!part){let s='001';try{s=localStorage.getItem('zhl-last-part')||'001'}catch(e){}show(s)}};
 window.addEventListener('hashchange',route);route();zBadge();
 </script>

@@ -8,21 +8,27 @@ An installable web app (PWA) with Russian, German, Chinese (HSK), French and Eng
 2. Click **Add file → Upload files** and upload the contents of this folder in three goes, because GitHub's web uploader takes at most 100 files at a time:
    - all the loose files at the top (`index.html`, `listen-index.json`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `alien-data.json`, `alien-lex.json`, `zh-gram.json`, `de-gram.json`, `ru-gram.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder and the `shell` folder (the program's own code and styles);
    - the `apps` folder (one page per drill) and the `fonts` folder;
-   - the `audio-1` folder;
-   - the `audio-2` folder;
-   - the `audio-3` folder;
-   - the `audio-4` folder;
-   - the `audio-5` folder (the audiobook 神秘的电话);
-   - the `audio-6` folder (the 播客 podcasts);
-   - the `audio-7` folder (the story 雾中的第十三封信);
-   - the `audio-8` folder (the audiobook 外星人在上海);
-   - the `audio-de` folder (German listening, including the 13 Fragen debates `u01`–`u06` and the podcasts `v01`–`v18`).
-   - the `video-de` folder (German „Was passiert hier?“: short scenes `s01`–`s34` to describe, with Jan's model description);
+   - the `audio-1` … `audio-8` folders: only their `dips.json` files (the recordings themselves are on the audio site, see below);
    - the `audio-ru` folder (Русский → Аудирование, the Russian listening course);
    - the `video-ru` folder (the short Russian videos in Аудирование, lessons 21–30).
    Commit after each upload. (With git you can push everything in one go.)
 3. Go to **Settings → Pages**, set *Source* to **Deploy from a branch**, and choose `main` and `/ (root)`. Save.
 4. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
+
+### The audio site (zanimavkavka-audio)
+
+The Chinese audio (`audio-1` … `audio-8`), the German audio (`audio-de`) and the German videos (`video-de`), about 625 MB,
+live in a second public repository, **zanimavkavka-audio**, published with GitHub Pages at
+`https://lskadflk3t4.github.io/zanimavkavka-audio/`. GitHub Pages allows 1 GB per site, so splitting keeps both sites well under it.
+Because both are on the same web address (`lskadflk3t4.github.io`), the program can still save these files for offline use and cut clips from them.
+
+The drills keep asking for `audio-de/01.webm` and so on; `shell/src/media.js` (in the shell and every drill) and `sw.js`
+send those requests to the audio site. Saved copies keep their old address, so nothing already downloaded on a device is fetched again.
+The Russian audio and videos (`audio-ru`, `video-ru`) are still here.
+
+To move another folder: copy it into zanimavkavka-audio, add its name to `MOVED` in **both** `shell/src/media.js` and `sw.js`,
+run `python3 tools/build_shell.py`, raise `VERSION` in `sw.js`, then delete the folder here. If you host your own copy under
+another account, change `BASE` / `MEDIA_BASE` in those two files.
 
 ## Install on your phone
 
