@@ -30,4 +30,6 @@
     if(x==='eink'){if(on(N))N.click();if(!on(E))E.click()}else if(x==='night'){if(!on(N))N.click()}
     else{if(on(N))N.click();if(on(E))E.click();try{localStorage.setItem('drillpack:shell:theme',x)}catch(err){}if(window.__dpTheme)window.__dpTheme.apply();tell()}
     paint()});
-  document.getElementById('menu').addEventListener('click',function(){setTimeout(paint,0)});paint()})();
+  document.getElementById('menu').addEventListener('click',function(){setTimeout(paint,0)});paint();
+  /* a look chosen on another device arrived through sync */
+  window.__dpLookSync=function(){if(window.__dpLookApply)window.__dpLookApply();if(window.__dpTheme)window.__dpTheme.apply();tell();paint()}})();

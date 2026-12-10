@@ -286,7 +286,8 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function hash(s){if(s==null)return NULLH;var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length}
   var DAYS=PFX+'shell:days';
-  var SHSYNC={};['libpins','libplists','pins','mlog','mlog-ev','libdone'].forEach(function(n){SHSYNC[PFX+'shell:'+n]=1});
+  var SHSYNC={};['libpins','libplists','pins','mlog','mlog-ev','libdone','theme','night','eink','use','tab','sesmin','liblang'].forEach(function(n){SHSYNC[PFX+'shell:'+n]=1});
+  function shSync(k){return !!SHSYNC[k]||k.indexOf(PFX+'shell:grp:')===0}
   /* keys that two devices both change: combined entry by entry instead of the newest copy winning */
   function jp(v,d){try{var o=JSON.parse(v);return o==null?d:o}catch(e){return d}}
   function mlTouch(x){if(!x)return 0;if(x.del)return x.del;var h=x.h&&x.h.length?x.h[x.h.length-1][0]:0;return Math.max(+x.t||0,+x.gone||0,+x.u||0,+h||0)}
@@ -297,9 +298,10 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     var ks=Object.keys(o).sort();var out={};ks.forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
   MERGERS[PFX+'shell:mlog-ev']=function(a,b){var A=jp(a,[]),B=jp(b,[]),seen={},out=[];[].concat(Array.isArray(A)?A:[],Array.isArray(B)?B:[]).forEach(function(e){if(!Array.isArray(e))return;var k=e[0]+'|'+e[1];if(seen[k]){if(e[3]===2)seen[k][3]=2;return}seen[k]=e.slice();out.push(seen[k])});
     out.sort(function(x,y){return x[0]-y[0]});if(out.length>6000)out=out.slice(-6000);return JSON.stringify(out)};
+  MERGERS[PFX+'shell:use']=function(a,b){var A=jp(a,{}),B=jp(b,{}),o={};[A,B].forEach(function(S){if(S&&typeof S==='object')Object.keys(S).forEach(function(k){var x=S[k]||{},r=o[k]||(o[k]={n:0,t:0});r.n=Math.max(r.n,+x.n||0);r.t=Math.max(r.t,+x.t||0)})});var out={};Object.keys(o).sort().forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
   MERGERS[PFX+'shell:libdone']=function(a,b){var A=jp(a,{}),B=jp(b,{}),o={};[A,B].forEach(function(S){if(S&&typeof S==='object')Object.keys(S).forEach(function(k){o[k]=Math.max(+o[k]||0,+S[k]||0)})});var out={};Object.keys(o).sort().forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
 
-  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!SHSYNC[k])||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
+  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!shSync(k))||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
   function localKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0&&!skip(k))a.push(k)}}catch(e){}return a}
   function enc(k){var b=new TextEncoder().encode(k),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   var meta={};try{meta=JSON.parse(lsg(META)||'{}')||{}}catch(e){meta={}}
@@ -316,12 +318,14 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
   function ghSet(v){var S=window.__dpStore;if(S&&S.setSecret)return S.setSecret(GHK,v);if(v==null){try{localStorage.removeItem(GHK)}catch(e){}}else lss(GHK,v);return Promise.resolve(true)}
   function ghCfg(){try{var c=JSON.parse(ghGet()||'null');return c&&c.token&&c.id?c:null}catch(e){return null}}
   function ghE(c){var e=new Error(c);e.code=c;return e}
+  /* GitHub asked us to slow down: wait as long as it says (or a minute), on every device separately */
+  var ghHold=0;function ghSlow(r){var ra=+r.headers.get('retry-after')||0,rs=+r.headers.get('x-ratelimit-reset')||0,w=ra?ra*1000:(r.headers.get('x-ratelimit-remaining')==='0'&&rs?rs*1000-Date.now():60000);ghHold=Date.now()+Math.min(Math.max(w,15000),3600000);var e=ghE('unavailable');e.slow=1;return e}
   async function ghFetch(token,path,opt){opt=opt||{};var h={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'};
     if(opt.body)h['Content-Type']='application/json';var r;
     try{r=await fetch('https://api.github.com'+path,{method:opt.method||'GET',headers:h,body:opt.body,cache:'no-store'})}catch(e){throw ghE('unavailable')}
     if(r.status===401)throw ghE('not_granted');
-    if(r.status===403||r.status===429){if(r.headers.get('x-ratelimit-remaining')==='0'||r.status===429||r.headers.get('retry-after'))throw ghE('unavailable');
-      var bt='';try{bt=await r.clone().text()}catch(e){}if(/rate limit|abuse|try again/i.test(bt))throw ghE('unavailable');throw ghE('not_granted')}
+    if(r.status===403||r.status===429){if(r.headers.get('x-ratelimit-remaining')==='0'||r.status===429||r.headers.get('retry-after'))throw ghSlow(r);
+      var bt='';try{bt=await r.clone().text()}catch(e){}if(/rate limit|abuse|try again/i.test(bt))throw ghSlow(r);throw ghE('not_granted')}
     if(r.status===404)throw ghE('not_found');
     if(r.status===422)throw ghE('invalid_argument');
     if(!r.ok)throw ghE('unavailable');return r}
@@ -343,7 +347,7 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
         await ghFetch(cfg.token,'/gists/'+cfg.id,{method:'PATCH',body:JSON.stringify({files:files})});
         if(newer)emit(o);else last=JSON.stringify(o.docs)},
       onSnapshot:function(cb,err){subs.push(cb);
-        async function check(){if(document.visibilityState==='hidden')return;try{emit(await read())}catch(e){if(e.code==='not_granted'||e.code==='not_found')err(e)}}
+        async function check(){if(document.visibilityState==='hidden'||Date.now()<ghHold)return;try{emit(await read())}catch(e){if(e.code==='not_granted'||e.code==='not_found')err(e)}}
         timer=setInterval(check,30000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});addEventListener('focus',check);addEventListener('online',check)}
     };return col}
   /* is the token really refused? (a single 401/403/404 can be a hiccup) */
@@ -374,7 +378,7 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     toast.hidden=false;clearTimeout(toast._t);if(!btn)toast._t=setTimeout(function(){toast.hidden=true},4000)}
   /* ---------- refresh the drills whose data changed ---------- */
   function fidOf(k){var f=k.slice(PFX.length).split(':')[0];return f.replace(/^(wf|case)-/,'')}
-  function refresh(fids){if(!fids.length||!window.__dpRefresh)return;
+  function refresh(fids){if(fids.length&&window.__dpRescan)setTimeout(function(){try{window.__dpRescan(fids)}catch(e){}},0);if(!fids.length||!window.__dpRefresh)return;
     var vis=document.querySelector('#stage iframe:not([hidden])'),visId=vis&&vis.dataset.id,now=[],later=[];
     fids.forEach(function(f){try{var sk=PFX+'shell:sum:',ks=window.__dpStore?window.__dpStore.keys(sk):[];
         ks.forEach(function(k){var id=k.slice(sk.length);if(id===f||id.replace(/^(wf|case)-/,'')===f){var o=JSON.parse(localStorage.getItem(k)||'{}')||{};o.u=0;localStorage.setItem(k,JSON.stringify(o))}})}catch(e){}
@@ -422,20 +426,22 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     localKeys().forEach(function(k){seen[k]=1;var h=hash(lsg(k)),m=meta[k];if(!m||m.h!==h){meta[k]={t:Date.now(),h:h,p:1};queue[k]=1;touched[fidOf(k)]=Date.now()}});
     Object.keys(meta).forEach(function(k){if(!seen[k]&&meta[k].h!==NULLH&&k.indexOf(PFX)===0&&!skip(k)){meta[k]={t:Date.now(),h:NULLH,p:1};queue[k]=1}});
     saveMeta();pump(false)}
-  var lastPush=0,pushT=null;
+  var lastPush=0,pushT=null,backoff=0;
   function pumpBatch(force){var now=Date.now(),keys=Object.keys(queue);
     if(!keys.length){if(state!=='err')setState('ok',okText());return}
+    if(Date.now()<ghHold){if(!pushT)pushT=setTimeout(function(){pushT=null;pump(true)},ghHold-Date.now()+500);setState('wait','GitHub asked to slow down — your changes are kept and will sync in '+Math.max(1,Math.round((ghHold-Date.now())/60000))+' min');return}
     if(!force&&now-lastPush<20000){if(!pushT)pushT=setTimeout(function(){pushT=null;pump(false)},20000-(now-lastPush)+50);if(state!=='wait')setState('busy','Saved here · syncing shortly…');return}
     busy=true;setState('busy','Syncing…');queue={};lastPush=now;
     var items=keys.map(function(k){var m=meta[k]||{t:now};return {k:k,t:m.t,id:enc(k),b:{k:k,v:lsg(k),t:m.t,d:dev}}});
-    col.batch(items).then(function(){busy=false;lastOk=Date.now();items.forEach(function(x){if(meta[x.k]&&meta[x.k].t===x.t)delete meta[x.k].p});saveMeta();
+    col.batch(items).then(function(){busy=false;backoff=0;lastOk=Date.now();items.forEach(function(x){if(meta[x.k]&&meta[x.k].t===x.t)delete meta[x.k].p});saveMeta();
         if(Object.keys(queue).length)pump(false);else setState('ok',okText())},
       function(e){busy=false;items.forEach(function(x){queue[x.k]=1});var c=e&&e.code;
         if(c==='not_granted'||c==='not_found'){var cf=ghCfg();setState('wait','Checking the connection to GitHub…');
           (cf?ghReallyRefused(cf):Promise.resolve(c)).then(function(real){if(real){col=null;setState('off',real==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.')}
             else{setState('wait','GitHub was busy — trying again shortly');setTimeout(function(){pump(true)},60000)}})}
         else if(c==='invalid_argument'){setState('err','Sync problem: GitHub would not save the data')}
-        else{setState('wait','Offline — changes are kept and will sync later');setTimeout(function(){pump(true)},20000+Math.random()*5000)}})}
+        else if(e&&e.slow){pump(true)}
+        else{backoff=Math.min(600000,backoff?backoff*2:20000);setState('wait','Offline — changes are kept and will sync later');setTimeout(function(){pump(true)},backoff+Math.random()*5000)}})}
   function pump(force){if(busy||!col)return;if(col.batch)return pumpBatch(force);var now=Date.now(),k=null;
     Object.keys(queue).some(function(x){if(force||!lastUp[x]||now-lastUp[x]>8000){k=x;return true}return false});
     if(!k){if(!Object.keys(queue).length&&state!=='err')setState('ok',okText());return}
@@ -554,7 +560,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted(
     if(be){be.setAttribute('aria-pressed',String(e));be.textContent='E-ink mode (Boox): '+(e?'on':'off')}
     if(bn){bn.setAttribute('aria-pressed',String(n));bn.textContent='Night mode (black): '+(n?'on':'off')}
     send(on)}
-  apply();
+  apply();window.__dpLookApply=apply;
   if(be)be.addEventListener('click',function(){var on=!(getE()&&!getN());wr(KE,on?'1':'0');if(on)wr(KN,'0');apply()});
   if(bn)bn.addEventListener('click',function(){var on=!getN();wr(KN,on?'1':'0');if(on)wr(KE,'0');apply()});
   new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='IFRAME'&&window.__dpEink)n.addEventListener('load',function(){try{n.contentWindow.postMessage({dp:'eink',on:true},'*')}catch(e){}})})})}).observe(document.getElementById('stage'),{childList:true});
@@ -1306,6 +1312,8 @@ function scanNext(){if(scanning||!todayOn||!window.__dpMake)return;var L=scanLis
   (function poll(){if(scanning!==fid)return;var o=sumRaw(fid),ix=null;try{ix=JSON.parse(lg('drillpack:shell:idx:'+fid)||'null')}catch(e){}
     var okS=x.n!==2||(o&&o.u>=t0),okI=/^(wf|case)-/.test(fid)||(ix&&ix.at>=t0);
     if((okS&&okI)||Date.now()-t0>14000){end();return}setTimeout(poll,300)})()}
+/* progress for these drills just arrived from another device: count their reviews and mistakes again */
+window.__dpRescan=function(fids){(fids||[]).forEach(function(f){delete scanned[f];['wf','case'].forEach(function(k){delete scanned[k+'-'+f]})});if(todayOn){renderToday();setTimeout(scanNext,300)}};
 function scanNote(){var n=D.getElementById('tdScan');if(!n)return;n.textContent=scanLeft?'Checking '+scanLeft+' drill'+(scanLeft>1?'s':'')+' for reviews…':'';n.hidden=!scanLeft}
 
 /* ---------- 2b. one button: today's session — reviews and mistakes from every language, mixed, about 15 minutes ---------- */
@@ -1398,7 +1406,7 @@ var MLK='drillpack:shell:mlog',MLE='drillpack:shell:mlog-ev',MLV=null;
 /* a mistake removed as a typo leaves a small marker {del:time}, so a synced device does not bring it back */
 function mlLoad(){var r=jget(MLK,{})||{},o={};for(var k in r)if(r[k]&&!r[k].del)o[k]=r[k];return o}
 function mlSave(o){var r=jget(MLK,{})||{},now=Date.now();for(var k in r)if(r[k]&&r[k].del&&!(k in o)&&now-r[k].del<90*864e5)o[k]=r[k];jset(MLK,o)}
-window.__dpShellSynced=function(){try{paintPins();if(todayOn)renderToday();if(window.__dpSidePaint)window.__dpSidePaint()}catch(e){}};
+window.__dpShellSynced=function(){try{if(window.__dpLookSync)window.__dpLookSync();paintPins();if(todayOn)renderToday();if(window.__dpSidePaint)window.__dpSidePaint()}catch(e){}};
 function dayN(t){var d=new Date(t);return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
 function mlEv(f,tl,ok,t){var e=jget(MLE,[])||[];e.push([t||Date.now(),f,tl||'',ok?1:0]);if(e.length>6000)e=e.slice(-6000);jset(MLE,e)}
 var MLF=['q','pre','post','stem','tail','a','acc','loose','opts','ty','tl','src','ex','au','card','sub'];
@@ -1653,7 +1661,9 @@ addEventListener('message',function(e){if(e.data&&e.data.dp==='theme'){apply();[
     if(x==='eink'){if(on(N))N.click();if(!on(E))E.click()}else if(x==='night'){if(!on(N))N.click()}
     else{if(on(N))N.click();if(on(E))E.click();try{localStorage.setItem('drillpack:shell:theme',x)}catch(err){}if(window.__dpTheme)window.__dpTheme.apply();tell()}
     paint()});
-  document.getElementById('menu').addEventListener('click',function(){setTimeout(paint,0)});paint()})();
+  document.getElementById('menu').addEventListener('click',function(){setTimeout(paint,0)});paint();
+  /* a look chosen on another device arrived through sync */
+  window.__dpLookSync=function(){if(window.__dpLookApply)window.__dpLookApply();if(window.__dpTheme)window.__dpTheme.apply();tell();paint()}})();
 ;
 
 /* ======================= side.js — side menu (computer) and drill list (phone) ======================= */
