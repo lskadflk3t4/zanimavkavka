@@ -6,7 +6,7 @@ An installable web app (PWA) with Russian, German, Chinese (HSK), French and Eng
 
 1. Create a new **public** repository on GitHub (for example `language-drills`).
 2. Click **Add file → Upload files** and upload the contents of this folder in three goes, because GitHub's web uploader takes at most 100 files at a time:
-   - all the loose files at the top (`index.html`, `listen-index.json`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `alien-data.json`, `alien-lex.json`, `zh-gram.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder and the `shell` folder (the program's own code and styles);
+   - all the loose files at the top (`index.html`, `listen-index.json`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `alien-data.json`, `alien-lex.json`, `zh-gram.json`, `de-gram.json`, `ru-gram.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder and the `shell` folder (the program's own code and styles);
    - the `apps` folder (one page per drill) and the `fonts` folder;
    - the `audio-1` folder;
    - the `audio-2` folder;
@@ -45,15 +45,41 @@ From then on it opens from the home screen and works with no connection.
 - **Other apps on the same address:** all your GitHub Pages projects share one web address (`<username>.github.io`), so they share the browser's offline storage. This app only touches its own offline files (named `drills-…`). The sync key is stored separately from your progress, is not in backups, and the page only talks to this site and GitHub (a Content-Security-Policy blocks everything else). For full separation, give each app its own address, for example a custom domain per project.
 - `.nojekyll` tells GitHub to serve the files exactly as they are, so keep it.
 
-## 💡 Quick explanations for Chinese (every 中文 drill)
+## 💡 Quick explanations (every 中文, Deutsch and Русский drill)
 
-In every Chinese drill a round **💡** button sits at the bottom right (on a phone just above the bottom bar). Tap it — or press **Alt+G** — to open a sheet with 492 short grammar cards covering HSK 1 to 6. It's the same idea as 💡 Бързи обяснения in Инглишко на шиш.
+In every Chinese, German and Russian drill a round **💡** button sits at the bottom right (on a phone just above the bottom bar). Tap it — or press **Alt+G** — to open a sheet with the grammar of that language. It's the same idea as 💡 Бързи обяснения in Инглишко на шиш. Explanations are in English.
 
-- **What's in it:** 26 topics. What makes Chinese different from English (no tenses, no plural, no articles, topic first, tones and tone changes, characters with two readings, family words). Then pronouns and numbers, measure words (the rules and 60+ words one by one, from 个 to 艘), 是 / 有 / 在, aspect (了 ×2, 过, 着, 在, 要…了), modal verbs, adjectives and degree, every kind of complement, comparison, 把, the passive, 是…的, existential sentences, prepositions, 60 adverbs, negation, questions, sentence-final particles, connectors, time clauses, 27 groups of easily confused words, written Chinese (书面语) and fixed patterns, plus advanced HSK 5–6 words.
-- **Each card** has a short explanation, the rules, a *Not like English* box for the usual traps, examples with pinyin, English and 🔊 (the device's Chinese voice), typical mistakes (✗ → ✓) and *See also* links.
-- **Finding things:** search in characters, English or toneless pinyin (*ba*, *bei*, *yinwei*), filter by HSK level or topic, and ☆ save cards to see them under *★ Saved*. If you select a word in a drill before you tap 💡, the sheet opens with that word already searched. **拼音** shows or hides the pinyin.
+- **中文:** 492 cards in 26 topics covering HSK 1–6. They start with what makes Chinese different from English (no tenses, plural or articles; topic first; tones and tone changes; characters with two readings; family words). Then come pronouns and numbers, measure words (the rules and 60+ words one by one), 是 / 有 / 在, aspect, modal verbs, adjectives, every kind of complement, comparison, 把, the passive, 是…的, prepositions, 60 adverbs, negation, questions, particles, connectors, time clauses, easily confused words, written Chinese (书面语), fixed patterns and advanced HSK 5–6 words. Examples have pinyin; **拼音** shows or hides it.
+- **Deutsch:** 215 cards in 27 numbered topics, a full taxonomy from A1 to native level:
+  - foundations: cases, valency, sentence constituents; nouns (gender rules, plurals, n-declension, nominalisation, compounds)
+  - articles and determiners, pronouns (es, pronominal adverbs, relatives), adjectives (declension, comparison, extended attributes), numerals
+  - verb forms, tense and aspect, Konjunktiv I and II, the passives, modality (also epistemic), infinitives and participles
+  - prepositions, modal and focus particles
+  - the topological fields (Vorfeld, Mittelfeld, Nachfeld), coordination and every kind of subordinate clause, negation and its position, questions
+  - information structure (clefts, dislocation, ellipsis, nominal style), agreement, word formation, discourse grammar, politeness, registers (academic, legal, press, literary)
+  - spoken German, spelling and comma rules, regional variation, language change, doubtful cases
+- **Русский:** 182 cards in 26 numbered topics, from A1 to native level:
+  - foundations: cases, gender, animacy, mobile stress; nouns (every case and its uses, genitive plural, second genitive and locative); pronouns (свой, -то/-нибудь, никто/некого); adjectives (short forms, comparison); numerals and their government
+  - verbs (conjugation, the full aspect system, verbs of motion, -ся verbs, government), participles and verbal adverbs, the passive and impersonal sentences, sentence types and word order (theme–rheme, intonation)
+  - prepositions (в/на, из/с/от, к/у), negation (double negation, genitive of negation, не/ни), questions, complex sentences and asyndeton, particles, agreement
+  - word formation and verb prefixes, discourse and politeness, functional styles, spoken Russian, spelling and punctuation, the literary norm vs usage, historical relics, easily confused words and native-level nuances
+- **Each card** can contain:
+  - the precise term and its English or linguistic name, with the level (HSK 1–6 / A1–C2 / Native)
+  - an explanation, and the rules, sub-types and variations
+  - the **Exceptions**
+  - a **Not like English** box for the usual traps
+  - a **Fine point** for subtle distinctions advanced learners overlook
+  - an **In real usage** box (the norm vs what natives say, register, region)
+  - examples with English and 🔊 (the device's voice for the language)
+  - typical mistakes (✗ → ✓) and *See also* links
+- **Self-assessment:** mark each card ○ not yet / ◐ learning / ● mastered with the button at its right edge. Each topic shows how many of its cards you've mastered, and a bar under the filters shows the total. The *All cards* menu shows only the cards with one mark (or your ★ saved cards), so the sheet also works as a master checklist.
+- **Finding things:**
+  - search in the language itself, in English, or (中文) in toneless pinyin
+  - filter by level and topic; ⚠ *Hardest* shows the distinctions advanced learners find hardest
+  - *Learning order* lists the cards from A1 to native instead of by topic, as a recommended sequence
+  - if you select a word in a drill before you tap 💡, the sheet opens with that word already searched
 - **Moving the button:** drag it up or down if it covers something; it stays where you put it. Esc, ✕ or Android Back closes the sheet.
-- **Editing the cards:** they are written in plain text in `tools/zhgram/*.txt` (the format is explained at the top of `tools/build_zhgram.py`). Run `pip install pypinyin jieba` once, then `python3 tools/build_zhgram.py` to rebuild `zh-gram.json` — the pinyin is added automatically (fix a reading inline: `我得{děi}走了。`). Then raise `VERSION` in `sw.js`.
+- **Editing the cards:** they are written in plain text in `tools/grammar/zh|de|ru/*.txt`; the format is explained at the top of `tools/build_grammar.py`. Run `python3 tools/build_grammar.py` to rebuild `zh-gram.json`, `de-gram.json` and `ru-gram.json` (or `python3 tools/build_grammar.py de ru` for only those two). Chinese needs `pip install pypinyin jieba` once: the pinyin is added automatically, and you can fix a reading inline: `我得{děi}走了。`. Then raise `VERSION` in `sw.js`.
 
 ## Flashcards in 说明 (HSK → Explanations & dictionary)
 

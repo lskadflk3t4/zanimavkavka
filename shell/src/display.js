@@ -4,7 +4,7 @@ function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}function
 var box=D.createElement('div');box.className='v6disp';
 box.innerHTML='<div class="v6row v6desk"><b>Side menu<small>languages and drills on the left</small></b><button type="button" class="v6sw" role="switch" data-sw="side"></button></div>'+
   '<div class="v6row v6desk"><b>Key hints in drills<small>the strip of keyboard keys at the bottom</small></b><button type="button" class="v6sw" role="switch" data-sw="kh"></button></div>'+
-  '<div class="v6row v6desk"><b>Keyboard shortcuts<small>? in a drill · Ctrl+K jumps to any drill, part or section · Alt+G 💡 Chinese grammar</small></b><button type="button" class="b g" data-keys="1" style="min-height:36px;padding:0 14px">Show</button></div>';
+  '<div class="v6row v6desk"><b>Keyboard shortcuts<small>? in a drill · Ctrl+K jumps to any drill, part or section · Alt+G 💡 grammar (中文, Deutsch, Русский)</small></b><button type="button" class="b g" data-keys="1" style="min-height:36px;padding:0 14px">Show</button></div>';
 var anchor=D.querySelector('.bk .v4zoom')||look;anchor.parentNode.insertBefore(box,anchor.nextSibling);
 function paint(){box.querySelector('[data-sw="side"]').setAttribute('aria-checked',String(lg('drillpack:shell:side')!=='off'));
   box.querySelector('[data-sw="kh"]').setAttribute('aria-checked',String(lg('drillpack:shell:khints')!=='0'))}

@@ -1,0 +1,277 @@
+// ===================== Русский 3–5: pronouns, adjectives, numerals =====================
+# Pronouns (Местоимения) | Personal, possessive, свой, себя, сам/самый, demonstratives, -то/-нибудь, negative and relative pronouns
+
+@ lichnye | A1 | Личные местоимения | Personal pronouns | personal pronouns я ты он она оно мы вы они меня мне мной его ему им её ей нас вам ими
+Nom я ты он она оно мы вы они · Gen/Acc меня тебя его её его нас вас их · Dat мне тебе ему ей ему нам вам им · Instr мной тобой им ей им нами вами ими · Prep (обо) мне, тебе, нём, ней, нём, нас, вас, них.
+- After prepositions the 3rd person adds н-: у него, к ней, с ними, о нём, для них (but не "его книга" — possessive его never takes н-).
+- вы = polite singular and plural; capitalised Вы in letters to one person.
+- Pronouns are often dropped in casual speech (Иду! Понял.) but less than in Chinese or Spanish: Russian normally keeps the subject pronoun.
+x Я был у его. => Я был у него. | after a preposition: н-
+x Я был у него брата. => Я был у его брата. | possessive его after a preposition: no н-
+= Я пойду с ними, а ты иди к ней. | I'll go with them, and you go to her.
+> svoj, sebya, ty-vy
+
+@ ty-vy | A1 | Ты и Вы | Informal ты vs polite Вы | ты вы на ты на вы polite formal address имя отчество
+- ты: family, friends, children, peers (students, young colleagues), animals, God.
+- Вы: strangers, older people, superiors, officials, teachers; with Вы people use the first name + patronymic (Анна Сергеевна, Иван Петрович).
+- Switching: Давай на ты? / Может, перейдём на ты? Going back to Вы marks coldness.
+- Agreement: the verb is plural; short adjectives and participles plural (Вы правы, Вы готовы?); full adjectives singular (Вы такой добрый!).
+~ Using ты with a stranger can be rude; with a waiter or taxi driver it may be heard but is considered impolite.
+= Анна Сергеевна, Вы не могли бы мне помочь? | Anna Sergeyevna, could you help me?
+x Вы прав. => Вы правы. | short adjective with Вы: plural
+> soglasovanie-vy, vezhlivost
+
+@ prityazhatelnye | A1 | Притяжательные местоимения | Possessive pronouns | possessive мой твой его её наш ваш их свой
+мой, твой, наш, ваш, свой decline like adjectives and agree with the possessed noun: моя книга, моего брата, с нашими друзьями. его, её, их (his, her, their) never change: его сестра, с его сестрой, их дом.
+- Spoken substandard: *ихний (their) — avoid.
+x с ихней мамой => с их мамой | их is invariable (ихний is substandard)
+= Это наш дом, а это их машина. | This is our house, and that's their car.
+> svoj
+
+@ svoj | A2! | Свой | The reflexive possessive свой | свой reflexive possessive his own her own его её
+свой = "one's own", referring back to the SUBJECT of the clause, for all persons. It is obligatory in the 3rd person when the owner is the subject: Он любит свою жену (his own wife) vs Он любит его жену (someone else's wife!).
+- 1st/2nd person: мой/свой both possible: Я взял свою (мою) книгу.
+- Not in the nominative subject itself: *Своя машина стоит… → Его машина стоит…
+- In infinitive clauses, свой refers to the doer of the infinitive: Я попросил его взять свои вещи (his things).
+- Fixed: свой человек (one of us), в своё время (in due course / in its time), сам не свой (not himself).
+! English "his" can't distinguish; Russian must: Он позвонил своему брату / его брату.
+x Анна читает её книгу (her own). => Анна читает свою книгу. | own possession by the subject: свой
+x Мой брат и свой друг… => Мой брат и его друг… | свой can't refer to a non-subject
+= Каждый думает о своём. | Everyone has their own concerns.
+> prityazhatelnye, sebya
+
+@ sebya | B1 | Себя | Reflexive pronoun себя | себя себе собой reflexive self myself
+себя (no nominative): Gen/Acc себя, Dat/Prep себе, Instr собой. It refers to the subject for all persons: Я купил себе книгу. Ты думаешь только о себе. Он доволен собой.
+- Fixed phrases: взять с собой (take along), сам по себе (by itself), у себя (at one's place), к себе, выйти из себя (lose one's temper), так себе (so-so), иметь при себе.
+- -ся verbs often replace себя: мыться = мыть себя.
+= Возьми зонтик с собой. | Take an umbrella with you.
+= Как вы себя чувствуете? | How are you feeling?
+> svoj, sya-glagoly
+
+@ sam-samyj | B1 | Сам и самый | сам (oneself, by oneself) vs самый (the very, the most) | сам сама сами самый the very myself by himself superlative
+- сам (сама, само, сами; stressed ending except Nom/Acc) = oneself (emphatic), by oneself: Я сам это сделал. Директор сам пришёл. Дверь открылась сама.
+- самый (adjective declension, stem stress) = the very (в самом центре, с самого начала, тот самый) and forms superlatives (самый красивый).
+~ сам before/after a noun: сам директор (the director himself); самый директор is wrong.
+= Он всё делает сам. | He does everything himself.
+= Мы жили в самом центре города. | We lived right in the centre of town.
+> sebya, prevoshodnaya
+
+@ ukazatelnye | A1 | Указательные местоимения | Demonstratives: этот, тот, это, такой | demonstrative этот тот это такой таков this that
+- этот (this), тот (that, contrastive or anaphoric), такой (such), таков (short form, formal), столько (so many).
+- это (invariable) = "this is / these are": Это мой брат. Это мои книги. — vs этот as adjective: этот брат.
+- тот … , который / тот, кто: Тот, кто рано встаёт… То, что ты сказал…
+- тот же (the same), не тот (the wrong one): Ты взял не ту книгу.
+x Это книга интересная. (meaning this book) => Эта книга интересная. | adjective use: этот/эта
+= Это не та улица. Нам нужна другая. | This is the wrong street. We need another one.
+> korrelyaty
+
+@ voprositelnye | A1 | Вопросительные местоимения | Interrogative pronouns | кто что какой который чей сколько где куда откуда когда почему зачем как
+кто (who), что (what), какой (what kind / which), который (which — of an ordered set: Который час?), чей (whose: чей, чья, чьё, чьи), сколько (how many + Gen), где (where), куда (where to), откуда (where from), когда, почему (why — cause), зачем (what for — purpose), как.
+- кто is grammatically masculine singular (Кто пришёл?), что neuter (Что случилось?).
+~ почему (cause) vs зачем (purpose): Почему ты плачешь? / Зачем ты это купил?
+~ где (location) vs куда (direction): Где ты живёшь? / Куда ты идёшь?
+x Где ты идёшь? => Куда ты идёшь? | motion: куда
+= Чья это сумка? – Моя. | Whose bag is this? – Mine.
+> neopredelennye, voprositelnye-slova
+
+@ neopredelennye | B1! | -то, -нибудь, кое- | Indefinite pronouns: кто-то, кто-нибудь, кое-кто | indefinite кто-то кто-нибудь кое-кто что-то что-нибудь какой-то где-то когда-нибудь -либо
+- -то: a specific thing/person that exists but the speaker doesn't know or name: Кто-то звонил (someone — I don't know who). Он что-то сказал.
+- -нибудь: any (unspecified, not yet existing): in questions, commands, future, conditions, habitual: Кто-нибудь звонил? Купи что-нибудь. Если что-нибудь случится…
+- -либо: like -нибудь, formal.
+- кое-: something specific the speaker knows but doesn't say: Я тебе кое-что принёс. Кое-кто опоздал (hint).
+- Negative contexts: никто/ничто (see negation).
+~ Past statements normally take -то (Кто-то пришёл); questions about the past take -нибудь (Кто-нибудь пришёл?). In the future: -то = specific (Ко мне кто-то придёт — someone, a particular person), -нибудь = anyone.
+x Кто-нибудь звонил тебе вчера. (statement) => Кто-то звонил тебе вчера. | known event: -то
+x Ты что-то хочешь? (general offer) => Ты что-нибудь хочешь? | offer/question: -нибудь
+= Мне кто-то сказал, что он уехал. | Someone told me he'd left.
+= Позвони мне, если что-нибудь узнаешь. | Call me if you find anything out.
+> otricatelnye-mest, voprositelnye
+
+@ otricatelnye-mest | B1! | Никто/ничто и некого/нечего | Negative pronouns: никто vs некого | никто ничто нигде никогда некого нечего негде некогда negative pronouns
+- ни-pronouns (unstressed ни) + НЕ + verb: no one, nothing, never… (double negation is required!): Никто не пришёл. Я ничего не знаю. Он никогда не опаздывает. Я нигде не был.
+- не-pronouns (stressed НЕ, no negation on the verb) + infinitive, with a dative subject: there is no one / nothing to …: Мне некого спросить (there's no one I can ask). Нечего делать. Негде сесть. Некогда отдыхать. Некуда идти.
+- With prepositions they split: ни с кем, ни о чём, не у кого, не о чем.
+- нечто (something, formal) and некто (a certain person, archaic/formal) are positive!
+! Russian REQUIRES double negation: "I know nothing" = Я ничего не знаю (*Я знаю ничего is wrong).
+x Я знаю ничего. => Я ничего не знаю. | ни- needs не on the verb
+x Мне нечего не делать. => Мне нечего делать. | не-pronouns take no extra не
+x Я не говорил с никем. => Я ни с кем не говорил. | the preposition goes between ни and the pronoun
+= Здесь никого нет. – Да, и спросить некого. | There's nobody here. – Yes, and there's nobody to ask.
+> otricanie-dvojnoe, ne-ni
+
+@ opredelitelnye | B1 | Весь, каждый, любой, всякий | Quantifying pronouns: all, every, any | весь вся всё все каждый любой всякий другой иной all every any
+- весь (вся, всё, все) = all, whole: весь день, все люди, всё (everything), все (everybody).
+- каждый = each, every (individually): каждый день.
+- любой = any (whichever you like): возьми любую книгу.
+- всякий = any, every kind of (often pejorative or idiomatic: всякие глупости, на всякий случай = just in case).
+- другой (other, different), иной (other, formal), сам, самый.
+~ любой vs всякий: Любой студент это знает = any student (whichever); Всякий студент = every student (rather literary).
+= Мы работали весь день, и все очень устали. | We worked all day and everyone was very tired.
+> sam-samyj
+
+@ kotoryj | B1 | Относительные местоимения: который, кто, что, чей | Relative pronouns | который кто что чей какой где куда relative pronoun
+- который (= who/which) agrees with its noun in gender and number, but takes the case of its role in the clause: Девушка, которая пришла / которую я видел / с которой я говорил / книгу которой я читал (whose — Gen after the noun).
+- кто after тот, все, каждый, никто: Те, кто пришёл… Все, кто знает…
+- что after то, всё, ничего and for whole clauses: Всё, что ты сказал… Он опоздал, что меня удивило.
+- где, куда, откуда, когда for places and times: город, где я родился; день, когда…
+- чей (formal): человек, чья машина… — usually который in Gen.
+- какой (such … as): Такой дом, какой я хотел.
+! Russian never drops the relative word and never strands the preposition: the girl I spoke to = девушка, с которой я говорил.
+x Человек, который я видел. => Человек, которого я видел. | relative pronoun: case of its role
+x Мальчик, которого книгу я взял => Мальчик, книгу которого я взял | "whose": noun + которого
+= Это город, в котором я вырос. | This is the town where I grew up.
+> otnositelnye-predlozheniya, korrelyaty
+
+# Adjectives (Прилагательные) | Declension, long and short forms, comparison, possessive adjectives, adjectival nouns
+
+@ prilag-sklonenie | A2 | Склонение прилагательных | Adjective declension | adjective endings declension -ый -ий -ой -ая -ое -ые hard soft
+Adjectives agree with their noun in gender, number and case (and animacy in the accusative).
+- Hard stem: новый, новая, новое, новые; Gen нового/новой; Dat новому/новой; Instr новым/новой (новою); Prep новом/новой; plural новых, новым, новыми.
+- Soft stem (-ний): синий, синяя, синее, синие; синего…
+- Stressed -ой: молодой, большой (Gen молодого).
+- Spelling: after г к х ж ч ш щ → и (русский, хороший), after ж ч ш щ ц unstressed о → е (хорошее, хорошего).
+- -ого/-его is pronounced [-ova/-iva].
+x красивый девушка => красивая девушка | agreement in gender
+x в новом квартире => в новой квартире | feminine prepositional: -ой
+= Я живу в большом старом доме на тихой улице. | I live in a big old house on a quiet street.
+> kratkie, orfografiya-pravila
+
+@ kratkie | B1! | Краткие прилагательные | Short-form adjectives | short adjectives краткая форма прав рад готов должен болен занят свободен
+Qualitative adjectives have short forms (masc. zero, fem. -а, neut. -о, pl. -ы/-и): красив, красива, красиво, красивы. They are only predicative (after the subject, with zero copula or быть).
+- Some exist (almost) only in the short form: рад, должен, готов (also full), согласен, намерен, горазд, жаль.
+- Meaning differences long vs short:
+  - Temporary state vs permanent quality: Он болен (ill now) / Он больной (sickly; a patient). Она занята (busy now) / занятой человек (a busy person).
+  - Relative "too much" with short forms: Пальто мне велико (too big for me) / большое пальто (a big coat). Also мал, узок, широк, короток, длинен.
+  - Short forms are more categorical, bookish; full forms more descriptive, spoken: Задача трудна (formal) / Задача трудная.
+  - With complements only short: Он способен на всё. Она похожа на мать. Я благодарен вам. Он готов к экзамену.
+- Neuter short forms = adverbs / state words: хорошо, плохо, холодно, интересно.
+~ "Он прав" (right, correct) has no full equivalent in that meaning (правый = right-hand, also politically right).
+x Я рада тебя видеть. — correct for a woman; x Я рад (said by a woman) => Я рада. | short forms agree with the speaker's gender
+x Он был очень больной вчера. (temporarily ill) => Он был очень болен вчера. | temporary state: short form
+= Эти туфли мне малы. | These shoes are too small for me.
+= Ты должен прийти вовремя. | You must come on time.
+> prilag-sklonenie, beglye-glasnye, dolzhen
+
+@ sravnitelnaya | B1 | Сравнительная степень | Comparative degree | comparative -ее -е больше лучше чем более менее
+- Synthetic: -ее (-ей colloquial): быстрее, интереснее, теплее; -е with consonant change: дорогой → дороже, громкий → громче, тихий → тише, простой → проще, молодой → моложе/младше, высокий → выше, широкий → шире, далёкий → дальше, короткий → короче, богатый → богаче, лёгкий → легче.
+- Irregular: хороший → лучше, плохой → хуже, большой → больше, маленький → меньше, старый → старше (people) / старее (things), ранний → раньше, поздний → позже.
+- Analytic: более / менее + adjective (formal, attributive): более интересная книга. *более интереснее is wrong (double comparison).
+- Than: чем + Nom (more neutral) or Gen without чем (only with synthetic forms, when the compared word would be in Nom/Acc): Он старше брата / старше, чем брат.
+- Degree: намного/гораздо/значительно (much) лучше; чуть/немного (a bit); всё лучше и лучше (better and better); как можно скорее (as soon as possible).
+- по- prefix (colloquial "a bit more"): побольше, подешевле, поскорее.
+- The synthetic comparative is invariable and predicative; as an attribute use более: более тёплый климат (or климат теплее).
+x более лучше => лучше | no double comparative
+x Он выше, чем меня. => Он выше меня. / Он выше, чем я. | genitive without чем, nominative with чем
+= Москва больше Петербурга, но Петербург красивее. | Moscow is bigger than St Petersburg, but St Petersburg is more beautiful.
+= Говорите, пожалуйста, помедленнее. | Please speak a bit more slowly.
+> prevoshodnaya, sravnitelnye-pred
+
+@ prevoshodnaya | B1 | Превосходная степень | Superlative degree | superlative самый -ейший -айший наи- всех лучший
+- самый + full adjective (neutral): самый большой город.
+- Synthetic -ейший/-айший (bookish or elative "most, very"): интереснейший, важнейший, величайший, глубочайший; наи- intensifies: наилучший, наиболее (formal, analytic).
+- Comparative + всех (people) / всего (things): Он бегает быстрее всех. Больше всего я люблю музыку.
+- лучший, худший, высший, низший, старший, младший serve as superlatives or special adjectives: лучший друг, старший брат.
+- Elative without comparison: очень, крайне, чрезвычайно, весьма (formal), страшно, жутко (colloquial).
+~ Важнейший вопрос (one of the most important / a very important question) — synthetic superlatives often mean "extremely" rather than strictly "the most".
+= Это самый интересный фильм, который я видел. | It's the most interesting film I've seen.
+= Больше всего мне нравится осень. | I like autumn best of all.
+> sravnitelnaya, sam-samyj
+
+@ prityazh-prilag | B2 | Притяжательные прилагательные | Possessive adjectives (мамин, лисий) | possessive adjectives мамин папин сестрин лисий волчий -ин -ов -ий
+- -ин/-ов from names and kin terms in speech: мамин (Mum's), папин, бабушкин, Сашин, Петин: мамина сумка, Сашины друзья. Colloquial; in writing the genitive (сумка мамы).
+- -ий/-ья/-ье from animals (also non-possessive meaning): лисий хвост (fox tail), волчий аппетит, рыбий жир, птичий, медвежий.
+- Many place names and fixed phrases preserve -ов: Петров день, Ахиллесова пята, Пушкинская площадь (with -ск-).
+= Это мамина чашка, не трогай! | That's Mum's cup, don't touch it!
+> roditelnyj
+
+@ subst-prilag | B1 | Субстантивированные прилагательные | Adjectives used as nouns | substantivised adjectives столовая учёный рабочий мороженое ванная прошлое
+Many adjectives have become nouns but keep adjective endings: столовая (canteen), ванная (bathroom), гостиная, учёный (scientist), рабочий (worker), взрослый, больной (patient), знакомый (acquaintance), русский (a Russian), мороженое (ice cream), будущее/прошлое (future/past), жаркое (stew), запятая (comma), насекомое.
+x Я хочу мороженую. => Я хочу мороженое. | neuter adjectival noun
+= Мы обедали в столовой с моими знакомыми. | We had lunch in the canteen with some acquaintances.
+> prilag-sklonenie
+
+@ otnositelnye-kachestv | B2 | Качественные и относительные прилагательные | Qualitative vs relational adjectives | qualitative relational относительные качественные деревянный русский short forms comparison
+- Qualitative (качественные): describe a property that can vary: большой, красивый, умный. They have short forms, comparison, adverbs in -о, can take очень.
+- Relational (относительные): show a relation to something (material, place, time): деревянный, вчерашний, московский, химический. No short forms or comparison (*очень деревянный).
+- Possessive (притяжательные): мамин, лисий.
+- Relational adjectives can shift to qualitative in figurative use: золотые руки (skilful hands), железные нервы, детский поступок (childish act).
+~ English often uses noun + noun where Russian needs a relational adjective: city centre = центр города or городской центр; history teacher = учитель истории; school bag = школьный рюкзак.
+= Это деревянный дом. / Он человек с железными нервами. | It's a wooden house. / He has nerves of steel.
+> prilag-sklonenie, kratkie, slovoobrazovanie
+
+# Numerals (Числительные) | Cardinals and their government (1 / 2–4 / 5+), collective numerals, ordinals, dates and time
+
+@ chislitelnye | A1 | Количественные числительные | Cardinal numbers | numbers один два три четыре пять десять двадцать сто тысяча миллион
+один (одна, одно, одни), два (две f.), три, четыре, пять … десять, одиннадцать … двадцать, тридцать, сорок, пятьдесят, шестьдесят, семьдесят, восемьдесят, девяносто, сто, двести, триста, четыреста, пятьсот … девятьсот, тысяча (fem. noun), миллион, миллиард (nouns).
+- Compound numbers are written as separate words: двадцать один, сто сорок пять, две тысячи двадцать шесть.
+- All numbers decline (see "Declension of numerals").
+= В классе двадцать один ученик. | There are twenty-one pupils in the class.
+> chislitelnye-soglasovanie, sklonenie-chislitelnyh
+
+@ chislitelnye-soglasovanie | A2! | Числительное + существительное | Number + noun: 1 / 2–4 / 5+ | numbers government один два три пять genitive singular plural два стола пять столов
+In the nominative (and inanimate accusative) the noun after a number takes:
+- 1 (and compounds ending in 1, except 11): nominative singular, agreeing: один стол, одна книга, двадцать одно окно.
+- 2, 3, 4 (and compounds ending in them, except 12–14): GENITIVE SINGULAR: два стола, три книги, двадцать четыре часа. Adjectives in this context: genitive plural for masc./neut. (два новых стола), nominative or genitive plural for feminine (две новые/новых книги — nominative preferred).
+- 5–20, 25–30, 100… and много, мало, несколько, сколько: GENITIVE PLURAL: пять столов, двенадцать книг, сто лет.
+- In other cases the noun and number agree in case: с двумя друзьями, о пяти книгах, к трём часам.
+- Units: 1 год, 2 года, 5 лет; 1 рубль, 2 рубля, 5 рублей; 1 час, 2 часа, 5 часов; человек after numbers (пять человек, not *людей).
+x два книги => две книги | feminine: две
+x пять стола => пять столов | 5+: genitive plural
+x двадцать один столов => двадцать один стол | compounds ending in один: nominative singular
+= Мне двадцать два года, а брату двадцать пять лет. | I'm 22 and my brother is 25.
+> sklonenie-chislitelnyh, soglasovanie-chisl, rod-mn-pl
+
+@ sklonenie-chislitelnyh | B2 | Склонение числительных | Declension of numerals | declension numerals двух трёх пяти сорока ста двухсот тысячи
+- один like этот; два/три/четыре: двух/трёх/четырёх (Gen, Prep, animate Acc), двум, двумя, трём, тремя.
+- 5–20, 30: like 3rd-declension nouns: пяти, пятью (Instr), двадцатью.
+- 50–80, 500–900: both parts decline: пятидесяти, пятьюдесятью, пятисот, пятистам, пятьюстами.
+- сорок, девяносто, сто: only two forms: сорока, девяноста, ста (all oblique cases).
+- 200–400: двухсот, двумстам, двумястами.
+- тысяча as a noun (тысячи, тысячей/тысячью), миллион as a noun.
+- In compound numbers every word declines: с двумя тысячами пятьюстами сорока тремя рублями (formal; in speech people avoid it or simplify).
+% Natives often simplify complex number declension in speech ("с двести рублей") — non-standard; in formal speech and writing full declension is expected.
+x около пять минут => около пяти минут | number in the genitive after около
+= Магазин работает до девяти часов. | The shop is open until nine.
+= Мы приехали с тремя чемоданами. | We arrived with three suitcases.
+> chislitelnye-soglasovanie
+
+@ sobiratelnye | B2 | Собирательные числительные | Collective numerals (двое, трое) and оба | collective numerals двое трое четверо пятеро оба обе
+двое, трое, четверо, пятеро, шестеро, семеро (rarely higher) + Gen pl count people and pairs:
+- with masculine/common-gender persons: двое друзей, трое детей, нас было пятеро.
+- with pluralia tantum: двое суток, трое ножниц (also двое часов).
+- with personal pronouns: нас двое, их трое.
+- with дети: двое детей (два ребёнка is also correct; двое детей is more usual).
+- Not with female persons (*двое девушек → две девушки) or animals (normally).
+- оба (m., n.) / обе (f.) = both: оба брата, обе сестры; Gen обоих/обеих.
+= У них двое детей. | They have two children.
+= Обе сестры живут в Москве. | Both sisters live in Moscow.
+> chislitelnye-soglasovanie
+
+@ poryadkovye | A2 | Порядковые числительные | Ordinal numbers | ordinal первый второй третий двадцать первый dates years
+первый, второй, третий (третья, третье — special stem), четвёртый, пятый … десятый, двадцатый, сотый, тысячный. They decline like adjectives; in compound ordinals only the last word is ordinal: двадцать первый, две тысячи двадцать шестой год.
+- Dates: Сегодня первое мая (neuter, число understood). The date when something happens is in the genitive: Я родился первого мая тысяча девятьсот девяностого года.
+- Years: в 2026 году (в две тысячи двадцать шестом году).
+- Floors, rooms, pages: на третьем этаже, в пятой комнате.
+x в двух тысячах двадцать шестом году => в две тысячи двадцать шестом году | only the last part is ordinal and declined
+= Какое сегодня число? – Сегодня десятое декабря. | What's the date today? – It's 10 December.
+> data-vremya
+
+@ data-vremya | A2 | Время и даты | Telling the time and dates | time dates который час сколько времени в час половина без пятнадцати
+- Который час? / Сколько времени? — Час. Два часа. Пять часов. Половина третьего (2:30, "half of the third"). Четверть пятого (4:15). Без четверти пять (4:45). Без пяти шесть (5:55). Десять минут седьмого (6:10).
+- At what time: в час, в пять часов, в половине третьего (or в полтретьего), без пяти шесть (no в).
+- Parts of day after the hour: в восемь утра, в три часа дня, в семь вечера, в два часа ночи.
+- Days: в понедельник; months: в мае; years: в 2026 году; centuries: в двадцатом веке; weeks: на этой неделе.
+! "Half past two" = половина ТРЕТЬЕГО (halfway into the third hour).
+x в половину третьего => в половине третьего | в + prepositional with половина
+= Поезд отправляется без пятнадцати восемь. | The train leaves at a quarter to eight.
+x в без пятнадцати восемь => без пятнадцати восемь | no в before без
+> poryadkovye, vremya-predlogi
+
+@ polutora | B2 | Полтора, пол-, четверть, дроби | Fractions, полтора, пол- | fractions полтора полторы пол половина треть четверть две третьих decimals
+- полтора (m./n.) / полторы (f.) = 1½ + Gen sg: полтора часа, полторы недели.
+- пол- (half) prefixed to a noun in Gen: полчаса, полгода, пол-Москвы (hyphen before a capital or vowel), пол-литра.
+- Fractions: одна вторая (½), две третьих (⅔), три четвёртых; половина, треть, четверть as nouns.
+- Decimals: две целых пять десятых (2.5), in speech often "два и пять" or "два с половиной"; with a noun the noun is in Gen sg: 2,5 килограмма.
+= Я ждал полтора часа. | I waited an hour and a half.
+= Две трети студентов сдали экзамен. | Two thirds of the students passed the exam.
+> chislitelnye-soglasovanie

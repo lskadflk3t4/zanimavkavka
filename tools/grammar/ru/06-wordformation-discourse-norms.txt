@@ -1,0 +1,264 @@
+// ===================== Русский 16–21: word formation, discourse, register, spoken Russian, spelling and punctuation, norms and variation =====================
+# Word formation (Словообразование) | Roots, prefixes, suffixes, verb prefixes, compounds, abbreviations
+
+@ slovoobrazovanie | B2 | Словообразование: основы | Word formation: roots and affixes | word formation корень приставка суффикс root prefix suffix слово family
+Russian words are built from a root with prefixes and suffixes; recognising them unlocks vocabulary: писать → писатель, письмо, переписка, записка, описание, подпись, письменный.
+- Noun suffixes: -тель, -ник, -щик/-чик (agent: учитель, работник, переводчик), -ость/-есть (quality: радость), -ство (state: детство, государство), -ние/-тие (action: чтение, развитие), -ка (female, small: студентка), -ица, -ица/-ник (place), -изм, -ист.
+- Adjective suffixes: -н- (книжный), -ск- (русский), -ов-/-ев- (березовый), -лив- (счастливый), -чив- (доверчивый), -ист- (каменистый), -ат- (бородатый).
+- Root alternations: друг/дружба/друзья, рука/ручка, бег/бежать, нести/ноша.
+- Church Slavonic vs East Slavic doublets (often with style or meaning differences): город / -град, голова / глава (head / chapter), ворота / врата, молоко / Млечный путь, страна / сторона.
+~ Church Slavonicisms (-ащ-/-ущ- participles, glava, vrata, prefixes пре-, пред-, воз-) carry an elevated, abstract or official tone.
+= Учитель объяснил правило, ученики записали объяснение в тетради. | The teacher explained the rule and the pupils wrote the explanation in their exercise books.
+> pristavki-glagol, umenshitelnye, slozhnye-slova
+
+@ pristavki-glagol | B2! | Глагольные приставки и их значения | Verb prefixes and their meanings | verb prefixes в- вы- при- у- за- по- про- пере- от- до- раз- с- на- о- под- над-
+Prefixes make verbs perfective AND add spatial or abstract meaning:
+- в-/вы- (in/out): входить, выходить; вписать, выписать.
+- при-/у- (arrival/departure; addition/removal): прийти, уйти; прибавить, убавить.
+- за- (beginning; behind; drop in): заплакать, зайти, записать (write down).
+- пере- (across; again; over-): перейти, переписать (rewrite), переесть (overeat).
+- про- (through, past; miss; for a time): пройти, проехать остановку, проспать.
+- от- (away; reply; finish): отойти, ответить, отработать.
+- до- (up to, completion): дойти, дописать.
+- раз-/рас- (apart, dis-): разбить, разрезать; раз-…-ся (reverse): раздеться.
+- с-/со- (down; together; there and back): сойти, собрать, сходить.
+- на- (on; a quantity; perfective): написать, наесться, накупить.
+- о-/об- (around; all over): обойти, осмотреть.
+- под- (under; up to; secretly): подойти, подписать, подслушать.
+- над- (over, add on top): надписать, надстроить.
+- вз-/вс-/воз- (up): взлететь, вспомнить, возразить.
+- пред-/пре- (fore-; ultra-): предвидеть, предсказать; превзойти.
+~ The same prefix often has several meanings; the abstract ones (forgetting, achieving) are lexicalised and must be learned: забыть, понять, узнать, добиться, привыкнуть, отказаться.
+= Он подошёл к двери, открыл её и вошёл. | He went up to the door, opened it and went in.
+= Я переписал сочинение и проверил ошибки. | I rewrote the essay and checked the mistakes.
+> vid-obrazovanie, sposoby-dejstviya, dvizhenie-pristavki
+
+@ slozhnye-slova | C1 | Сложные слова и аббревиатуры | Compounds and abbreviations | compound words сложные слова аббревиатуры вуз МГУ самолёт пароход
+- Compounds with linking vowel -о-/-е-: самолёт, пароход, землетрясение, водопровод, русско-английский (hyphen for coordinated parts).
+- Stump compounds (сложносокращённые): колхоз, спецназ, госдума, завуч, универмаг.
+- Letter abbreviations: МГУ (эм-гэ-у), ВУЗ/вуз, СССР, ООН, МВД; sound abbreviations: вуз, МИД, ГУМ. Gender by the head word (МГУ m.) or by form when lexicalised (вуз m.).
+= Мой брат учится в МГУ на мехмате. | My brother studies maths and mechanics at Moscow State University.
+> slovoobrazovanie, nesklonyaemye
+
+@ idiomy | C1 | Фразеологизмы и устойчивые конструкции | Idioms and fixed expressions | idioms фразеологизмы устойчивые выражения проверка proverb
+Native-level Russian is rich in fixed expressions, often grammatically frozen: бить баклуши (idle), вешать лапшу на уши (pull someone's leg), спустя рукава, ни рыба ни мясо, как с гуся вода, нет худа без добра, на всякий случай, в конце концов, как ни в чём не бывало, ни свет ни заря, точь-в-точь, во что бы то ни стало, сломя голову, так себе, ничего себе (wow), была не была.
+~ Frozen forms preserve old grammar: dual (по двое), old case forms (ни свет ни заря), short adjectives (средь бела дня), vocatives (Боже мой).
+= Он ушёл как ни в чём не бывало. | He left as if nothing had happened.
+= Вешать лапшу на уши мне не надо! | Don't feed me that nonsense!
+> dvizhenie-perenosnoe, istoriya
+
+# Discourse, pragmatics and register | Cohesion, politeness, speech etiquette, styles of Russian
+
+@ svyaznost | C1 | Связность текста | Cohesion and text connectors | cohesion connectors во-первых во-вторых однако следовательно итак таким образом кроме того
+- Ordering: во-первых, во-вторых, в-третьих, наконец, прежде всего, сначала, затем.
+- Addition: кроме того, к тому же, также, более того.
+- Contrast: однако, тем не менее, впрочем, с другой стороны, напротив.
+- Consequence: следовательно, поэтому, таким образом, итак, значит.
+- Example/explanation: например, в частности, то есть, иными словами, а именно.
+- Summary: итак, в итоге, в общем, короче (colloquial), одним словом.
+- Reference: данный (this, formal), указанный, вышеупомянутый, последний (the latter), первый.
+- Вводные слова (parenthetical words) are set off by commas: Во-первых, … Однако, … (but однако as a conjunction between clauses: no comma after).
+= Во-первых, это дорого; во-вторых, у нас нет времени. Итак, мы отказываемся. | Firstly, it's expensive; secondly, we have no time. So we decline.
+> vvodnye, poryadok-slov
+
+@ vvodnye | B2 | Вводные слова и конструкции | Parenthetical words (modal comments) | parenthetical вводные слова наверное конечно кажется по-моему к сожалению commas
+Words showing the speaker's attitude, certainty or source, grammatically outside the sentence and enclosed in commas: конечно, наверное, кажется, видимо, может быть, возможно, по-моему, к сожалению, к счастью, во-первых, кстати, значит, говорят, по словам…, как известно, разумеется, вероятно, безусловно.
+- Not parenthetical (no commas): вдруг, даже, именно, только, почти, вряд ли, неужели, будто, якобы, всё-таки (usually), однако at the start of a clause meaning "but".
+~ The same word can be parenthetical or part of the main clause: Он, кажется, прав (parenthetical, in commas) vs Мне кажется, что он прав (main clause + что-clause).
+x Он конечно прав. => Он, конечно, прав. | parenthetical words in commas
+= К сожалению, он, кажется, уже уехал. | Unfortunately, he seems to have left already.
+> svyaznost, zapyataya
+
+@ vezhlivost | B1 | Речевой этикет и вежливость | Politeness and speech etiquette | politeness etiquette Вы имя отчество пожалуйста не могли бы извините будьте добры
+- Address: Вы + имя-отчество (Ольга Ивановна) for respect; ты + short name for friends; no Mr/Mrs titles in everyday use (господин/госпожа are formal, официальные).
+- Requests: Пожалуйста, … / Будьте добры, … / Будьте любезны, … / Не могли бы вы…? / Вы не подскажете…? (Could you tell me?) / Можно…? / Дайте, пожалуйста… (imperatives with пожалуйста are polite enough in Russian).
+- Negative questions are polite: Вы не скажете, который час? У вас не найдётся ручки?
+- Apologies: Извините / Простите (за + Acc); answers: Ничего / Ничего страшного.
+- Thanks: Спасибо (большое) — Пожалуйста / Не за что.
+- Diminutives soften: минуточку, чайку.
+~ Russians smile less at strangers and say "please" less in shops than English speakers; directness in requests (Дайте хлеб, пожалуйста) is not rude. Excessive "please" or "could you possibly" may sound ironic.
+= Вы не подскажете, как пройти к метро? | Could you tell me how to get to the metro?
+> ty-vy, povelitelnoe, umenshitelnye
+
+@ stili | C1 | Функциональные стили | Registers and functional styles | styles registers научный официально-деловой публицистический разговорный художественный канцелярит
+Russian traditionally distinguishes five styles, each with typical grammar:
+- Научный (academic): impersonal and passive constructions, participles and gerunds, nominalisations, genitive chains, "мы" of authorship, connectors (следовательно, таким образом).
+- Официально-деловой (official): set formulas (в соответствии с, в целях, в связи с), passive (-ся), infinitive imperatives (Предоставить отчёт), nominal phrases, no emotion.
+- Публицистический (journalistic): rhetorical questions, emotional vocabulary, parcellation, mixing high and low style.
+- Художественный (literary): any means for artistic effect, including dialect and archaism.
+- Разговорный (colloquial): ellipsis, particles, diminutives, word-order freedom, incomplete sentences.
+- Канцелярит (bureaucratese, Chukovsky's term): overuse of official style in ordinary speech: "осуществлять приём пищи" instead of "есть" — a stylistic vice.
+= В целях обеспечения безопасности просим соблюдать порядок. | For safety reasons please observe the rules. (official)
+> rech-razg, passiv, prichastiya
+
+@ prezumpciya | C2 | Пресуппозиция и импликатура | Presupposition and implicature | presupposition implicature ещё уже тоже опять даже indirect meaning
+Particles and aspect carry hidden meanings:
+- опять / снова (it happened before), тоже (someone else did it too), ещё (continuation; more than expected), уже (earlier than expected), даже (unexpected), только (less than expected).
+- Aspect: Ты закрыл дверь? (presupposes you were supposed to) vs Ты закрывал дверь? (did it happen at all).
+- Implicature: Ну, он неплохой человек… (= but there's a problem); Можно и так (= I don't really agree).
+= Он опять опоздал. | He's late again. (presupposes earlier lateness)
+> fokusnye, vid-obshchefakticheskoe
+
+# Spoken Russian (Разговорная речь) | Reductions, ellipsis, particles and fillers, colloquial syntax
+
+@ rech-razg | B2 | Разговорная речь: формы | Colloquial forms and reductions | colloquial reductions щас чё тыща грит здрасьте вообще colloquial
+Spoken Russian reduces words heavily: сейчас → щас, что → чё/што, тысяча → тыща, говорит → грит, здравствуйте → здрасьте, пожалуйста → пожалста, человек → чел (slang), Александр Александрович → Сан Саныч, вообще → ваще (slang).
+- New vocative: Мам! Саш!
+- Truncated forms: хорош! (enough!), ладно, давай (bye / OK), пока.
+% Natural in fast speech; written forms (щас, чё) belong to chats and literary dialogue.
+= Щас приду, подожди! | I'll be there in a sec, wait!
+> zvatelnyj, razg-sintaksis
+
+@ razg-sintaksis | C1 | Синтаксис разговорной речи | Colloquial syntax | colloquial syntax ellipsis parcellation nominative theme topic fillers incomplete sentences
+- Ellipsis: Я в магазин (going to the shop). Мне чай (I'll have tea). Ты куда? Он — за хлебом.
+- Nominative theme (именительный темы): Москва — я там жил десять лет. Брат мой — он врач.
+- Parcellation: Он пришёл. Поздно. Усталый.
+- Fillers and markers: это, это самое, типа, как бы, короче, вот, ну, значит, в общем, слушай, понимаешь.
+- Repetition for intensity: долго-долго, белый-белый, шёл-шёл.
+- Verb doubling: Ждал-ждал, не дождался.
+- Interjectional predicates: А он — бух на кровать! Она — прыг!
+- Relative что (spoken): Тот дом, что на углу.
+% Elements like "типа", "как бы", "короче" are characteristic of youth speech and are criticised in public speech.
+= Ну, короче, мы туда, а там закрыто. | So, anyway, we go there and it's closed.
+> rech-razg, chasticy-obzor, poryadok-slov
+
+# Spelling and punctuation (Орфография и пунктуация) | Spelling rules after sibilants, н/нн, не with different parts of speech, commas, dashes, colons
+
+@ orfografiya-pravila | A2 | Правила правописания после шипящих | Spelling rules (жи-ши, ча-ща, after ц, о/ё) | spelling rules жи ши ча ща чу щу ы и после шипящих ц о ё
+- After г, к, х, ж, ч, ш, щ write и, not ы: книги, ножи, хорошие.
+- After ж, ч, ш, щ, ц write а, у, not я, ю: часы, щука, кричат, лицу.
+- After ж, ч, ш, щ, ц unstressed о → е: хорошее (not *хорошое), с Сашей, месяцем; stressed: о in endings (большой, ножом, отцом), ё/о in roots (жёлтый, шёлк, but шоколад, шорты, крыжовник).
+- After ц: ы in endings and suffixes (отцы, сестрицын), и in roots (цирк, станция) except цыган, цыплёнок, на цыпочках, цыц.
+- Final -ь after sibilants: feminine nouns (ночь, мышь), 2nd person verbs (знаешь), imperatives (режь), infinitives (беречь); NOT in masculine nouns (нож, врач) or short adjectives (хорош).
+x книгы => книги | after к: и
+x хорошое => хорошее | unstressed after ш: е
+x врачь => врач | masculine nouns after sibilants: no ь (feminine: ночь)
+= На столе лежали хорошие книги и свежие газеты. | There were some good books and fresh newspapers on the table.
+> fleksiya, prilag-sklonenie
+
+@ n-nn | B2 | Н и НН | One or two н (in adjectives and participles) | н нн spelling participles adjectives -ан- -ян- -ин- -енн- -онн-
+- Two н: adjectives in -енн-, -онн- (клюквенный, революционный), from noun stems in -н (длинный, туманный), full passive participles with prefix or dependent words or from perfective verbs (прочитанная книга, сделанный вчера, жаренная на масле рыба).
+- One н: adjectives in -ан-, -ян-, -ин- (кожаный, серебряный, гусиный) — except стеклянный, оловянный, деревянный; verbal adjectives from imperfective verbs without prefix or dependents (жареная картошка, варёный, крашеный, but раненый); ALL short participles (книга прочитана, работа сделана).
+x деревяный => деревянный | exception: two н
+x работа сделанна => работа сделана | short participle: one н
+= Это сделанная на заказ деревянная мебель. | This is made-to-order wooden furniture.
+> prichastiya, kratkie-prichastiya
+
+@ ne-slitno | B2 | Не с разными частями речи | Writing не together or apart | не слитно раздельно неправда не правда небольшой не большой, а маленький
+- Together: words that don't exist without не (ненавидеть, небрежный, невежда); nouns/adjectives/adverbs where не- forms an antonym replaceable by a synonym without не (неправда = ложь, небольшой = маленький, недалеко = близко); full participles without dependent words (нерешённая задача).
+- Apart: verbs and gerunds (не знаю, не зная — except ненавидеть, недоумевать, недоставать…), short participles (не решена), with contrast via а (не большой, а маленький), with words like далеко не, вовсе не, ничуть не (вовсе не интересный), full participles with dependents (не решённая вовремя задача), numerals and pronouns (не я, не пять).
+x Я неуспел. => Я не успел. | verbs: не apart
+x Это не правда. (= ложь) => Это неправда. | antonym without contrast: written together
+= Это не новая, а старая машина. – Да, машина довольно-таки небольшая. | It's not a new car but an old one. – Yes, it's quite a small car.
+> otricanie-ne, ne-ni
+
+@ zapyataya | B2 | Запятые | Comma rules | commas запятая subordinate clauses participial gerund parenthetical address homogeneous
+Russian commas are governed by grammar and are numerous:
+- Between clauses of a complex sentence: before что, чтобы, который, когда, если, потому что, хотя …: Я знаю, что ты прав.
+- Around participial phrases after the noun, around ALL gerund phrases, around parenthetical words, around direct address (Маша, иди сюда), around appositions.
+- Between homogeneous parts without a conjunction and before а, но, да (= но), однако, зато: Он умный, но ленивый.
+- Before как in comparisons (Белый, как снег) — but not in fixed phrases (белый как снег — both found) or when как = "as/in the role of" (Он работает как переводчик — без запятой).
+- Not before a single и between two homogeneous parts.
+! English learners leave out the comma before что and который: Russian requires it every time.
+x Я думаю что он прав. => Я думаю, что он прав. | always a comma before что
+x Мы гуляли, и разговаривали. => Мы гуляли и разговаривали. | no comma before a single и joining homogeneous predicates
+= Вернувшись домой, она увидела письмо, которое лежало на столе. | When she got home she saw a letter that was lying on the table.
+> prichastnyj-oborot, deeprichastiya, vvodnye, tire
+
+@ tire | B2 | Тире | The dash | dash тире subject predicate nouns omitted verb asyndeton
+- Between subject and predicate both nouns (or infinitives, numerals) in the nominative with zero copula: Москва — столица. Курить — здоровью вредить. Дважды два — четыре.
+- Not when the subject is a pronoun (Он врач), with не (Бедность не порок), or with comparison words (Он как ребёнок).
+- In incomplete sentences with an omitted verb: Я — в магазин, а ты — домой.
+- In asyndetic sentences (condition, consequence, contrast).
+- Before a summarising word after a list: Книги, тетради, ручки — всё лежало на полу.
+- For direct speech in dialogue: — Привет! — сказал он.
+= Его брат — известный учёный. | His brother is a famous scientist.
+= — Ты куда? — Домой. | "Where are you going?" "Home."
+> svyazka, bessoyuznye, dvoetochie
+
+@ dvoetochie | C1 | Двоеточие и кавычки | Colon and quotation marks | colon двоеточие quotation marks кавычки «» direct speech
+- Colon before a list after a summarising word, before explanation in asyndetic sentences, before direct speech after the author's words: Он сказал: «Я приду».
+- Quotation marks: «ёлочки» (primary), „лапки“ (inside quotes): «Он сказал: „Я приду“».
+- Direct speech: «Я приду», — сказал он. «Я приду, — сказал он, — но поздно». Он сказал: «Я приду».
+- Dialogue lines start with a dash.
+x "Я приду", сказал он. => «Я приду», — сказал он. | Russian quotes «» and a dash before the author's words
+= Он спросил: «Ты готов?» — «Готов!» — ответил я. | He asked, "Are you ready?" "Ready!" I replied.
+> tire, bessoyuznye
+
+@ zaglavnye | A2 | Прописные и строчные буквы | Capital letters | capitalisation capital letters months days nationalities Вы titles
+Lower case: days, months (понедельник, январь), nationalities and languages (русский, англичанин), adjectives from names (пушкинский), titles before names (президент Путин, профессор Иванов). Capital: Вы in polite address to one person (letters), first word of compound proper names (Московский государственный университет), holidays (Новый год, День Победы), organisations' first word.
+x Январь, Понедельник (inside a sentence) => январь, понедельник | months and days: lower case
+x Я говорю по-Русски. => Я говорю по-русски. | languages: lower case
+= В понедельник, первого января, мы празднуем Новый год. | On Monday 1 January we celebrate New Year.
+> ty-vy
+
+@ ortoepiya | C1 | Орфоэпия: произношение и грамматика | Pronunciation rules that affect grammar | orthoepy pronunciation акание иканье оглушение -ого ё unstressed vowels
+- Reduction: unstressed о → [a]/[ə] (молоко [məlʌko]); е/я → [i] after soft consonants (иканье).
+- Devoicing at word end and before voiceless consonants: хлеб [хлеп], друг [друк], лодка [лотка].
+- -ого/-его read [-ова/-ева]; -тся/-ться read [-ца]; что [што], конечно [-шн-] (traditional), скучно [-шн-].
+- ё is often written as е; this hides stress and meaning: все (all) / всё (everything), небо / нёбо (palate).
+- Stress norms with grammatical effect: звони́т, включи́т; то́рты (not *торты́); краси́вее (not *красиве́е).
+= Что он сегодня делает? [што] | What's he doing today?
+> udarenie, normy
+
+# Norms, variation, history and native-level nuances | The literary norm vs real usage, regional and social variation, historical relics, grammaticalisation, the hardest distinctions
+
+@ normy | N | Литературная норма и узус | The literary norm vs actual usage | norm usage literary standard просторечие colloquial ложить звонит одеть надеть
+Russian has a strongly codified literary norm (литературная норма) policed in schools and media, alongside colloquial speech (разговорная речь, acceptable informally) and просторечие (substandard). Classic markers of non-standard speech:
+- ложить (norm: класть / положить), ехай (поезжай), ихний (их), зво́нит (звони́т), одеть пальто (надеть: надеть что-то на себя; одеть кого-то), в виду того → ввиду того, оплатить за (оплатить что / заплатить за), по приезду (по приезде — traditional; по приезду now common), скучать по вас (по вам).
+- Gender: кофе (m), шампунь (m), туфля (f).
+- Agreement: большинство пришли (spoken) vs пришло (norm in formal).
+% Native-level command means knowing all three layers and using each where it fits; educated speakers often judge others by these markers.
+x Я ложу книгу на стол. => Я кладу книгу на стол. | norm: класть / положить
+x Одень куртку! => Надень куртку! | put on oneself: надеть
+x Оплати за квартиру. => Оплати квартиру. / Заплати за квартиру. | оплатить + Acc
+= Надень шапку и одень ребёнка теплее. | Put a hat on and dress the child more warmly.
+> kofe, ortoepiya, ne-ni
+
+@ variaciya | C2 | Территориальная и социальная вариативность | Regional and social variation | variation dialects regional Ukraine Belarus emigrant Russian southern фрикативное г оканье
+- Dialects: northern оканье (unreduced о), southern аканье and fricative г [ɣ], southern "у меня есть" vs northern possessives (у меня было уехано — northern perfect).
+- National varieties: Russian in Ukraine, Belarus, Kazakhstan, the Baltics; emigrant Russian (calques: взять автобус, звонить назад).
+- Social: youth slang, professional jargon (компа́с for sailors, добы́ча for miners), criminal argot influencing colloquial speech.
+- Political/ideological choices: в/на Украине, Беларусь/Белоруссия, Молдова/Молдавия, Кыргызстан/Киргизия, Таллин/Таллинн.
+% These choices are not purely grammatical; they signal identity and stance.
+= Он приехал из Беларуси / из Белоруссии. | He came from Belarus. (two current forms)
+> v-na, normy
+
+@ istoriya | C2 | Исторические реликты в грамматике | Historical relics in modern grammar | history dual vocative old case forms aorist short adjectives Church Slavonic
+Modern Russian keeps traces of older grammar:
+- The dual: два/три/четыре + Gen sg (originally a dual form: два стола), plurals in -а (глаза, рога, бока, берега — from old duals), оба.
+- Vocative: Боже, Господи, отче, старче, and the new vocative (Мам!).
+- Short adjectives as the old predicative/indefinite forms; full forms grew from short + pronoun (добр + и → добрый).
+- Second genitive and locative (-у) from the old u-declension.
+- Church Slavonic participles in -ащ-/-ущ- next to Russian adjectives in -ач-/-уч- (горящий / горячий, могущий / могучий).
+- The past tense -л is an old participle (originally with быть: я есмь читал); hence gender agreement instead of person.
+~ Knowing why helps: the past tense agrees in gender because it was originally an adjective-like participle.
+= Он сидел на берегу и смотрел во все глаза. | He sat on the bank, all eyes.
+> zvatelnyj, chislitelnye-soglasovanie, proshedshee, vtoroj-roditelnyj
+
+@ grammatikalizaciya | N | Грамматикализация | Grammaticalisation in Russian | grammaticalisation давай пусть типа как бы будто бы мол particles from verbs
+Words turning into grammar: давай (imperative of давать → "let's"), пусть (from пустить → 3rd-person imperative), бывало (from бывать → "used to": Бывало, сидим мы…), мол (from молвить → hearsay particle), де/дескать, типа (noun "type" → hedge/quotative "like"), как бы (→ hedge), благодаря (gerund → preposition), несмотря на, судя по, включая, спустя (gerunds → prepositions), вроде (noun → preposition/particle "kind of").
+= Бывало, мы целыми днями гуляли у реки. | We used to spend whole days walking by the river.
+> chasticy-obzor, povelitelnoe, deeprichastiya
+
+@ gender-ru | N | Феминитивы и гендер в языке | Feminitives and gender in modern Russian | feminitives авторка блогерка врач женский род gender debate
+Feminine nouns for professions are traditionally made with -ка, -ница, -иха, -ша; many have been neutral (учительница, писательница), others pejorative or colloquial (врачиха, директорша). New feminitives (авторка, блогерка, редакторка, психологиня) are used by some media and communities and rejected by others; official style keeps masculine forms for women (Министр заявила).
+% A sociolinguistic marker; choose according to context and audience.
+= Наш новый редактор/редакторка — очень опытный специалист. | Our new editor is a very experienced professional.
+> rod-professij
+
+@ trudnye | C1! | Самые трудные различия для продвинутых | The hardest distinctions for advanced learners (overview) | hardest distinctions aspect motion verbs свой genitive negation word order short adjectives
+A checklist of the points where even C1–C2 learners keep making mistakes — each has its own card:
+- Aspect in all its uses, especially the general-factual imperfective, aspect in imperatives and under negation.
+- Prefixed and unprefixed verbs of motion, and their figurative meanings.
+- свой vs его/её; себя and -ся.
+- Genitive of negation vs accusative; genitive plural forms.
+- Number + noun agreement (2–4 vs 5+) and agreement of the predicate with quantities.
+- Word order for theme–rheme; intonation constructions.
+- Short vs long adjectives; instrumental vs nominative predicates.
+- Government of verbs and the right preposition (в/на, из/с/от, к/у/от).
+- не/ни in spelling and in concessive clauses; double negation.
+- Commas around participial and gerund phrases and before every subordinate clause.
+- Mobile stress in nouns, verbs and short adjectives.
+= Ты читал эту книгу? – Читал, но не дочитал. | Have you read this book? – I started but didn't finish it.
+> vid-obshchefakticheskoe, dvizhenie-obzor, svoj, otricanie-roditelnyj, soglasovanie-chisl, poryadok-slov, kratkie, ne-ni, zapyataya, udarenie

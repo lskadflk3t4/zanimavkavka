@@ -1,0 +1,431 @@
+// ===================== Deutsch 15–19: word order, clauses, negation, questions =====================
+# Word order (Wortstellung): the topological fields | Verb second, the verbal bracket, Vorfeld, Mittelfeld, Nachfeld, verb-first and verb-last
+
+@ satzarten | A2 | Satzarten und Satzformen | Sentence types and clause forms | sentence types Aussagesatz Fragesatz Aufforderungssatz Ausrufesatz Wunschsatz Satzreihe Satzgefüge simple compound complex
+- By function: Aussagesatz (statement, V2), Fragesatz (W-question V2, yes/no V1), Aufforderungssatz (imperative V1), Ausrufesatz (exclamation: Wie schön das ist! / Ist das schön!), Wunschsatz (wish: Wäre ich doch reich! / Wenn ich doch reich wäre!).
+- By structure: einfacher Satz (one clause), Satzreihe (main clauses joined: Parataxe), Satzgefüge (main + subordinate clauses: Hypotaxe).
+- Clause forms by verb position: V2 (main statements), V1 (yes/no questions, commands, conditional without wenn), VL (subordinate clauses).
+= Wenn du Zeit hast, ruf mich an, denn ich muss dir etwas erzählen. | If you've got time, call me — I've got something to tell you. (Satzgefüge + Satzreihe)
+> verbzweit, verberst, nebensatz-wortstellung
+
+@ verbzweit | A1! | Verbzweitstellung (V2) | Verb-second word order | V2 verb second inversion main clause finite verb position 2
+In a German main clause (statement), the FINITE verb is always the second element (second Satzglied, not second word). Exactly one constituent stands before it — the subject or anything else; if something else comes first, the subject follows the verb ("inversion").
+- Ich fahre morgen nach Berlin. / Morgen fahre ich nach Berlin. / Nach Berlin fahre ich morgen.
+- Zero-position words don't count: und, aber, oder, denn, sondern (Aber ich komme), also interjections and vocatives (Ja, ich komme; Anna, ich komme).
+- A whole subordinate clause counts as the first element: Wenn ich Zeit habe, komme ich.
+! English allows "Tomorrow I go"; German must invert: Morgen gehe ich.
+x Morgen ich fahre nach Berlin. => Morgen fahre ich nach Berlin. | the finite verb must be second
+x Wenn ich Zeit habe, ich komme. => Wenn ich Zeit habe, komme ich. | the subordinate clause fills the first position
+= Gestern Abend habe ich mit meiner Schwester telefoniert. | Last night I spoke to my sister on the phone.
+> satzklammer, vorfeld, nebensatz-wortstellung, verberst
+
+@ satzklammer | A2! | Satzklammer (Verbklammer) | The verbal bracket | verbal bracket Satzklammer Verbklammer finite verb end participle infinitive separable prefix
+The parts of the predicate form a frame: the finite verb in position 2 (left bracket), and the non-finite parts at the END (right bracket): participle, infinitive, separable prefix, predicative parts of Funktionsverbgefüge.
+- Ich habe gestern im Supermarkt einen alten Freund getroffen.
+- Wir müssen morgen früh um sechs Uhr aufstehen.
+- Er kommt am Freitag mit dem Zug zurück.
+- Several infinitives at the end: last one = the highest verb: …, weil er das Auto reparieren lassen muss.
+~ Long material inside the bracket is normal in German; English learners tend to close the bracket too early (*Ich habe getroffen einen Freund).
+x Ich habe gekauft ein neues Auto. => Ich habe ein neues Auto gekauft. | the participle goes to the end
+= Der Zug fährt heute wegen Bauarbeiten erst um 10 Uhr ab. | Today the train doesn't leave until 10 because of engineering works.
+> topologische-felder, trennbar, nachfeld
+
+@ topologische-felder | B2 | Topologisches Feldermodell | The topological field model | Vorfeld Mittelfeld Nachfeld linke Satzklammer rechte Satzklammer field model
+German clauses are described with fields around the two brackets:
+- Vorfeld (prefield) | linke Klammer (finite verb or subordinator) | Mittelfeld (middle field) | rechte Klammer (non-finite verbs, prefix; in subordinate clauses all verbs) | Nachfeld (postfield).
+- V2 clause: [Gestern] [hat] [er mir das Buch] [gegeben] [, das ich wollte].
+- V1 clause (question, command): [—] [Hast] [du das Buch] [gelesen] [?]
+- VL clause (subordinate): [—] [dass] [er mir das Buch gestern] [gegeben hat] [—].
+- Coordinating conjunctions (und, aber…) stand outside, in a "Koordinationsfeld"; left dislocations in a "Vorvorfeld".
+~ Thinking in fields explains most word order: the Vorfeld takes ONE constituent; the Mittelfeld order is flexible but follows tendencies; the Nachfeld is for heavy material.
+= [Am Wochenende] [haben] [wir mit Freunden einen Ausflug] [gemacht]. | At the weekend we went on a trip with friends.
+> vorfeld, mittelfeld, nachfeld, satzklammer
+
+@ vorfeld | B2 | Vorfeldbesetzung | What goes in the first position (Vorfeld) | Vorfeld first position topicalisation topic theme subject
+Any single constituent can occupy the Vorfeld: subject, object, adverbial, a whole subordinate clause, an infinitive phrase, even a part of the predicate (Gelesen habe ich das Buch nicht). The choice serves information structure:
+- known information / topic (the thread of the text): Das Buch habe ich gestern gekauft.
+- scene-setting: Am nächsten Morgen…
+- contrast or emphasis: DEN Film habe ich nicht gesehen (aber den anderen).
+- Vorfeld-es when nothing else should be first: Es kamen viele Gäste.
+- Neutral, unmarked: subject or a time/place adverbial.
+~ A full verb phrase can be fronted: [Ein Buch gelesen] hat er noch nie. [Geschlafen] habe ich gut.
+x Gestern ich und meine Frau sind ins Kino gegangen. => Gestern sind meine Frau und ich ins Kino gegangen. | one element before the verb; also: mention yourself last
+= Diesen Fehler mache ich nie wieder. | I'll never make this mistake again.
+= Dass er kommt, glaube ich nicht. | I don't believe he's coming.
+> verbzweit, topikalisierung, es-funktionen
+
+@ mittelfeld | B2! | Wortstellung im Mittelfeld | Word order in the middle field | Mittelfeld word order pronouns first dative accusative TeKaMoLo known new
+The middle field is flexible but follows strong tendencies:
+- Unstressed pronouns come first, right after the finite verb (or subordinator): subject pronoun → accusative pronoun → dative pronoun: Gestern hat er es ihr gegeben.
+- Then nouns: dative noun before accusative noun when both are nouns (Ich gebe dem Kind den Ball), but known/definite before new/indefinite (Ich gebe den Ball einem Kind).
+- Adverbials: often time → cause → manner → place (TeKaMoLo: temporal, kausal, modal, lokal): Ich fahre morgen wegen des Termins mit dem Zug nach Berlin.
+- Given before new, short before long, definite before indefinite, animate before inanimate.
+- Sentence adverbs and modal particles mark the boundary: material before them is known, after them is new (focus): Er hat das Buch ja gestern gekauft / Er hat ja gestern das Buch gekauft.
+- nicht and the negation: see "Position of nicht".
+~ TeKaMoLo is only a default; new or stressed information moves to the right edge of the Mittelfeld: Ich bin mit dem Zug GESTERN gefahren (contrastive).
+x Ich gebe ihm ihn. => Ich gebe ihn ihm. | two pronouns: accusative before dative
+x Ich habe gegeben dem Mann das Geld. => Ich habe dem Mann das Geld gegeben. | objects in the middle field, participle at the end
+= Ich habe ihr gestern im Café endlich die Wahrheit gesagt. | I finally told her the truth in the café yesterday.
+> objektreihenfolge, negation-position, modalpartikeln, informationsstruktur
+
+@ objektreihenfolge | B1 | Reihenfolge von Dativ- und Akkusativobjekt | Order of dative and accusative objects | dative accusative order pronoun noun ich gebe es ihm dem Kind den Ball
+- Two nouns: dative before accusative: Ich schenke meiner Mutter einen Schal.
+- Two pronouns: accusative before dative: Ich schenke ihn ihr.
+- Pronoun + noun: pronoun first, whatever its case: Ich schenke ihr einen Schal / Ich schenke ihn meiner Mutter.
+- Indefinite/new dative can follow a definite accusative: Er gab das Geld einem Bettler.
+x Ich gebe ihm es. => Ich gebe es ihm. | two pronouns: accusative first
+x Ich zeige das Foto dir. => Ich zeige dir das Foto. | pronoun before noun
+= Kannst du es mir erklären? – Ich erkläre es dir morgen. | Can you explain it to me? – I'll explain it tomorrow.
+> mittelfeld, rektion
+
+@ nachfeld | C1 | Nachfeld und Ausklammerung | The postfield and extraposition | Nachfeld Ausklammerung extraposition after the verb comparisons relative clauses
+Some material goes AFTER the right bracket:
+- Almost always: subordinate clauses and infinitive clauses that are objects or adverbials (Ich habe vergessen, dass…; Er hat versprochen, anzurufen), long relative clauses (Ich habe den Mann gesehen, der…).
+- Often: comparisons with als/wie (Er ist schneller gelaufen als ich), and heavy prepositional phrases in speech (Wir haben lange gesprochen über das Problem).
+- Ausklammerung for emphasis or afterthought: Ich habe ihn gesehen gestern Abend (spoken).
+~ In writing, prepositional phrases in the Nachfeld are a stylistic choice (lighter sentences); nouns objects there are wrong (*Ich habe gesehen den Mann).
+= Er ist früher nach Hause gegangen als die anderen. | He went home earlier than the others.
+= Ich habe mich sehr gefreut über deinen Besuch. | I was really pleased about your visit. (Ausklammerung, spoken)
+> satzklammer, topologische-felder, linksversetzung
+
+@ verberst | B1 | Verberststellung (V1) | Verb-first clauses | verb first V1 yes-no question imperative conditional without wenn narrative
+The finite verb comes first in:
+- Yes/no questions: Kommst du morgen?
+- Imperatives: Komm her! Kommen Sie bitte!
+- Conditional clauses without wenn: Hast du Zeit, (dann) komm vorbei. Hätte ich das gewusst, …
+- Wishes: Wäre ich doch zu Hause!
+- Concessive with mögen/auch: Mag er auch reich sein, …
+- Narrative/joke opener and casual style: Kommt ein Mann in eine Bar … / Weiß ich nicht. Hab keine Zeit. (Vorfeld ellipsis).
+= Regnet es morgen, bleiben wir zu Hause. | If it rains tomorrow, we'll stay at home.
+= Kommt ein Pferd in die Kneipe … | A horse walks into a bar … (joke opener)
+> konditional, irreale-bedingung, w-fragen
+
+@ nebensatz-wortstellung | A2! | Verbletztstellung im Nebensatz | Verb-final order in subordinate clauses | verb final subordinate clause weil dass wenn verb last Nebensatz
+In subordinate clauses (introduced by a subordinating conjunction, relative pronoun or question word) the finite verb goes to the END, after any non-finite verbs: …, weil ich morgen arbeiten muss. …, dass er gestern angekommen ist. …, der das Buch geschrieben hat.
+- Separable verbs stay joined: …, wenn der Zug ankommt.
+- Exception: with Ersatzinfinitiv the finite auxiliary goes before the infinitives: …, weil er hat arbeiten müssen.
+- A subordinate clause in first position makes the main clause start with the verb: Weil es regnet, bleibe ich zu Hause.
+x …, weil ich habe keine Zeit. => …, weil ich keine Zeit habe. | verb last (written standard)
+x …, dass er kommt an. => …, dass er ankommt. | separable verb joined at the end
+= Ich weiß nicht, ob er schon angerufen hat. | I don't know whether he's called yet.
+> nebensatz-konjunktionen, weil-v2, ersatzinfinitiv
+
+# Coordination and subordination (Satzverbindungen) | und/aber/denn, subordinating conjunctions, conjunctional adverbs, two-part conjunctions
+
+@ koordination | A1 | Koordinierende Konjunktionen (aduso) | Coordinating conjunctions: und, aber, denn, sondern, oder | und aber oder denn sondern aduso coordinating position zero
+und, aber, oder, denn, sondern (memory aid ADUSO) join main clauses without changing word order; they stand in "position zero": Ich bleibe zu Hause, denn ich bin krank.
+- Also: doch (but, formal), beziehungsweise (bzw.: or rather / respectively), sowie (as well as).
+- Comma before aber, denn, sondern, doch; not before und/oder joining main clauses (optional).
+- Subject ellipsis with und: Ich stehe auf und (ich) gehe ins Bad. Not after inversion: *Gestern stand ich auf und ging ins Bad (fine) but *… und dann ging ins Bad (subject needed after dann: und dann ging ich).
+~ denn (because, coordinating, V2, slightly formal, never first) vs weil (subordinating, verb last, can come first). Denn can't answer a question: Warum? – Weil… (not *Denn…).
+x …, denn ich krank bin. => …, denn ich bin krank. | denn: main clause word order
+= Ich wollte kommen, aber ich hatte keine Zeit. | I wanted to come but I didn't have time.
+> aber-sondern, konjunktionaladverb, nebensatz-konjunktionen
+
+@ aber-sondern | B1! | aber oder sondern | aber vs sondern ("but") | aber sondern but rather nicht…sondern correction contrast
+- sondern = "but (rather)" after a NEGATION, replacing the negated part: Er ist nicht dumm, sondern faul. Nicht ich, sondern du.
+- aber = "but" adding a contrast or restriction (with or without negation): Er ist klug, aber faul. Er ist nicht reich, aber glücklich (both true).
+- nicht nur … sondern auch = not only … but also.
+x Ich trinke keinen Kaffee, aber Tee. (= instead) => Ich trinke keinen Kaffee, sondern Tee. | replacement after negation: sondern
+= Das Problem ist nicht das Geld, sondern die Zeit. | The problem isn't the money but the time.
+= Das Hotel war nicht teuer, aber auch nicht schön. | The hotel wasn't expensive, but it wasn't nice either.
+> koordination, zweiteilig
+
+@ zweiteilig | B2 | Zweiteilige Konjunktionen | Correlative (two-part) conjunctions | sowohl als auch weder noch entweder oder zwar aber nicht nur sondern auch je desto einerseits andererseits
+- sowohl … als auch (both … and): Sowohl mein Bruder als auch ich…
+- weder … noch (neither … nor): Er hat weder Zeit noch Geld.
+- entweder … oder (either … or): Entweder du kommst, oder ich gehe.
+- nicht nur … sondern auch (not only … but also).
+- zwar … aber (it's true that … but): Das Auto ist zwar alt, aber es fährt gut.
+- einerseits … andererseits (on the one hand … on the other).
+- je … desto/umso (the … the).
+- teils … teils, bald … bald (literary).
+- Verb agreement: sowohl … als auch → plural; weder … noch, entweder … oder → agrees with the nearest subject: Weder er noch ich habe / haben Zeit (both found).
+~ Position: entweder can be in position 0 or 1 (Entweder kommst du / Entweder du kommst); zwar is an adverb in the Mittelfeld (Das ist zwar teuer…).
+= Sie spricht nicht nur Englisch, sondern auch Japanisch. | She speaks not only English but also Japanese.
+= Ich habe weder angerufen noch geschrieben. | I neither called nor wrote.
+> koordination, kongruenz-subjekt
+
+@ konjunktionaladverb | B1 | Konjunktionaladverbien | Conjunctive adverbs (deshalb, trotzdem, außerdem…) | deshalb trotzdem außerdem dann sonst deswegen darum daher also folglich allerdings jedoch inversion
+These adverbs link clauses but ARE constituents: in first position they trigger V2 inversion: Ich war krank, deshalb bin ich zu Hause geblieben. They can also stand in the Mittelfeld: …, ich bin deshalb zu Hause geblieben.
+- Cause/consequence: deshalb, deswegen, darum, daher, also, folglich, somit.
+- Concession: trotzdem, dennoch, allerdings, jedoch (also coordinating).
+- Addition: außerdem, zudem, ferner, darüber hinaus, ebenfalls.
+- Time/sequence: dann, danach, anschließend, vorher, inzwischen, schließlich.
+- Alternative/condition: sonst, andernfalls, stattdessen.
+- Contrast: dagegen, hingegen, im Gegensatz dazu.
+! "also" in German = so, therefore (not "too" = auch).
+x Ich war krank, deshalb ich bin zu Hause geblieben. => …, deshalb bin ich zu Hause geblieben. | adverb in first position: verb next
+= Es regnete, trotzdem gingen wir spazieren. | It was raining, but we went for a walk anyway.
+= Beeil dich, sonst verpassen wir den Zug! | Hurry up, or we'll miss the train!
+> verbzweit, koordination, kausal
+
+@ nebensatz-konjunktionen | B1 | Subordinierende Konjunktionen | Subordinating conjunctions (overview) | subordinating conjunctions dass ob weil da wenn als obwohl damit sodass während nachdem bevor seit bis indem falls
+Subordinate clauses with verb-last order:
+- Content: dass (that), ob (whether, if).
+- Cause: weil, da (known reason, often first), zumal (especially since).
+- Time: als, wenn, während, nachdem, bevor/ehe, seit(dem), bis, sobald, solange, sooft.
+- Condition: wenn, falls, sofern, soweit, vorausgesetzt dass.
+- Concession: obwohl, obgleich, obschon, wenngleich, auch wenn, selbst wenn.
+- Purpose: damit, um … zu (infinitive), dass (spoken).
+- Consequence: sodass / so … dass, als dass.
+- Manner/means: indem, dadurch dass, ohne dass, (an)statt dass, wie.
+- Comparison: als, wie, als ob, je … desto.
+- Contrast: während (whereas), wohingegen.
+= Ich weiß nicht, ob er kommt, weil er nichts gesagt hat. | I don't know whether he's coming because he hasn't said anything.
+> nebensatz-wortstellung, kausal, temporal-satz, konditional, konzessiv, final-satz, konsekutiv, modal-satz
+
+@ kausal | B1 | Kausalsätze: weil, da, denn, zumal | Causal clauses | because weil da denn zumal reason cause nämlich
+- weil: the main word for "because" (answers warum?; can follow or precede the main clause).
+- da: "since, as" — the reason is known or less important; usually first: Da es regnet, bleiben wir drinnen.
+- denn: coordinating, V2, never first, written/elevated.
+- zumal: "especially as" (adds an extra reason).
+- nämlich: adverb giving a reason after the fact (Ich bleibe zu Hause, ich bin nämlich krank — never first).
+- Prepositional: wegen + Gen, aufgrund + Gen, aus + Dat (motive), vor + Dat (involuntary).
+= Da wir uns kennen, duzen wir uns. | Since we know each other, we use du.
+= Ich kann nicht kommen, ich muss nämlich arbeiten. | I can't come — I have to work, you see.
+> weil-v2, konjunktionaladverb
+
+@ weil-v2 | N | weil + Verbzweitstellung | Spoken "weil" with main-clause order | weil V2 spoken obwohl wobei verb second colloquial
+In speech, weil (and obwohl, wobei, während) is often followed by main-clause order after a small pause: Ich komme nicht, weil – ich hab keine Zeit. This "weil-V2" adds a separate justification or epistemic reason, not a cause in the narrow sense.
+% Common in all regions and in spoken media; marked as non-standard in writing and exams. obwohl + V2 corrects or restricts what was just said: Das ist gut – obwohl, eigentlich ist es zu teuer.
+= Der ist bestimmt zu Hause, weil – das Licht brennt. | He's surely at home — because the light's on. (reason for the speaker's belief)
+> kausal, gesprochene-syntax
+
+@ temporal-satz | B1 | Temporalsätze: als, wenn, während, nachdem, bevor, seit, bis | Temporal clauses | temporal clauses when als wenn während nachdem bevor seit bis sobald solange
+- als: a single event or period in the PAST: Als ich Kind war…; Als er ankam…
+- wenn: repeated events (whenever) in any tense, and single events in present/future: Immer wenn ich ihn sah… / Wenn ich ankomme, rufe ich an.
+- während: while (simultaneous; also "whereas").
+- nachdem (after) with tense shift; bevor/ehe (before); seit(dem) (since); bis (until); sobald (as soon as); solange (as long as); sooft (whenever).
+- wann is only a question word (also indirect): Ich weiß nicht, wann er kommt.
+! English "when" = als (one past event) / wenn (repeated or future) / wann (question).
+x Wenn ich gestern nach Hause kam, … => Als ich gestern nach Hause kam, … | one past event: als
+x Ich weiß nicht, wenn er kommt. => Ich weiß nicht, wann er kommt. | question word: wann
+= Als ich in Berlin wohnte, ging ich oft ins Theater. | When I lived in Berlin I often went to the theatre.
+= Bevor du gehst, mach bitte das Licht aus. | Before you go, please turn off the light.
+> als-wenn, nachdem-tempus
+
+@ als-wenn | B1! | als – wenn – wann | als, wenn, wann: three kinds of "when" | als wenn wann when difference past repeated question
+- als: once in the past (Als ich 18 war).
+- wenn: whenever (repeated, past or present: Wenn es regnete, blieben wir drinnen), at a future/present moment (Wenn du kommst), if (condition).
+- wann: question (direct or indirect): Wann kommst du? / Sag mir, wann du kommst.
+= Jedes Mal, wenn er kam, brachte er Blumen mit. Als er zum letzten Mal kam, war ich nicht da. | Every time he came, he brought flowers. When he came the last time, I wasn't there.
+> temporal-satz, konditional
+
+@ nachdem-tempus | B2 | nachdem und die Zeitenfolge | Tense sequence with nachdem | nachdem tense Plusquamperfekt Perfekt anteriority
+nachdem requires the action in the nachdem-clause to be ONE TENSE STEP earlier:
+- Main clause Präsens/Futur → nachdem + Perfekt: Nachdem ich gegessen habe, gehe ich.
+- Main clause Präteritum/Perfekt → nachdem + Plusquamperfekt: Nachdem ich gegessen hatte, ging ich.
+x Nachdem ich aß, ging ich. => Nachdem ich gegessen hatte, ging ich. | nachdem: earlier tense
+= Nachdem der Film zu Ende war, diskutierten wir lange. | After the film had ended, we talked for a long time.
+> zeitenfolge, plusquamperfekt
+
+@ konditional | B1 | Konditionalsätze: wenn, falls, sofern | Conditional clauses | conditional if wenn falls sofern vorausgesetzt dass im Falle real
+- wenn (if/when), falls (in case — more hypothetical), sofern / soweit (provided that, as far as), vorausgesetzt (, dass), angenommen (, dass), im Falle (, dass) / im Falle + Gen.
+- Real conditions take the indicative: Wenn du Zeit hast, komm vorbei. Unreal: Konjunktiv II.
+- Without wenn: V1: Hast du Zeit, komm vorbei.
+- dann/so may introduce the main clause.
+~ falls stresses uncertainty: Nimm einen Schirm mit, falls es regnet (in case it rains) — wenn would mean when/if it rains.
+= Falls du Hilfe brauchst, ruf mich an. | If you need help, call me.
+> irreale-bedingung, verberst, sollte-kond
+
+@ sollte-kond | C1 | sollte (konditional) | Conditional "sollte" (should it…) | sollte conditional should it in case falls sollte
+sollte in a wenn/falls clause or verb-first clause expresses an unlikely condition (like English "should"): Sollten Sie Fragen haben, rufen Sie uns an. Falls es regnen sollte, …
+= Sollte das Paket nicht ankommen, melden Sie sich bitte. | Should the parcel not arrive, please get in touch.
+> konditional, verberst
+
+@ konzessiv | B2 | Konzessivsätze | Concessive clauses (although, even if, however…) | concessive obwohl obgleich wenngleich auch wenn selbst wenn trotzdem so … auch wie … auch immer
+- obwohl (although, fact); obgleich, obschon, wenngleich (formal); auch wenn / selbst wenn (even if — hypothetical or fact).
+- trotz + Gen / trotzdem (adverb) / dennoch.
+- Free-choice concessives: wie (auch) immer, was (auch) immer, wer (auch) immer, so … auch: Wie sehr er sich auch bemühte, er schaffte es nicht. So reich er auch ist, glücklich ist er nicht. (Note: main clause keeps V2 order after these: …, er schaffte es nicht.)
+- Konjunktiv I formulae: Sei es, wie es sei. Koste es, was es wolle.
+~ After a concessive "wie … auch" clause, the main clause does NOT invert: Wie viel er auch arbeitet, er wird nicht reich (the clause is not in the Vorfeld).
+x Obwohl es regnete, aber wir gingen spazieren. => Obwohl es regnete, gingen wir spazieren. | no "aber" after obwohl
+= Auch wenn es schwer ist, gib nicht auf. | Even if it's hard, don't give up.
+= Was immer du tust, tu es mit Liebe. | Whatever you do, do it with love.
+> trotz-trotzdem, konj1-sonstiges
+
+@ trotz-trotzdem | B1 | obwohl – trotz – trotzdem | obwohl, trotz, trotzdem: three ways to say "although/despite" | obwohl trotz trotzdem although despite nevertheless
+- obwohl + clause (verb last): Obwohl es regnet, gehen wir raus.
+- trotz + noun (Gen): Trotz des Regens gehen wir raus.
+- trotzdem: adverb in the second clause (V2): Es regnet, trotzdem gehen wir raus.
+= Er ist krank, trotzdem geht er zur Arbeit. / Obwohl er krank ist, … / Trotz seiner Krankheit … | three versions
+> konzessiv, konjunktionaladverb
+
+@ final-satz | B1 | Finalsätze: damit, um … zu | Purpose clauses | purpose damit um zu so that in order to final clause
+- um … zu + infinitive when the subject is the same: Ich spare, um ein Auto zu kaufen.
+- damit + clause (verb last) when subjects differ (or with same subject too): Ich spare, damit meine Kinder studieren können.
+- Modal verbs are avoided in damit-clauses with the same meaning: damit er kommt (not *damit er kommen will).
+- Formal: auf dass (archaic), zwecks + Gen, zum + nominalised infinitive (zum Lesen).
+= Ich erkläre es noch einmal, damit alle es verstehen. | I'll explain it again so that everyone understands.
+> um-zu, final-alt
+
+@ final-alt | C2 | Finale Nebensätze mit dass und auf dass | Archaic and spoken purpose clauses | auf dass dass purpose archaic
+In older or solemn language, auf dass = "so that": …, auf dass es dir wohl ergehe. In speech, dass alone can express purpose: Mach das Fenster zu, dass es nicht zieht.
+= Ehre deinen Vater und deine Mutter, auf dass du lange lebest. | Honour your father and your mother, that thy days may be long.
+> final-satz
+
+@ konsekutiv | B2 | Konsekutivsätze: sodass, so … dass, zu … als dass | Clauses of consequence | so dass sodass so … dass zu … als dass consequence result
+- sodass / so dass: result: Es regnete stark, sodass wir drinnen blieben.
+- so + adj/adv … dass: degree → result: Er war so müde, dass er sofort einschlief. Also: solch-/derart … dass.
+- zu + adj … als dass + Konjunktiv II = too … to: Er ist zu jung, als dass er das verstehen könnte (= um das zu verstehen).
+- Adverbs: also, folglich, deshalb, infolgedessen.
+= Der Vortrag war so langweilig, dass viele gegangen sind. | The talk was so boring that many people left.
+= Die Zeit ist zu knapp, als dass wir alles besprechen könnten. | There's too little time for us to discuss everything.
+> nebensatz-konjunktionen, konj2-gebrauch
+
+@ modal-satz | B2 | Modalsätze: indem, dadurch dass, ohne dass, (an)statt dass | Clauses of manner and means | indem dadurch dass ohne dass anstatt dass by doing manner means
+- indem / dadurch, dass = by (doing): Man lernt eine Sprache, indem man sie spricht. Er hat abgenommen, dadurch dass er Sport gemacht hat.
+- ohne dass / ohne … zu = without: Er ging, ohne dass ich es merkte.
+- (an)statt dass / (an)statt … zu = instead of.
+- wie = as: Wie ich schon sagte, …; so wie.
+- je nachdem (, ob/wie) = depending on.
+! English "by doing" is never *bei + Infinitiv for means; use indem: Man spart Geld, indem man…
+= Man kann Energie sparen, indem man das Licht ausschaltet. | You can save energy by switching off the light.
+> um-zu, nebensatz-konjunktionen
+
+@ vergleichssatz | B2 | Vergleichssätze | Comparative clauses | comparative clause als wie als ob je desto so wie than as
+- als + clause after a comparative: Es war teurer, als ich dachte. Er ist älter, als er aussieht.
+- wie + clause for equality or manner: Es war so schön, wie ich es mir vorgestellt hatte. Mach es, wie du willst.
+- als ob / als wenn / als + V1 for unreal comparison (Konjunktiv II).
+- je … desto/umso for proportion.
+- Short comparisons without a verb have no comma: Er ist größer als ich.
+~ wie with a clause can mean "as" (manner: wie gesagt) or "how" (indirect question: Ich weiß, wie das geht).
+= Die Prüfung war leichter, als wir befürchtet hatten. | The exam was easier than we had feared.
+> als-wie, als-ob, je-desto
+
+# Complement, relative and interrogative clauses | dass/ob clauses, correlates, relative clauses, indirect questions
+
+@ dass-ob | A2 | dass- und ob-Sätze | Content clauses with dass and ob | dass ob that whether if indirect question complement clause
+- dass = that (statements): Ich glaube, dass er kommt. Often dropped with verbs of saying/thinking → V2: Ich glaube, er kommt.
+- ob = whether / if (yes/no questions reported): Ich weiß nicht, ob er kommt.
+- W-word clauses (indirect W-questions): Ich weiß nicht, wann er kommt.
+! English "if" in "I don't know if…" = ob, not wenn.
+x Ich weiß nicht, wenn er kommt. (whether) => Ich weiß nicht, ob er kommt. | indirect yes/no question: ob
+x Er sagt, dass er kommt morgen. => Er sagt, dass er morgen kommt. | verb last
+= Kannst du mir sagen, ob der Zug pünktlich ist? | Can you tell me whether the train's on time?
+> indirekte-frage, korrelat
+
+@ korrelat | C1 | Korrelate: es, das, darauf, dafür … | Correlates (placeholders for clauses) | correlate es darauf damit dafür davon Korrelat dass-clause anticipatory
+A pronoun or pronominal adverb in the main clause can anticipate a following dass-, ob- or infinitive clause:
+- es (subject/object): Es freut mich, dass du kommst. Ich finde es schön, dass …
+- da(r)+preposition (prepositional object): Ich freue mich darauf, dass du kommst. Er besteht darauf, mitzukommen. Es hängt davon ab, ob …
+- Obligatory with many prepositional verbs (darauf achten, dass…), optional with others (sich (darüber) freuen).
+- When the clause comes first, the correlate is dropped or becomes das/da(r)-: Dass du kommst, darauf freue ich mich.
+~ Learners often forget the da-correlate with prepositional verbs: *Ich warte, dass du kommst → Ich warte darauf, dass du kommst.
+= Wir rechnen damit, dass die Preise steigen. | We expect prices to rise.
+= Es kommt darauf an, wie man es sagt. | It depends on how you say it.
+> es-funktionen, pronominaladverb, praep-verben
+
+@ relativsatz | B1 | Relativsätze | Relative clauses (structure and placement) | relative clause comma placement Nachfeld restrictive non-restrictive
+- Introduced by a relative pronoun (der/die/das, welcher, was, wer, wo, wo(r)+prep), verb last, always set off by commas.
+- Placement: right after the noun, or, if only the verb bracket follows, extraposed to the Nachfeld: Ich habe den Mann gesehen, der… (not *Ich habe den Mann, der …, gesehen when it is long).
+- German does not distinguish restrictive and non-restrictive clauses by punctuation (both have commas); context or "übrigens" / "der ja" mark non-restrictive.
+- Prepositions always precede the relative pronoun; genitive dessen/deren precede their noun: die Frau, mit deren Sohn ich spiele.
+! English "the man I saw" (no pronoun) and "the man I spoke to" (preposition at the end) are impossible in German: der Mann, den ich sah / mit dem ich sprach.
+= Die Stadt, in der ich aufgewachsen bin, liegt am Rhein. | The town where I grew up is on the Rhine.
+= Ich habe gestern einen Film gesehen, der mir sehr gefallen hat. | Yesterday I saw a film that I liked a lot.
+> relativpronomen, relativ-was-wo, relativ-wer, komma
+
+@ aci | C1 | Wahrnehmungsverben + Infinitiv (AcI) | Perception verbs + infinitive (accusative with infinitive) | AcI sehen hören fühlen spüren lassen accusative infinitive Ich sehe ihn kommen
+After sehen, hören, fühlen, spüren (and lassen) the person doing the action is in the accusative and the verb is a bare infinitive: Ich sehe ihn kommen. Wir hörten die Kinder lachen. Ich fühle mein Herz schlagen.
+- Perfect: Ersatzinfinitiv optional with sehen/hören: Ich habe ihn kommen sehen / gesehen.
+- Alternative with a clause: Ich sehe, wie er kommt.
+! English uses "-ing" or bare infinitive ("I saw him coming / come"); German always the bare infinitive.
+x Ich höre ihn singend. => Ich höre ihn singen. | perception verb + bare infinitive
+= Ich habe dich gar nicht kommen hören. | I didn't hear you come in.
+> lassen, ersatzinfinitiv
+
+@ indirekte-frage | B1 | Indirekte Fragesätze | Indirect (embedded) questions | indirect question ob W-word verb last Ich weiß nicht wo
+Embedded questions keep the question word (or use ob for yes/no) and put the verb last: Wo wohnt er? → Weißt du, wo er wohnt? Kommt er? → Ich frage mich, ob er kommt.
+- Polite questions are often embedded: Können Sie mir sagen, wie spät es ist?
+- Infinitive embedded questions: Ich weiß nicht, was ich tun soll / was tun.
+x Weißt du, wo wohnt er? => Weißt du, wo er wohnt? | verb last
+= Ich habe keine Ahnung, wie das funktioniert. | I've no idea how that works.
+> dass-ob, w-fragen
+
+# Negation | nicht and kein, the position of nicht, sentence vs constituent negation, other negative words
+
+@ negation-kein | A1 | nicht oder kein | nicht vs kein | negation nicht kein no not ein Nullartikel
+- kein negates nouns with ein or zero article: Ich habe kein Auto / keine Zeit / keine Kinder.
+- nicht negates everything else: verbs, adjectives, adverbs, nouns with definite article or possessive, names: Ich komme nicht. Das ist nicht mein Auto. Das ist nicht Peter.
+- Some phrases take either: Ich spreche kein Deutsch / nicht Deutsch; Ich fahre nicht Auto / kein Auto (fixed verb-noun combos prefer nicht: nicht Ski fahren, nicht Klavier spielen).
+- nicht ein = "not a single" (emphatic): Nicht ein Mensch war da.
+x Ich habe nicht Zeit. => Ich habe keine Zeit. | zero-article noun: kein
+x Das ist kein mein Buch. => Das ist nicht mein Buch. | possessive: nicht
+= Ich habe keine Lust und auch nicht die Zeit. | I don't feel like it and I don't have the time either.
+> negation-position, doch-antwort
+
+@ negation-position | B1! | Stellung von nicht | Position of nicht | position of nicht Satznegation Sondernegation sentence negation constituent negation
+- Negating the whole sentence (Satznegation): nicht goes as far right as possible in the Mittelfeld — after objects and most adverbials of time and manner, but BEFORE the right bracket (participle, infinitive, prefix) and before predicatives, directional and place complements, and prepositional objects:
+  Ich sehe ihn nicht. Ich habe ihn gestern nicht gesehen. Er ist nicht krank. Ich fahre nicht nach Berlin. Ich warte nicht auf dich. Ich rufe dich nicht an.
+- nicht follows sentence adverbs: Er kommt leider nicht.
+- Negating one part (Sondernegation): nicht directly BEFORE that part, often with sondern: Nicht ich habe das gesagt (sondern er). Ich habe nicht ihn, sondern seinen Bruder gesehen.
+- Before definite time vs general: Ich komme heute nicht (I'm not coming today) vs Ich komme nicht heute (sondern morgen).
+~ The difference between "Er hat das Buch nicht gelesen" (he didn't read it) and "Er hat nicht das Buch gelesen" (it wasn't the book that he read) is exactly sentence vs constituent negation.
+x Ich mag nicht ihn. (neutral meaning) => Ich mag ihn nicht. | sentence negation: after the object pronoun
+x Ich habe nicht ihn gestern gesehen. => Ich habe ihn gestern nicht gesehen. | nicht before the participle
+= Ich kann heute leider nicht kommen. | Unfortunately I can't come today.
+= Ich habe nicht gesagt, dass er dumm ist, sondern dass er faul ist. | I didn't say he was stupid; I said he was lazy.
+> negation-kein, mittelfeld, aber-sondern
+
+@ negation-woerter | B1 | Weitere Negationswörter | Other negative words | nie niemals niemand nichts nirgends nirgendwo keineswegs gar nicht überhaupt nicht noch nicht nicht mehr kein mehr
+- nie/niemals (never), niemand (nobody), nichts (nothing), nirgends/nirgendwo (nowhere), keineswegs/keinesfalls (by no means), weder … noch (neither … nor).
+- Intensified: gar nicht, überhaupt nicht, gar kein, überhaupt kein, absolut nicht, kein bisschen, nicht im Geringsten.
+- noch nicht / noch kein (not yet) vs nicht mehr / kein … mehr (no longer): Er ist noch nicht da / nicht mehr da. Ich habe kein Geld mehr.
+- Standard German has no double negation: one negative word per clause.
+% Double negation (Ich hab nie nichts gesagt) occurs in some dialects (Bavarian) and is strongly non-standard.
+x Ich habe nicht mehr Geld. (= no money left) => Ich habe kein Geld mehr. | kein … mehr
+x Ich habe nicht nichts gesehen. => Ich habe nichts gesehen. | no double negation in standard German
+= Ich war noch nie in Japan. | I've never been to Japan.
+= Das stimmt überhaupt nicht. | That's not true at all.
+> negation-kein, negation-praefixe
+
+@ negation-praefixe | B2 | Negation durch Wortbildung | Negation in word formation | un- miss- -los -frei nicht- a- in- des- negative prefixes suffixes
+- un-: unklar, unmöglich, das Unglück; miss-: missverstehen, Misserfolg; -los: arbeitslos, hoffnungslos; -frei: alkoholfrei, fehlerfrei; nicht-: Nichtraucher, nichtöffentlich; a-/in-/des-/dis- (loanwords): asozial, inkompetent, desinteressiert.
+~ un- often means the opposite, not just "not": unschön (ugly-ish), Unmenge (a huge amount, intensifying), Unwetter (storm) — un- can intensify or pejorate.
+= Das ist ein unlösbares Problem. | That's an insoluble problem.
+> negation-woerter, wortbildung-adjektiv
+
+@ negation-skopus | C2 | Skopus der Negation | Scope of negation | scope of negation alle nicht nicht alle ambiguity quantifier
+The scope of nicht depends on position and stress, especially with quantifiers and modal verbs:
+- Alle sind nicht gekommen (spoken, ambiguous: none came / not all came) vs Nicht alle sind gekommen (not all).
+- Du musst nicht kommen (no necessity) vs Du darfst nicht kommen (prohibition).
+- Er hat absichtlich nicht geantwortet (he deliberately didn't answer) vs Er hat nicht absichtlich geantwortet (his answering wasn't deliberate).
+- Ich glaube nicht, dass er kommt (neg-raising: = I think he won't come).
+= Nicht jeder Deutsche trinkt Bier. | Not every German drinks beer.
+> negation-position, muessen-duerfen-nicht
+
+# Questions (Fragesätze) | W-questions, yes/no questions, echo questions, rhetorical questions, tag questions
+
+@ w-fragen | A1 | W-Fragen und Entscheidungsfragen | W-questions and yes/no questions | questions W-Fragen Ja-Nein-Fragen wer was wo verb first
+- W-questions: W-word in the Vorfeld, verb second: Wo wohnst du? Mit wem sprichst du?
+- Yes/no questions: verb first: Wohnst du hier?
+- Questions with a preposition keep it in front: Mit wem? Für wen? Worüber? (no stranded prepositions).
+- Declarative questions (statement word order + rising intonation) express surprise or check: Du kommst mit?
+x Wo du wohnst? => Wo wohnst du? | verb second after the W-word
+x Wen sprichst du mit? => Mit wem sprichst du? | the preposition goes with the question word
+= Wie lange bleibt ihr in Wien? | How long are you staying in Vienna?
+> fragepronomen, verberst, indirekte-frage
+
+@ rueckfragen | B2 | Rück- und Echofragen, Vergewisserungsfragen | Echo questions and tag questions | echo question tag question oder nicht wahr ne gell was wer
+- Echo questions repeat with a W-word in place, stressed: Du hast WAS gemacht? Er wohnt WO?
+- Tag questions: …, oder? / …, nicht wahr? / …, ne? (north) / …, gell? (south) / …, nicht?: Das ist schön hier, oder?
+- Rhetorical questions with particles: Ist das nicht schön? Wer hätte das gedacht? Was soll das denn?
+- Question particles: denn (interest/impatience), eigentlich (by the way), etwa (fear), wohl (wonder: Ob er wohl kommt?).
+= Du hast gekündigt? Echt jetzt? | You've quit? Seriously?
+= Du kommst doch morgen, oder? | You're coming tomorrow, aren't you?
+> modalpartikeln, w-fragen
+
+@ was-fuer-welch | B1 | was für ein oder welcher | "what kind of" vs "which" | was für ein welcher what kind of which
+welcher asks for a choice among known things; was für ein asks for the kind or quality. Answers: welcher → dieser / der rote; was für ein → ein rotes, ein großes.
+- In exclamations: Was für ein schöner Tag! Welch ein Glück! (formal).
+= Welche Jacke nimmst du? – Die blaue. / Was für eine Jacke suchst du? – Eine warme. | Which jacket are you taking? – The blue one. / What kind of jacket are you looking for? – A warm one.
+> fragepronomen
+
+@ rhetorische-frage | C1 | Rhetorische Fragen und Ausrufesätze | Rhetorical questions and exclamatives | rhetorical question exclamative Wie schön! Was für Wer hätte das gedacht
+- Rhetorical questions assert the opposite: Wer will das schon? (= nobody); Bin ich dein Diener? (= I'm not).
+- Exclamatives often use W-words with verb last (like subordinate clauses) or V1/V2 with particles: Wie schön das ist! Was du nicht sagst! Ist das schön! Das ist ja toll!
+= Wie groß du geworden bist! | How big you've grown!
+= Wer hätte gedacht, dass wir gewinnen? | Who would have thought we'd win?
+> rueckfragen, modalpartikeln

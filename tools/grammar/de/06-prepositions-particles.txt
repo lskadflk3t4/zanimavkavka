@@ -1,0 +1,195 @@
+// ===================== Deutsch 13–14: prepositions, adverbs and particles =====================
+# Prepositions (Präpositionen) | Case government, two-way prepositions, place and time, genitive prepositions, postpositions
+
+@ praep-akk | A2 | Präpositionen mit Akkusativ | Prepositions with the accusative | accusative prepositions durch für gegen ohne um bis entlang wider
+durch, für, gegen, ohne, um (+ bis, entlang when after the noun, wider [formal]) always take the accusative: durch den Park, für dich, gegen die Wand, ohne mich, um den See, bis nächsten Montag.
+- bis is mostly combined with another preposition, which then decides: bis zum Bahnhof (Dat), bis an die Grenze (Akk).
+= Wir gehen durch den Wald und um den See. | We walk through the forest and around the lake.
+x für dir => für dich | für + Akk
+> praep-dat, praep-wechsel
+
+@ praep-dat | A2 | Präpositionen mit Dativ | Prepositions with the dative | dative prepositions aus bei mit nach seit von zu gegenüber ab außer
+aus, außer, bei, gegenüber, mit, nach, seit, von, zu (+ ab, binnen, dank, entgegen, gemäß, laut, nahe, samt, zufolge) always take the dative: aus dem Haus, bei meiner Oma, mit dem Bus, nach dem Essen, seit einem Jahr, von meinem Bruder, zum Arzt.
+- nach: places without article (nach Berlin, nach Hause, nach links), time (nach dem Essen), according to (meiner Meinung nach — then after the noun).
+- zu: to people and places with article (zum Arzt, zur Post), purpose (zum Lesen).
+- bei: at someone's home or place of work (bei meinen Eltern, bei Siemens), while doing (beim Fahren).
+! "to" = zu / nach / in / an depending on the destination: zu Anna, nach Spanien, in die Stadt, an den Strand.
+x Ich gehe nach dem Arzt. => Ich gehe zum Arzt. | to a person: zu
+x Ich wohne mit meinen Eltern. (= at their place) => Ich wohne bei meinen Eltern. | at someone's home: bei
+= Seit dem Unfall fährt er nur noch mit dem Zug. | Since the accident he only travels by train.
+> praep-akk, richtung-ort
+
+@ praep-wechsel | A2! | Wechselpräpositionen | Two-way prepositions (Akkusativ or Dativ) | two-way prepositions an auf hinter in neben über unter vor zwischen wohin wo accusative dative
+an, auf, hinter, in, neben, über, unter, vor, zwischen take:
+- Akkusativ for movement towards a goal (question wohin?): Ich lege das Buch auf den Tisch. Wir gehen in die Stadt.
+- Dativ for location (question wo?): Das Buch liegt auf dem Tisch. Wir sind in der Stadt.
+- Verb pairs make it clear: legen/liegen, stellen/stehen, setzen/sitzen, hängen (trans.)/hängen (intrans.), stecken: Ich stelle die Flasche in den Kühlschrank → Die Flasche steht im Kühlschrank.
+- In time expressions: an, in, vor, zwischen take the DATIVE: am Montag, im Mai, vor einer Woche (ago); über + Akk = more than / during (über das Wochenende).
+- With prepositional verbs the case is lexical: denken an + Akk, teilnehmen an + Dat, warten auf + Akk, bestehen auf + Dat.
+~ Movement WITHIN a place = dative: Wir laufen im Park (we run in the park) vs Wir laufen in den Park (we run into the park).
+x Ich lege das Handy auf dem Tisch. => Ich lege das Handy auf den Tisch. | movement to a goal: Akk
+x Ich wohne in die Stadt. => Ich wohne in der Stadt. | location: Dat
+= Häng das Bild an die Wand! – Es hängt schon an der Wand. | Hang the picture on the wall! – It's already hanging on the wall.
+> stellen-stehen, richtung-ort, praep-verben
+
+@ stellen-stehen | B1! | stellen/stehen, legen/liegen, setzen/sitzen, hängen | Positional verb pairs | stellen stehen legen liegen setzen sitzen hängen stecken transitive intransitive weak strong
+- Placing (transitive, weak, + Akk with two-way prepositions): stellen (upright), legen (lying flat), setzen (sit something/someone down; sich setzen), hängen (hängte, gehängt), stecken (put into).
+- Being there (intransitive, strong, + Dat): stehen (stand, stood, gestanden), liegen (lag, gelegen), sitzen (saß, gesessen), hängen (hing, gehangen), stecken (steckte/stak).
+- Upright with a base → stellen/stehen (Flaschen, Gläser, Möbel); flat → legen/liegen (Bücher, Handys, Teppiche); people sit down → sich setzen / sitzen.
+! English "put" covers all: put the bottle → stellen; put the book → legen; put the picture → hängen; put the key in your pocket → stecken.
+x Ich habe das Bild an die Wand gehangen. => Ich habe das Bild an die Wand gehängt. | transitive hängen is weak
+x Das Buch legt auf dem Tisch. => Das Buch liegt auf dem Tisch. | the state: liegen
+= Stell die Gläser in den Schrank, aber leg das Besteck in die Schublade. | Put the glasses in the cupboard but the cutlery in the drawer.
+> praep-wechsel
+
+@ richtung-ort | B1 | Wohin? Wo? Woher? | Direction, location, origin (zu/nach/in, bei/in/an, aus/von) | wohin wo woher zu nach in an aus von bei direction location origin countries
+Typical patterns:
+- Countries/cities without article: nach Italien / in Italien / aus Italien. With article: in die Schweiz / in der Schweiz / aus der Schweiz.
+- People: zu Anna / bei Anna / von Anna.
+- Buildings, institutions: zur Post / in der Post or auf der Post / von der Post; in die Schule / in der Schule / aus der Schule.
+- Open places, surfaces, events: auf den Markt / auf dem Markt / vom Markt; auf eine Party / auf einer Party / von einer Party.
+- Water, edges: an den Strand, an den See / am Strand, am See / vom Strand.
+- Home: nach Hause / zu Hause / von zu Hause.
+~ auf der Post / auf der Bank / auf dem Amt (go to an office for business) vs in der Post (inside the building).
+x Ich fahre zu Deutschland. => Ich fahre nach Deutschland. | countries without article: nach
+x Ich bin in Hause. => Ich bin zu Hause. | home: zu Hause / nach Hause
+= Wir fahren im Sommer ans Meer und dann in die Berge. | In summer we're going to the seaside and then to the mountains.
+> praep-wechsel, praep-dat
+
+@ temporal-praep | B1 | Temporale Präpositionen | Prepositions of time | time prepositions am im um seit vor nach ab bis in während für über innerhalb
+- um (clock time: um 8 Uhr; approx. um Weihnachten), am (days, dates, parts of day: am Montag, am 5. Mai, am Abend; but in der Nacht), im (months, seasons, years with Jahr: im Mai, im Winter, im Jahr 2020), zu (festivals: zu Weihnachten).
+- vor + Dat = ago / before: vor zwei Jahren, vor dem Essen; nach + Dat = after: nach dem Unterricht.
+- seit + Dat = since/for (up to now, verb in present): seit 2019, seit drei Wochen; ab + Dat = from (onwards): ab morgen, ab dem 1. Mai.
+- in + Dat = in (future, after a period): in drei Tagen (in three days' time); innerhalb + Gen = within.
+- für + Akk = for (planned period): für zwei Wochen nach Spanien; über + Akk = over, during: über Ostern.
+- während + Gen = during; bis = until.
+! "for two years" depends: Ich wohne seit zwei Jahren hier (still) / Ich habe zwei Jahre hier gewohnt (finished, no preposition) / Ich gehe für zwei Jahre ins Ausland (planned).
+x Ich lerne Deutsch für zwei Jahre. (still learning) => Ich lerne seit zwei Jahren Deutsch. | ongoing: seit
+x zwei Tage vor => vor zwei Tagen | ago: vor + dative, before the noun
+= In zwei Wochen fahren wir für zehn Tage nach Rom. | In two weeks we're going to Rome for ten days.
+> praesens-gebrauch, uhrzeit-datum
+
+@ praep-genitiv | B2 | Präpositionen mit Genitiv | Prepositions with the genitive | genitive prepositions wegen trotz während statt innerhalb außerhalb aufgrund anhand mithilfe dank laut
+- Common: wegen, trotz, während, (an)statt, innerhalb, außerhalb, oberhalb, unterhalb.
+- Formal (often from nouns): aufgrund, anhand, angesichts, anlässlich, bezüglich, hinsichtlich, infolge, mithilfe, mittels, seitens, zugunsten, zwecks, unweit, jenseits, diesseits, abseits, ungeachtet, kraft, laut (+ Gen/Dat), dank (+ Gen/Dat).
+- Without an article in the plural, or before a strong-ending-less noun, the dative is used: wegen Krankheit; trotz vieler Probleme vs innerhalb fünf Tagen (dat, to avoid an unmarked genitive).
+% Spoken: wegen dem Wetter, trotz dem Regen (dative) — colloquial; written standard requires the genitive. With pronouns: wegen mir (spoken) / meinetwegen (standard).
+x wegen dem Regen (formal letter) => wegen des Regens | written: genitive
+= Aufgrund eines technischen Defekts fällt der Zug aus. | Due to a technical fault the train is cancelled.
+= Während des Studiums arbeitete sie als Kellnerin. | During her studies she worked as a waitress.
+> genitiv-funktion, genitiv-schwund, register
+
+@ postposition | C1 | Postpositionen und Zirkumpositionen | Postpositions and circumpositions | postposition circumposition entlang gegenüber zufolge nach wegen um…willen von…an
+Some prepositions follow their noun or wrap around it:
+- Postpositions: entlang (den Fluss entlang + Akk), gegenüber (dem Bahnhof gegenüber), zufolge (dem Bericht zufolge + Dat), nach (meiner Meinung nach), wegen (des Wetters wegen, formal), halber (der Ordnung halber), zuliebe (dir zuliebe), entgegen (dem Wind entgegen).
+- Circumpositions: um … willen (um des Friedens willen), von … an (von heute an), von … aus (von hier aus), auf … zu (auf das Haus zu), an … entlang (am Fluss entlang), von … her (vom Fenster her), zu … hin (zum Meer hin).
+~ entlang before the noun takes Gen/Dat (formal: entlang des Flusses), after the noun the accusative (den Fluss entlang).
+= Dem Bericht zufolge gab es keine Verletzten. | According to the report, nobody was injured.
+= Von hier aus sieht man die ganze Stadt. | From here you can see the whole city.
+> praep-genitiv
+
+@ praep-abstrakt | C1 | Präpositionen in abstrakter Bedeutung | Abstract uses of prepositions | abstract prepositions unter Umständen auf Deutsch in Eile aus Angst vor Freude zu Fuß
+Prepositions extend into cause, manner, state, means, with fixed choices:
+- Cause: aus (motive: aus Liebe, aus Angst), vor (involuntary reaction: vor Freude weinen, vor Kälte zittern), wegen (general cause), durch (means, agent).
+- Manner/state: in Eile, in Ruhe, unter Druck, mit Absicht, ohne Grund, auf Deutsch, auf diese Weise, zu Fuß, im Allgemeinen, unter Umständen, im Gegenteil.
+~ aus Angst (as a motive: Er log aus Angst) vs vor Angst (uncontrollable: Er zitterte vor Angst).
+x Er weinte aus Freude. => Er weinte vor Freude. | involuntary reaction: vor
+= Sie hat das aus Liebe getan. | She did it out of love.
+> praep-verben
+
+# Adverbs and particles | Adverbs of place (hin/her), time, manner; modal particles (doch, ja, mal…); focus and degree particles
+
+@ adverb-arten | A2 | Adverbien | Adverbs: types and position | adverbs Lokaladverb Temporaladverb Modaladverb Kausaladverb hier dort heute oft gern deshalb
+- Lokal: hier, da, dort, oben, unten, drinnen, draußen, links, rechts, überall, irgendwo.
+- Temporal: heute, gestern, jetzt, bald, damals, oft, immer, nie, manchmal, schon, noch, erst.
+- Modal: gern, leider, sehr, kaum, so, anders, vielleicht, ziemlich.
+- Kausal: deshalb, darum, deswegen, daher, folglich, trotzdem (concessive).
+- Adverbs are invariable; gern has a comparison (lieber, am liebsten), oft (öfter, am häufigsten), bald (eher, am ehesten), viel (mehr, am meisten).
+- Clause-linking adverbs (deshalb, trotzdem, dann, außerdem) count as a Satzglied: they fill the Vorfeld and the verb follows: Deshalb bin ich gekommen.
+! gern + verb = like doing: Ich schwimme gern (I like swimming). lieber = prefer, am liebsten = like most.
+x Ich mag schwimmen. => Ich schwimme gern. | mögen + infinitive is unusual in positive sentences; use gern
+= Ich trinke gern Tee, lieber Kaffee und am liebsten Kakao. | I like tea, prefer coffee and like cocoa best.
+> hin-her, konjunktionaladverb
+
+@ hin-her | B1 | hin und her | hin (away from the speaker) and her (towards the speaker) | hin her hinein heraus herein hinaus rein raus wohin woher direction
+hin = away from the speaker; her = towards the speaker. They combine with prepositions: hinein/herein, hinaus/heraus, hinauf/herauf, hinunter/herunter, hinüber/herüber, hindurch.
+- Komm herein! (come in — I'm inside) / Geh hinein! (go in — I'm outside).
+- Questions: Wohin gehst du? / Wo gehst du hin? Woher kommst du? / Wo kommst du her?
+- Figurative: herausfinden (find out), hinweisen (point out), herstellen (produce), hingehen (go there).
+% Spoken German reduces both to r-: rein, raus, rauf, runter, rüber — without the hin/her distinction.
+= Kommen Sie doch herein! | Do come in!
+= Wo fährst du im Urlaub hin? | Where are you going on holiday?
+> adverb-arten, trennbar
+
+@ modalpartikeln | B2! | Modalpartikeln (Abtönungspartikeln) | Modal particles: doch, ja, mal, eben, halt, denn, wohl, schon | modal particles flavouring particles doch ja mal eben halt denn schon wohl eigentlich bloß nur ruhig etwa einfach
+Unstressed little words in the Mittelfeld that colour the sentence with the speaker's attitude. They cannot stand first and have no exact English equivalent.
+- ja: shared knowledge, "as you know"; surprise: Das ist ja interessant! Du weißt ja, dass…
+- doch: contradiction or reminder, urging: Das habe ich dir doch gesagt! Komm doch mit!
+- mal: softens a command or request: Komm mal her! Kannst du mal helfen?
+- denn: in questions, interest/friendliness or impatience: Wie heißt du denn? Was ist denn los?
+- eben / halt (south): "that's just how it is": Das ist eben so. Dann musst du halt warten.
+- wohl: assumption: Er ist wohl krank.
+- schon: reassurance or concession: Das wird schon klappen. Das ist schon gut, aber…
+- eigentlich: by the way / actually (questions): Wie spät ist es eigentlich?
+- bloß / nur: warnings and wishes: Sei bloß vorsichtig! Wenn ich nur mehr Zeit hätte!
+- ruhig: permission, "go ahead": Nimm dir ruhig noch ein Stück.
+- etwa: in questions, the speaker fears yes: Bist du etwa krank? (You're not ill, are you?)
+- einfach: "just, simply": Das ist einfach toll. Mach es einfach!
+- Combinations in fixed order: ja doch, doch mal, ja wohl, denn eigentlich, halt mal.
+~ Particles are unstressed; stressed doch/ja/schon are different words (DOCH = yes, on the contrary; JA = really do it: Mach das JA nicht!).
+% Without particles spoken German sounds abrupt or even rude: "Komm her!" vs "Komm doch mal her!"
+= Das kann doch nicht wahr sein! | That can't be true!
+= Mach dir keine Sorgen, das schaffst du schon. | Don't worry, you'll manage.
+= Hast du etwa wieder vergessen, einzukaufen? | Don't tell me you've forgotten to do the shopping again?
+> hoeflichkeit, doch-antwort, imperativ, gespraechspartikeln
+
+@ fokuspartikeln | B2 | Fokuspartikeln: nur, auch, sogar, selbst, erst, noch, schon | Focus particles | focus particles nur auch sogar selbst erst noch schon bereits gerade ausgerechnet
+They highlight one constituent and usually stand directly before it; position changes meaning:
+- nur (only), auch (also), sogar / selbst (even), erst (only/not until — time and amounts with expectation of more), noch (still, more), schon/bereits (already), gerade/ausgerechnet (of all things), besonders, vor allem.
+- Nur ich habe ihm Geld gegeben (nobody else) / Ich habe nur ihm Geld gegeben (him only) / Ich habe ihm nur Geld gegeben (only money).
+~ erst vs nur: Er ist erst 18 (only 18 — he'll get older) vs Er hat nur 10 Euro (only, limited). Er kommt erst morgen (not until tomorrow).
+~ selbst before a noun = even (Selbst Kinder wissen das); after it = himself (Der Chef selbst kam).
+x Ich habe nur gestern angerufen. (meaning: only yesterday did I call) => Ich habe erst gestern angerufen. | erst = not until / only (later than expected)
+= Sogar mein Opa hat ein Smartphone. | Even my grandad has a smartphone.
+= Ausgerechnet heute regnet es! | Of all days, it's raining today!
+> erst-nur, negation-position
+
+@ erst-nur | B1! | erst oder nur | erst vs nur ("only") | erst nur only not until time amount
+- erst: only (so far, more will come), not until (later than expected), first: Es ist erst 7 Uhr. Er kommt erst um 9. Ich muss erst essen.
+- nur: only (a limit, nothing more): Ich habe nur 5 Euro. Nur du kannst mir helfen.
+= Ich habe erst drei Kapitel gelesen. | I've only read three chapters (so far).
+= Ich lese nur drei Kapitel, dann höre ich auf. | I'm only reading three chapters, then I'll stop.
+> fokuspartikeln
+
+@ gradpartikel | B1 | Gradpartikeln: sehr, ziemlich, zu, ganz | Degree words | degree particles sehr ziemlich zu ganz besonders etwas recht viel ein bisschen
+sehr (very), ziemlich (rather), ganz (quite — unstressed: fairly good; stressed: completely), recht, etwas/ein bisschen (a little), zu (too), besonders, äußerst, total (colloquial).
+- viel / weit before comparatives: viel besser (not *sehr besser).
+- ganz is ambiguous: ganz gut = quite good (unstressed ganz); GANZ gut = really good; ganz voll = completely full.
+x sehr besser => viel besser | comparatives: viel / noch / weit
+x Ich mag es sehr viel. => Ich mag es sehr. | sehr modifies verbs of feeling directly
+= Das Hotel war ganz okay, aber etwas zu teuer. | The hotel was OK but a bit too expensive.
+> komparation, elativ
+
+@ doch-antwort | A2 | Antwortpartikeln ja, nein, doch | Answer particles: ja, nein, doch | yes no doch answer negative question contradiction
+- ja / nein answer positive questions: Kommst du? – Ja. / Nein.
+- doch contradicts a NEGATIVE question or statement: Kommst du nicht? – Doch! (Yes, I am!) / Du hast keine Zeit, oder? – Doch, ich habe Zeit.
+- Agreeing with a negative question: Nein (Kommst du nicht? – Nein = No, I'm not).
+! English "yes" after a negative question is doch in German. "Ja" would sound like agreeing with the negation.
+x Hast du keinen Hunger? – Ja, ich habe Hunger. => – Doch, ich habe Hunger. | contradicting a negative: doch
+= Du warst nicht da, oder? – Doch, ich war da! | You weren't there, were you? – Yes, I was!
+> modalpartikeln, negation-kein
+
+@ satzadverbien | C1 | Satzadverbien (Kommentaradverbien) | Sentence adverbs (the speaker's comment) | sentence adverbs leider glücklicherweise offensichtlich hoffentlich natürlich angeblich
+Sentence adverbs evaluate the whole statement: leider, glücklicherweise, hoffentlich, natürlich, selbstverständlich, offensichtlich, angeblich, vermutlich, wahrscheinlich, sicherlich, zweifellos, bedauerlicherweise, erstaunlicherweise, ehrlich gesagt.
+- They can be paraphrased "Es ist (leider/klar), dass…" and can stand alone as an answer (Kommst du? – Leider nicht).
+~ hoffentlich = I hope (never "hopefully" in the manner sense); angeblich = allegedly (distance).
+x Ich hoffe hoffentlich, dass… => Hoffentlich… / Ich hoffe, dass… | don't double the hope
+= Hoffentlich regnet es morgen nicht. | I hope it doesn't rain tomorrow.
+= Angeblich hat er im Lotto gewonnen. | He has supposedly won the lottery.
+> vermutung, modalpartikeln
+
+@ interjektionen | B1 | Interjektionen und Gesprächswörter | Interjections and response words | interjections ach oh na tja hm aha pfui igitt au hoppla na ja genau
+ach (ach so = I see; ach was = nonsense), oh, aha (understanding), tja (resignation), na (well; na ja, na und?, na also!), hm, au/aua (pain), igitt/pfui (disgust), hoppla (oops), juhu (joy), oje/ojemine (dismay), pst (quiet), genau (exactly – very common agreement), stimmt, klar, eben, echt?, krass (youth), Mensch! (exasperation).
+= Ach so, jetzt verstehe ich! | Oh, I see — now I get it!
+= Na ja, so schlimm ist es auch nicht. | Well, it's not that bad.
+> gespraechspartikeln

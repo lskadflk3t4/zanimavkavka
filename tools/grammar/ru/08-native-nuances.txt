@@ -1,0 +1,67 @@
+// ===================== Русский 24: native-level nuances =====================
+# Native-level nuances | Transposed tenses and moods, expressive constructions, literary speech forms, colloquial numbers
+
+@ proshedshee-budushchee | C2 | Прошедшее в значении будущего | Past tense for an imminent future (Пошли! Поехали!) | past for future Пошли Поехали Я пошёл imminent action transposition
+A perfective past can announce an action that is about to happen, with urgency: Ну, я пошёл! (I'm off!) Поехали! (Let's go!) Начали! (Let's start!) Всё, я побежал. Пропал я! (I'm done for!). Also in warnings: Если он узнает — пропали мы.
+= Ну всё, я пошёл, до завтра! | Right, I'm off — see you tomorrow!
+= Поехали! (Gagarin) | Let's go!
+> vid-proshedshee, budushchee
+
+@ naglyadno-primernoe | C2 | Совершенный вид в значении повторяемости | Perfective for typical repeated events (бывало, скажет) | perfective repetition наглядно-примерное значение бывало как скажет exemplary
+The perfective future can describe a typical, repeated past or general situation, as a vivid example: Бывало, придёт он вечером, сядет у окна и молчит. Он то улыбнётся, то нахмурится. Как скажет что-нибудь — все смеются. Also in proverbs: Слово не воробей, вылетит — не поймаешь.
+~ This "exemplary" meaning contradicts the textbook rule "repetition = НСВ"; it is natural in narrative and speech for lively description.
+= Бывало, сядет бабушка у печки и начнёт рассказывать сказки. | Grandma would sit down by the stove and start telling fairy tales.
+> vid-proshedshee, grammatikalizaciya
+
+@ imperativ-ekspressivnyj | N | Императив в значении внезапности и условия | Expressive imperative (А он возьми да и скажи) | imperative sudden action возьми да и condition будь у меня expressive
+The 2nd-person singular imperative is used for any person:
+- sudden, unexpected past action: А он возьми да и уйди! (And he just went and left!) Она возьми и расскажи всё.
+- condition: Будь у меня деньги, купил бы дом. Опоздай я на минуту — всё бы пропало.
+- concession: Хоть кричи — никто не услышит.
+- obligation: Все ушли, а я сиди и работай!
+= Мы его ждали, а он возьми и не приди! | We waited for him, and he just didn't turn up!
+> povelitelnoe, uslovnye-predlozheniya
+
+@ chto-za | B2 | Что за + Nom, что ли, что-то | Constructions with что: что за, что ли, что-то | что за what kind of что ли что-то somewhat
+- что за + Nom = what kind of / what a: Что за человек? Что за погода!
+- что ли = "or what?, maybe" (colloquial uncertainty or impatience): Ты оглох, что ли? Пойти, что ли, погулять?
+- что-то = somewhat, for some reason (adverbial): Что-то мне не хочется. Он что-то поздно.
+= Что за чепуха! Ты шутишь, что ли? | What nonsense! Are you joking or what?
+= Что-то холодно сегодня. | It's rather cold today.
+> neopredelennye, chasticy-obzor
+
+@ nesobstvenno-pryamaya | C2 | Несобственно-прямая речь и чужая речь | Free indirect speech and reported voices | free indirect speech несобственно-прямая речь мол якобы будто цитата
+- Free indirect speech (literary): the narrator's third person and past tense mixed with the character's words, questions and particles: Он остановился. Неужели она уже ушла? Нет, не может быть.
+- Markers of reported speech: мол, дескать (colloquial), якобы (allegedly, doubt), будто (бы) (as if, doubt): Он сказал, будто бы видел тебя.
+- Quoting with "типа" (youth): Он такой: «Я не приду», типа обиделся.
+= Она посмотрела на часы. Опять он опаздывает! И почему она всегда должна ждать? | She looked at her watch. Late again! And why did she always have to wait?
+> kosvennaya-rech, chasticy-obzor
+
+@ razg-chisla | N | Разговорные числа и деньги | Colloquial numbers and money | colloquial numbers полтинник сотка стольник тыща косарь двушка трёшка пятёрка
+Spoken Russian has many number nouns: единица, двойка, тройка, четвёрка, пятёрка (also school marks: получить пятёрку = an A), десятка, сотня/сотка/стольник (100 roubles), полтинник (50), тыща/косарь (1000, slang), двушка/трёшка (2-/3-room flat), пятиэтажка, девятка (bus no. 9 or car model). Also: полтора, с половиной, с хвостиком (and a bit).
+= Одолжи мне до завтра пару сотен. | Lend me a couple of hundred till tomorrow.
+= Они купили двушку в центре. | They bought a two-room flat in the centre.
+> chislitelnye, rech-razg
+
+@ ironiya-konstrukcii | N | Экспрессивные конструкции | Expressive and ironic constructions | expressive тот ещё так себе хоть куда ещё бы как же ну да разве что
+Native speech uses grammatical frames with special meanings:
+- тот ещё / ещё тот (ironic "quite a…"): Он ещё тот жулик.
+- так себе (so-so), хоть куда (excellent), что надо (first-rate).
+- Ещё бы! (Of course!) Как же! / Ну да! (ironic: yeah, right). Да ну? (Really?) Вот ещё! (No way!).
+- Repetition with negation: Ждать не дождаться (can't wait). Читать читал, но не понял (as for reading, I did read it, but…).
+- Infinitive + так + infinitive: Гулять так гулять! (If we're celebrating, let's do it properly!)
+= Ты пойдёшь? – Ещё бы! | Are you going? – You bet!
+= Отдыхать так отдыхать! | If we're having a break, let's have a proper one!
+> chasticy-obzor, razg-sintaksis
+
+@ vidovye-trudnosti | C2! | Вид: тонкие случаи | Subtle aspect choices | aspect subtle cases повторяемость с СВ результат отмена контекст глаголы восприятия
+Cases where natives' choices surprise learners:
+- Verbs of perception and mental states: видеть/увидеть, слышать/услышать, понимать/понять, знать (no СВ): Я понял (I've understood, now I get it) vs Я понимал (I understood, then).
+- Single completed act but focus on its manner/time → НСВ: Кто вам это говорил? Вы уже обедали?
+- Repeated actions each with a result in a sequence → СВ allowed within each cycle: Каждый день он вставал, умывался и шёл на работу (НСВ) / Каждый раз, когда он придёт, он приносит цветы (СВ in the clause).
+- Negative and modal contexts: не стоит / не надо + НСВ; не мочь + СВ (unable to complete): Я не могу открыть дверь.
+- Questions about intention with НСВ future: Вы будете выходить? (polite: are you getting off?).
+- Some pairs differ in meaning: решать (try to solve) / решить (solve); сдавать экзамен (take) / сдать (pass); уговаривать (try to persuade) / уговорить (succeed); ловить (try to catch) / поймать.
+x Я сдавал экзамен и получил пятёрку. (= passed) => Я сдал экзамен на пятёрку. | сдавать = take; сдать = pass
+= Я долго уговаривал его, но так и не уговорил. | I spent ages trying to persuade him but never managed to.
+> vid-obzor, vid-obshchefakticheskoe, vid-otricanie, vid-infinitiv

@@ -1,0 +1,228 @@
+// ===================== Русский 13–15: complex sentences, particles, agreement =====================
+# Complex sentences (Сложные предложения) | Coordination, что/чтобы, relative clauses, conditions, concession, cause, purpose, time, consequence, asyndeton
+
+@ sochinenie | A2 | Сочинительные союзы: и, а, но, да, или | Coordinating conjunctions | и а но да или зато однако либо то…то coordination contrast
+- и: and (addition; also "and so": Пошёл дождь, и мы вернулись).
+- а: and/whereas/but (contrast of two different topics, or correction): Я дома, а он на работе. Это не чай, а кофе.
+- но: but (opposition, contrary to expectation): Он устал, но продолжал работать.
+- да (colloquial/folk) = и or но: Жили-были дед да баба.
+- или / либо: or; или … или, либо … либо: either … or; то … то: now … now.
+- зато: but on the other hand (compensation): Дорого, зато качественно.
+- однако: however (bookish).
+- не только …, но и …: not only … but also; как …, так и …: both … and.
+! English "and"/"but" map to и/а/но by meaning: а for contrasting two different things ("I'm a student and he's a teacher" = Я студент, а он преподаватель), но for unexpected contradiction.
+x Я люблю чай, и он любит кофе. (contrast) => Я люблю чай, а он любит кофе. | contrasting two subjects: а
+x Он не врач, но учитель. => Он не врач, а учитель. | correction after negation: а
+= Он небогат, зато очень добрый. | He isn't rich, but he's very kind.
+> a-no, zapyataya
+
+@ a-no | B1! | А или но | а vs но ("but") | а но but contrast opposition correction
+- а: contrast or comparison of two things without contradiction (Брат высокий, а сестра маленькая), correction after не (не чай, а кофе), transition/new topic (А теперь о погоде).
+- но: contradiction of expectation, concession (Он старался, но не смог; Хотя он устал, но…).
+~ "Он умный, а ленивый" sounds odd; "Он умный, но ленивый" (clever, BUT unexpectedly lazy) is right. "Я пошёл, а он остался" (two people contrasted) vs "Я хотел пойти, но не пошёл" (expectation broken).
+= Я хотел позвонить, но забыл. А ты мне почему не позвонил? | I meant to call but forgot. And why didn't you call me?
+> sochinenie
+
+@ chto-chtoby | B1! | Что и чтобы | что (that) vs чтобы (so that / that + wish) | что чтобы that in order to subjunctive past tense infinitive
+- что introduces statements of fact: Я знаю, что он пришёл. Он сказал, что придёт.
+- чтобы (= что + бы) introduces wishes, requests, commands, purposes, and anything not (yet) real: Я хочу, чтобы ты пришёл. Скажи ему, чтобы он позвонил. Я пришёл, чтобы помочь.
+- After чтобы: PAST TENSE form if the subjects differ (Я хочу, чтобы ты пришёл), INFINITIVE if the subject is the same (Я пришёл, чтобы помочь; Я хочу помочь).
+- Verbs that take чтобы: хотеть, желать, требовать, просить, сказать (= tell to), велеть, настаивать, следить, стараться (with infinitive), важно/нужно/надо (чтобы).
+- Doubt after negated verbs of thinking: Я не думаю, чтобы он пришёл (also что).
+! English "I want you to come" = Я хочу, чтобы ты пришёл (*Я хочу тебя прийти is impossible).
+x Я хочу, что ты пришёл. => Я хочу, чтобы ты пришёл. | wish: чтобы
+x Я хочу, чтобы ты придёшь. => Я хочу, чтобы ты пришёл. | чтобы + past tense form
+x Скажи ему прийти. => Скажи ему, чтобы он пришёл. | reported command: чтобы
+= Мама просила, чтобы мы не опаздывали. | Mum asked us not to be late.
+> uslovnoe, celevye, kosvennaya-rech
+
+@ kosvennaya-rech | B1 | Косвенная речь | Reported speech | reported speech indirect speech что ли чтобы no backshift tense
+Russian keeps the tense of the original words (no backshift): «Я устал» → Он сказал, что устал. «Я приду» → Он сказал, что придёт.
+- Statements: что. Yes/no questions: ли. Wh-questions: the question word. Commands/requests: чтобы + past form.
+- Pronouns change as logic requires.
+! English "He said he was tired" backshifts; Russian keeps the present: Он сказал, что устал / что он устаёт (present for ongoing).
+x Он сказал, что он был болен. (meaning he is ill now) => Он сказал, что он болен. | no backshift
+= Она спросила, где я живу и когда я уезжаю. | She asked where I lived and when I was leaving.
+> chto-chtoby, li-kosvennyj
+
+@ otnositelnye-predlozheniya | B1 | Придаточные определительные | Relative clauses (который and others) | relative clauses который кто что где куда когда comma
+The relative clause follows its noun (or a demonstrative correlate) and is always enclosed in commas. Main word: который (see "Relative pronouns"); also кто (after тот, все, каждый, никто), что (after то, всё, ничего; and for whole clauses), где/куда/откуда/когда, чей.
+- The который-word normally starts the clause, but the genitive "whose" comes after its noun: Писатель, книгу которого я читаю…
+x Книга, что я читаю, интересная. (spoken) => Книга, которую я читаю, интересная. | standard: который
+= Это та самая девушка, о которой я тебе рассказывал. | This is the girl I told you about.
+> kotoryj, korrelyaty
+
+@ korrelyaty | B2 | Соотносительные слова: тот, кто / то, что | Correlatives (тот, кто; то, что; там, где) | correlatives тот кто то что там где так как столько сколько
+A demonstrative in the main clause points to a subordinate clause:
+- тот, кто (the one who), те, кто (those who — verb singular or plural), то, что (what, the fact that), там, где, туда, куда, тогда, когда, так, как, такой, какой, столько, сколько.
+- The correlate takes the case required in the main clause; the relative word the case required in its own clause: Я благодарен тому, кто мне помог. Я думаю о том, что ты сказал. Всё зависит от того, когда он придёт.
+- то, что is required after prepositions: Я рад тому, что ты пришёл. Дело в том, что… (The thing is…).
+! English "what" in "I understand what you mean" = то, что; "the fact that" = то, что; preposition + clause needs то: благодаря тому, что…
+x Я думаю о что ты сказал. => Я думаю о том, что ты сказал. | preposition + то + clause
+= Кто рано встаёт, тому Бог подаёт. | The early bird catches the worm.
+= Дело в том, что у меня нет времени. | The thing is, I don't have time.
+> kotoryj, otnositelnye-predlozheniya
+
+@ uslovnye-predlozheniya | B1 | Условные предложения | Conditional sentences (real and unreal) | conditional если если бы то when if unreal real
+- Real: если + indicative (future for future!): Если будет дождь, мы останемся дома. Если хочешь, приходи.
+- Unreal: если бы + past, бы + past in the main clause (any time reference): Если бы я знал, я бы пришёл.
+- то (then) can open the main clause: Если ты устал, то отдохни.
+- Without если: imperative-conditional (colloquial/literary): Будь у меня деньги, я бы купил дом. Приди он вовремя, всё было бы хорошо.
+- раз (since, if as is known) = поскольку: Раз ты пришёл, помоги.
+- в случае если / в случае + Gen (formal).
+! English "if it rains tomorrow" (present) = если завтра будет дождь (future!).
+x Если завтра идёт дождь… => Если завтра будет дождь… | real future condition: future tense
+= Знай я об этом раньше, я бы не поехал. | Had I known about it earlier, I wouldn't have gone.
+> uslovnoe, li-kosvennyj
+
+@ ustupitelnye | B2 | Уступительные предложения | Concessive clauses | concessive хотя несмотря на то что хоть как ни что бы ни although even though
+- хотя (хоть, colloquial) + (но/однако in the main clause, optional): Хотя было поздно, мы ещё работали.
+- несмотря на то что (formal): Несмотря на то что шёл дождь, мы пошли гулять. Noun version: несмотря на + Acc: несмотря на дождь.
+- пусть / пускай (even if, granted): Пусть он богат, но он несчастлив.
+- как (бы) ни, что (бы) ни, кто (бы) ни, где (бы) ни (however, whatever…): Как ни старался, не смог.
+- даже если (even if).
+x Несмотря на дождя => Несмотря на дождь | несмотря на + accusative
+= Хотя я его давно знаю, я его не понимаю. | Although I've known him for a long time, I don't understand him.
+> ne-ni, a-no
+
+@ prichinnye | B1 | Причинные предложения | Causal clauses | because потому что так как поскольку ибо благодаря тому что из-за того что
+- потому что (because; usually after the main clause): Я не пришёл, потому что болел. Can split for emphasis: Я не пришёл потому, что болел (stress on the reason).
+- так как (since, as; often first): Так как было поздно, мы взяли такси.
+- поскольку (since, formal), ибо (bookish), благодаря тому что (positive), из-за того что (negative), в связи с тем что (formal).
+- Answer to почему?: Потому что… (never *Так как…).
+x — Почему? — Так как болел. => — Почему? — Потому что болел. | answering почему: потому что
+= Поскольку все согласны, начнём. | Since everyone agrees, let's start.
+> korrelyaty, dlya-radi
+
+@ celevye | B1 | Целевые предложения | Purpose clauses | purpose чтобы для того чтобы с тем чтобы in order to
+чтобы / для того чтобы (formal) / с тем чтобы (bookish) + infinitive (same subject) or past form (different subject): Я пришёл, чтобы поговорить. Я пришёл, чтобы ты не скучал.
+- After motion verbs the infinitive alone can express purpose: Я пришёл поговорить. Пойдём гулять.
+= Я учу русский, чтобы читать Толстого в оригинале. | I'm learning Russian so I can read Tolstoy in the original.
+> chto-chtoby
+
+@ vremennye | B1 | Временные предложения | Temporal clauses | when когда пока пока не как только после того как прежде чем до того как с тех пор как
+- когда (when, whenever), пока (while), пока не (until — with СВ: Подожди, пока он не придёт), как только (as soon as), после того как (after), перед тем как / прежде чем / до того как (before — often with infinitive: Прежде чем ответить, подумай), с тех пор как (since), в то время как (while; whereas), едва (hardly … when), лишь только.
+- Aspect: когда + СВ = after it was done; когда + НСВ = while it was happening: Когда он прочитал письмо, он заплакал / Когда он читал письмо, он плакал.
+- Future events in temporal clauses take the future: Когда я приеду, я позвоню.
+~ пока не + СВ means "until" (not negation!): Сиди здесь, пока я не вернусь (until I come back).
+x Когда я приезжаю завтра, я позвоню. => Когда я приеду завтра, я позвоню. | future meaning: future tense
+= Как только он вошёл, все замолчали. | As soon as he came in, everyone went quiet.
+> vid-proshedshee, vremya-predlogi
+
+@ sledstvie | B2 | Придаточные следствия и степени | Clauses of consequence and degree | so that так что так … что настолько … что поэтому consequence result
+- так что (so, as a result): Шёл дождь, так что мы остались дома.
+- так / такой / настолько / столько … что (so … that): Он так устал, что сразу уснул. Это такая сложная задача, что никто не решил.
+- Adverbs: поэтому, потому, следовательно, значит (colloquial "so").
+x Он был такой усталый, так что уснул. => Он так устал, что уснул. | degree: так … что
+= Было так холодно, что замёрзла река. | It was so cold that the river froze.
+> prichinnye
+
+@ sravnitelnye-pred | B2 | Сравнительные придаточные | Comparative clauses | as if как будто словно точно как чем тем
+- как (as), как будто / будто / словно / точно (as if — indicative): Он смотрел на меня, как будто не узнавал.
+- чем … тем (the more … the more): Чем больше читаешь, тем больше знаешь.
+- чем + clause after comparatives: Это сложнее, чем я думал.
+- Literary comparisons with Instr: летит стрелой.
+= Чем раньше начнём, тем раньше закончим. | The sooner we start, the sooner we'll finish.
+> sravnitelnaya
+
+@ bessoyuznye | C1 | Бессоюзные сложные предложения | Asyndetic complex sentences (punctuation shows the relation) | asyndeton bessoyuznye двоеточие тире comma semantic relations
+Clauses joined without conjunctions; the punctuation shows the meaning:
+- Comma / semicolon: simultaneous or sequential events: Светит солнце, поют птицы.
+- Colon (:): the second clause explains, gives the reason or content (= потому что / а именно / что): Я не пошёл: было холодно. Я знаю: ты прав.
+- Dash (—): contrast, condition, consequence, sudden change (= а / если / поэтому): Назвался груздем — полезай в кузов. Я пришёл — тебя нет.
+~ This is a key feature of good written Russian and of literary style; reading the colon/dash as hidden conjunctions is essential.
+= Будет дождь — останемся дома. | If it rains, we'll stay at home.
+= Я понял: он не придёт. | I realised he wouldn't come.
+> tire, dvoetochie, zapyataya
+
+# Particles (Частицы) | же, ведь, вот, ну, -то, да, уж, ли, разве, даже, только, лишь, именно, ещё, уже, всё-таки, мол
+
+@ chasticy-obzor | B2! | Частицы: же, ведь, вот, ну, -то, уж | Discourse particles | particles же ведь вот ну -то уж да ли emphasis modal particles Russian
+Unstressed particles colour the speaker's attitude, like German modal particles:
+- же: emphasis, "after all", insistence, "the same": Я же говорил! (I TOLD you!) Иди же! Тот же человек. Где же он?
+- ведь: "after all, you know" (giving an obvious reason): Ведь ты обещал!
+- вот: pointing, emphasis: Вот это да! Вот так. Вот почему…
+- ну: hesitation, urging, concession: Ну, давай! Ну и что? Ну ладно.
+- -то: topic or contrast: Я-то знаю, а вот он… Работа-то есть, а денег нет.
+- уж: emphasis "really": Уж очень холодно. Не так уж плохо.
+- да: "come on, but": Да ладно! Да не волнуйся ты!
+- ли, разве, неужели: questions (see Questions).
+- -ка (softening imperatives): Дай-ка посмотреть! Ну-ка!
+- мол, дескать (reporting someone's words, colloquial): Он сказал, мол, занят.
+- якобы (allegedly, with doubt).
+~ Many of these have no English equivalent and are conveyed by stress or tone; without them spoken Russian sounds flat.
+= Ты же знаешь, что я не люблю опаздывать! | You KNOW I hate being late!
+= Скажи-ка мне, где ты был? | Tell me, then, where have you been?
+> klitiki, razve-neuzheli, fokusnye
+
+@ fokusnye | B2 | Ограничительные и усилительные частицы | Focus particles: только, лишь, даже, именно, ещё, уже | только лишь даже именно ещё уже и тоже также focus particles position
+They stand directly before the word in focus:
+- только / лишь (only): Только он знает. Он только знает (he only knows, doesn't do).
+- даже (even): Даже дети знают.
+- именно (exactly, precisely): Именно это я и хотел сказать.
+- и (also, even): И я тоже. Он и не думал (he didn't even think of it).
+- тоже vs также: тоже = "too, the same as the other" (Я тоже); также = "also, in addition" (Он также говорит по-французски).
+- ещё (still, more, yet) vs уже (already, no longer): Он ещё спит. Он уже не спит. Ещё не (not yet) / уже не (no longer).
+x Я также. (= me too) => Я тоже. | agreement with someone: тоже
+x Он ещё не живёт здесь. (= no longer) => Он уже не живёт здесь. | no longer: уже не
+= Я тоже люблю джаз, а также классику. | I like jazz too, and classical music as well.
+> chasticy-obzor
+
+@ vsyo-taki | C1 | Всё-таки, всё равно, ведь, ли | Concessive and evaluative particles | всё-таки всё равно же всё же тем не менее нечего
+- всё-таки / всё же (still, after all, nevertheless): Я всё-таки пойду.
+- всё равно (anyway, all the same; "I don't care"): Он всё равно не поймёт. Мне всё равно.
+- тем не менее (nevertheless — bookish).
+= Он опоздал, но всё-таки пришёл. | He was late, but he came after all.
+= Мне всё равно, что он скажет. | I don't care what he says.
+> chasticy-obzor
+
+# Agreement (Согласование) | Number with quantities, Вы, gender of professions, collective nouns, predicate agreement
+
+@ soglasovanie-chisl | B2! | Согласование сказуемого с количественными словами | Predicate agreement with numbers and quantities | agreement predicate numbers пришло пять человек пришли много большинство несколько
+With a numeral, много, мало, несколько, сколько, большинство, ряд, часть as subject, the verb can be singular (neuter in the past) or plural:
+- Singular/neuter: the group as a whole, inanimate subjects, approximate numbers, existence: Пришло пять человек. Прошло два года. Было много людей. В классе учится двадцать учеников.
+- Plural: individual action, animate, definite group, with a pronoun or agreeing adjective: Пять студентов сдали экзамен. Все пять человек пришли. Эти двое ушли.
+- With 2–4 the plural is more common: Два студента пришли.
+- большинство / ряд / часть + Gen pl: singular in formal style, plural increasingly in speech: Большинство студентов сдало/сдали экзамен.
+= Прошло три года. | Three years passed.
+= Пять студентов получили отличные оценки. | Five students got excellent marks.
+> chislitelnye-soglasovanie, soglasovanie-osnovnoe
+
+@ soglasovanie-osnovnoe | A2 | Согласование: основные правила | Basic agreement rules | agreement subject verb gender number adjective noun past tense
+- Verb (present/future) agrees with the subject in person and number; past tense in gender and number.
+- Adjectives, participles, ordinal numbers and pronouns agree with their noun in gender, number and case.
+- Coordinated subjects: plural verb: Мама и папа пришли. With the verb before them, singular is possible: Пришёл брат и сестра (literary).
+- Мы с тобой (= you and I) → plural verb: Мы с тобой пойдём.
+- кто → masculine singular (Кто пришёл?), что → neuter singular (Что случилось?).
+= Мои новые соседи очень приятные люди. | My new neighbours are very nice people.
+> soglasovanie-vy, soglasovanie-chisl, my-s-toboj
+
+@ soglasovanie-vy | B1! | Согласование с Вы | Agreement with polite Вы | Вы agreement plural verb short adjective full adjective singular
+- Verb: always plural: Вы пришли, Вы знаете.
+- Short adjectives and participles: plural: Вы правы, Вы готовы, Вы заняты?
+- Full adjectives and nouns: singular, by the person's gender: Вы такая добрая! Вы настоящий друг.
+x Вы был прав. => Вы были правы. | verb and short form plural
+x Вы очень добрые! (to one person) => Вы очень добрый / добрая! | full adjective singular
+= Анна Петровна, Вы так добры! Вы просто замечательный человек. | Anna Petrovna, you're so kind! You're a wonderful person.
+> ty-vy, kratkie
+
+@ rod-professij | B2 | Род названий профессий | Gender of professions (врач пришла) | professions gender врач пришла директор female masculine noun feminine agreement
+Many profession nouns are grammatically masculine but refer to women too: врач, директор, профессор, инженер, юрист, бухгалтер, президент, министр.
+- Adjectives stay masculine: хороший врач (even for a woman), but the past verb usually agrees with the person: Врач пришла (colloquial, now standard) / Врач пришёл (formal).
+- Feminine forms exist but may sound colloquial or pejorative: врачиха, директорша, профессорша; neutral ones: учительница, студентка, переводчица, писательница, журналистка.
+- Feminitives (авторка, блогерка, редакторка) are a recent, debated trend.
+% "Наш новый врач пришла" is accepted in speech; "наша новая врач" is colloquial/non-standard for many speakers.
+= Мой врач сказала, что всё в порядке. | My doctor said everything was fine.
+> rod, gender-ru
+
+@ my-s-toboj | B1 | Мы с тобой | "you and I": мы с тобой, мы с ним | мы с тобой мы с ним we with you inclusive
+Russian says "we with you" for "you and I": мы с тобой (you and I), мы с другом (my friend and I), вы с ним (you and he). The verb is plural. мы с тобой can be ambiguous (we-with-you = 2 or more people) but normally means two.
+x Я и ты пойдём. (neutral) => Мы с тобой пойдём. | natural Russian: мы с тобой
+= Мы с братом ездили в Сибирь. | My brother and I went to Siberia.
+> tvoritelnyj, soglasovanie-osnovnoe
+
+@ kofe | N | Род слова «кофе» и другие колебания | Gender fluctuations (кофе, тюль, туфля…) | кофе gender masculine neuter норма колебания тюль туфля
+кофе is traditionally masculine (чёрный кофе); the neuter (чёрное кофе) has been accepted as colloquial since the 2000s and is extremely common — but still a marker for purists. Similar fluctuations: тюль (m), шампунь (m; f colloquial), туфля (f; туфель m colloquial), рельс (m), тапок/тапка, ставень/ставня, вуаль (f), жираф/жирафа (both).
+% A native-level point: knowing which variants are "norm", "acceptable" or "substandard" in educated speech.
+= Мне, пожалуйста, один чёрный кофе. | One black coffee, please.
+> nesklonyaemye, normy

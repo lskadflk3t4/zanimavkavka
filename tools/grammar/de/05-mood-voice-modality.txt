@@ -1,0 +1,284 @@
+// ===================== Deutsch 9–12: mood, voice, modality, infinitives and participles =====================
+# Mood (Modus): Konjunktiv II and I | Unreal conditions, wishes, politeness; indirect speech
+
+@ konj2-formen | B1 | Konjunktiv II: Formen | Subjunctive II: forms | Konjunktiv II würde hätte wäre könnte käme ginge forms synthetic
+- würde + infinitive: the usual form for most verbs: ich würde kommen, du würdest kaufen.
+- Synthetic forms (from the Präteritum stem + Umlaut + -e endings) are standard for: sein (wäre), haben (hätte), werden (würde), the modals (könnte, müsste, dürfte, sollte, wollte, möchte), wissen (wüsste), and common in writing for frequent strong verbs: käme, ginge, gäbe, bliebe, fände, hielte, läge, stünde/stände, täte, ließe, wüsste, bräuchte.
+- Past: hätte/wäre + Partizip II: Ich wäre gekommen. Ich hätte das gemacht. With modals: hätte + infinitive + modal infinitive: Ich hätte kommen können.
+- Weak verbs' synthetic forms look like the Präteritum (ich machte), so würde is used.
+% Archaic synthetic forms (hülfe, stürbe, empföhle, schwömme) sound stilted or humorous; use würde. Spoken "bräuchte" (from weak brauchen) is now accepted.
+x Wenn ich Zeit würde haben … => Wenn ich Zeit hätte … | haben: hätte, not würde haben
+= Wenn ich reich wäre, würde ich die Welt bereisen. | If I were rich, I'd travel the world.
+= Ich hätte dir helfen können. | I could have helped you.
+> konj2-gebrauch, irreale-bedingung
+
+@ konj2-gebrauch | B1 | Konjunktiv II: Gebrauch | Subjunctive II: uses | unreal hypothetical wish politeness als ob would could should
+- Unreal or hypothetical conditions: Wenn ich Zeit hätte, käme ich mit.
+- Unreal wishes: Wenn ich doch mehr Zeit hätte! Hätte ich nur nichts gesagt!
+- Politeness: Könnten Sie mir helfen? Ich hätte gern einen Kaffee. Würden Sie bitte…?
+- Advice and suggestions: An deiner Stelle würde ich… Du solltest… Wie wäre es mit…?
+- Unreal comparisons: Er tut so, als ob er krank wäre / als wäre er krank.
+- Cautious statements: Das dürfte stimmen. Ich würde sagen…
+- Almost-events: Fast/Beinahe wäre ich gefallen.
+- Replacement of Konjunktiv I in indirect speech when KI = indicative.
+- Consequence clauses: zu … als dass: Es ist zu kalt, als dass wir baden könnten.
+! English uses past tense for unreal present (If I had time); German uses Konjunktiv II (hätte), never the indicative Präteritum: *Wenn ich Zeit hatte = "Whenever I had time".
+= Fast hätte ich den Zug verpasst. | I almost missed the train.
+= Ich an deiner Stelle würde das nicht machen. | If I were you I wouldn't do that.
+> konj2-formen, irreale-bedingung, hoeflichkeit, als-ob
+
+@ irreale-bedingung | B1! | Irreale Bedingungssätze | Unreal conditionals (present and past) | conditional if unreal wenn hätte wäre würde past conditional mixed
+- Present/future: Wenn + KII (verb last), KII main clause: Wenn ich Zeit hätte, würde ich kommen.
+- Past: Wenn + hätte/wäre + Partizip II, hätte/wäre + Partizip II: Wenn ich das gewusst hätte, wäre ich gekommen.
+- Mixed: Wenn ich damals studiert hätte, hätte ich jetzt einen besseren Job.
+- Without wenn: verb first: Hätte ich Zeit, würde ich kommen. Wäre er pünktlich gewesen, hätten wir den Zug erreicht.
+- With modal in the past: Wenn du hättest kommen wollen, … (Ersatzinfinitiv).
+- Main-clause opening with "so" or "dann" is possible: Hätte ich Geld, so würde ich…
+~ "würde" in the wenn-clause is grammatical but avoided in good style (Wenn er kommen würde → Wenn er käme). In speech it's normal.
+x Wenn ich Zeit hatte, würde ich kommen. => Wenn ich Zeit hätte, würde ich kommen. | unreal: Konjunktiv II
+x Wenn ich es gewusst hätte, würde ich gekommen sein. => …, wäre ich gekommen. | past: wäre/hätte + participle
+= Hätten wir das früher gewusst, hätten wir anders entschieden. | Had we known that earlier, we would have decided differently.
+> konditional, konj2-formen, verberst
+
+@ als-ob | B2 | als ob, als wenn, als + Verb | Unreal comparison: as if | als ob als wenn als wäre as if as though
+als ob / als wenn + verb last, or als + verb directly: Er tut, als ob er schliefe / als würde er schlafen / als schliefe er.
+- Konjunktiv II is most common; Konjunktiv I occurs in writing (als ob er schlafe); indicative in speech (als ob er schläft).
+- Past: als ob er nichts gehört hätte.
+= Sie sieht aus, als hätte sie nicht geschlafen. | She looks as if she hasn't slept.
+= Tu nicht so, als ob du nichts wüsstest! | Don't act as if you didn't know anything!
+> konj2-gebrauch, vergleichssatz
+
+@ konj1-formen | B2 | Konjunktiv I: Formen | Subjunctive I: forms | Konjunktiv I sei habe werde könne komme forms infinitive stem
+Infinitive stem + -e, -est, -e, -en, -et, -en: er komme, er habe, er könne, er werde, er wisse. sein is special: ich sei, du sei(e)st, er sei, wir seien, ihr seiet, sie seien.
+- Distinct from the indicative mainly in the 3rd person singular (er habe vs er hat) and with sein in all persons. Where KI = indicative (ich habe, wir haben, sie haben), Konjunktiv II replaces it (ich hätte, sie hätten).
+- Past: sei/habe + Partizip II: er sei gekommen, er habe gesagt. Future: er werde kommen.
+= Er sagt, er habe keine Zeit. | He says he has no time.
+= Sie behaupten, sie hätten nichts gewusst. | They claim they knew nothing. (KII because "sie haben" = indicative)
+> indirekte-rede, konj1-sonstiges
+
+@ indirekte-rede | B2! | Indirekte Rede | Reported (indirect) speech | indirect speech reported speech Konjunktiv I Konjunktiv II er sagte er sei news
+In written and formal German (news, reports, academic texts) reported statements use Konjunktiv I to show that the speaker reports without vouching for the content.
+- Tense: Konjunktiv I has only three "times": present (er sei), past (er sei gewesen, er habe gemacht — for all past tenses) and future (er werde kommen). No backshift.
+- Replacement rule: if KI = indicative, use KII; if KII is then also identical with the indicative (weak verbs), use würde: Sie sagten, sie hätten (KII for haben) / sie würden kommen.
+- Questions: ob / W-word: Er fragte, ob ich Zeit habe / wann ich komme.
+- Commands: sollen / mögen: Er sagte, ich solle warten. Sie bat, man möge leise sein.
+- Pronouns and place/time words change perspective: "Ich komme morgen" → er komme am nächsten Tag.
+% In everyday speech the indicative (Er hat gesagt, er ist krank) or Konjunktiv II (er wäre krank) is normal. KII in reported speech can suggest doubt; the indicative suggests the reporter accepts it.
+~ Konjunktiv I is the journalistic signal of distance: "Der Minister sagte, die Lage sei stabil" — the paper does not claim it is stable.
+x Er sagte, dass er krank war. (formal report) => Er sagte, er sei krank. / …, dass er krank sei. | written reports: Konjunktiv I
+= Die Sprecherin erklärte, man habe alle Möglichkeiten geprüft. | The spokeswoman said that all options had been examined.
+= Er fragte mich, ob ich mitkommen wolle. | He asked me whether I wanted to come along.
+> konj1-formen, zeitenfolge, register
+
+@ konj1-sonstiges | C2 | Konjunktiv I: weitere Verwendungen | Other uses of Subjunctive I | Konjunktiv I Es lebe man nehme sei es wie es sei optative jussive recipe
+Besides indirect speech, Konjunktiv I appears in fixed or formal uses:
+- Wishes and blessings (optative): Es lebe die Freiheit! Gott sei Dank! Möge er in Frieden ruhen. Der Herr sei mit euch.
+- Instructions in recipes, mathematics, old manuals (jussive): Man nehme 200 g Mehl. Gegeben sei ein Dreieck ABC. Es sei x = 5.
+- Concessive formulae: Sei es, wie es sei. Wie dem auch sei. Koste es, was es wolle. Er sei noch so reich – …
+= Koste es, was es wolle – wir machen das. | Whatever it costs, we're doing it.
+= Man nehme drei Eier und einen Liter Milch. | Take three eggs and a litre of milk.
+> konj1-formen, konzessiv
+
+@ imperativ-modus | A2 | Imperativ als Modus | The imperative mood (see also Verb forms) | imperative mood commands requests
+The imperative is the mood of direct commands and requests; it exists only for du, ihr, Sie and wir (Gehen wir!). Softened with particles (mal, doch, bitte, ruhig, schon) or replaced by more polite forms: Konjunktiv II questions (Könnten Sie…?), modal verbs (Du sollst…), infinitives (Nicht hinauslehnen!), passive (Jetzt wird aufgeräumt!).
+= Mach doch mal das Fenster auf! | Go on, open the window!
+> imperativ, hoeflichkeit
+
+# Voice (Genus verbi): the passive | Vorgangspassiv, Zustandspassiv, impersonal passive, bekommen-passive and alternatives to the passive
+
+@ passiv-vorgang | B1 | Vorgangspassiv (werden-Passiv) | Process passive (werden + participle) | passive werden Partizip wird gemacht wurde gebaut ist gebaut worden von durch
+werden + Partizip II describes an action/process with the focus on what happens: Das Haus wird gebaut.
+- Tenses: Präsens wird gebaut, Präteritum wurde gebaut, Perfekt ist gebaut worden (worden, not geworden!), Plusquamperfekt war gebaut worden, Futur wird gebaut werden.
+- The accusative object of the active becomes the subject; a dative object stays dative: Man hilft mir → Mir wird geholfen.
+- Agent: von + Dativ (the doer: von der Polizei); durch + Akk (the means or intermediary: durch einen Boten, durch ein Erdbeben).
+- With modals: Das muss gemacht werden. Das hätte gemacht werden müssen.
+x Das Haus ist 1990 gebaut geworden. => Das Haus ist 1990 gebaut worden. | passive perfect: worden
+x Ich wurde geholfen. => Mir wurde geholfen. | dative objects stay dative
+= Der Täter wurde von der Polizei festgenommen. | The offender was arrested by the police.
+= Die Stadt wurde durch ein Erdbeben zerstört. | The city was destroyed by an earthquake.
+> passiv-zustand, unpersoenliches-passiv, passiversatz
+
+@ passiv-zustand | B2! | Zustandspassiv (sein-Passiv) | Statal passive (sein + participle) | Zustandspassiv sein Partizip ist geöffnet ist geschlossen state result
+sein + Partizip II describes the STATE resulting from an action: Die Tür ist geöffnet (= open now). Vorgangspassiv describes the ACTION: Die Tür wird geöffnet (= someone is opening it).
+- Only possible with verbs whose action produces a result: Das Fenster ist geputzt; *Der Hund ist gestreichelt (no lasting result).
+- Tenses: Das Geschäft ist/war geschlossen; past of the state: war geschlossen gewesen (rare).
+! English "The shop is closed" is ambiguous; German distinguishes: ist geschlossen (state) vs wird geschlossen (is being closed / closes).
+~ "Ist das Essen schon gekocht?" (is it ready) vs "Wird das Essen schon gekocht?" (is someone cooking it right now).
+= Die Bank ist heute geschlossen. | The bank is closed today. (state)
+= Die Bank wird um 16 Uhr geschlossen. | The bank closes at 4 pm. (action)
+> passiv-vorgang, partizip-adj
+
+@ unpersoenliches-passiv | C1 | Unpersönliches Passiv | Impersonal passive (Es wird getanzt) | impersonal passive Es wird getanzt Hier wird nicht geraucht intransitive verbs subjectless
+Intransitive verbs (no accusative) can form a passive with no subject at all: Es wird getanzt (people are dancing); with something else in first position, es disappears: Heute wird getanzt. Jetzt wird geschlafen! (a command). Mir wird geholfen.
+- The verb is always 3rd singular.
+- Used for activities without naming who does them, for rules and for strong commands.
+! English has nothing like it; translate with "there is…", "people…", or the active: Hier wird nicht geraucht = No smoking here.
+x Heute es wird gefeiert. => Heute wird gefeiert. | es only as a Vorfeld filler
+= Am Samstag wurde bis in die Nacht gefeiert. | On Saturday there was partying into the night.
+= Jetzt wird nicht mehr diskutiert! | No more discussion now!
+> es-funktionen, passiv-vorgang
+
+@ bekommen-passiv | C1 | Rezipientenpassiv (bekommen-Passiv) | Recipient passive (bekommen/kriegen + participle) | bekommen Passiv kriegen erhalten dative passive Rezipientenpassiv
+With verbs that have a dative recipient + accusative thing, the recipient can become the subject with bekommen (neutral), kriegen (colloquial) or erhalten (formal): Er bekam das Paket zugeschickt (= Ihm wurde das Paket zugeschickt). Ich habe ein Buch geschenkt bekommen.
+~ The dative passive with werden (Mir wurde gesagt) keeps the recipient in the dative; the bekommen-passive makes it the subject — preferred in speech: Ich habe gesagt bekommen, dass…
+= Sie bekam den Preis überreicht. | She was presented with the prize.
+= Ich habe zum Geburtstag ein Fahrrad geschenkt gekriegt. | I was given a bike for my birthday. (colloquial)
+> passiv-vorgang, grammatikalisierung
+
+@ passiversatz | B2 | Passiversatzformen | Alternatives to the passive | passive alternatives man sich lassen sein zu -bar -lich gehören
+German often avoids werden-passive with:
+- man: Man baut hier ein Hotel.
+- sich lassen + infinitive (= can be done): Das lässt sich reparieren.
+- sein + zu + infinitive (= can / must be done): Das ist leicht zu verstehen (can). Die Rechnung ist sofort zu bezahlen (must).
+- adjectives in -bar, -lich, -fähig (= can be done): lesbar, verständlich, waschbar, transportfähig.
+- reflexive middle: Das Buch verkauft sich gut. Die Tür öffnet sich.
+- Funktionsverbgefüge: zur Anwendung kommen, Zustimmung finden, in Kraft treten.
+- gehören + Partizip II (colloquial, = should be): Der gehört bestraft!
+- bekommen-Passiv.
+~ sein + zu is ambiguous between possibility and necessity; context decides: Das ist nicht zu ändern (cannot be changed) / Die Formulare sind bis Montag abzugeben (must be handed in).
+= Der Text ist leicht zu übersetzen. | The text is easy to translate.
+= Diese Pilze sind nicht essbar. | These mushrooms aren't edible.
+> lassen, man, funktionsverbgefuege, modales-partizip
+
+@ medium | C2 | Medialkonstruktion (sich + Verb) | Middle voice constructions | middle voice Mediopassiv sich liest sich gut Das Buch verkauft sich gut sich lassen
+A reflexive form without an agent expressing a property of the subject: Das Buch liest sich gut, Der Stoff wäscht sich leicht, Die Tür öffnet sich. Impersonal: Hier wohnt es sich gut, Mit ihm arbeitet es sich angenehm.
+~ It differs from the passive (no implied agent) and from true reflexives (the subject does not act on itself). Usually needs an adverb (gut, leicht, schwer).
+= In dieser Stadt lebt es sich angenehm. | Life in this city is pleasant.
+> reflexive-verben, passiversatz
+
+# Modality | Modal verbs, their objective and subjective meanings, modal-like verbs and expressions of probability
+
+@ modalverben-formen | A2 | Modalverben: Formen | Modal verbs: forms | modal verbs können müssen dürfen sollen wollen mögen möchten forms
+können, müssen, dürfen, sollen, wollen, mögen (+ möchte). Present: vowel change and no ending in 1st/3rd singular: ich kann, er kann; ich muss, ich darf, ich soll, ich will, ich mag. Präteritum without Umlaut: konnte, musste, durfte, sollte, wollte, mochte. KII with Umlaut (except sollte, wollte): könnte, müsste, dürfte, möchte.
+- They take a bare infinitive at the end: Ich kann gut schwimmen.
+- Perfect: Ersatzinfinitiv with a dependent verb (Ich habe arbeiten müssen); participle alone (Ich habe das nicht gewollt).
+- The infinitive is often dropped when obvious: Ich muss nach Hause (gehen). Kannst du Deutsch? Ich will das nicht.
+x Er kannt schwimmen. => Er kann schwimmen. | no ending in 3rd singular
+x Ich muss zu arbeiten. => Ich muss arbeiten. | modals take the infinitive without zu
+= Darf ich hier parken? – Nein, hier dürfen Sie nicht parken. | May I park here? – No, you may not park here.
+> modal-bedeutung, ersatzinfinitiv
+
+@ modal-bedeutung | B1 | Modalverben: Bedeutung (objektiv) | Modal verbs: core meanings | können dürfen müssen sollen wollen mögen möchten meaning ability permission obligation
+- können: ability (Ich kann schwimmen), possibility (Es kann regnen), permission (colloquial).
+- dürfen: permission (Darf ich?), prohibition with nicht (Du darfst nicht rauchen).
+- müssen: necessity from facts or inner compulsion (Ich muss arbeiten).
+- sollen: obligation from someone else's will (Der Arzt sagt, ich soll mehr schlafen), duty/moral (Du sollst nicht töten), questions asking for instructions (Soll ich das Fenster öffnen?).
+- wollen: intention, strong wish (Ich will Arzt werden).
+- mögen: like (Ich mag Kaffee); möchte: would like (polite wish).
+! must not = nicht dürfen; need not = nicht müssen / nicht brauchen zu. "You mustn't smoke" = Du darfst nicht rauchen; "You don't have to come" = Du musst nicht kommen.
+~ müssen vs sollen: Ich muss (necessity I see myself) vs Ich soll (someone told me to).
+x Du musst nicht hier rauchen. (meaning prohibition) => Du darfst hier nicht rauchen. | prohibition: nicht dürfen
+= Soll ich dir helfen? | Shall I help you?
+= Wir müssen morgen nicht arbeiten. | We don't have to work tomorrow.
+> modalverben-formen, muessen-duerfen-nicht, modal-subjektiv
+
+@ muessen-duerfen-nicht | B1! | nicht müssen vs nicht dürfen | "needn't" vs "mustn't" | nicht müssen nicht dürfen must not need not
+- nicht müssen = not necessary (you may if you want): Du musst nicht kommen.
+- nicht dürfen = forbidden: Du darfst nicht kommen.
+- nicht brauchen zu = like nicht müssen.
+! English "must not" (= forbidden) looks like "muss nicht" but means the opposite: nicht dürfen.
+= Sie müssen nicht warten, Sie dürfen gleich reingehen. | You don't have to wait — you can go straight in.
+> modal-bedeutung, brauchen-zu
+
+@ moechte-mag | A2 | möchten und mögen | möchte (would like) vs mag (like) | möchte mag mögen would like like wish
+möchte is formally the Konjunktiv II of mögen but works as its own verb (wish): Ich möchte einen Tee. Its past is wollte (Ich wollte einen Tee). mag = like (generally): Ich mag Tee. mögen + infinitive is rare except in negation (Ich mag nicht schwimmen = I don't feel like swimming) and in the subjective "may" (Das mag sein).
+= Ich mag Katzen, aber ich möchte keine haben. | I like cats, but I don't want to have one.
+> modal-bedeutung
+
+@ modal-subjektiv | C1! | Subjektive (epistemische) Modalverben | Epistemic modal verbs: probability and hearsay | epistemic subjective muss dürfte kann soll will mag certainty hearsay claim
+Modals can express the SPEAKER'S estimate of how likely something is, or report hearsay:
+- muss = must (high certainty): Er muss krank sein.
+- dürfte = probably (KII, quite certain): Das dürfte reichen.
+- wird (wohl) = probably (Futur): Er wird im Büro sein.
+- kann/könnte = possibly: Er könnte im Stau stehen.
+- mag = may (concessive): Das mag stimmen, aber…
+- soll = is said to (hearsay, others claim): Der Film soll gut sein.
+- will = claims (the subject says so about himself, speaker doubts): Er will ihn gesehen haben.
+- kann nicht = can't be: Das kann nicht sein.
+- Past reference: modal + Infinitiv Perfekt: Er muss den Zug verpasst haben. Sie soll sehr reich gewesen sein.
+~ Ambiguity: Er muss gearbeitet haben (he must have worked — inference) vs Er hat arbeiten müssen (he had to work — obligation in the past).
+~ soll vs will in hearsay: soll = people say; will = he himself says.
+= Das Restaurant soll sehr gut sein. | The restaurant is supposed to be very good.
+= Er will von nichts gewusst haben. | He claims to have known nothing.
+= Sie dürfte etwa 40 sein. | She's probably about 40.
+> modal-bedeutung, vermutung, futur-ii
+
+@ vermutung | B2 | Ausdruck von Vermutung | Expressing assumption and probability | assumption probability wohl vermutlich wahrscheinlich bestimmt sicher vielleicht
+Besides modal verbs and Futur I/II, probability is expressed with modal adverbs (scale): sicher, bestimmt, gewiss (certain) > wahrscheinlich, vermutlich, wohl (probable) > vielleicht, möglicherweise, eventuell (possible) > kaum, wohl kaum (unlikely).
+- wohl is the commonest particle: Er ist wohl krank. In questions: Ob er wohl kommt? (I wonder if…)
+! eventuell = possibly (not "eventually" = schließlich, endlich).
+= Ob sie wohl noch kommt? | I wonder whether she'll still come.
+= Er hat es vermutlich vergessen. | He's probably forgotten.
+> modal-subjektiv, false-friends-grammatik
+
+@ modalaehnlich | C1 | Modalitätsverben | Modal-like verbs (scheinen, pflegen, drohen, versprechen + zu) | scheinen zu pflegen zu drohen zu versprechen zu haben zu sein zu modal like verbs
+Some verbs + zu-infinitive work like modals:
+- scheinen zu = seem: Er scheint krank zu sein.
+- pflegen zu = be in the habit of (formal): Er pflegt um sechs aufzustehen.
+- drohen zu = threaten / be about to (something bad): Das Haus droht einzustürzen.
+- versprechen zu = promise to be (evaluative): Der Abend verspricht interessant zu werden.
+- haben zu = must: Du hast zu gehorchen. sein zu = can/must be done (passive).
+- vermögen zu (formal) = be able to; wissen zu = know how to (Er weiß zu überzeugen).
+~ "Er droht zu fallen" (subjective: he's about to fall) vs "Er droht, mich zu verklagen" (real threat; comma).
+= Das Problem scheint gelöst zu sein. | The problem seems to have been solved.
+= Die Brücke droht einzustürzen. | The bridge is in danger of collapsing.
+> zu-infinitiv, passiversatz
+
+# Infinitives and participles | zu-infinitive, um/ohne/statt…zu, participial constructions, the gerundive
+
+@ zu-infinitiv | B1 | Infinitiv mit zu | The zu-infinitive | zu infinitive Infinitivgruppe es ist schwer zu anfangen zu versuchen
+Many verbs, nouns and adjectives take an infinitive with zu: Ich versuche, pünktlich zu sein. Es ist schwer, das zu erklären. Ich habe keine Lust, auszugehen.
+- With separable verbs zu goes between prefix and stem: anzurufen, aufzustehen.
+- With modals and with lassen, sehen, hören, helfen, gehen, bleiben, lernen (often) the infinitive has NO zu: Ich kann kommen. Ich gehe schwimmen. Er bleibt sitzen.
+- Typical verbs with zu: anfangen, aufhören, beginnen, versuchen, vergessen, vorhaben, planen, sich bemühen, hoffen, glauben, versprechen, bitten, empfehlen, erlauben, verbieten, scheinen, brauchen (negated).
+- Perfect infinitive: Ich freue mich, dich kennengelernt zu haben. Passive: Er hofft, eingeladen zu werden.
+- The subject of the infinitive is understood from the main clause (subject or object control): Ich verspreche dir, zu kommen (I come); Ich bitte dich, zu kommen (you come).
+x Ich kann zu schwimmen. => Ich kann schwimmen. | modals: no zu
+x Ich habe vergessen, zu anrufen. => Ich habe vergessen anzurufen. | separable verb: an-zu-rufen
+= Es macht Spaß, mit dir zu arbeiten. | It's fun working with you.
+= Ich freue mich, Sie kennenzulernen. | Pleased to meet you.
+> infinitiv-komma, um-zu, modalaehnlich, kontrolle
+
+@ um-zu | B1 | um … zu, ohne … zu, (an)statt … zu | Infinitive clauses of purpose, manner and substitution | um zu ohne zu statt zu anstatt purpose in order to without instead of
+- um … zu = in order to (purpose; same subject): Ich lerne Deutsch, um in Wien zu arbeiten. Different subject → damit: …, damit meine Kinder es lernen.
+- ohne … zu = without (doing): Er ging, ohne sich zu verabschieden.
+- (an)statt … zu = instead of (doing): Statt zu lernen, spielt er.
+- Also: außer … zu (except to), um … zu after zu + adj (too … to): Er ist zu müde, um zu fahren; and genug … um zu (enough to).
+~ um … zu can also express a following (unexpected) event: Er kam nach Hause, um festzustellen, dass … (only to find that…).
+x Ich gehe zur Bank, für Geld zu holen. => Ich gehe zur Bank, um Geld zu holen. | purpose: um … zu, not "für"
+x Ich spare, um mein Sohn studieren kann. => Ich spare, damit mein Sohn studieren kann. | different subject: damit
+= Er ist alt genug, um das selbst zu entscheiden. | He's old enough to decide that himself.
+> final-satz, modal-satz, zu-infinitiv
+
+@ kontrolle | C2 | Kontrolle beim zu-Infinitiv | Control: whose action is the infinitive? | control subject control object control versprechen bitten infinitive subject
+The unexpressed subject of a zu-infinitive is "controlled" by a participant of the main clause:
+- Subject control: versprechen, versuchen, sich weigern, beschließen, drohen, anbieten: Ich verspreche dir, pünktlich zu sein (I will be).
+- Object control: bitten, auffordern, raten, empfehlen, erlauben, verbieten, zwingen, helfen: Ich bitte dich, pünktlich zu sein (you will be).
+- Arbitrary control: Es ist verboten, hier zu rauchen (anyone).
+~ Ambiguous cases: Er bot ihr an, sie nach Hause zu bringen (he brings her). With passive infinitives control may shift: Ich bat ihn, gehen zu dürfen (I get permission).
+= Sie hat mir geraten, einen Anwalt zu nehmen. | She advised me to get a lawyer. (I take one)
+> zu-infinitiv
+
+@ partizip-konstruktion | C1 | Partizipialkonstruktionen | Participial clauses (absolute and adverbial participles) | participial construction Partizipialsatz angekommen in Berlin aus dem Fenster schauend kurz gesagt
+A participle with its complements can stand as a reduced adverbial clause, usually in writing: In Berlin angekommen, rief er sie sofort an (= Als er in Berlin angekommen war…). Aus dem Fenster schauend, sah sie den Regen.
+- Fixed phrases are common in speech too: kurz gesagt, offen gesagt, genau genommen, abgesehen davon, ausgehend von, verglichen mit, vorausgesetzt (dass), angenommen (dass), streng genommen, im Grunde genommen.
+- The implicit subject should be the main clause subject; otherwise it "dangles" (a stylistic error, as in English).
+- Comma optional for short ones, often set for clarity.
+x Im Restaurant angekommen, war der Tisch schon besetzt. => Im Restaurant angekommen, sahen wir, dass der Tisch schon besetzt war. | the participle's subject must be the main clause subject
+= Offen gesagt, finde ich die Idee nicht gut. | Frankly, I don't think the idea is good.
+= Vom Lärm geweckt, stand sie auf. | Woken by the noise, she got up.
+> partizip-adj, erweitertes-attribut
+
+@ modales-partizip | C1 | Gerundiv: zu + Partizip I | The gerundive (das zu lösende Problem) | Gerundiv zu Partizip I das zu lösende Problem die zu erwartenden Kosten modal participle
+zu + Partizip I as an attribute means "which must / can be done": die zu erledigenden Aufgaben (the tasks that have to be done), ein nicht zu unterschätzender Gegner (an opponent who must not be underestimated), die zu erwartenden Kosten (the expected costs).
+- It is the attributive equivalent of sein + zu: Das Problem ist zu lösen → das zu lösende Problem.
+~ Formal and written; spoken German uses a relative clause.
+= Die bis Freitag abzugebenden Unterlagen liegen im Sekretariat. | The documents that have to be handed in by Friday are in the office.
+> erweitertes-attribut, passiversatz
+
+@ infinitiv-nominal | B2 | Infinitiv als Nomen und Subjekt | The infinitive as noun and subject | infinitive as subject das Rauchen zu Lesen ist Rauchen verboten
+- Nominalised infinitive: das Rauchen, beim Essen, zum Lesen, das ständige Klagen.
+- Infinitive clause as subject: Rauchen ist ungesund / Es ist ungesund, zu rauchen / Zu rauchen ist ungesund.
+- Infinitives in instructions and signs: Rauchen verboten. Bitte nicht stören. Zwiebeln klein schneiden.
+= Zu viel Arbeiten macht krank. | Working too much makes you ill.
+> substantivierung, zu-infinitiv

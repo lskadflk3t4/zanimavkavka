@@ -1,0 +1,252 @@
+// ===================== Русский 1–2: foundations, nouns and cases =====================
+# Foundations: how Russian grammar works | Word classes, inflection, the six cases, gender, number, animacy, stress
+
+@ chasti-rechi | A1 | Части речи | Parts of speech (word classes) | parts of speech части речи существительное глагол прилагательное наречие категория состояния частица
+Russian grammar (школьная грамматика) counts these classes:
+- Inflecting (изменяемые): существительное (noun), прилагательное (adjective), числительное (numeral), местоимение (pronoun), глагол (verb) — with причастие (participle) and деепричастие (verbal adverb) as verb forms or separate classes.
+- Non-inflecting (неизменяемые): наречие (adverb), категория состояния (predicative "state" words: можно, нельзя, надо, холодно, жаль), предлог, союз, частица (particles: же, ли, бы, не, ведь), междометие.
+- Many words switch class: холодно (adverb: холодно ответил) vs категория состояния (Мне холодно).
+~ The "state category" (слова категории состояния) has no English equivalent: it is the predicate of impersonal sentences with a dative experiencer: Мне скучно. Ему нельзя.
+= Мне очень холодно, а тебе? | I'm very cold — and you?
+> padezhi-obzor, bezlichnye
+
+@ fleksiya | A1 | Флексия и основа | Inflection: stem + ending | inflection ending stem окончание основа флексия fusional
+Russian is a fusional language: one ending carries several meanings at once (case + number + gender: -ой = instrumental singular feminine OR genitive/dative/prepositional of adjectives). Words = stem (основа) + ending (окончание), and the stem can alternate (друг – друзья, пеку – печёшь).
+- Zero ending (нулевое окончание) is meaningful: стол (Nom sg), книг (Gen pl).
+- Spelling rules change endings after г к х ж ч ш щ ц (see "Spelling rules").
+~ Because endings show the roles, word order can serve information structure: Маму любит папа (Dad loves Mum — focus on папа).
+= Книга лежит на столе. – Дай мне книгу. – Я читаю о книге. | The book is on the table. – Give me the book. – I'm reading about the book.
+> padezhi-obzor, orfografiya-pravila, poryadok-slov
+
+@ padezhi-obzor | A1 | Шесть падежей | The six cases (overview) | cases падежи именительный родительный дательный винительный творительный предложный
+- Именительный (Nom, кто? что?): subject, predicate noun.
+- Родительный (Gen, кого? чего?): possession (книга брата), quantity (много воды), absence (нет времени), after many prepositions (у, из, от, до, без, для, около, после, с = from), comparison (больше брата), negation of objects, dates (третьего мая).
+- Дательный (Dat, кому? чему?): recipient (дать маме), experiencer (мне холодно, мне нравится), age (мне 20 лет), after к, по, благодаря, вопреки, согласно.
+- Винительный (Acc, кого? что?): direct object, direction with в/на (в школу), time duration (всю ночь), through (через), about (про).
+- Творительный (Instr, кем? чем?): instrument (писать ручкой), agent of passive (написано Толстым), predicate after быть/стать/работать (стал врачом), manner (говорить шёпотом), time (летом, утром), path (идти лесом), after с (with), за, под, над, перед, между.
+- Предложный (Prep, о ком? о чём? где?): only with prepositions: о/об (about), в/на (location), при.
+! English uses prepositions and word order; Russian endings: "the dog bit the man" = собака укусила человека / человека укусила собака (same meaning, different emphasis).
+= Я дал брату книгу о России. | I gave my brother a book about Russia. (Dat – Acc – Prep)
+> imenitelnyj, roditelnyj, datelnyj, vinitelnyj, tvoritelnyj, predlozhnyj
+
+@ rod | A1 | Род существительных | Grammatical gender | gender род мужской женский средний endings -а -я -о -е -ь
+Every noun has one of three genders, mostly visible from the ending in the nominative:
+- Masculine: consonant (стол, музей), -й (чай), many in -ь (день, словарь).
+- Feminine: -а/-я (мама, неделя), many in -ь (ночь, тетрадь), all in -ь after ж, ш, ч, щ (ночь, мышь, вещь) and -ость (радость).
+- Neuter: -о/-е/-ё (окно, море, бельё), -мя (время, имя).
+- Natural gender beats form: папа, дедушка, мужчина, дядя, Саша (male) are masculine.
+- Common gender (общий род): сирота, умница, коллега, плакса: agrees with the person's sex.
+- Indeclinable loanwords: neuter for things (кафе, метро, пальто, такси), masculine for male animates (атташе), by meaning for others (кофе is masculine, see variation), cities take the gender of город/река (Сочи — masc.).
++ -ь nouns must be learned: день (m), ночь (f), конь (m), соль (f), путь (m, irregular), тень (f).
+= Мой папа и моя мама. | My dad and my mum. (папа is masculine)
+= Наш коллега пришёл / Наша коллега пришла. | Our colleague came. (common gender)
+> sklonenie, nesklonyaemye, kofe
+
+@ chislo | A1 | Число | Number: singular and plural | number plural singular -ы -и -а -я pluralia tantum
+Nouns have singular and plural (a remnant of the old dual survives after 2, 3, 4: два стола — genitive singular form).
+- Nominative plural: -ы/-и (masc./fem.: столы, книги — и after г к х ж ч ш щ), -а/-я (neuter: окна, моря; stressed -а for some masculine: дома, города, глаза, паспорта, учителя), -ья (брат – братья, стул – стулья, друг – друзья, сын – сыновья), irregular (человек – люди, ребёнок – дети).
+- Pluralia tantum: ножницы, брюки, очки, часы (watch), деньги, сутки, ворота, сани, каникулы, духи, именины, выборы. Counted with collective numerals or пара: двое суток, одни часы.
+- Singularia tantum: молоко, мебель, молодёжь, листва, детвора, золото.
+! "Money" (деньги) is plural; "furniture" (мебель) singular; "watch" (часы) plural; "one pair of trousers" = одни брюки / пара брюк.
+= Где мои очки? Они были на столе. | Where are my glasses? They were on the table.
+> chislitelnye-soglasovanie, rod-mn-pl
+
+@ odushevlennost | A2! | Одушевлённость | Animacy (accusative = genitive) | animacy одушевлённость accusative genitive animate inanimate
+Russian distinguishes animate nouns (people, animals) from inanimate ones. In the ACCUSATIVE:
+- Masculine singular animates take the GENITIVE form: Я вижу брата, кота (but стол → вижу стол).
+- ALL plural animates (any gender) take the genitive form: Я вижу братьев, сестёр, коров (but вижу столы, книги).
+- Feminine -а/-я nouns have their own accusative -у/-ю for both: вижу маму, книгу.
+- Adjectives and pronouns follow the same rule: вижу нового студента / новые дома.
++ Grammatically animate though not "alive": покойник, мертвец, кукла (often), туз, ферзь (chess, cards), микроб (both); grammatically inanimate collectives: народ, толпа, стадо (вижу народ).
+! English has no such distinction; learners write *Я вижу брат.
+x Я люблю мой брат. => Я люблю моего брата. | masculine animate accusative = genitive
+x Я вижу студенты. => Я вижу студентов. | animate plural accusative = genitive
+= Мы встретили старых друзей. | We met some old friends.
+> vinitelnyj, sklonenie
+
+@ udarenie | A2! | Подвижное ударение | Mobile stress | stress ударение mobile stress patterns рука руку города
+Stress is free (can fall on any syllable) and MOBILE: it can move between stem and ending in one word's forms, changing pronunciation (vowel reduction) and sometimes meaning.
+- Nouns: стол – стола́ (end stress after Nom), рука́ – ру́ку – ру́ки (shift in Acc sg / Nom pl), го́род – города́ (plural end stress), окно́ – о́кна.
+- Verbs: люблю́ – лю́бишь, пишу́ – пи́шешь (present shift); past: был – была́ – бы́ло; начал – начала́.
+- Short adjectives: молод – молода́ – мо́лодо; прав – права́.
+- Minimal pairs: за́мок (castle) / замо́к (lock), му́ка (torment) / мука́ (flour), до́рога (dear, short fem.) / доро́га (road), пла́чу (I cry) / плачу́ (I pay), хло́пок / хлопо́к.
+~ Unstressed о and а sound like [a/ə] (акание), unstressed е/я like [i] (иканье): this is why stress matters for spelling.
+% Stress dictionaries list norms (звони́т, тво́рог/творо́г, ката́лог, кварта́л); many natives say зво́нит — a classic marker of non-standard speech.
+= В руке у неё была книга. – Она подняла руку. | She had a book in her hand. – She raised her hand. (руке́ / ру́ку)
+> ortoepiya, sklonenie
+
+# Nouns and the case system | Declension types, every case and its uses, special genitive and locative forms, genitive plural
+
+@ sklonenie | A2 | Типы склонения | Noun declension types | declension склонение first second third declension table endings
+School grammar counts three declensions:
+- 1st declension (school numbering): feminine and masculine in -а/-я: мама, папа, неделя.
+- 2nd: masculine with zero ending and neuter in -о/-е: стол, музей, окно, море.
+- 3rd: feminine in -ь: ночь, тетрадь, мать, дочь (мать/дочь add -ер-: матери, дочери).
+- Heteroclitic (разносклоняемые): путь (пути in Gen/Dat/Prep, путём in Instr) and the 10 neuters in -мя: время – времени – временем, имя, знамя, пламя, племя, семя, стремя, темя, бремя, вымя.
+- Indeclinable (несклоняемые): many loanwords in vowels (кафе, кино, радио, такси, меню), foreign female surnames ending in consonants (с Анной Смит), surnames in -ых/-их (Черных), -ко (Шевченко, often).
+- Adjectival declension: nouns that are adjectives (столовая, учёный, мороженое, рабочий).
+~ The singular endings in brief: Gen -а/-я, -ы/-и; Dat -у/-ю, -е/-и; Acc = Nom or Gen (animate), -у/-ю; Instr -ом/-ем, -ой/-ей, -ью; Prep -е, -и (3rd decl., -ия/-ие/-ий nouns: о здании, о Марии).
+= Я думаю о времени. – У меня нет времени. | I'm thinking about time. – I have no time.
+> padezhi-obzor, rod, nesklonyaemye
+
+@ imenitelnyj | A1 | Именительный падеж | Nominative case | nominative именительный subject predicate кто что это
+The case of the subject, of the predicate noun in the present (Он врач), of naming (Это Москва), of the "theme" in nominative sentences (Ночь. Улица. Фонарь.), and of address (Мама, иди сюда!).
+- After быть in past/future the predicate is often instrumental: Он был врачом (see Instrumental).
+- Это + nominative: Это мой брат. Это моя книга.
+= Москва — столица России. | Moscow is the capital of Russia.
+> padezhi-obzor, tvoritelnyj-predikat, nominativnye
+
+@ roditelnyj | A2 | Родительный падеж | Genitive case | genitive родительный possession quantity absence negation нет много у меня
+The most frequent oblique case:
+- Possession and relation: дом отца, центр города, книга Пушкина.
+- Absence/existence negated: нет (не было, не будет) + Gen: У меня нет брата. Вчера не было дождя.
+- Quantity: много/мало/сколько/несколько + Gen (много людей, мало воды), numbers 2–4 + Gen sg, 5+ + Gen pl, measures (килограмм сахара, стакан воды), partitive (дай хлеба = some bread).
+- Prepositions: без, для, до, из, из-за, из-под, от, у, около, вокруг, после, кроме, с (from, off), среди, мимо, против, вместо, напротив, вдоль, ради, вроде.
+- Verbs: бояться, избегать, достигать, ждать (indefinite things: ждать ответа), хотеть/желать (abstract: желаю успехов), требовать, просить (абстр.), касаться, лишаться.
+- Comparison: старше брата (= старше, чем брат).
+- Dates: Я родился пятого мая.
+- Genitive of negation with objects (see Negation).
+x У меня нет брат. => У меня нет брата. | нет + genitive
+x много люди => много людей | quantity words + genitive plural
+= Это машина моего отца. | This is my father's car.
+= Я боюсь собак. | I'm afraid of dogs.
+> padezhi-obzor, rod-mn-pl, otricanie-roditelnyj, vtoroj-roditelnyj
+
+@ vtoroj-roditelnyj | B2 | Второй родительный (партитив) | Partitive genitive in -у/-ю | partitive genitive second genitive чаю сахару -у -ю
+Some masculine mass nouns have an optional genitive in -у/-ю in the partitive (part of a substance) and in set phrases: чашка чаю (= чая), много народу, купить сахару, нет сыру, ни шагу назад, с глазу на глаз, умереть с голоду, без толку, из дому, ни разу.
+% Today mostly colloquial or in fixed phrases; the regular -а/-я form (чашка чая) is always correct.
+= Налей мне чаю! | Pour me some tea!
+= Народу было много. | There were a lot of people.
+> roditelnyj, mestnyj
+
+@ datelnyj | A2 | Дательный падеж | Dative case | dative дательный recipient кому мне нравится мне холодно возраст к по
+- Recipient/addressee: дать маме, сказать другу, позвонить брату, писать письмо сестре.
+- Experiencer (with state words and some verbs): Мне холодно. Ему скучно. Мне нравится… Мне нужно / надо / можно / нельзя… Мне кажется… Мне хочется… Мне повезло.
+- Age: Мне двадцать лет. Сколько тебе лет?
+- Verbs + Dat: помогать, мешать, советовать, звонить, отвечать, верить, радоваться, удивляться, завидовать, улыбаться, принадлежать, нравиться, следовать, учиться (a subject: учиться музыке), обучать (чему).
+- Prepositions: к (towards, to someone's place: к врачу, к восьми часам), по (along, by, about, via: по улице, по телефону, по-русски; по понедельникам), благодаря, согласно, вопреки, навстречу.
+! "I like" = мне нравится (the thing is the subject!); "I need" = мне нужно / нужен; "I'm cold" = мне холодно.
+x Я нравлюсь эта книга. => Мне нравится эта книга. | experiencer in the dative, thing as subject
+x Я звоню мою маму. => Я звоню моей маме. | звонить + dative
+= Завтра я иду к зубному врачу. | Tomorrow I'm going to the dentist.
+= Мне надо поговорить с тобой. | I need to talk to you.
+> padezhi-obzor, bezlichnye, po-predlog
+
+@ vinitelnyj | A1 | Винительный падеж | Accusative case | accusative винительный direct object куда в на через про time
+- Direct object: читать книгу, видеть брата (animate = Gen), любить музыку.
+- Direction with в/на: идти в школу, на работу (Prep = location: в школе).
+- Time: duration (всю ночь, целый день, неделю), frequency (раз в неделю), day of week (в понедельник), time "in" (через час = in an hour's time), за + Acc (completion: за час).
+- Prepositions: в, на (direction), за (behind with motion; for: спасибо за помощь), под (under with motion), через (through, across, in [time]), про (about, colloquial), сквозь, о (against: о стену).
+- Verbs with two objects: просить, спрашивать (кого о чём).
+~ Only masculine animate, all plural animate, and -а/-я feminine nouns show a visible accusative; the rest look like the nominative.
+= Я жду тебя уже час. | I've been waiting for you for an hour.
+= Мы едем в Петербург на неделю. | We're going to St Petersburg for a week.
+> odushevlennost, v-na, vremya-predlogi
+
+@ tvoritelnyj | A2 | Творительный падеж | Instrumental case | instrumental творительный чем кем с with instrument agent manner time predicate
+- Instrument: писать ручкой, резать ножом, ехать поездом.
+- Accompaniment with с: кофе с молоком, говорить с другом, мы с тобой (= you and I).
+- Agent of passive: дом построен рабочими; книга написана Толстым.
+- Predicate after быть (past/future/infinitive), стать, являться, работать, служить, казаться, считаться, оказаться, остаться: Он стал врачом. Она работает учительницей.
+- Time: утром, днём, вечером, ночью, весной, летом, осенью, зимой.
+- Manner/route/comparison: говорить шёпотом, идти лесом, лететь стрелой.
+- Verbs: заниматься (спортом), интересоваться, увлекаться, гордиться, пользоваться, руководить, управлять, владеть, болеть (a disease: болеть гриппом), восхищаться, любоваться, обладать.
+- Prepositions: с (with), за (behind, for = to fetch: сходить за хлебом), под (under), над (over, on: работать над проектом), перед (in front of, before), между (between).
+x Я интересуюсь музыку. => Я интересуюсь музыкой. | интересоваться + instrumental
+x Он стал врач. => Он стал врачом. | predicate after стать: instrumental
+= Мы с сестрой ходили в кино. | My sister and I went to the cinema.
+= Летом я занимаюсь плаванием. | In summer I go swimming.
+> padezhi-obzor, tvoritelnyj-predikat, my-s-toboj
+
+@ tvoritelnyj-predikat | B2! | Именительный или творительный предикатива | Predicate noun: nominative or instrumental? | predicate instrumental nominative был врачом был врач быть стать являться
+After forms of быть the predicate noun/adjective can be in the nominative or instrumental:
+- Present: zero copula + nominative: Он врач.
+- Past/future/infinitive/imperative of быть: usually instrumental for temporary roles and states (Он был студентом, когда…; Будь умницей!), nominative for permanent characteristics and in colloquial or fixed phrases (Он был хороший человек; Это был мой брат).
+- Always instrumental: стать, становиться, являться (formal "is"), оказаться, казаться, считаться, называться (for things: Это называется…), работать (кем).
+- Short adjectives cannot be instrumental: Он был рад.
+~ "Это был он" (nominative; identification with это) vs "Он был врачом" (role).
+= В детстве она была очень весёлой (весёлая). | As a child she was very cheerful.
+= Москва является столицей России. | Moscow is the capital of Russia. (formal)
+> tvoritelnyj, svyazka
+
+@ predlozhnyj | A1 | Предложный падеж | Prepositional case | prepositional предложный где о ком о чём location about в на при
+Used only after prepositions:
+- в, на = location (where?): в школе, на работе, в Москве, на улице.
+- о (об before vowels, обо мне/всём) = about: говорить о книге, думать об отце, обо мне.
+- при = in the presence of, under, attached to: при свидетелях, при Петре I, при университете.
+- на + transport (ехать на автобусе), в/на + months/years (в мае, в 2026 году), weeks (на этой неделе).
+- Endings: -е (most), -и (3rd decl. and nouns in -ия/-ие/-ий: в здании, о Марии, в санатории).
+x Я живу в Москву. => Я живу в Москве. | location: prepositional
+x Я думаю о тебя. => Я думаю о тебе. | о + prepositional
+= Мы долго говорили о жизни. | We talked about life for a long time.
+> mestnyj, v-na, padezhi-obzor
+
+@ mestnyj | B1 | Второй предложный (местный) падеж | Locative in -у/-ю (в лесу, на мосту) | locative второй предложный в лесу в саду на мосту в году на полу
+About 100–150 masculine nouns take stressed -у́/-ю́ after в/на when meaning location: в лесу́, в саду́, на мосту́, на полу́, в шкафу́, на берегу́, в аэропорту́, в году́, в углу́, на носу́, в глазу́, в снегу́, во рту, в порту, в бою, на ветру, на краю, в раю, в строю, на льду, в Крыму, в цеху.
+- With о (about) they take normal -е: о лесе, о саде, о береге.
+= Мы гуляли в лесу. – Мы говорили о лесе. | We walked in the forest. – We talked about the forest.
+x в шкафе => в шкафу | locative -у
+> predlozhnyj, vtoroj-roditelnyj
+
+@ rod-mn-pl | B1! | Родительный падеж множественного числа | Genitive plural | genitive plural книг столов недель мест -ов -ей zero fleeting vowel
+The hardest form of the noun. Rules by nominative singular:
+- Masculine with hard consonant: -ов (столов, городов); after -й: -ев (музеев), after ц unstressed: -ев (месяцев).
+- Masculine/feminine in -ь and after ж, ш, ч, щ: -ей (дней, ночей, врачей, ножей, вещей).
+- Feminine -а and neuter -о: ZERO ending (книга → книг, окно → окон, место → мест); often with a fleeting vowel inserted: сестра → сестёр, ручка → ручек, письмо → писем, окно → окон, девушка → девушек.
+- Feminine -я after a consonant: -ь (неделя → недель, земля → земель); after a vowel: -й (линия → линий, армия → армий, здание → зданий).
+- Neuter -е: -ей (море → морей, поле → полей); -ие: -ий (здание → зданий).
++ Zero ending in masculines: раз, человек (after numbers: пять человек), солдат, глаз, сапог, носок/носков (both), грамм/граммов, килограмм(ов), помидор(ов), апельсинов (norm), чулок; nationalities in -ин: грузин, армян, англичан, татар.
++ Irregular: люди → людей, дети → детей, брат → братьев, друг → друзей, сын → сыновей, мать → матерей, деньги → денег, туфли → туфель, ясли → яслей, сутки → суток.
+% Colloquial variation is widespread: килограмм / килограммов, помидор / помидоров; dictionaries list the norm.
+x пять книгов => пять книг | feminine -а: zero ending
+x много ночов => много ночей | -ь nouns: -ей
+= В комнате не было стульев, только пять кресел. | There were no chairs in the room, only five armchairs.
+> roditelnyj, beglye-glasnye, chislitelnye-soglasovanie
+
+@ beglye-glasnye | B1 | Беглые гласные | Fleeting (mobile) vowels | fleeting vowels беглые гласные о е ё отец отца день дня окон сестёр
+Some vowels (о, е, ё) appear or disappear in the stem when endings change:
+- Dropped when an ending is added: отец → отца, день → дня, сон → сна, рот → рта, потолок → потолка, кусок → куска, лёд → льда, любовь → любви, церковь → церкви.
+- Inserted in the zero-ending genitive plural: сестра → сестёр, окно → окон, ложка → ложек, письмо → писем, кухня → кухонь, деньги → денег.
+- In short adjectives: полный → полон, больной → болен, умный → умён, долгий → долог.
+x отеца => отца | fleeting е drops
+x две ложк => две ложки; пять ложкек => пять ложек | inserted е in Gen pl
+= У моего отца нет своего угла. | My father has no corner of his own.
+> rod-mn-pl, kratkie
+
+@ nesklonyaemye | B1 | Несклоняемые существительные | Indeclinable nouns | indeclinable несклоняемые кафе метро пальто такси кофе радио
+- Loanwords ending in a vowel (except -а): кафе, кино, метро, пальто, радио, такси, меню, кенгуру, шоссе, интервью, жюри. They never change: в кафе, на метро, о пальто, без такси.
+- Gender: inanimate → neuter (новое пальто); animals → masculine (кенгуру бежал), unless female is meant; people by sex (мадам, атташе); places by the generic noun (солнечный Сочи — город; широкая Миссисипи — река); abbreviations by the main word (МГУ m. — университет; ООН f. — организация).
+- Foreign female surnames ending in a consonant and all surnames in -ых/-их, -аго, -ово, and often -ко: Мы говорили с Анной Шмидт; Иван Черных.
+% "Ехать на метре", "в кине", "моё кофе" — classic substandard; "кофе" as neuter is accepted as colloquial by modern dictionaries.
+x в метре => в метро | indeclinable
+= Мы пили кофе в маленьком кафе. | We had coffee in a little café.
+> kofe, rod, familii
+
+@ familii | B2 | Склонение фамилий и имён | Declension of surnames and first names | surnames declension Иванов Пушкин Иванова Шмидт Черных Шевченко first names
+- Russian surnames in -ов/-ев/-ин: masculine decline like nouns but with Instr -ым (с Ивановым, с Пушкиным), Prep -е (об Иванове); feminine in -ова/-ина decline like adjectives (Ивановой); plural like adjectives (Ивановых).
+- Adjectival surnames (-ский, -цкий, -ой, -ый) decline as adjectives: Толстой → Толстого; Достоевская → Достоевской.
+- Foreign surnames ending in a consonant: declined for men (у Джона Смита), indeclinable for women (у Анны Смит).
+- Surnames in -ых/-их, -ово, -аго, and Ukrainian -ко (often), -ук (declined for men): indeclinable or regional.
+- First names decline normally, including male names in -а/-я (с Сашей, у Никиты); patronymics as nouns (Ивановичу, Ивановне).
+x Я говорил с Пушкином. => Я говорил с Пушкиным. | surnames in -ин: instrumental -ым
+x Я видел Анну Смита. => Я видел Анну Смит. | foreign female surname in a consonant: indeclinable
+= Мы прочитали романы Толстого и Достоевского. | We read novels by Tolstoy and Dostoevsky.
+> nesklonyaemye, sklonenie
+
+@ umenshitelnye | B1 | Уменьшительно-ласкательные суффиксы | Diminutives and emotional suffixes | diminutives -ик -чик -ок -ка -очка -енька -ушка уменьшительные ласкательные увеличительные
+Russian uses suffixes to express smallness, affection, contempt or size very freely:
+- Diminutive/affectionate: дом → домик, стол → столик, рука → ручка/рученька, мама → мамочка, вода → водичка, солнце → солнышко, кот → котик, минута → минуточка (also politeness: Подождите минуточку!).
+- Name forms: Александр → Саша → Сашенька, Сашка (familiar/rough), Сашуля.
+- Augmentative/pejorative: дом → домище, рука → ручища, собака → собачонка (contempt).
+- Diminutives often become separate words: ручка (pen), ножка (table leg), карточка (card).
+- They keep the gender of the base: дом → домик (m), окно → окошко (n).
+~ In speech, diminutives soften requests and show warmth: Чайку? Хлебушка возьми. — overusing them sounds sugary or childish.
+= Посидим минуточку на скамеечке? | Shall we sit for a minute on the little bench?
+> slovoobrazovanie, rech-razg
+
+@ zvatelnyj | C1 | Новый звательный падеж | The vocative (old and new) | vocative звательный Мам Пап Саш Боже Господи
+Old Russian had a vocative; it survives in fixed forms (Боже! Господи! Отче, старче — archaic/church). Modern colloquial Russian has a "new vocative": names and kin terms in -а/-я drop the vowel in address: Мам! Пап! Саш! Тань! Ребят! (from ребята) — only nouns in -а/-я.
+% Purely colloquial; never in writing except dialogue.
+= Мам, где мои ключи? | Mum, where are my keys?
+= Саш, подожди! | Sasha, wait!
+> rech-razg
