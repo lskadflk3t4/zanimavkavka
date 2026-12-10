@@ -1,0 +1,102 @@
+// ===================== 7. Comparison =====================
+# Comparison | 比, 没有…那么, 跟…一样, 不如, 最, 越来越
+
+@ bi | 2 | A 比 B + adj | 比: A is more … than B | comparison 比 bi than more -er comparative
+A + 比 + B + adjective: 他比我高 (he is taller than me). The adjective has NO 很, 非常, 太 in front.
+- More / less degree: after the adjective (高一点儿, 高得多, 高多了, 高三厘米); before it only 更 or 还 (even more): 他比我更高.
+- With verbs: 他比我跑得快 / 他跑得比我快; 他比我更喜欢音乐; 他比我早来了十分钟.
+- Negation: 没有 (see A 没有 B…), or 不比 (see 不比).
+! Not *他比我很高: 很, 非常, 太 are impossible in a 比 sentence.
+= 今天比昨天冷。 | Today is colder than yesterday.
+= 哥哥比我大五岁。 | My older brother is five years older than me.
+= 他跑得比我快多了。 | He runs much faster than me.
+x 我比他很忙。 => 我比他忙。/ 我比他忙得多。 | no 很 with 比
+> bi-de-duo, meiyou-name, bu-bi, compare-comp, geng
+
+@ bi-de-duo | 3 | 比…得多 / 多了 / 一点儿 | How much more: 得多, 多了, 一点儿, 一些 | much a bit more 得多 多了 一点儿 一些 comparison degree
+- A 比 B + adj + 得多 / 多了 = much more.
+- A 比 B + adj + 一点儿 / 一些 = a bit more.
+- A 比 B + adj + number = exact difference.
+= 坐飞机比坐火车快得多。 | Flying is much faster than taking the train.
+= 这个比那个便宜一点儿。 | This one is a bit cheaper than that one.
+> bi, compare-comp
+
+@ geng | 3 | 更 / 还 | 更 and 还: even more | even more 更 还 comparison stronger
+更 + adj = even more (both are …, one more so): 他很高，他哥哥更高. 还 in a 比 sentence says "even" with a bit of surprise: 他比姚明还高？
+= 今天很冷，明天会更冷。 | It's cold today; tomorrow will be even colder.
+= 弟弟比哥哥还高。 | The younger brother is even taller than the older one.
+> bi, zui
+
+@ zui | 2 | 最 | 最: most, -est | most superlative -est 最 best favourite
+最 + adj / verb of feeling = the most: 最好, 最大, 最喜欢. Among a group: 在…中 / 里 … 最…: 我们班里他最高.
+= 这是我最喜欢的电影。 | This is my favourite film.
+= 三个人里，小王跑得最快。 | Of the three, Xiao Wang runs fastest.
+> geng
+
+@ meiyou-name | 2 | A 没有 B (这么 / 那么) + adj | A 没有 B (那么) adj: A is not as … as B | not as as 没有 那么 这么 negative comparison
+A + 没有 + B + (那么/这么) + adj = A is not as … as B. This is the normal negation of 比.
+= 我没有他那么高。 | I'm not as tall as him.
+= 北京的冬天没有哈尔滨冷。 | Winter in Beijing isn't as cold as in Harbin.
+= 坐公共汽车没有坐地铁快。 | The bus isn't as fast as the metro.
+> bi, you-name, bu-bi
+
+@ you-name | 4 | A 有 B (这么 / 那么) + adj | A 有 B 那么 adj: as … as B (questions) | as as 有 那么 这么 reach the level
+A + 有 + B + 那么/这么 + adj = A is as … as B (reaches that level). Mostly in questions and with 吗.
+= 你有你哥哥那么高吗？ | Are you as tall as your older brother?
+= 他的汉语有你说的那么好吗？ | Is his Chinese as good as you say?
+> meiyou-name
+
+@ bu-bi | 4 | A 不比 B + adj | 不比: not more … than (about the same) | 不比 not more than not worse than disagree
+A 不比 B + adj means "A is not more … than B" — roughly the same; it usually contradicts what someone said or thought. It's not the normal "less than" (that's 没有).
+= 他说他比我高，其实他不比我高。 | He says he's taller than me; actually he's no taller than I am.
+= 我做的菜不比饭馆的差。 | My cooking is no worse than a restaurant's.
+> meiyou-name, bi
+
+@ yiyang | 2 | A 跟 / 和 B 一样 (adj) | 跟…一样: the same (as) | same as 跟…一样 和…一样 不一样 一样 + adj same as
+A 跟 / 和 B 一样 = A is the same as B; A 跟 B 一样 + adj = A is as … as B. Negation: 跟…不一样 (different).
+= 我的手机跟你的一样。 | My phone is the same as yours.
+= 他跟他爸爸一样高。 | He's as tall as his dad.
+= 南方人的习惯跟北方人不一样。 | Southerners' habits are different from northerners'.
+x 我跟你不一样高。 => 我没有你高。 | "not as tall as" is 没有; 不一样 just means different
+> xiang-yiyang, butong
+
+@ xiang-yiyang | 3 | 像…一样 / 似的 | 像…一样: like, as if | like as if similar 像 一样 似的 好像 simile
+- A 像 B = A is like / resembles B: 他像他妈妈.
+- A 像 B 一样 + adj / verb = as … as / like: 像孩子一样高兴.
+- …似的 (shìde, spoken) = as if: 他像没听见似的.
+= 她长得像她妈妈。 | She looks like her mum.
+= 这里的春天像夏天一样热。 | Spring here is as hot as summer.
+= 他高兴得像个孩子似的。 | He's as happy as a child.
+> yiyang, haoxiang, shide-like
+
+@ butong | 3 | 和…相同 / 不同 / 相似 / 差不多 | Same, different, similar (more formal) | same different similar 相同 不同 相似 差不多 区别 差别
+- 相同 (same), 不同 (different), 相似 / 相近 (similar), 差不多 (about the same) — used with 和/跟/与.
+- 不同 can describe a noun directly: 不同的文化.
+= 两国的文化有很多相同的地方。 | The two countries' cultures have a lot in common.
+= 我的看法跟你不同。 | My view is different from yours.
+= 这两个词的意思差不多。 | These two words mean about the same.
+> yiyang
+
+@ buru | 4 | A 不如 B (adj) | 不如: not as good as; had better | not as good as 不如 had better worse than
+A 不如 B = A is not as good as B. A 不如 B + adj = A isn't as … as B (more formal than 没有). 不如 + verb = "you'd better / why not": 我们不如明天再去.
+= 我的汉语不如他好。 | My Chinese isn't as good as his.
+= 在家等着不如出去找找。 | Better to go out and look than wait at home.
+> meiyou-name, yuqi-buru
+
+@ yitianbiyitian | 4 | 一天比一天 / 一年比一年 | 一天比一天: day by day more | day by day year by year 一天比一天 一次比一次 more and more
+一 + measure word + 比 + 一 + measure word + adj = it gets more … with each (day, year, time): 一天比一天冷, 一次比一次好.
+= 天气一天比一天暖和了。 | The weather is getting warmer by the day.
+= 他的成绩一次比一次好。 | His results get better every time.
+> yue-lai-yue
+
+@ biqilai | 5 | 跟…比起来 / 比起…来 | 跟…比起来 / 比起…: compared with | compared with 跟…比起来 比起 相比 与…相比
+跟 / 和 / 与 + B + 比起来 (spoken), 比起 B 来, 与 B 相比 (formal) = compared with B. The comparison follows.
+= 跟去年比起来，今年的冬天冷多了。 | Compared with last year, this winter is much colder.
+= 与城市相比，农村的生活节奏慢得多。 | Compared with the city, life in the countryside is much slower.
+> bi
+
+@ bijiao | 3 | 比较 | 比较: rather (no real comparison) | rather relatively fairly 比较 compare
+比较 before an adjective = rather, relatively, fairly: 比较难 (rather hard). As a verb it means "to compare": 比较一下.
+= 今天的作业比较多。 | There's quite a lot of homework today.
+= 你比较一下这两个方案。 | Compare these two plans.
+> degree-adv

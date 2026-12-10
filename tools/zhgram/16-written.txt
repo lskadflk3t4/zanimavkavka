@@ -1,0 +1,157 @@
+// ===================== 16. Written and formal Chinese (HSK 5–6) =====================
+# Written Chinese (书面语) | The formal words of newspapers, essays and exams: 之 其 所 以 于 而 则 予以 进行 …
+
+@ written-intro | 5 | 书面语 | Spoken vs written Chinese | written formal 书面语 口语 register style classical
+Written and formal Chinese uses shorter, classical-style words in place of everyday ones. You need to recognise them in reading (HSK 5–6) and use some in essays.
+- 的 → 之 · 他/她/它的 → 其 · 这 → 此 / 该 · 在 → 于 · 没有 → 无 / 未 · 不是 → 非 · 也 → 亦 · 都 → 皆 / 均 · 很 → 颇 / 甚 / 极为 · 和 → 与 / 及 · 用 → 以 · 所以 → 因此 · 如果 → 若 / 如 · 但是 → 然而 / 但 · 已经 → 已 · 应该 → 应 / 须 · 能 → 可 · 时候 → 时 · 以前 → 前.
+= 该公司成立于二〇一〇年。 | The company was founded in 2010.
+= 此事与他无关。 | This matter has nothing to do with him.
+> zhi-de, qi, ci-gai, yu-prep, wei-wu-fei
+
+@ zhi-de | 5 | 之 | 之: of; it (written) | 之 of possessive classical 之一 之间 之后 总之
+之 is the written / classical 的: 父母之爱 (parents' love), 无价之宝. It survives in many fixed words:
+- …之一 = one of: 世界上最大的城市之一.
+- …之间 = between, among; 之前 / 之后 = before / after; 之中 = in, among.
+- 百分之…, 几分之几 (fractions).
+- 总之, 之所以, 久而久之.
+= 长城是世界七大奇迹之一。 | The Great Wall is one of the Seven Wonders of the World.
+= 这是我们之间的秘密。 | This is a secret between us.
+> written-intro, fraction
+
+@ qi | 5 | 其 / 其他 / 其中 / 其实 / 其次 | 其: his, her, its, their (written) | 其 its their his her 其中 其他 其余 其实 written pronoun
+其 = his / her / its / their (written): 各尽其能 (each gives their best), 及其家人 (and his family). Common words built on it:
+- 其中 = among them, of which: 我有三个孩子，其中一个在国外.
+- 其他 / 其它 = other(s); 其余 = the rest.
+- 其实 (actually), 其次 (secondly).
+= 班里有三十个学生，其中十个是外国人。 | There are thirty students in the class, ten of whom are foreigners.
+= 除了他，其他人都到了。 | Everyone else has arrived except him.
+> written-intro, zhi-de
+
+@ ci-gai | 5 | 此 / 该 / 本 / 各 / 某 | 此 (this), 该 (the said), 本 (this), 某 (a certain) | this the said a certain 此 该 本 某 formal demonstrative
+- 此 = this (written): 此时, 此外 (besides), 因此, 由此, 从此, 如此 (like this, so).
+- 该 = the said, this (referring back in formal texts): 该公司, 该产品.
+- 本 = this, our own: 本公司, 本人 (I, the undersigned), 本月.
+- 某 = a certain: 某人, 某天, 某种程度上.
+= 本店营业时间为{wéi}早九点至晚十点。 | Our shop is open from 9 am to 10 pm.
+= 某种程度上，他说得对。 | To a certain extent, he's right.
+= 他如此努力，一定会成功的。 | With all that hard work, he's bound to succeed.
+> written-intro
+
+@ suo | 5 | 所 | 所 + V: that which is V-ed (written) | 所 suo 所有 所谓 所以 所+V+的 written nominaliser
+所 + verb (+ 的) turns a verb into "what is…-ed": 我所知道的 (what I know), 他所说的 (what he said), 所见所闻 (what one sees and hears). Also in 为…所 (passive), 所谓 (so-called), 有所 + V (somewhat: 有所提高 = has improved somewhat).
+= 据我所知，他已经出国了。 | As far as I know, he's gone abroad.
+= 这正是我所担心的。 | This is exactly what I was worried about.
+= 今年的收入有所增加。 | This year's income has increased somewhat.
+> bei-suo, de-nominal
+
+@ yi-wei | 5 | 以…为… | 以 A 为 B: take A as B (written) | take as regard as 以…为 以…为主 以…为例 written
+以 A 为 B = take A as B, regard A as B: 以学习为主 (study is the main thing), 以…为例 (take … as an example), 以…为中心, 以…为荣 (be proud of).
+= 我们的课以口语练习为主。 | Our lessons focus mainly on speaking practice.
+= 以北京为{wéi}例，人口已经超过两千万。 | Take Beijing for example: its population is over 20 million.
+> badang, yi-prep
+
+@ jinxing | 5 | 进行 / 加以 / 予以 / 给予 | Dummy verbs: 进行, 加以, 予以 + verb | carry out conduct give 进行 加以 予以 给予 formal dummy verb
+Formal Chinese often uses an empty verb before a two-syllable verb (used like a noun):
+- 进行 + V = carry out: 进行讨论, 进行调查, 对…进行研究.
+- 加以 + V = apply (to something just mentioned): 加以说明, 加以解决.
+- 予以 / 给予 + V/noun = give: 予以批评, 给予帮助, 给予支持.
+- The verb after them takes no object of its own; the object is introduced with 对.
+= 我们对这个问题进行了认真的讨论。 | We discussed this problem in earnest.
+= 对于大家的意见，我们会加以考虑。 | We will take everyone's opinions into consideration.
+= 感谢各位给予的支持。 | Thank you all for your support.
+x 进行讨论这个问题 => 对这个问题进行讨论 | after 进行, the object moves in front with 对
+> disyllable, noun-verb
+
+@ yiji | 5 | 以及 / 及 / 与 / 并 | 以及, 及, 与: and (written) | and as well as 以及 及 与 written list
+- 与 = and, with (formal 和).
+- 及 / 以及 = and, as well as; 以及 can link longer phrases and often adds a less important item at the end.
+= 学校的老师、学生以及家长都参加了这次活动。 | Teachers, students and parents all took part in the event.
+= 本书介绍了中国的历史与文化。 | This book introduces China's history and culture.
+> he-and, bingqie
+
+@ shifou | 5 | 是否 / 能否 / 可否 | 是否: whether (written) | whether or not 是否 能否 可否 written yes-no
+是否 = whether (是不是), 能否 = whether can (能不能), 可否 = may I / is it possible (written requests).
+= 我不知道他是否同意。 | I don't know whether he agrees.
+= 明天能否按时完成，还很难说。 | Whether it can be finished on time tomorrow is hard to say.
+> wei-wu-fei, anota
+
+@ jun-jie | 6 | 均 / 皆 / 亦 / 仍 / 尚 / 已 | 均, 皆 (all), 亦 (also), 尚 (still) | all also still already 均 皆 亦 仍 尚 已 written adverbs
+Written one-syllable adverbs:
+- 均 / 皆 = all (都): 大家均表示同意, 人人皆知.
+- 亦 = also (也): 我亦如此.
+- 仍 = still (仍然); 尚 = still, yet (还): 尚未 = not yet; 已 = already (已经).
+- 将 = will; 曾 = once.
+= 各项指标均已达到要求。 | All the indicators have met the requirements.
+= 此事尚未决定。 | This matter has not yet been decided.
+> written-intro, yiran
+
+@ po-shen | 6 | 颇 / 甚 / 极为 / 十分 / 较 | Written degree words: 颇, 甚, 极为 | quite very extremely rather 颇 甚 极为 较 written degree
+- 颇 = quite, rather: 颇有道理, 颇为满意.
+- 甚 = very, extremely: 甚好, 不甚了解 (not know very well).
+- 极为 / 极其 = extremely; 较 = relatively, rather (比较).
+= 他的话颇有道理。 | What he says makes a lot of sense.
+= 这个问题极为复杂。 | This problem is extremely complicated.
+> degree-adv
+
+@ nanyi | 5 | 难以 / 得以 / 足以 / 予以 | 难以: hard to; 足以: enough to | hard to difficult to enough to able to 难以 得以 足以 可以
+- 难以 + V = hard to, difficult to: 难以想象, 难以接受.
+- 足以 + V = enough to, sufficient to: 足以说明问题.
+- 得以 + V = (finally) be able to (thanks to something): 问题得以解决.
+= 这样的结果让人难以接受。 | Such an outcome is hard to accept.
+= 这些证据足以说明他是无辜的。 | This evidence is enough to show that he is innocent.
+> jinxing
+
+@ jiuer-yan | 6 | 就…而言 / 对…而言 / 从…来看 | 就…而言: as far as … is concerned | as far as concerned in terms of from the perspective 就…而言 对…而言 从…来看 从…角度
+- 就 + topic + 而言 / 来说 = as far as … is concerned, in terms of.
+- 对 + person + 而言 = for (someone).
+- 从 + angle + 来看 / 来说 / 角度看 = from the point of view of.
+= 就价格而言，这款手机很有优势。 | In terms of price, this phone has a clear advantage.
+= 从长远来看，这个决定是正确的。 | In the long run, this decision is right.
+> dui-laishuo
+
+@ jianyu | 6 | 鉴于 / 基于 / 出于 / 由于 | 鉴于: in view of; 基于: based on | in view of based on out of 鉴于 基于 出于 formal reason
+- 鉴于 = in view of, considering (the facts): 鉴于目前的情况….
+- 基于 = based on: 基于以上原因.
+- 出于 = out of (a motive): 出于好奇, 出于安全考虑.
+= 鉴于天气原因，比赛推迟举行。 | In view of the weather, the match has been postponed.
+= 他这样做是出于好心。 | He did this out of kindness.
+> youyu
+
+@ youci-kejian | 6 | 由此可见 / 可见 / 可谓 / 不难看出 | 由此可见: it can be seen from this | it can be seen hence evidently it can be said 由此可见 可见 可谓 不难看出
+Phrases for drawing conclusions in essays:
+- 由此可见 / 可见 = it can be seen from this that…
+- 不难看出 = it is not hard to see that…
+- 可谓 = it can be called, truly: 可谓一举两得.
+- 总而言之 / 综上所述 = in conclusion, to sum up.
+= 由此可见，环境保护是每个人的责任。 | It can be seen from this that protecting the environment is everyone's responsibility.
+= 综上所述，我认为这个计划是可行的。 | To sum up, I think this plan is feasible.
+> zongzhi
+
+@ yucitongshi | 6 | 与此同时 / 进而 / 以至 / 以致 | 与此同时 (meanwhile), 进而 (and then further), 以致 (with the result that) | meanwhile at the same time furthermore so that consequently 与此同时 进而 以至 以致
+- 与此同时 = at the same time, meanwhile.
+- 进而 = and then, going a step further.
+- 以至 = up to, so much that; 以致 = with the (bad) result that.
+= 他工作太忙，以致忽视了自己的健康。 | He was so busy at work that he neglected his health.
+= 先学好拼音，进而学习汉字。 | First learn pinyin well, and then go on to learn characters.
+= 经济发展了，与此同时，环境问题也越来越严重。 | The economy has grown; at the same time, environmental problems have become more serious.
+> yinci, yifangmian
+
+@ bujin | 6 | 不禁 / 不由得 / 禁不住 / 忍不住 | 不禁, 忍不住: can't help (doing) | can't help couldn't help but 不禁 不由得 禁不住 忍不住
+不禁 / 不由得 (written) / 忍不住 / 禁不住 (spoken) + V = can't help doing.
+= 看到这张照片，她不禁流下了眼泪。 | When she saw this photo, she couldn't hold back her tears.
+= 听了他的话，我忍不住笑了起来。 | When I heard what he said, I couldn't help laughing.
+> nanmian
+
+@ ruo-ru | 6 | 若 / 如 / 倘若 / 假如 | Written "if": 若, 如, 倘若 | if 若 如 倘若 假若 written conditional
+若 / 如 / 倘若 / 假若 = if (written), often with 则 or 便: 如有问题，请与我们联系.
+= 如有疑问，请致电客服。 | If you have any questions, please call customer service.
+= 若不及时治疗，后果不堪设想。 | Without prompt treatment, the consequences would be unthinkable.
+> ruguo, ze
+
+@ bian-jiu | 6 | 便 / 即 / 乃 / 系 | 便 (= 就), 即 (= 就是), 乃 (= 是) | then namely is 便 即 乃 系 written equivalents
+- 便 = 就 (then, right away): 他一到家便睡了.
+- 即 = 就是 (namely, that is; immediately): 即将, 立即, 即使.
+- 乃 / 系 = 是 (literary, formal): 失败乃成功之母.
+= 他一下课便去了图书馆。 | He went to the library as soon as class ended.
+= 失败乃成功之母。 | Failure is the mother of success.
+> jiu, written-intro

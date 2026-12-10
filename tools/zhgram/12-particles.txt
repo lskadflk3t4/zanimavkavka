@@ -1,0 +1,99 @@
+// ===================== 12. Sentence-final particles =====================
+# Particles at the end of the sentence | 吧 呢 啊 嘛 呗 啦 了 的 罢了 而已 来着 似的 — the tone of the sentence
+
+@ particles-intro | 3 | 语气助词 | Why particles matter | modal particles mood tone 语气助词 吧 呢 啊 嘛 sentence-final
+Sentence-final particles carry the speaker's attitude: suggestion (吧), softening (啊), obviousness (嘛), continuing state (呢), change (了). English does the same with intonation and words like "right?", "you know", "well", "then". They are light (neutral tone) and very common in speech; leaving them out sounds abrupt.
+= 走吧！ | Let's go!
+= 你快来啊！ | Come on, hurry up!
+= 他是你哥哥嘛，当然帮你。 | He's your brother, of course he'll help you.
+> ba-suggest, ne-other, a, ma-obvious
+
+@ ba-suggest | 2 | 吧 | 吧: suggestion; "I suppose"; softening | 吧 ba suggestion let's I suppose right request soften
+- Suggestion / soft command: 我们走吧, 你先吃吧.
+- Asking for confirmation of a guess ("…, I suppose? right?"): 你是王老师吧？
+- Hesitant agreement: 好吧 (OK then), 行吧.
+- Pause: 比如说吧…; dilemma: 去吧，没时间；不去吧，又不好意思.
+= 我们一起去吧！ | Let's go together!
+= 你是新来的吧？ | You're new here, I take it?
+= 好吧，听你的。 | OK then, we'll do it your way.
+= 去吧，没时间；不去吧，不太好。 | If I go, I don't have time; if I don't, it's not very nice.
+> ma, tag-q
+
+@ ne-other | 3 | 呢 (陈述) | 呢 in statements: still going on; you know | 呢 ne ongoing continuing emphasis 着呢 还…呢
+Besides questions, 呢 in statements:
+- an action or state is going on: 他睡觉呢, 外面下着雨呢.
+- 还…呢 = still / even: 还早呢 (it's still early), 他还没来呢.
+- persuading, pointing something out: 我才不去呢！ 他会说五种语言呢！
+- adj + 着呢 = really (spoken): 好着呢, 远着呢.
+= 别说话，孩子睡觉呢。 | Be quiet, the baby's sleeping.
+= 现在还早呢，再睡会儿吧。 | It's still early — sleep a bit longer.
+= 那个地方远着呢。 | That place is really far.
+> ne-q, zai-prog
+
+@ a | 2 | 啊 / 呀 / 哇 / 哪 | 啊 and its sound changes | 啊 a ya wa na exclamation soften 呀 哇 哪
+啊 softens questions and commands, adds warmth or emotion, or marks a list: 你去哪儿啊？ 快来啊！ 好啊！ 苹果啊，香蕉啊，都有.
+- After some sounds it changes form: after a/e/i/o/ü → 呀 (ya): 是你呀！; after u/ao/ou → 哇 (wa): 好哇; after -n → 哪 (na): 天哪！
+= 这儿的风景真美啊！ | The scenery here is really beautiful!
+= 你怎么还不走啊？ | Why haven't you gone yet?
+= 是你呀！好久不见！ | Oh, it's you! Long time no see!
+> duome, particles-intro
+
+@ ma-obvious | 4 | 嘛 | 嘛: it's obvious; come on | 嘛 ma obvious of course after all coaxing
+嘛 says "obviously, you know" or coaxes: 他是老师嘛，当然知道 (he's a teacher, after all), 别生气嘛 (come on, don't be angry). Also a pause to introduce a topic: 学汉语嘛，最难的是声调.
+= 有问题就问嘛，别不好意思。 | If you have a question, just ask — don't be shy.
+= 我早就说过了嘛！ | I told you so!
+> ba-suggest, a
+
+@ bei-part | 5 | 呗 | 呗: so just…, what else? | 呗 bei casual that's all obvious just
+呗 (bei, spoken, casual) = "that's all there is to it", "just…": 不会就学呗 (if you can't, just learn), 你想去就去呗.
+= 不喜欢就别吃呗。 | If you don't like it, just don't eat it.
+> ma-obvious
+
+@ la-lou | 4 | 啦 / 喽 | 啦 = 了 + 啊; 喽 | 啦 la 喽 lou 了啊 excitement
+啦 = 了 + 啊: a change with excitement or emphasis: 我回来啦！ 太好啦！ 喽 (lou) = 了 with a friendly announcing tone: 吃饭喽！
+= 下课啦！ | Class is over!
+= 好喽，我们出发喽！ | Right, off we go!
+> le-sentence, a
+
+@ eryi | 5 | 罢了 / 而已 | 罢了, 而已: only, that's all | only just merely that's all 罢了 而已 不过…罢了 只是…而已
+只是 / 不过 / 仅仅 … 罢了 / 而已 = only…, that's all (playing down): 我只是随便说说罢了.
+= 他不过是开个玩笑而已，你别当真。 | He was only joking — don't take it seriously.
+= 这只是我的一点儿小意思罢了。 | It's just a small token of my appreciation.
+> zhi, guang-jin
+
+@ laizhe | 5 | 来着 | 来着: what was it again? (recent past) | 来着 laizhe recall recent past what was it again
+来着 (spoken, northern) at the end = "…just now / was it?" — recalling the recent past or something forgotten: 你叫什么名字来着？ (What was your name again?) 我刚才说什么来着？
+= 他昨天说什么来着？ | What was it he said yesterday?
+= 那个饭馆叫什么来着？ | What was that restaurant called again?
+> guo
+
+@ shide-like | 4 | 似的 / 一样 | 似的: as if, like | as if like 似的 shide 像…似的 一样
+(像 / 好像) + phrase + 似的 (shìde) = as if, like (comparison or impression): 他高兴得像个孩子似的, 好像什么都没发生似的.
+= 她像没听见似的，继续看书。 | She went on reading as if she hadn't heard.
+= 下了一夜的雪，地上像铺了一层白毯子似的。 | After a night of snow, the ground looked as if covered with a white blanket.
+> xiang-yiyang, haoxiang
+
+@ dehua | 3 | …的话 | …的话: if (at the end of the condition) | if 的话 如果…的话 conditional
+的话 at the end of a condition = "if"; it can be used alone or with 如果 / 要是 at the front: 如果你有时间的话，来找我吧.
+= 明天下雨的话，我们就不去了。 | If it rains tomorrow, we won't go.
+= 要是你不想去的话，就别去了。 | If you don't want to go, then don't.
+> ruguo
+
+@ shenmede | 3 | 什么的 / 等 / 等等 | 什么的, 等等: and so on | and so on etc 什么的 等 等等 之类 list
+- 什么的 (spoken) = and things like that: 苹果、香蕉什么的.
+- 等 / 等等 (written) = etc. 等 can also close a complete list (北京、上海、广州等三个城市).
+- …之类的 = things of that kind.
+= 我买了一些水果，苹果、梨什么的。 | I bought some fruit — apples, pears and so on.
+= 中国有很多大城市，比如北京、上海、广州等。 | China has many big cities, such as Beijing, Shanghai and Guangzhou.
+> qword-indef
+
+@ zhe-zhe | 4 | V着V着 | V着V着: while doing (and suddenly) | while doing 着着 说着说着 走着走着 suddenly
+V着 + V着 + (another event) = while (doing V), something happened: 说着说着，她哭了起来.
+= 走着走着，天就黑了。 | As we walked on, it got dark.
+= 他看着看着就睡着了。 | He fell asleep while reading.
+> zhe, qilai-start
+
+@ zhe-ne | 4 | 着呢 | adj + 着呢: really (spoken) | really very 着呢 spoken emphasis
+Adjective + 着呢 = really, very (spoken, reassuring or emphasising): 时间早着呢 (there's loads of time), 他好着呢.
+= 别担心，他身体好着呢。 | Don't worry — he's in great health.
+> ne-other

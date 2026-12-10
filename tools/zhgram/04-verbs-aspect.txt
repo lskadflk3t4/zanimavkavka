@@ -1,0 +1,232 @@
+// ===================== 4. Verbs and aspect =====================
+# Basic verbs: 是, 有, 在 | To be, to have, there is, to be located
+
+@ shi-copula | 1 | 是 | 是: A is B (nouns) | to be copula 是 不是 is am are
+是 links two nouns or noun phrases: 我是学生, 这是我的书. It is negated with 不 (不是), never with 没. It is NOT used before adjectives (她很漂亮) or before verbs for "be doing" (他在看书).
+= 他是我的中文老师。 | He's my Chinese teacher.
+= 今天不是星期五。 | Today isn't Friday.
+x 他是很高。 => 他很高。 | adjectives don't take 是
+x 他是工作在银行。 => 他在银行工作。 | 是 isn't an auxiliary like English "is working"
+> zerocopula, shi-emph, shide
+
+@ shi-emph | 3 | 是 (强调) | 是 for emphasis: "really is", "it is true that" | emphasis 是 stressed really indeed 的确
+Stressed 是 before a verb or adjective confirms something that was doubted: 他是很聪明 (He really IS clever). 是…，但是… concedes a point: 好是好，就是太贵了 (It's good alright, but too expensive).
+= 我是不想去，不是没时间。 | It's that I don't want to go, not that I don't have time.
+= 这件衣服好看是好看，可是太贵了。 | This dress is nice, sure, but it's too expensive.
+> shide, A-shi-A
+
+@ you-have | 1 | 有 | 有: to have; there is / are | have there is there are 有 没有 existence possession
+有 means both "to have" and "there is/are". The place comes first: 桌子上有一本书 (There's a book on the table). It is negated ONLY with 没: 没有 (never *不有).
+= 我有一个妹妹。 | I have a younger sister.
+= 附近有银行吗？ | Is there a bank nearby?
+= 我没有时间。 | I don't have time.
+x 我不有钱。 => 我没有钱。 | 有 is negated with 没
+> zai-place, cunxian, you-degree
+
+@ zai-place | 1 | 在 (动词) | 在: to be (located) somewhere | be located at in 在 where is location
+在 as the main verb says where something or someone is: 我在家, 书在桌子上. The known thing comes first, then 在 + place. (For "there is a ___ at place" use 有 with the place first.)
+- 在 + place + verb: where an action happens (在家吃饭) — then 在 is a preposition.
+= 你的手机在桌子上。 | Your phone is on the table.
+= 他不在家，在公司。 | He isn't at home; he's at the office.
+= 我在银行工作。 | I work at a bank.
+> you-have, place-word, wordorder
+
+@ you-zai | 2 | 有 / 在 / 是 (存在) | 有, 在 or 是 for "there is" | there is 有 在 是 existence 桌子上是
+- Place + 有 + new thing: 桌子上有一本书 (There's a book on the table — what is there?).
+- Known thing + 在 + place: 那本书在桌子上 (The book is on the table — where is it?).
+- Place + 是 + thing: the place is completely or exactly that: 前面是一个公园 (In front there's a park — that's what is there); 满身是汗 (sweat all over).
+= 我家旁边有一个超市。 | There's a supermarket next to my home.
+= 超市在我家旁边。 | The supermarket is next to my home.
+= 学校对面是一家医院。 | Opposite the school is a hospital.
+> you-have, zai-place, cunxian
+
+@ jiao-name | 1 | 叫 / 姓 | 叫 and 姓: names | name called surname 叫 姓 名字 what's your name
+- 叫 + full name or given name: 我叫王明. 你叫什么名字？
+- 姓 + surname (it's a verb): 我姓王. 您贵姓？
+= 我姓张，叫张丽。 | My surname is Zhang; my name is Zhang Li.
+x 我的名字是王明。 => 我叫王明。 | possible, but 叫 is the natural way
+> address
+
+# Aspect: 了, 过, 着, 在 | How Chinese shows "finished", "ever", "ongoing" and "about to"
+
+@ le-verb | 2 | 了 (动态助词) | 了 after the verb: the action is completed | le perfective completed verb-le 了₁ past
+了 right after a verb says the action is complete (at the time you're talking about — past or future).
+- Usually the object has a number or description, or something follows: 我买了三本书 / 我买了书就回家.
+- A bare 了 + bare object (我买了书。) sounds unfinished — add a number, use sentence-final 了 (我买书了), or continue the sentence.
+- In the future: 明天下了课我去找你 (tomorrow, after class, I'll come to you).
+- Negation: 没(有) + verb — 了 disappears: 我没买.
+- Not used with ongoing/habitual actions, with verbs like 是, 在, 认为, 希望, 觉得, or in reported speech before a clause.
+! 了 is not "past tense": habits in the past (我以前常常去) and descriptions (他小时候很胖) take no 了.
+= 我昨天看了一个电影。 | I saw a film yesterday.
+= 他喝了三杯咖啡。 | He drank three cups of coffee.
+= 下了班我们去吃饭吧。 | Let's go and eat after work.
+x 我没去了。 => 我没去。 | 没 + verb: no 了
+x 他以前常常去了那个饭馆。 => 他以前常常去那个饭馆。 | no 了 with repeated actions
+> le-sentence, le-double, notense, guo
+
+@ le-sentence | 2 | 了 (语气助词) | 了 at the end of the sentence: something has changed | le change of state new situation 了₂ now sentence-final
+了 at the end of a sentence says the situation is new or has changed — "now", "already", "any more".
+- Change: 下雨了 (It's started to rain), 我饿了 (I'm hungry now), 他是大学生了 (He's a university student now).
+- With negation: 不…了 = not any more: 我不去了 (I'm not going after all).
+- With 太: 太好了！ (exclamation).
+- With 别: 别说了！ (Stop talking!)
+= 天黑了，我们回家吧。 | It's got dark; let's go home.
+= 我不喝咖啡了。 | I don't drink coffee any more.
+= 我儿子五岁了。 | My son is five now.
+> le-verb, le-double, yao-le
+
+@ le-double | 3 | 了…了 | Double 了: "so far" (and still going) | double le 了了 so far up to now 学了三年了 duration
+Verb + 了 + duration/quantity + 了 means "has been … so far" (and probably continues). With only one 了 the action is over.
+- 我学了三年汉语 = I studied Chinese for three years (over).
+- 我学了三年汉语了 = I've been studying Chinese for three years (and still am).
+= 我在这儿住了五年了。 | I've lived here for five years (and still do).
+= 这本书我看了一半了。 | I'm halfway through this book.
+= 我等了你一个小时了！ | I've been waiting for you for an hour!
+> le-verb, le-sentence, dur-comp
+
+@ le-not | 3 | 什么时候不用了 | When NOT to use 了 | no le 了 mistakes habitual 是 觉得 ongoing reported speech
+了 is not used:
+- with habits and repeated actions: 他每天都去跑步.
+- with verbs of state, thinking, wishing: 是, 在, 像, 觉得, 认为, 希望, 喜欢 (in descriptions): 我以前觉得他很好.
+- before a clause or a verb object: *我决定了去中国 → 我决定去中国了.
+- in negation with 没: 我没去.
+- inside a description before 的: 我昨天买的书 (not *买了的).
+= 小时候我每个星期都去奶奶家。 | As a child I went to my grandma's every week.
+= 他说他明天来。 | He said he'd come tomorrow.
+x 我希望了你来。 => 我希望你来。 | no 了 with 希望
+x 我决定了学中文。 => 我决定学中文了。 | verb + clause: 了 goes to the end
+> le-verb
+
+@ guo | 2 | 过 | 过: have ever / once done (experience) | guo experience ever been once 过 没V过 have you ever
+Verb + 过 says that something has happened at least once in the past (an experience). Questions: V过…吗？ / V过没有？ Negation: 没(有) + V + 过 (过 stays!).
+- 过 can't be used with verbs that can't be repeated or that describe a state (*我认识过他).
+- Time: 去年我去过北京 is fine; 过 stresses the experience, 了 the completion.
+- 过 also means "finished" after eating: 我吃过饭了 (I've already eaten).
+= 你去过长城吗？ — 去过，去过两次。 | Have you been to the Great Wall? — Yes, twice.
+= 我从来没吃过北京烤鸭。 | I've never had Peking duck.
+= 他以前当过老师。 | He used to be a teacher (at some point).
+x 我没去了长城。 => 我没去过长城。 | negative experience: 没 + V + 过
+> le-verb, congmei
+
+@ zhe | 2 | 着 | 着: a continuing state | zhe durative state ongoing 着 wearing holding 开着 穿着
+Verb + 着 shows that a state continues (the result of an action stays): 门开着 (the door is open), 他穿着红衣服 (he's wearing red). It's about the state, not the action in progress.
+- Negation: 没(有) + V + 着: 门没开着.
+- Often with 呢: 门开着呢.
+- V1着 + V2: the manner in which V2 is done: 他笑着说 (he said with a smile), 我们走着去 (we'll go on foot).
+- Place + V着 + thing: describing a scene: 墙上挂着一张画 (a picture hangs on the wall).
+= 窗户开着呢，冷不冷？ | The window's open — aren't you cold?
+= 她手里拿着一本书。 | She has a book in her hand.
+= 他站着吃饭。 | He eats standing up.
+= 墙上挂着一幅画。 | A painting hangs on the wall.
+> zai-prog, cunxian, zhe-zhe
+
+@ zai-prog | 2 | 在 / 正在 / 正…呢 | 在, 正在, 正: in progress (-ing) | progressive -ing 在 正在 正 呢 now doing
+在 + verb = is doing (the action is going on). 正在 stresses "right at that moment"; 正 + V + 呢 too. 呢 at the end can be added, or used alone (他吃饭呢).
+- Negation: 没(在) + verb: 他没在看电视, 他在睡觉.
+- Not with verbs that have no duration (*在知道, *在死) or with 是/有.
+- Past too: 你来的时候我正在洗澡 (I was having a shower when you came).
+! "I'm going tomorrow" is NOT 在: 我明天去. 在 is only for actions really in progress.
+= 他在打电话。 | He's on the phone.
+= 我给他打电话的时候，他正在开会。 | When I called him he was in a meeting.
+= 你在干什么呢？ — 我看书呢。 | What are you doing? — Reading.
+x 我在去北京明天。 => 我明天去北京。 | 在 is not a future marker
+> zhe, notense
+
+@ zhe-vs-zai | 3 | 着 / 在 | 着 or 在: state or action? | zhe zai difference 着 在 state action progressive
+- 在 + V: the action is happening: 他在穿衣服 (he's putting on clothes).
+- V + 着: the resulting state continues: 他穿着一件红衣服 (he's wearing a red shirt).
+- Many sentences can have both: 他在门口站着呢.
+= 她在戴帽子。 | She's putting on a hat.
+= 她戴着帽子。 | She's wearing a hat.
+> zhe, zai-prog
+
+@ yao-le | 2 | 要…了 / 快…了 / 快要…了 / 就要…了 | About to happen: 要…了 | about to soon going to 快要 就要 快…了 imminent
+These frames say something is about to happen:
+- 要 + V + 了 / 快要 + V + 了 / 快 + V/adj/number + 了 = soon, nearly: 火车要开了, 快下雨了, 他快三十岁了.
+- 就要…了 can have an exact time before it: 明天就要考试了. (快要 can't: *明天快要考试了.)
+= 快点儿，电影快开始了！ | Hurry up, the film's about to start!
+= 我下个月就要毕业了。 | I graduate next month.
+= 天快黑了。 | It'll soon be dark.
+x 明天快要考试了。 => 明天就要考试了。 | with an exact time: 就要…了
+> le-sentence, zhengyao
+
+@ zhengyao | 4 | 正要 / 正想 | 正要: just about to | just about to was going to 正要 正想 正打算
+正要 / 正想 / 正打算 + V = was just about to (when something else happened).
+= 我正要给你打电话，你就来了。 | I was just about to call you when you showed up.
+> yao-le
+
+@ qilai-start | 3 | 起来 (开始) | V/adj + 起来: start to, become | qilai start begin 起来 inchoative 笑起来 热起来
+起来 after a verb or adjective can mean "start (suddenly)" or "become": 他们笑起来了, 天气热起来了. An object goes in the middle: 下起雨来了 (it started raining), 唱起歌来.
+= 听到这个消息，她哭了起来。 | When she heard the news she started to cry.
+= 最近天气暖和起来了。 | The weather has started to warm up recently.
+= 说着说着，他们吵起架来了。 | As they talked, they started to quarrel.
+> qilai-fig, xiaqu-cont, compound-dir
+
+@ xiaqu-cont | 3 | 下去 (继续) | V + 下去: keep on doing | continue keep on 下去 坚持下去 说下去
+下去 after a verb = continue (something already going): 说下去 (go on, tell me more), 坚持下去 (keep at it), 活下去 (go on living). After an adjective: get even more so (瘦下去, 冷下去).
+= 别停，说下去。 | Don't stop — go on.
+= 再这样下去，你的身体会垮的。 | If you carry on like this, your health will break down.
+> qilai-start, xialai-fig
+
+@ redup-verb | 2 | 动词重叠 | Doubled verbs: do a little, have a go | reduplication verb 看看 试试 看一看 讨论讨论 briefly try
+Doubling a verb softens it: "have a look", "do a bit", "try". It makes requests and suggestions polite and casual.
+- One syllable: AA or A一A: 看看 / 看一看, 试试, 等等.
+- Two syllables: ABAB: 休息休息, 讨论讨论, 介绍介绍.
+- Verb-object words double only the verb: 散散步, 聊聊天, 帮帮忙.
+- Past: A了A: 他看了看我 (he glanced at me).
+- Not used with verbs of state or with 在 / 着: *我在看看书.
+= 你尝尝这个菜。 | Have a taste of this dish.
+= 我们休息休息吧。 | Let's take a little break.
+= 周末我喜欢在公园散散步。 | At weekends I like to take a stroll in the park.
+x 我们讨讨论论吧。 => 我们讨论讨论吧。 | two-syllable verbs: ABAB
+> yixia, lihe
+
+@ yixia | 2 | V + 一下 | V + 一下: just, briefly, quickly | 一下 a bit briefly soft request 看一下 等一下
+一下 after a verb makes the action short and casual, and requests polite: 等一下, 看一下, 介绍一下. It's close to doubling (看看).
+- Object comes after 一下 for nouns, before it for pronouns: 看一下这本书 / 帮我一下.
+= 请等一下。 | One moment, please.
+= 我来介绍一下，这是我的朋友小李。 | Let me introduce you: this is my friend Xiao Li.
+> redup-verb, mw-verb
+
+@ lihe | 4 | 离合词 | Separable verbs (verb + object words) | separable verbs 离合词 见面 帮忙 睡觉 结婚 生气 毕业 游泳 洗澡 唱歌 跳舞 请假
+Many two-syllable verbs are really verb + object: 见面 (see-face = meet), 帮忙 (help-busyness), 睡觉, 结婚, 生气, 毕业, 游泳, 洗澡, 唱歌, 跳舞, 散步, 聊天, 请假, 吃饭, 考试, 上课, 跑步.
+- They can't take another object: say 跟他见面 (not *见面他), 帮他的忙 / 帮助他, 跟她结婚 (not *结婚她).
+- 了, 过, 着, durations and numbers go in the middle: 见了面, 睡了八个小时的觉, 帮了我一个大忙, 洗过澡了, 生他的气.
+- Doubling: 散散步, 聊聊天, 见见面.
+! English "meet him", "marry her", "help me" are direct objects; with these Chinese words the person must be introduced with 跟, 给, 对 or put inside the word.
+= 我明天跟朋友见面。 | I'm meeting a friend tomorrow.
+= 他结过两次婚。 | He has been married twice.
+= 昨天我睡了十个小时的觉。 | I slept ten hours yesterday.
+= 你能帮我一个忙吗？ | Could you do me a favour?
+x 我想见面你。 => 我想跟你见面。/ 我想见你。 | 见面 already has its object; use 跟 + person
+x 他毕业了北京大学。 => 他毕业于北京大学。/ 他从北京大学毕业了。 | 毕业 can't take an object
+> redup-verb, gen-he
+
+@ lai-qu-purpose | 2 | 来 / 去 + V | 来 and 去: come / go (to do) | come go 来 去 来中国学习 purpose direction
+来 = towards the speaker, 去 = away. A purpose verb can follow directly: 去买东西, 来看你. The place comes straight after 来/去 (no "to"): 去学校, 来我家.
+- 来 + V can also mean "let me, I'll…": 我来做饭 (I'll cook), 你来说 (you tell it).
+= 我来中国学习汉语。 | I've come to China to study Chinese.
+= 你来，我来帮你。 | Come here, let me help you.
+x 我去到学校。 => 我去学校。 | no "to" after 去
+> serialverb, simple-dir
+
+@ psych-verb | 3 | 心理动词 + 很 | Verbs of feeling take 很 | 很喜欢 非常想 很怕 psychological verbs degree adverb 很 + verb
+Verbs of feeling and wishing can take degree adverbs like adjectives: 很喜欢, 非常想, 特别怕, 很希望, 很关心, 有点儿担心. Most other verbs can't (*很学习).
+= 我很喜欢这个城市。 | I really like this city.
+= 我非常想家。 | I miss home terribly.
+= 他有点儿怕狗。 | He's a little afraid of dogs.
+> hen, youdianr
+
+@ verb-obj-clause | 3 | 动词 + 小句 | Verbs taking a whole clause: 觉得, 知道, 希望 | that clause 觉得 认为 知道 希望 说 object clause no 'that'
+Verbs of thinking, saying, knowing and wishing take a whole sentence as object, with no word for "that": 我觉得他很好, 他说他明天来, 我希望你能来.
+= 我知道你在说谎。 | I know (that) you're lying.
+= 大家都认为这个办法不错。 | Everyone thinks this is a good method.
+> juede-renwei
+
+@ juede-renwei | 3 | 觉得 / 认为 / 以为 | 觉得, 认为, 以为: think | think believe feel 觉得 认为 以为 wrongly thought
+- 觉得 = feel, think (personal, spoken): 我觉得有点儿冷, 我觉得这个电影不错.
+- 认为 = think, consider (a judgement, more formal): 专家认为…
+- 以为 = thought (wrongly), assumed: 我以为你走了 (I thought you'd left — but you haven't).
+= 我以为今天是星期六，原来是星期五。 | I thought today was Saturday, but it's Friday.
+= 我认为我们应该早点儿出发。 | I think we should set off earlier.
+> verb-obj-clause, yuanlai

@@ -1,0 +1,450 @@
+// ===================== 10. Adverbs =====================
+# Adverbs | 都 也 还 又 再 就 才 只 刚 已经 … — all go after the subject, before the verb
+
+@ adverb-pos | 2 | 副词的位置 | Where adverbs go | adverb position after subject before verb 也 都 还 order
+Chinese adverbs stand after the subject and before the verb (and before prepositional phrases): 我也去, 他们都在家, 我已经跟他说了. Most can't start the sentence (*也我去).
+- Several adverbs: usually 也 / 都 / 还 first, then time adverbs, then 不: 我们也都不去.
+- Adverbs that CAN start the sentence: 其实, 当然, 也许, 可能, 突然, 本来, 原来, 难道, 幸亏, 终于 (often), 忽然.
+= 我们都已经吃过饭了。 | We've all already eaten.
+= 他也不知道。 | He doesn't know either.
+x 也我想去。 => 我也想去。 | 也 after the subject
+> ye, dou, wordorder
+
+@ ye | 1 | 也 | 也: also, too, either | also too either 也 not either 也不
+也 = also, too; with negation "either": 我也是学生, 我也不知道. It only goes before the verb, never before a noun or at the end.
+- 也 refers to the subject: 我也喜欢 = I like it too. To say "I like this one too" (the object): 这个我也喜欢.
+- 也…也… = both… and…: 他也会唱歌，也会跳舞.
+= 我也喜欢喝茶。 | I like drinking tea too.
+= 他不去，我也不去。 | He's not going, and I'm not going either.
+x 我喜欢喝茶也。 => 我也喜欢喝茶。 | 也 before the verb
+> adverb-pos, dou
+
+@ dou | 1 | 都 | 都: all, both (sums up what comes before) | all both 都 everyone everything each 都不 不都
+都 refers BACK to a plural that stands before it (subject, topic, 每…, 谁…): 我们都去 (we're all going), 这些书我都看过 (I've read all these books).
+- The plural must come before 都: *我都喜欢这些书 → 这些书我都喜欢.
+- 都不 = none (all not); 不都 = not all: 他们都不是学生 (none of them) / 他们不都是学生 (not all of them).
+- 都 with question words: 谁都知道, 什么都吃.
+- 都…了 = already: 都十二点了 (it's already twelve!).
+= 我们都是留学生。 | We're all international students.
+= 他们不都是中国人。 | They're not all Chinese.
+= 都十点了，快起床！ | It's already ten — get up!
+x 我都喜欢这些菜。 => 这些菜我都喜欢。 | 都 sums up what stands BEFORE it
+> ye, mei-ge, qword-indef, dou-yijing
+
+@ dou-yijing | 4 | 都…了 | 都 … 了: already (surprised) | already 都…了 surprise late 已经
+都 + time/amount + 了 = it's already… (with surprise or complaint): 都几点了！ 他都六十岁了，还在工作.
+= 都半夜了，你怎么还不睡？ | It's already midnight — why aren't you asleep yet?
+> dou, yijing
+
+@ hai | 2 | 还 | 还: still; also; even more; fairly | still also yet even 还 还是 还没 还有 hái
+- still: 他还在睡觉. 还没 = not yet: 我还没吃饭.
+- also, in addition: 我买了苹果，还买了香蕉.
+- even more (comparisons): 他比我还高.
+- fairly, passably: 还好, 还可以, 还行.
+- surprise, "of all people": 你还是老师呢！ (and you're supposed to be a teacher!)
+= 他还在公司加班。 | He's still working late at the office.
+= 我还没想好。 | I haven't decided yet.
+= 除了汉语，他还学日语。 | Besides Chinese he's also learning Japanese.
+> hai-shi-still, you-zai-hai, geng
+
+@ you-zai-hai | 3 | 又 / 再 / 还 | Again: 又, 再, 还 | again 又 再 还 repeat past future
+- 又 = again (it already happened, past): 他又迟到了.
+- 再 = again (it will happen, future, or a request): 请再说一遍, 明天再来.
+- 还 = again / still in future questions, with modals: 你明天还来吗？ 我还想再去一次.
+- 又 is also used for regular future events (明天又是星期一了) and for strong statements.
+= 他昨天迟到了，今天又迟到了。 | He was late yesterday, and he's late again today.
+= 我没听清楚，请再说一遍。 | I didn't catch that; please say it again.
+= 你下次还来吗？ | Will you come again next time?
+x 我明天又来。 => 我明天再来。 | future again: 再
+> zai-then, hai
+
+@ zai-then | 3 | 再 (然后) | 再: then, (do X) first and then; not until | then 再 先…再 not until afterwards 再说
+- 先 A 再 B = first A, then B: 先吃饭再走.
+- A 了 再 B = do B after A: 吃了饭再走.
+- 再说 = we'll see later; besides.
+- 再 + adj = more, any more: 再大一点儿, 再也不 (never again).
+= 我们先吃饭，再去看电影。 | Let's eat first, then go and see a film.
+= 这件事以后再说吧。 | Let's talk about this later.
+= 我再也不相信他了。 | I'll never trust him again.
+> you-zai-hai, xian-ranhou, zaiye
+
+@ jiu | 2 | 就 | 就: early, soon, only, exactly, then | 就 jiu early soon only then precisely emphasis
+就 has many uses:
+- early, sooner than expected: 他七点就来了 (he came as early as seven).
+- right away, soon: 我马上就来.
+- then (condition → result): 如果你去，我就去.
+- just, exactly: 这就是我的家. 就是他！
+- only (spoken): 我就有十块钱.
+- 一…就… = as soon as.
+= 他六点就起床了。 | He was up as early as six.
+= 你等一下，我马上就好。 | Hang on, I'll be ready in a moment.
+= 我就要这个。 | This is the one I want.
+> jiu-cai, yi-jiu
+
+@ cai | 2 | 才 | 才: only then, not until; only (a little) | not until only then late only 才 cai
+- later than expected: 他十点才来 (he didn't come until ten). No 了 at the end of the sentence with this 才.
+- only (small amount): 他才二十岁 (he's only twenty).
+- only if / only then: 只有…才…, 你去我才去.
+- just (now): 我才知道 (I've only just found out).
+- emphasis: 我才不去呢！ (I'm certainly not going!)
+= 他昨天晚上十二点才回家。 | He didn't get home until midnight last night.
+= 我才学了三个月中文。 | I've only been learning Chinese for three months.
+= 你才是笨蛋呢！ | YOU're the idiot!
+x 他十点才来了。 => 他十点才来。 | 才 (late) doesn't take 了
+> jiu-cai, zhiyou-cai
+
+@ jiu-cai | 3 | 就 / 才 | 就 or 才: earlier or later than expected? | 就 才 early late difference expectation
+就 = earlier / sooner / less than expected (and usually takes 了); 才 = later / more effort / more than expected (no 了).
+- 我八点就到了 (I was there by eight — early).
+- 我八点才到 (I didn't get there until eight — late).
+- With amounts: 他买了三本就够了 vs 他买了三本才够.
+= 电影七点开始，他六点半就来了。 | The film started at seven; he was there by half six.
+= 电影七点开始，他七点半才来。 | The film started at seven; he didn't turn up until half seven.
+> jiu, cai
+
+@ zhi | 2 | 只 | 只 (zhǐ): only | only just 只 只有 只是 just only before verb
+只 = only; it stands before the verb (not before the noun as in English): 我只有十块钱 (I only have ten yuan), 他只喝茶.
+- 只是 = merely, it's just that.
+- 只好 = have no choice but to (see 只好).
+= 我只会说一点儿中文。 | I can only speak a little Chinese.
+= 我只是随便问问。 | I'm just asking.
+x 只我去过。 => 只有我去过。 | "only (somebody)": 只有 + noun
+> zhiyou-cai, zhihao, guang-jin
+
+@ zhihao | 3 | 只好 / 只能 | 只好: had to, had no choice but | had to no choice 只好 只能 不得不
+只好 + V = (so) had no choice but to — a reluctant decision because of circumstances.
+= 下雨了，我们只好在家看电视。 | It was raining, so we had to stay in and watch TV.
+= 没有出租车了，只能走回去。 | There were no more taxis, so we could only walk back.
+> budebu
+
+@ guang-jin | 5 | 光 / 净 / 仅 / 仅仅 / 单 | 光, 净, 仅: only, nothing but | only merely just 光 净 仅 仅仅 单 不光
+- 光 (spoken) = only, just: 别光说不做. 不光 = not only.
+- 净 (spoken) = nothing but, all the time: 他净说废话.
+- 仅 / 仅仅 (formal) = only, merely: 仅限一人, 这仅仅是开始.
+- 单 = only, alone: 单靠我一个人不行.
+= 别光看手机，快吃饭吧。 | Stop just looking at your phone and eat.
+= 这仅仅是一个开始。 | This is merely the beginning.
+> zhi
+
+@ gang | 2 | 刚 / 刚刚 / 刚才 | 刚, 刚才: just (now) | just just now 刚 刚刚 刚才 recently
+- 刚 / 刚刚 (adverb, before the verb) = just (a short while ago — relative): 我刚到 (I've just arrived), 他刚来中国一个月.
+- 刚才 (time noun, can start the sentence) = just now, a moment ago: 刚才谁来了？ 刚才的事.
+- 刚 can't take 了 at the end like 刚才 can; 刚 + V + 就 = as soon as.
+= 我刚下飞机，就给你打电话了。 | I called you as soon as I got off the plane.
+= 刚才有人给你打电话。 | Somebody called you just now.
+= 他刚来北京三天。 | He's only been in Beijing three days.
+x 我刚才来中国一个月。 => 我刚来中国一个月。 | with a duration: 刚 (relative)
+> yijing, yi-jiu
+
+@ yijing | 2 | 已经 | 已经: already | already 已经 了 yijing
+已经 + V + 了 = already: 我已经吃了, 他已经走了. Usually with 了 at the end. 已经…了 also with numbers and adjectives: 已经十二点了, 天已经黑了.
+= 我已经告诉他了。 | I've already told him.
+= 他已经三十岁了，还没结婚。 | He's already thirty and still not married.
+> dou-yijing, gang
+
+@ cengjing | 4 | 曾经 / 曾 | 曾经: once, at one time | once formerly used to 曾经 曾 过
+曾经 / 曾 (more formal) + V (+ 过) = once did, used to (past experience, often no longer so). Negation: 没(有) + V + 过 / 未曾.
+= 我曾经在那家公司工作过。 | I once worked for that company.
+= 他曾是一名军人。 | He was once a soldier.
+> guo, yijing
+
+@ yizhi | 3 | 一直 / 一向 / 总是 / 老是 / 始终 | Always, all along: 一直, 一向, 总是, 老是, 始终 | always all along 一直 一向 总是 老是 始终 straight
+- 一直 = continuously, all along (from then until now/then): 我一直在等你. Also "straight": 一直走.
+- 一向 = always (by habit or nature, until now): 他一向很准时.
+- 总是 / 总 = always, every time: 他总是迟到.
+- 老是 / 老 (spoken, complaining): 你老是忘.
+- 始终 = from start to finish, throughout (formal): 他始终没说话.
+= 我一直想去西藏。 | I've always wanted to go to Tibet.
+= 他一向不喜欢热闹。 | He has never liked noisy crowds.
+= 你怎么老是迟到？ | Why are you always late?
+> congmei, changchang
+
+@ changchang | 2 | 常常 / 经常 / 往往 / 时常 | Often: 常常, 经常, 往往 | often usually 常常 经常 往往 时常 frequently
+- 常常 / 经常 = often (any time, also future, plans): 我常常去游泳. Negation: 不常.
+- 往往 = usually, tends to (what typically happens under some condition; past/general, not plans, needs a condition): 周末人往往很多. Not for the future or wishes.
+= 我经常在网上买东西。 | I often shop online.
+= 年轻人往往不太注意身体。 | Young people tend not to look after their health.
+x 我以后往往去看你。 => 我以后常常去看你。 | 往往 isn't used for future plans
+> yizhi
+
+@ congmei | 3 | 从来 / 从 | 从来不 / 从来没: never | never 从来 从来不 从来没 ever
+- 从来不 + V = never (habit, by principle): 他从来不喝酒.
+- 从来没(有) + V + 过 = never (once happened): 我从来没去过美国.
+- 从来 is used almost only with negation.
+= 他从来不迟到。 | He's never late.
+= 我从来没见过这么大的雪。 | I've never seen such heavy snow.
+> guo, yizhi
+
+@ mashang | 2 | 马上 / 立刻 / 立即 / 赶快 / 赶紧 | Immediately: 马上, 立刻, 赶快 | immediately at once right away hurry 马上 立刻 立即 赶快 赶紧 连忙
+- 马上 (spoken) / 立刻 / 立即 (formal) = immediately, at once: 我马上就来.
+- 赶快 / 赶紧 = hurry up and…: 赶快走吧.
+- 连忙 / 急忙 = hurriedly (narrating the past): 他连忙站了起来.
+= 你等一下，我马上就到。 | Hang on, I'll be there right away.
+= 听到这个消息，他立刻给家里打了电话。 | When he heard the news he immediately called home.
+= 快下雨了，赶紧回家吧。 | It's about to rain — hurry home.
+> yi-jiu
+
+@ zhongyu | 3 | 终于 / 到底 / 究竟 / 毕竟 | Finally; after all; on earth | finally at last after all on earth 终于 到底 究竟 毕竟
+- 终于 = finally, at last (after waiting or effort): 我终于找到工作了.
+- 到底 = (1) finally (like 终于, spoken); (2) in questions: on earth: 你到底去不去？; (3) after all: 他到底是孩子.
+- 究竟 = on earth (questions, more formal than 到底): 究竟发生了什么？
+- 毕竟 = after all (gives the real reason): 他毕竟只是个孩子.
+= 等了半个小时，车终于来了。 | After half an hour's wait the bus finally came.
+= 你到底想要什么？ | What on earth do you want?
+= 别怪他，他毕竟才五岁。 | Don't blame him; he's only five, after all.
+> yizhi
+
+@ qishi | 3 | 其实 | 其实: actually, in fact | actually in fact 其实 really truth
+其实 = actually (the truth is different from what was said or thought). It can start the sentence.
+= 他看起来很严肃，其实人很好。 | He looks very serious, but actually he's very nice.
+= 其实我早就知道了。 | Actually I knew all along.
+> yuanlai, benlai
+
+@ guoran | 4 | 果然 / 竟然 / 居然 | 果然: just as expected; 竟然, 居然: unexpectedly | as expected unexpectedly surprisingly 果然 竟然 居然
+- 果然 = sure enough, as expected: 天气预报说有雨，果然下雨了.
+- 竟然 / 居然 = to one's surprise, actually (unexpected): 他居然忘了自己的生日！
+= 我就说他会来，他果然来了。 | I said he'd come, and sure enough he came.
+= 这么简单的题，他竟然做错了。 | Such an easy question, and he actually got it wrong.
+> nanguai, yuanlai
+
+@ nanguai | 4 | 难怪 / 怪不得 | 难怪, 怪不得: no wonder | no wonder 难怪 怪不得 so that's why 原来
+难怪 / 怪不得 = no wonder (now I understand the reason). Often with 原来 for the reason.
+= 难怪他这么累，原来他昨天一夜没睡。 | No wonder he's so tired — he didn't sleep all last night.
+= 外面下雪了，怪不得这么冷。 | It's snowing outside; no wonder it's so cold.
+> yuanlai, fixed-potentials
+
+@ yuanlai | 4 | 原来 | 原来: so it turns out; originally | turns out so originally 原来 discovery formerly
+- Discovery, finding out the truth: 原来是你！ (Oh, it's you!), 原来他是老师.
+- original, former (adjective / adverb): 原来的计划, 他原来住在这儿.
+= 我以为是谁呢，原来是你啊！ | I wondered who it was — it's you!
+= 这儿原来是一个工厂。 | This used to be a factory.
+> benlai, nanguai
+
+@ benlai | 4 | 本来 | 本来: originally; of course | originally at first should naturally 本来 原来 should have
+- originally, at first (but then it changed): 我本来想去，后来没去.
+- it goes without saying: 本来就应该这样.
+- 本来 vs 原来: both "originally", but only 原来 expresses discovery, and 本来 also means "of course".
+= 我本来打算今天走，可是下雨了。 | I'd originally planned to leave today, but it rained.
+= 这本来就是你的错。 | This was your fault in the first place.
+> yuanlai, qishi
+
+@ jihu | 4 | 几乎 / 差点儿 / 差不多 | 几乎, 差点儿: almost | almost nearly 几乎 差点儿 差不多 nearly happened
+- 几乎 = almost, nearly (amount, extent): 几乎每个人都知道.
+- 差点儿 / 差一点儿 = (it) almost happened (but didn't): 我差点儿摔倒.
+  - With unwanted events, 差点儿 and 差点儿没 mean the same: 差点儿迟到 = 差点儿没迟到 (I was nearly late).
+  - With wanted events, 差点儿没 = only just managed: 差点儿没赶上 (I only just caught it).
+- 差不多 = about, nearly (amount); about the same.
+= 我差点儿忘了你的生日。 | I nearly forgot your birthday.
+= 他几乎每天都加班。 | He works overtime almost every day.
+= 我差点儿没赶上火车。 | I only just caught the train.
+> fixed-potentials
+
+@ bing | 5 | 并 / 并不 / 并没有 | 并不 / 并没: not at all (contradicting) | not actually not really 并不 并没有 contradiction 并
+并 + 不/没 = "actually not, not really" — it rejects an assumption: 他并不笨 (he's actually not stupid at all — contrary to what you think). As a conjunction 并 = and also (formal).
+= 这个问题并不难。 | This question isn't actually hard.
+= 我并没有说过那样的话。 | I never said anything of the sort.
+> bingqie, qishi
+
+@ que | 4 | 却 | 却: but, yet (adverb) | but yet however 却 contrast adverb after subject
+却 is an adverb meaning "but, yet" — it stands after the subject, not at the start: 他很有钱，却不快乐. Often together with 但是 / 可是.
+= 我等了他一天，他却没来。 | I waited for him all day, but he never came.
+x 却他没来。 => 他却没来。 | 却 after the subject
+> suiran, danshi
+
+@ dao-adv | 5 | 倒 / 倒是 | 倒: on the contrary, actually; yet | on the contrary actually 倒 倒是 unexpected concession
+倒 (dào) / 倒是 = contrary to expectation; "actually, though": 你说得倒容易 (that's easy for you to say), 东西倒是不错，就是太贵了 (the thing's good, actually, it's just too expensive).
+= 我没想到，他倒先生气了。 | Surprisingly, he was the one who got angry first.
+= 这个办法倒是不错。 | That's actually not a bad idea.
+> faner, que
+
+@ faner | 5 | 反而 | 反而: on the contrary, instead | on the contrary instead 反而 不但不…反而
+反而 = instead, on the contrary (the opposite of what you'd expect happens): 吃了药，病反而更重了. 不但不…反而… = not only not … but on the contrary.
+= 雨不但没停，反而越下越大了。 | The rain didn't stop; on the contrary, it got heavier.
+> dao-adv, budan
+
+@ jianzhi | 5 | 简直 | 简直: simply, practically | simply practically just 简直 exaggeration
+简直 = simply, practically (exaggeration): 简直太好了, 简直不敢相信.
+= 这儿的风景简直像画一样。 | The scenery here is just like a painting.
+= 我简直不敢相信自己的眼睛。 | I simply couldn't believe my eyes.
+> jihu
+
+@ pianpian | 5 | 偏 / 偏偏 | 偏偏: (contrary to wishes) | deliberately contrarily insist 偏 偏偏 against wishes
+偏 / 偏偏 = deliberately or just so happens, against what is wanted: 我让他别去，他偏要去 (he insisted on going), 我要出门，偏偏下雨了 (just as I was going out it had to rain).
+= 大家都说不行，他偏不信。 | Everyone said it wouldn't work, but he just wouldn't believe it.
+= 我急着用电脑，它偏偏坏了。 | I urgently needed the computer, and of all times it broke.
+> dao-adv
+
+@ zhenghao | 4 | 正好 / 刚好 / 恰好 | 正好, 刚好, 恰好: just right, happen to | just right happen to coincidence 正好 刚好 恰好 exactly
+正好 / 刚好 / 恰好 (formal) = just right; it just so happens: 这双鞋正好, 我正好也要去.
+= 你来得正好，我正要找你。 | You've come at just the right time — I was about to look for you.
+= 我刚好有两张票。 | It just so happens I have two tickets.
+> zhengyao
+
+@ fanzheng | 5 | 反正 | 反正: anyway, in any case | anyway in any case whatever 反正
+反正 = anyway, whatever happens (the conclusion doesn't change): 反正没事，我陪你去吧.
+= 你信不信都没关系，反正我说的是真的。 | It doesn't matter whether you believe it — anyway, what I said is true.
+> wulun
+
+@ qianwan | 4 | 千万 / 一定 | 千万: be sure to / never (warnings) | be sure must never 千万 千万别 一定 warning
+千万 + 要 / 别 / 不要 = be sure to / whatever you do, don't (urgent advice): 千万别告诉他. 一定 = definitely, certainly (also for advice): 你一定要来.
+= 路上千万要小心！ | Do be careful on the way!
+= 这件事千万别告诉我妈。 | Whatever you do, don't tell my mum about this.
+> yiding
+
+@ yiding | 3 | 一定 / 肯定 | 一定, 肯定: certainly, definitely | certainly definitely surely must 一定 肯定 不一定 一定不
+- 一定 = definitely; must (will/advice): 我一定去, 你一定要注意身体.
+- 肯定 = certainly (judgement, inference): 他肯定忘了.
+- 不一定 = not necessarily; 一定不 = definitely not.
+= 他肯定还在睡觉。 | He's definitely still asleep.
+= 贵的东西不一定好。 | Expensive things aren't necessarily good.
+> qianwan, weibi
+
+@ yexu | 3 | 也许 / 大概 / 恐怕 / 说不定 | Perhaps: 也许, 大概, 恐怕 | perhaps maybe probably I'm afraid 也许 大概 恐怕 说不定 可能
+- 也许 / 可能 / 说不定 = perhaps, maybe.
+- 大概 = probably; about (numbers): 他大概不来了, 大概二十个人.
+- 恐怕 = I'm afraid (that), probably (something unwelcome): 恐怕来不及了.
+= 也许他不知道这件事。 | Perhaps he doesn't know about this.
+= 恐怕今天要下雨。 | I'm afraid it's going to rain today.
+> keneng, dagai
+
+@ dagai | 3 | 大概 / 大约 / 左右 | 大概, 大约: about (amount) | about roughly approximately 大概 大约 左右
+大约 / 大概 + number = about; 左右 after the number. 大概 also means "probably".
+= 从这儿到机场大约要四十分钟。 | It takes about forty minutes from here to the airport.
+> approx, yexu
+
+@ huxiang | 4 | 互相 / 相互 | 互相: each other | each other mutual 互相 相互 one another
+互相 / 相互 + V = (to/for) each other: 互相帮助, 互相学习. 相互 can also describe a noun (相互关系).
+= 我们应该互相帮助。 | We should help each other.
+> ziji
+
+@ shunbian | 4 | 顺便 | 顺便: while you're at it | by the way on the way while at it 顺便 incidentally
+顺便 + V = do something extra while doing something else: 你去超市的时候，顺便帮我买瓶水. Also "by the way": 顺便问一下.
+= 我去邮局，顺便去银行取点儿钱。 | I'm going to the post office, and I'll stop at the bank for some money on the way.
+> teyi
+
+@ jinliang | 4 | 尽量 | 尽量: as much as possible | as much as possible do one's best 尽量 尽可能
+尽量 (jǐnliàng) + V = as … as possible, do one's best to: 尽量早点儿来, 尽量不要迟到.
+= 我会尽量帮你的。 | I'll do my best to help you.
+> qianwan
+
+@ jianjian | 4 | 渐渐 / 逐渐 / 慢慢 | 渐渐, 逐渐: gradually | gradually little by little 渐渐 逐渐 慢慢 逐步
+渐渐 / 逐渐 (formal) / 慢慢 = gradually; 逐步 = step by step (planned).
+= 天渐渐黑了。 | It gradually got dark.
+= 我逐渐适应了这里的生活。 | I gradually adapted to life here.
+> yue-lai-yue
+
+@ qinzi | 5 | 亲自 / 亲眼 / 亲口 / 亲手 | 亲自: in person | personally in person oneself 亲自 亲眼 亲口 亲手
+亲自 = personally, in person; 亲眼 (with one's own eyes), 亲口 (from one's own mouth), 亲手 (with one's own hands).
+= 校长亲自来接我们。 | The headmaster came to meet us in person.
+= 这是我亲眼看见的。 | I saw it with my own eyes.
+> ziji
+
+@ teyi | 4 | 特意 / 故意 / 专门 | 特意: specially; 故意: on purpose | specially on purpose deliberately 特意 故意 专门 intentionally
+- 特意 / 专门 = specially, especially for this (positive): 我特意给你买的.
+- 故意 = on purpose, deliberately (often bad): 他不是故意的.
+- 专门 also = specialised: 专门研究 (specialise in).
+= 这是我特意为你做的蛋糕。 | I made this cake specially for you.
+= 对不起，我不是故意的。 | Sorry, I didn't mean to.
+> shunbian
+
+@ hushan | 4 | 突然 / 忽然 | 突然 and 忽然: suddenly | suddenly 突然 忽然 unexpected adjective adverb
+Both mean "suddenly". 突然 is also an adjective (很突然, 突然的变化, 这个消息太突然了); 忽然 is only an adverb.
+= 他忽然站起来走了。 | He suddenly stood up and left.
+= 这件事太突然了。 | This is so sudden.
+x 他的变化很忽然。 => 他的变化很突然。 | adjective use: only 突然
+> mashang
+
+@ bai | 5 | 白 | 白: in vain; for free | in vain for nothing free 白 白跑 白吃 wasted
+白 + V = in vain (白跑一趟, 白等了半天) or for free (白吃白喝).
+= 他不在家，我白跑了一趟。 | He wasn't home; I made the trip for nothing.
+> guang-jin
+
+@ ke-emph | 4 | 可 (强调) | 可: really (emphatic) | really emphatic 可 可不是 可好了 spoken
+In speech 可 before a verb/adjective adds strong emphasis: 这可不行 (that just won't do), 他可聪明了, 你可来了！ (You're finally here!). 可不是 = exactly!
+= 你可别忘了！ | Don't you dare forget!
+= 今天可冷了！ | It's really cold today!
+> degree-adv
+
+@ yizai | 5 | 一再 / 再三 / 一连 / 陆续 | 一再, 再三: again and again | repeatedly again and again in a row one after another 一再 再三 一连 陆续 接连
+- 一再 / 再三 = repeatedly, time and again: 我一再提醒他.
+- 一连 / 接连 + number = in a row: 一连下了三天雨.
+- 陆续 = one after another (over time): 客人陆续到了.
+= 医生再三叮嘱他要按时吃药。 | The doctor repeatedly reminded him to take his medicine on time.
+= 一连三天他都没来上课。 | He missed class three days in a row.
+> you-zai-hai
+
+@ yiran | 5 | 仍然 / 依然 / 照样 / 仍旧 | 仍然: still (formal) | still nevertheless as before 仍然 依然 照样 仍旧 还是
+仍然 / 依然 / 仍 (formal) = still, as before (even after something changed): 雨停了，可是天仍然很冷. 照样 = all the same, as usual.
+= 他病了，可是仍然坚持上班。 | He was ill but still insisted on going to work.
+= 下雨了，比赛照样进行。 | It rained but the match went ahead as usual.
+> hai, hai-shi-still
+
+@ hai-shi-still | 3 | 还是 (仍然 / 最好) | 还是: still; had better | still had better nevertheless 还是 最好 decision
+Besides "or" in questions, 还是 means:
+- still, nevertheless: 我说了很多遍，他还是不明白.
+- had better, it would be best: 你还是早点儿回去吧 (after thinking about it).
+= 我们还是坐地铁吧，打车太贵了。 | We'd better take the metro; a taxi's too expensive.
+= 我劝了他半天，他还是不听。 | I tried to persuade him for ages but he still wouldn't listen.
+> haishi-huozhe, yiran
+
+@ zaiye | 4 | 再也不 / 再也没 | 再也不 / 没: never again | never again no longer 再也不 再也没有
+- 再也不 + V = never again (future, determination): 我再也不喝酒了.
+- 再也没 + V (+ 过) = never again (since then, past): 他走了以后，再也没回来过.
+= 我再也不跟他说话了！ | I'm never speaking to him again!
+= 那次以后，我们再也没见过面。 | After that we never saw each other again.
+> zai-then
+
+@ weibi | 5 | 未必 / 不见得 | 未必, 不见得: not necessarily | not necessarily may not 未必 不见得 不一定
+未必 (formal) / 不见得 (spoken) / 不一定 = not necessarily, not certain.
+= 他说的未必是真的。 | What he says isn't necessarily true.
+= 贵的不见得就好。 | Expensive doesn't necessarily mean good.
+> yiding
+
+@ nanmian | 5 | 难免 / 不免 / 未免 | 难免: hard to avoid; 未免: rather too | unavoidable inevitable a bit too 难免 不免 未免 免不了
+- 难免 / 免不了 = hard to avoid, bound to happen: 刚开始工作，难免会出错.
+- 不免 = can't help (as a result): 听到这个消息，他不免有些担心.
+- 未免 = rather too, a bit much (criticism): 你这样说未免太过分了.
+= 学外语难免会犯错误。 | You're bound to make mistakes when learning a language.
+= 你的要求未免太高了吧。 | Your demands are rather too high, aren't they?
+> fixed-potentials
+
+@ haoburongyi | 5 | 好不容易 / 好容易 | 好不容易: with great difficulty | with great difficulty finally managed 好不容易 好容易
+好不容易 and 好容易 BOTH mean "with great difficulty, finally managed" (the 不 doesn't negate here): 我好不容易才买到票.
+= 我们好不容易才找到他家。 | We had a really hard time finding his place.
+> zhongyu, cai
+
+@ genben | 5 | 根本 / 完全 / 绝对 | 根本: at all (negation); 完全, 绝对: completely | at all simply completely absolutely 根本 完全 绝对 totally
+- 根本 + 不/没 = not at all, simply not: 我根本不认识他. As adj: basic, fundamental (根本问题).
+- 完全 = completely: 完全同意.
+- 绝对 = absolutely: 绝对不行.
+= 我根本没听说过这个人。 | I've never even heard of this person.
+= 我完全同意你的看法。 | I completely agree with you.
+> yidian-ye-bu
+
+@ youqi | 5 | 尤其 / 特别是 | 尤其: especially | especially particularly in particular 尤其 尤其是 特别是
+尤其 / 尤其是 / 特别是 = especially (picks out one from a group).
+= 我喜欢吃水果，尤其是西瓜。 | I like fruit, especially watermelon.
+= 这儿冬天很冷，尤其是晚上。 | It's very cold here in winter, especially at night.
+> degree-adv
+
+@ haoxiang | 3 | 好像 / 似乎 / 仿佛 | 好像: seem, as if | seem as if apparently 好像 似乎 仿佛 like
+- 好像 (spoken) = seem, as if; to be like: 他好像病了, 好像在做梦一样.
+- 似乎 (formal) = seem.
+- 仿佛 (literary) = as if.
+= 他好像不太高兴。 | He doesn't seem very happy.
+= 我似乎在哪儿见过他。 | I seem to have seen him somewhere.
+> xiang-yiyang, kanqilai
+
+@ kanqilai | 4 | 看起来 / 看样子 / 看上去 | 看起来: it looks like | looks like seems appears 看起来 看样子 看上去
+看起来 / 看上去 = looks (judging by appearance); 看样子 / 看来 = it seems (an inference).
+= 你看起来很累。 | You look very tired.
+= 看样子要下雨了。 | Looks like it's going to rain.
+> qilai-fig, haoxiang
+
+@ kan-kanjian | 2 | 看 / 看见 / 看到 / 见 | 看, 看见, 见: look, see, meet | look see watch meet 看 看见 看到 见 见面
+- 看 = look at, watch, read; visit (看朋友).
+- 看见 / 看到 = see (the result: you perceived it).
+- 见 = see, meet (a person): 明天见, 见过他.
+= 我看了半天，什么也没看见。 | I looked for ages but didn't see anything.
+= 我想去医院看看他。 | I want to go and visit him in hospital.
+> res-jian

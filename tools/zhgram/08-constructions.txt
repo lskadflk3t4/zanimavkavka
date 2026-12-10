@@ -1,0 +1,199 @@
+// ===================== 8. Special sentence patterns =====================
+# 把 sentences | Doing something TO something: 把 + object + verb + result
+
+@ ba-basic | 3 | 把 | 把: do something to (a known) object | ba disposal 把 object before verb put take
+主语 + 把 + object + verb + something more. 把 moves a definite object in front of the verb to say what is done to it and what happens to it (moved, changed, finished, given…).
+- The object is known/definite: 把这本书, 把门, 把作业.
+- The verb can't stand alone: it needs a complement, 了, a doubled verb, or a place/person after it: 把门关上, 把饭吃完了, 把书放在桌子上, 把钱给他.
+- Negation and modals go before 把: 我没把门关上, 你能把窗户打开吗？
+! Many English sentences with "put / take / give / turn / make X Y" need 把 in Chinese, especially with 在/到/给/成 after the verb.
+= 请把门关上。 | Please close the door.
+= 我把作业做完了。 | I've finished my homework.
+= 他把钱包忘在出租车上了。 | He left his wallet in the taxi.
+= 请把这句话翻译成英文。 | Please translate this sentence into English.
+x 我把书看。 => 我把书看完了。 | the verb needs something more (result, 了, place…)
+x 我把门没关。 => 我没把门关上。 | negation before 把
+> ba-must, ba-not, v-zai-dao-gei, bei
+
+@ ba-must | 4 | 必须用"把"的句子 | When 把 is required | must use 把 放在 送到 交给 翻译成 当作 看作 V在 V到 V给 V成
+把 is practically required when the verb is followed by:
+- 在 + place: 把车停在门口 (park the car at the door)
+- 到 + place: 把他送到医院
+- 给 + person: 把信交给老师
+- 成 / 作 + result: 把美元换成人民币, 把他当作朋友
+- a complement AND an object that needs to be in front: 把房间打扫干净.
+= 他把手机放在桌子上了。 | He put his phone on the table.
+= 请把这份文件交给经理。 | Please hand this document to the manager.
+= 我想把美元换成人民币。 | I'd like to change dollars into RMB.
+x 我放手机在桌子上。 => 我把手机放在桌子上。 | V + object + 在 + place is impossible: use 把
+> ba-basic, v-zai-dao-gei, badang
+
+@ ba-not | 4 | 不能用"把"的情况 | When 把 can't be used | no 把 有 是 知道 喜欢 觉得 来 去 perception verbs
+把 is not used with:
+- verbs that do nothing to the object: 是, 有, 在, 像, 知道, 认识, 喜欢, 觉得, 希望, 同意, 看见, 听见.
+- verbs of movement 来, 去, 到, 进, 出 as main verbs.
+- an indefinite object (*把一本书…, unless it's specific to the speaker).
+= 我认识他。 | I know him.
+x 我把他认识了。 => 我认识他了。 | 认识 does nothing to its object
+x 我把北京去了。 => 我去北京了。 | 去 can't take 把
+> ba-basic
+
+@ badang | 5 | 把…当作 / 看作 / 叫做 | 把 A 当作 / 看作 B: treat A as B | treat as regard as 把…当作 把…看作 把…当成 称为
+把 A 当作 / 当成 / 看作 / 看成 B = treat / regard A as B; 把 A 叫做 B = call A B; 把 A 称为 B (formal).
+= 他把我当作亲妹妹。 | He treats me like his own sister.
+= 我们把这一天叫做"光棍节"。 | We call this day "Singles' Day".
+> ba-must, yi-wei
+
+# The passive | 被, 让, 叫, 给, and passives without any marker
+
+@ bei | 3 | 被 | 被: passive (often something unpleasant) | passive 被 bei by was done unpleasant
+Object + 被 + (doer) + verb + something more: 我的自行车被(人)偷了 (My bike was stolen).
+- Traditionally used for unpleasant or unexpected events (stolen, broken, scolded); in modern and translated Chinese also neutral.
+- The verb needs 了, a complement, or another element after it — like 把.
+- The doer can be left out after 被 (not after 让 / 叫).
+- Negation and modals before 被: 他没被选上, 你会被骗的.
+! Many English passives are NOT translated with 被; Chinese often uses an active sentence, a topic, or no marker at all (see "passive without a marker").
+= 我的钱包被偷了。 | My wallet was stolen.
+= 他被老师批评了一顿。 | He got a telling-off from the teacher.
+= 杯子被他打破了。 | The glass was broken by him.
+x 我被他打。 => 我被他打了。 | the verb needs something more
+> passive-other, notional-passive, ba-basic, bei-suo
+
+@ passive-other | 4 | 让 / 叫 / 给 (被动) | 让, 叫, 给: spoken passives | passive 让 叫 给 spoken colloquial 被…给
+In speech 让 and 叫 are used like 被, but they MUST name the doer: 我的车叫人撞了 (not *叫撞了). 给 can be a passive marker directly before the verb (杯子给打破了) or reinforce 被/让/叫: 被他给弄坏了.
+= 我的蛋糕让弟弟吃了。 | My cake got eaten by my little brother.
+= 衣服叫雨淋湿了。 | The clothes got soaked by the rain.
+= 我的手机被他给弄坏了。 | My phone got broken by him.
+> bei, rang-jiao
+
+@ notional-passive | 4 | 意义被动句 | Passive without any marker | passive without 被 notional passive 作业写完了 topic
+When the subject obviously can't do the action, Chinese uses no marker at all: 作业写完了 (the homework is done), 信已经寄出去了 (the letter has been sent), 饭做好了. This is far more common than 被 for neutral events.
+= 房间打扫干净了。 | The room has been cleaned.
+= 这个问题已经解决了。 | This problem has been solved.
+= 票卖完了。 | The tickets are sold out.
+> bei, topic
+
+@ bei-suo | 6 | 为…所 / 被…所 | 为 / 被 … 所 + V: formal passive | formal passive 为…所 被…所 written
+In formal writing: 为 (wéi) / 被 + doer + 所 + verb: 为人们所熟悉 (be familiar to people), 被他的话所感动 (be moved by his words).
+= 这种现象早已为{wéi}大家所熟知。 | This phenomenon has long been well known to everyone.
+= 我们都被他的故事所感动。 | We were all moved by his story.
+> bei, suo, yi-wei
+
+# 是…的 and focus | Asking and telling WHEN, WHERE, HOW, WHO about past events
+
+@ shide | 3 | 是…的 | 是…的: focus on when / where / how / who (past) | shi de focus emphasis when where how past 是…的
+For a past event that both speakers already know happened, 是…的 focuses on one detail: time, place, manner, purpose or doer. 是 stands before the detail, 的 at the end (or before the object).
+- 你是什么时候来的？ — 我是去年来的.
+- 你是怎么来的？ — 我是坐飞机来的.
+- 是 can be dropped in positive sentences; negation: 不是…的: 我不是坐飞机来的.
+- An object can come after 的: 我是在北京学的汉语 / 我是在北京学汉语的.
+! Don't use 了 here: *我是去年来了. 是…的 replaces 了 for the known event.
+= 你是在哪儿学的汉语？ | Where did you learn Chinese?
+= 我是跟朋友一起来的。 | I came with a friend.
+= 这本书是谁写的？ | Who wrote this book?
+x 我是昨天到了。 => 我是昨天到的。 | no 了 in 是…的
+> shi-emph, shide-judge
+
+@ shide-judge | 4 | 是…的 (语气) | 是…的 for a firm statement | 是…的 assertion conviction 会…的 tone
+是 + verb/adj phrase + 的 can also mark a confident statement or judgement (not about the past): 这样做是不对的, 他是不会同意的, 我是很喜欢你的. Often with 会…的: 他会来的 (he WILL come).
+= 你的想法是对的。 | Your idea is right.
+= 放心吧，问题会解决的。 | Don't worry, the problem will be solved.
+> shide, hui
+
+@ de-nominal | 3 | 的字结构 | 的 + nothing: "the one that…" | 的 nominal the one who 卖菜的 我的 红的 lack of noun
+Phrase + 的 with no noun after it means "the one / the person / the thing that…": 红的 (the red one), 我的 (mine), 卖菜的 (vegetable seller), 开车的 (the driver), 他说的 (what he said).
+= 我要红的，不要黑的。 | I want the red one, not the black one.
+= 送快递的来了。 | The delivery guy is here.
+= 你说的我都明白。 | I understand everything you said.
+> de-poss, de-attr
+
+@ de-attr | 2 | 的 (定语) | 的 between a description and a noun | de attributive 的 modifier relative clause
+的 joins a description (adjective phrase, verb phrase, clause, possessor) to the noun it describes, which comes LAST: 漂亮的衣服, 我买的书, 在北京工作的朋友.
+- Several modifiers: usually only the last 的 is needed: 我昨天在商店买的那件很贵的衣服.
+= 这是我刚写的信。 | This is the letter I've just written.
+= 他是一个很有意思的人。 | He's a very interesting person.
+> modifier, de-poss, adj-attr
+
+@ modorder | 5 | 多项定语的顺序 | Order of several modifiers before a noun | modifier order 定语 顺序 possessor demonstrative number adjective
+When several modifiers stand before one noun the usual order is:
+- 1. possessor (我的, 学校的) 2. time/place (昨天的, 桌子上的) 3. 这/那 + number + measure word 4. clause or phrase with 的 5. adjective with 的 6. adjective without 的 / material / type 7. noun.
+- 我们学校 那 两位 从北京来的 年轻的 汉语 老师
+= 我昨天买的那件蓝色的毛衣很暖和。 | The blue sweater I bought yesterday is very warm.
+= 他是我们班最聪明的一个学生。 | He's the cleverest student in our class.
+> modifier, de-attr
+
+# Existential and special sentences | Something appears, exists or disappears somewhere; 连…都; 有 + noun + verb
+
+@ cunxian | 4 | 存现句 | "There is / appeared / disappeared": place + verb + thing | existential sentence 存现句 place verb noun 来了一个人 挂着 走了
+To describe a scene or say that something appears/disappears somewhere, Chinese puts the PLACE (or time) first, then the verb, then the NEW (indefinite) thing:
+- existence: place + V着 + thing: 墙上挂着一张地图, 门口站着一个人.
+- appearing: place + V + 来/出/了 + thing: 前面走来一个人, 我们班来了一个新同学.
+- disappearing: place + V + 走/了 + thing: 楼里搬走了两家人.
+! The new thing is NOT the subject (no 有 needed): 桌子上放着一本书 = There is a book on the table.
+= 桌子上放着几本书。 | There are some books on the table.
+= 前面开过来一辆出租车。 | A taxi came driving up ahead.
+= 昨天我们家来了一位客人。 | We had a guest yesterday.
+= 天上飘着白云。 | White clouds are drifting in the sky.
+> zhe, you-zai, noarticle
+
+@ you-n-v | 3 | 有 + 名词 + 动词 | 有 + noun + verb: there is … to do / someone who | 有 noun verb 有事 有人 有时间 有人问 there is something to
+- 有 + thing + verb: something to do: 我有很多事要做, 有什么好吃的？
+- 有 + 人 / 一个人 + verb: someone (who) does: 有人找你 (someone's looking for you), 有个朋友告诉我…
+- 没有 + noun + verb: nothing to: 没有地方坐, 没(有)人知道.
+= 有人在门口等你。 | Someone's waiting for you at the door.
+= 我没有时间跟你说话。 | I don't have time to talk to you.
+= 家里有什么吃的吗？ | Is there anything to eat at home?
+> you-have, cunxian
+
+@ lian-dou | 4 | 连…都 / 也 | 连 X 都 / 也: even X | even 连…都 连…也 emphasis extreme
+连 + (the most extreme case) + 都 / 也 + verb = even: 连孩子都知道 (even children know). The emphasised part comes before the verb, even if it's an object.
+- Often with negation: 连一个字也不会写, 连饭都没吃.
+- 连 can be dropped in speech: 一分钱都没有.
+= 这个问题连老师都不会。 | Even the teacher can't do this problem.
+= 他忙得连饭都没时间吃。 | He's so busy he doesn't even have time to eat.
+= 我连他的名字也不知道。 | I don't even know his name.
+x 我都不知道连他的名字。 => 我连他的名字都不知道。 | 连 + X goes before 都 and the verb
+> yi-dou-bu, topic
+
+@ yi-dou-bu | 4 | 一 + 量词 + 也 / 都 + 不 / 没 | Not a single: 一 + MW + 都 / 也 + 不 / 没 | not a single not one 一个也没有 一点儿也不 一分钱都没有 emphasis negation
+一 + measure word (+ noun) + 也/都 + 不/没 = not even one, not at all: 一个人也没来, 一句话都没说, 一点儿也不累.
+= 教室里一个人也没有。 | There's not a single person in the classroom.
+= 我一点儿都不饿。 | I'm not hungry at all.
+= 他一分钱也没给我。 | He didn't give me a cent.
+> lian-dou, yidian-ye-bu
+
+@ yidian-ye-bu | 3 | 一点儿也不 / 都不 | 一点儿也不 / 都不: not at all | not at all 一点儿也不 一点儿都不 not in the least
+一点儿 + 也/都 + 不/没 + adj/verb = not at all: 一点儿也不贵, 一点儿都没变.
+= 这个电影一点儿也不好看。 | This film isn't good at all.
+= 你一点儿都没变！ | You haven't changed a bit!
+> yi-dou-bu, yidianr
+
+@ chule | 3 | 除了…(以外)，都 / 也 / 还 | 除了…以外: except / besides | except besides apart from 除了 以外 都 还 也
+除了 X (以外) …:
+- + 都 = except X, all…: 除了他以外，大家都来了 (everyone came except him).
+- + 还 / 也 = besides X, also…: 除了英语，他还会说法语 (besides English, he also speaks French).
+= 除了星期天，我每天都上班。 | I work every day except Sunday.
+= 除了游泳，我还喜欢打网球。 | Besides swimming, I also like playing tennis.
+> dou, hai
+
+@ dui-laishuo | 4 | 对…来说 | 对…来说: for / as far as … is concerned | for to as far as concerned 对…来说 对于…来说 viewpoint
+对 / 对于 + person + 来说 = for (someone), from their point of view.
+= 对我来说，这个问题太难了。 | For me, this problem is too difficult.
+= 对外国人来说，汉字是最难的。 | For foreigners, characters are the hardest part.
+> dui, duiyu
+
+@ shi-ling | 5 | 使 / 令 / 让 (致使) | 使, 令: cause, make (formal) | cause make 使 令 让 causative formal
+使 and 令 = to make, to cause (formal), mostly with feelings or results: 使人高兴, 令人吃惊, 令人难忘. 让 is the spoken equivalent.
+- 令人 + adj is very common: 令人满意 (satisfactory), 令人感动 (moving), 令人失望 (disappointing).
+= 这次旅行使我开阔了眼界。 | This trip broadened my horizons.
+= 他的表现令人失望。 | His performance was disappointing.
+> pivot, rang-jiao
+
+@ rang-jiao | 3 | 让 / 叫 / 请 | 让, 叫, 请: let, make, ask (someone to) | let make ask 让 叫 请 causative pivot
+- 让 = let, allow; make, have (someone do): 让我看看, 妈妈让我早点儿回家.
+- 叫 = tell, make (spoken): 老师叫你去办公室.
+- 请 = ask politely, invite: 请你帮个忙, 我请你吃饭 (I'll treat you).
+= 让我想一想。 | Let me think.
+= 经理叫你马上过去。 | The manager wants you to go over right away.
+= 今天我请客！ | It's my treat today!
+> pivot, passive-other, qing

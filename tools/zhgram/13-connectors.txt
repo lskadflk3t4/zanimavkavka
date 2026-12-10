@@ -1,0 +1,273 @@
+// ===================== 13. Connectors and complex sentences =====================
+# Connectors (关联词) | Joining clauses: because, although, if, even if, not only… but also, as soon as… — usually in PAIRS
+
+@ conn-intro | 3 | 关联词 | How Chinese connectors work | connectors conjunctions pairs 关联词 position subject before after
+Chinese connectors often come in pairs: one word in the first clause, one in the second (因为…所以…, 虽然…但是…, 如果…就…). English uses only one ("because", "although").
+- The second word is often an ADVERB (就, 也, 都, 才, 还, 却) and stands after the subject: 如果你去，我就去.
+- The first word goes before or after the subject: if both clauses have the same subject, usually after it (他虽然很累，但是…); if different, before it (虽然他很累，但是我…).
+- The subordinate clause (because, if, although) comes FIRST in Chinese; putting it second is possible but marked.
+! Don't translate "although … but" as wrong in Chinese: 虽然…但是 is correct and natural.
+= 虽然下雨了，但是我们还是去了。 | Although it was raining, we still went.
+= 如果明天不下雨，我们就去爬山。 | If it doesn't rain tomorrow, we'll go hiking.
+> yinwei, suiran, ruguo
+
+@ yinwei | 2 | 因为…所以… | 因为…所以…: because… so… | because so therefore 因为 所以 reason result
+因为 + reason, 所以 + result. Either word can be left out. The reason usually comes first; if it comes second, use 因为 alone or 是因为.
+= 因为下大雨，所以比赛取消了。 | The match was cancelled because of heavy rain.
+= 我今天没去上课，因为我病了。 | I didn't go to class today because I was ill.
+> youyu, zhisuoyi, yinci
+
+@ youyu | 4 | 由于 | 由于: due to, because of (formal) | due to because of owing to 由于 formal reason
+由于 = because (more formal, mostly in the first clause), followed by 所以, 因此 or 因而. It can also take a noun: 由于天气原因.
+= 由于天气原因，航班推迟了。 | Due to the weather the flight was delayed.
+> yinwei, yinci
+
+@ yinci | 4 | 因此 / 因而 / 于是 / 所以 | 因此, 于是: therefore, so then | therefore thus so then consequently 因此 因而 于是 所以 从而
+- 所以 = so (spoken and written).
+- 因此 / 因而 = therefore (formal); 因此 can begin a new sentence.
+- 于是 = so then, thereupon (what happened next, in a narrative).
+- 从而 = thereby, thus (formal, result of an action).
+= 他每天坚持锻炼，因此身体很好。 | He exercises every day, so he's very healthy.
+= 我等了很久他也没来，于是我就自己走了。 | I waited ages and he didn't come, so I left on my own.
+= 公司改进了技术，从而提高了效率。 | The company improved its technology, thereby raising efficiency.
+> yinwei, jieguo
+
+@ zhisuoyi | 5 | 之所以…是因为… | 之所以…是因为…: the reason why… is that… | the reason why is that 之所以 是因为 formal
+之所以 + result, 是因为 + reason = the reason why … is that … (the result comes first, formal).
+= 我之所以学中文，是因为我喜欢中国文化。 | The reason I'm learning Chinese is that I love Chinese culture.
+> yinwei
+
+@ jiran | 4 | 既然…就… | 既然…就…: since (it's a fact)… then… | since now that given that 既然 就 也 known fact
+既然 + known fact, (subject) + 就 / 也 / 还 + conclusion = since…, (then). The first part is already true or accepted.
+= 既然你不舒服，就早点儿回家吧。 | Since you're not feeling well, go home early.
+= 既然来了，就多住几天吧。 | Now that you're here, stay a few more days.
+> yinwei, ruguo
+
+@ suiran | 2 | 虽然…但是 / 可是 / 却… | 虽然…但是…: although… | although though but 虽然 但是 可是 却 不过 concession
+虽然 + fact, 但是 / 可是 / 不过 / 却 + contrary result. Both parts are kept in Chinese (unlike English, which uses only one).
+= 虽然他很忙，但是每天都给家里打电话。 | Though he's busy, he calls home every day.
+= 这件衣服虽然好看，可是太贵了。 | This piece of clothing looks good, but it's too expensive.
+> danshi, jinguan, que
+
+@ danshi | 2 | 但是 / 可是 / 不过 / 然而 | But: 但是, 可是, 不过, 然而 | but however 但是 可是 不过 然而 只是 就是 contrast
+- 但是 / 但 = but (neutral, also written).
+- 可是 / 可 = but (spoken, a bit emotional).
+- 不过 = but, however (milder, adds a reservation).
+- 然而 = however (formal, written).
+- 只是 / 就是 = only, it's just that (small reservation): 东西不错，就是贵了点儿.
+= 我想去，但是没有时间。 | I'd like to go, but I don't have time.
+= 这个地方不错，不过有点儿远。 | This place is nice, though it's a bit far.
+> suiran, que
+
+@ jinguan | 4 | 尽管…还是 / 也 / 但是… | 尽管: even though | even though despite in spite of 尽管 还是 也 concession
+尽管 + fact, 还是 / 也 / 但是 / 却 + result = even though (stronger than 虽然). 尽管 + verb alone = feel free to: 有问题尽管问.
+= 尽管外面很冷，他还是出去跑步了。 | Even though it was cold out, he still went for a run.
+= 有什么需要，尽管告诉我。 | If you need anything, don't hesitate to tell me.
+> suiran, jishi
+
+@ ruguo | 2 | 如果 / 要是 / 假如 …(的话)，就… | 如果…就…: if… then… | if 如果 要是 假如 假设 就 的话 conditional
+如果 (neutral) / 要是 (spoken) / 假如 / 假设 (formal, hypothetical) + condition, (subject) + 就 + result. 的话 can be added at the end of the condition.
+- There's no special verb form for "would / had done": 如果我是你，我就不去 (If I were you, I wouldn't go). Context decides.
+= 如果你有问题，就给我打电话。 | If you have any problems, call me.
+= 要是我早知道，就不来了。 | If I'd known earlier, I wouldn't have come.
+= 如果我是你，我会接受这份工作。 | If I were you, I'd accept this job.
+> dehua, wanyi, yaoburan
+
+@ wanyi | 4 | 万一 | 万一: in case, what if (something bad) | in case what if 万一 unlikely bad
+万一 = in the (unlikely) event that, just in case — for something unwanted.
+= 带把伞吧，万一下雨呢。 | Take an umbrella in case it rains.
+= 万一他不来，我们怎么办？ | What do we do if he doesn't come?
+> ruguo, yibian-purpose
+
+@ jishi | 4 | 即使 / 就是 / 哪怕 …也… | 即使…也…: even if | even if 即使 就是 哪怕 即便 也 hypothetical concession
+即使 / 即便 (formal), 就是 / 就算 (spoken), 哪怕 (emotional) + hypothesis, (subject) + 也 + result = even if.
+- 虽然 = although (a fact); 即使 = even if (a supposition).
+= 即使明天下雨，我们也要去。 | Even if it rains tomorrow, we're going.
+= 哪怕只有一点儿希望，我们也不能放弃。 | Even if there's only a little hope, we can't give up.
+= 就算你不说，我也知道。 | Even if you don't say it, I know.
+> suiran, wulun
+
+@ wulun | 4 | 无论 / 不管 …都 / 也… | 无论 / 不管…都…: no matter (what / who / how) | no matter whatever whoever however 无论 不管 不论 都 也 regardless
+无论 / 不论 (formal) / 不管 (spoken) + a question word or a choice (A还是B / A不A) + 都 / 也 + result = no matter…
+- The first part MUST contain a question word, 还是, A不A, or 多 + adj: 不管多忙, 不管是谁, 无论去不去.
+= 不管多忙，他都会给家里打电话。 | However busy he is, he always calls home.
+= 无论你去还是不去，都要告诉我。 | Whether you go or not, let me know.
+= 不管谁来，我都不见。 | Whoever comes, I won't see them.
+x 不管天气很冷，他都去跑步。 => 不管天气多冷，他都去跑步。/ 尽管天气很冷，他还是去跑步。 | 不管 needs a question form; a fact takes 尽管
+> qword-indef, jishi, fanzheng
+
+@ zhiyao | 3 | 只要…就… | 只要…就…: as long as | as long as provided that 只要 就 sufficient condition
+只要 + condition (enough), 就 + result = as long as, provided that. It's an easy condition.
+= 只要努力，就一定能学好。 | As long as you work hard, you'll definitely learn it well.
+= 只要你愿意，我们就可以一起去。 | As long as you're willing, we can go together.
+> zhiyou-cai
+
+@ zhiyou-cai | 3 | 只有…才… | 只有…才…: only if… then | only if only when 只有 才 necessary condition
+只有 + the only condition, 才 + result = only if…, only then. It's a strict, necessary condition.
+- 只要…就 = it's enough; 只有…才 = it's the only way.
+= 只有多练习，才能说得流利。 | Only by practising a lot can you speak fluently.
+= 只有你去请他，他才会来。 | He'll only come if you go and invite him.
+x 只有你去，他就会来。 => 只有你去，他才会来。 | 只有 pairs with 才
+> zhiyao, chufei, cai
+
+@ chufei | 5 | 除非…(否则 / 不然)… | 除非: unless; only if | unless only if 除非 否则 才 不然
+- 除非 A，否则 / 不然 B = unless A, B: 除非你去，否则他不会来.
+- 除非 A，才 B = only if A, B.
+= 除非你亲自去请他，否则他不会来。 | Unless you invite him in person, he won't come.
+= 除非下大雨，我们才不去。 | We won't go only if it pours.
+> zhiyou-cai, yaoburan
+
+@ yaoburan | 4 | 要不然 / 不然 / 否则 / 要不 | 不然, 否则: otherwise | otherwise or else 不然 要不然 否则 要不 or
+不然 / 要不然 (spoken), 否则 (formal) = otherwise, or else. 要不 = otherwise; also "how about…": 要不我们明天去吧.
+= 快走吧，不然要迟到了。 | Let's go, or we'll be late.
+= 你必须按时交作业，否则会扣分。 | You must hand in your homework on time, or you'll lose marks.
+= 今天太晚了，要不明天再说吧？ | It's too late today — how about we talk tomorrow?
+> chufei, ruguo
+
+@ budan | 3 | 不但 / 不仅 …而且 / 还 / 也… | 不但…而且…: not only… but also | not only but also 不但 不仅 不光 而且 还 也 甚至
+不但 / 不仅 (formal) / 不光 (spoken) + A, 而且 / 还 / 也 + B = not only A but also B.
+- Same subject: subject first (他不但会唱歌，而且…). Different subjects: 不但 before the first subject (不但他会，而且我也会).
+- 不但不…反而… = not only not… but on the contrary.
+= 他不但会说汉语，而且说得很流利。 | He not only speaks Chinese, he speaks it fluently.
+= 不但学生喜欢他，老师也很喜欢他。 | Not only the students like him; the teachers do too.
+> erqie, faner, shenzhi
+
+@ erqie | 3 | 而且 / 并且 / 再说 / 况且 | 而且: and also, moreover | moreover besides also and 而且 并且 再说 况且 何况 另外
+- 而且 = and also, moreover (adds a stronger point).
+- 并且 = and (formal; also between verbs).
+- 再说 / 况且 = besides, what's more (adds a reason).
+- 另外 = in addition, besides.
+= 这家饭馆的菜很好吃，而且不贵。 | The food at this restaurant is good, and it's not expensive either.
+= 太晚了，再说外面还在下雨，你就住这儿吧。 | It's too late, and besides it's still raining — stay here.
+> budan, bingqie, hekuang
+
+@ bingqie | 4 | 并且 / 并 | 并且, 并: and (formal) | and also furthermore 并且 并 formal verbs
+并且 / 并 = and (also), linking verbs or clauses in formal speech and writing: 讨论并通过了计划.
+= 会议讨论并通过了这个方案。 | The meeting discussed and approved the plan.
+> erqie, he-and
+
+@ shenzhi | 4 | 甚至 | 甚至: even | even 甚至 甚至于 to the extent that
+甚至 introduces an extreme example: 他工作很忙，甚至周末都不休息.
+= 这个问题很简单，甚至小孩子都知道。 | This problem is so simple that even little children know it.
+> lian-dou, budan
+
+@ hekuang | 5 | 何况 / 尚且…何况… | 何况: let alone | let alone much less not to mention 何况 尚且 更不用说
+A 尚且 / 都…，何况 B (呢)？ = even A…, let alone B. 更不用说 / 更别说 = let alone (spoken).
+= 这么难的题，老师都不会，何况我们呢？ | Even the teacher can't do such a hard question — let alone us.
+= 他连英语都说不好，更不用说汉语了。 | He can't even speak English well, let alone Chinese.
+> erqie, lian-dou
+
+@ youyou | 2 | 又…又… / 既…又… / 既…也… | 又 A 又 B: both A and B | both and 又…又 既…又 既…也 also
+又 + adj/V + 又 + adj/V = both… and… (two qualities or actions at the same time). 既…又 / 既…也 is more formal.
+= 这个苹果又大又甜。 | This apple is big and sweet.
+= 他既是我的老师，又是我的朋友。 | He's both my teacher and my friend.
+> yibian, he-and
+
+@ yibian | 2 | 一边…一边… / 边…边… | 一边…一边…: while (doing two things at once) | while at the same time simultaneously 一边 边 一面 doing two things
+一边 + V1，一边 + V2 = doing V1 and V2 at the same time (same subject). 边…边… is the short form.
+= 他一边吃饭，一边看手机。 | He looks at his phone while he eats.
+= 我们边走边聊吧。 | Let's talk as we walk.
+x 一边下雨，一边刮风。 => 又下雨又刮风。 | 一边 needs actions someone does, not weather
+> youyou
+
+@ xian-ranhou | 2 | 先…然后 / 再… | 先…然后…: first… then | first then after that 先 然后 再 接着 最后 sequence
+先 + V1，(然后 / 再 / 接着) + V2 = first…, then…. A longer sequence: 首先…其次…最后….
+= 我们先去吃饭，然后去看电影。 | First we'll go and eat, then see a film.
+= 先把手洗干净，再吃东西。 | Wash your hands first before eating.
+> zai-then, shouxian
+
+@ shouxian | 4 | 首先…其次…最后… | 首先…其次…: first(ly)… secondly… finally | first secondly finally 首先 其次 最后 然后 第一 order arguments
+首先 (first), 其次 (secondly), 再次 (thirdly), 最后 (finally) structure arguments or steps; also 第一…第二…, 一是…二是…, 一来…二来….
+= 首先，我要感谢大家的帮助；其次，我想谈谈下一步的计划。 | First, I'd like to thank everyone for their help; secondly, I'd like to talk about our next plan.
+> xian-ranhou
+
+@ yi-jiu | 3 | 一…就… | 一…就…: as soon as; whenever | as soon as once whenever 一 就 一…就
+一 + V1，(subject) + 就 + V2 = as soon as…; whenever… (one always leads to the other).
+= 我一到家就给你打电话。 | I'll call you as soon as I get home.
+= 他一喝酒就脸红。 | Whenever he drinks, his face goes red.
+= 这个问题很简单，你一看就明白。 | This problem is simple; you'll understand it at a glance.
+> jiu, gang, yidan
+
+@ yidan | 5 | 一旦…就… | 一旦: once (if ever) | once if ever in case 一旦 就 formal
+一旦 = once, if ever (a possible, often serious, event): 一旦发生火灾，就要马上离开.
+= 一旦做出决定，就不要后悔。 | Once you've made a decision, don't regret it.
+> yi-jiu, wanyi
+
+@ bushi-jiushi | 4 | 不是…就是… | 不是 A 就是 B: either A or B | either or 不是…就是 always alternation
+不是 A，就是 B = it's either A or B (one of the two, often complaining): 他不是玩手机，就是睡觉.
+= 这几天不是下雨，就是刮风。 | These last few days it's been either raining or windy.
+> bushi-ershi, yaome
+
+@ yaome | 5 | 要么…要么… / 或者…或者… | 要么…要么…: either… or… (choose) | either or 要么 或者 choose
+要么 A，要么 B = either A or B (you must choose one). 或者…或者… is the same, more neutral.
+= 要么你来，要么我去，总得{děi}见一面。 | Either you come or I go — we have to meet.
+> bushi-jiushi, haishi-huozhe
+
+@ yuqi-buru | 5 | 与其…不如… | 与其 A 不如 B: rather than A, better B | rather than better 与其 不如 prefer
+与其 A，不如 B = rather than A, it's better to B.
+= 与其在家等，不如出去找找。 | Rather than waiting at home, we'd do better to go out and look.
+> buru, ningke
+
+@ ningke | 5 | 宁可 / 宁愿 …也不 / 也要… | 宁可…也不…: would rather… than | would rather 宁可 宁愿 也不 也要
+宁可 / 宁愿 + A，也不 + B = would rather A than B; 宁可 A，也要 B = would even A in order to B.
+= 我宁可走路去，也不坐他的车。 | I'd rather walk than ride in his car.
+= 他宁愿少睡一会儿，也要把工作做完。 | He'd rather sleep less so as to finish the work.
+> yuqi-buru
+
+@ yibian-purpose | 5 | 以便 / 以免 / 免得 / 省得 | 以便: so that; 以免, 免得: so as not to | so that in order to so as not to lest 以便 以免 免得 省得
+In the second clause:
+- 以便 + goal = so that, in order to (formal).
+- 以免 (formal) / 免得 / 省得 (spoken) + bad result = so as not to, lest.
+= 请留下电话号码，以便我们联系您。 | Please leave your number so that we can contact you.
+= 出门前再检查一下，以免忘带东西。 | Check again before you go out so you don't forget anything.
+= 你给他打个电话吧，免得他担心。 | Give him a call so he won't worry.
+> weile, weideshi, wanyi
+
+@ weideshi | 5 | 为的是 / 是为了 | 为的是: the purpose is | in order to purpose so that 为的是 是为了 为了
+…，为的是 / 是为了 + purpose = (I do this) in order to…, it's so that… (purpose after the action).
+= 他每天早起，为的是能多学一会儿。 | He gets up early every day so that he can study a bit longer.
+> weile, yibian-purpose
+
+@ jieguo | 4 | 结果 | 结果: as a result | as a result in the end result 结果 outcome
+结果 at the start of the second clause = as a result, in the end (often unexpected or bad).
+= 他没带伞，结果被雨淋湿了。 | He didn't take an umbrella and got soaked as a result.
+> yinci
+
+@ zongzhi | 5 | 总之 / 总而言之 / 总的来说 | 总之: in short | in short in a word all in all to sum up 总之 总而言之 总的来说 换句话说
+- 总之 / 总而言之 = in short, anyway (sums up).
+- 总的来说 = all in all, generally speaking.
+- 换句话说 / 也就是说 = in other words, that is to say.
+- 例如 / 比如 / 比方说 = for example.
+= 总之，这次旅行很成功。 | All in all, the trip was a success.
+= 他不同意，也就是说我们得{děi}重新考虑。 | He disagrees — in other words, we have to rethink.
+> shouxian
+
+@ er | 5 | 而 | 而: and; but; whereas (written) | and but whereas while 而 written contrast connective
+而 is a written connector with several meanings:
+- contrast, "whereas, but": 南方人爱吃米饭，而北方人爱吃面食.
+- "and" between adjectives/verbs: 美丽而安静, 少而精 (few but good).
+- links a manner or cause to a verb: 因病而缺席 (absent through illness), 为…而努力 (strive for).
+- 而是 in 不是…而是.
+= 他喜欢安静，而他妻子喜欢热闹。 | He likes quiet, whereas his wife likes it lively.
+= 我们要为实现梦想而努力。 | We must work hard to realise our dreams.
+> bushi-ershi, written-intro
+
+@ ze | 6 | 则 | 则: then; whereas (written) | then whereas on the other hand 则 written contrast
+则 (written) = then, in that case (like 就); or "whereas, on the other hand" (contrast): 如有问题，则请联系我们; 哥哥喜欢运动，弟弟则喜欢看书.
+= 哥哥性格外向，弟弟则比较内向。 | The older brother is outgoing, whereas the younger one is rather introverted.
+> er, written-intro
+
+@ yifangmian | 5 | 一方面…另一方面… | 一方面…另一方面…: on the one hand… on the other | on the one hand on the other 一方面 另一方面 两方面
+一方面 A，(另)一方面 B = on the one hand…, on the other hand… (two aspects, both true; not necessarily contrasting).
+= 学外语一方面要多听，另一方面要多说。 | When learning a language, you need to listen a lot on the one hand and speak a lot on the other.
+> erqie
+
+@ yilai-erlai | 6 | 一来…二来… | 一来…二来…: for one thing… for another | for one thing for another 一来 二来 reasons
+一来 A，二来 B = for one thing…, for another… (listing reasons).
+= 我不想去，一来太远，二来没时间。 | I don't want to go — for one thing it's too far, for another I don't have time.
+> shouxian
+
+@ guran | 6 | 固然…但… | 固然: admittedly | admittedly it is true that 固然 但 concession formal
+固然 A，但(是)/可是 B = admittedly A, but B (A is accepted, B is the main point).
+= 钱固然重要，但健康更重要。 | Money is admittedly important, but health is more so.
+> suiran

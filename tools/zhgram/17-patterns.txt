@@ -1,0 +1,121 @@
+// ===================== 17. Fixed patterns and spoken expressions =====================
+# Fixed patterns | Frames with slots: 一X就Y, 东X西Y, 不X不Y, V来V去, A是A, 有的是 … and everyday expressions
+
+@ fixed-patterns | 4 | 固定格式 | Frames with slots | patterns frames 格式 东…西… 不…不… 有…有… 半…半… 一…一…
+Chinese has many frames into which you put words of your own. The most common:
+- 东 X 西 Y = here and there, all over: 东张西望 (look around), 东奔西走.
+- 不 X 不 Y = neither… nor… (just right) or "unless…": 不大不小 (just the right size), 不见不散 (be there or be square).
+- 有 X 有 Y = has both: 有说有笑, 有吃有喝.
+- 半 X 半 Y = half… half…: 半信半疑 (half believe), 半开玩笑.
+- 一 X 一 Y = one … one (a pair; also contrast): 一心一意, 一问一答.
+- 没 X 没 Y = without any: 没完没了 (endless), 没大没小 (no respect for elders).
+- 七 X 八 Y = all kinds of, messy: 七嘴八舌 (all talking at once), 乱七八糟.
+- 自 X 自 Y = by oneself: 自言自语, 自由自在.
+= 这双鞋不大不小，正合适。 | These shoes are neither too big nor too small — just right.
+= 明天八点，不见不散！ | Tomorrow at eight — see you there!
+= 他们一路上有说有笑。 | They talked and laughed all the way.
+> chengyu-intro, v-lai-v-qu
+
+@ v-lai-v-qu | 4 | V来V去 | V来V去: over and over, back and forth | 来去 back and forth over and over 想来想去 走来走去 说来说去
+V + 来 + V + 去 = doing something repeatedly, back and forth (often without result): 想来想去 (think it over and over), 走来走去 (walk up and down), 说来说去 (when all's said and done).
+= 我想来想去，还是决定不去了。 | After thinking it over and over, I decided not to go after all.
+= 他在房间里走来走去。 | He paced up and down the room.
+> fixed-patterns
+
+@ A-shi-A | 4 | A 是 A，(但是)… | A 是 A: it's A alright, but… | A是A concession admittedly 好是好 贵是贵
+A + 是 + A，可是 / 就是 / 不过 … = it's A alright, but… (concede, then the real point).
+= 这件衣服好看是好看，就是太贵了。 | This top looks nice, sure, but it's too expensive.
+= 去是想去，可是没时间。 | I do want to go, but I don't have time.
+> shi-emph, guran
+
+@ shuo-jiu | 5 | 说 V 就 V / 想 V 就 V | 说 V 就 V: right away, just like that | immediately on the spot 说走就走 想去就去 说干就干
+说 + V + 就 + V = do something as soon as it's said (no hesitation); 想 + V + 就 + V = do whatever you feel like.
+= 我们说走就走，去旅行吧！ | Let's just go — let's take a trip!
+= 他想说就说，从来不考虑别人。 | He says whatever he likes and never thinks about others.
+> qword-indef
+
+@ v-jiu-v | 5 | V 就 V (吧) / A 就 A 吧 | V 就 V 吧: OK, (then) just… | resignation let it be fine whatever 去就去吧 贵就贵吧 丢就丢了吧
+X 就 X (吧) = (if) it's X, let it be X — accepting something not ideal: 贵就贵吧，买了 (So it's expensive — I'll buy it anyway).
+= 贵就贵点儿吧，质量好就行。 | So it's a bit expensive — as long as the quality is good.
+= 丢了就丢了吧，别难过了。 | If it's lost, it's lost; don't be upset.
+> ba-suggest
+
+@ ai-v-bu-v | 6 | 爱 V 不 V | 爱 V 不 V: do it or don't, I don't care | take it or leave it 爱去不去 爱信不信 爱吃不吃
+爱 + V + 不 + V = do it or don't — I don't care (impatient).
+= 爱信不信，反正我说的是真的。 | Believe it or not, it's the truth anyway.
+> fanzheng
+
+@ a-shenme-a | 5 | V 什么 (V) | 哭什么？: What's there to cry about? | rhetorical 什么 哭什么 急什么 客气什么 don't
+V/adj + 什么 (+ V) = there's no reason to …, don't …: 哭什么 (stop crying), 急什么 (what's the hurry?), 客气什么 (don't be so polite).
+= 急什么，时间还早呢。 | What's the hurry? It's still early.
+= 跟我客气什么！ | No need to be polite with me!
+> rhetorical
+
+@ youdeshi | 5 | 有的是 | 有的是: there's plenty of | plenty lots 有的是
+有的是 + noun / noun + 有的是 = there's plenty of, no shortage of.
+= 别着急，时间有的是。 | Don't rush — there's plenty of time.
+= 他家有的是钱。 | His family has loads of money.
+> you-have
+
+@ yihuier | 5 | 一会儿…一会儿… / 时而…时而… | 一会儿 A 一会儿 B: now A, now B | now now one moment the next 一会儿…一会儿 时而…时而
+一会儿 A，一会儿 B = now A, now B (changing back and forth); 时而…时而… (written).
+= 天气一会儿晴，一会儿下雨。 | The weather keeps switching between sunshine and rain.
+= 孩子一会儿哭一会儿笑。 | The child is crying one moment and laughing the next.
+> youyou
+
+@ zai-ye | 5 | 再…也… | 再 + adj + 也: however … still | however no matter how 再 也 再忙也 再贵也
+再 + adj / V + 也 + … = however … (it is), still…: 再忙也要吃饭, 再贵也买.
+= 工作再忙，也要注意身体。 | However busy work is, look after your health.
+= 你再说也没用。 | It's no use however much you say.
+> wulun, jishi
+
+@ you-degree | 3 | 有 + 名词 = 形容词 | 有 + noun: has… = is… | 有 noun adjective 有钱 有名 有意思 有用 没意思
+有 + abstract noun works like an adjective and takes degree words: 有钱 (rich), 有名 (famous), 有意思 (interesting), 有用 (useful), 有礼貌 (polite), 有道理 (makes sense), 有经验 (experienced). Negative: 没(有) + noun: 没意思 (boring), 没用.
+= 这本书很有意思。 | This book is very interesting.
+= 他说的话很有道理。 | What he says makes a lot of sense.
+= 他是一位非常有经验的医生。 | He's a very experienced doctor.
+> you-have, hen
+
+@ qing | 1 | 请 | 请: please; invite; treat | please invite treat 请 请问 请进 请客
+- 请 + V = please (polite request): 请进, 请坐, 请喝茶.
+- 请问 = excuse me, may I ask.
+- 请 + person + V = invite / ask someone to: 我请你吃饭 (I'll treat you to a meal).
+- 请客 = treat (pay for others).
+= 请问，地铁站怎么走？ | Excuse me, how do I get to the metro station?
+= 今天我请客，大家别客气。 | It's my treat today — help yourselves.
+> address, rang-jiao
+
+@ politeness | 2 | 客套话 | Polite set phrases | polite expressions 麻烦你 辛苦了 不好意思 慢走 打扰 请多关照 set phrases
+Everyday polite phrases that have no exact English match:
+- 不好意思 = sorry (small); excuse me; I'm embarrassed.
+- 麻烦你 + V = could I trouble you to…; 麻烦你了 = sorry to bother you, thanks.
+- 辛苦了 = thank you for your hard work.
+- 慢走 = take care (to a leaving guest); 慢慢吃 = enjoy your meal.
+- 打扰一下 = excuse me (interrupting); 打扰了 = sorry to have disturbed you.
+- 请多关照 = I hope you'll look after me (when starting to work with someone).
+- 哪里哪里 / 过奖了 = not at all (answering praise).
+- 没事儿 / 没关系 = it's OK.
+= 不好意思，我来晚了。 | Sorry I'm late.
+= 麻烦你帮我拿一下行李。 | Could you help me with my luggage, please?
+= 大家辛苦了！ | Thank you all for your hard work!
+> address, qing
+
+@ greetings | 1 | 打招呼 | Greetings and small talk | greetings hello 你好 吃了吗 去哪儿 早 hi bye 再见
+- 你好 / 您好 (hello), 早 / 早上好 (morning), 晚安 (good night), 再见 / 拜拜 (bye), 回头见 / 明天见 (see you later / tomorrow).
+- Everyday greetings are often questions about what is obvious: 吃了吗？ (have you eaten?), 去哪儿啊？ (off somewhere?), 上班啊？ (off to work?) — they're just "hi", not real questions.
+- 最近怎么样？ / 最近忙吗？ = how have you been?
+= —吃了吗？ —吃了，你呢？ | "Hi! (Eaten yet?)" "Yes, you?"
+= 好久不见，最近怎么样？ | Long time no see — how have you been?
+> address, politeness
+
+@ numbers-idioms | 5 | 数字成语和俗语 | Idioms with numbers | idioms numbers 三心二意 一举两得 乱七八糟 七上八下 千方百计 十全十美 number expressions
+Numbers appear in many set phrases:
+- 一举两得 = kill two birds with one stone · 三心二意 = half-hearted · 七上八下 = on tenterhooks · 乱七八糟 = a mess · 千方百计 = by every possible means · 十全十美 = perfect · 一清二楚 = crystal clear · 四面八方 = from all directions · 五颜六色 = colourful · 九牛一毛 = a drop in the ocean.
+= 他的房间乱七八糟的。 | His room is a total mess.
+= 学中文又能交朋友，真是一举两得。 | Learning Chinese and making friends at the same time — two birds with one stone.
+> chengyu-intro, fixed-patterns
+
+@ xiehouyu | 6 | 歇后语 | Two-part allegorical sayings (歇后语) | 歇后语 allegorical saying pun riddle two-part
+A 歇后语 has two parts: a picture, then (often unsaid) its meaning, frequently a pun: 外甥打灯笼——照舅（照旧） (a nephew carrying a lantern lights his uncle — "as before", a pun on 照旧). 小葱拌豆腐——一清二白 (spring onion with tofu — perfectly clear / innocent). 竹篮打水——一场空 (fetching water with a bamboo basket — all in vain).
+= 你这样做是竹篮打水——一场空。 | What you're doing is like fetching water in a basket — it'll all come to nothing.
+> homophone, chengyu-intro

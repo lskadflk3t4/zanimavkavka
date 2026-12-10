@@ -1,0 +1,352 @@
+// ===================== 3. Measure words, one by one =====================
+# Measure words A–Z | Which measure word goes with which noun — the ones in HSK 1–6, grouped by what they count
+
+@ mw-shape | 2 | 按形状选量词 | Choosing by shape | shape flat long round 张 条 根 块 片 颗 measure word logic
+Many measure words describe the shape of the thing:
+- flat surface: 张 (paper, table, bed, ticket, photo, face) · 片 (thin slice: leaf, bread) · 面 (flat face: mirror, flag, wall)
+- long and flexible: 条 (road, river, fish, trousers, news) · long and rigid: 根 (stick, hair, banana, chopstick) · 支 / 枝 (pen, cigarette, branch)
+- small and round: 颗 (star, tooth, heart, bean) · 粒 (grain, pill) · 滴 (drop)
+- piece, lump: 块 (soap, cake, stone, watch, money)
+- with a handle: 把 (knife, chair, umbrella, key)
+- standing big things: 座 (mountain, bridge, city) · 栋 / 幢 (building) · 棵 (tree)
+= 一张床，一条路，一根头发，一颗星，一块石头 | a bed, a road, a hair, a star, a stone
+> mw-rule
+
+@ mw-people | 2 | 位 / 名 / 口 | People: 个, 位, 名, 口 | people 位 名 口 个人 polite classifier family members
+- 个: anybody (neutral).
+- 位: polite, for guests, teachers, customers: 一位老师, 几位？ (How many of you? — in restaurants).
+- 名: formal, for people in a role, in numbers and reports: 三名学生, 一名医生.
+- 口: members of a household: 你家有几口人？ (also 口 for wells and pigs, and a mouthful).
+= 这位是我们的新老师。 | This is our new teacher.
+= 请问几位？ — 三位。 | How many people, please? — Three.
+= 这次比赛有两百名选手参加。 | Two hundred contestants took part in the competition.
+> mw-ge
+
+@ mw-ben | 1 | 本 | 本: books and bound things | book notebook magazine dictionary 本
+本 is for anything bound like a book: 书, 词典, 杂志, 本子 (notebook), 小说, 护照.
+= 我借了两本小说。 | I borrowed two novels.
+> mw-rule
+
+@ mw-zhang | 2 | 张 | 张: flat things that open out | flat paper table bed ticket photo map card 张
+张 = flat surfaces: 纸, 桌子, 床, 票, 照片, 地图, 卡, 信用卡, 画 (also 幅), 脸, 嘴 (mouth), 网 (net).
+= 我买了两张电影票。 | I bought two cinema tickets.
+= 这张桌子是木头的。 | This table is made of wood.
+> mw-shape
+
+@ mw-zhi | 2 | 只 | 只: animals; one of a pair | animal cat dog bird hand foot shoe ear 只 zhī
+只 (zhī — not zhǐ "only") is used for most animals (猫, 狗, 鸟, 鸡, 老虎) and for one of a pair (手, 脚, 鞋, 耳朵, 眼睛). Also for boxes and small boats: 一只箱子.
+- Exceptions: 条 for long animals (鱼, 蛇, 狗 too), 匹 for horses, 头 for big livestock (牛, 猪).
+= 我家有一只{zhī}猫和两只{zhī}狗。 | We have a cat and two dogs.
+= 他的一只{zhī}鞋找不到了。 | He can't find one of his shoes.
+> mw-tiao, mw-pi, mw-shuang
+
+@ mw-tiao | 2 | 条 | 条: long, narrow or flexible things; items | long road river fish trousers skirt news message 条
+条 is for long and narrow things: 路, 街, 河, 鱼, 蛇, 裤子, 裙子, 毛巾, 腿, 绳子; and for items of information: 新闻, 消息, 短信, 意见, 建议, 规定, 理由.
+= 这条路通往火车站。 | This road leads to the station.
+= 我给你发了一条短信。 | I sent you a text message.
+= 我有两条建议。 | I have two suggestions.
+> mw-shape
+
+@ mw-jian | 2 | 件 | 件: clothes (upper body), matters, items | clothes shirt coat thing matter gift luggage 件
+件 is for clothes worn on the upper body (衣服, 衬衫, 大衣, 毛衣), for matters (事, 事情), and for single items (礼物, 行李, 家具, 作品).
+= 我买了一件毛衣。 | I bought a sweater.
+= 有一件事我想跟你商量。 | There's something I'd like to discuss with you.
+x 一件裤子 => 一条裤子 | trousers, skirts: 条 (long); upper-body clothes: 件
+> mw-tiao, mw-tao
+
+@ mw-jia | 2 | 家 | 家: businesses | company shop restaurant hotel hospital bank 家
+家 is for businesses and institutions: 公司, 商店, 饭馆, 银行, 医院, 酒店, 工厂, 报社.
+= 这条街上有好几家饭馆。 | There are several restaurants on this street.
+> mw-suo
+
+@ mw-liang | 2 | 辆 | 辆: vehicles with wheels | car bus bike truck vehicle 辆
+辆 is for wheeled vehicles: 车, 汽车, 自行车, 出租车, 公共汽车, 卡车.
+= 门口停着一辆出租车。 | There's a taxi parked at the door.
+> mw-jia2
+
+@ mw-tai | 3 | 台 | 台: machines and performances | machine computer TV washing machine performance 台
+台 is for machines and appliances: 电脑, 电视, 洗衣机, 空调, 机器; also for a stage performance: 一台晚会.
+= 公司新买了十台电脑。 | The company bought ten new computers.
+> mw-bu
+
+@ mw-ba | 2 | 把 | 把: things with a handle; a handful | knife chair umbrella key scissors handle handful 把
+把 is for things you hold by a handle: 刀, 椅子, 伞, 钥匙, 剪刀, 尺子, 牙刷; for a handful (一把米); and in some fixed phrases: 一把年纪 (getting on in years), 帮我一把 (give me a hand).
+= 你带伞了吗？我多带了一把。 | Did you bring an umbrella? I brought a spare.
+> ba-basic
+
+@ mw-zhi2 | 3 | 支 / 枝 | 支 / 枝: pens, sticks; songs, teams; branches | pen pencil cigarette song team army branch flower 支 枝
+- 支: pens and stick-like things (笔, 烟, 蜡烛, 牙膏), songs and tunes (一支歌), teams and troops (一支球队, 一支军队).
+- 枝: flowers on a stem and branches (一枝花, 一枝树枝).
+= 借我一支笔，好吗？ | Can you lend me a pen?
+= 这支球队很厉害。 | This team is very strong.
+> mw-gen
+
+@ mw-gen | 3 | 根 | 根: thin long things | stick hair needle banana chopstick rope pole 根
+根 is for thin, long (often stiff) things: 头发, 筷子, 香蕉, 针, 绳子, 竹子, 管子, 柱子, 火柴.
+= 这根香蕉坏了。 | This banana has gone off.
+= 一双筷子就是两根筷子。 | A pair of chopsticks is two chopsticks.
+> mw-tiao, mw-shuang
+
+@ mw-kuai | 2 | 块 | 块: pieces, chunks; yuan | piece chunk soap cake stone watch land 块 money
+块 = a piece or chunk: 一块蛋糕, 一块肉, 一块石头, 一块面包, 一块手表, 一块地, 一块黑板; and in money a yuan (三块钱).
+= 我能吃一块蛋糕吗？ | Can I have a piece of cake?
+> money, mw-pian
+
+@ mw-pian | 3 | 片 | 片: thin slices; stretches | slice leaf tablet piece area 片 一片
+片 = a thin, flat piece: 面包, 树叶, 药 (a tablet), 肉; and a stretch of land, water or something that covers a large area: 一片森林, 一片蓝天, 一片好心 (kind intentions).
+= 每次吃两片药。 | Take two tablets each time.
+= 窗外是一片绿色。 | Outside the window there's a stretch of green.
+> mw-kuai
+
+@ mw-shuang | 2 | 双 | 双: a pair (that belong together) | pair shoes socks chopsticks eyes hands 双
+双 is for things that come in natural pairs: 鞋, 袜子, 筷子, 手套, 眼睛, 手.
+= 我想买一双运动鞋。 | I want to buy a pair of trainers.
+> mw-dui, mw-fu
+
+@ mw-dui | 3 | 对 | 对: a pair (two matching people or things) | couple pair earrings lovers 对 一对
+对 = two people or things that are matched: 夫妻, 恋人, 双胞胎, 耳环, 翅膀.
+= 他们是一对很幸福的夫妻。 | They're a very happy couple.
+> mw-shuang
+
+@ mw-fu | 4 | 副 | 副: a set; glasses, gloves; a facial expression | glasses gloves set expression 副 一副眼镜
+副 is for a set that works together: 眼镜, 手套, 扑克; and for a look on someone's face: 一副笑脸, 一副不高兴的样子.
+= 他戴着一副眼镜。 | He wears glasses.
+> mw-shuang
+
+@ mw-tao | 3 | 套 | 套: a set; a flat | set suit apartment furniture books 套
+套 = a complete set: 西服 (a suit), 家具, 书, 房子 (a flat, an apartment), 邮票, 方案.
+= 他们在市中心买了一套房子。 | They bought a flat in the city centre.
+> mw-jian
+
+@ mw-ceng | 3 | 层 | 层: layers, floors | floor storey layer 层 楼
+层 is for floors of a building and layers: 这栋楼有三十层, 一层灰, 一层意思 (a layer of meaning). In everyday speech floors are also counted with 楼: 五楼 (5th floor).
+= 他家在十八层。 | His flat is on the 18th floor.
+= 桌子上有一层土。 | There's a layer of dust on the table.
+> mw-zuo
+
+@ mw-zuo | 3 | 座 | 座: large, fixed structures | mountain bridge building city tower 座
+座 is for big things that stand in one place: 山, 桥, 城市, 大楼, 塔, 雕像, 宫殿.
+= 这座桥有一百多年的历史了。 | This bridge is over 100 years old.
+> mw-dong, mw-suo
+
+@ mw-dong | 5 | 栋 / 幢 | 栋 / 幢: buildings | building house tower block 栋 幢
+栋 and 幢 count whole buildings: 一栋楼, 一栋别墅. (座 can also be used.)
+= 小区里有二十栋楼。 | The housing estate has twenty buildings.
+> mw-zuo
+
+@ mw-suo | 4 | 所 | 所: institutions | school hospital university institute 所
+所 is for schools and institutions: 一所大学, 一所医院, 一所房子 (formal).
+= 这是一所很有名的大学。 | This is a very famous university.
+> mw-jia, suo
+
+@ mw-jian2 | 3 | 间 | 间: rooms | room 间 一间屋子 卧室
+间 counts rooms: 一间屋子, 两间卧室, 一间教室, 一间办公室.
+= 我租了一间小屋子。 | I rented a small room.
+> mw-tao
+
+@ mw-ke | 3 | 棵 | 棵: trees and plants | tree plant grass vegetable 棵
+棵 is for trees and plants: 树, 草, 白菜.
+= 院子里有一棵大树。 | There's a big tree in the courtyard.
+> mw-duo
+
+@ mw-duo | 3 | 朵 | 朵: flowers and clouds | flower cloud 朵
+朵 = a single flower (or flower head) and clouds: 一朵花, 一朵云.
+= 天上飘着几朵白云。 | A few white clouds are drifting in the sky.
+> mw-ke
+
+@ mw-ke2 | 4 | 颗 | 颗: small round things | star tooth heart bean pearl bullet 颗
+颗 is for small, round things: 星星, 牙, 糖, 豆子, 珍珠, 子弹; and figuratively for the heart: 一颗心.
+= 我拔了一颗牙。 | I had a tooth pulled.
+= 他有一颗善良的心。 | He has a kind heart.
+> mw-li
+
+@ mw-li | 5 | 粒 | 粒: grains | grain rice pill seed 粒
+粒 = a very small grain: 米, 沙子, 种子, 药 (a pill).
+= 碗里一粒米都没剩下。 | Not a single grain of rice was left in the bowl.
+> mw-ke2
+
+@ mw-di | 4 | 滴 | 滴: drops | drop water tears blood 滴
+滴 counts drops: 一滴水, 几滴眼泪, 一滴血.
+= 他一滴酒也不喝。 | He doesn't drink a drop of alcohol.
+> mw-li
+
+@ mw-feng | 2 | 封 | 封: letters | letter email 封
+封 counts letters and emails: 一封信, 一封电子邮件.
+= 我收到了一封邮件。 | I got an email.
+> mw-pian2
+
+@ mw-shou | 3 | 首 | 首: songs and poems | song poem 首
+首 is for songs and poems: 一首歌, 一首诗.
+= 这首歌我很喜欢。 | I really like this song.
+> mw-bu
+
+@ mw-pian2 | 3 | 篇 | 篇: pieces of writing | article essay text paper 篇
+篇 counts written pieces: 文章, 作文, 课文, 论文, 报道, 日记, 小说 (short).
+= 老师让我们写一篇作文。 | The teacher had us write an essay.
+> mw-feng, mw-bu
+
+@ mw-bu | 3 | 部 | 部: films, works, phones | film movie novel works phone 部
+部 is for long works (电影, 小说, 电视剧, 作品, 词典) and for phones and some machines (手机, 电话).
+= 这部电影我看过两遍。 | I've seen this film twice.
+= 他新买了一部手机。 | He bought a new phone.
+> mw-pian2, mw-tai
+
+@ mw-chang | 3 | 场 | 场: events from start to finish | match game performance film rain illness 场 chǎng
+场 (chǎng) counts events: 比赛, 电影 (a showing), 演出, 考试, 雨, 雪, 病, 战争, 梦.
+= 昨天下了一场大雨。 | There was a heavy downpour yesterday.
+= 他大病了一场。 | He was seriously ill (for a while).
+> mw-verb
+
+@ mw-dun | 4 | 顿 | 顿: meals; a scolding | meal scolding beating 顿
+顿 counts meals (一顿饭, 三顿饭) and, after a verb, a scolding or a beating: 骂了他一顿, 打了一顿.
+= 我请你吃一顿饭吧。 | Let me treat you to a meal.
+= 他被妈妈骂了一顿。 | He got a telling-off from his mum.
+> mw-verb
+
+@ mw-fen | 3 | 份 | 份: portions, copies, shares | portion copy share job newspaper gift 份
+份 = a portion or a copy: 一份饭, 一份报纸, 一份礼物, 一份工作, 一份文件, 一份合同; and abstract: 一份心意 (a small token of my feelings).
+= 请给我来一份炒饭。 | One fried rice, please.
+= 他找到了一份好工作。 | He found a good job.
+> mw-jian
+
+@ mw-xiang | 5 | 项 | 项: items, tasks (formal) | item task project rule 项 formal
+项 counts items in a list and formal things: 一项任务, 一项研究, 一项规定, 一项技术, 一项运动, 一项调查.
+= 这是一项很重要的研究。 | This is a very important piece of research.
+> mw-tiao
+
+@ mw-men | 3 | 门 | 门: school subjects; skills; cannons | subject course language skill 门
+门 counts courses and subjects (一门课, 三门语言) and skills (一门技术, 一门手艺).
+= 他会说四门外语。 | He speaks four foreign languages.
+> mw-jie
+
+@ mw-jie | 3 | 节 | 节: class periods; sections | class lesson period battery section 节
+节 counts lesson periods (一节课), batteries (一节电池), train carriages (一节车厢) and joints, sections.
+= 今天上午有四节课。 | I have four classes this morning.
+> mw-men
+
+@ mw-dao | 4 | 道 | 道: questions, dishes, lines, doors | question problem dish course line door 道
+道 counts exam questions (一道题), dishes in a meal (一道菜), lines and streaks (一道光, 一道伤口), doors and walls (一道门), orders (一道命令).
+= 这道题太难了。 | This question is too hard.
+= 最后一道菜是鱼。 | The last dish is fish.
+> mw-tiao
+
+@ mw-fu2 | 5 | 幅 | 幅: pictures | painting picture map 幅
+幅 counts pictures and paintings: 一幅画, 一幅地图, 一幅照片 (formal).
+= 墙上挂着一幅山水画。 | A landscape painting hangs on the wall.
+> mw-zhang
+
+@ mw-mian | 4 | 面 | 面: flat things with a face | mirror flag wall drum 面
+面 counts flat things you look at: 一面镜子, 一面旗子, 一面墙, 一面鼓.
+= 门口挂着一面国旗。 | A national flag hangs at the entrance.
+> mw-zhang
+
+@ mw-pi | 4 | 匹 | 匹: horses; bolts of cloth | horse cloth 匹
+匹 is for horses (and donkeys, mules) and bolts of cloth.
+= 他骑着一匹白马。 | He was riding a white horse.
+> mw-zhi, mw-tou
+
+@ mw-tou | 3 | 头 | 头: large livestock; garlic | cow ox pig elephant garlic 头
+头 counts large animals (牛, 猪, 大象, 狮子) and heads of garlic (一头蒜).
+= 农场里有二十头牛。 | There are twenty cows on the farm.
+> mw-zhi
+
+@ mw-qun | 3 | 群 | 群: groups, crowds, flocks | group crowd flock herd 群
+群 = a group of people or animals: 一群人, 一群学生, 一群羊, 一群鸟.
+= 门口围着一群人。 | A crowd has gathered at the door.
+> mw-pi2
+
+@ mw-pi2 | 5 | 批 | 批: batches | batch group lot 批
+批 = a batch of goods or a group of people who come at the same time: 一批货, 一批新书, 第一批学生.
+= 这批货明天到。 | This batch of goods arrives tomorrow.
+> mw-qun
+
+@ mw-chuan | 4 | 串 | 串: bunches, strings | bunch string grapes keys kebabs 串
+串 = things strung together: 一串葡萄, 一串钥匙, 一串羊肉 (a kebab skewer).
+= 我买了一串葡萄。 | I bought a bunch of grapes.
+> mw-ba
+
+@ mw-ju | 3 | 句 | 句: sentences | sentence words phrase 句
+句 counts sentences and things said: 一句话, 两句诗. 一句话也不说 = not say a word.
+= 我想跟你说几句话。 | I'd like to have a word with you.
+= 他一句话也没说就走了。 | He left without saying a word.
+> mw-duan
+
+@ mw-duan | 3 | 段 | 段: sections, stretches of time or road | section paragraph period stretch 段 一段时间
+段 = a section: 一段话 (a passage), 一段路, 一段时间 (a period of time), 一段经历, 一段音乐.
+= 我在那儿住过一段时间。 | I lived there for a while.
+> mw-ju, duration
+
+@ mw-jie2 | 5 | 届 | 届: sessions; graduating years | session term class graduating year Olympics 届
+届 counts regular events and graduating classes: 第三十届奥运会, 二〇二五届毕业生, 本届政府.
+= 他是我们学校第一届毕业生。 | He was in our school's first graduating class.
+> ordinal
+
+@ mw-zhong | 2 | 种 | 种: kinds | kind type sort 种 各种 这种
+种 = kind, type: 这种水果, 三种颜色, 各种各样.
+= 这种手机很流行。 | This kind of phone is very popular.
+> mw-lei
+
+@ mw-lei | 4 | 类 | 类: categories | category class type 类 这类
+类 = category (a bit more formal than 种): 这类问题, 两类人.
+= 这类问题以后会越来越多。 | Problems of this kind will become more and more common.
+> mw-zhong
+
+@ mw-xie | 1 | 些 | 些: some (plural measure word) | some several 一些 这些 那些 有些 些
+些 is a measure word for an unspecified small number or amount: 一些 (some), 这些, 那些, 哪些, 有些 (some; certain). It takes no number other than 一.
+= 我买了一些水果。 | I bought some fruit.
+= 有些人不喜欢吃辣的。 | Some people don't like spicy food.
+> zheshi, approx
+
+@ mw-zhan | 6 | 盏 | 盏: lamps | lamp light 盏
+盏 counts lamps and lights: 一盏灯, 一盏台灯.
+= 桌子上有一盏台灯。 | There's a desk lamp on the table.
+> mw-tai
+
+@ mw-ding | 5 | 顶 | 顶: hats and tents | hat cap tent 顶
+顶 counts things with a top: 一顶帽子, 一顶帐篷.
+= 他戴着一顶红帽子。 | He's wearing a red hat.
+> mw-fu
+
+@ mw-shan | 5 | 扇 | 扇: doors and windows | door window 扇
+扇 counts doors and windows (things that swing open): 一扇门, 两扇窗户.
+= 他推开了那扇门。 | He pushed that door open.
+> mw-dao
+
+@ mw-jia2 | 4 | 架 | 架: planes; frames | plane aircraft piano camera 架
+架 is for planes (一架飞机) and things on a frame (一架钢琴, 一架照相机).
+= 一架飞机从头上飞过{guò}。 | A plane flew overhead.
+> mw-liang
+
+@ mw-sou | 5 | 艘 | 艘: ships | ship boat vessel 艘
+艘 counts ships and boats: 一艘船, 一艘军舰.
+= 港口停着几艘大船。 | Several big ships are moored in the harbour.
+> mw-liang
+
+@ mw-bi | 5 | 笔 | 笔: sums of money; deals | sum of money deal debt 笔
+笔 counts sums of money and business deals: 一笔钱, 一笔生意, 一笔贷款.
+= 他从银行借了一笔钱。 | He borrowed a sum of money from the bank.
+> money
+
+@ mw-chu | 5 | 处 | 处: places; points | place spot point 处
+处 counts places and points (formal): 几处房子, 两处错误, 一处景点.
+= 这篇文章有三处错误。 | There are three mistakes in this article.
+> mw-dian
+
+@ mw-dian | 2 | 点 | 点: points, items (一点儿 = a little) | point item little bit 点 一点儿
+点 counts points and opinions: 两点意见, 第一点. 一点儿 = a little (of something), see 一点儿.
+= 我说三点。 | I'd like to make three points.
+> yidianr
+
+@ mw-container | 2 | 杯 瓶 碗 盒 包 袋 箱 | Containers as measure words | cup bottle bowl box bag packet case 杯 瓶 碗 盒 包 袋 箱 盘 壶
+The container is the measure word: 一杯茶 (a cup of tea), 一瓶水 (a bottle of water), 一碗面 (a bowl of noodles), 一盒牛奶 (a carton of milk), 一包烟 (a pack of cigarettes), 一袋米 (a bag of rice), 一箱啤酒 (a crate of beer), 一盘菜 (a plate of food), 一壶茶 (a pot of tea).
+= 再来一杯咖啡吧。 | Have another cup of coffee.
+= 我买了一箱水，三袋面包。 | I bought a case of water and three bags of bread.
+> mw-mass
+
+@ mw-time | 3 | 阵 / 会儿 / 下儿 | Short spells: 一阵, 一会儿, 一下 | spell while moment 一阵 一会儿 一下 burst
+- 一阵 = a spell, a burst (of wind, rain, laughter, pain): 一阵风, 一阵掌声.
+- 一会儿 = a little while: 等一会儿.
+- 一下 = (do) quickly, a bit (softens a request): 看一下, 等一下.
+= 外面刮起了一阵大风。 | A strong gust of wind blew up outside.
+= 请等一下。 | Please wait a moment.
+> yixia, mw-verb

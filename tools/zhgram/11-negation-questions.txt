@@ -1,0 +1,185 @@
+// ===================== 11. Negation and questions =====================
+# Negation | 不 or 没, 别, double negatives, 不是…而是, 非…不可
+
+@ bu-mei | 1 | 不 / 没(有) | 不 or 没: which "not"? | negation not 不 没 没有 bu mei difference
+- 不 negates the present, future, habits, wishes, adjectives and 是: 我不去, 他不喝酒, 不贵, 不是.
+- 没(有) negates past events / completed actions and 有: 我昨天没去, 我没吃饭, 我没有钱. 了 disappears.
+- With 过: 没 + V + 过. With 着: 没 + V + 着. With 在 (progressive): 没在 / 没.
+- Modal verbs and 是, 在 (be located), 知道, 认识, 喜欢, 像 take 不: 我昨天不在家 (even in the past!).
+- 不 with a past action = refused / didn't want to: 他昨天不来 (he wouldn't come).
+= 我不喝咖啡。 | I don't drink coffee.
+= 我昨天没喝咖啡。 | I didn't drink coffee yesterday.
+= 他昨天不在家。 | He wasn't at home yesterday.
+x 我昨天不去。 => 我昨天没去。 | a past action that didn't happen: 没
+x 我不有时间。 => 我没有时间。 | 有 only takes 没
+> yesno, guo, le-verb
+
+@ bie | 2 | 别 / 不要 | 别, 不要: don't! | don't imperative prohibition 别 不要 甭 别…了 stop
+别 / 不要 + V = don't (commands and advice). 别…了 = stop (doing what you're doing): 别哭了.
+- 甭 (béng, northern) = no need / don't.
+= 别担心，一切都会好的。 | Don't worry, everything will be fine.
+= 不要在这儿抽烟。 | Please don't smoke here.
+= 别说了，我都知道了。 | Stop talking — I already know.
+> yao-want, buyong
+
+@ bu-tai | 3 | 不太 / 太不 / 不很 | 不太 vs 太不: word order changes meaning | 不太 太不 not very not at all order
+The order of 不 and a degree adverb matters:
+- 不太好 = not very good (mild); 太不好了 = really bad.
+- 不很 is rare; 不太 is the normal "not very".
+- 都不 = none; 不都 = not all. 一定不 = definitely not; 不一定 = not necessarily.
+= 这家饭馆的菜不太好吃。 | The food at this restaurant isn't very good.
+= 你这样做太不应该了。 | You really shouldn't have done that.
+> dou, yiding
+
+@ double-neg | 4 | 双重否定 | Double negatives: a strong yes | double negative 不…不 没有…不 不能不 不得不 非…不可 strong
+Two negatives make a strong positive:
+- 不能不 / 不得不 = have to.
+- 没有…不… = there's no one/nothing that doesn't = all: 没有人不知道 (everyone knows).
+- 不是不… = it's not that I don't…: 我不是不想去，是没时间.
+- 非…不可 = absolutely must (see 非…不可).
+= 这个消息，没有人不知道。 | Everyone knows this news.
+= 这么重要的会，我不能不去。 | It's such an important meeting, I simply have to go.
+> budebu, fei-bu-ke
+
+@ fei-bu-ke | 5 | 非…不可 / 非得 | 非…不可: absolutely must | must absolutely insist 非…不可 非得 非要
+非 + V/noun + 不可 / 不行 = must (no other way), or insist on: 这件事非你去不可. 非得 / 非要 + V (spoken): 他非要今天走.
+= 这个病非做手术不可。 | This condition absolutely requires surgery.
+= 他非要跟我一起去。 | He insists on going with me.
+> double-neg, dei-bixu
+
+@ bushi-ershi | 4 | 不是…而是… | 不是 A 而是 B: not A but B | not but rather 不是…而是 correction
+不是 A，而是 B = it's not A but B (correcting). Also 不是 A，是 B in speech.
+= 他不是不想来，而是没有时间。 | It's not that he doesn't want to come; he just doesn't have time.
+= 问题不是钱，而是时间。 | The problem isn't money, it's time.
+> bushi-jiushi, er
+
+@ wei-wu-fei | 5 | 未 / 无 / 非 / 勿 / 莫 / 否 | Written negatives: 未 无 非 勿 莫 否 | written negation 未 无 非 勿 莫 否 formal classical
+In formal and written Chinese:
+- 未 = 没 (not yet, not): 未完成, 尚未.
+- 无 = 没有 (without): 无人, 无法 (unable), 无数.
+- 非 = 不是 (not, non-): 非卖品 (not for sale), 非常 (lit. not ordinary = very).
+- 勿 = 别 (don't, on signs): 请勿吸烟.
+- 莫 = 别 / 没有 (literary): 莫名其妙.
+- 否 = 不 (or not): 是否 (whether), 否则 (otherwise).
+= 请勿在此停车。 | No parking here.
+= 我们无法联系到他。 | We are unable to reach him.
+= 请告诉我您是否同意。 | Please tell me whether you agree.
+> written-intro, shifou
+
+# Questions | 吗, 呢, A-not-A, question words, 还是, rhetorical questions
+
+@ ma | 1 | 吗 | 吗: yes/no questions | question 吗 ma yes-no
+Add 吗 to the end of a statement to make a yes/no question. Word order doesn't change. Don't use 吗 with question words or A-not-A.
+= 你是中国人吗？ | Are you Chinese?
+= 你明天有时间吗？ | Are you free tomorrow?
+x 你去哪儿吗？ => 你去哪儿？ | a question word is already a question: no 吗
+> anota, ne-q, yesno
+
+@ anota | 2 | 正反疑问句 | A-not-A questions: 去不去？ | A-not-A affirmative-negative question 是不是 去不去 有没有 好不好
+Verb/adjective + 不 + the same verb/adjective = a yes/no question (a bit more direct than 吗): 你去不去？ 好不好？
+- With 有 and in the past: 有没有, 去没去 / 去了没有.
+- Two-syllable words: 喜欢不喜欢 or 喜不喜欢.
+- Don't add 吗, and don't use 很, 都, 也 in front.
+= 你喜不喜欢这个颜色？ | Do you like this colour?
+= 他来了没有？ | Has he come (yet)?
+= 你明天能不能早点儿来？ | Could you come a bit earlier tomorrow?
+x 你去不去吗？ => 你去不去？ | no 吗 with A-not-A
+x 你也去不去？ => 你也去吗？ | no 也 / 都 / 很 before A-not-A
+> ma, tag-q
+
+@ tag-q | 2 | 好吗 / 对吗 / 是吗 / 行不行 / 可以吗 | Tag questions: …, 好吗？ | tag question 好吗 对吗 是吗 可以吗 行吗 对吧
+A statement + 好吗 / 好不好 / 行吗 / 可以吗 (asking agreement), 对吗 / 对吧 / 是吗 / 是不是 (checking).
+= 我们明天去，好吗？ | Let's go tomorrow, OK?
+= 你是上海人，对吧？ | You're from Shanghai, right?
+> anota, ba-suggest
+
+@ ne-q | 1 | 呢 (疑问) | 呢: and you? where is…? | 呢 ne and you how about where is follow-up question
+- Noun + 呢？ = And …? / What about …? : 我很好，你呢？
+- Noun + 呢？ alone = Where is …? : 我的手机呢？
+- 呢 softens a question-word question: 你在想什么呢？
+- With 要是…呢 = what if: 要是他不来呢？
+= 我喝茶，你呢？ | I'll have tea. What about you?
+= 你的护照呢？ | Where's your passport?
+= 要是下雨呢？ | What if it rains?
+> ma, ne-other
+
+@ qwords | 1 | 疑问代词 | Question words: what, who, where… | question words 什么 谁 哪 哪儿 怎么 怎么样 为什么 多少 几 什么时候
+The question word goes exactly where the answer goes — no word order change:
+- 什么 what · 谁 who · 哪 + MW which · 哪儿 / 哪里 where · 什么时候 when · 为什么 why · 怎么 how · 怎么样 how is it · 多少 / 几 how many.
+- 你去哪儿？ — 我去银行. (the answer replaces 哪儿)
+! Don't move the question word to the front as in English: *哪儿你去？
+= 你叫什么名字？ | What's your name?
+= 这是谁的书？ | Whose book is this?
+= 你什么时候回国？ | When are you going back to your country?
+x 什么你想吃？ => 你想吃什么？ | the question word stays where the answer goes
+> qword-indef, zenme, ji-duoshao
+
+@ zenme | 2 | 怎么 / 怎么样 | 怎么 (how; how come) and 怎么样 (how is…) | how how come why 怎么 怎么样 怎样 what's it like
+- 怎么 + V = how (manner): 这个字怎么写？ 去火车站怎么走？
+- 怎么 + (不/没) + V = how come, why (surprise): 你怎么不高兴？ 他怎么还没来？
+- 怎么样 = how is it, what's … like; how about…: 这个电影怎么样？ 我们明天去，怎么样？
+- 怎么了 = what's the matter? 不怎么 + adj = not very: 不怎么好.
+= 这个用中文怎么说？ | How do you say this in Chinese?
+= 你怎么才来？ | How come you've only just got here?
+= 你最近怎么样？ | How have you been lately?
+= 你怎么了？哪儿不舒服？ | What's the matter? Where does it hurt?
+> qwords, weishenme
+
+@ weishenme | 2 | 为什么 / 怎么 / 干吗 | Why: 为什么, 怎么, 干吗 | why 为什么 怎么 干吗 干什么 reason
+- 为什么 = why (neutral, asks the reason).
+- 怎么 = how come (surprise, often complaint).
+- 干吗 / 干什么 (spoken) = why on earth; what for.
+- Answer: 因为….
+= 你为什么学中文？ — 因为我对中国文化感兴趣。 | Why are you learning Chinese? — Because I'm interested in Chinese culture.
+= 你干吗这么生气？ | Why are you so angry?
+> zenme, yinwei
+
+@ haishi-huozhe | 2 | 还是 / 或者 | 还是 or 或者: "or" | or 还是 或者 choice question statement
+- 还是 = or in QUESTIONS (choose one): 你喝茶还是喝咖啡？
+- 或者 = or in STATEMENTS: 我喝茶或者咖啡都行.
+- 还是 also in statements of uncertainty: 我不知道他去还是不去.
+! English "or" is two words in Chinese; in a question (and an embedded question) it's 还是.
+= 你今天去还是明天去？ | Are you going today or tomorrow?
+= 周末我常常看书或者看电影。 | At weekends I usually read or watch films.
+x 你要茶或者咖啡？ => 你要茶还是咖啡？ | a question: 还是
+> hai-shi-still, yaome
+
+@ qword-indef | 3 | 疑问代词的活用 | Question words as "any-", "some-", "every-" | indefinite 什么都 谁都 哪儿都 有什么 谁…谁 any some everything nothing
+Question words don't always ask questions:
+- + 都 / 也 = every-, any-; with negation no-: 谁都知道 (everyone knows), 什么都吃 (eat anything), 哪儿也不去 (not go anywhere).
+- in a statement with 吗 or 没 = some-, any-: 你想吃点儿什么吗？ 我没去哪儿.
+- in pairs = whoever, whatever: 谁想去谁去 (whoever wants to go can go), 你想吃什么就吃什么, 哪儿便宜就去哪儿.
+- 什么的 = and so on.
+= 我什么都不想吃。 | I don't feel like eating anything.
+= 你想去哪儿就去哪儿。 | Go wherever you like.
+= 你有什么问题吗？ | Do you have any questions?
+= 我好像在哪儿见过他。 | I think I've seen him somewhere.
+> qwords, dou, renhe
+
+@ nandao | 4 | 难道…吗 | 难道…吗: surely not? (rhetorical) | rhetorical question 难道 surely don't tell me 吗
+难道 + (negative) statement + 吗？ = surely…? Don't tell me …! (The speaker expects the opposite answer.)
+= 难道你不知道吗？ | Surely you know? (= you must know!)
+= 这么简单的问题，难道你也不会？ | Such a simple question — don't tell me you can't do it either?
+> rhetorical
+
+@ rhetorical | 4 | 反问句 | Rhetorical questions | rhetorical question 不是…吗 哪儿 怎么能 何必 谁知道 反问
+Rhetorical questions state the opposite strongly:
+- 不是…吗？ = isn't it…? (= it is!): 你不是说要来吗？ (Didn't you say you'd come?)
+- 哪儿 / 哪里 + V = how could … (= not at all): 我哪儿知道？ (How would I know?)
+- 怎么能 / 怎么会 = how could: 我怎么会忘呢？
+- 谁 + V？ = nobody: 谁知道？ (Who knows?)
+- 何必 / 何况 (see these cards).
+= 你不是去过北京吗？ | Haven't you been to Beijing? (= you have!)
+= 这么多菜，我们俩哪儿吃得完？ | How could the two of us possibly finish all this food?
+= 我怎么会骗你呢？ | How could I possibly lie to you?
+> nandao, hebi
+
+@ hebi | 5 | 何必 / 何苦 | 何必: why bother? | why bother no need 何必 何苦 rhetorical
+何必 (+ 呢) = why bother, there's no need: 何必生气呢？ 何苦 = why put yourself through it.
+= 一点儿小事，何必这么生气呢？ | It's such a small thing — why get so angry?
+> rhetorical, buyong
+
+@ duoshao-q | 3 | 是不是 | 是不是: is it that…? (checking a guess) | 是不是 is it true that checking guess position
+是不是 can be put before the predicate, at the start, or at the end to check a guess: 你是不是病了？ 是不是你拿的？ 你明天去，是不是？
+= 你是不是不舒服？ | Are you not feeling well?
+> anota, tag-q

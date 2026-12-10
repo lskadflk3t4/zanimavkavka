@@ -1,0 +1,140 @@
+// ===================== 18. Advanced adverbs and connectors (HSK 5–6) =====================
+# Advanced words (HSK 5–6) | Adverbs and connectors that colour a sentence: 幸亏, 干脆, 不妨, 毫无, 莫非, 岂, 不愧 …
+
+@ xingkui | 5 | 幸亏 / 多亏 / 好在 | 幸亏: luckily, thanks to | luckily fortunately thanks to 幸亏 多亏 好在 否则
+幸亏 / 好在 + fact (+ 不然 / 否则 …) = luckily (otherwise something bad would have happened). 多亏 + person/thing = thanks to.
+= 幸亏你提醒我，不然我就忘了。 | Luckily you reminded me, or I'd have forgotten.
+= 多亏了大家的帮助，我们才按时完成。 | Thanks to everyone's help we finished on time.
+> yaoburan
+
+@ gancui | 5 | 干脆 / 索性 | 干脆: simply, just (decisively) | simply just might as well 干脆 索性 decisive
+干脆 / 索性 (written) + V = simply, just go ahead and (cutting a long story short); 干脆 is also an adjective: straightforward.
+= 车这么慢，我们干脆走路去吧。 | The bus is so slow — let's just walk.
+= 他说话很干脆。 | He speaks very straightforwardly.
+> fanzheng
+
+@ bufang | 5 | 不妨 | 不妨: might as well, no harm in | might as well no harm 不妨 suggestion
+不妨 + V = there's no harm in, you might as well (polite suggestion).
+= 你不妨试一试，说不定能成功。 | You might as well give it a try — you could succeed.
+> ba-suggest
+
+@ haobu | 5 | 毫不 / 毫无 | 毫不, 毫无: not in the least | not in the least not at all without any 毫不 毫无 written
+毫不 + V/adj = not in the least: 毫不犹豫 (without the slightest hesitation). 毫无 + noun = without any: 毫无疑问 (without any doubt), 毫无办法.
+= 他毫不犹豫地答应了。 | He agreed without the slightest hesitation.
+= 毫无疑问，这是最好的选择。 | Without any doubt, this is the best choice.
+> genben
+
+@ ouer | 4 | 偶尔 / 有时 / 时不时 | 偶尔: occasionally | occasionally sometimes now and then 偶尔 有时 有时候 时不时
+偶尔 = occasionally, once in a while (rarer than 有时候); 时不时 = every now and then (spoken).
+= 我不常喝酒，偶尔喝一点儿。 | I don't drink often, just occasionally.
+> changchang
+
+@ fanshi | 5 | 凡是 | 凡是: every, all (without exception) | all every any whatever 凡是 都
+凡是 + noun phrase + 都 = all, every … without exception.
+= 凡是去过那儿的人，都说那儿很美。 | Everyone who has been there says it's beautiful.
+> dou, renhe
+
+@ dongbudong | 6 | 动不动 / 动辄 | 动不动就: at the slightest thing | easily at every turn 动不动 动辄 就 easily
+动不动(就) + V = at the slightest provocation, all too easily (complaining). 动辄 is the written form.
+= 他动不动就生气。 | He gets angry at the slightest thing.
+> yizhi
+
+@ zongsuan | 5 | 总算 / 终于 | 总算: at long last, at least | finally at last at least 总算 终于 relief
+总算 = at long last (with relief), or "at least, considering": 总算到家了！ 这次考得总算还可以.
+= 等了一个小时，车总算来了。 | After an hour's wait the bus finally came.
+> zhongyu
+
+@ dunshi | 6 | 顿时 / 随即 / 立刻 | 顿时: at once, suddenly (written) | at once immediately suddenly 顿时 随即 立刻
+顿时 = at once, suddenly (narration of a reaction); 随即 = immediately after, then.
+= 听到这个消息，大家顿时安静了下来。 | When they heard the news, everyone suddenly fell silent.
+= 他看了一眼，随即离开了。 | He took one look and then left at once.
+> mashang
+
+@ yilv | 6 | 一律 / 一概 / 统统 | 一律, 一概: all, without exception | without exception all uniformly 一律 一概 统统 全都
+一律 = all, uniformly (rules): 一律免费. 一概 = without exception (with negation): 一概不知. 统统 (spoken) = all.
+= 本店商品一律八折。 | Everything in the shop is 20 % off.
+= 过去的事我一概不知道。 | I know nothing at all about what happened before.
+> dou, fanshi
+
+@ chizao | 5 | 迟早 / 早晚 | 迟早: sooner or later | sooner or later eventually 迟早 早晚
+迟早 / 早晚 = sooner or later.
+= 真相迟早会被发现的。 | The truth will come out sooner or later.
+> yinyang-words
+
+@ buliao | 6 | 不料 / 没想到 / 谁知 | 不料: unexpectedly (as it turned out) | unexpectedly who would have thought 不料 没想到 谁知 谁料
+不料 (written) / 没想到 / 谁知(道) = unexpectedly, who would have thought: 本来想去公园，不料下起了大雨.
+= 我以为他会同意，谁知他一口拒绝了。 | I thought he'd agree; who would have thought he'd refuse outright.
+> guoran
+
+@ bukui | 6 | 不愧 (是 / 为) | 不愧是: be worthy of the name | worthy of deserve to be called 不愧 不愧是 不愧为 praise
+不愧是 / 不愧为 + noun = truly deserving the name, a real…
+= 他不愧是我们班最好的学生。 | He truly deserves to be called the best student in our class.
+> keyi
+
+@ mofei | 6 | 莫非 / 难道 | 莫非: could it be that? | could it be that 莫非 难道 guess
+莫非 = could it be that… (a guess, often with surprise), written / literary; like 难道 but more of a guess.
+= 他今天没来，莫非病了？ | He didn't come today — could he be ill?
+> nandao
+
+@ qi-adv | 6 | 岂 / 何尝 / 未尝 | 岂, 何尝: how could (rhetorical, written) | how could rhetorical 岂 岂不 何尝 未尝 written
+- 岂 (written) = how could (rhetorical): 岂能 (how could one), 岂不是 (wouldn't that be…), 岂有此理 (outrageous!).
+- 何尝 = when ever (= never): 我何尝不想去 (it's not that I don't want to go).
+- 未尝 = never; 未尝不 = not that…not (= is possible): 未尝不可 (it's not impossible).
+= 这样做岂不是更麻烦？ | Wouldn't that make it even more troublesome?
+= 我何尝不想休息，可是工作太多了。 | It's not that I don't want to rest — there's just too much work.
+> rhetorical
+
+@ wufei | 6 | 无非 / 不过 / 只不过 | 无非: nothing but, only | nothing but simply merely 无非 不过 只不过
+无非 (是) = nothing but, merely (it's no more than this): 他说的无非是一些客套话.
+= 他这样做，无非是想引起别人的注意。 | He's only doing this to get attention.
+> eryi
+
+@ weidu | 6 | 唯有 / 唯独 / 惟独 | 唯独: only, alone (exception) | only alone except 唯有 唯独 惟独 唯一
+唯独 / 惟独 = only, alone (the exception in a group); 唯有 = only (if) (written 只有); 唯一 = sole, only one.
+= 大家都同意了，唯独他反对。 | Everyone agreed except him alone.
+= 他是我唯一的朋友。 | He's my only friend.
+> zhiyou-cai
+
+@ buxi | 6 | 不惜 / 不顾 | 不惜: not spare; 不顾: regardless of | at any cost regardless 不惜 不顾 sacrifice
+- 不惜 + cost = not hesitate to pay (any price): 不惜一切代价.
+- 不顾 + danger, objection = regardless of: 不顾父母反对.
+= 他不顾家人的反对，辞职去创业了。 | Regardless of his family's objections, he quit his job to start a business.
+> ningke
+
+@ wubi | 6 | 务必 / 万万 / 切记 | 务必: be sure to (formal) | must be sure to by all means 务必 万万 切记 千万
+务必 = be sure to (formal requests, notices); 万万 + 不 / 没想到 = absolutely not; 切记 = be sure to remember.
+= 请务必在周五前交报告。 | Please be sure to hand in the report before Friday.
+= 我万万没想到会在这儿遇见你。 | I never in a million years expected to meet you here.
+> qianwan
+
+@ shanzi | 6 | 擅自 / 私自 / 随意 / 随便 | 擅自: without permission | without permission arbitrarily casually 擅自 私自 随意 随便
+擅自 / 私自 = without permission (formal, critical); 随便 / 随意 = casually, as one likes; 随便 also "whatever", "careless".
+= 未经允许，不得擅自进入。 | No entry without permission.
+= 你随便坐吧。 | Sit wherever you like.
+> qinzi
+
+@ ququ | 6 | 区区 / 何等 / 多么 | 何等: what a… (literary) | how what a 何等 多么 区区 a mere
+何等 = how, what a (literary exclamation): 何等壮观; 区区 = a mere, trifling: 区区小事.
+= 这是何等伟大的成就！ | What a great achievement this is!
+= 区区小事，不必客气。 | It's a mere trifle, no need to thank me.
+> duome
+
+@ zongran | 6 | 纵然 / 纵使 / 即便 | 纵然: even if (literary) | even if even though 纵然 纵使 即便 即使
+纵然 / 纵使 (literary) = even if; like 即使, with 也.
+= 纵然困难再大，我们也要坚持下去。 | However great the difficulties, we must keep going.
+> jishi
+
+@ youru | 6 | 犹如 / 好比 / 宛如 | 犹如: just like (literary) | like as if just as 犹如 好比 宛如 如同 literary simile
+犹如 / 宛如 / 如同 (written) / 好比 = just like, as if.
+= 时间犹如流水，一去不复返。 | Time is like flowing water: once gone, it never returns.
+> xiang-yiyang
+
+@ jiushi-ye | 5 | 就是…也… / 便是…也… | 就是…也…: even if | even if 就是 也 便是 spoken
+就是 + supposition + 也 = even if (spoken 即使). Not to be confused with 就是 = "exactly / it's just that".
+= 就是下雨，我们也去。 | Even if it rains, we'll go.
+> jishi, jiu
+
+@ shangqie | 6 | 尚且 | 尚且: even (A), let alone B | even let alone 尚且 何况
+A 尚且…，何况 B = even A …, let alone B (formal).
+= 大人尚且搬不动，何况孩子呢？ | Even adults can't move it, let alone children.
+> hekuang

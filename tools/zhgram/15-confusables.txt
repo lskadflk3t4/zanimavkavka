@@ -1,0 +1,238 @@
+// ===================== 15. Easily confused words =====================
+# Easily confused words (易混词) | Pairs that are ONE word in English but two or more in Chinese
+
+@ zhidao-renshi | 2 | 知道 / 认识 / 了解 / 明白 / 懂 | Know, understand: 知道, 认识, 了解, 明白, 懂 | know understand 知道 认识 了解 明白 懂 recognise
+- 知道 = know a fact: 我知道他的名字.
+- 认识 = know a person, recognise (characters, a road): 我认识他, 认识这个字.
+- 了解 = know well, understand in depth (a person, a situation): 我很了解他, 了解情况.
+- 明白 = understand, get it (an explanation, intention): 我明白你的意思.
+- 懂 = understand (language, subject, meaning): 我懂一点儿中文, 你不懂.
+= 我认识他，但不太了解他。 | I know him, but I don't know him well.
+= 你知道他住在哪儿吗？ | Do you know where he lives?
+= 老师讲了两遍，我才明白。 | The teacher explained it twice before I understood.
+x 我知道他。(= I've met him) => 我认识他。 | knowing a person: 认识
+> verb-obj-clause
+
+@ bangzhu | 3 | 帮助 / 帮忙 / 帮 | 帮助, 帮忙, 帮: help | help 帮助 帮忙 帮 separable object
+- 帮 + person (+ V) = help (spoken, most common): 帮我拿一下.
+- 帮助 + person = help (formal; also a noun: 你的帮助).
+- 帮忙 is separable and takes NO object: 帮个忙, 帮我的忙, 请你帮帮忙.
+= 你能帮我看一下吗？ | Could you take a look for me?
+= 谢谢你的帮助。 | Thank you for your help.
+x 请帮忙我。 => 请帮帮我。/ 请帮我个忙。 | 帮忙 can't take an object
+> lihe
+
+@ ci-bian | 3 | 次 / 遍 / 趟 / 回 | 次, 遍, 趟: times | times 次 遍 趟 回 difference occasions
+- 次 = time, occasion (counts occurrences): 我去过两次.
+- 遍 = time through from start to end (reading, listening, saying): 我读了三遍.
+- 趟 = a trip (going and returning): 我去了一趟医院.
+- 回 = time (spoken, like 次).
+= 这篇课文我读了五遍。 | I read this text five times.
+= 他来过我家好几次。 | He's been to my place several times.
+> mw-verb
+
+@ jianmian | 3 | 见 / 见面 / 看见 / 遇到 | Meet: 见, 见面, 遇到, 认识 | meet see run into 见 见面 遇到 碰到 认识 接
+- 见 + person = see, meet: 我明天见他.
+- 跟 + person + 见面 = meet up with (separable, no object).
+- 遇到 / 碰到 / 遇见 = run into, encounter (by chance); also problems: 遇到困难.
+- 认识 = get to know (for the first time): 很高兴认识你.
+- 接 = meet (pick up) at the station/airport: 去机场接你.
+= 很高兴认识你！ | Nice to meet you!
+= 我在路上遇到了一个老朋友。 | I ran into an old friend on the way.
+= 明天我去机场接你。 | I'll meet you at the airport tomorrow.
+> lihe, zhidao-renshi
+
+@ ting-tingjian | 2 | 听 / 听见 / 听说 / 听懂 | Listen, hear: 听, 听见, 听说 | listen hear heard that 听 听见 听到 听说 听懂
+- 听 = listen to: 听音乐.
+- 听见 / 听到 = hear (perceive).
+- 听说 = hear (that), I've heard (news, rumour): 听说你要结婚了？
+- 听懂 = understand (by listening).
+= 我听说他换工作了。 | I hear he's changed jobs.
+= 你说什么？我没听见。 | What did you say? I didn't hear.
+> res-jian
+
+@ shuo-tan | 3 | 说 / 讲 / 谈 / 告诉 / 聊 | Say, tell, talk: 说, 告诉, 谈, 聊 | say tell talk speak chat 说 讲 谈 告诉 聊天
+- 说 = say, speak (a language): 说汉语, 他说….
+- 告诉 + person + thing = tell someone: 告诉我你的电话.
+- 讲 = tell, explain (a story, a lesson): 讲故事, 讲课.
+- 谈 = talk (seriously), discuss: 谈工作, 谈恋爱.
+- 聊 / 聊天 = chat.
+= 请告诉我你的地址。 | Please tell me your address.
+= 我想跟你谈谈。 | I'd like to have a talk with you.
+x 他说我一个秘密。 => 他告诉我一个秘密。 | telling someone something: 告诉
+> gen-he
+
+@ jie-jie | 3 | 借 / 还 / 租 | 借: borrow AND lend | borrow lend 借 借给 跟…借 还 return 租 rent
+借 means both "borrow" and "lend" — the direction comes from the structure:
+- 跟 / 向 / 从…借 = borrow from: 我跟他借了一本书.
+- 借给 + person = lend to: 我借给他一本书.
+- 还 (huán) = give back; 租 = rent.
+= 我能借你的笔用一下吗？ | Can I borrow your pen for a moment?
+= 他借给我五百块钱。 | He lent me 500 yuan.
+> v-zai-dao-gei
+
+@ cha-chazhao | 4 | 找 / 找到 / 查 / 寻找 | 找, 查: look for, check | look for find search check 找 找到 查 寻找
+- 找 = look for; also call on, visit (找你有事): 我在找钥匙.
+- 找到 = find.
+- 查 = look up, check (a dictionary, information): 查词典, 查一下.
+- 寻找 = search for (formal).
+= 我找了半天也没找到。 | I looked for ages but didn't find it.
+= 这个字我不认识，你查一下词典。 | I don't know this character — look it up in the dictionary.
+> res-dao
+
+@ chuan-dai | 3 | 穿 / 戴 | 穿, 戴: wear | wear put on 穿 戴 clothes hat glasses
+- 穿 = wear / put on clothes, shoes, socks (things you get into).
+- 戴 = wear / put on accessories: hats, glasses, gloves, watches, jewellery, masks.
+= 外面冷，多穿点儿衣服，戴上帽子。 | It's cold out — wear more clothes and put a hat on.
+x 穿眼镜 => 戴眼镜 | accessories: 戴
+> zhe
+
+@ dakai | 3 | 开 / 打开 / 关 / 关上 | Open, close, turn on and off | open close turn on off 开 打开 关 关上 开灯 关灯
+开 / 打开 = open AND turn on (门, 窗户, 灯, 电视, 空调); 关 / 关上 = close AND turn off. 开车 = drive.
+= 请把灯打开。 | Please turn the light on.
+= 出门的时候别忘了关空调。 | Don't forget to turn off the air conditioning when you go out.
+> ba-basic
+
+@ shufu | 3 | 舒服 / 舒适 | 舒服, 舒适: comfortable | comfortable feel well 舒服 舒适 不舒服 unwell
+- 舒服 = comfortable; feeling well (for people and things, spoken). 不舒服 = unwell.
+- 舒适 = comfortable (things, environment; formal).
+= 我今天有点儿不舒服。 | I'm feeling a bit unwell today.
+= 酒店的房间很舒适。 | The hotel rooms are very comfortable.
+> heshi
+
+@ heshi | 4 | 合适 / 适合 | 合适 (adj) or 适合 (verb): suitable | suitable fit suit 合适 适合 adjective verb
+- 合适 is an adjective: 这件衣服很合适, 合适的工作. No object.
+- 适合 is a verb: 这件衣服适合你, 适合做老师. Takes an object.
+= 这双鞋你穿正合适。 | These shoes fit you just right.
+= 这份工作很适合你。 | This job suits you very well.
+x 这件衣服很合适你。 => 这件衣服很适合你。/ 你穿这件衣服很合适。 | 合适 takes no object
+> jingyan
+
+@ jingyan | 4 | 经历 / 经验 | 经历, 经验: experience | experience 经历 经验 lived through know-how
+- 经历 = experiences one has lived through (events): 难忘的经历. Also a verb: 经历了很多.
+- 经验 = experience as know-how, expertise: 工作经验, 有经验.
+= 他有十年的教学经验。 | He has ten years of teaching experience.
+= 这是我一生中最难忘的经历。 | This is the most unforgettable experience of my life.
+> heshi
+
+@ bianhua | 4 | 变化 / 改变 / 变 / 变成 | 变化, 改变: change | change 变化 改变 变 变成 transform
+- 变化 = change (noun; or intransitive verb: 天气变化很大).
+- 改变 = change something (transitive): 改变计划, 改变主意.
+- 变 = change, become (spoken): 他变了. 变成 = turn into.
+= 这几年北京的变化很大。 | Beijing has changed a lot in the last few years.
+= 他改变了自己的计划。 | He changed his plans.
+x 我想变化我的生活。 => 我想改变我的生活。 | to change something: 改变
+> heshi
+
+@ canjia | 4 | 参加 / 参观 / 参与 | 参加, 参观: take part, visit | take part attend visit participate 参加 参观 参与
+- 参加 = take part in, attend (an activity, organisation): 参加会议, 参加比赛.
+- 参观 = visit (look round a place): 参观博物馆, 参观工厂.
+- 参与 = participate, be involved in (formal).
+= 明天我要参加朋友的婚礼。 | I'm going to a friend's wedding tomorrow.
+= 我们参观了故宫。 | We visited the Forbidden City.
+> jianmian
+
+@ baohu | 5 | 保护 / 保持 / 保存 / 保证 | 保护, 保持, 保存, 保证 | protect maintain keep preserve guarantee 保护 保持 保存 保证
+- 保护 = protect: 保护环境.
+- 保持 = maintain, keep (a state): 保持安静, 保持联系.
+- 保存 = preserve, save (things, files): 保存文件.
+- 保证 = guarantee, promise: 我保证完成任务.
+= 请保持安静。 | Please keep quiet.
+= 我们要保护环境。 | We must protect the environment.
+= 别忘了保存文件。 | Don't forget to save the file.
+> bianhua
+
+@ tigao-zengjia | 5 | 提高 / 增加 / 增长 / 加强 | 提高, 增加: raise, increase | improve increase raise strengthen 提高 增加 增长 加强
+- 提高 = raise, improve (level, quality): 提高水平, 提高效率.
+- 增加 = increase (number, amount): 增加人数, 增加收入.
+- 增长 = grow (amount, economy; intransitive): 经济增长.
+- 加强 = strengthen: 加强管理.
+= 他的汉语水平提高得很快。 | His Chinese is improving fast.
+= 今年学生人数增加了一倍。 | The number of students doubled this year.
+x 增加水平 => 提高水平 | levels and quality: 提高
+> bianhua
+
+@ yijian | 4 | 意见 / 建议 / 主意 / 看法 | 意见, 建议, 主意: opinion, suggestion, idea | opinion suggestion idea view complaint 意见 建议 主意 看法
+- 看法 = view, opinion (neutral).
+- 意见 = opinion; often an objection, complaint: 我对他有意见 (I have a problem with him).
+- 建议 = suggestion, recommendation (also a verb: suggest).
+- 主意 = idea, plan: 好主意！
+= 我建议你早点儿去。 | I suggest you go early.
+= 你对这个计划有什么看法？ | What's your view of this plan?
+= 这真是个好主意！ | That's a really good idea!
+> zhidao-renshi
+
+@ yuanyin | 4 | 原因 / 理由 | 原因, 理由: reason | reason cause excuse 原因 理由
+- 原因 = cause, reason (why something happened): 事故的原因.
+- 理由 = reason, grounds, justification (to explain or defend): 你有什么理由？
+= 他迟到的原因是堵车。 | The reason he was late was a traffic jam.
+= 你没有理由不来。 | You have no reason not to come.
+> weishenme
+
+@ anjing | 4 | 安静 / 平静 / 冷静 | 安静, 平静, 冷静: quiet, calm | quiet calm composed 安静 平静 冷静
+- 安静 = quiet (no noise).
+- 平静 = calm, peaceful (life, sea, mood).
+- 冷静 = calm, cool-headed (in a difficult situation).
+= 图书馆里很安静。 | It's very quiet in the library.
+= 遇到问题要冷静。 | Stay calm when you run into problems.
+> shufu
+
+@ xinqing | 5 | 心情 / 情绪 / 感情 / 感觉 | 心情, 情绪, 感情, 感觉 | mood feelings emotion sense 心情 情绪 感情 感觉
+- 心情 = mood (state of mind): 心情很好.
+- 情绪 = emotions, mood (often negative, can be "stirred"): 情绪激动, 闹情绪.
+- 感情 = feelings, affection (between people): 他们感情很好.
+- 感觉 = feeling, sensation, impression; to feel.
+= 今天天气好，心情也特别好。 | The weather's nice today and I'm in a great mood too.
+= 他们俩的感情越来越深。 | Their feelings for each other are growing deeper.
+> juede-renwei
+
+@ jiaoliu | 5 | 交流 / 交往 / 交际 | 交流, 交往: exchange, interact | communicate exchange interact socialise 交流 交往 交际
+- 交流 = exchange (ideas, culture, experience), communicate.
+- 交往 = associate with, have contact with (people), date.
+- 交际 = social interaction (skills): 交际能力.
+= 我们经常交流学习经验。 | We often exchange study tips.
+= 他不喜欢跟陌生人交往。 | He doesn't like dealing with strangers.
+> canjia
+
+@ fasheng | 5 | 发生 / 产生 / 出现 | 发生, 产生, 出现: happen, arise, appear | happen occur arise produce appear 发生 产生 出现
+- 发生 = happen, occur (events, accidents): 发生了什么事？
+- 产生 = arise, produce (ideas, feelings, effects, problems): 产生兴趣, 产生影响.
+- 出现 = appear, emerge (something visible or new).
+= 这里发生了一起交通事故。 | A traffic accident happened here.
+= 他对中国文化产生了浓厚的兴趣。 | He developed a strong interest in Chinese culture.
+= 天上出现了一道彩虹。 | A rainbow appeared in the sky.
+> cunxian
+
+@ bixu-bixu | 5 | 必须 / 必需 | 必须 (must) or 必需 (necessary) | must necessary essential 必须 必需 必要
+- 必须 = must (adverb before a verb).
+- 必需 = essential, necessary (adjective / verb before a noun): 生活必需品 (daily necessities).
+- 必要 = necessary (adj.): 没有必要.
+= 你必须马上回来。 | You must come back at once.
+= 水是生命必需的。 | Water is essential to life.
+> dei-bixu
+
+@ meige-gege | 3 | 每 / 各 / 所有 / 全 | Every, each, all: 每, 各, 所有, 全 | every each all whole 每 各 所有 全部 全 整
+- 每 = every (each one, with 都).
+- 各 = each, various (different kinds).
+- 所有(的) = all (of a group): 所有的人.
+- 全 = whole, entire: 全家, 全国; 全部 = all, the whole lot.
+- 整 = whole (complete unit): 整天, 整个.
+= 所有的问题都解决了。 | All the problems have been solved.
+= 我们全家都去了。 | Our whole family went.
+> mei-ge
+
+@ xianzai-muqian | 4 | 现在 / 目前 / 当前 / 如今 | Now: 现在, 目前, 如今 | now at present nowadays 现在 目前 当前 如今
+- 现在 = now (general).
+- 目前 / 当前 = at present, for the time being (formal, current situation).
+- 如今 = nowadays (compared with the past, literary).
+= 目前我们还不知道结果。 | At present we still don't know the result.
+= 如今，几乎每个人都有手机。 | Nowadays almost everyone has a mobile phone.
+> deshihou
+
+@ diu-wang | 4 | 丢 / 忘 / 落 | Lose, forget, leave behind: 丢, 忘, 落 | lose forget leave behind 丢 忘 落 là
+- 丢 = lose (and not know where it is): 我的钱包丢了.
+- 忘 / 忘记 = forget: 忘了带钥匙.
+- 落 (là) = leave behind (by mistake): 我把手机落在出租车上了.
+= 我的手机丢了。 | I've lost my phone.
+= 我把伞落{là}在饭馆了。 | I left my umbrella at the restaurant.
+> res-zhu
