@@ -1,15 +1,16 @@
 /* dp-store — where your progress lives.
    Progress ("drillpack:…" keys) is kept in IndexedDB, which has far more room than localStorage
    and is not shared with the small localStorage quota of the other apps on this address.
-   Reads are instant from memory; every change is written to the database within a moment, and a
-   warning appears if a save does not go through. Small display settings ("drillpack:shell:…",
+   Reads are instant from memory; every change is written to the database within a moment. Phones sometimes
+   close the database connection while the app is in the background: the next save then reconnects on its own,
+   and a warning appears only if saving still fails after a few tries (or the device is out of space). Small display settings ("drillpack:shell:…",
    "drillpack:dp:…") are also kept in localStorage so they can be read before the database opens.
    The GitHub sync key is kept in its own place in the database: it is no longer in localStorage,
    in backups or in the list of saved keys. */
 (function(){
 var RL;try{RL=window.localStorage}catch(e){RL=null}
 var PFX='drillpack:',MIRROR=/^drillpack:(shell|dp):/,SECRET={'dpsync:gh':1},DEL={},FLAG='drillpack:shell:idb';
-var mem=new Map(),queue=new Map(),secrets={},keyCache=null,db=null,mode='ls',timer=0,failing=false,lastErr='',migrating=false;
+var mem=new Map(),queue=new Map(),secrets={},keyCache=null,db=null,mode='ls',timer=0,failing=false,lastErr='',migrating=false,fails=0,reopening=null;
 function isP(k){return typeof k==='string'&&k.indexOf(PFX)===0}
 function rlGet(k){try{return RL?RL.getItem(k):null}catch(e){return null}}
 function rlSet(k,v){try{if(RL){RL.setItem(k,v);return true}}catch(e){}return false}
@@ -58,7 +59,7 @@ var ready=(async function(){
   for(var t=0;t<2&&!d;t++){try{d=await withTimeout(openDB(),t?6000:3000)}catch(e){d=null}}
   if(!d){if(wasMigrated){mode='broken';warn(true,'open')}return false}
   var all;try{all=await loadAll(d)}catch(e){if(wasMigrated){mode='broken';warn(true,'open')}return false}
-  db=d;mode='idb';db.onversionchange=function(){try{db.close()}catch(e){}};
+  attach(d);mode='idb';
   all.sk.forEach(function(k,i){secrets[k]=all.sv[i]});
   var inDB=new Set(all.keys);
   all.keys.forEach(function(k,i){mem.set(k,all.vals[i])});           /* the database is the record */
@@ -69,27 +70,43 @@ var ready=(async function(){
   await flush();
   return true})();
 
+/* the connection can be closed by the browser (app in the background, low memory, storage settings): forget it, open a new one */
+function attach(d){db=d;d.onversionchange=function(){try{d.close()}catch(e){}if(db===d)db=null};d.onclose=function(){if(db===d)db=null}}
+function reopen(){if(reopening)return reopening;
+  var old=db;db=null;if(old)try{old.close()}catch(e){}
+  reopening=(async function(){for(var t=0;t<3;t++){try{attach(await withTimeout(openDB(),4000+t*4000));return true}catch(e){await new Promise(function(r){setTimeout(r,1200)})}}return false})();
+  reopening.then(function(){reopening=null},function(){reopening=null});return reopening}
+
 function putSecret(k,v){return new Promise(function(res){if(!db)return res(false);try{var tx=db.transaction('secret','readwrite');
   if(v==null)tx.objectStore('secret').delete(k);else tx.objectStore('secret').put(v,k);tx.oncomplete=function(){res(true)};tx.onerror=tx.onabort=function(){res(false)}}catch(e){res(false)}})}
 
-function flush(){return new Promise(function(res){
-  if(mode!=='idb'||(!queue.size&&!migrating))return res(true);
+function flush(){
+  if(mode!=='idb'||(!queue.size&&!migrating))return Promise.resolve(true);
+  if(!db)return reopen().then(function(ok){if(ok&&db)return write();failed(null);return false});
+  return write()}
+function write(){return new Promise(function(res){
   var batch=queue,mig=migrating;queue=new Map();var tx;
-  try{tx=db.transaction(['kv','meta'],'readwrite')}catch(e){batch.forEach(function(v,k){if(!queue.has(k))queue.set(k,v)});warn(true,'');retry();return res(false)}
   function fail(e){batch.forEach(function(v,k){if(!queue.has(k))queue.set(k,v)});     /* keep every change for the next try */
-    warn(true,e&&(e.name==='QuotaExceededError'||/quota/i.test(e.message||''))?'quota':'');retry();res(false)}
+    failed(e);res(false)}
+  try{tx=db.transaction(['kv','meta'],'readwrite')}catch(e){db=null;return fail(e)}    /* connection closed: reconnect on the next try */
   try{var st=tx.objectStore('kv');batch.forEach(function(v,k){if(v===DEL)st.delete(k);else st.put(v,k)});
     if(mig)tx.objectStore('meta').put(Date.now(),'migrated')}
   catch(e){try{tx.abort()}catch(x){}tx.onerror=tx.onabort=null;return fail(e)}
-  tx.oncomplete=function(){if(failing)warn(false);
+  tx.oncomplete=function(){fails=0;if(failing)warn(false);
     if(mig){migrating=false;rlSet(FLAG,'1');
       /* progress now lives in the database: free the shared localStorage (keep only the small settings) */
       rlKeys().forEach(function(k){if(isP(k)&&!MIRROR.test(k)&&k!==FLAG)rlDel(k)})}
     res(true)};
   tx.onerror=tx.onabort=function(){fail(tx.error)}})}
-var rt=0;function retry(){clearTimeout(rt);rt=setTimeout(flush,8000)}
+/* a failed save: out of space → say so at once; anything else → reconnect and try again, quietly at first */
+function failed(e){fails++;
+  var quota=e&&(e.name==='QuotaExceededError'||/quota/i.test(e.message||''));
+  if(!quota)db=null;
+  if(quota||fails>=3)warn(true,quota?'quota':'');
+  retry()}
+var rt=0;function retry(){clearTimeout(rt);rt=setTimeout(flush,Math.min(30000,1000*Math.pow(2,Math.min(fails,5))))}
 function schedule(){if(mode!=='idb')return;clearTimeout(timer);timer=setTimeout(flush,250)}
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'||queue.size||failing)flush()});   /* back in the app: catch up at once */
 addEventListener('pagehide',function(){flush()});
 
 /* ---------- other open windows of the app stay in step ---------- */
