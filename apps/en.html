@@ -952,6 +952,10 @@ let sel=new Set(store.get('sel',ALL_EX).filter(x=>EXS[x]));
 let order=store.get('order','order')==='shuffle'?'shuffle':'order';
 let view=store.get('view','single')==='sheet'?'sheet':'single';
 let mistakes=store.get('mistakes',{});if(!mistakes||typeof mistakes!=='object')mistakes={};
+/* what you have met and got right (minutes since 1970): a new session starts with what you have not done yet, then what you did longest ago */
+let seenAt=store.get('seen',{}),rightAt=store.get('right',{});if(!seenAt||typeof seenAt!=='object')seenAt={};if(!rightAt||typeof rightAt!=='object')rightAt={};
+const nowM=()=>Math.floor(Date.now()/6e4);
+function markSeen(ids){const t=nowM();ids.forEach(id=>{seenAt[id]=t});store.set('seen',seenAt);}
 const expanded=new Set();
 let booted=false;
 let queue=[],pos=0,mode='normal',sess,results=[],cur=null;
@@ -1002,6 +1006,7 @@ function start(m){
   else ids=ORDER.filter(id=>sel.has(INDEX[id].ex.id));
   ids=[...new Set(ids)];
   if(order==='shuffle')shuffle(ids);
+  if(mode==='normal'){const k=id=>rightAt[id]?1e9+rightAt[id]:(seenAt[id]||0);ids=ids.map((id,i)=>[k(id),i,id]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);}
   if(view==='sheet'){const groups=[],map=new Map();ids.forEach(id=>{const x=INDEX[id].ex.id;if(!map.has(x)){const g={ex:x,ids:[]};map.set(x,g);groups.push(g);}map.get(x).ids.push(id);});ids=groups;}
   queue=ids;pos=0;newSession();renderStats();renderItem();renderLog();
 }
@@ -1023,6 +1028,7 @@ function recordId(id,ok,ans){
   sess.done++;
   if(ok){sess.correct++;sess.streak++;sess.best=Math.max(sess.best,sess.streak);delete mistakes[id];}
   else{sess.streak=0;mistakes[id]={a:String(ans||'').slice(0,300),t:Date.now()};}
+  if(ok)rightAt[id]=nowM();else delete rightAt[id];store.set('right',rightAt);
   store.set('mistakes',mistakes);results.push({id,ok});renderStats();renderLog();
 }
 function stetId(id){
@@ -1030,7 +1036,7 @@ function stetId(id){
   r.ok=true;sess.correct++;
   let s=0;for(let i=results.length-1;i>=0&&results[i].ok;i--)s++;
   sess.streak=s;sess.best=Math.max(sess.best,s);
-  delete mistakes[id];store.set('mistakes',mistakes);renderStats();renderLog();
+  delete mistakes[id];store.set('mistakes',mistakes);rightAt[id]=nowM();store.set('right',rightAt);renderStats();renderLog();
 }
 
 /* ---- rules ---- */
@@ -1051,6 +1057,7 @@ function renderItem(){
   if(view==='sheet'){renderSheet();return;}
   const e=INDEX[queue[pos]];const it=e.it;
   cur={id:e.id,e,checked:false};
+  markSeen([e.id]);
   renderRules(e.u);
   sheet.innerHTML=`<div class="sheet-head"><span><b>§${e.u.n}</b> ${esc(e.u.title)} · Exercise ${e.ex.id}</span><span>${mode==='mistakes'?'Mistake review · ':mode==='retry'?'Retry · ':''}${pos+1} / ${queue.length}</span></div>
   <div class="bar" aria-hidden="true"><i style="width:${(pos/queue.length*100).toFixed(1)}%"></i></div>
@@ -1243,6 +1250,7 @@ function wsBody(e){
 function renderSheet(){
   const g=queue[pos],{ex,u}=EXS[g.ex];renderRules(u);
   cur={group:g,checked:false};
+  markSeen(g.ids);
   const sheet=$('#sheet');
   sheet.innerHTML=`<div class="sheet-head"><span><b>§${u.n}</b> ${esc(u.title)} · Exercise ${ex.id}</span><span>${mode==='mistakes'?'Mistake review · ':mode==='retry'?'Retry · ':''}Exercise ${pos+1} / ${queue.length}</span></div>
   <div class="bar" aria-hidden="true"><i style="width:${(pos/queue.length*100).toFixed(1)}%"></i></div>

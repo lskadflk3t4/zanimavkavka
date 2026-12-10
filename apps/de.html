@@ -1656,7 +1656,11 @@ Der Film, ___ wir gesehen haben, war langweilig.|den/welchen|masculine, object o
 Die Kollegen, mit ___ Hilfe wir es geschafft haben, bekommen eine Prämie.|deren|Preposition + genitive relative: mit deren Hilfe.`;
 
 /* ============ HELPERS ============ */
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
+/* random pick that avoids what came up recently (words and sentences only, not numbers), so the same word does not come back a few questions later */
+const RECENT=[];const rnd=a=>{const n=a.length;if(!n)return undefined;let x=a[Math.floor(Math.random()*n)];
+  if(n>=6&&x&&typeof x==='object'){const keep=Math.min(60,Math.floor(n*.6)),near=v=>{const i=RECENT.lastIndexOf(v);return i>=0&&i>=RECENT.length-keep};
+    for(let t=0;t<12&&near(x);t++)x=a[Math.floor(Math.random()*n)];RECENT.push(x);if(RECENT.length>60)RECENT.shift()}
+  return x};
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 const first=a=>String(a).split('/')[0];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
