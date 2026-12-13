@@ -23,8 +23,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
 header.top{padding-block:28px 18px;display:grid;gap:6px}
 .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--f-han);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0;text-wrap:balance}
-h1 small{display:block;font-family:var(--f-ui);font-weight:400;font-size:15px;color:var(--muted);margin-top:4px}
+h1{font-family:var(--f-ui);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0;text-wrap:balance}
+h1 small{display:block;font-family:var(--f-han);font-weight:400;font-size:17px;color:var(--muted);margin-top:4px}
 .lede{color:var(--muted);max-width:62ch;margin:4px 0 0}
 .parts{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:16px}
 .parts a{font-family:var(--f-mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 9px;display:grid;line-height:1.25}
@@ -268,7 +268,7 @@ body.no-en .bld-q:not(.noplay)::after{content:"Play it and build what you hear."
 <div class="wrap">
   <header class="top">
     <div class="eyebrow" id="eb">Mandarin listening</div>
-    <h1 id="h1">口音、电话、问路<small>Accents, phone calls and asking the way</small></h1>
+    <h1 id="h1">Accents, phone calls and asking the way<small>口音、电话、问路</small></h1>
     <p class="lede">Tap ▶ beside any line to hear just that line. Turn off Characters for a pure listening pass, and tap a blurred line to peek at it. Answers stay hidden until you turn them on.</p>
   </header>
   <div class="picker"><button class="nbtn" id="prevTop" type="button" aria-label="Previous part">‹</button><select id="psel" aria-label="Choose a part"></select><button class="nbtn" id="nextTop" type="button" aria-label="Next part">›</button><button class="nbtn missbtn" id="missBtn" type="button" title="Redo your mistakes from every part" aria-label="Mistakes"><span aria-hidden="true">✗</span><span class="ml">Mistakes</span><span id="missN"></span></button></div>
@@ -542,7 +542,7 @@ function findSeg(b,h){const B=part.blocks[b];const k=h.replace(/[，。？！、
 function render(){
   const p=part,full=p.kind==='full';
   $('eb').textContent=`Mandarin listening · part ${p.id}`;
-  $('h1').innerHTML=`${esc(p.zh)}<small>${esc(p.title)}${p.sub?': '+esc(p.sub):''}</small>`;
+  $('h1').innerHTML=`${esc(p.title)}${p.sub?': '+esc(p.sub):''}<small>${esc(p.zh)}</small>`;
   const hasAns=p.blocks.some(b=>(b.qs||[]).length);$('t-ans').hidden=!hasAns;
   const sec=[];let j=[['transcript',p.kind==='list'?'List':'Transcript']];
   sec.push(`<h2 id="transcript">${p.kind==='list'?'List':'Transcript'}</h2><p class="sec-note">${esc(p.transcriptNote||'')}</p>${p.blocks.map(renderBlock).join('')}`);
@@ -865,7 +865,7 @@ async function zItem(k){const [type,pid,i]=k.split(':');
   const p=await getPart(pid);const arr=p&&(type==='f'?p.lg:p.gaps);const g=arr&&arr[+i];return g?{k,type,pid,g}:null}
 async function showMiss(){
   au.pause();MV=true;if(part)MVret=part.id;
-  $('eb').textContent='Mandarin listening · mistakes';$('h1').innerHTML='错题<small>Your mistakes from every part</small>';
+  $('eb').textContent='Mandarin listening · mistakes';$('h1').innerHTML='Your mistakes from every part<small>错题</small>';
   $('jump').innerHTML='';$('t-ans').hidden=true;
   const o=zLoad(),keys=Object.keys(o).sort((a,b)=>o[b].t-o[a].t);
   const items=(await Promise.all(keys.map(k=>zItem(k).catch(()=>null)))).filter(Boolean);
@@ -1156,7 +1156,7 @@ const _show=show;window.show=function(id){if(WV||($('main').onclick&&$('main').o
 const mine=f=>{f.__zw=1;return f};
 function head(t,s){$('eb').textContent='Mandarin listening · my words';$('h1').innerHTML=`${t}<small>${s}</small>`;$('jump').innerHTML='';$('t-ans').hidden=true}
 async function showWords(){au.pause();await lex();WV=true;if(part)WVret=part.id;MV=false;
-  head('生词本','Words you marked while listening');
+  head('Words you marked while listening','生词本');
   const W=wLoad(),all=Object.keys(W);if(WSEL&&!all.some(k=>wPid(W[k])===WSEL))wSel(null);
   const ord=p=>{const i=Object.keys(PT).indexOf(p);return i<0?1e6:i};
   const keys=selKeys(W).sort((a,b)=>WSEL?W[b].t-W[a].t:(ord(wPid(W[a]))-ord(wPid(W[b])))||(W[b].t-W[a].t)),due=keys.filter(k=>(W[k].d||0)<=today()).length;
