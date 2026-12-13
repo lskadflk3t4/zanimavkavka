@@ -1,18 +1,19 @@
-/* Audio and video that live on the second site (github.com/lskadflk3t4/zanimavkavka-audio), so this site stays well
-   under the 1 GB GitHub Pages limit. The drills keep asking for "audio-de/01.webm" and so on; this turns those requests
-   into the audio site's address. It runs in the shell and, injected first, in every drill (as DP_MEDIA).
-   The service worker (sw.js) does the same mapping and keeps saved files under their old address,
+/* All audio and video live on the media site (github.com/lskadflk3t4/zanimavkavka-audio); this site holds only code and data.
+   One rule: any file in an audio-…/ or video-…/ folder ("audio-de/01.webm", "video-ru/x.mp4") comes from the media site.
+   The drills keep asking for the short path; this turns it into the media site's address. It runs in the shell and,
+   injected first, in every drill (as DP_MEDIA). sw.js uses the same rule and saves files under the short path,
    so nothing already downloaded is fetched again.
-   To move another folder later: copy it into the audio repo, then add its name to MOVED here AND in sw.js. */
+   When the media site is full, put new folders on a second one and list them in ELSEWHERE here AND in sw.js. */
 (function(W){if(W.__dpMedia)return;
 var BASE='https://lskadflk3t4.github.io/zanimavkavka-audio/';
-var MOVED=/^(audio-[1-8]|audio-de|video-de)\/[^\/?#]+\.(webm|mp3|mp4|m4a|ogg|opus)$/i;
+var ELSEWHERE={};   /* e.g. {'audio-9':'https://lskadflk3t4.github.io/zanimavkavka-audio-2/'} */
+var MEDIA=/^((?:audio|video)-[a-z0-9]+)\/[^\/?#]+\.(webm|mp3|mp4|m4a|ogg|opus)$/i;
 var D=W.document;
 function fix(u){if(typeof u!=='string'&&!(W.URL&&u instanceof W.URL))return u;
   try{var app=new W.URL('./',D.baseURI),x=new W.URL(String(u),D.baseURI);
     if(x.origin!==app.origin||x.pathname.indexOf(app.pathname)!==0)return u;
-    var rel=x.pathname.slice(app.pathname.length);
-    return MOVED.test(rel)?BASE+rel+x.search+x.hash:u}catch(e){return u}}
+    var rel=x.pathname.slice(app.pathname.length),m=MEDIA.exec(rel);
+    return m?(ELSEWHERE[m[1].toLowerCase()]||BASE)+rel+x.search+x.hash:u}catch(e){return u}}
 W.__dpMedia=fix;
 /* fetch('audio-1/001.webm') — used for clips, waveforms and exports */
 var F=W.fetch;

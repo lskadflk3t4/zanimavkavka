@@ -8,32 +8,34 @@ An installable web app (PWA) with Russian, German, Chinese (HSK), French and Eng
 2. Click **Add file → Upload files** and upload the contents of this folder in three goes, because GitHub's web uploader takes at most 100 files at a time:
    - all the loose files at the top (`index.html`, `listen-index.json`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `alien-data.json`, `alien-lex.json`, `zh-gram.json`, `de-gram.json`, `ru-gram.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder and the `shell` folder (the program's own code and styles);
    - the `apps` folder (one page per drill) and the `fonts` folder;
-   - the `audio-1` … `audio-8` folders: only their `dips.json` files (the recordings themselves are on the audio site, see below);
-   - the `audio-ru` folder (Русский → Аудирование, the Russian listening course);
-   - the `video-ru` folder (the short Russian videos in Аудирование, lessons 21–30).
+   - the `audio-1` … `audio-8` folders: only their `dips.json` files (all recordings and videos are on the audio site, see below).
    Commit after each upload. (With git you can push everything in one go.)
 3. Go to **Settings → Pages**, set *Source* to **Deploy from a branch**, and choose `main` and `/ (root)`. Save.
 4. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
 
 ### The audio site (zanimavkavka-audio)
 
-The Chinese audio (`audio-1` … `audio-8`), the German audio (`audio-de`) and the German videos (`video-de`), about 625 MB,
-live in a second public repository, **zanimavkavka-audio**, published with GitHub Pages at
-`https://lskadflk3t4.github.io/zanimavkavka-audio/`. GitHub Pages allows 1 GB per site, so splitting keeps both sites well under it.
-Because both are on the same web address (`lskadflk3t4.github.io`), the program can still save these files for offline use and cut clips from them.
+**All** audio and video — Chinese (`audio-1` … `audio-8`), German (`audio-de`, `video-de`) and Russian (`audio-ru`, `video-ru`),
+about 890 MB — live in a second public repository, **zanimavkavka-audio**, published with GitHub Pages at
+`https://lskadflk3t4.github.io/zanimavkavka-audio/`. This repository holds only code and data, so it stays small.
+Because both sites are on the same web address (`lskadflk3t4.github.io`), the program can still save the files for offline use and cut clips from them.
 
-The drills keep asking for `audio-de/01.webm` and so on; `shell/src/media.js` (in the shell and every drill) and `sw.js`
-send those requests to the audio site. Saved copies keep their old address, so nothing already downloaded on a device is fetched again.
-The Russian audio and videos (`audio-ru`, `video-ru`) are still here.
+The rule is simple: any file in an `audio-…/` or `video-…/` folder comes from the audio site. The drills keep asking for
+`audio-de/01.webm` and so on; `shell/src/media.js` (in the shell and every drill) and `sw.js` send those requests there.
+Saved copies keep the short address, so nothing already downloaded on a device is fetched again.
 
-To move another folder: copy it into zanimavkavka-audio, add its name to `MOVED` in **both** `shell/src/media.js` and `sw.js`,
-run `python3 tools/build_shell.py`, raise `VERSION` in `sw.js`, then delete the folder here. If you host your own copy under
-another account, change `BASE` / `MEDIA_BASE` in those two files.
+**Adding new audio or video:** put the folder in zanimavkavka-audio and push it there, then add the files to `AUDIO_FILES`
+in `sw.js` here (so they are saved for offline use) and raise `VERSION`. No other change is needed.
+
+**When the audio site is full** (it is at about 890 MB of the 1 GB limit): create `zanimavkavka-audio-2` the same way, put
+new folders there, and list each one in `ELSEWHERE` in **both** `shell/src/media.js` and `sw.js`
+(e.g. `{'audio-9':'https://lskadflk3t4.github.io/zanimavkavka-audio-2/'}`), then run `python3 tools/build_shell.py`
+and raise `VERSION`. If you host your own copy under another account, change `BASE` / `MEDIA_BASE` in those two files.
 
 ## Install on your phone
 
 1. Open that address in Chrome on Android while you're online.
-2. Leave it open for a moment. The audio (about 580 MB) downloads in the background.
+2. Leave it open on Wi-Fi for a while. All audio and video (about 890 MB) downloads in the background.
 3. Use the menu **⋮ → Add to Home screen / Install app**.
 
 From then on it opens from the home screen and works with no connection.
