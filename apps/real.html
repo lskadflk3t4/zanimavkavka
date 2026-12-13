@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Real speech</title>
+<style>
+:root{
+  --bg:#F2F4F0;--surface:#FFFFFF;--ink:#1C2421;--muted:#5D6B65;--line:#D5DDD8;
+  --jade:#2F7A5F;--jade-soft:#E2EFE9;--seal:#B4442F;--seal-soft:#F8E6E1;--gold:#8C6512;--gold-soft:#F6ECD6;--ok:#2F7A4A;--ok-soft:#E1EFE6;--blue:#2B6F8F;--blue-soft:#E2EEF4;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141816;--surface:#1C211F;--ink:#E6ECE8;--muted:#9AA8A1;--line:#323A36;
+  --jade:#6CC6A2;--jade-soft:#1D3129;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#7FCF9C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--surface:#1C211F;--ink:#E6ECE8;--muted:#9AA8A1;--line:#323A36;
+  --jade:#6CC6A2;--jade-soft:#1D3129;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#7FCF9C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 110px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+h1 small{font-size:.6em;color:var(--muted);font-weight:500}
+h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:700}
+.lede{color:var(--muted);margin:0 0 6px;max-width:64ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:78px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.chip small{color:var(--muted);font-weight:500;margin-left:4px}
+.sel{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;min-height:40px;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn.sm{padding:5px 11px;min-height:34px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.prog .pbar{flex:1;min-width:60px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.sub{font-size:12.5px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.tx{font-family:var(--f-read);font-size:20px;line-height:2}
+:lang(zh) .tx,.tx.zh{font-family:var(--f-zh);font-size:22px;letter-spacing:.02em}
+.trn{font-family:var(--f-read);font-size:14.5px;color:var(--muted);line-height:1.5}
+.pyl{font-size:13.5px;color:var(--muted);line-height:1.5}
+.hint{font-size:13px;color:var(--gold);font-weight:600}
+.hint .k{font-weight:500;color:var(--muted)}
+.gap{display:inline-block;min-width:2.6em;border-bottom:2px solid var(--jade);background:var(--jade-soft);border-radius:4px 4px 0 0;text-align:center;line-height:1.3;padding:0 4px;color:var(--jade);font-weight:600}
+.gap.ok{border-bottom-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.gap.bad{border-bottom-color:var(--seal);background:var(--seal-soft);color:var(--seal)}
+.gi{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;position:relative}
+.gi input{font:inherit;border:0;border-bottom:2px solid var(--jade);background:var(--jade-soft);border-radius:4px 4px 0 0;padding:0 3px;margin:0 1px;text-align:center;line-height:1.25;color:var(--ink);min-width:2.2em}
+.gi input.ok{border-bottom-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+.gi input.bad{border-bottom-color:var(--seal);background:var(--seal-soft);color:var(--seal);text-decoration:line-through}
+.gi .fix{position:absolute;top:100%;left:50%;transform:translate(-50%,-3px);font:700 12.5px/1 var(--f-ui);color:var(--ok);white-space:nowrap;pointer-events:none}
+.mark{background:var(--gold-soft);border-radius:3px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--gold)}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.opt button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600;min-height:48px;text-align:left;display:flex;gap:8px;align-items:center}
+.opt button .n{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-weight:600}
+.opt button:hover{border-color:var(--jade)}
+.opt button.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.opt button.bad{border-color:var(--seal);background:var(--seal-soft);color:var(--seal);text-decoration:line-through}
+.opt button:disabled{cursor:default}
+.opt.zh button{font-family:var(--f-zh);font-size:19px}
+.slots{font-family:var(--f-zh);font-size:22px;line-height:2.4;display:flex;flex-wrap:wrap;align-items:center}
+.slots .w{padding:0 1px}
+.slots .s{border:1px dashed var(--line);background:transparent;border-radius:6px;min-width:20px;height:34px;margin:0 2px;cursor:pointer;color:var(--muted);font-size:13px;padding:0 3px}
+.slots .s:hover{border-color:var(--jade);background:var(--jade-soft)}
+.slots .s.ok{border:1px solid var(--ok);background:var(--ok-soft);color:var(--ok);font-family:var(--f-zh);font-size:20px}
+.slots .s.bad{border:1px solid var(--seal);background:var(--seal-soft);color:var(--seal)}
+.fb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55}
+.fb.good{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.fb.info{background:var(--gold-soft);border:1px solid var(--gold)}
+.fb p{margin:4px 0}
+.fb .v{font-weight:700;margin-right:6px}
+.play{border:0;background:var(--jade-soft);color:var(--jade);border-radius:8px;padding:3px 10px;font-weight:700;cursor:pointer;font-size:13px;min-height:30px}
+.lamp{border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold);border-radius:8px;padding:3px 10px;font-weight:700;cursor:pointer;font-size:13px;min-height:30px}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;width:100%}
+.tile:hover{border-color:var(--jade)}
+.tile b{font-weight:600}
+.tile .c{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.kbh{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
+.vw{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.vw:last-child{border-bottom:0}
+.vw .w{font-family:var(--f-read);font-size:18px;font-weight:600}
+.vw.zh .w{font-family:var(--f-zh);font-size:20px}
+.vw .g{color:var(--muted);font-size:13.5px;min-width:0}
+.vw .g i{font-style:normal;color:var(--jade);margin-right:6px}
+.vw .acts{display:flex;gap:4px}
+.vw .acts button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 8px;cursor:pointer;font-size:12.5px;min-height:30px}
+.vw .acts button.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.vw .ex{grid-column:1/-1;font-size:14px;color:var(--muted);font-family:var(--f-read)}
+.vw.zh .ex{font-family:var(--f-zh)}
+.cov{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.cov .big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:6px;background:var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--jade)}
+.meter u{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--jade) 35%,transparent)}
+@media (max-width:520px){.tx{font-size:18.5px}:lang(zh) .tx,.tx.zh{font-size:20px}.opt{grid-template-columns:1fr 1fr}}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow" id="eyebrow"></div><h1 id="h1"></h1><p class="lede" id="lede"></p></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span id="lDue"></span></div><div class="stat"><b id="sKnown">–</b><span id="lKnown"></span></div><div class="stat"><b id="sMiss">0</b><span id="lMiss"></span></div></div>
+</header>
+<nav class="seg" role="tablist" id="tabs"></nav>
+<main id="app"><p class="sub">Loading…</p></main>
+<p class="kbh" id="kbh"></p>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+/* ===== 真实语料 · Echte Sprache · Живая речь — grammar and vocabulary drills built from every recording in the bundle =====
+   One page, three instances (zhreal · dereal · rureal). The items come from real-<lang>.json and real-<lang>-vocab.json,
+   built offline by tools/real/build_<lang>.py from the listening transcripts (lines, timings, translations).
+   Item kinds: choice (o: options, o[0] is right), typing (one gap a–b, or several in g), position (了: w words, k the slot). */
+const INST={zhreal:'zh',dereal:'de',rureal:'ru'};
+const BASE=/\/apps\/[^/]*$/.test(location.pathname)?'../':'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const DAY=864e5,today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
+function get(u){const f=x=>fetch(x).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});return f(BASE+u).catch(()=>f(u))}
+
+/* ---------- texts ---------- */
+const UI={
+zh:{lang:'zh-CN',title:'中文 · 语料 Real speech',eyebrow:'中文 · grammar from your listenings',h1:'真实语料 <small>Real speech</small>',
+ lede:'Grammar and words from every recording you have: 听力 1 and 2, the podcasts and the audiobooks. Each task is a real line with its audio.',
+ st:['Done','Right','Mistakes'],start:'Start 10',again:'10 more',miss:'Practise mistakes',none:'Nothing here with this filter.',all:'All recordings',filter:'Recordings',
+ check:'Check',next:'Next ›',show:'Show',play:'▶ listen',explain:'💡 Explain',tr:'Translation',py:'Pinyin',before:'before answering',after:'after answering',au:'Audio',auB:'play first',auA:'after answering',auO:'only on ▶',
+ right:'Right!',wrong:'Not quite.',answer:'Answer:',done:(a,b)=>'Round done: '+a+' of '+b+' right first time.',items:n=>n+' tasks',left:(n,m)=>n+' new · '+m+' to redo',
+ typeHint:'Type characters, or pinyin without tones.',home:'Back',ans:'Answer by',ansMC:'choosing',ansTy:'typing',back:'‹ Topics',topics:'Grammar topics',
+ keys:'Keys: 1–4 choose · Enter check / next · P listen',maybe:'Other answers may fit too; this is what the speaker said.',orig:'In the recording:',
+ vocab:{lede:'The words of your recordings, most widespread first. Words in your word cards (or ticked ✓ here) count as known.',scope:'Scope',cov:'of the words in this scope you know',next:n=>'Learn the next '+n+' →',known:'✓ know it',add:'＋ card',added:'✓ card',ex:'▶',key:'Before you listen',keyLede:'Pick a recording: its 15 key words — frequent there, rare elsewhere.',addAll:'＋ all to word cards',open:'Open the recording',list:'Word list',unk:'Unknown only',allw:'All words',more:'Show more',rec:'Recording',inN:n=>'in '+n+' recording'+(n===1?'':'s'),times:n=>n+'×'}},
+de:{lang:'de',title:'Deutsch · Echt · Real speech',eyebrow:'Deutsch · Grammatik aus „Hören“',h1:'Echte Sprache',
+ lede:'Grammatik und Wortschatz aus allen Hörtexten: Goethe B2, TestDaF, 13 Fragen und die Podcasts. Jede Aufgabe ist ein echter Satz mit Ton.',
+ st:['Erledigt','Richtig','Fehler'],start:'10 Aufgaben',again:'10 weitere',miss:'Fehler üben',none:'Mit diesem Filter gibt es hier nichts.',all:'Alle Aufnahmen',filter:'Aufnahmen',
+ check:'Prüfen',next:'Weiter ›',show:'Lösung',play:'▶ anhören',explain:'💡 Erklärung',tr:'',py:'',before:'',after:'',au:'Ton',auB:'zuerst abspielen',auA:'nach der Antwort',auO:'nur mit ▶',
+ right:'Richtig!',wrong:'Nicht ganz.',answer:'Lösung:',done:(a,b)=>'Runde fertig: '+a+' von '+b+' beim ersten Versuch richtig.',items:n=>n+' Aufgaben',left:(n,m)=>n+' neu · '+m+' zu wiederholen',
+ typeHint:'',home:'Zurück',ans:'Antworten',ansMC:'auswählen',ansTy:'tippen',back:'‹ Themen',topics:'Grammatikthemen',
+ keys:'Tasten: 1–4 auswählen · Enter prüfen / weiter · P anhören',maybe:'Manchmal passt auch etwas anderes — geübt wird, was tatsächlich gesagt wurde.',orig:'Im Original:',
+ vocab:{lede:'Die Wörter Ihrer Hörtexte, die verbreitetsten zuerst. Wörter in Ihren Karten (oder hier mit ✓ markiert) gelten als bekannt.',scope:'Bereich',cov:'der Wörter in diesem Bereich kennen Sie',next:n=>'Die nächsten '+n+' lernen →',known:'✓ kenne ich',add:'＋ Karte',added:'✓ Karte',ex:'▶',key:'Vor dem Hören',keyLede:'Wählen Sie eine Aufnahme: ihre 15 Schlüsselwörter — dort häufig, sonst selten.',addAll:'＋ alle zu den Karten',open:'Aufnahme öffnen',list:'Wortliste',unk:'Nur unbekannte',allw:'Alle Wörter',more:'Mehr zeigen',rec:'Aufnahme',inN:n=>'in '+n+' Aufnahme'+(n===1?'':'n'),times:n=>n+'×'}},
+ru:{lang:'ru',title:'Русский · Живая речь · Real speech',eyebrow:'Русский · grammar from Аудирование',h1:'Живая речь',
+ lede:'Grammar and words from all the Аудирование recordings. Each task is a real sentence with its audio and its French translation.',
+ st:['Done','Right','Mistakes'],start:'Start 10',again:'10 more',miss:'Practise mistakes',none:'Nothing here with this filter.',all:'All recordings',filter:'Recordings',
+ check:'Check',next:'Next ›',show:'Show',play:'▶ listen',explain:'💡 Explain',tr:'Traduction',py:'',before:'before answering',after:'after answering',au:'Audio',auB:'play first',auA:'after answering',auO:'only on ▶',
+ right:'Верно!',wrong:'Не совсем.',answer:'Answer:',done:(a,b)=>'Round done: '+a+' of '+b+' right first time.',items:n=>n+' tasks',left:(n,m)=>n+' new · '+m+' to redo',
+ typeHint:'ё may be typed as е.',home:'Back',ans:'Answer by',ansMC:'choosing',ansTy:'typing',back:'‹ Topics',topics:'Grammar topics',
+ keys:'Keys: 1–4 choose · Enter check / next · P listen',maybe:'Sometimes both are possible; the answer is what the speaker said.',orig:'In the recording:',
+ vocab:{lede:'The words of the Аудирование recordings, most widespread first. Words in your word cards (or ticked ✓ here) count as known.',scope:'Scope',cov:'of the words in this scope you know',next:n=>'Learn the next '+n+' →',known:'✓ know it',add:'＋ card',added:'✓ card',ex:'▶',key:'Before you listen',keyLede:'Pick a recording: its 15 key words — frequent there, rare elsewhere.',addAll:'＋ all to word cards',open:'Open the recording',list:'Word list',unk:'Unknown only',allw:'All words',more:'Show more',rec:'Recording',inN:n=>'in '+n+' recording'+(n===1?'':'s'),times:n=>n+'×'}}
+};
+
+/* tabs: k = tab, sec = data section(s) (modes), g = grammar tab, v = vocabulary */
+const TABS={
+zh:[{k:'comp',t:'补语 Complements',sec:[['comp','']],lede:'Verb + complement from real speech: which complement did the speaker use? Results (完, 到, 懂 …) say what the action achieved; directions (出来, 起来, 下来 …) where it goes — often figuratively.'},
+    {k:'mw',t:'量词 Measure words',sec:[['mw','']],lede:'Number or 这 / 那 + measure word + noun. Which measure word goes with the noun here?'},
+    {k:'le',t:'了 Where?',sec:[['le','']],lede:'了 has been taken out of the line. Tap the place where it goes: right after the verb (completed action) or at the end (new situation).'},
+    {k:'gram',t:'语法 Grammar',g:1,lede:'Grammar patterns in real lines: the pattern words are hidden. Type them (characters or toneless pinyin).'},
+    {k:'vocab',t:'词汇 Words',v:1}],
+de:[{k:'part',t:'Modalpartikeln',sec:[['part','']],lede:'ja, doch, mal, halt, eben, denn, eigentlich, wohl: welche Partikel hat die Sprecherin oder der Sprecher hier benutzt?'},
+    {k:'nvv',t:'Nomen-Verb',sec:[['nvv','']],lede:'Feste Verbindungen aus Nomen und Verb (eine Rolle spielen, zur Verfügung stellen …): welches Verb gehört dazu?'},
+    {k:'sep',t:'Trennbare Verben',sec:[['sep','']],lede:'Der Verbzusatz am Satzende fehlt: an, auf, aus, zu …?'},
+    {k:'gram',t:'Grammatik',g:1,lede:'Grammatik in echten Sätzen: Die Form ist ausgeblendet, der Hinweis nennt Grundform und Thema. Tippen Sie die Form ein.'},
+    {k:'vocab',t:'Wortschatz',v:1}],
+ru:[{k:'aspect',t:'Вид · Aspect',sec:[['aspect','']],lede:'Perfective or imperfective? Pick the form the speaker used — past tense, infinitive and imperative.'},
+    {k:'motion',t:'Движение · Motion',sec:[['motion','Приставки · prefixes'],['motionpair','идти / ходить']],lede:'Verbs of motion: choose the prefix (при-, у-, вы-, за- …), or one-way vs. round-trip (идти / ходить, ехать / ездить …).'},
+    {k:'num',t:'Числа · Numbers',sec:[['numhear','Hear it'],['numnoun','Noun after a number'],['numyear','Years in words']],lede:'Numbers from the lectures: write what you hear, put the noun after a number in the right form, and say years in words.'},
+    {k:'prt',t:'Причастия · Participles',sec:[['prtkot','причастие → который'],['kotprt','который → причастие']],lede:'Turn a participle into a который-clause, or a который-clause into a participle — with real sentences.'},
+    {k:'gram',t:'Грамматика',g:1,lede:'Grammar in real sentences: the form is hidden, the hint gives the dictionary form and the topic. Type the form.'},
+    {k:'vocab',t:'Лексика · Words',v:1}]
+};
+/* explanations */
+const X={
+zh:{'le-end':'Sentence-final 了: the situation is new or has changed — “now”, “already”, “not any more”.',
+    'le-verb':'了 right after the verb: the action is completed (at the time talked about). Usually something follows: an object with a number or description, or another clause.',
+    ge:'In speech 个 often stands in for a specific measure word, but this speaker chose the specific one.'},
+de:{'mp-ja':'„ja“: Das ist bekannt oder offensichtlich — beide wissen es schon („Das haben wir ja gesehen“). Auch Staunen: „Das ist ja toll!“',
+    'mp-doch':'„doch“: erinnert an etwas, das der andere eigentlich wissen müsste, oder widerspricht leicht; bei Aufforderungen dringlicher („Komm doch mit!“).',
+    'mp-mal':'„mal“ (aus „einmal“): macht Aufforderungen und Vorschläge beiläufig und freundlich („Schau mal“, „Lass uns mal sehen“).',
+    'mp-halt':'„halt“: So ist es nun mal, daran lässt sich nichts ändern — umgangssprachlich, eher im Süden („Das ist halt so“).',
+    'mp-eben':'„eben“: wie „halt“ — unabänderlich; oder Bestätigung („Das ist eben das Problem“).',
+    'mp-denn':'„denn“ in Fragen: macht die Frage freundlicher, interessierter oder zeigt Erstaunen („Was machst du denn hier?“).',
+    'mp-eigentlich':'„eigentlich“: im Grunde, genau genommen — schwächt ab oder führt zum eigentlichen Punkt; in Fragen ein beiläufiger Themenwechsel („Wie spät ist es eigentlich?“).',
+    'mp-wohl':'„wohl“: Vermutung — wahrscheinlich („Er ist wohl krank“).',
+    nvv:'Nomen-Verb-Verbindung (Funktionsverbgefüge): Das Nomen trägt die Bedeutung, das Verb ist fest — es lässt sich nicht frei austauschen.',
+    tv:'Trennbares Verb: Im Hauptsatz steht der Verbzusatz am Satzende; im Nebensatz und im Infinitiv hängt er vorne am Verb.'},
+ru:{'asp-perf-past':'Perfective past: one completed action with a result, a step in a chain of events (then … then …), or something sudden.',
+    'asp-impf-past':'Imperfective past: a process or background (was doing), a repeated or habitual action, or just the fact that it happened (Вы читали эту книгу?).',
+    'asp-perf-inf':'Perfective infinitive: one concrete action with a result (хочу купить, надо решить, смог сделать).',
+    'asp-impf-inf':'Imperfective infinitive: a process, a repeated action or the activity as such. Required after начать, стать, продолжать, перестать, кончить, привыкнуть; usual after нельзя / не надо / не стоит.',
+    'asp-perf-imp':'Perfective imperative: a concrete one-off request (Скажите, пожалуйста …).',
+    'asp-impf-imp':'Imperfective imperative: invitations and offers (Садитесь! Проходите!), repeated actions, “go ahead, start”, and negative commands (Не говори …).',
+    'why-phase':'Here: after a phase verb (начать, стать, продолжать, перестать …) only the imperfective is possible.',
+    'why-neg':'Here: after не / нельзя the imperfective is usual.',
+    'why-rep':'Here: a word of repetition (каждый, часто, обычно, всегда …) points to the imperfective.',
+    'why-once':'Here: вдруг / сразу / наконец / уже point to one completed event.',
+    'mv-uni':'Unidirectional (идти, ехать, бежать, лететь, плыть): one trip in one direction — in progress at that moment, or a single trip about to happen.',
+    'mv-multi':'Multidirectional (ходить, ездить, бегать, летать, плавать): round trips (there and back), repeated or habitual trips, movement in no single direction, or the ability (умеет плавать).',
+    mp:{'в':'в- / во-: into (войти в комнату, въехать в город)','вы':'вы-: out of (выйти из дома)','за':'за-: drop in on the way (зайти к другу), or behind (зайти за угол)','при':'при-: arrive, come (прийти, приехать)','у':'у-: leave, go away (уйти, уехать)','по':'по-: set off, start moving (пойти, поехать)','под':'под- / подо-: approach, come up to (подойти к окну)','от':'от- / ото-: move a little away from (отойти от двери)','пере':'пере-: across, over; move house (перейти улицу, переехать)','про':'про-: past or through; cover a distance (пройти мимо, проехать остановку)','до':'до-: as far as, reach (дойти до угла)','об':'об- / обо-: around, bypass; go round all (обойти лужу, объехать город)','с':'с- / со-: down from (сойти с поезда); with ходить / ездить: a round trip (сходить в магазин)','раз':'раз- / разо- + ся: disperse in different directions (разойтись, разъехаться)','вз':'вз- / взо-: up (взойти, взлететь)'},
+    mpNote:'Prefixed verbs from идти / ехать / лететь … are perfective; from ходить / -езжать / летать … imperfective.',
+    'num-hear':'Write the number you hear in digits.',
+    'nn-one':'After 1 (21, 31 … but not 11) the noun stays singular, in the nominative (or the case of the phrase): 21 год, 1 человек.',
+    'nn-few':'After 2, 3, 4 (22, 33, 104 … but not 12–14) the noun takes the genitive singular: 2 года, 3 минуты, 94 процента.',
+    'nn-many':'After 5–20, 11–14 and round numbers (100, 1000) the noun takes the genitive plural: 5 дней, 15 большевиков, 1000 человек.',
+    'nn-obl':'When the number itself is in another case (dative, instrumental, prepositional), the noun takes that case in the plural: к 5 часам, с 20 участниками, в 3 странах.',
+    'num-year-gent':'Years: only the last word of the ordinal changes. Genitive (… года): с / до / после / в марте 1991 года → тысяча девятьсот девяносто первого.',
+    'num-year-loct':'Prepositional: в 1996 году → в тысяча девятьсот девяносто шестом году.',
+    'num-year-datv':'Dative: к / по 2000 году → к двухтысячному году.',
+    'num-year-ablt':'Instrumental: 1990 годом → тысяча девятьсот девяностым.',
+    'num-year-accs':'Accusative (= nominative for год): в 1996 год → тысяча девятьсот девяносто шестой.',
+    'pk-pres':'Present active participle (-ущ- / -ющ-, -ащ- / -ящ-) = который + present tense: компании, производящие оружие → которые производят. который takes the gender and number of the noun, in the nominative (it is the subject).',
+    'pk-past':'Past active participle (-вш- / -ш-) = который + past tense: правивший → который правил. The past form agrees with который in gender and number.',
+    'kp-pres':'который + present tense → present active participle, from the 3rd person plural: производят → производ-ящ-ий. It agrees with the noun in case, number and gender — here with «{h}».',
+    'kp-past':'который + past tense → past active participle: заявил → заяви-вш-ий. It agrees with the noun in case, number and gender — here with «{h}».',
+    'svoj-yes':'свой refers back to the subject of its own clause: Он любит свою работу (his own). его / её / их would mean someone else’s.',
+    'svoj-no':'Here the owner is not the subject of the clause, so it is его / её / их (these never change). свой only refers back to the subject.',
+    kot:'который agrees with its noun in gender and number; its case comes from its role in its own clause: {g}.'}
+};
+/* grammar cards for the 💡 button, per section */
+const CARD={de:{part:'modalpartikeln',nvv:'funktionsverbgefuege',sep:'trennbar'},
+  ru:{aspect:'vid-obzor',motion:'dvizhenie-pristavki',motionpair:'dvizhenie-obzor',numhear:'chislitelnye',numnoun:'chislitelnye-soglasovanie',numyear:'poryadkovye',prtkot:'prichastnyj-oborot',kotprt:'prichastnyj-oborot'}};
+const RUCARD={past:'vid-proshedshee',inf:'vid-infinitiv',imp:'vid-imperativ'};
+
+let L='zh',U=UI.zh,D=null,V=null,S=null,LSK='',FID='',KEYH=null;
+
+/* ---------- storage ---------- */
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+function ik(it){return it.r+':'+it.s+':'+(it.a!=null?it.a:it.k)}
+function res(sec){return S.res[sec]||(S.res[sec]={})}
+function stats(){let n=0,ok=0,miss=0;for(const k in S.res){const R=S.res[k];for(const i in R){n++;if(R[i]===2)ok++;if(R[i]===0)miss++}}
+  $('sDue').textContent=n;$('sKnown').textContent=n?Math.round(ok*100/n)+'%':'–';$('sMiss').textContent=miss}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function shell(){try{for(var w=window;;w=w.parent){if(w.__dpShell)return w;if(w===w.parent)break}}catch(e){}return null}
+function store(){try{return window.top.__dpStore||null}catch(e){return null}}
+function openCard(id){if(!id)return;const sh=shell();try{if(sh&&sh.__dpGram){sh.__dpGram.go(id);return}}catch(e){}}
+
+/* ---------- audio ---------- */
+const AU=$('au');let stopAt=null;
+AU.addEventListener('timeupdate',()=>{if(stopAt!=null&&AU.currentTime>=stopAt){AU.pause();stopAt=null}});
+function tick(){if(stopAt!=null&&!AU.paused){if(AU.currentTime>=stopAt){AU.pause();stopAt=null;return}requestAnimationFrame(tick)}}
+function recOf(it){return D.recs[it.r]||V&&V.recs[it.r]}
+function play(it){const r=recOf(it);if(!r)return;const url=r[2];
+  const go=()=>{try{AU.currentTime=Math.max(0,it.s-0.08)}catch(x){}stopAt=it.e+0.2;AU.play().then(()=>requestAnimationFrame(tick),()=>{})};
+  if(AU._u!==url){AU.src=BASE+url;AU._u=url;AU.addEventListener('loadedmetadata',go,{once:true});AU.load()}else if(AU.readyState>=1)go();else AU.addEventListener('loadedmetadata',go,{once:true})}
+function stop(){stopAt=null;try{AU.pause()}catch(e){}}
+
+/* ---------- answers ---------- */
+function norm(s){s=String(s==null?'':s).toLowerCase().trim();if(L==='ru')s=s.replace(/ё/g,'е');if(L==='de')s=s.replace(/ß/g,'ss');return s.replace(/[\s ]+/g,' ').replace(/[.,!?;:«»"„“”()]/g,'')}
+function pyNorm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ü/g,'u').replace(/[^a-z]/g,'')}
+function okTyped(g,val,it){const v=norm(val);if(!v)return false;
+  if(it&&it._sec==='numhear')return v.replace(/\D/g,'')===String(g[2]).replace(/\D/g,'');
+  if(norm(g[2])===v)return true;
+  if(L==='zh'&&g[3]&&pyNorm(val)&&pyNorm(val)===pyNorm(g[3]))return true;
+  return (it&&it.acc||[]).some(a=>norm(a)===v)}
+function gapsOf(it){return it.g||[[it.a,it.b,it.ans,'']]}
+
+/* ---------- rendering one task ---------- */
+function grpKey(r){return !r?'':L==='zh'?String(r[4]||''):L==='de'?String(r[4]||'').split(' · ')[0]:r[3]}
+function srcLine(it){const r=recOf(it);if(!r)return '';return L==='ru'?r[3]:(r[4]?r[4]+' · ':'')+r[3]}
+function sentence(it,mode,state){/* mode: 'mc' (a blank box), 'type' (inputs), 'show' */
+  const t=it.t,gs=gapsOf(it).slice().sort((x,y)=>x[0]-y[0]);let h='',p=0;
+  gs.forEach((g,j)=>{h+=esc(t.slice(p,g[0]));
+    if(mode==='type')h+='<span class="gi"><input data-j="'+j+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="'+U.lang+'" style="width:'+(Math.max(L==='zh'?String(g[2]).length*1.6:String(g[2]).length,2)+1.2)+'ch" aria-label="gap '+(j+1)+'"></span>';
+    else if(mode==='mc')h+='<span class="gap'+(state?' '+state:'')+'" id="gp">'+(state?esc(it.ans):'＿＿')+'</span>';
+    else h+='<span class="gap ok">'+esc(g[2])+'</span>';
+    p=g[1]});
+  return h+esc(t.slice(p))}
+
+let R=null; /* round: {sec, items, i, first:[], done} */
+function startRound(sec,items,label,x){R=Object.assign({sec,items,i:0,ok:0,label:label||''},x||{});task()}
+function task(){const v=$('app');stop();KEYH=null;
+  if(R.i>=R.items.length){v.innerHTML='<div class="card"><div class="fb good">'+esc(U.done(R.ok,R.items.length))+'</div><div class="row"><button class="btn pri" id="nx">'+esc(U.again)+'</button><button class="btn" id="bk">‹ '+esc(U.home)+'</button></div></div>';
+    $('nx').onclick=()=>{if(R.again)R.again()};$('bk').onclick=()=>{if(R.home)R.home()};KEYH=e=>{if(e.key==='Enter'){e.preventDefault();$('nx').click()}};stats();return}
+  const it=R.items[R.i],sec=R.sec;it._sec=sec;
+  const kind=it.o?'mc':it.w?'pos':'type';const o=S.o;
+  const zh=L==='zh';
+  let head='<div class="prog"><span>'+(R.i+1)+' / '+R.items.length+(R.label?' · '+esc(R.label):'')+'</span><span class="pbar"><i style="width:'+((R.i)*100/R.items.length)+'%"></i></span><button class="play" id="pl" title="P">'+esc(U.play)+'</button></div><div class="src">'+esc(srcLine(it))+'</div>';
+  let body='';
+  if(kind==='pos'){body='<div class="slots" id="slots">'+it.w.map((w,i)=>'<button class="s" data-k="'+i+'" type="button" aria-label="slot '+(i+1)+'">·</button><span class="w">'+esc(w)+'</span>').join('')+'<button class="s" data-k="'+it.w.length+'" type="button">·</button></div>'}
+  else body='<div class="tx'+(zh?' zh':'')+'">'+sentence(it,kind==='mc'&&o.ans!=='type'?'mc':'type')+'</div>';
+  const hint=it.h?'<div class="hint">'+esc(hintText(it,sec))+'</div>':'';
+  const trB=(o.tr==='before'&&it.tr?'<div class="trn">'+esc(it.tr)+'</div>':'')+(zh&&o.py==='before'&&it.py?'<div class="pyl">'+esc(it.py)+'</div>':'');
+  let ctl='';
+  if(kind==='mc'&&o.ans!=='type'){const opts=it._opts||(it._opts=shuffle(it.o));ctl='<div class="opt'+(zh?' zh':'')+'" id="opts">'+opts.map((x,i)=>'<button type="button" data-v="'+esc(x)+'"><span class="n">'+(i+1)+'</span>'+esc(sec==='motion'?x+'-':x)+'</button>').join('')+'</div>'}
+  ctl+='<div id="fb"></div><div class="row">'+(kind==='type'||(kind==='mc'&&o.ans==='type')?'<button class="btn pri" id="ck">'+esc(U.check)+'</button><button class="btn" id="sh">'+esc(U.show)+'</button>':'')+'<button class="btn" id="sk">'+esc(U.next)+'</button></div>';
+  v.innerHTML='<div class="card">'+head+body+hint+trB+ctl+'</div>';
+  const card=v.firstChild;let done=false;
+  $('pl').onclick=()=>play(it);
+  if(o.au==='before'||sec==='numhear')setTimeout(()=>play(it),150);
+  const finish=(ok,given)=>{if(done)return;done=true;const R0=res(sec),k=ik(it),prev=R0[k];R0[k]=ok?(prev===0?1:2):0;if(ok)R.ok++;
+    log(it,sec,ok,given);save();stats();
+    $('fb').innerHTML=feedback(it,sec,ok);
+    const lb=$('fb').querySelector('[data-card]');if(lb)lb.onclick=()=>openCard(lb.dataset.card);
+    const after=(o.tr!=='before'&&it.tr?'<div class="trn">'+esc(it.tr)+'</div>':'')+(zh&&o.py!=='before'&&it.py?'<div class="pyl">'+esc(it.py)+'</div>':'');
+    if(after)$('fb').insertAdjacentHTML('beforebegin',after);
+    if(o.au==='after'&&sec!=='numhear')play(it);
+    const sk=$('sk');sk.id='nx';sk.textContent=U.next;sk.classList.add('pri');const ckb=$('ck');if(ckb){ckb.remove()}const shb=$('sh');if(shb)shb.remove();
+    sk.onclick=nxt;sk.focus({preventScroll:true})};
+  const nxt=()=>{R.i++;task()};
+  $('sk').onclick=()=>{if(!done){finish(false,'');}else nxt()};
+  if(kind==='mc'&&o.ans!=='type'){
+    card.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=b.dataset.v===it.o[0];
+      card.querySelectorAll('#opts button').forEach(x=>{x.disabled=true;if(x.dataset.v===it.o[0])x.classList.add('ok')});if(!ok)b.classList.add('bad');
+      const gp=$('gp');if(gp){gp.textContent=it.ans;gp.classList.add(ok?'ok':'bad')}finish(ok,b.dataset.v)});
+    KEYH=e=>{if(/^[1-4]$/.test(e.key)&&!done){const b=card.querySelectorAll('#opts button')[+e.key-1];if(b){e.preventDefault();b.click()}}else if(e.key==='Enter'&&done){e.preventDefault();nxt()}}}
+  else if(kind==='pos'){
+    card.querySelectorAll('.s').forEach(b=>b.onclick=()=>{if(done)return;const k=+b.dataset.k,ok=k===it.k;
+      const right=card.querySelector('.s[data-k="'+it.k+'"]');right.textContent='了';right.classList.add('ok');if(!ok){b.classList.add('bad');b.textContent='✕'}
+      card.querySelectorAll('.s').forEach(x=>x.disabled=true);finish(ok,ok?'':String(k))});
+    KEYH=e=>{if(e.key==='Enter'&&done){e.preventDefault();nxt()}}}
+  else{const ins=[...card.querySelectorAll('.gi input')];const gs=(kind==='mc'?[[it.a,it.b,it.ans,'']]:gapsOf(it)).slice().sort((x,y)=>x[0]-y[0]);
+    const check=reveal=>{if(done)return;let all=true;
+      ins.forEach((inp,j)=>{const g=gs[j],ok=!reveal&&okTyped(g,inp.value,kind==='mc'?{acc:[it.o[0]]}:it);inp.readOnly=true;inp.classList.add(ok?'ok':'bad');if(!ok){all=false;const f=document.createElement('span');f.className='fix';f.textContent=kind==='mc'?it.ans:g[2];inp.parentNode.appendChild(f)}});
+      finish(all,ins.map(x=>x.value).join(' / '))};
+    $('ck').onclick=()=>check(false);$('sh').onclick=()=>check(true);
+    ins.forEach((inp,j)=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(done)nxt();else if(j<ins.length-1&&!ins[j+1].value)ins[j+1].focus();else check(false)}}));
+    KEYH=e=>{if(e.key==='Enter'){e.preventDefault();if(done)nxt();else check(false)}};
+    if(ins[0])setTimeout(()=>ins[0].focus({preventScroll:true}),30)}
+}
+function hintText(it,sec){let h=it.h;if(sec==='prtkot')return '«'+it.src+'» → который …';if(sec==='kotprt')return '«'+it.src+'» → participle, agreeing with «'+h+'»';if(L==='ru'&&sec==='aspect')return h;if(L==='de'&&sec==='nvv')return '… '+h+' + ?';if(L==='de'&&sec==='sep')return h+' … ?';return h}
+function feedback(it,sec,ok){const x=X[L];let lines=[],card=it.c||((CARD[L]||{})[sec])||(R&&R.card)||'';
+  if(L==='zh'){if(sec==='comp')lines.push('<b>'+esc(it.h.replace('＿',it.ans))+'</b> — '+esc(it.ans)+': '+esc(it.x));
+    else if(sec==='mw'){lines.push('<b>'+esc(it.ans+(it.noun||''))+'</b> — '+esc(it.x));if(it.ans!=='个')lines.push(esc(x.ge))}
+    else if(sec==='le')lines.push(esc(x[it.x]))}
+  else if(L==='de'){if(sec==='part')lines.push(esc(x[it.x]||''),'<span class="sub">'+esc(U.maybe)+'</span>');
+    else if(sec==='nvv')lines.push(esc(U.orig)+' <b>'+esc(it.ans)+'</b> · <b>'+esc(it.h+' '+it.inf)+'</b> = '+esc(it.en)+(it.sim&&it.sim!=='—'?' (≈ '+esc(it.sim)+')':''),esc(x.nvv));
+    else if(sec==='sep')lines.push('<b>'+esc(it.inf)+'</b>'+(it.en?' — '+esc(it.en):''),esc(x.tv))}
+  else if(L==='ru'){if(sec==='aspect'){const asp=it.x==='asp-perf'?'perf':'impf';lines.push('<b>'+esc(it.ans)+'</b> — '+(asp==='perf'?'СВ (perfective)':'НСВ (imperfective)')+(it.en?' · '+esc(it.en):''),esc(x['asp-'+asp+'-'+(it.f||'past')]));
+      (it.why||[]).forEach(w=>lines.push('<b>'+esc(x['why-'+w])+'</b>'));lines.push('<span class="sub">'+esc(U.maybe)+'</span>');card=RUCARD[it.f]||card}
+    else if(sec==='motion'){const p=it.x.slice(3);lines.push('<b>'+esc((it.full||[])[0]||'')+'</b>'+(it.en?' — '+esc(it.en):''),esc(x.mp[p]||''),'<span class="sub">'+esc(x.mpNote)+'</span>');
+      if((it.full||[]).length>1)lines.push('<span class="sub">'+esc(it.full.slice(1).join(' · '))+'</span>')}
+    else if(sec==='motionpair'){lines.push(esc(x[it.x]));(it.why||[]).forEach(w=>lines.push('<b>'+esc(x['why-'+w])+'</b>'))}
+    else if(sec==='numhear')lines.push(esc(x['num-hear']));
+    else if(sec==='numnoun')lines.push('<b>'+esc(it.n+' … ')+'</b> '+esc(x[it.x]));
+    else if(sec==='numyear')lines.push('<b>'+esc(it.num)+' → '+esc(it.ans)+'</b>',esc(x[it.x]));
+    else if(sec==='prtkot'||sec==='kotprt'){lines.push('<b>'+esc(it.src||'')+'</b> → <b>'+esc(it.ans)+'</b>',esc(String(x[it.x]||'').replace('{h}',it.h||'')))}
+    else if(it._g==='svoj')lines.push(esc(x[it.x]));
+    else if(it._g==='kot')lines.push(esc(x.kot.replace('{g}',it.g||'')))}
+  return '<div class="fb '+(ok?'good':'bad')+'"><p><span class="v">'+esc(ok?U.right:U.wrong)+'</span>'+(ok?'':esc(U.answer)+' <b>'+esc(gapsOf(it).map(g=>g[2]).join(' … '))+'</b>')+'</p>'+lines.filter(Boolean).map(l=>'<p>'+l+'</p>').join('')+(card?'<p><button class="lamp" type="button" data-card="'+esc(card)+'">'+esc(U.explain)+'</button></p>':'')+'</div>'}
+function log(it,sec,ok,given){try{const lg=dpLog();if(!lg)return;const k=sec+':'+ik(it);if(ok){lg.right({f:FID,k});return}
+  if(it.w)return;  /* the 了 slot task has nothing to type in a review */
+  const g=gapsOf(it)[0],pre=it.t.slice(0,g[0]),post=it.t.slice(g[1]);const tab=TABS[L].find(t=>t.sec&&t.sec.some(s=>s[0]===sec))||TABS[L].find(t=>t.g);
+  lg.wrong({f:FID,k,pre,post,a:it.ans||g[2],acc:it.acc||[],loose:L==='zh'&&g[3]?[g[3]]:[],y:given||'',ty:sec,tl:(tab?tab.t:sec)+(R&&R.label?' · '+R.label:''),src:srcLine(it),ex:it.h||'',sub:it.tr||'',au:{u:recOf(it)[2],s:it.s,e:it.e}})}catch(e){}}
+
+/* ---------- choosing items ---------- */
+function groupOf(it){return grpKey(D.recs[it.r])}
+function groups(items){const c={};items.forEach(it=>{const g=groupOf(it);c[g]=(c[g]||0)+1});return Object.keys(c).map(g=>[g,c[g]])}
+function pick(sec,items,n,missOnly){const R0=res(sec);const fresh=[],redo=[];
+  items.forEach(it=>{const v=R0[ik(it)];if(v==null)fresh.push(it);else if(v===0)redo.push(it)});
+  if(missOnly)return shuffle(redo).slice(0,n);
+  const a=shuffle(redo).slice(0,Math.min(redo.length,Math.ceil(n*.3)));return a.concat(shuffle(fresh).slice(0,n-a.length)).concat(shuffle(redo).slice(a.length)).slice(0,n)}
+function filtered(items,tab){const f=(S.f||{})[tab];return f?items.filter(it=>groupOf(it)===f):items}
+
+/* ---------- a drill tab ---------- */
+function optsHTML(tab,showAns){const o=S.o,c=(k,v,t)=>'<button class="chip" data-o="'+k+'" data-v="'+v+'" aria-pressed="'+(o[k]===v)+'">'+esc(t)+'</button>';
+  let h='';if(showAns)h+='<div class="opts"><span class="lab">'+esc(U.ans)+'</span>'+c('ans','mc',U.ansMC)+c('ans','type',U.ansTy)+'</div>';
+  if(U.tr)h+='<div class="opts"><span class="lab">'+esc(U.tr)+'</span>'+c('tr','before',U.before)+c('tr','after',U.after)+'</div>';
+  if(L==='zh')h+='<div class="opts"><span class="lab">'+esc(U.py)+'</span>'+c('py','before',U.before)+c('py','after',U.after)+'</div>';
+  h+='<div class="opts"><span class="lab">'+esc(U.au)+'</span>'+c('au','before',U.auB)+c('au','after',U.auA)+c('au','off',U.auO)+'</div>';
+  return '<details class="op" id="opd"'+(S.opOpen?' open':'')+'><summary class="sub" style="cursor:pointer;font-weight:600;padding:4px 0">⚙ '+esc(U.au==='Ton'?'Optionen':'Options')+'</summary>'+h+'</details>'}
+function wireOpts(after){const d=$('opd');if(d)d.ontoggle=()=>{S.opOpen=d.open;save()};document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.o[b.dataset.o]=b.dataset.v;save();after()})}
+function filterSel(tab,items){const gs=groups(items);if(gs.length<2)return '';const f=(S.f||{})[tab]||'';
+  return '<select class="sel" id="flt" aria-label="'+esc(U.filter)+'" style="flex:1;min-width:0"><option value="">'+esc(U.all)+' ('+items.length+')</option>'+gs.map(([g,n])=>'<option value="'+esc(g)+'"'+(g===f?' selected':'')+'>'+esc(g)+' ('+n+')</option>').join('')+'</select>'}
+function vDrill(T){const v=$('app');stop();KEYH=null;
+  const modes=T.sec;let mk=(S.mode||{})[T.k];if(!modes.some(m=>m[0]===mk))mk=modes[0][0];
+  const secData=D.sec[mk];const all=secData?secData.items:[];
+  const items=filtered(all,T.k),R0=res(mk);let fresh=0,redo=0;items.forEach(it=>{const x=R0[ik(it)];if(x==null)fresh++;else if(x===0)redo++});
+  let h='<p class="lede" style="margin:0 0 10px">'+esc(T.lede)+'</p>';
+  if(modes.length>1)h+='<div class="opts">'+modes.map(m=>'<button class="chip" data-m="'+m[0]+'" aria-pressed="'+(m[0]===mk)+'">'+esc(m[1])+'<small>'+((D.sec[m[0]]||{items:[]}).items.length)+'</small></button>').join('')+'</div>';
+  h+='<div class="opts">'+filterSel(T.k,all)+'</div>';
+  const hasMC=items.some(it=>it.o);
+  h+=optsHTML(T.k,hasMC&&!(L==='zh')&&mk!=='svoj');
+  h+='<div class="card"><div class="row" style="justify-content:space-between"><span><b>'+esc(U.items(items.length))+'</b> <span class="sub">'+esc(U.left(fresh,redo))+'</span></span>'+((CARD[L]||{})[mk]?'<button class="lamp" type="button" id="lmp">'+esc(U.explain)+'</button>':'')+'</div>'+
+    (items.length?'<div class="row"><button class="btn pri" id="go">'+esc(U.start)+'</button><button class="btn" id="gm"'+(redo?'':' disabled')+'>'+esc(U.miss)+' ('+redo+')</button></div>':'<p class="sub">'+esc(U.none)+'</p>')+'</div>';
+  v.innerHTML=h;
+  v.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{(S.mode=S.mode||{})[T.k]=b.dataset.m;save();vDrill(T)});
+  const fl=$('flt');if(fl)fl.onchange=()=>{(S.f=S.f||{})[T.k]=fl.value;save();vDrill(T)};
+  wireOpts(()=>vDrill(T));const lm=$('lmp');if(lm)lm.onclick=()=>openCard(CARD[L][mk]);
+  const run=miss=>{const its=pick(mk,items,10,miss);if(!its.length)return;startRound(mk,its,modes.length>1?modes.find(m=>m[0]===mk)[1]:'',{home:()=>vDrill(T),again:()=>run(false)})};
+  const g=$('go');if(g){g.onclick=()=>run(false);$('gm').onclick=()=>run(true);KEYH=e=>{if(e.key==='Enter'){e.preventDefault();g.click()}}}}
+
+/* ---------- grammar tab ---------- */
+function vGram(T){const v=$('app');stop();KEYH=null;const G=D.gram||{};const keys=Object.keys(G).filter(k=>G[k].items.length);
+  let h='<p class="lede" style="margin:0 0 10px">'+esc(T.lede)+'</p><div class="tiles">';
+  keys.forEach(k=>{const g=G[k],R0=res('g:'+k);let d=0,m=0;g.items.forEach(it=>{const x=R0[ik(it)];if(x!=null)d++;if(x===0)m++});
+    h+='<button class="tile" type="button" data-k="'+k+'"><span><b>'+esc(g.n)+'</b><br><span class="sub">'+esc(U.items(g.items.length))+(d?' · ✓ '+d:'')+(m?' · ✕ '+m:'')+'</span></span><span class="c">›</span></button>'});
+  v.innerHTML=h+'</div>';
+  v.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>gTopic(T,b.dataset.k));
+}
+function gTopic(T,k){const g=D.gram[k],sec='g:'+k;const v=$('app');stop();
+  const items=g.items,R0=res(sec);let fresh=0,redo=0;items.forEach(it=>{const x=R0[ik(it)];if(x==null)fresh++;else if(x===0)redo++});
+  v.innerHTML='<div class="row" style="margin-bottom:10px"><button class="btn sm" id="bk">'+esc(U.back)+'</button><b style="font-size:17px">'+esc(g.n)+'</b><button class="lamp" type="button" id="lmp">'+esc(U.explain)+'</button></div>'+optsHTML(T.k,false)+
+    '<div class="card"><div><b>'+esc(U.items(items.length))+'</b> <span class="sub">'+esc(U.left(fresh,redo))+'</span></div>'+(U.typeHint?'<p class="sub" style="margin:0">'+esc(U.typeHint)+'</p>':'')+
+    '<div class="row"><button class="btn pri" id="go">'+esc(U.start)+'</button><button class="btn" id="gm"'+(redo?'':' disabled')+'>'+esc(U.miss)+' ('+redo+')</button></div></div>';
+  $('bk').onclick=()=>vGram(T);$('lmp').onclick=()=>openCard(g.c);wireOpts(()=>gTopic(T,k));
+  const run=miss=>{const its=pick(sec,items,10,miss);if(!its.length)return;its.forEach(it=>{it._g=k;it.c=it.c||g.c});
+    startRound(sec,its,g.n,{card:g.c,home:()=>gTopic(T,k),again:()=>run(false)})};
+  $('go').onclick=()=>run(false);$('gm').onclick=()=>run(true);KEYH=e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}}}
+
+/* ---------- vocabulary tab ---------- */
+const DECK={zh:['zhl','zhl2','zhmy','zhpod','zhfog','zhalien'].map(f=>'drillpack:'+f+':zhl-words'),de:['drillpack:dehoer:dh-words'],ru:['drillpack:rul:ruLearn.vocab.v1']};
+function stGet(k,d){const st=store();try{const v=st?st.getItem(k):window.top.localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function stSet(k,v){const st=store();try{const s=JSON.stringify(v);if(st)st.setItem(k,s);else window.top.localStorage.setItem(k,s)}catch(e){}}
+function deckWords(){const out=new Set();DECK[L].forEach(k=>{const v=stGet(k,null);if(!v)return;if(Array.isArray(v))v.forEach(e=>{if(e&&e.lemma)out.add(norm(e.lemma))});else Object.keys(v).forEach(w=>out.add(L==='de'?w:norm(w)))});return out}
+function isKnown(w,deck){return !!S.known[w]||deck.has(L==='de'?w:norm(w))}
+function addCard(i){const w=V.w[i],ex=V.ex[i],word=w[0];const r=ex?V.recs[ex[0]]:null;
+  if(L==='zh'){const key='drillpack:'+(r?r[0]:'zhpod')+':zhl-words',W=stGet(key,{})||{};if(W[word])return;
+    W[word]={py:w[4]||'',en:w[1]||'',c:ex?[{pid:r[1],s:ex[1],e:ex[2],h:ex[3],p:'',en:ex[4]||''}]:[],pid:r?r[1]:'',t:Date.now(),b:0,d:0};stSet(key,W)}
+  else if(L==='de'){const key=DECK.de[0],W=stGet(key,{})||{};if(W[word])return;
+    W[word]={w:word,h:word,g:w[1]||'',c:ex?[{pid:r[1],s:ex[1],e:ex[2],t:ex[3],w:word}]:[],pid:r?r[1]:'',t:Date.now(),b:0,d:today()};stSet(key,W)}
+  else{const key=DECK.ru[0],A=stGet(key,[])||[];if(A.some(e=>e&&norm(e.lemma)===norm(word)))return;
+    A.unshift({lemma:word,form:word,gloss:w[1]||'',gram:'',alts:[],ru:ex?ex[3]:'',fr:ex?ex[4]:'',a:0,b:0,lesson:r?r[1]:'',lessonTitle:r?r[3]:'',t:ex?ex[1]:0,te:ex?ex[2]:0,ss:ex?ex[1]:0,se:ex?ex[2]:0,added:Date.now(),note:'',box:0});stSet(key,A)}}
+function scopes(){const out=[['all',U.all]];const seen={};V.recs.forEach((r,i)=>{const g=L==='ru'?null:grpKey(r);if(g&&!seen[g]){seen[g]=1;out.push(['g:'+g,g])}});
+  return out}
+function scopeRecs(sc){if(sc==='all')return V.recs.map((r,i)=>i);if(sc.startsWith('g:')){const g=sc.slice(2);return V.recs.map((r,i)=>grpKey(r)===g?i:-1).filter(i=>i>=0)}
+  if(sc.startsWith('r:'))return [+sc.slice(2)];return []}
+function vVocab(T){const v=$('app');stop();KEYH=null;const VU=U.vocab;
+  if(!V){v.innerHTML='<p class="sub">Loading…</p>';get('real-'+L+'-vocab.json').then(d=>{V=d;vVocab(T)},()=>{v.innerHTML='<p class="fb bad">real-'+L+'-vocab.json could not be loaded.</p>'});return}
+  const mode=S.vm||'list';
+  let h='<div class="opts"><button class="chip" data-vm="list" aria-pressed="'+(mode==='list')+'">'+esc(VU.list)+'</button><button class="chip" data-vm="key" aria-pressed="'+(mode==='key')+'">'+esc(VU.key)+'</button></div>';
+  v.innerHTML=h+'<div id="vb"></div>';
+  v.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{S.vm=b.dataset.vm;save();vVocab(T)});
+  if(mode==='key')vKey();else vList()}
+function wordRow(i,deck,count){const VU=U.vocab,w=V.w[i],kn=isKnown(w[0],deck);
+  return '<div class="vw'+(L==='zh'?' zh':'')+'" data-i="'+i+'"><span class="w">'+esc(w[0])+'</span><span class="g">'+(w[4]?'<i>'+esc(w[4])+'</i>':'')+esc(w[1]||'')+' <span class="sub">'+esc(count!=null?VU.times(count)+' · ':'')+esc(VU.inN(w[2]))+'</span></span>'+
+    '<span class="acts">'+(V.ex[i]?'<button data-a="ex" title="example">▶</button>':'')+'<button data-a="kn" class="'+(S.known[w[0]]?'on':'')+'">'+esc(VU.known)+'</button><button data-a="add"'+(kn&&!S.known[w[0]]?' class="on" disabled':'')+'>'+esc(kn&&!S.known[w[0]]?VU.added:VU.add)+'</button></span><span class="ex" hidden></span></div>'}
+function wireRows(box,redraw){box.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const row=b.closest('[data-i]'),i=+row.dataset.i,w=V.w[i];
+  if(b.dataset.a==='ex'){const ex=V.ex[i];if(!ex)return;const el=row.querySelector('.ex');el.hidden=false;el.innerHTML=esc(ex[3])+(ex[4]?'<br><span class="sub">'+esc(ex[4])+'</span>':'');play({r:ex[0],s:ex[1],e:ex[2]})}
+  else if(b.dataset.a==='kn'){if(S.known[w[0]])delete S.known[w[0]];else S.known[w[0]]=1;save();redraw()}
+  else if(b.dataset.a==='add'){addCard(i);b.textContent=U.vocab.added;b.classList.add('on');b.disabled=true}}}
+function vList(){const VU=U.vocab,vb=$('vb');const sc=S.vs||'all',idx=scopeRecs(sc),deck=deckWords();
+  const cnt=new Map();let tot=0;idx.forEach(ri=>{tot+=V.tot[ri]||0;(V.rc[ri]||[]).forEach(([wi,n])=>cnt.set(wi,(cnt.get(wi)||0)+n))});
+  let known=0;cnt.forEach((n,wi)=>{if(isKnown(V.w[wi][0],deck))known+=n});
+  const order=[...cnt.keys()].sort((a,b)=>cnt.get(b)-cnt.get(a)||a-b);
+  const unk=order.filter(wi=>!isKnown(V.w[wi][0],deck));
+  const lim=S.vlim||40,show=(S.vu!=='all'?unk:order).slice(0,lim);
+  let gain=0;unk.slice(0,20).forEach(wi=>gain+=cnt.get(wi));
+  const pc=tot?known*100/tot:0,pc2=tot?(known+gain)*100/tot:0;
+  let h='<p class="lede" style="margin:0 0 10px">'+esc(VU.lede)+'</p><div class="opts"><select class="sel" id="vs" aria-label="'+esc(VU.scope)+'" style="flex:1;min-width:0">'+scopes().map(([k,n])=>'<option value="'+esc(k)+'"'+(k===sc?' selected':'')+'>'+esc(n)+'</option>').join('')+
+    '<optgroup label="'+esc(VU.rec)+'">'+V.recs.map((r,i)=>'<option value="r:'+i+'"'+('r:'+i===sc?' selected':'')+'>'+esc((L!=='ru'&&r[4]?grpKey(r)+' · ':'')+r[3])+'</option>').join('')+'</optgroup></select></div>';
+  h+='<div class="card"><div class="cov"><span class="big">'+pc.toFixed(1)+'%</span><span class="sub">'+esc(VU.cov)+'</span></div><div class="meter"><i style="width:'+pc+'%"></i><u style="left:'+pc+'%;width:'+(pc2-pc)+'%"></u></div><span class="sub">'+esc(VU.next(20))+' '+pc2.toFixed(1)+'%</span></div>';
+  h+='<div class="opts" style="margin-top:10px"><button class="chip" data-vu="unk" aria-pressed="'+(S.vu!=='all')+'">'+esc(VU.unk)+' <small>'+unk.length+'</small></button><button class="chip" data-vu="all" aria-pressed="'+(S.vu==='all')+'">'+esc(VU.allw)+' <small>'+order.length+'</small></button></div>';
+  h+='<div class="card" id="vl" style="gap:0;padding:6px 16px">'+show.map(wi=>wordRow(wi,deck,cnt.get(wi))).join('')+'</div>'+((S.vu!=='all'?unk:order).length>lim?'<div class="row" style="margin-top:10px"><button class="btn" id="vmore">'+esc(VU.more)+'</button></div>':'');
+  vb.innerHTML=h;
+  $('vs').onchange=e=>{S.vs=e.target.value;S.vlim=40;save();vList()};
+  vb.querySelectorAll('[data-vu]').forEach(b=>b.onclick=()=>{S.vu=b.dataset.vu;save();vList()});
+  const mo=$('vmore');if(mo)mo.onclick=()=>{S.vlim=lim+60;save();vList()};
+  wireRows($('vl'),vList)}
+function vKey(){const VU=U.vocab,vb=$('vb');let ri=S.vk!=null&&V.recs[S.vk]?S.vk:0;const deck=deckWords();
+  const r=V.recs[ri],keys=V.key[ri]||[];
+  const cnt=new Map((V.rc[ri]||[]).map(([wi,n])=>[wi,n]));
+  let h='<p class="lede" style="margin:0 0 10px">'+esc(VU.keyLede)+'</p><div class="opts"><select class="sel" id="vk" aria-label="'+esc(VU.rec)+'" style="flex:1;min-width:0">';
+  let grp=null;V.recs.forEach((x,i)=>{const g=L==='ru'?'':grpKey(x);if(g!==grp){if(grp!==null)h+='</optgroup>';grp=g;h+='<optgroup label="'+esc(g||U.all)+'">'}h+='<option value="'+i+'"'+(i===ri?' selected':'')+'>'+esc(x[3])+'</option>'});
+  h+='</optgroup></select></div><div class="row" style="margin-bottom:10px"><button class="btn sm" id="kall">'+esc(VU.addAll)+'</button>'+(shell()&&shell().__dpOpenRec?'<button class="btn sm" id="kopen">'+esc(VU.open)+' ›</button>':'')+'</div>';
+  h+='<div class="card" id="vl" style="gap:0;padding:6px 16px">'+(keys.length?keys.map(wi=>wordRow(wi,deck,cnt.get(wi))).join(''):'<p class="sub">'+esc(U.none)+'</p>')+'</div>';
+  vb.innerHTML=h;
+  $('vk').onchange=e=>{S.vk=+e.target.value;save();vKey()};
+  $('kall').onclick=()=>{keys.forEach(wi=>{if(!isKnown(V.w[wi][0],deck))addCard(wi)});vKey()};
+  const ko=$('kopen');if(ko)ko.onclick=()=>{try{shell().__dpOpenRec(r[0],r[1])}catch(e){}};
+  wireRows($('vl'),vKey)}
+
+/* ---------- tabs and boot ---------- */
+function tabs(){$('tabs').innerHTML=TABS[L].map(t=>'<button role="tab" data-t="'+t.k+'" aria-selected="'+(S.tab===t.k)+'">'+esc(t.t)+'</button>').join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)}}
+function go(t){const T=TABS[L].find(x=>x.k===t)||TABS[L][0];S.tab=T.k;save();R=null;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===T.k)));
+  if(T.v)vVocab(T);else if(T.g)vGram(T);else vDrill(T);scrollTo(0,0)}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target&&e.target.tagName;
+  if((e.key==='p'||e.key==='P')&&tg!=='INPUT'&&tg!=='SELECT'){const b=$('pl');if(b){e.preventDefault();b.click()}return}
+  if(KEYH&&!(tg==='INPUT'&&e.key!=='Enter'))KEYH(e)});
+function boot(){FID=window.__dpFID||'';let l=INST[FID];if(!l){try{l=new URLSearchParams(location.search).get('l')}catch(e){}}
+  L=UI[l]?l:'zh';U=UI[L];if(!FID)FID=L+'real';LSK='real-'+L+'-v1';
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();
+  S.res=S.res||{};S.known=S.known||{};S.o=Object.assign({tr:'after',py:'after',au:'after',ans:'mc'},S.o||{});
+  document.documentElement.lang=U.lang;document.title=U.title;
+  $('eyebrow').textContent=U.eyebrow;$('h1').innerHTML=U.h1;$('lede').textContent=U.lede;$('kbh').textContent=U.keys;
+  $('lDue').textContent=U.st[0];$('lKnown').textContent=U.st[1];$('lMiss').textContent=U.st[2];
+  $('app').innerHTML='<p class="sub">Loading…</p>';
+  tabs();stats();
+  get('real-'+L+'.json').then(d=>{D=d;go(S.tab||TABS[L][0].k)},e=>{$('app').innerHTML='<p class="fb bad">real-'+L+'.json could not be loaded. Open the app once while online.</p>'})}
+/* the shell adds the drill's id (window.__dpFID) in a script after this one: start once the page is parsed */
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
+</script>
+</body></html>

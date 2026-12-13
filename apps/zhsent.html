@@ -107,7 +107,7 @@ body.inround header.top{display:none}body.inround .wrap{padding-top:8px}
 <header class="top" id="hd">
   <div class="eyebrow">中文 · 听力 1 + 2</div>
   <h1><span class="zh">句子</span> Sentence drill</h1>
-  <p class="lede">Every “Sentences” part from both listening courses, as its own drill. Listen, then rebuild the sentence from blocks or type the whole thing.</p>
+  <p class="lede">Every “Sentences” part from both listening courses, and sentences from the podcasts and audiobooks, by level. Listen, then rebuild the sentence from blocks or type the whole thing.</p>
 </header>
 <div id="app"></div>
 </div>
@@ -169,14 +169,19 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PUN=/^[，。、？！：；“”‘’《》（）…—,.?!:;"'()\s]+$/;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const SETS=DATA.map(r=>({key:r[0]+':'+r[1],app:r[0],id:r[1],zh:r[2],title:r[3],sub:r[4],items:r[5].map((x,i)=>({set:r[0]+':'+r[1],i,s:x[0],e:x[1],zh:x[2],py:x[3],en:x[4],w:x[5].split('|')}))}));
+const mkSet=(r,lv)=>({key:r[0]+':'+r[1],app:r[0],id:r[1],zh:r[2],title:r[3],sub:lv?(r[2]+(r[3]?' · '+r[3]:'')):r[4],lv:lv?r[4]:'',items:r[5].map((x,i)=>({set:r[0]+':'+r[1],i,s:x[0],e:x[1],zh:x[2],py:x[3],en:x[4],w:x[5].split('|')}))});
+const SETS=DATA.map(r=>mkSet(r,false));
 const BYKEY={};SETS.forEach(s=>BYKEY[s.key]=s);
+/* more sets: about 12 sentences from each podcast episode and audiobook chapter (zhsent-more.json, built by tools/real/build_zh.py) */
+let MORE=false;fetch('zhsent-more.json').then(r=>r.json()).then(d=>{(d.sets||[]).forEach(r=>{const s=mkSet(r,true);if(!BYKEY[s.key]){SETS.push(s);BYKEY[s.key]=s}});MORE=true;if(!R)home()}).catch(()=>{});
 /* pinyin for each block (lets a physical keyboard pick blocks by typing pinyin) */
-const PY={};['listening-lex.json','listening2-lex.json'].forEach(u=>fetch(u).then(r=>r.json()).then(d=>{for(const w in d){const r=d[w]&&d[w].r;if(r&&r[0]&&!PY[w])PY[w]=r[0][0]}}).catch(()=>{}));
+const PY={};['listening-lex.json','listening2-lex.json','podcast-lex.json','story-lex.json','alien-lex.json','fog-lex.json'].forEach(u=>fetch(u).then(r=>r.json()).then(d=>{for(const w in d){const r=d[w]&&d[w].r;if(r&&r[0]&&!PY[w])PY[w]=r[0][0]}}).catch(()=>{}));
 function pyOf(block){const ws=block.replace(/[，。、？！：；“”‘’《》（）…—,.?!:;"'()\s]/g,'');if(PY[ws])return PY[ws];let out='',i=0;
   while(i<ws.length){let k=Math.min(4,ws.length-i);for(;k>0;k--){const w=ws.slice(i,i+k);if(PY[w]){out+=(out?' ':'')+PY[w];i+=k;break}}if(!k){return ''}}return out}
-const CN={zhl:'听力 1',zhl2:'听力 2'};
-function audioURL(app,id){return app==='zhl'?'audio-'+(+id<=68?1:2)+'/'+id+'.webm':'audio-'+(+id<=87?3:4)+'/'+id+'.webm'}
+const CN={zhl:'听力 1',zhl2:'听力 2',zhpod:'播客',zhmy:'神秘的电话',zhalien:'外星人在上海',zhfog:'雾中信'};
+const SHORT={zhl:'听1',zhl2:'听2',zhpod:'播',zhmy:'书',zhalien:'书',zhfog:'书'};
+const BOOK={zhmy:1,zhalien:1,zhfog:1};
+function audioURL(app,id){return app==='zhl'?'audio-'+(+id<=68?1:2)+'/'+id+'.webm':app==='zhl2'?'audio-'+(+id<=87?3:4)+'/'+id+'.webm':'audio-'+({zhpod:6,zhmy:5,zhalien:8,zhfog:7}[app])+'/'+id+'.webm'}
 const ik=it=>it.set+':'+it.i;
 /* result per item: 2 = right first try, 1 = right with retries/hints, 0 = shown */
 function setStats(s){let m=0,t=0;s.items.forEach(it=>{const r=S.res[ik(it)];if(r!=null){t++;if(r===2)m++}});return {m,t,n:s.items.length}}
@@ -214,24 +219,26 @@ function diffHTML(typed,target){
 let R=null; /* current round */
 function home(){
   R=null;au.pause();document.body.classList.remove('inround');
-  const tabs=[['all','All'],['zhl','听力 1'],['zhl2','听力 2']];
-  const list=SETS.filter(s=>S.course==='all'||s.app===S.course);
+  const tabs=[['all','All'],['zhl','听力 1'],['zhl2','听力 2'],['pod','播客 Podcasts'],['book','Audiobooks']];
+  const list=SETS.filter(inCourse);
   const missN=SETS.reduce((a,s)=>a+s.items.filter(it=>{const r=S.res[ik(it)];return r!=null&&r<2}).length,0);
   let h=`<div class="seg" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-c="${k}" aria-selected="${S.course===k}">${l}</button>`).join('')}</div>`;
   h+=optsHTML();
   h+=`<div class="special"><button class="btn" id="mix" type="button">🎲 10 random sentences</button><button class="btn" id="miss" type="button" ${missN?'':'disabled'}>↺ Not yet right (${missN})</button></div>`;
   let lastApp='';
-  h+=list.map(s=>{const st=setStats(s);let head='';if(s.app!==lastApp){lastApp=s.app;head=`<h2>${CN[s.app]} · ${s.app==='zhl'?'听句子 Ten sentences':'补充句子 Completing sentences'}</h2>`}
-    return head+`<button class="set" type="button" data-k="${s.key}"><span class="no"><b>${s.app==='zhl'?'听1':'听2'}</b>${s.id}</span><span class="t">${esc(s.sub)}<small>${s.items.length} sentences</small></span><span class="sc">${st.t?`<b>${st.m}</b>/${st.n} ✓`:'new'}</span><span class="bar"><i style="width:${Math.round(100*st.m/st.n)}%"></i></span></button>`}).join('');
+  h+=list.map(s=>{const st=setStats(s);let head='';const hk=s.lv?(BOOK[s.app]?CN[s.app]:'播客 · '+s.lv):s.app;if(hk!==lastApp){lastApp=hk;head=s.lv?`<h2>${esc(hk)}</h2>`:`<h2>${CN[s.app]} · ${s.app==='zhl'?'听句子 Ten sentences':'补充句子 Completing sentences'}</h2>`}
+    return head+`<button class="set" type="button" data-k="${s.key}"><span class="no"><b>${SHORT[s.app]||''}</b>${s.id}</span><span class="t">${esc(s.sub)}<small>${s.items.length} sentences</small></span><span class="sc">${st.t?`<b>${st.m}</b>/${st.n} ✓`:'new'}</span><span class="bar"><i style="width:${Math.round(100*st.m/st.n)}%"></i></span></button>`}).join('');
+  if(!MORE&&(S.course==='pod'||S.course==='book'))h+=`<p class="note">Loading the podcast and audiobook sentences… (needs to be online once)</p>`;
   h+=`<p class="note" style="margin-top:18px">✓ counts a sentence you got right on the first try. Type in characters, or in pinyin without tones. 他/她/它 count as the same.</p>`;
   $('app').innerHTML=h;
   $('app').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.course=b.dataset.c;save();home()});
   $('app').querySelectorAll('.set').forEach(b=>b.onclick=()=>start(BYKEY[b.dataset.k].items,BYKEY[b.dataset.k]));
-  $('mix').onclick=()=>{const pool=SETS.filter(s=>S.course==='all'||s.app===S.course).flatMap(s=>s.items);start(shuffle(pool).slice(0,10),null,'🎲 Random mix')};
+  $('mix').onclick=()=>{const pool=SETS.filter(inCourse).flatMap(s=>s.items);start(shuffle(pool).slice(0,10),null,'🎲 Random mix')};
   $('miss').onclick=()=>{const pool=SETS.flatMap(s=>s.items).filter(it=>{const r=S.res[ik(it)];return r!=null&&r<2});start(pool,null,'↺ Not yet right')};
   bindOpts(home);
   scrollTo(0,0);
 }
+function inCourse(s){const c=S.course;return c==='all'||s.app===c||(c==='pod'&&s.app==='zhpod')||(c==='book'&&BOOK[s.app])}
 function optsHTML(){const o=S.opt,c=(k,v,l)=>`<button class="chip" type="button" data-o="${k}" data-v="${v}" aria-pressed="${String(o[k])===String(v)}">${l}</button>`;
   const sum=[o.mode==='blocks'?'🧩 Blocks':'⌨️ Type it',o.mode==='blocks'?(o.size==='words'?'words':'chunks'):'',o.en?'English':'audio only',o.py?'pinyin':'',o.auto?'autoplay':'',o.rate+'×',o.order==='seq'?'':'shuffled'].filter(Boolean).join(' · ');
   return `<details class="cfg" id="cfg"${S.cfgOpen?' open':''}><summary>⚙︎ Settings <small>${sum}</small></summary><div class="opts"><span class="lab">Answer</span>${c('mode','blocks','🧩 Blocks')}${c('mode','type','⌨️ Type it')}</div>
