@@ -1,19 +1,21 @@
-/* All audio and video live on the media site (github.com/lskadflk3t4/zanimavkavka-audio); this site holds only code and data.
-   One rule: any file in an audio-…/ or video-…/ folder ("audio-de/01.webm", "video-ru/x.mp4") comes from the media site.
+/* All audio and video live on two media sites; this site holds only code and data.
+   Any file in an audio-…/ or video-…/ folder ("audio-de/01.webm", "video-ru/x.mp4") comes from zanimavkavka-audio,
+   except the files listed in MEDIA2_FILES in sw.js, which come from zanimavkavka-audio2 (new recordings).
    The drills keep asking for the short path; this turns it into the media site's address. It runs in the shell and,
    injected first, in every drill (as DP_MEDIA). sw.js uses the same rule and saves files under the short path,
    so nothing already downloaded is fetched again.
-   When the media site is full, put new folders on a second one and list them in ELSEWHERE here AND in sw.js. */
+   The second site's list is copied here from sw.js by tools/build_shell.py (edit it in sw.js only). */
 (function(W){if(W.__dpMedia)return;
 var BASE='https://lskadflk3t4.github.io/zanimavkavka-audio/';
-var ELSEWHERE={};   /* e.g. {'audio-9':'https://lskadflk3t4.github.io/zanimavkavka-audio-2/'} */
+var M2=/*@@MEDIA2@@*/{base:'',files:[]};   /* filled in from sw.js by tools/build_shell.py */
+var ON2={};for(var i=0;i<M2.files.length;i++)ON2[M2.files[i]]=1;
 var MEDIA=/^((?:audio|video)-[a-z0-9]+)\/[^\/?#]+\.(webm|mp3|mp4|m4a|ogg|opus)$/i;
 var D=W.document;
 function fix(u){if(typeof u!=='string'&&!(W.URL&&u instanceof W.URL))return u;
   try{var app=new W.URL('./',D.baseURI),x=new W.URL(String(u),D.baseURI);
     if(x.origin!==app.origin||x.pathname.indexOf(app.pathname)!==0)return u;
     var rel=x.pathname.slice(app.pathname.length),m=MEDIA.exec(rel);
-    return m?(ELSEWHERE[m[1].toLowerCase()]||BASE)+rel+x.search+x.hash:u}catch(e){return u}}
+    return m?(ON2[rel]?M2.base:BASE)+rel+x.search+x.hash:u}catch(e){return u}}
 W.__dpMedia=fix;
 /* fetch('audio-1/001.webm') — used for clips, waveforms and exports */
 var F=W.fetch;

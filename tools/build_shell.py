@@ -9,12 +9,18 @@ DESC = {'media': 'audio and video come from the audio site (zanimavkavka-audio)'
         'phone-fold': 'phone: bottom bar folds while you work', 'display': 'Settings → Display', 'gram': '💡 quick explanations for 中文, Deutsch, Русский (lamp button, Alt+G)'}
 import json
 ENGINE = open('shell/src/theme-engine.js', encoding='utf-8').read().strip()
-MEDIA = open('shell/src/media.js', encoding='utf-8').read().strip()
+# the list of files on the second media site lives in sw.js; copy it into media.js
+import re
+_sw = open('sw.js', encoding='utf-8').read()
+MEDIA2 = json.dumps({'base': re.search(r"const MEDIA2_BASE='([^']+)'", _sw).group(1),
+                     'files': json.loads(re.search(r'const MEDIA2_FILES=(\[.*?\]);', _sw, re.S).group(1))}, ensure_ascii=False)
+MEDIA2_PH = "/*@@MEDIA2@@*/{base:'',files:[]}"
+MEDIA = open('shell/src/media.js', encoding='utf-8').read().strip().replace(MEDIA2_PH, MEDIA2)
 out = ['/* Language Drills — shell code. Built by tools/build_shell.py from shell/src/*.js; do not edit by hand. */']
 for n in ORDER:
     src = open(f'shell/src/{n}.js', encoding='utf-8').read().strip()
     # the theme engine is one source, used by the shell and (as a string) by every drill
-    src = src.replace('/*@@THEME_ENGINE@@*/', ENGINE).replace('/*@@THEME_ENGINE_STRING@@*/""', json.dumps(ENGINE)).replace('/*@@MEDIA_STRING@@*/""', json.dumps(MEDIA))
+    src = src.replace('/*@@THEME_ENGINE@@*/', ENGINE).replace('/*@@THEME_ENGINE_STRING@@*/""', json.dumps(ENGINE)).replace('/*@@MEDIA_STRING@@*/""', json.dumps(MEDIA)).replace(MEDIA2_PH, MEDIA2)
     out.append(f'\n/* ======================= {n}.js — {DESC[n]} ======================= */\n{src}\n;')
 open('shell/app.js', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('shell/app.js', sum(len(x) for x in out), 'chars')
