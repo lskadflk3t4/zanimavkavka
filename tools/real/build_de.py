@@ -362,7 +362,7 @@ def grammar():
                 G['perfekt'].append(item(li, t.idx, t.idx + len(w), w, h='haben oder sein? · %s · … %s' % (pers(t), pp.text)))
             if tg == 'VVFIN' and m(t, 'Tense') == 'Past' and m(t, 'Mood') != 'Sub' and not re.search(r'(te|ten|test|tet)$', w) and re.search(r'(en|ern|eln)$', lem) and lem.lower() != w.lower():
                 G['praet'].append(item(li, t.idx, t.idx + len(w), w, h='%s · Präteritum · %s' % (lem, pers(t))))
-            if K2.match(w) and tg in ('VAFIN', 'VMFIN', 'VVFIN'):
+            if K2.match(w) and tg in ('VAFIN', 'VMFIN', 'VVFIN') and not re.search(r'gang und gäbe', t.sent.text):
                 G['konj2'].append(item(li, t.idx, t.idx + len(w), w, h='%s · Konjunktiv II · %s' % (lem, pers(t))))
             subj = [c for c in t.children if c.dep_ == 'sb']
             if K1.match(w) and tg in ('VAFIN', 'VMFIN', 'VVFIN') and subj and subj[0].text.lower() not in ('ich', 'du', 'wir', 'ihr') and (subj[0].pos_ in ('NOUN', 'PROPN') or subj[0].text.lower() in ('er', 'sie', 'es', 'man', 'dies', 'das')):
