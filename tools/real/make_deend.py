@@ -38,7 +38,7 @@ rep("const LSK='ruend-v1';", "const LSK='deend-v1';")
 rep("const norm=s=>String(s).trim().toLowerCase().replace(/ё/g,'е').replace(/\\s+/g,' ');", "const norm=s=>String(s).trim().toLowerCase().replace(/ß/g,'ss').replace(/\\s+/g,' ');")
 cut("const VAR={", "\n", "const VAR={'zum':['zu dem'],'zur':['zu der'],'im':['in dem'],'ins':['in das'],'am':['an dem'],'ans':['an das'],'beim':['bei dem'],'vom':['von dem']};")
 cut("function build(rul){", "function gkey(L,it,g)", '''function build(dh){let n=0;
-  dh.parts.filter(p=>p.id!=='01').forEach(p=>{n++;const lines=[];(p.blocks||[]).forEach(b=>(b.lines||[]).forEach(l=>{if(l[3]==='*'||!l[2])return;lines.push(l)}));
+  dh.parts.filter(p=>p.id!=='01').forEach(p=>{n++;const lines=[];(p.blocks||[]).forEach(b=>(b.lines||[]).forEach(l=>{if(l[3]==='*'&&p.ex!=='Podcasts'||!l[2]||/\(EN\)$/.test(l[3]||''))return;lines.push(l)}));
     const gl=G.L[p.id],m=G.meta[p.id];if(!gl||!gl.length)return;
     if(!m||m[0]!==lines.length)return;            /* transcript changed since deend-data.json was built: skip */
     const items=gl.map(([li,gaps])=>{const l=lines[li];if(!l)return null;

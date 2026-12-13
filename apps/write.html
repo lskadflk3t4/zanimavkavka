@@ -273,7 +273,7 @@ function loadSrc(src){if(CACHE[src.k])return CACHE[src.k];let p;
   if(src.kind==='rul')p=get('apps/rul.html',true).then(h=>{const a=h.indexOf('<script id="lessonsData" type="application/json">');if(a<0)throw new Error('no data');const st=h.indexOf('>',a)+1,en=h.indexOf('<\/script>',st);
     return JSON.parse(h.slice(st,en)).map(l=>({key:'rul:'+l.id,id:l.id,title:l.title,sub:l.titleFr||'',au:'audio-ru/'+l.id+'.mp3',
       lines:l.sents.filter(x=>x.t==='n'||x.t==='q').map((x,i)=>({s:x.s,e:x.e,t:x.ru,tr:x.fr,b:0}))})).filter(e=>e.lines.length)});
-  else if(src.kind==='dehoer')p=get('dehoer-data.json').then(d=>d.parts.filter(p=>p.id!=='01').map(p=>{const lines=[];(p.blocks||[]).forEach((b,bi)=>(b.lines||[]).forEach(l=>{if(l[3]==='*'||!l[2])return;lines.push({s:l[0],e:l[1],t:l[2],b:bi})}));
+  else if(src.kind==='dehoer')p=get('dehoer-data.json').then(d=>d.parts.filter(p=>p.id!=='01').map(p=>{const lines=[];(p.blocks||[]).forEach((b,bi)=>(b.lines||[]).forEach(l=>{if(l[3]==='*'&&p.ex!=='Podcasts'||!l[2]||/\(EN\)$/.test(l[3]||''))return;lines.push({s:l[0],e:l[1],t:l[2],b:bi})}));
       return {key:'dehoer:'+p.id,id:p.id,title:p.title,sub:p.ex,au:p.video?'video-de/'+p.id+'.mp4':'audio-de/'+p.id+'.webm',lines}}).filter(e=>e.lines.length));
   else p=get(src.url).then(d=>Object.values(d.p).filter(p=>p.kind!=='list').map(p=>{const lines=[];(p.blocks||[]).forEach((b,bi)=>(b.lines||[]).forEach(l=>{if(!l[2])return;lines.push({s:l[0],e:l[1],t:l[2],py:l[3]||'',tr:l[4]||'',b:bi})}));
       return {key:src.k+':'+p.id,id:p.id,title:(p.zh?p.zh+' · ':'')+(p.title||''),sub:p.sub||'',au:src.au(p.id),lines}}).filter(e=>e.lines.length));

@@ -83,7 +83,8 @@ def de_corpus():
         recs.append(r)
         for b in p.get('blocks') or []:
             for l in b.get('lines') or []:
-                if len(l) > 3 and l[3] == '*' or not l[2]:
+                # '*' marks the announcer in exam recordings (skip) but the narrator in podcasts (keep); '(EN)' speakers talk English
+                if len(l) > 3 and l[3] == '*' and p.get('ex') != 'Podcasts' or not l[2] or len(l) > 3 and str(l[3]).endswith('(EN)'):
                     continue
                 lines.append(dict(r=ri, s=l[0], e=l[1], t=l[2], tr=''))
     return recs, lines, d
