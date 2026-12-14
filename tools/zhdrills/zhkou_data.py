@@ -119,3 +119,9 @@ ITEMS = {
  S('You confirm, casually: “Right, right.”', '💬 你明天九点到，对吧？', '对对对。|是是是吗。|好的好吗。', card='fillers'),
 ],
 }
+
+# added December 2026 (patterns of the list that had no task yet; everything above is unchanged)
+ITEMS['k8'] += [
+ S('Playful surprise: oh hey, you’re here!', '', '哟，你来了！|哦，你来吗！|嗯，你来呢！', card='interj', note='哟 / 喔 = oh! (surprised, playful).'),
+ S('You want to add one more point.', '', '另外，我还想说一件事。|别的，我还想说一件事。|其他，我还想说一件事。', card='erqie', note='另外 = also, in addition (starting a new point).'),
+]

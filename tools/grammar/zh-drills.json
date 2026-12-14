@@ -6,11 +6,23 @@
 "口语 · 语气 Particles & tone"
 ]
 ],
+"adj-attr": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
 "adverb-pos": [
 [
 "zhpat",
 "s10",
 "句型 · 10 · 副词 Adverb position"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "anota": [
@@ -23,6 +35,11 @@
 "zhreal",
 "g:anota",
 "语料 · A 不 A questions (去不去？)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "anzhao": [
@@ -42,6 +59,11 @@
 "zhreal",
 "g:ba",
 "语料 · 把 sentences"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "ba-must": [
@@ -87,6 +109,11 @@
 "zhreal",
 "g:bei",
 "语料 · 被 passive"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "bei-part": [
@@ -106,6 +133,11 @@
 "zhreal",
 "g:bi",
 "语料 · 比 comparisons"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "bi-de-duo": [
@@ -113,6 +145,11 @@
 "zhpat",
 "s9",
 "句型 · 9 · 比较 Comparison"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "bie": [
@@ -125,6 +162,25 @@
 "zhreal",
 "g:biele",
 "语料 · 别…了 (stop doing)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
+]
+],
+"bignum": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"bing": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
 ]
 ],
 "bu-mei": [
@@ -137,6 +193,11 @@
 "zhreal",
 "g:haimei",
 "语料 · 还没…呢 (not yet)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "bu-tai": [
@@ -203,6 +264,13 @@
 "口语 · 听不懂 When you don’t understand"
 ]
 ],
+"clock": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
 "compound-dir": [
 [
 "zhpat",
@@ -231,6 +299,41 @@
 "句型 · 4 · 时间地点 Time & place"
 ]
 ],
+"dates": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"de-attr": [
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
+]
+],
+"de-nominal": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"de-poss": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"degree-adv": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+]
+],
 "degree-comp": [
 [
 "zhpat",
@@ -241,6 +344,11 @@
 "zhreal",
 "g:degree",
 "语料 · V 得 + how (degree complement)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "dehua": [
@@ -264,6 +372,13 @@
 "句型 · 4 · 时间地点 Time & place"
 ]
 ],
+"di-adv": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
 "dou": [
 [
 "zhpat",
@@ -271,11 +386,37 @@
 "句型 · 10 · 副词 Adverb position"
 ]
 ],
+"dui-laishuo": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+]
+],
+"duo-adj": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
+"duoshao-q": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
 "dur-comp": [
 [
 "zhpat",
 "s7",
 "句型 · 7 · 补语 Complements"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "er-liang": [
@@ -283,6 +424,18 @@
 "zhpat",
 "s15",
 "句型 · 15 · 找错 Common mistakes"
+],
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"erqie": [
+[
+"zhkou",
+"k8",
+"口语 · 嗯… Fillers & interjections"
 ]
 ],
 "eryi": [
@@ -311,6 +464,11 @@
 "zhpat",
 "s7",
 "句型 · 7 · 补语 Complements"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "gang": [
@@ -351,6 +509,11 @@
 "zhreal",
 "g:guo",
 "语料 · V 过 (have ever done)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "hai": [
@@ -372,6 +535,11 @@
 "zhpat",
 "s3",
 "句型 · 3 · 问句 Questions"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "haoxiang": [
@@ -381,11 +549,23 @@
 "口语 · 看法 Opinions & agreeing"
 ]
 ],
+"hebi": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
 "hui": [
 [
 "zhpat",
 "s6",
 "句型 · 6 · 能愿动词 Modal verbs"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "hui-neng-keyi": [
@@ -414,6 +594,20 @@
 "口语 · 请求 Asking & ordering"
 ]
 ],
+"ji-le": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"jianzhi": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
 "jihu": [
 [
 "zhreal",
@@ -438,6 +632,11 @@
 "zhreal",
 "g:jiucai",
 "语料 · 就 or 才? (sooner / later than expected)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "ken-gan": [
@@ -457,6 +656,11 @@
 "zhkou",
 "k1",
 "口语 · 请求 Asking & ordering"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "la-lou": [
@@ -499,6 +703,11 @@
 "zhpat",
 "s5",
 "句型 · 5 · 了 过 着 Aspect"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "li-cong": [
@@ -506,6 +715,11 @@
 "zhpat",
 "s4",
 "句型 · 4 · 时间地点 Time & place"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "lian-dou": [
@@ -532,6 +746,11 @@
 "zhpat",
 "s3",
 "句型 · 3 · 问句 Questions"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "ma-obvious": [
@@ -553,6 +772,11 @@
 "zhpat",
 "s9",
 "句型 · 9 · 比较 Comparison"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "modal-pos": [
@@ -562,11 +786,23 @@
 "句型 · 6 · 能愿动词 Modal verbs"
 ]
 ],
+"money": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
 "mw-container": [
 [
 "zhkou",
 "k1",
 "口语 · 请求 Asking & ordering"
+],
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
 ]
 ],
 "mw-rule": [
@@ -574,6 +810,18 @@
 "zhpat",
 "s15",
 "句型 · 15 · 找错 Common mistakes"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
+]
+],
+"mw-shuang": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
 ]
 ],
 "nandao": [
@@ -609,6 +857,27 @@
 "句型 · 6 · 能愿动词 Modal verbs"
 ]
 ],
+"numbers": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"ordinal": [
+[
+"zhpat",
+"s12",
+"句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"pianpian": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
 "ping-chen": [
 [
 "zhprep",
@@ -621,6 +890,11 @@
 "zhpat",
 "s1",
 "句型 · 1 · 基本句 Basic structure"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "politeness": [
@@ -659,6 +933,11 @@
 "zhkou",
 "k6",
 "口语 · 听不懂 When you don’t understand"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "prep-intro": [
@@ -694,6 +973,18 @@
 "zhpat",
 "s3",
 "句型 · 3 · 问句 Questions"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
+]
+],
+"redup-adj": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
 ]
 ],
 "redup-verb": [
@@ -718,6 +1009,18 @@
 ]
 ],
 "res-wan": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
+]
+],
+"res-zhu": [
 [
 "zhpat",
 "s7",
@@ -750,6 +1053,11 @@
 "zhpat",
 "s1",
 "句型 · 1 · 基本句 Basic structure"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "shenzhi": [
@@ -776,6 +1084,11 @@
 "zhreal",
 "g:shide",
 "语料 · 是…的 (focus on when / where / how)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "simple-dir": [
@@ -818,6 +1131,11 @@
 "zhpat",
 "s4",
 "句型 · 4 · 时间地点 Time & place"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "tongguo": [
@@ -891,6 +1209,11 @@
 "zhkou",
 "k1",
 "口语 · 请求 Asking & ordering"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "xiaqu-cont": [
@@ -917,6 +1240,11 @@
 "zhreal",
 "g:kuaile",
 "语料 · 快 / 快要 / 就要…了 (about to)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "yao-want": [
@@ -964,6 +1292,11 @@
 "zhreal",
 "g:yijiu",
 "语料 · 一…就 (as soon as)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "yibian": [
@@ -976,6 +1309,11 @@
 "zhreal",
 "g:yibian",
 "语料 · 一边…一边"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "yidian-compare": [
@@ -1016,6 +1354,11 @@
 "zhkou",
 "k4",
 "口语 · 看法 Opinions & agreeing"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "yinwei": [
@@ -1061,6 +1404,11 @@
 "zhreal",
 "g:yiyang",
 "语料 · 跟 / 像…一样"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "yizhi": [
@@ -1096,6 +1444,11 @@
 "zhpat",
 "s4",
 "句型 · 4 · 时间地点 Time & place"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "you-zai-hai": [
@@ -1103,6 +1456,11 @@
 "zhpat",
 "s10",
 "句型 · 10 · 副词 Adverb position"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "youdianr": [
@@ -1122,6 +1480,11 @@
 "zhreal",
 "g:youyou",
 "语料 · 又…又 (both … and)"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "yue-lai-yue": [
@@ -1134,6 +1497,11 @@
 "zhreal",
 "g:ylyue",
 "语料 · 越来越"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "yue-yue": [
@@ -1167,6 +1535,11 @@
 "zhpat",
 "s5",
 "句型 · 5 · 了 过 着 Aspect"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "zai-then": [
@@ -1188,6 +1561,11 @@
 "zhpat",
 "s1",
 "句型 · 1 · 基本句 Basic structure"
+],
+[
+"zhpat",
+"fr",
+"句型 · 🔄 Fresh sentences"
 ]
 ],
 "zhe": [
@@ -1235,6 +1613,13 @@
 "zhprep",
 "more",
 "介词 · 更多介词 More prepositions"
+]
+],
+"zhongyu": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
 ]
 ],
 "zui": [

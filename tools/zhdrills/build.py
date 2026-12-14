@@ -188,14 +188,114 @@ HEAD = open(os.path.join(HERE, 'head.html'), encoding='utf-8').read()
 ENGINE = open(os.path.join(HERE, 'engine.js'), encoding='utf-8').read()
 
 
+# ---------- 句型 extras (December 2026): 🔄 fresh sentences, ✍ find & fix, ⚖ contrast pairs, 🎧 real speech ----------
+PART = {'得': 'de', '了': 'le', '地': 'de', '的': 'de', '着': 'zhe', '吗': 'ma', '呢': 'ne', '吧': 'ba'}
+QRE = re.compile(r'吗$|什么|哪儿|哪里|谁|怎么样|什么时候')
+
+
+def tile_py(raw):
+    """pinyin of one tile; a lone particle gets its neutral reading (得 de, 了 le …)"""
+    return PART[raw] if raw in PART else py(raw)
+
+
+def punct(raw_joined, q=False):
+    c = clean(raw_joined)
+    if re.search(r'[。？！?!]$', c):
+        return raw_joined
+    return raw_joined + ('？' if q or QRE.search(c) else '。')
+
+
+def fresh_items(PATS):
+    out = []
+    for p in PATS:
+        vs = []
+        for row in p['rows']:
+            zh, en = row[0], row[1]
+            o = row[2] if len(row) > 2 else {}
+            raw = zh.split('|')
+            q = p['q']
+            ans_raw = [punct(''.join(raw), q)] + [punct(''.join(a.split('|')), q) for a in o.get('alts', [])]
+            ans_raw = uniq(ans_raw)
+            tiles = [clean(t) for t in raw]
+            traps = [t for t in o.get('traps', p['traps']) if t not in tiles]
+            v = dict(en=en, ans=[clean(a) for a in ans_raw], pya=[py(a) for a in ans_raw], t=tiles, tp=[tile_py(t) for t in raw])
+            if traps:
+                v['dec'] = traps
+                v['dtp'] = [tile_py(t) for t in traps]
+            g = o.get('gap', p['gap'])
+            if g and g[0] in tiles:
+                i = tiles.index(g[0])
+                gs = ''.join(tiles[:i]) + '＿' + ''.join(tiles[i + 1:])
+                gs = clean(punct(gs, q)) if not re.search(r'[。？！]$', gs) else gs
+                if QRE.search(gs.replace('＿', g[0])) and gs.endswith('。'):
+                    gs = gs[:-1] + '？'
+                v['g'] = dict(s=gs, o=[[g[0], 2]] + [[d.lstrip('~'), 1 if d.startswith('~') else 0] for d in g[1]], py=pygap(gs))
+            vs.append(v)
+        out.append(dict(k='pat', name=p['name'], en=p['name'], card=p['card'], note=p['note'], v=vs))
+    return out
+
+
+def fix_items(FIX):
+    out = []
+    for f in FIX:
+        w = [clean(t) for t in f['toks']]
+        if f['ok']:
+            ans = [punct(''.join(f['toks']))]
+        else:
+            ans = uniq(f['fix'])
+        d = dict(k='fix', en=f['en'], w=w, wp=[tile_py(t) for t in f['toks']], bad=f['bad'], ok=f['ok'],
+                 ans=[clean(a) for a in ans], pya=[py(a) for a in ans], note=f['note'], card=f['card'], q=''.join(w))
+        out.append(d)
+    return out
+
+
+def contrast_items(PAIRS):
+    out = []
+    for p in PAIRS:
+        for en, s_, opts, note in p['items']:
+            d = M(en, s_, opts, note=note, card=p['card'])
+            d['pair'] = p['id']
+            out.append(d)
+    return out
+
+
+def real_examples(cards, per=4):
+    """up to 4 short sentences per 💡 card from 语料 (your own recordings), for “Heard in your recordings”"""
+    try:
+        real = json.load(open(os.path.join(ROOT, 'real-zh.json'), encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+    recs, out = real.get('recs', []), {}
+    for k, g in real.get('gram', {}).items():
+        c = g.get('c')
+        if c not in cards:
+            continue
+        its = [it for it in g.get('items', []) if it.get('tr') and 6 <= len(it['t']) <= 26 and it.get('r') is not None and it['r'] < len(recs)]
+        def level(it):   # your textbook listenings first, native / hard recordings last (you are at about HSK 2)
+            r = recs[it['r']]
+            lab = ' '.join(str(z) for z in r[3:5]).lower()
+            return 0 if '听力' in lab else 2 if 'hard' in lab else 1.5 if 'native' in lab else 1
+        its.sort(key=lambda it: (level(it), len(it['t']), it['t']))
+        seen, pick = {e['t'] for e in out.get(c, [])}, []
+        for it in its:
+            if it['t'] not in seen and len(pick) < per:
+                seen.add(it['t'])
+                pick.append(it)
+        for it in pick:
+            r = recs[it['r']]
+            out.setdefault(c, []).append(dict(t=it['t'], py=it.get('py', ''), tr=it['tr'], g=[[z[0], z[1]] for z in it.get('g', [])],
+                                              u=r[2], f=r[0], p=r[1], src=(str(r[4]) + ' · ' if len(r) > 4 and r[4] else '') + str(r[3]), s=it['s'], e=it['e']))
+    return out
+
+
 def items_of(data):
     out = []
     for sec, its in data.ITEMS.items():
         for x in its:
             x = dict(x, sec=sec, lang='zh')
-            key = x.get('q') or x.get('s') or (x.get('ans') or [''])[0] or x.get('full', '')
+            key = x.get('q') or x.get('s') or (x.get('ans') or [''])[0] or x.get('full', '') or x.get('name', '')
             x['id'] = _id(sec, x['k'], x['en'], key)
-            out.append({k: v for k, v in x.items() if v not in ('', None, [])})
+            out.append({k: v for k, v in x.items() if v not in ('', None, []) or k == 'bad'})
     ids = [x['id'] for x in out]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
@@ -203,13 +303,25 @@ def items_of(data):
     return out
 
 
-def page(data, title_tag, ref):
+def page(data, title_tag, ref, extra=None):
     cfg = dict(title=data.TITLE, docTitle=data.DOC_TITLE,
                secs=[dict(id=s[0], t=s[1], d=s[2], card=s[3]) for s in data.SECS],
                items=items_of(data), ref=ref, pinyin=True, langName={'zh': '中文'}, intro=data.INTRO)
+    cfg.update(extra or {})
     head = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(title_tag) + '</title>', HEAD, count=1)
     txt = json.dumps(cfg, ensure_ascii=False, separators=(', ', ': ')).replace('</', '<\\/')
     return head + '<script>\nvar CFG=' + txt + ';\n' + ENGINE, cfg
+
+
+NEW_SECS = [
+    ('fr', '🔄 新句子 Fresh sentences', 'a new sentence on every review · single-word tiles with traps · translate and type · learned after 3 different sentences', 'wordorder'),
+    ('fx', '✍ 改错 Find & fix', 'tap the mistake, then type the corrected sentence · some sentences only look wrong', 'wordorder'),
+    ('cx', '⚖ 对比 Contrast pairs', '不/没 · 就/才 · 又/再 · 了/过 · 有点儿/一点儿 · 会/能/可以 · 的/得/地 · 还是/或者 · 二/两 · 有/在', 'bu-mei'),
+]
+NEW_INTRO = (' <br><br><b>New:</b> 🔄 <i>Fresh sentences</i> gives you a different sentence for the same pattern on every review, '
+             'so you practise the rule rather than one sentence; ✍ <i>Find & fix</i> asks you to locate the mistake and type the fix; '
+             '⚖ <i>Contrast rounds</i> (below the sections) mix just one confusable pair. Once you know a pattern, '
+             '🎧 a sentence from your own recordings (语料) appears under the answer.')
 
 
 def write(name, txt):
@@ -232,11 +344,29 @@ def main():
             sec = max(secs, key=lambda k: (secs[k], k != 's15'))   # the section with most items on this card
             links.setdefault(c, []).append([fid, sec, label + ' · ' + names[sec]])
 
-    txt, cfg = page(zhpat_data, '中文 · 句型 Sentence patterns',
+    import zhpat_fresh, zhpat_fix, zhpat_contrast
+
+    class PAT:   # the existing sections, then 🔄 fresh sentences, ✍ find & fix, ⚖ contrast pairs
+        TITLE, DOC_TITLE, INTRO = zhpat_data.TITLE, zhpat_data.DOC_TITLE, zhpat_data.INTRO + NEW_INTRO
+        SECS = list(zhpat_data.SECS) + NEW_SECS
+        ITEMS = dict(zhpat_data.ITEMS, fr=fresh_items(zhpat_fresh.PATS), fx=fix_items(zhpat_fix.FIX), cx=contrast_items(zhpat_contrast.PAIRS))
+    cards = {x.get('card') for its in PAT.ITEMS.values() for x in its if x.get('card')}
+    extra = dict(fade=True, learnN=3, real=real_examples(cards),
+                 pairs=[dict(id=p['id'], t=p['t'], d=p['d']) for p in zhpat_contrast.PAIRS])
+    txt, cfg = page(PAT, '中文 · 句型 Sentence patterns',
                     ref_of(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '12', '15'],
-                           'Your spoken-grammar list. Connectors (11) are in 关联词, particles and daily phrases (13–14) in 口语, prepositions (16) in 介词.'))
+                           'Your spoken-grammar list. Connectors (11) are in 关联词, particles and daily phrases (13–14) in 口语, prepositions (16) in 介词.'), extra)
     write('zhpat.html', txt)
-    link(cfg, 'zhpat', '句型')
+    old_secs = [s[0] for s in zhpat_data.SECS]
+    link(dict(items=[x for x in cfg['items'] if x['sec'] in old_secs], secs=cfg['secs']), 'zhpat', '句型')
+    for x in cfg['items']:
+        if x['sec'] == 'fr':
+            e = ['zhpat', 'fr', '句型 · 🔄 Fresh sentences']
+            if e not in links.setdefault(x['card'], []):
+                links[x['card']].append(e)
+    print('句型 extras:', len(PAT.ITEMS['fr']), 'patterns ·', sum(len(p['v']) for p in PAT.ITEMS['fr']), 'sentences ·',
+          len(PAT.ITEMS['fx']), 'find & fix ·', len(PAT.ITEMS['cx']), 'contrast in', len(zhpat_contrast.PAIRS), 'pairs ·',
+          len(extra['real']), 'cards with real-speech examples')
     n_pat = len(cfg['items'])
 
     txt, cfg = page(zhkou_data, '中文 · 口语 Daily phrases',
@@ -258,6 +388,15 @@ def main():
     except FileNotFoundError:
         pass
     out = os.path.join(ROOT, 'tools', 'grammar', 'zh-drills.json')
+    try:   # links that already exist stay exactly as they are; new ones are added after them
+        old = json.load(open(out, encoding='utf-8'))
+    except FileNotFoundError:
+        old = {}
+    merged = {c: list(v) for c, v in old.items()}
+    for c, v in links.items():
+        have = {(e[0], e[1]) for e in merged.setdefault(c, [])}
+        merged[c] += [e for e in v if (e[0], e[1]) not in have]
+    links = merged
     json.dump(dict(sorted(links.items())), open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('tools/grammar/zh-drills.json', len(links), 'cards with ▶ Practise')
     print('items: 句型', n_pat, '· 口语', n_kou, '· 介词 更多介词', n_prep)

@@ -26,6 +26,7 @@ SECS = [
  ('s8', '8 · 把 被 是…的 Key constructions', '把 · 被 · 是…的 · 连…都 · 看看 · 一…就 · 又…又', 'ba-basic'),
  ('s9', '9 · 比较 Comparison', '比 · 没有…那么 · 跟…一样 · 越来越 · 最', 'bi'),
  ('s10', '10 · 副词 Adverb position', '也 · 都 · 还 · 就 / 才 · 又 / 再 · 只 — always before the verb', 'adverb-pos'),
+ ('s12', '12 · 的 量词 数字 Modifiers, measure words & numbers', '的 / 地 / 得 · 好人 · 两 or 二 · 瓶 杯 本 · 块 毛 · 点 刻 · 号 · 第 · 万', 'de-di-de'),
  ('s15', '15 · 找错 Common mistakes', 'Correct or not? The classic learner errors — and sentences that only look wrong', 'wordorder'),
 ]
 
@@ -289,3 +290,65 @@ ITEMS = {
  E('Did you eat?', '你吃饭了没有？', True, '', 'Correct: V 了 + 没有 is a common question.', card='anota'),
 ],
 }
+
+# ------------------------------------------------------------------ added December 2026: the patterns of the list that had no task yet
+# (appended to their sections; everything above is unchanged)
+ITEMS['s1'] += [
+ B('Beijing’s winters are cold.', ['北京', '冬天', '很', '冷'], dec=['是'], card='topic',
+   note='Topic (北京), then a comment that has its own subject (冬天很冷).'),
+ B('This restaurant — the food is cheap.', ['这家饭馆', '菜', '很', '便宜'], card='topic', note='Topic + subject + adjective: very common in speech.'),
+]
+ITEMS['s2'] += [
+ M('I actually didn’t know (whatever you think).', '我＿不知道。', '并|也|就', card='bing', note='并不 / 并没有 = actually not — it contradicts what someone assumes.'),
+ M('He didn’t actually go.', '他并＿去。', '没有|不是|别', card='bing'),
+ B('Everybody likes him. (There’s nobody who doesn’t.)', ['没有', '人', '不', '喜欢', '他'], card='bu-mei', note='没有人不… = there’s no one who doesn’t …: a strong “everybody”.'),
+]
+ITEMS['s3'] += [
+ M('You’re tired, aren’t you?', '你＿累了？', '是不是|吗是|有没有', card='duoshao-q', note='是不是 + statement = checking something you suspect.'),
+ B('Is he coming tomorrow? (I think so)', ['他', '是不是', '明天', '来'], ans=['他是不是明天来？', '他明天是不是来？'], card='duoshao-q'),
+ M('How old are you? (to an adult)', '你今年＿？', '多大|~几岁|多少', card='duo-adj', note='多大 for adults; 几岁 for children.'),
+ M('What are you doing?', '你在＿？', '干什么|怎么|什么样', card='qwords', note='干什么 / 干嘛 = what are you doing (spoken).'),
+ M('Why bother taking a taxi? It’s really close.', '＿坐出租车？很近。', '何必|为什么不|怎么不', card='hebi', note='何必 = why bother. 为什么不 would mean “why not”.'),
+ B('Eat whatever you want.', ['你', '想', '吃', '什么', '就', '吃', '什么'], card='qword-indef', note='Question word … 就 … same question word = whatever / wherever.'),
+]
+ITEMS['s7'] += [
+ M('Throw it away.', '把它扔＿。', '掉|完|到', card='res-zhu', note='V + 掉 = get rid of: 扔掉, 忘掉, 吃掉.'),
+ M('Don’t look down on people.', '别看不＿人。', '起|了|懂', card='pot-qi', note='看不起 = look down on.'),
+ M('She was incredibly happy.', '她高兴得＿。', '不得了|很多|非常', card='ji-le', note='Adjective + 得不得了 = extremely.'),
+ B('I waited ages for you.', ['我', '等', '你', '等', '了', '半天'], card='dur-comp', note='With an object, repeat the verb before the duration.'),
+]
+ITEMS['s8'] += [
+ B('Don’t forget the keys.', ['别', '把', '钥匙', '忘', '了'], card='ba-basic', note='别把 + thing + verb + 了 = don’t let it happen.'),
+ M('Let’s take a little break.', '我们＿吧。', '休息休息|休休息息|休息一休息', card='redup-verb', note='Two-syllable verbs double as ABAB: 休息休息.'),
+ M('They went home happily.', '他们＿地回家了。', '高高兴兴|高兴高兴|很高兴高兴', card='redup-adj', note='Two-syllable adjectives double as AABB: 高高兴兴.'),
+ B('For me, this is too hard.', ['对', '我', '来说', '这', '太', '难', '了'], ans=['对我来说，这太难了。', '对我来说这太难了。'], card='dui-laishuo'),
+]
+ITEMS['s9'] += [
+ M('This dish isn’t that tasty.', '这个菜＿好吃。', '不怎么|不什么|没怎么', card='degree-adv', note='不怎么 + adjective = not very.'),
+]
+ITEMS['s10'] += [
+ M('Are you going or not, really?', '你＿去不去？', '到底|终于|已经', card='zhongyu', note='到底 in a question = really, after all (impatient).'),
+ M('That’s simply amazing!', '这＿太好了！', '简直|终于|一直', card='jianzhi'),
+ M('I told him not to go, but he just had to go.', '我让他别去，他＿要去。', '偏偏|一直|已经', card='pianpian', note='偏偏 = insists on doing the opposite.'),
+]
+ITEMS['s12'] = [
+ M('He’s a good person.', '他是一个好＿。', '人|地人|得人', card='adj-attr', note='One-syllable adjectives join the noun directly: 好人, 新车, 大房子.'),
+ M('a very good friend', '很好＿朋友', '的|地|得', card='adj-attr', note='With 很 (or a longer adjective) you need 的.'),
+ M('my mom', '我＿妈妈', '∅|~的|得', card='de-poss', note='Close family and “our company”: 的 is usually dropped.'),
+ M('I want the red one.', '我要红＿。', '的|得|地', card='de-nominal', note='Adjective + 的 can stand for “the … one”.'),
+ M('He walked away slowly.', '他慢慢＿走了。', '地|的|得', card='di-adv'),
+ M('two bottles of water', '两＿水', '瓶|个|本', card='mw-container'),
+ M('a pair of shoes', '一＿鞋', '双|个|条', card='mw-shuang'),
+ M('Today is the fourteenth.', '今天十四＿。', '号|日子|天', card='dates', note='Spoken dates use 号.'),
+ M('It’s a quarter past three.', '现在三点一＿。', '刻|半|分', card='clock'),
+ M('3.50 yuan', '三块＿', '五|~半|五十', card='money', note='Spoken: 三块五 (or 三块半).'),
+ M('ten thousand', '一＿', '万|千|百', card='bignum', note='Chinese counts in 万 (10,000): 十万 = 100,000.'),
+ M('the first time', '＿一次', '第|是|个', card='ordinal'),
+ T('Say: two books.', ['两本书'], card='er-liang'),
+ T('Say: twenty people.', ['二十个人'], card='numbers'),
+ E('twenty people', '两十个人', False, '二十个人', 'Inside a bigger number it’s 二: 二十. 两 is only for the amount before a measure word.', card='er-liang'),
+ E('It’s two o’clock.', '现在两点。', True, '', 'Correct: two o’clock is 两点.', card='clock'),
+]
+ITEMS['s15'] += [
+ E('I really like eating.', '我很喜欢吃饭很多。', False, '我很喜欢吃饭。', 'One degree word is enough; 很多 doesn’t go at the end like “a lot”.', card='degree-adv'),
+]
