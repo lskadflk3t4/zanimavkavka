@@ -28,7 +28,9 @@
   var LESS=[[1,12],[13,23],[24,35],[36,45],[46,53],[54,63],[64,71],[72,82],[83,91],[92,101],[102,109],[110,119],[120,128],[129,136]];
   var pal=null;
   function entries(){var E=[];var T=tabs();
-    T.forEach(function(b,i){var id=tabId(b),nm=tabName(b);E.push({l:nm,s:'Language · Alt+'+(i+1),k:id,run:function(){openTab(id)}});
+    var TG=window.__dpTags;
+    function tagK(id){if(!TG)return '';var t=TG.of(id);return t.length?' '+t.map(function(x){return '#'+x+' #'+norm0(TG.label(x))}).join(' '):''}
+    T.forEach(function(b,i){var id=tabId(b),nm=tabName(b),LO=window.__dpLangOf?window.__dpLangOf(id):null,lnm=LO&&LO.id!==id?LO.label:'';E.push({l:nm,s:'Language · Alt+'+(i+1),k:id+tagK(id)+(lnm?' '+lnm:''),tg:TG?TG.of(id):[],ln:lnm,run:function(){openTab(id)}});
       E.push({l:nm+' · redo my mistakes',s:'Mistakes',k:id+' mistakes fehler review',run:function(){whenReady(id,function(w){return w.__mgate},function(w){try{w.__mgate.start()}catch(e){}})}});
       var f=frameOf(id),w=null;try{w=f&&f.contentWindow}catch(e){}
       if(w&&w.document&&w.document.readyState==='complete'){
@@ -54,11 +56,18 @@
       [['part','This part'],['due','Today’s review'],['lesson','Lesson mix'],['pat','By pattern']].forEach(function(m){E.push({l:'听力 builder · '+m[1],s:'Listening builder',k:'zhl builder 造句 '+m[1]+' '+m[0],run:function(){zhlBuild(m[0])}})});
       var FEAT={ba:'把 sentences',bei:'被 passive',shide:'是…的',le:'了',guo:'过 (experience)',zhe:'着',de2:'得 complements',bi:'比 comparisons',yiyang:'跟…一样',yueyue:'越…越',yinwei:'因为… 所以',suiran:'虽然… 但是',ruguo:'如果 / 要是',yijiu:'一…就',lian:'连…都 / 也',chule:'除了…',budan:'不但 / 不光… 而且',youyou:'又…又 / 既…又',jiran:'既然…就',zhiyao:'只要 / 只有',buguan:'不管 / 无论 / 即使',jiucai:'就 and 才',zaiyou:'再 and 又',neg:'不 / 没',q:'Questions',cong:'从…到 / 离',prep:'给 / 对 / 跟 / 向',mw:'Measure words',time:'Time words',modal:'会 / 能 / 要 / 想',de1:'的 descriptions'};
       Object.keys(FEAT).forEach(function(f){E.push({l:'听力 builder · pattern '+FEAT[f],s:'Grammar point',k:'zhl builder pattern grammar '+FEAT[f]+' '+f,run:function(){zhlBuild('pat',f)}})})}
+    /* tags: #grammar, #connectors, #quick … list the drills; the 🏷 entry filters the menu */
+    if(TG)TG.TAGS.forEach(function(t){E.push({l:'🏷 '+t[1]+' — filter the menu',s:'Tag · '+({skill:'skill',topic:'topic',session:'session'})[t[2]],k:'#'+t[0]+' #'+norm0(t[1])+' tag filter '+(TG.HINT[t[0]]||''),tagOf:t[0],run:function(){TG.set([t[0]]);showMenu()}})});
     E.push({l:'Today',s:'Tool · Alt+0',k:'today home due review streak continue',run:function(){if(window.__dpToday)window.__dpToday()}});
     E.push({l:'Overview of all languages',s:'Tool',k:'overview dashboard progress',run:dash});
     E.push({l:'Keyboard shortcuts',s:'Tool · ?',k:'keyboard shortcuts help keys',run:function(){var w=curWin();if(w)w.postMessage({dp:'sheet'},'*')}});
     E.push({l:'Bigger text',s:'Tool',k:'text size zoom bigger larger',run:function(){setZoom(1)}},{l:'Smaller text',s:'Tool',k:'text size zoom smaller',run:function(){setZoom(-1)}},{l:'Normal text size',s:'Tool',k:'text size zoom reset normal',run:function(){setZoom(0)}});
     return E}
+  function norm0(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,'').replace(/\s+/g,'-').replace(/^-+|-+$/g,'')}
+  function showMenu(){var sm=matchMedia('(max-width:640px)').matches;try{localStorage.setItem('drillpack:shell:tagopen','1')}catch(e){}
+    if(sm){var lp=document.getElementById('lp');if(lp)lp.click();return}
+    if(document.body.classList.contains('v3s-off')){var o=document.querySelector('.v3open');if(o)o.click()}
+    if(window.__dpSidePaint)window.__dpSidePaint()}
   function openSec(id,t){whenReady(id,function(w){return w.document.querySelector('[role=tab]')},function(w){var tb=[].slice.call(w.document.querySelectorAll('[role=tab]')).filter(function(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll('small,.n,sup,b'),function(y){y.remove()});var tx=(c.querySelector('.te')||c).textContent.replace(/\s+/g,' ').trim();return tx===t||tx.indexOf(t)>=0})[0];if(tb)tb.click()})}
   function openPart(id,pid,grp){whenReady(id,function(w){var p=w.document.getElementById('psel');return p&&p.options.length>1},function(w){var p=w.document.getElementById('psel');
     if(w.document.getElementById('allparts')||/^#p\d/.test(w.location.hash||'')){w.location.hash='#p'+pid;return}
@@ -70,10 +79,18 @@
     if(pat){var n=0;(function f(){var c=w.document.querySelector('.patb[data-pat="'+pat+'"]');if(c){c.click();setTimeout(function(){var h=w.document.getElementById('build');if(h)h.scrollIntoView({block:'start'})},60);return}if(++n<60)setTimeout(f,100)})()}
     else setTimeout(function(){var h=w.document.getElementById('build');if(h)h.scrollIntoView({block:'start'})},200)},150)})}
   function openPal(){if(pal){closePal();return}closeDash();var E=entries(),sel=0,shown=[];
-    var d=document.createElement('div');d.className='dpo-back';d.innerHTML='<div class="dpo" role="dialog" aria-modal="true" aria-label="Jump to"><input type="text" placeholder="Jump to… a drill, section, part (091), episode, lesson, grammar point" aria-label="Jump to" autocomplete="off" spellcheck="false"><ul role="listbox"></ul><div class="foot"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go · <kbd>Esc</kbd> close</div></div>';
+    var d=document.createElement('div');d.className='dpo-back';d.innerHTML='<div class="dpo" role="dialog" aria-modal="true" aria-label="Jump to"><input type="text" placeholder="Jump to… a drill, section, part (091), grammar point — or #tag (#grammar, #connectors, #quick)" aria-label="Jump to" autocomplete="off" spellcheck="false"><ul role="listbox"></ul><div class="foot"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go · <kbd>Esc</kbd> close</div></div>';
     document.body.appendChild(d);pal=d;var inp=d.querySelector('input'),ul=d.querySelector('ul');
     function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+    function tagTok(t){var TG=window.__dpTags,w=t.slice(1);if(!TG||!w)return null;var hit=TG.TAGS.filter(function(x){return x[0].indexOf(w)===0||norm0(x[1]).indexOf(w)===0});return hit.length?hit.map(function(x){return x[0]}):[]}
     function draw(){var q=norm(inp.value.trim()),toks=q.split(/\s+/).filter(Boolean);shown=[];
+      if(toks.some(function(t){return t.charAt(0)==='#'})){var tt=toks.filter(function(t){return t.charAt(0)==='#'}),rest=toks.filter(function(t){return t.charAt(0)!=='#'}),want=tt.map(tagTok);
+        if(tt.length===1&&tt[0]==='#')shown=E.filter(function(x){return x.tagOf});
+        else{shown=E.filter(function(x){return x.tagOf&&want.length===1&&want[0]&&want[0].indexOf(x.tagOf)>=0&&!rest.length});
+          shown=shown.concat(E.filter(function(x){if(!x.tg||!x.tg.length||x.s.indexOf('Language')!==0)return false;if(!want.every(function(w){return w&&w.some(function(t){return x.tg.indexOf(t)>=0})}))return false;var hay=norm(x.l+' '+(x.k||''));return rest.every(function(t){return hay.indexOf(t)>=0})}).map(function(x){var TG=window.__dpTags;return {l:x.l+(x.ln?' · '+x.ln:''),s:x.tg.filter(function(t){return TG.KIND[t]!=='session'||t==='quick'}).map(TG.label).join(', '),run:x.run}}))}
+        shown=shown.slice(0,60);if(sel>=shown.length)sel=0;
+        ul.innerHTML=shown.length?shown.map(function(x,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i===sel)+'"><span>'+esc(x.l)+'</span><small>'+esc(x.s||'')+'</small></li>'}).join(''):'<li class="empty">No tag starts with that. Type # alone to see every tag.</li>';
+        var a0=ul.querySelector('[aria-selected="true"]');if(a0)a0.scrollIntoView({block:'nearest'});return}
       var m=q.match(/^(?:part\s*|p)?(\d{1,3})$/);if(m&&+m[1]>=1&&+m[1]<=136){var pid=String(+m[1]).padStart(3,'0');shown.push({l:'听力 part '+pid,s:'Listening part',run:function(){goPart(pid)}})}
       E.forEach(function(x){var hay=norm(x.l+' '+(x.k||'')+' '+(x.s||''));if(toks.every(function(t){return hay.indexOf(t)>=0}))shown.push(x)});
       if(!q)shown=shown.filter(function(x){return x.s&&(x.s.indexOf('Language')===0||x.s==='Tool'||x.s==='Mistakes'||x.s==='Pinned')});

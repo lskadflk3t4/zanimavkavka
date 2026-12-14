@@ -192,6 +192,19 @@ Russian, German and Chinese also have meaning-first modes (the Mode row is split
 - 🔍 **Find the mistake** — tap the wrong word(s); some sentences are correct.
 - 🎧 **Real speech** (German and Chinese) — sentences from Hören and 听力 with their audio: name the relation, then type the missing connector (Chinese: characters or pinyin).
 
+## 🏷 Tags (December 2026)
+
+Every drill has tags. They filter the menu; every drill keeps its one place (Learn · Words · Listen · Write).
+
+- **Skill:** Grammar · Usage (what people actually say: phrases, connectors, register) · Words · Listening · Pronunciation · Writing.
+- **Topic** (the same kind of drill in every language): Connectors · Prepositions · Endings & cases · Word order · Particles · Verbs · Phrases & chunks · Real speech · Academic & analysis. *Connectors* shows 关联词, Konnektoren, Связки, Connecteurs and Connectors together.
+- **Session:** ⏱ Quick (rounds of about 10 tasks) · 🔇 No sound · 🎧 Audio · ⌨ Typing.
+- **Where:** *🏷 Filter by tag* in the side menu (computer) and at the top of the drill list (phone). Tags combine (Grammar + ⏱ Quick); the count shows how many drills match, *Clear* resets. The filter stays on each device.
+- **Search (Ctrl+K):** `#connectors`, `#grammar #quick 中文` … lists the matching drills; `#` alone lists every tag, and choosing a 🏷 entry filters the menu.
+- **Today → Focus:** pick one tag; its drills come first in *Mistakes*, *Due for review* and in sessions (marked with the tag).
+- **Mistakes log:** a *Tag* filter next to Language and Type; *Review* then reviews only that tag.
+- **Editing:** the tags are in `shell/src/tags.js`, one line per drill. A new drill needs a line there (🔇 No sound is added automatically to every drill without 🎧 Audio).
+
 ## 句型 Sentence patterns · 口语 Daily phrases (中文 → Learn)
 
 Your list *Everyday Spoken Chinese: Grammar Patterns* turned into practice (HSK 2 vocabulary). It is kept in `tools/zhdrills/spoken-patterns.md` and shown in each drill's **Rules** tab.

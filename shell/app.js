@@ -652,6 +652,71 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
 })()}
 ;
 
+/* ======================= tags.js — tags on every drill (skill, topic, session) for the filter chips ======================= */
+/* Tags: what each drill trains, across languages.
+   Every drill keeps its one place in the menu (Learn · Words · Listen · Write); tags only filter.
+   Skill = what you practise, Topic = the same kind of drill in every language, Session = when it suits you.
+   A new drill needs one line in DRILL below (its id from drill-code.js / core.js, then its tags).
+   'silent' is not written by hand: every drill without 'audio' gets it. */
+(function(){
+var TAGS=[
+  ['grammar','Grammar','skill'],['usage','Usage','skill'],['words','Words','skill'],
+  ['listening','Listening','skill'],['pron','Pronunciation','skill'],['writing','Writing','skill'],
+  ['connectors','Connectors','topic'],['preps','Prepositions','topic'],['endings','Endings & cases','topic'],
+  ['wordorder','Word order','topic'],['particles','Particles','topic'],['verbs','Verbs','topic'],
+  ['phrases','Phrases & chunks','topic'],['real','Real speech','topic'],['academic','Academic & analysis','topic'],
+  ['quick','⏱ Quick','session'],['silent','🔇 No sound','session'],['audio','🎧 Audio','session'],['typing','⌨ Typing','session']];
+var HINT={grammar:'how sentences are built',usage:'what people actually say: phrases, connectors, register',words:'vocabulary and characters',
+  listening:'recordings and audiobooks',pron:'tones, sounds and homophones',writing:'texts you write yourself',
+  real:'sentences from your own recordings',quick:'rounds of about 10 tasks, a few minutes',silent:'works without sound (bus, library)',
+  audio:'needs sound or headphones',typing:'you type answers: best with a keyboard'};
+var DRILL={
+  /* 中文 */
+  zhpat:'grammar wordorder quick typing', zhkou:'usage phrases particles quick', zhreal:'grammar listening real quick typing',
+  zhpart:'grammar usage particles quick', zhconn:'usage connectors quick typing', zhprep:'grammar preps quick',
+  zhhom:'words pron quick', hsk:'words grammar quick', zhv:'words quick', zhkarten:'words quick',
+  zhl:'listening audio', zhl2:'listening audio', zhmy:'listening audio', zhpod:'listening audio', zhfog:'listening audio', zhalien:'listening audio',
+  zhtone:'pron listening audio quick', zhsent:'listening grammar wordorder real audio quick', zhan:'writing usage academic phrases typing', zhwr:'writing typing',
+  /* Русский */
+  ru:'grammar endings quick typing', rudeprep:'grammar preps quick', ruconn:'usage connectors quick typing',
+  ruend:'grammar listening endings preps real typing', rureal:'grammar listening real quick typing', rul:'listening audio',
+  ruan:'writing usage academic phrases typing', ruwr:'writing typing',
+  /* Deutsch */
+  de:'grammar endings quick typing', satz:'grammar wordorder quick', deirr:'grammar words verbs quick', derek:'grammar usage verbs preps quick',
+  deconn:'usage connectors quick typing', deend:'grammar listening endings preps real typing', dereal:'grammar listening real quick typing',
+  dekarten:'words quick', dehoer:'listening audio', desatz:'listening grammar wordorder real audio quick',
+  deakad:'writing usage academic phrases typing', dean:'writing usage academic phrases typing', dewr:'writing typing',
+  /* Français · English */
+  fr:'grammar quick typing', frconn:'usage connectors quick typing', frakad:'writing usage academic phrases typing', fran:'writing usage academic phrases typing',
+  en:'grammar quick typing', enconn:'usage connectors quick typing',
+  /* on their own */
+  by:'grammar endings quick typing', cu:'grammar words endings quick typing', bridge:'usage words phrases quick'};
+var OF={};Object.keys(DRILL).forEach(function(f){var t=DRILL[f].split(/\s+/);if(t.indexOf('audio')<0)t.push('silent');OF[f]=t});
+var LAB={},KIND={};TAGS.forEach(function(t){LAB[t[0]]=t[1];KIND[t[0]]=t[2]});
+function base(f){return String(f||'').replace(/^(wf|case)-/,'')}
+function of(f){f=base(f);return OF[f]||(f==='derupre'?OF.derek:[])}
+var SK='drillpack:shell:tagf';
+function lg(){try{return JSON.parse(localStorage.getItem(SK)||'[]')||[]}catch(e){return []}}
+function sel(){return lg().filter(function(t){return LAB[t]})}
+function set(a){a=(a||[]).filter(function(t){return LAB[t]});try{localStorage.setItem(SK,JSON.stringify(a))}catch(e){}
+  try{dispatchEvent(new CustomEvent('drillpack:tags',{detail:a}))}catch(e){}}
+function toggle(t){var a=sel(),i=a.indexOf(t);if(i>=0)a.splice(i,1);else{
+    if(t==='silent'){a=a.filter(function(x){return x!=='audio'})}else if(t==='audio'){a=a.filter(function(x){return x!=='silent'})}
+    a.push(t)}set(a)}
+function match(f,a){a=a||sel();if(!a.length)return true;var T=of(f);return a.every(function(t){return T.indexOf(t)>=0})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* the chip panel, the same in the side menu and the phone directory */
+function chips(a,n){a=a||sel();var h='<div class="tg-chips" role="group" aria-label="Filter drills by tag">';
+  [['skill','Skill'],['topic','Topic'],['session','Session']].forEach(function(k){
+    h+='<div class="tg-row"><span class="tg-k">'+k[1]+'</span>'+TAGS.filter(function(t){return t[2]===k[0]}).map(function(t){
+      return '<button type="button" class="tg-c" data-tag="'+t[0]+'" aria-pressed="'+(a.indexOf(t[0])>=0)+'"'+(HINT[t[0]]?' title="'+esc(HINT[t[0]])+'"':'')+'>'+esc(t[1])+'</button>'}).join('')+'</div>'});
+  if(a.length)h+='<div class="tg-row tg-foot"><span class="tg-n">'+(n==null?'':n===0?'No drill has all of these':(n+' drill'+(n===1?'':'s')))+'</span><button type="button" class="tg-clear" data-tagclear="1">Clear</button></div>';
+  return h+'</div>'}
+function summary(a){a=a||sel();return a.map(function(t){return LAB[t]}).join(' + ')}
+window.__dpTags={TAGS:TAGS,HINT:HINT,LAB:LAB,KIND:KIND,DRILL:OF,of:of,sel:sel,set:set,toggle:toggle,match:match,chips:chips,summary:summary,label:function(t){return LAB[t]||t}};
+})();
+;
+
 /* ======================= desk.js — computer: Ctrl+K palette, keys, text size ======================= */
 (function(){
   var bar=document.querySelector('header.bar'),menu=document.getElementById('menu');if(!bar||!menu)return;
@@ -683,7 +748,9 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
   var LESS=[[1,12],[13,23],[24,35],[36,45],[46,53],[54,63],[64,71],[72,82],[83,91],[92,101],[102,109],[110,119],[120,128],[129,136]];
   var pal=null;
   function entries(){var E=[];var T=tabs();
-    T.forEach(function(b,i){var id=tabId(b),nm=tabName(b);E.push({l:nm,s:'Language · Alt+'+(i+1),k:id,run:function(){openTab(id)}});
+    var TG=window.__dpTags;
+    function tagK(id){if(!TG)return '';var t=TG.of(id);return t.length?' '+t.map(function(x){return '#'+x+' #'+norm0(TG.label(x))}).join(' '):''}
+    T.forEach(function(b,i){var id=tabId(b),nm=tabName(b),LO=window.__dpLangOf?window.__dpLangOf(id):null,lnm=LO&&LO.id!==id?LO.label:'';E.push({l:nm,s:'Language · Alt+'+(i+1),k:id+tagK(id)+(lnm?' '+lnm:''),tg:TG?TG.of(id):[],ln:lnm,run:function(){openTab(id)}});
       E.push({l:nm+' · redo my mistakes',s:'Mistakes',k:id+' mistakes fehler review',run:function(){whenReady(id,function(w){return w.__mgate},function(w){try{w.__mgate.start()}catch(e){}})}});
       var f=frameOf(id),w=null;try{w=f&&f.contentWindow}catch(e){}
       if(w&&w.document&&w.document.readyState==='complete'){
@@ -709,11 +776,18 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
       [['part','This part'],['due','Today’s review'],['lesson','Lesson mix'],['pat','By pattern']].forEach(function(m){E.push({l:'听力 builder · '+m[1],s:'Listening builder',k:'zhl builder 造句 '+m[1]+' '+m[0],run:function(){zhlBuild(m[0])}})});
       var FEAT={ba:'把 sentences',bei:'被 passive',shide:'是…的',le:'了',guo:'过 (experience)',zhe:'着',de2:'得 complements',bi:'比 comparisons',yiyang:'跟…一样',yueyue:'越…越',yinwei:'因为… 所以',suiran:'虽然… 但是',ruguo:'如果 / 要是',yijiu:'一…就',lian:'连…都 / 也',chule:'除了…',budan:'不但 / 不光… 而且',youyou:'又…又 / 既…又',jiran:'既然…就',zhiyao:'只要 / 只有',buguan:'不管 / 无论 / 即使',jiucai:'就 and 才',zaiyou:'再 and 又',neg:'不 / 没',q:'Questions',cong:'从…到 / 离',prep:'给 / 对 / 跟 / 向',mw:'Measure words',time:'Time words',modal:'会 / 能 / 要 / 想',de1:'的 descriptions'};
       Object.keys(FEAT).forEach(function(f){E.push({l:'听力 builder · pattern '+FEAT[f],s:'Grammar point',k:'zhl builder pattern grammar '+FEAT[f]+' '+f,run:function(){zhlBuild('pat',f)}})})}
+    /* tags: #grammar, #connectors, #quick … list the drills; the 🏷 entry filters the menu */
+    if(TG)TG.TAGS.forEach(function(t){E.push({l:'🏷 '+t[1]+' — filter the menu',s:'Tag · '+({skill:'skill',topic:'topic',session:'session'})[t[2]],k:'#'+t[0]+' #'+norm0(t[1])+' tag filter '+(TG.HINT[t[0]]||''),tagOf:t[0],run:function(){TG.set([t[0]]);showMenu()}})});
     E.push({l:'Today',s:'Tool · Alt+0',k:'today home due review streak continue',run:function(){if(window.__dpToday)window.__dpToday()}});
     E.push({l:'Overview of all languages',s:'Tool',k:'overview dashboard progress',run:dash});
     E.push({l:'Keyboard shortcuts',s:'Tool · ?',k:'keyboard shortcuts help keys',run:function(){var w=curWin();if(w)w.postMessage({dp:'sheet'},'*')}});
     E.push({l:'Bigger text',s:'Tool',k:'text size zoom bigger larger',run:function(){setZoom(1)}},{l:'Smaller text',s:'Tool',k:'text size zoom smaller',run:function(){setZoom(-1)}},{l:'Normal text size',s:'Tool',k:'text size zoom reset normal',run:function(){setZoom(0)}});
     return E}
+  function norm0(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,'').replace(/\s+/g,'-').replace(/^-+|-+$/g,'')}
+  function showMenu(){var sm=matchMedia('(max-width:640px)').matches;try{localStorage.setItem('drillpack:shell:tagopen','1')}catch(e){}
+    if(sm){var lp=document.getElementById('lp');if(lp)lp.click();return}
+    if(document.body.classList.contains('v3s-off')){var o=document.querySelector('.v3open');if(o)o.click()}
+    if(window.__dpSidePaint)window.__dpSidePaint()}
   function openSec(id,t){whenReady(id,function(w){return w.document.querySelector('[role=tab]')},function(w){var tb=[].slice.call(w.document.querySelectorAll('[role=tab]')).filter(function(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll('small,.n,sup,b'),function(y){y.remove()});var tx=(c.querySelector('.te')||c).textContent.replace(/\s+/g,' ').trim();return tx===t||tx.indexOf(t)>=0})[0];if(tb)tb.click()})}
   function openPart(id,pid,grp){whenReady(id,function(w){var p=w.document.getElementById('psel');return p&&p.options.length>1},function(w){var p=w.document.getElementById('psel');
     if(w.document.getElementById('allparts')||/^#p\d/.test(w.location.hash||'')){w.location.hash='#p'+pid;return}
@@ -725,10 +799,18 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
     if(pat){var n=0;(function f(){var c=w.document.querySelector('.patb[data-pat="'+pat+'"]');if(c){c.click();setTimeout(function(){var h=w.document.getElementById('build');if(h)h.scrollIntoView({block:'start'})},60);return}if(++n<60)setTimeout(f,100)})()}
     else setTimeout(function(){var h=w.document.getElementById('build');if(h)h.scrollIntoView({block:'start'})},200)},150)})}
   function openPal(){if(pal){closePal();return}closeDash();var E=entries(),sel=0,shown=[];
-    var d=document.createElement('div');d.className='dpo-back';d.innerHTML='<div class="dpo" role="dialog" aria-modal="true" aria-label="Jump to"><input type="text" placeholder="Jump to… a drill, section, part (091), episode, lesson, grammar point" aria-label="Jump to" autocomplete="off" spellcheck="false"><ul role="listbox"></ul><div class="foot"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go · <kbd>Esc</kbd> close</div></div>';
+    var d=document.createElement('div');d.className='dpo-back';d.innerHTML='<div class="dpo" role="dialog" aria-modal="true" aria-label="Jump to"><input type="text" placeholder="Jump to… a drill, section, part (091), grammar point — or #tag (#grammar, #connectors, #quick)" aria-label="Jump to" autocomplete="off" spellcheck="false"><ul role="listbox"></ul><div class="foot"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go · <kbd>Esc</kbd> close</div></div>';
     document.body.appendChild(d);pal=d;var inp=d.querySelector('input'),ul=d.querySelector('ul');
     function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+    function tagTok(t){var TG=window.__dpTags,w=t.slice(1);if(!TG||!w)return null;var hit=TG.TAGS.filter(function(x){return x[0].indexOf(w)===0||norm0(x[1]).indexOf(w)===0});return hit.length?hit.map(function(x){return x[0]}):[]}
     function draw(){var q=norm(inp.value.trim()),toks=q.split(/\s+/).filter(Boolean);shown=[];
+      if(toks.some(function(t){return t.charAt(0)==='#'})){var tt=toks.filter(function(t){return t.charAt(0)==='#'}),rest=toks.filter(function(t){return t.charAt(0)!=='#'}),want=tt.map(tagTok);
+        if(tt.length===1&&tt[0]==='#')shown=E.filter(function(x){return x.tagOf});
+        else{shown=E.filter(function(x){return x.tagOf&&want.length===1&&want[0]&&want[0].indexOf(x.tagOf)>=0&&!rest.length});
+          shown=shown.concat(E.filter(function(x){if(!x.tg||!x.tg.length||x.s.indexOf('Language')!==0)return false;if(!want.every(function(w){return w&&w.some(function(t){return x.tg.indexOf(t)>=0})}))return false;var hay=norm(x.l+' '+(x.k||''));return rest.every(function(t){return hay.indexOf(t)>=0})}).map(function(x){var TG=window.__dpTags;return {l:x.l+(x.ln?' · '+x.ln:''),s:x.tg.filter(function(t){return TG.KIND[t]!=='session'||t==='quick'}).map(TG.label).join(', '),run:x.run}}))}
+        shown=shown.slice(0,60);if(sel>=shown.length)sel=0;
+        ul.innerHTML=shown.length?shown.map(function(x,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i===sel)+'"><span>'+esc(x.l)+'</span><small>'+esc(x.s||'')+'</small></li>'}).join(''):'<li class="empty">No tag starts with that. Type # alone to see every tag.</li>';
+        var a0=ul.querySelector('[aria-selected="true"]');if(a0)a0.scrollIntoView({block:'nearest'});return}
       var m=q.match(/^(?:part\s*|p)?(\d{1,3})$/);if(m&&+m[1]>=1&&+m[1]<=136){var pid=String(+m[1]).padStart(3,'0');shown.push({l:'听力 part '+pid,s:'Listening part',run:function(){goPart(pid)}})}
       E.forEach(function(x){var hay=norm(x.l+' '+(x.k||'')+' '+(x.s||''));if(toks.every(function(t){return hay.indexOf(t)>=0}))shown.push(x)});
       if(!q)shown=shown.filter(function(x){return x.s&&(x.s.indexOf('Language')===0||x.s==='Tool'||x.s==='Mistakes'||x.s==='Pinned')});
@@ -1125,9 +1207,18 @@ function renderToday(){if(!LIB&&window.__dpLibOn){window.__dpLibOn=0;setTimeout(
   if(SES)h+=sesHTML();else h+=revHTML(mis,due);
   h+='<p class="td-note"><span id="tdScan" hidden></span></p></div>';
   pg.innerHTML=h;scanNote();if(!scanning)setTimeout(scanNext,500)}
-function revHTML(mis0,due){var mis=mis0.filter(function(x){return misPass(x.f)}),sum=function(a,k){return a.reduce(function(s,x){return s+x.o[k]},0)},
+/* ---------- focus: one tag (Grammar, Listening, ⏱ Quick …) whose drills come first in the lists and in sessions ---------- */
+var FOCUS=lg('drillpack:shell:focus')||'',FOCN=['grammar','usage','words','listening','pron','writing','quick','silent'];
+function fOk(f){var TG=window.__dpTags;return !FOCUS||!TG||TG.match(f,[FOCUS])}
+function fFirst(a){if(!FOCUS)return a;return a.filter(function(x){return fOk(x.f)}).concat(a.filter(function(x){return !fOk(x.f)}))}
+function focusHTML(){var TG=window.__dpTags;if(!TG)return '';
+  return '<div class="td-focus" role="group" aria-label="Focus"><span class="tg-k">Focus</span><button type="button" class="tg-c" data-focus="" aria-pressed="'+!FOCUS+'">Off</button>'+
+    FOCN.map(function(t){return '<button type="button" class="tg-c" data-focus="'+t+'" aria-pressed="'+(FOCUS===t)+'" title="'+esc(TG.HINT[t]||'')+'">'+esc(TG.label(t))+'</button>'}).join('')+'</div>'}
+pg.addEventListener('click',function(e){var b=e.target.closest('[data-focus]');if(!b)return;FOCUS=b.dataset.focus;try{localStorage.setItem('drillpack:shell:focus',FOCUS)}catch(x){}renderToday()});
+function fMark(f){return FOCUS&&fOk(f)?'<span class="tg-mark">'+esc(window.__dpTags.label(FOCUS))+'</span>':''}
+function revHTML(mis0,due){mis0=fFirst(mis0);due=fFirst(due);var mis=mis0.filter(function(x){return misPass(x.f)}),sum=function(a,k){return a.reduce(function(s,x){return s+x.o[k]},0)},
     totM0=sum(mis0,'m'),totM=sum(mis,'m'),totD=sum(due,'d'),filt=!!(MISF.l||(MISF.a!==''&&MISF.a!=null));
-  var h='<section class="td7-rev"><h2 class="sec">To review</h2>'+mlTodayHTML(),mlNow=mlStats(mlLoad()).now;
+  var h='<section class="td7-rev"><h2 class="sec">To review</h2>'+focusHTML()+mlTodayHTML(),mlNow=mlStats(mlLoad()).now;
   if(!totM0&&!totD)return h+(mlNow?'':'<div class="td-rev td6-ok"><p>Nothing waiting — no mistakes and nothing due ✓</p></div>')+'</section>';
   var list=function(arr,fn){var top=arr.slice(0,4),rest=arr.slice(4);return '<ul class="td-list">'+top.map(fn).join('')+'</ul>'+(rest.length?'<details class="rv-by"><summary>'+plural(rest.length,'more drill')+'</summary><ul class="td-list">'+rest.map(fn).join('')+'</ul></details>':'')};
   if(totM0)h+='<div class="td-rev td6-mis"><div class="rv-top"><div class="tx"><h2>Mistakes</h2><p>'+plural(totM,'mistake')+' in '+plural(mis.length,'drill')+(filt?' · filtered':'')+'</p></div>'+
@@ -1138,7 +1229,7 @@ function revHTML(mis0,due){var mis=mis0.filter(function(x){return misPass(x.f)})
   return h+'</section>'}
 pg.addEventListener('click',function(e){var b=e.target.closest('[data-mfo]');if(!b)return;MISF.open=!MISF.open;if(!MISF.open){MISF.l='';MISF.a=''}jset('drillpack:shell:misf',MISF);renderToday()});
 function row(fid,n,act,lab){var L=langOf(fid);
-  return '<li><span class="ic" aria-hidden="true">'+iconOf(fid)+'</span><span class="nm"><b>'+esc(nameOf(fid))+'</b><small>'+esc(L?L.label:'')+' · '+esc(n)+'</small></span>'+
+  return '<li><span class="ic" aria-hidden="true">'+iconOf(fid)+'</span><span class="nm"><b>'+esc(nameOf(fid))+fMark(fid)+'</b><small>'+esc(L?L.label:'')+' · '+esc(n)+'</small></span>'+
     '<button type="button" class="td-btn g" data-'+act+'="'+esc(fid)+'">'+lab+'</button></li>'}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 /* ===== Today (Dec 2026 v3): mistakes first, then your pinned drills ===== */
@@ -1424,6 +1515,7 @@ function sesSteps(only){var F=allFids(),steps=[];
   order.forEach(function(id){by[id].sort(function(a,b){return (a.k===b.k?0:a.k==='due'?-1:1)||b.n-a.n})});
   order.sort(function(a,b){return by[b].reduce(function(s,x){return s+x.n},0)-by[a].reduce(function(s,x){return s+x.n},0)});
   var out=[],more=true;for(var r=0;more;r++){more=false;order.forEach(function(id){if(by[id][r]){out.push(by[id][r]);more=true}})}
+  out=fFirst(out);
   return out.slice(0,only?30:12)}
 function sesHTML(){var S=sesSteps();
   if(SES)return '<div class="td-ses on"><span class="ses-ic" aria-hidden="true">▶</span><div class="tx"><b>Today’s session is running</b><small>Step '+(SES.i+1)+' of '+SES.q.length+' · '+fmtLeft()+' left</small></div><button type="button" class="td-btn" data-ses="resume">Resume</button><button type="button" class="td-btn g" data-ses="stop">End</button></div>';
@@ -1555,17 +1647,19 @@ function mlOpen(){LIB=null;MLV=MLV||{f:'now',l:'',ty:''};setToday(true)}
 window.__dpMlog=mlOpen;
 function mlRender(){var o=mlLoad(),S=mlStats(o),ev=jget(MLE,[])||[],td=dayN(Date.now());var all=Object.keys(o).map(function(k){var x=o[k];x.id=k;return x});
   var h='<div class="td ml"><div class="td-top"><div><p class="td-date"><button type="button" class="td6-link" data-mlx="1">‹ Today</button></p><h1>Mistakes log</h1>'+
-    '<p class="td-line">'+S.now+' to redo now · '+S.back+' coming back · '+S.done+' learned</p></div>'+(S.now?'<button type="button" class="td-btn" data-mlr="1">Review '+S.now+' ▸</button>':'')+'</div>';
+    '<p class="td-line">'+S.now+' to redo now · '+S.back+' coming back · '+S.done+' learned</p></div>'+(function(){var TG=window.__dpTags,tg=MLV&&MLV.tg,n=S.now;if(tg&&TG){n=0;for(var k in o){var x=o[k];if(!x.gone&&(x.due||0)<=td&&TG.match(x.f,[tg]))n++}}
+      return n?'<button type="button" class="td-btn" data-mlr="1">Review '+n+(tg&&TG?' · '+esc(TG.label(tg)):'')+' ▸</button>':''})()+'</div>';
   if(!all.length)return pg.innerHTML=h+'<div class="td-rev td6-ok"><p>No mistakes logged yet. Every wrong answer in any drill appears here.</p></div></div>';
   var W=mlWeak(ev);if(W.length)h+='<h2 class="sec">Weak spots · last 7 days</h2><ul class="ml-weak">'+W.map(function(w){var d=w.n-w.p;return '<li><span>'+esc(w.k)+'</span><b>'+w.n+'</b><small class="'+(d>0?'up':d<0?'down':'')+'">'+(w.p?(d>0?'▲ '+d:d<0?'▼ '+(-d):'='):'new')+'</small></li>'}).join('')+'</ul>';
   var B=mlWeekly(ev),mx=Math.max(1,Math.max.apply(null,B.map(function(b){return Object.keys(b).reduce(function(s,k){return s+b[k]},0)}))),langsU={};B.forEach(function(b){for(var k in b)langsU[k]=1});
   h+='<h2 class="sec">Mistakes per week</h2><div class="ml-chart" role="img" aria-label="Mistakes per week, last 8 weeks">'+B.map(function(b,i){var tot=0,seg='';Object.keys(b).forEach(function(k){tot+=b[k];seg+='<i style="height:'+(b[k]/mx*100)+'%;background:'+(MLC[k]||'#888')+'" title="'+esc(k)+': '+b[k]+'"></i>'});
     return '<div class="ml-bar"><span class="ml-col">'+seg+'</span><small>'+(tot||'')+'</small><em>'+(i===7?'this wk':(7-i)+' wk')+'</em></div>'}).join('')+'</div><p class="ml-leg">'+Object.keys(langsU).map(function(k){return '<span><i style="background:'+(MLC[k]||'#888')+'"></i>'+esc(k)+'</span>'}).join('')+'</p>';
-  var F=MLV;var langs={},types={};all.forEach(function(x){langs[mlLang(x)]=1;if(x.tl)types[x.tl]=1});
+  var F=MLV;var langs={},types={},tags={},TG=window.__dpTags;all.forEach(function(x){langs[mlLang(x)]=1;if(x.tl)types[x.tl]=1;if(TG)TG.of(x.f).forEach(function(t){if(TG.KIND[t]!=='session')tags[t]=1})});
   h+='<div class="ml-f"><div class="mf">'+[['now','To redo'],['back','Coming back'],['flag','⚑ Repeat'],['gone','Learned'],['all','All']].map(function(s){return '<button type="button" data-mlf="'+s[0]+'" aria-pressed="'+(F.f===s[0])+'">'+s[1]+'</button>'}).join('')+'</div>'+
     '<label><select data-mll aria-label="Language"><option value="">All languages</option>'+Object.keys(langs).filter(Boolean).map(function(l){return '<option'+(F.l===l?' selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select></label>'+
-    '<label><select data-mlt aria-label="Type"><option value="">All types</option>'+Object.keys(types).sort().map(function(t){return '<option'+(F.ty===t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></label></div>';
-  var L=all.filter(function(x){if(F.l&&mlLang(x)!==F.l)return false;if(F.ty&&x.tl!==F.ty)return false;
+    '<label><select data-mlt aria-label="Type"><option value="">All types</option>'+Object.keys(types).sort().map(function(t){return '<option'+(F.ty===t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></label>'+
+    (TG?'<label><select data-mltg aria-label="Tag"><option value="">All tags</option>'+TG.TAGS.filter(function(t){return tags[t[0]]}).map(function(t){return '<option value="'+t[0]+'"'+(F.tg===t[0]?' selected':'')+'>🏷 '+esc(t[1])+'</option>'}).join('')+'</select></label>':'')+'</div>';
+  var L=all.filter(function(x){if(F.l&&mlLang(x)!==F.l)return false;if(F.ty&&x.tl!==F.ty)return false;if(F.tg&&TG&&!TG.match(x.f,[F.tg]))return false;
     if(F.f==='now')return !x.gone&&(x.due||0)<=td;if(F.f==='back')return !x.gone&&(x.due||0)>td;if(F.f==='flag')return !x.gone&&x.n>=3;if(F.f==='gone')return !!x.gone;return true})
     .sort(function(a,b){return (b.n>=3)-(a.n>=3)||(b.t||0)-(a.t||0)});
   h+='<ul class="ml-list">'+L.slice(0,200).map(mlItem).join('')+'</ul>'+(L.length>200?'<p class="lib-n">Showing 200 of '+L.length+'.</p>':'')+(L.length?'':'<p class="lib-none">Nothing here.</p>');
@@ -1599,7 +1693,7 @@ function mlCSV(){var o=mlLoad(),rows=[['Front','Back','Tags']],q=function(s){ret
     rows.push([front+(x.tl?' ('+x.tl+')':''),back,['mistakes',mlLang(x).replace(/\s+/g,'_'),baseOf(x.f),(x.tl||'').replace(/[\s·]+/g,'_')].filter(Boolean).join(' ')])});
   var csv=rows.map(function(r){return r.map(q).join(',')}).join('\n'),b=new Blob(['﻿'+csv],{type:'text/csv'}),u=URL.createObjectURL(b),a=D.createElement('a');a.href=u;a.download='mistakes-log-'+new Date().toISOString().slice(0,10)+'.csv';D.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
 /* review inside the log: the mistakes due today, one after another */
-function mlReview(){var o=mlLoad(),td=dayN(Date.now());var q=Object.keys(o).filter(function(k){var x=o[k];return !x.gone&&(x.due||0)<=td});
+function mlReview(){var o=mlLoad(),td=dayN(Date.now()),TG=window.__dpTags,tg=MLV&&MLV.tg;var q=Object.keys(o).filter(function(k){var x=o[k];return !x.gone&&(x.due||0)<=td&&(!tg||!TG||TG.match(x.f,[tg]))});
   q.sort(function(a,b){return (o[b].n||0)-(o[a].n||0)});MLV.rv={q:q,i:0,ok:0,done:0};mlRvShow()}
 function mlRvShow(){var R=MLV.rv,o=mlLoad();while(R.i<R.q.length&&!o[R.q[R.i]])R.i++;
   if(R.i>=R.q.length){MLV.rv=null;pg.innerHTML='<div class="td ml"><h1>Done ✓</h1><p class="td-line">'+R.ok+' of '+R.done+' right. Those come back tomorrow, then in four days.</p><button type="button" class="td-btn" data-mlback="1">Back to the log</button></div>';return}
@@ -1637,7 +1731,7 @@ pg.addEventListener('click',function(e){if(!MLV)return;var t=e.target,c=function
   if(c('[data-mlt0]')){var ev=jget(MLE,[])||[];for(var i=ev.length-1;i>=0;i--){if(ev[i][1]===x.f&&!ev[i][3]&&Math.abs(ev[i][0]-(x.t||0))<1500){ev[i][3]=2;break}}jset(MLE,ev);
     if((x.n||0)>1){x.n--;var hh=x.h||[];for(var j=hh.length-1;j>=0;j--)if(!hh[j][1]){hh.splice(j,1);break}x.st=Math.max(x.st||0,1);x.due=dayN(Date.now())+1;x.u=Date.now();o[id]=x}else o[id]={del:Date.now()};
     mlSave(o);sesToast('Removed from the log (typo)');renderToday();return}});
-pg.addEventListener('change',function(e){if(!MLV)return;var l=e.target.closest('[data-mll]'),t=e.target.closest('[data-mlt]');if(l){MLV.l=l.value;renderToday()}if(t){MLV.ty=t.value;renderToday()}});
+pg.addEventListener('change',function(e){if(!MLV)return;var l=e.target.closest('[data-mll]'),t=e.target.closest('[data-mlt]'),g=e.target.closest('[data-mltg]');if(l){MLV.l=l.value;renderToday()}if(t){MLV.ty=t.value;renderToday()}if(g){MLV.tg=g.value;renderToday()}});
 pg.addEventListener('keydown',function(e){if(!MLV||!MLV.rv||e.key!=='Enter')return;var nx=pg.querySelector('[data-mlnx]');if(nx){e.preventDefault();nx.click();return}var k=pg.querySelector('[data-mlk]');if(k&&e.target.closest('.ml-in')){e.preventDefault();k.click()}});
 function mlTodayHTML(){var o=mlLoad(),S=mlStats(o);if(!S.now&&!S.back&&!S.done)return '';
   return '<button type="button" class="td-rev ml-card" data-mlopen="1"><span class="ml-ic" aria-hidden="true">📒</span><span class="tx"><b>Mistakes log</b><small>'+S.now+' to redo now · '+S.back+' coming back'+(S.flag?' · ⚑ '+S.flag+' repeat':'')+' · '+S.done+' learned</small></span><span class="go" aria-hidden="true">›</span></button>'+(S.now?'<p class="ml-quick"><button type="button" class="td-btn" data-mlgo="1">Review '+S.now+' now ▸</button></p>':'')}
@@ -1783,6 +1877,22 @@ function langs(){var G=window.__dpGroups||[];
 function cur(){if(D.body.classList.contains('dp-today'))return null;var f=stage.querySelector('iframe:not([hidden])');return f?String(f.dataset.id).replace(/^(wf|case)-/,''):null}
 function curLang(c){c=c||cur();if(!c)return null;var L=langs();for(var i=0;i<L.length;i++){if(L[i].id===c||(L[i].ms&&L[i].ms.some(function(m){return m[0]===c})))return L[i].id}return null}
 function byAct(ms){var out=[];ms.forEach(function(m){var a=m[3]||0;(out[a]=out[a]||[]).push(m)});return out}
+/* ---------- tags: chips filter the drill list (same filter in the side menu and the phone directory) ---------- */
+var TG=window.__dpTags||null;
+function tSel(){return TG?TG.sel():[]}
+function tOk(id,a){return !TG||TG.match(id,a)}
+function tMs(L,a){return L.ms?L.ms.filter(function(m){return tOk(m[0],a)}):null}
+function tCount(a){var n=0;langs().forEach(function(L){if(L.ms)n+=tMs(L,a).length;else if(tOk(L.id,a))n++});return n}
+var tgOpen=false;try{tgOpen=localStorage.getItem('drillpack:shell:tagopen')==='1'}catch(e){}
+function tgHead(a,cls){var on=a.length,n=on?tCount(a):0;
+  return '<button type="button" class="'+cls+' tg-tog" data-tagtog="1" aria-expanded="'+tgOpen+'"><span class="ic" aria-hidden="true">🏷</span><span class="tg-lb">'+(on?esc(TG.summary(a)):'Filter by tag')+'</span>'+(on?'<small class="tg-cnt">'+n+'</small>':'<span class="chev" aria-hidden="true">▶</span>')+'</button>'}
+function tgPanel(a){return tgOpen?TG.chips(a,a.length?tCount(a):null):''}
+function tgClick(e,after){var c=e.target.closest('[data-tag]'),x=e.target.closest('[data-tagclear]'),t=e.target.closest('[data-tagtog]');
+  if(!c&&!x&&!t)return false;e.preventDefault();
+  if(t){tgOpen=!tgOpen;try{localStorage.setItem('drillpack:shell:tagopen',tgOpen?'1':'0')}catch(z){}}
+  else if(c)TG.toggle(c.dataset.tag);else TG.set([]);
+  after();return true}
+addEventListener('drillpack:tags',function(){lastSide='';paintSide()});
 function go(id){if(id==='mlog'){if(window.__dpMlog)window.__dpMlog();return}if(/^lib:/.test(id)){if(window.__dpLib)window.__dpLib(id.slice(4));return}var t=T(id);if(t)t.click()}
 /* ---------- v6: a star on every drill (pin from anywhere), the Listen library per language ---------- */
 function pinsNow(){return window.__dpPins?window.__dpPins():[]}
@@ -1805,26 +1915,32 @@ var SK='drillpack:shell:side';
 function sideOn(){return lg(SK)!=='off'}
 function applySide(){var on=sideOn();D.body.classList.toggle('v3s',on);D.body.classList.toggle('v3s-off',!on);try{dispatchEvent(new Event('resize'))}catch(e){}}
 opener.addEventListener('click',function(){ls(SK,'on');applySide();paintSide()});
-var openL={};
+var openL={},openF={};
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
   var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button><div class="v3sep"></div>';
   var P=pinsNow();if(P.length)h+='<p class="v3h v3ph">Pinned</p>'+P.map(function(id){var nm=window.__dpNameOf?window.__dpNameOf(id):id;return '<div class="v3r"><button type="button" class="v3d v3pd" data-go="'+esc(id)+'" aria-current="'+(id===c)+'"><span class="ic" aria-hidden="true">'+icon(T(id))+'</span><span>'+esc(nm)+'</span></button>'+star(id,nm)+'</div>'}).join('')+'<div class="v3sep"></div>';
   h+='<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&!!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button>';
+  var TA=tSel(),fil=TA.length>0;
+  if(TG)h+=tgHead(TA,'v3a')+tgPanel(TA);
+  if(fil&&!tCount(TA))h+='<p class="tg-none">No drill has all of these tags. <button type="button" class="tg-clear" data-tagclear="1">Clear</button></p>';
   langs().forEach(function(L){
-    if(!L.ms){h+='<button type="button" class="v3a" data-go="'+esc(L.id)+'" aria-current="'+(c===L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span></button>';return}
-    var open=openL[L.id]!=null?openL[L.id]:L.id===cl;
-    h+='<details class="v3l" data-l="'+esc(L.id)+'"'+(open?' open':'')+'><summary class="v3a" aria-current="'+(L.id===cl)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><span class="chev" aria-hidden="true">▶</span></summary><div class="v3body">';
-    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<p class="v3h">'+esc(ACT[a]||'')+'</p>'+
+    if(!L.ms){if(fil&&!tOk(L.id,TA))return;h+='<button type="button" class="v3a" data-go="'+esc(L.id)+'" aria-current="'+(c===L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span></button>';return}
+    var MS=fil?tMs(L,TA):L.ms;if(!MS.length)return;
+    var open=fil?(openF[L.id]!=null?openF[L.id]:true):(openL[L.id]!=null?openL[L.id]:L.id===cl);
+    h+='<details class="v3l" data-l="'+esc(L.id)+'"'+(open?' open':'')+'><summary class="v3a" aria-current="'+(L.id===cl)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span>'+(fil?'<small class="tg-cnt">'+MS.length+'</small>':'')+'<span class="chev" aria-hidden="true">▶</span></summary><div class="v3body">';
+    byAct(MS).forEach(function(list,a){if(!list)return;h+='<p class="v3h">'+esc(ACT[a]||'')+'</p>'+
       list.map(function(m){return '<div class="v3r"><button type="button" class="v3d" data-go="'+esc(m[0])+'" aria-current="'+(m[0]===c)+'">'+esc(m[1])+'</button>'+star(m[0],m[1])+'</div>'}).join('')});
     h+='</div></details>'});
   return h}
 var lastSide='';
 function paintSide(){if(!sideOn())return;var h=sideHTML();if(h===lastSide)return;var st=side.scrollTop;side.innerHTML=h;lastSide=h;side.scrollTop=st}
-side.addEventListener('click',function(e){var x=e.target.closest('[data-x]');if(x){ls(SK,'off');applySide();return}
+side.addEventListener('click',function(e){if(TG&&tgClick(e,function(){lastSide='';paintSide()}))return;var x=e.target.closest('[data-x]');if(x){ls(SK,'off');applySide();return}
   var st=e.target.closest('[data-star]');if(st){e.preventDefault();starClick(st);return}
   var g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();var id=g.dataset.go;
+  if(tgOpen&&tSel().length&&id!=='today'){tgOpen=false;lastSide=''}
   if(id==='today'){if(window.__dpToday)window.__dpToday();setTimeout(paintSide,60);return}go(id);setTimeout(paintSide,60)});
-side.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('v3l')){openL[d.dataset.l]=d.open;lastSide=''}},true);
+side.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('v3l')){(tSel().length?openF:openL)[d.dataset.l]=d.open;lastSide=''}},true);
+addEventListener('drillpack:tags',function(){openF={}});
 addEventListener('drillpack:switch',function(){setTimeout(paintSide,40)});
 new MutationObserver(function(){setTimeout(paintSide,30)}).observe(D.body,{attributes:true,attributeFilter:['class']});
 applySide();paintSide();
@@ -1832,11 +1948,14 @@ applySide();paintSide();
 /* ---------- phone: the language sheet becomes one directory ---------- */
 function dirHTML(openId,cls){var c=cur();var h='<div class="v3dir'+(cls?' '+cls:'')+'">';
   h+='<div class="v3dl"><button type="button" class="v3one v3libtop" data-go="lib:"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span><small>中文 · Deutsch · Русский ›</small></button></div>';
+  var TA=tSel(),fil=TA.length>0;
+  if(TG)h+='<div class="v3dl tg-dl'+(tgOpen||fil?' on':'')+'">'+tgHead(TA,'v3one')+tgPanel(TA)+'</div>';
+  if(fil&&!tCount(TA))h+='<p class="tg-none">No drill has all of these tags. <button type="button" class="tg-clear" data-tagclear="1">Clear</button></p>';
   langs().forEach(function(L){
-    if(!L.ms){h+='<div class="v3dl"><button type="button" class="v3one" data-go="'+esc(L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>open ›</small></button></div>';return}
-    var n=L.ms.length;
-    h+='<details class="v3dl"'+(L.id===openId?' open':'')+'><summary><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>'+n+' drills</small></summary><div class="v3dr">';
-    byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<b>'+esc(ACT[a]||'')+'</b><div class="v3rows">'+
+    if(!L.ms){if(fil&&!tOk(L.id,TA))return;h+='<div class="v3dl"><button type="button" class="v3one" data-go="'+esc(L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>open ›</small></button></div>';return}
+    var MS=fil?tMs(L,TA):L.ms,n=MS.length;if(!n)return;
+    h+='<details class="v3dl"'+(fil||L.id===openId?' open':'')+'><summary><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>'+n+(fil?' match':' drills')+'</small></summary><div class="v3dr">';
+    byAct(MS).forEach(function(list,a){if(!list)return;h+='<b>'+esc(ACT[a]||'')+'</b><div class="v3rows">'+
       list.map(function(m){return '<div class="v3r"><button type="button" class="v3c" data-go="'+esc(m[0])+'" aria-current="'+(m[0]===c)+'">'+esc(m[1])+'</button>'+star(m[0],m[1])+'</div>'}).join('')+'</div>'});
     h+='</div></details>'});
   return h+'</div>'}
@@ -1845,7 +1964,7 @@ function closeSheetThen(fn){if(back&&!back.hidden){back.hidden=true;var hs=null;
 if(back)new MutationObserver(function(){if(back.hidden)return;var g=back.querySelector('.lpk-grid');if(!g)return;var old=back.querySelector('.v3dir');if(old)old.remove();
   var box=D.createElement('div');box.innerHTML=dirHTML(curLang());var dir=box.firstChild;g.parentNode.insertBefore(dir,g);g.classList.add('v3hide');
   var hh=g.previousElementSibling;if(hh&&hh.tagName==='H2'&&!hh.dataset.v3){hh.dataset.v3='1';hh.textContent='Languages · tap a drill'}
-  dir.addEventListener('click',function(e){var st=e.target.closest('[data-star]');if(st){e.preventDefault();starClick(st);return}var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();var id=b.dataset.go;closeSheetThen(function(){go(id)})})}).observe(back,{attributes:true,attributeFilter:['hidden']});
+  dir.addEventListener('click',function(e){if(TG&&tgClick(e,function(){var b2=D.createElement('div');b2.innerHTML=dirHTML(curLang());dir.innerHTML=b2.firstChild.innerHTML}))return;var st=e.target.closest('[data-star]');if(st){e.preventDefault();starClick(st);return}var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();var id=b.dataset.go;closeSheetThen(function(){go(id)})})}).observe(back,{attributes:true,attributeFilter:['hidden']});
 
 })();
 ;

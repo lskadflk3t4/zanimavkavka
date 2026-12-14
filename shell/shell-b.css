@@ -344,3 +344,32 @@
 .srch:hover{color:var(--fg);border-color:var(--accent,#2f7a5f)}.srch svg{width:15px;height:15px}
 .srch kbd{font:600 11px/1.6 ui-monospace,Menlo,monospace;border:1px solid var(--line,rgba(0,0,0,.15));border-radius:5px;padding:0 5px}
 @media (max-width:640px){.crumbs,.srch{display:none!important}}
+/* tags: filter chips (side menu, phone directory, Today focus) */
+.tg-tog .tg-lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg-tog .ic{font-size:14px;line-height:15px;text-align:center}
+.tg-tog .chev{margin-left:auto;opacity:.5;font-size:11px;transition:transform .15s}.tg-tog[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.tg-cnt{margin-left:auto;flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--bar);font:700 .7rem/20px system-ui,sans-serif;text-align:center}
+.v3l>summary .tg-cnt{margin-left:auto;margin-right:4px;background:var(--accent-soft);color:var(--accent)}.v3l>summary .tg-cnt+.chev{margin-left:0}
+.tg-chips{display:grid;gap:4px;padding:2px 2px 8px 8px}
+.tg-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tg-k{margin-top:2px}
+.tg-k{flex:none;width:100%;font:700 .62rem/1.4 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.tg-c{appearance:none;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;min-height:24px;padding:0 8px;font:600 .72rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;touch-action:manipulation}
+.tg-c:hover{border-color:var(--accent)}
+.tg-c[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bar)}
+.tg-foot{justify-content:space-between;padding-top:2px}.tg-n{font:600 .76rem system-ui,sans-serif;color:var(--muted)}
+.tg-clear{appearance:none;border:0;background:none;color:var(--accent);font:700 .78rem system-ui,sans-serif;cursor:pointer;padding:4px 6px;border-radius:6px;text-decoration:underline}
+.tg-none{margin:8px;font:500 .82rem/1.4 system-ui,sans-serif;color:var(--muted)}
+/* phone directory: one block, chips in sideways rows */
+.v3dir .tg-dl.on{border-color:var(--accent)}
+.v3dir .tg-chips{padding:0 12px 12px}
+.v3dir .tg-row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.v3dir .tg-row::-webkit-scrollbar{display:none}
+.v3dir .tg-k{width:auto;min-width:56px}
+.v3dir .tg-c{flex:none;min-height:36px;padding:0 14px;font-size:.84rem}
+.v3dir .tg-foot{flex-wrap:nowrap}
+.v3dir .tg-cnt,.v3one small.tg-cnt{margin-left:auto;color:var(--bar);font:700 .72rem/20px system-ui,sans-serif}
+/* Today: focus */
+.td-focus{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.td-focus .tg-k{width:auto;margin-right:2px}
+.td-focus .tg-c{min-height:30px;padding:0 11px;font-size:.78rem}
+.tg-mark{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 .66rem/16px system-ui,sans-serif;vertical-align:middle}
