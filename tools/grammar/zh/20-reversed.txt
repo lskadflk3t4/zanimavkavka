@@ -1,0 +1,18 @@
+// ===================== 20. Reversed words (December 2026, with 句型 · 🔀 字序) =====================
+# Reversed words | 蜜蜂 / 蜂蜜 · 牛奶 / 奶牛 · 故事 / 事故 · 合适 / 适合 — the same two characters, swapped, make a different word
+
+@ reverse-words | 2 | 字序 | Swap the characters, change the word | reversed words 蜜蜂 蜂蜜 bee honey 牛奶 奶牛 故事 事故 character order 字序 颠倒
+Many Chinese words are two characters, and the same two characters in the other order are often a different word: 蜜蜂 mìfēng (bee) and 蜂蜜 fēngmì (honey), 牛奶 (milk) and 奶牛 (dairy cow), 故事 (story) and 事故 (accident). The order is part of the word, so a swap is not a small slip: it says something else.
+- The last character usually says what the thing is, and the first one describes it: 蜜蜂 is a 蜂 (bee) that makes 蜜 (honey); 蜂蜜 is the 蜜 (honey) made by 蜂 (bees). The same goes for 牛奶 (a kind of milk) / 奶牛 (a kind of cow), 鸡蛋 (egg) / 蛋鸡 (laying hen), 语法 (grammar) / 法语 (French).
+- Noun or verb: 牙刷 (a toothbrush) / 刷牙 (to brush your teeth), 球拍 (a racket) / 拍球 (to bounce a ball). With the verb first, it's an action: verb + object.
+- Place word or movement: 山上 (on the mountain) / 上山 (go up the mountain), 车上 (on the bus) / 上车 (get on). Noun + 上 / 下 is a place; 上 / 下 + noun is a movement.
+- Adjective or verb: 合适 is an adjective (这件衣服很合适); 适合 is a verb and needs an object (这个工作适合你).
+- More pairs to know: 会议 meeting / 议会 parliament, 实现 come true / 现实 reality, 出发 set off / 发出 send out, 生产 produce / 产生 arise, 外国 a foreign country / 国外 abroad, 前面 ahead / 面前 in front of someone, 马上 right away / 上马 get on a horse, 女儿 daughter / 儿女 children, 黄金 gold / 金黄 golden, 国王 king / 王国 kingdom.
+x 我喜欢在茶里放一点儿蜜蜂。 => 我喜欢在茶里放一点儿蜂蜜。 | 蜜蜂 is the insect; the sweet stuff is 蜂蜜.
+x 这个工作很合适你。 => 这个工作很适合你。 | Only the verb 适合 takes an object.
+= 花上有一只蜜蜂。 | There's a bee on the flower.
+= 妈妈每天晚上给孩子讲故事。 | Mom tells the child a story every evening.
+= 路上出了交通事故。 | There was a traffic accident on the road.
+= 快上车吧，车要开了！ | Get on, quick — the bus is leaving!
+~ Not every word can be reversed: 朋友 → 友朋 isn't a word. When you learn a two-character word, notice its order the way you notice its tones.
+> yinyang-words, tones
