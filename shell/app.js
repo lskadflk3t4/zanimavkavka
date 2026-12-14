@@ -674,7 +674,7 @@ var DRILL={
   /* 中文 */
   zhpat:'grammar wordorder quick typing', zhkou:'usage phrases particles quick', zhreal:'grammar listening real quick typing',
   zhpart:'grammar usage particles quick', zhconn:'usage connectors quick typing', zhprep:'grammar preps quick',
-  zhhom:'words pron quick', hsk:'words grammar quick', zhv:'words quick', zhkarten:'words quick',
+  zhhom:'words pron quick', hsk:'words grammar usage quick', zhv:'words quick', zhkarten:'words quick',
   zhl:'listening audio', zhl2:'listening audio', zhmy:'listening audio', zhpod:'listening audio', zhfog:'listening audio', zhalien:'listening audio',
   zhtone:'pron listening audio quick', zhsent:'listening grammar wordorder real audio quick', zhan:'writing usage academic phrases typing', zhwr:'writing typing',
   /* Русский */
