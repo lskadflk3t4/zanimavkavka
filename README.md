@@ -259,6 +259,22 @@ Two tabs for writing a master's thesis, built from four books: Duden *Wie verfas
 
 Keys: 1–9 to choose, Enter to check / next, Space to flip a card, [ ] to change section. The two pages are `apps/deakad.html` and `apps/frakad.html`.
 
+## HSK 4 · Word trainer: grammar and vocabulary together (中文 → Words, December 2026)
+
+The trainer now practises grammar, sentence structure and vocabulary at the same time: every sentence knows which words are in it, so building it counts for each of those words and for its grammar pattern. Nothing that was there before has changed.
+
+- **A sentence for every word.** 1,118 new pattern sentences, one for every HSK 3–4 word that had no sentence before, each in one of the grammar sections (word order, negation, questions, time and place, aspect, modal verbs, complements, 把 / 被 / 是…的, comparison, adverbs, connectors, measure words, particles, daily phrases, prepositions). The other words are mostly HSK 1–3. After building, the note gives the word's pinyin and meaning. Every section except final particles gained 22–289 sentences (basic structure the most, then time and place and aspect).
+- **Just above my level.** Under *Level* there is *Words I know* (HSK 1 / 1–2 / 1–3 / none yet) and *just above my level* (on by default): the Sentence builder, Listen & build and Words in context only show sentences with at most one word you don't know yet, and that word is shown (characters, pinyin, meaning) before you build. A word counts as known when it is in the levels you know or you have got it right in any game, so more sentences open as you learn.
+- **填词 Words in context** (new tab): choose the missing word in a sentence, one sentence for every HSK 3–4 word; the words you have not met yet come first.
+- **搭配 Word partners** (new tab): which verb goes with which word (提高水平 / 增加人数 / 加强管理, 穿衣服 / 戴帽子, 参加比赛 / 参观博物馆, 达到目标 / 到达北京 … 21 groups, 83 pairs, in both directions) and which measure word goes with a noun (一本书, 一件衣服, 一辆车 … 100 nouns). In the new sentences, the wrong verb of the same group appears as a trap tile.
+- **Confusables**: 15 new pairs of HSK 3–4 words, 6 sentences each: 认为 / 以为, 经验 / 经历, 突然 / 忽然, 原来 / 本来, 发现 / 发明, 帮助 / 帮忙, 知道 / 认识, 参加 / 参观, 解决 / 解释, 穿 / 戴, 觉得 / 感觉, 结束 / 完成, 准备 / 打算, 见面 / 见, 到达 / 达到.
+- **Words · patterns · sentences** (Progress): a word is *learned* once you have recognised it (Word & meaning, Opposites, Words in context, Word partners, Confusables) and also used it correctly in a sentence you built; a pattern counts once you have built two different sentences with it; and the number of sentences built. The dictionary's dots and the word count at the top use the same rule.
+- **Matching boards** (Word & meaning, Opposites) have two extra items on the right that match nothing, so the last pairs are no longer free, and they show the words that would open new sentences first.
+- **💡 Explain** after every sentence, confusable, word in context and word partner opens the matching card. A word you get wrong 3 times is added to 生词卡 · Word cards (a note says so). Reviews that are due count on Today.
+- **Dictionary**: 143 meanings corrected (后 “after, behind”, not “empress”; 年 “year”; 里 “inside” …).
+
+Made by `tools/hsk/build.py` (run it again after changing the data; it only adds to apps/hsk.html): the sentences are in `tools/hsk/sent_*.py` (one line each: word | section | tiles with their role letter | English), the confusable words, word partners and measure words in `tools/hsk/extra_data.py`, the meaning fixes in `tools/hsk/gloss_fixes.py`, the code in `tools/hsk/hx.js`. `python3 tools/hsk/check.py` lists sentences whose other words are above HSK 3.
+
 ## 同音字 Homophones (中文 → 同音字)
 
 67 groups of words with the same pinyin, written with different characters: some sound exactly alike (他 / 她 / 它, 的 / 得 / 地, 权利 / 权力, 必须 / 必需), others differ only in tone (买 / 卖, 水饺 / 睡觉, 请问 / 亲吻, 汤 / 糖 / 躺 / 烫). 40 groups are HSK 1–3 and 27 are HSK 4+, 197 words in all, each with an example sentence, pinyin and English.
