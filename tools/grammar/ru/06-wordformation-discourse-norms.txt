@@ -42,7 +42,7 @@ Prefixes make verbs perfective AND add spatial or abstract meaning:
 
 @ idiomy | C1 | Фразеологизмы и устойчивые конструкции | Idioms and fixed expressions | idioms фразеологизмы устойчивые выражения проверка proverb
 Native-level Russian is rich in fixed expressions, often grammatically frozen: бить баклуши (idle), вешать лапшу на уши (pull someone's leg), спустя рукава, ни рыба ни мясо, как с гуся вода, нет худа без добра, на всякий случай, в конце концов, как ни в чём не бывало, ни свет ни заря, точь-в-точь, во что бы то ни стало, сломя голову, так себе, ничего себе (wow), была не была.
-~ Frozen forms preserve old grammar: dual (по двое), old case forms (ни свет ни заря), short adjectives (средь бела дня), vocatives (Боже мой).
+~ Frozen forms preserve old grammar: dual (два стола, глаза, плечи), old case forms (ни свет ни заря), short adjectives (средь бела дня), vocatives (Боже мой).
 = Он ушёл как ни в чём не бывало. | He left as if nothing had happened.
 = Вешать лапшу на уши мне не надо! | Don't feed me that nonsense!
 > dvizhenie-perenosnoe, istoriya

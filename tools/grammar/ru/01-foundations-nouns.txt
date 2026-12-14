@@ -209,7 +209,7 @@ Some vowels (о, е, ё) appear or disappear in the stem when endings change:
 - Inserted in the zero-ending genitive plural: сестра → сестёр, окно → окон, ложка → ложек, письмо → писем, кухня → кухонь, деньги → денег.
 - In short adjectives: полный → полон, больной → болен, умный → умён, долгий → долог.
 x отеца => отца | fleeting е drops
-x две ложк => две ложки; пять ложкек => пять ложек | inserted е in Gen pl
+x пять ложк => пять ложек | inserted е in Gen pl
 = У моего отца нет своего угла. | My father has no corner of his own.
 > rod-mn-pl, kratkie
 
