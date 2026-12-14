@@ -1,0 +1,199 @@
+// @ id | card · Q: · F: · * point_ru || point_fr · R: model ru · M: model fr  ( ¶ = new paragraph)
+@ neg-gen | otricanie-roditelnyj
+Q: Объясните ученику, почему говорят «не видел фильма», но «не видел фильм» тоже возможно.
+F: Expliquez à un élève pourquoi on dit « не видел фильма », mais que « не видел фильм » est aussi possible.
+* При отрицании прямое дополнение может стоять в Р. п. (родительный отрицания) || Sous négation, l’objet direct peut passer au génitif (génitif de négation)
+* В современном языке Р. п. факультативен: В. п. — конкретный, определённый объект, разговорный стиль || Aujourd’hui c’est facultatif : l’accusatif marque un objet concret, déterminé, et un style courant
+* Р. п. усиливает отрицание и обязателен с «никакой», в устойчивых сочетаниях («не имеет значения») || Le génitif renforce la négation ; obligatoire avec « никакой » et dans les tournures figées
+R: При отрицании прямое дополнение переходного глагола может стоять не в винительном, а в родительном падеже — это родительный отрицания. Исторически он был обязателен, но в современном языке выбор свободнее. ¶ Винительный («не видел фильм») подчёркивает конкретный, известный объект и звучит разговорно; родительный («не видел фильма») усиливает отрицание, делает объект менее определённым и звучит книжнее. С «никакой» и в устойчивых сочетаниях нужен только Р. п.: «не обратил никакого внимания».
+M: Sous négation, l’objet direct d’un verbe transitif peut se mettre au génitif au lieu de l’accusatif : c’est le génitif de négation. Jadis obligatoire, il est aujourd’hui facultatif. ¶ L’accusatif (« не видел фильм ») renvoie à un objet concret et connu, registre courant ; le génitif renforce la négation, rend l’objet moins déterminé et sonne plus soutenu. Avec « никакой » et dans les expressions figées, seul le génitif est possible.
+
+@ aspect-past | vid-proshedshee
+Q: В чём разница между «Я читал "Анну Каренину"» и «Я прочитал "Анну Каренину"»?
+F: Quelle différence entre « Я читал "Анну Каренину" » et « Я прочитал "Анну Каренину" » ?
+* НСВ может просто констатировать факт действия (общефактическое значение) || L’imperfectif peut simplement constater que l’action a eu lieu (valeur factuelle)
+* СВ представляет действие как целое, доведённое до предела, с результатом || Le perfectif présente l’action comme un tout ayant atteint son terme
+* В вопросе «Ты читал…?» нормален НСВ; «прочитал» подчёркивает завершённость || Dans la question « Ты читал… ? », l’imperfectif est normal ; le perfectif insiste sur l’achèvement
+R: «Читал» — несовершенный вид в общефактическом значении: говорящий сообщает, что такое действие в его опыте было, не уточняя, закончил ли он книгу. «Прочитал» — совершенный вид: действие представлено как целое, доведённое до конца; есть результат — книга прочитана. ¶ Поэтому на вопрос «Ты читал "Анну Каренину"?» естественно ответить «Да, читал», а «прочитал» уместно, когда важна завершённость: «Я наконец прочитал её до конца».
+M: « Читал » est un imperfectif de valeur factuelle : le locuteur dit que cette expérience a eu lieu, sans préciser s’il a fini le livre. « Прочитал » est perfectif : l’action est vue comme un tout, menée à son terme, avec résultat. ¶ D’où « Да, читал » en réponse à « Ты читал… ? », alors que « прочитал » sert quand l’achèvement compte.
+
+@ accusative-animate | odushevlennost
+Q: Почему «вижу стол», но «вижу брата»?
+F: Pourquoi « вижу стол » mais « вижу брата » ?
+* Категория одушевлённости выражается в В. п. || L’animéité se manifeste à l’accusatif
+* У одушевлённых м. р. ед. ч. и всех родов во мн. ч. В. п. = Р. п.; у неодушевлённых В. п. = И. п. || Pour les animés (masc. sing. et tous genres au pluriel), acc. = gén. ; pour les inanimés, acc. = nom.
+* У существительных на -а/-я ед. ч. есть своё окончание В. п. (-у/-ю) независимо от одушевлённости || Les noms en -а/-я ont au singulier leur propre accusatif (-у/-ю) quel que soit l’animéité
+R: Одушевлённость — грамматическая категория, которая видна в винительном падеже. У неодушевлённых существительных мужского рода (и у всех во множественном числе) В. п. совпадает с И. п.: вижу стол, столы. У одушевлённых — с Р. п.: вижу брата, братьев, сестёр. ¶ Существительные на -а/-я в единственном числе имеют собственное окончание -у/-ю (вижу маму, папу). Одушевлённость грамматическая, а не биологическая: «вижу мертвеца», но «вижу труп».
+M: L’animéité est une catégorie grammaticale visible à l’accusatif. Chez les inanimés masculins (et tous les noms au pluriel), l’accusatif est identique au nominatif : вижу стол. Chez les animés, il est identique au génitif : вижу брата, сестёр. ¶ Les noms en -а/-я ont au singulier un accusatif propre en -у/-ю. L’animéité est grammaticale, pas biologique : « мертвеца » (animé) mais « труп » (inanimé).
+
+@ svoj | svoj
+Q: Объясните, когда используется «свой», а когда «его/её».
+F: Expliquez quand on emploie « свой » et quand « его/её ».
+* «Свой» указывает на подлежащее (на субъект действия) || « Свой » renvoie au sujet de la proposition
+* «Его/её/их» указывают на другое лицо || « Его/её/их » renvoient à une autre personne
+* В 3 л. при совпадении с подлежащим «свой» обязателен, в 1–2 л. возможны оба (мой/свой) || À la 3ᵉ pers., « свой » est obligatoire s’il renvoie au sujet ; aux 1ʳᵉ/2ᵉ, les deux sont possibles
+* «Свой» обычно не стоит в подлежащем (кроме устойчивых выражений) || « Свой » n’apparaît pas en général dans le sujet
+R: Притяжательное «свой» указывает на подлежащее (субъект) своей части предложения: «Иван любит свою сестру» — сестру Ивана. «Его» указывает на кого-то другого: «Иван любит его сестру» — сестру другого человека. ¶ В 3-м лице эта разница обязательна, иначе смысл меняется. В 1-м и 2-м лице допустимы оба варианта: «Я взял мою/свою книгу». В подлежащем «свой» не употребляется: не «Свой брат пришёл», а «Его брат пришёл».
+M: « Свой » renvoie au sujet de sa proposition : « Иван любит свою сестру » = la sœur d’Ivan. « Его » renvoie à quelqu’un d’autre. ¶ À la 3ᵉ personne la distinction est obligatoire ; aux 1ʳᵉ et 2ᵉ, les deux sont possibles. « Свой » ne s’emploie pas dans le sujet.
+
+@ motion | dvizhenie-obzor
+Q: Объясните разницу между «идти» и «ходить».
+F: Expliquez la différence entre « идти » et « ходить ».
+* Оба — НСВ; это не видовая пара || Les deux sont imperfectifs : ce n’est pas une paire aspectuelle
+* «Идти» — однонаправленный: движение в одну сторону, в конкретный момент || « Идти » : unidirectionnel, un seul sens, à un moment précis
+* «Ходить» — разнонаправленный: туда и обратно, повторение, умение, движение вообще || « Ходить » : pluridirectionnel, aller-retour, répétition, capacité, mouvement en général
+* В прошедшем «ходил» = съездил/сходил туда и вернулся || Au passé, « ходил » = y être allé et revenu
+R: «Идти» и «ходить» — оба несовершенного вида; они противопоставлены не по виду, а по направленности. «Идти» — однонаправленный глагол: движение в одном направлении в конкретный момент («Я иду в магазин»). «Ходить» — разнонаправленный: движение туда и обратно, регулярное, движение вообще или умение («Ребёнок уже ходит», «Я хожу в бассейн»). ¶ В прошедшем «ходил в театр» означает «был там и вернулся», а «шёл в театр» — «был в пути» (часто как фон: шёл и встретил друга).
+M: « Идти » et « ходить » sont tous deux imperfectifs : ils s’opposent par la direction, non par l’aspect. « Идти » est unidirectionnel : un sens, un moment précis. « Ходить » est pluridirectionnel : aller-retour, habitude, capacité. ¶ « Ходил в театр » = y être allé et revenu ; « шёл в театр » = être en route.
+
+@ dative-subject | bezlichnye
+Q: Почему по-русски «мне холодно», а не «я холодный»?
+F: Pourquoi dit-on « мне холодно » et non « я холодный » ?
+* Состояние человека выражается безличной конструкцией: субъект в Д. п. + слово категории состояния || L’état d’une personne s’exprime par une construction impersonnelle : datif + prédicatif d’état
+* «Я холодный» описывает постоянное качество (на ощупь или характер) || « Я холодный » décrit une qualité permanente (au toucher ou caractère)
+* Такие конструкции широко используются: мне скучно, нужно, нравится, 20 лет || Ces constructions sont très fréquentes : мне скучно, нужно, нравится, 20 лет
+R: В русском языке внутреннее состояние часто выражается безличным предложением: субъект состояния стоит в дательном падеже, а главный член — слово категории состояния (холодно, скучно, страшно, жаль). «Мне холодно» значит «я ощущаю холод». ¶ «Я холодный» — двусоставное предложение с прилагательным: оно описывает свойство (холодные руки, холодный характер). Та же модель: «мне нужно», «мне нравится», «мне двадцать лет».
+M: En russe, un état intérieur s’exprime souvent par une phrase impersonnelle : l’expérient est au datif, le prédicat est un mot de la catégorie d’état. « Мне холодно » = j’ai froid. ¶ « Я холодный » décrit une propriété (mains froides, caractère froid). Même modèle : « мне нужно », « мне нравится », « мне двадцать лет ».
+
+@ numerals | chislitelnye-soglasovanie
+Q: Объясните, почему «один стол», «два стола», «пять столов».
+F: Expliquez « один стол », « два стола », « пять столов ».
+* «Один» — прилагательное, согласуется (И. п. ед. ч.) || « Один » est adjectival et s’accorde
+* После 2, 3, 4 (в И./В. п.) — Р. п. ед. ч. (историческое двойственное число) || Après 2, 3, 4 (nom./acc.) : génitif singulier (trace du duel)
+* После 5–20 и т. д. — Р. п. мн. ч. (числительные-существительные) || Après 5–20 : génitif pluriel (numéraux-noms)
+* Решает последнее слово составного числа: 21 стол, 22 стола, 25 столов; в косвенных падежах — согласование (с двумя столами) || Le dernier élément décide ; aux cas obliques, il y a accord (с двумя столами)
+R: Форма существительного зависит от числительного. «Один» склоняется как прилагательное и согласуется: один стол, одна книга. После «два, три, четыре» в именительном и винительном падежах существительное стоит в родительном единственного: два стола (это след древнего двойственного числа). После «пять» и далее — в родительном множественного: пять столов, потому что эти числительные исторически были существительными. ¶ В составных числах решает последнее слово: двадцать один стол, двадцать два стола, двадцать пять столов. В косвенных падежах числительное и существительное согласуются: с двумя столами, о пяти столах.
+M: La forme du nom dépend du numéral. « Один » s’accorde comme un adjectif. Après 2, 3, 4 (nominatif/accusatif), génitif singulier : trace de l’ancien duel. Après 5 et plus, génitif pluriel : ces numéraux étaient des noms. ¶ Dans un nombre composé, le dernier élément décide : 21 стол, 22 стола, 25 столов. Aux cas obliques, il y a accord : с двумя столами.
+
+@ imperative-aspect | vid-imperativ
+Q: Почему вежливое приглашение — «Садитесь!», а просьба — «Закройте дверь»?
+F: Pourquoi l’invitation polie est « Садитесь ! » et la demande « Закройте дверь » ?
+* Императив СВ — просьба выполнить конкретное действие с результатом || Impératif perfectif : demande d’une action concrète avec résultat
+* Императив НСВ — приглашение к действию, которое ожидается (садитесь, проходите), побуждение начать, повторение || Impératif imperfectif : invitation à une action attendue, à commencer, répétition
+* С отрицанием (запрет) — обычно НСВ: не закрывайте || À la forme négative (interdiction), surtout imperfectif
+R: Вид в повелительном наклонении передаёт не только завершённость. СВ («закройте дверь») — стандартная просьба о конкретном действии с результатом. НСВ употребляется, когда действие уже ожидается ситуацией: хозяин приглашает гостей «Проходите, садитесь, раздевайтесь» — это вежливо и тепло. НСВ также торопит («Ну, говорите же!») и выражает повторение («Звоните мне каждый день»). ¶ При отрицании нормой является НСВ (запрет): «Не закрывайте дверь». «Не + СВ» — предостережение: «Не упадите!».
+M: À l’impératif, l’aspect ne marque pas seulement l’achèvement. Le perfectif (« закройте дверь ») est la demande neutre d’une action concrète. L’imperfectif s’emploie quand l’action est attendue par la situation : « Проходите, садитесь » (politesse chaleureuse), pour presser ou pour une répétition. ¶ À la forme négative, l’imperfectif est la norme (interdiction) ; « не + perfectif » est une mise en garde : « Не упадите ! ».
+
+@ two-sya | sya-glagoly
+Q: Объясните значения постфикса -ся (умываться, строиться, бояться, обниматься).
+F: Expliquez les valeurs du postfixe -ся.
+* Собственно-возвратное: действие на себя (умываться = умывать себя) || Réfléchi propre : action sur soi
+* Взаимно-возвратное: друг друга (обниматься, встречаться) || Réciproque : l’un l’autre
+* Страдательное: пассив НСВ (дом строится рабочими) || Passif de l’imperfectif
+* Глаголы без -ся не существуют или -ся меняет значение (бояться, смеяться, нравиться) || Verbes sans forme non pronominale (бояться) ou dont -ся change le sens
+R: Постфикс -ся делает глагол непереходным и может иметь разные значения. Собственно-возвратное: «умываться» — умывать самого себя. Взаимно-возвратное: «обниматься, встречаться» — друг с другом. Страдательное: «дом строится рабочими» — пассив несовершенного вида. ¶ Есть глаголы, которые без -ся не употребляются (бояться, смеяться, надеяться), и глаголы, где -ся меняет значение (находить — находиться, «быть расположенным»).
+M: Le postfixe -ся rend le verbe intransitif et a plusieurs valeurs : réfléchie (умываться), réciproque (обниматься), passive (дом строится). ¶ Certains verbes n’existent qu’avec -ся (бояться, смеяться) ; pour d’autres, -ся change le sens (находить / находиться).
+
+@ case-predicate | tvoritelnyj-predikat
+Q: Почему «он был врачом», а не «он был врач»?
+F: Pourquoi « он был врачом » et non « он был врач » ?
+* В прош. и буд. вр. именная часть сказуемого при «быть» нормально стоит в Т. п. || Au passé/futur, l’attribut avec « быть » est normalement à l’instrumental
+* В настоящем связки нет — И. п. (Он врач) || Au présent, pas de copule : nominatif
+* И. п. в прошедшем возможен как стилистически маркированный (постоянный признак, разговорность) || Le nominatif au passé est possible mais marqué
+* С «стать, работать, являться, казаться» — только Т. п. || Avec « стать, работать, являться » : instrumental seulement
+R: Именная часть составного сказуемого при связке «быть» в прошедшем и будущем времени по норме стоит в творительном падеже: «был врачом, будет инженером». В настоящем связка нулевая, и именная часть стоит в именительном: «Он врач». ¶ Именительный в прошедшем («Он был врач») возможен, но маркирован: он подчёркивает постоянный признак или звучит разговорно и старинно. С полузнаменательными связками (стать, работать, являться, казаться) возможен только творительный.
+M: Avec la copule « быть » au passé et au futur, l’attribut se met normalement à l’instrumental : « был врачом ». Au présent, copule zéro et nominatif : « Он врач ». ¶ Le nominatif au passé est possible mais marqué (qualité permanente, registre familier ou ancien). Avec стать, работать, являться, seul l’instrumental est possible.
+
+@ word-order | poryadok-slov
+Q: Почему в русском свободный порядок слов, и что он выражает?
+F: Pourquoi l’ordre des mots est-il libre en russe et qu’exprime-t-il ?
+* Синтаксические роли выражены окончаниями, поэтому порядок слов свободен грамматически || Les fonctions sont marquées par les désinences : l’ordre est grammaticalement libre
+* Порядок слов выражает актуальное членение: тема (известное) — в начале, рема (новое) — в конце || L’ordre exprime thème (connu) au début, rhème (nouveau) à la fin
+* Интонация может перенести рему в начало (эмфаза) || L’intonation peut déplacer le rhème (emphase)
+* Во французском ту же функцию выполняют артикли и конструкции (c’est… qui) || En français, articles et clivées remplissent ce rôle
+R: Поскольку роли слов выражены окончаниями (маму любит папа = папа любит маму по ролям), порядок слов в русском грамматически свободен, но не безразличен: он выражает актуальное членение. В нейтральной речи в начале стоит тема (то, что известно), в конце — рема (новое). «В комнату вошла девушка» сообщает о новом лице; «Девушка вошла в комнату» — о том, что сделала уже известная девушка. ¶ Интонационно выделенная рема может стоять и в начале. Во французском эту роль выполняют артикли (une / la) и выделительные конструкции (c’est… qui).
+M: Les fonctions étant marquées par les désinences, l’ordre des mots russe est grammaticalement libre mais pas indifférent : il exprime l’articulation thème–rhème. Neutre : thème au début, rhème à la fin. ¶ Un rhème accentué par l’intonation peut venir en tête. Le français utilise les articles et les clivées.
+
+@ perf-future | vid-budushchee
+Q: Почему у глаголов СВ нет настоящего времени?
+F: Pourquoi les verbes perfectifs n’ont-ils pas de présent ?
+* СВ обозначает целостное действие, достигшее предела, — его нельзя наблюдать «в процессе» сейчас || Le perfectif présente l’action comme un tout achevé ; on ne peut l’observer en cours
+* Личные формы СВ (прочитаю) обозначают будущее — простое будущее || Les formes personnelles perfectives expriment le futur simple
+* НСВ имеет три времени, будущее составное (буду читать) || L’imperfectif a trois temps, le futur composé
+R: Совершенный вид представляет действие как целое, с началом и концом, с достигнутым результатом. Такое действие невозможно описать как происходящее в момент речи, поэтому у СВ нет настоящего времени. Формы с личными окончаниями (прочитаю, сделаешь) обозначают будущее — это простое будущее. ¶ У несовершенного вида три времени, а будущее образуется аналитически: буду читать. Отсюда типичная ошибка «буду прочитать».
+M: Le perfectif présente l’action comme un tout, avec un terme atteint : impossible de la décrire en cours au moment de la parole, d’où l’absence de présent. Ses formes personnelles expriment le futur simple. ¶ L’imperfectif a trois temps, le futur étant analytique : буду читать. D’où l’erreur fréquente « буду прочитать ».
+
+@ v-na | v-na
+Q: Как объяснить выбор «в» или «на» с местом (в школе, на почте)?
+F: Comment expliquer le choix de « в » ou « на » avec un lieu ?
+* «В» — внутри объёма, «на» — на поверхности (в столе / на столе) || « в » = à l’intérieur d’un volume, « на » = sur une surface
+* С местами-событиями и открытыми пространствами — «на» (на концерте, на улице, на площади) || Avec les événements et espaces ouverts : « на »
+* Многое лексикализовано: на почте, на вокзале, на заводе, на Кавказе, но в магазине, в банке, в Альпах || Beaucoup d’emplois sont lexicalisés
+* Пара для направления: в/на + В. п.; противоположное — из/с + Р. п. || Direction : в/на + acc. ; origine : из/с + gén.
+R: Основное различие пространственное: «в» — внутри объёма (в коробке, в доме), «на» — на поверхности (на столе, на стене). С событиями и открытыми пространствами употребляется «на»: на концерте, на уроке, на улице, на площади. ¶ Однако многие сочетания закреплены традицией и их нужно запоминать: на почте, на вокзале, на заводе, на кухне, но в магазине, в банке, в театре. Каждый предлог имеет пару: «в — из», «на — с» (в школу — из школы, на концерт — с концерта).
+M: L’opposition de base est spatiale : « в » = à l’intérieur, « на » = sur une surface ; « на » aussi avec les événements et lieux ouverts. ¶ Mais beaucoup d’emplois sont lexicalisés : на почте, на вокзале, на кухне, mais в магазине, в банке. Chaque préposition a son inverse : в — из, на — с.
+
+@ participles-vs-relative | prichastnyj-oborot
+Q: Чем причастный оборот отличается от придаточного с «который»? Когда что использовать?
+F: En quoi la participiale diffère-t-elle d’une relative en « который » ? Quand employer l’une ou l’autre ?
+* Оба определяют существительное; причастный оборот не имеет своей грамматической основы || Les deux déterminent un nom ; la participiale n’a pas de noyau prédicatif
+* Причастие согласуется с определяемым словом, «который» — по роду и числу, а падеж зависит от придаточного || Le participe s’accorde avec le nom ; « который » s’accorde en genre et nombre, son cas dépend de la relative
+* Причастные обороты — признак книжного стиля; в разговоре предпочтительнее «который» || Les participiales sont livresques ; à l’oral on préfère « который »
+R: И причастный оборот, и придаточное с «который» определяют существительное: «студент, сдавший экзамен» = «студент, который сдал экзамен». Причастный оборот — часть простого предложения (у него нет своей грамматической основы), причастие согласуется с определяемым словом в роде, числе и падеже. В придаточном «который» согласуется в роде и числе, а падеж определяется ролью в придаточном («студент, которому я помог»). ¶ Причастия типичны для книжной и научной речи; в разговорной речи естественнее «который». Кроме того, не от всех глаголов есть все причастия, а «который» возможен всегда.
+M: Participiale et relative déterminent toutes deux un nom. La participiale fait partie de la phrase simple ; le participe s’accorde en genre, nombre et cas. « Который » s’accorde en genre et nombre, mais son cas dépend de sa fonction dans la relative. ¶ Les participes sont typiques de l’écrit soutenu ; à l’oral, « который » est plus naturel, et toujours disponible.
+
+@ kotoryj-case | kotoryj
+Q: Как объяснить, в каком падеже стоит «который»?
+F: Comment expliquer le cas de « который » ?
+* Род и число «который» берёт у определяемого существительного || Genre et nombre viennent du nom antécédent
+* Падеж определяется ролью «который» в придаточной части || Le cas dépend de sa fonction dans la relative
+* Предлог ставится перед «который» (дом, в котором…) || La préposition se place devant (дом, в котором…)
+R: «Который» связывает придаточное с существительным главной части и одновременно является членом придаточного. Род и число он берёт у существительного: «книга, которая…», «книги, которые…». Падеж же зависит от того, какую роль «который» играет в придаточной части: «книга, которую я читаю» (читаю что? — В. п.), «книга, о которой я говорил» (говорил о чём? — П. п.). ¶ Удобный приём: замените «который» существительным и постройте отдельное предложение: «Я говорил о книге» → «о которой».
+M: « Который » relie la relative au nom et y occupe une fonction. Genre et nombre viennent du nom ; le cas dépend de sa fonction dans la relative. ¶ Astuce : remplacer « который » par le nom dans une phrase autonome : « Я говорил о книге » → « о которой ».
+
+@ chtoby | chto-chtoby
+Q: Когда после «чтобы» инфинитив, а когда прошедшее время?
+F: Quand emploie-t-on l’infinitif et quand le passé après « чтобы » ?
+* Один и тот же субъект в обеих частях — инфинитив (Я пришёл, чтобы помочь) || Même sujet : infinitif
+* Разные субъекты — форма прошедшего времени (Я хочу, чтобы ты помог) || Sujets différents : forme du passé
+* Это сослагательное наклонение (чтобы = что + бы), поэтому времени нет || C’est le subjonctif (чтобы = что + бы), d’où l’absence de temps
+R: Союз «чтобы» исторически содержит частицу «бы», поэтому после него глагол стоит в форме сослагательного наклонения, то есть прошедшего времени: «Я хочу, чтобы ты помог». Эта форма не обозначает прошлое. ¶ Если субъект придаточного совпадает с субъектом главного, употребляется инфинитив: «Я пришёл, чтобы помочь» (я пришёл — я помогу). Сравните с французским: « pour aider » / « pour que tu aides ».
+M: « Чтобы » contient historiquement « бы » : le verbe se met donc au subjonctif russe, c’est-à-dire à la forme du passé, sans valeur passée : « Я хочу, чтобы ты помог ». ¶ Si le sujet est le même, on emploie l’infinitif : « Я пришёл, чтобы помочь » — comme « pour aider » / « pour que tu aides ».
+
+@ ne-nikto | otricanie-dvojnoe
+Q: Почему в русском «Никто ничего не знает» — с тремя отрицаниями, и это не ошибка?
+F: Pourquoi « Никто ничего не знает » avec trois négations n’est-il pas fautif ?
+* В русском действует отрицательное согласование: ни-слова требуют «не» при глаголе || Le russe pratique la concordance négative : les mots en ни- exigent « не »
+* Отрицания не уничтожают друг друга, а усиливают || Les négations ne s’annulent pas, elles se renforcent
+* Два «не» при разных словах дают утверждение (не мог не прийти) || Deux « не » sur des mots différents donnent une affirmation
+R: В русском языке действует отрицательное согласование: отрицательные местоимения и наречия (никто, ничего, никогда, нигде) употребляются только вместе с частицей «не» при глаголе. Они не отменяют друг друга, а вместе выражают одно, усиленное отрицание: «Никто ничего не знает». ¶ Иначе, если два «не» относятся к разным словам: «Он не мог не прийти» = обязательно пришёл бы. Французский похож: « personne ne sait rien » — тоже несколько отрицательных элементов.
+M: Le russe pratique la concordance négative : никто, ничего, никогда… s’emploient avec « не » devant le verbe, et l’ensemble exprime une seule négation renforcée. ¶ En revanche, deux « не » portant sur des mots différents s’annulent : « не мог не прийти » = devait forcément venir. Le français « personne ne sait rien » fonctionne de manière proche.
+
+@ conditional | uslovnoe
+Q: Объясните, как образуется и что выражает сослагательное наклонение.
+F: Expliquez la formation et les valeurs du conditionnel russe.
+* Форма прошедшего времени + частица «бы» (читал бы) || Forme du passé + particule « бы »
+* Не имеет времени: время понятно из контекста || N’a pas de temps : le contexte le précise
+* Значения: нереальное условие, желание, мягкий совет, цель (чтобы) || Valeurs : condition irréelle, souhait, conseil adouci, but
+* Во французском соответствует и conditionnel présent, и passé, и subjonctif || Correspond en français au conditionnel présent, passé et au subjonctif
+R: Сослагательное наклонение образуется от формы прошедшего времени с частицей «бы»: «я пошёл бы», «она сказала бы». Оно не имеет категории времени: «Если бы у меня было время, я бы поехал» может значить и «сейчас/завтра», и «вчера» — это определяет контекст. ¶ Значения: нереальное условие, желание («Поехать бы на море!»), мягкий совет («Ты бы отдохнул»), а в союзе «чтобы» — цель и косвенное побуждение. Французский различает « j’irais » и « je serais allé », русский — нет.
+M: Le conditionnel se forme sur le passé + « бы » : « я пошёл бы ». Il n’a pas de temps : « если бы… я бы поехал » vaut pour le présent, le futur ou le passé selon le contexte. ¶ Valeurs : condition irréelle, souhait, conseil adouci, et dans « чтобы » le but. Le français distingue « j’irais » / « je serais allé », pas le russe.
+
+@ short-adj | kratkie
+Q: Чем краткое прилагательное отличается от полного?
+F: En quoi l’adjectif court diffère-t-il de l’adjectif long ?
+* Краткая форма есть только у качественных прилагательных и не склоняется || Seuls les qualificatifs ont une forme courte, invariable en cas
+* Краткая форма — почти всегда сказуемое; полная — определение или сказуемое || La forme courte est presque toujours prédicat ; la longue est épithète ou prédicat
+* Краткая форма часто обозначает временный или относительный признак (мал, занят), книжнее || La forme courte marque souvent une qualité temporaire ou relative ; plus soutenue
+* Некоторые слова — только краткие (рад, должен) || Certains mots n’existent qu’en forme courte (рад, должен)
+R: Краткую форму имеют только качественные прилагательные. Она изменяется по родам и числам, но не по падежам, и выступает почти исключительно сказуемым: «Он умён», «Комната светла». Полная форма может быть и определением, и сказуемым: «умный человек», «Он умный». ¶ В роли сказуемого разница смысловая и стилистическая: краткая форма книжнее и часто обозначает временный или относительный признак («Туфли мне малы» — не подходят мне), полная — постоянное свойство («Туфли маленькие»). Некоторые слова существуют только в краткой форме: рад, должен, горазд.
+M: Seuls les adjectifs qualificatifs ont une forme courte ; elle varie en genre et nombre, pas en cas, et sert presque toujours de prédicat. ¶ En fonction prédicative, la forme courte est plus soutenue et marque souvent une qualité temporaire ou relative (« Туфли мне малы »), la longue une propriété stable. Certains mots n’existent qu’en forme courte : рад, должен.
+
+@ rod-mn | rod-mn-pl
+Q: Как объяснить окончания родительного падежа множественного числа?
+F: Comment expliquer les désinences du génitif pluriel ?
+* М. р. на твёрдый согласный — -ов (столов), на -й — -ев, на ж, ш, ч, щ и -ь — -ей || Masc. en consonne dure : -ов ; en -й : -ев ; en chuintante et -ь : -ей
+* Ж. р. на -а/-я и ср. р. на -о — нулевое окончание, часто с вставной гласной (книг, сестёр, окон) || Fém. en -а/-я et neutre en -о : désinence zéro, souvent avec voyelle insérée
+* 3-е скл. и многие на -я/-е — -ей (ночей, морей) || 3ᵉ décl. et nombreux noms en -я/-е : -ей
+* Есть исключения: много лет, глаз, носков/носок, солдат || Il existe des exceptions : лет, глаз, солдат
+R: Родительный множественного зависит от рода и основы. Существительные мужского рода на твёрдый согласный получают -ов (столов), на -й — -ев (музеев), на шипящие и -ь — -ей (врачей, дней). Существительные на -а/-я и среднего рода на -о имеют нулевое окончание: книг, мам, окон; при стечении согласных появляется вставная гласная (сестёр, девушек, писем). ¶ Существительные 3-го склонения и многие на -е, -я получают -ей (ночей, морей, дядей). Исключения нужно запоминать: много лет, глаз, солдат, сапог, носков.
+M: Le génitif pluriel dépend du genre et du radical : -ов (столов), -ев (музеев), -ей après chuintante et -ь (врачей). Les noms en -а/-я et les neutres en -о ont une désinence zéro, souvent avec voyelle insérée (сестёр, окон). ¶ La 3ᵉ déclinaison et beaucoup de noms en -е/-я prennent -ей. Exceptions à retenir : лет, глаз, солдат, сапог.
+
+@ spelling-rules | orfografiya-pravila
+Q: Объясните, почему «книги» (а не «книгы») и «с отцом», но «с месяцем».
+F: Expliquez « книги » (et non « книгы ») et « с отцом » mais « с месяцем ».
+* После г, к, х, ж, ш, ч, щ пишется и, а не ы (правило 7 букв) || Après г, к, х, ж, ш, ч, щ on écrit и, pas ы
+* После ж, ш, ч, щ, ц в окончаниях под ударением — о, без ударения — е || Après chuintantes et ц, dans les désinences : о sous l’accent, е hors accent
+* Это орфографические правила: окончания одни и те же, меняется только буква || Règles orthographiques : la désinence est la même, seule la lettre change
+R: В русском действуют правила правописания, которые меняют букву окончания, не меняя самого окончания. После г, к, х и шипящих ж, ш, ч, щ пишется «и», а не «ы»: книги, ножи, врачи — хотя окончание то же, что в «столы». ¶ После шипящих и ц в окончаниях под ударением пишется «о», без ударения — «е»: с отцом (ударение на окончании), но с месяцем; большой, но хороший. Поэтому для объяснения формы важно знать место ударения.
+M: Des règles orthographiques modifient la lettre sans changer la désinence : après г, к, х, ж, ш, ч, щ on écrit и et non ы (книги, ножи). ¶ Après chuintante et ц, dans les désinences : о sous l’accent, е hors accent (с отцом, mais с месяцем ; большой, mais хороший). L’accent est donc décisif.

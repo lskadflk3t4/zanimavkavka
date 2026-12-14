@@ -1,0 +1,111 @@
+// term_ru | term_fr | definition_ru | definition_fr | 💡 card
+# Морфемика · Morphologie de la forme
+морфема | morphème | минимальная значимая часть слова | plus petite unité porteuse de sens dans le mot | slovoobrazovanie
+корень | racine | общая часть родственных слов, носитель лексического значения | partie commune aux mots apparentés, porteuse du sens lexical | slovoobrazovanie
+приставка / префикс | préfixe | морфема перед корнем, образует новые слова (при-, за-, пере-) | morphème placé avant la racine, sert à former des mots (при-, за-, пере-) | pristavki-glagol
+суффикс | suffixe | морфема после корня: словообразовательный или формообразующий | morphème après la racine : dérivationnel ou flexionnel | slovoobrazovanie
+окончание / флексия | désinence | изменяемая часть слова, выражающая падеж, число, род, лицо | partie variable du mot exprimant cas, nombre, genre, personne | fleksiya
+основа | radical / thème | часть слова без окончания (и без формообразующих суффиксов) | partie du mot sans la désinence (ni les suffixes flexionnels) | fleksiya
+нулевое окончание | désinence zéro | окончание, не выраженное звуками, но значимое (стол, книг) | désinence sans réalisation sonore, mais signifiante (стол, книг) | fleksiya
+постфикс | postfixe | морфема после окончания (-ся, -то, -нибудь) | morphème placé après la désinence (-ся, -то, -нибудь) | sya-glagoly
+соединительная гласная | voyelle de liaison | о/е между корнями сложного слова (паровоз, землевладелец) | о/е entre les racines d’un mot composé (паровоз) | slozhnye-slova
+чередование | alternance | закономерная смена звуков в одной морфеме (друг – друзья, писать – пишу) | changement régulier de sons dans un même morphème (писать – пишу) | cheredovaniya
+беглая гласная | voyelle mobile | о/е, которая выпадает в одних формах слова (отец – отца, сон – сна) | о/е qui disparaît dans certaines formes (отец – отца, сон – сна) | beglye-glasnye
+# Части речи · Parties du discours
+часть речи | partie du discours | класс слов с общим значением, морфологическими признаками и синтаксической ролью | classe de mots ayant un sens général, des traits morphologiques et un rôle syntaxique communs | chasti-rechi
+имя существительное | nom / substantif | часть речи со значением предмета (кто? что?) | partie du discours désignant un objet (кто ? что ?) | chasti-rechi
+имя прилагательное | adjectif | часть речи со значением признака предмета (какой? чей?) | partie du discours désignant une qualité de l’objet (какой ? чей ?) | prilag-sklonenie
+имя числительное | adjectif numéral / numéral | часть речи со значением количества или порядка при счёте | partie du discours exprimant une quantité ou un rang | chislitelnye
+местоимение | pronom | часть речи, указывающая на предмет, признак, количество, не называя их | partie du discours qui désigne sans nommer | lichnye
+глагол | verbe | часть речи со значением действия или состояния (что делать? что сделать?) | partie du discours exprimant une action ou un état | spryazhenie
+причастие | participe | форма глагола (или особая часть речи), обозначающая признак предмета по действию (читающий) | forme verbale désignant une qualité par l’action (читающий) | prichastiya
+деепричастие | gérondif / participe adverbial | неизменяемая форма глагола, обозначающая добавочное действие (читая, прочитав) | forme verbale invariable exprimant une action secondaire (читая, прочитав) | deeprichastiya
+наречие | adverbe | неизменяемая часть речи, обозначающая признак действия или признака (быстро, очень) | partie du discours invariable qualifiant une action ou une qualité | narechiya
+категория состояния | prédicatif d’état (catégorie d’état) | неизменяемые слова-сказуемые безличных предложений (можно, нельзя, холодно) | mots invariables servant de prédicat aux phrases impersonnelles (можно, нельзя, холодно) | chasti-rechi
+предлог | préposition | служебное слово, выражающее отношение существительного к другим словам | mot-outil exprimant la relation du nom aux autres mots | predlogi-padezhi
+союз | conjonction | служебное слово, связывающее члены предложения или части сложного предложения | mot-outil reliant des termes ou des propositions | sochinenie
+частица | particule | служебное слово, придающее оттенки значения или образующее формы (не, ли, бы, же) | mot-outil ajoutant une nuance ou formant des formes (не, ли, бы, же) | chasticy-obzor
+междометие | interjection | неизменяемое слово, выражающее чувства (ах, ой, увы) | mot invariable exprimant une émotion (ах, ой, увы) | chasti-rechi
+# Имя: категории · Le nom : catégories
+падеж | cas | грамматическая категория, выражающая роль имени в предложении | catégorie grammaticale exprimant la fonction du nom dans la phrase | padezhi-obzor
+именительный падеж | nominatif | падеж подлежащего (кто? что?) | cas du sujet (кто ? что ?) | imenitelnyj
+родительный падеж | génitif | падеж принадлежности, отсутствия, количества (кого? чего?) | cas de l’appartenance, de l’absence, de la quantité | roditelnyj
+дательный падеж | datif | падеж адресата и субъекта состояния (кому? чему?) | cas du destinataire et de l’expérient (кому ? чему ?) | datelnyj
+винительный падеж | accusatif | падеж прямого объекта и направления (кого? что?) | cas de l’objet direct et de la direction | vinitelnyj
+творительный падеж | instrumental | падеж орудия, способа, предикатива (кем? чем?) | cas de l’instrument, de la manière, de l’attribut | tvoritelnyj
+предложный падеж | prépositionnel / locatif | падеж, употребляемый только с предлогами (о ком? о чём? где?) | cas employé uniquement après préposition | predlozhnyj
+склонение | déclinaison | изменение имён по падежам и числам; также тип такого изменения | variation des noms selon le cas et le nombre ; aussi le type de cette variation | sklonenie
+разносклоняемые существительные | noms hétéroclites | имеют окончания разных склонений (путь, время, имя) | noms combinant des désinences de déclinaisons différentes (путь, время, имя) | sklonenie
+несклоняемые существительные | noms indéclinables | не изменяются по падежам (кофе, метро, такси) | noms qui ne varient pas selon le cas (кофе, метро, такси) | nesklonyaemye
+род | genre | категория существительного: мужской, женский, средний (и общий) | catégorie du nom : masculin, féminin, neutre (et commun) | rod
+общий род | genre commun | существительные, согласуемые по полу лица (сирота, умница) | noms qui s’accordent selon le sexe de la personne (сирота, умница) | rod
+одушевлённость | animéité | категория, проявляющаяся в В. п.: у одушевлённых В. п. = Р. п. | catégorie visible à l’accusatif : chez les animés, accusatif = génitif | odushevlennost
+число | nombre | категория единственного и множественного числа | catégorie du singulier et du pluriel | chislo
+pluralia tantum / только мн. ч. | pluralia tantum | существительные, имеющие только мн. ч. (сани, ножницы, деньги) | noms n’existant qu’au pluriel (сани, ножницы, деньги) | chislo
+singularia tantum / только ед. ч. | singularia tantum | существительные, имеющие только ед. ч. (молоко, молодёжь) | noms n’existant qu’au singulier (молоко, молодёжь) | chislo
+субстантивация | substantivation | переход прилагательного или причастия в существительное (столовая, учёный) | passage d’un adjectif ou participe à la classe du nom (столовая) | subst-prilag
+партитив / второй родительный | partitif / second génitif | форма Р. п. на -у/-ю со значением части (чашка чаю) | génitif en -у/-ю exprimant une partie (чашка чаю) | vtoroj-roditelnyj
+местный падеж / второй предложный | locatif / second prépositionnel | форма П. п. на ударное -у после в/на (в лесу, на мосту) | prépositionnel en -у accentué après в/на (в лесу) | mestnyj
+# Прилагательное · L’adjectif
+качественное прилагательное | adjectif qualificatif | обозначает признак, который может быть больше или меньше; имеет степени и краткую форму | désigne une qualité graduable ; a des degrés et une forme courte | otnositelnye-kachestv
+относительное прилагательное | adjectif de relation | признак через отношение к предмету (деревянный, летний); не имеет степеней | qualité par relation à un objet (деревянный) ; pas de degrés | otnositelnye-kachestv
+притяжательное прилагательное | adjectif possessif | признак принадлежности лицу или животному (мамин, лисий) | appartenance à une personne ou un animal (мамин, лисий) | prityazh-prilag
+краткая форма | forme courte | форма качественного прилагательного без падежных окончаний, обычно сказуемое (рад, готов) | forme sans désinences casuelles, surtout en fonction de prédicat (рад, готов) | kratkie
+сравнительная степень | comparatif | форма, обозначающая больший или меньший признак (выше, более интересный) | forme exprimant un degré supérieur ou inférieur (выше) | sravnitelnaya
+превосходная степень | superlatif | форма, обозначающая наивысший признак (самый высокий, высочайший) | forme exprimant le plus haut degré (самый высокий) | prevoshodnaya
+# Глагол · Le verbe
+вид | aspect | категория глагола: несовершенный (процесс, повторение) и совершенный (целостное действие с результатом) | catégorie du verbe : imperfectif (processus, répétition) et perfectif (action globale, résultat) | vid-obzor
+несовершенный вид (НСВ) | imperfectif | обозначает действие как процесс, повторение или факт (что делать?) | présente l’action comme processus, répétition ou fait | vid-obzor
+совершенный вид (СВ) | perfectif | обозначает целостное действие, достигшее предела (что сделать?) | présente l’action comme un tout ayant atteint sa limite | vid-obzor
+видовая пара | paire aspectuelle | два глагола разного вида с одинаковым лексическим значением (делать – сделать) | deux verbes d’aspect différent au même sens lexical | vid-obrazovanie
+способ глагольного действия | mode d’action (Aktionsart) | модификация действия приставкой или суффиксом: начало, ограничение, однократность (заплакать, поспать, крикнуть) | modification de l’action par affixe : début, limitation, unicité | sposoby-dejstviya
+спряжение | conjugaison | изменение глагола по лицам и числам; I или II тип | variation du verbe selon la personne et le nombre ; type I ou II | spryazhenie
+разноспрягаемые глаголы | verbes à conjugaison mixte | глаголы с окончаниями обоих спряжений (хотеть, бежать) | verbes combinant les deux conjugaisons (хотеть, бежать) | spryazhenie
+наклонение | mode | отношение действия к действительности: изъявительное, повелительное, сослагательное | rapport de l’action à la réalité : indicatif, impératif, conditionnel | uslovnoe
+изъявительное наклонение | indicatif | действие реальное, в прошедшем, настоящем или будущем | action réelle, au passé, présent ou futur | spryazhenie
+повелительное наклонение | impératif | побуждение к действию (читай, пусть читает) | incitation à agir (читай, пусть читает) | povelitelnoe
+сослагательное (условное) наклонение | conditionnel / subjonctif | желаемое или возможное действие: прош. вр. + бы | action souhaitée ou hypothétique : passé + бы | uslovnoe
+залог | voix | отношение действия к субъекту и объекту: действительный и страдательный | relation de l’action au sujet et à l’objet : actif, passif | passiv
+переходный глагол | verbe transitif | управляет прямым дополнением в В. п. без предлога (читать книгу) | régit un objet direct à l’accusatif sans préposition | upravlenie
+непереходный глагол | verbe intransitif | не может иметь прямого дополнения (спать, идти) | ne peut pas avoir d’objet direct (спать, идти) | upravlenie
+возвратный глагол | verbe pronominal (réfléchi) | глагол с постфиксом -ся/-сь (умываться, бояться) | verbe en -ся/-сь (умываться, бояться) | sya-glagoly
+инфинитив | infinitif | начальная, неизменяемая форма глагола (читать, идти, мочь) | forme de base invariable du verbe | spryazhenie
+основа настоящего времени | radical du présent | основа, от которой образуются наст. вр., повелительное, причастия наст. вр. (чита-ют) | radical servant au présent, à l’impératif, aux participes présents | spryazhenie
+основа инфинитива | radical de l’infinitif | основа, от которой образуются прош. вр., инфинитив, причастия прош. вр. (чита-ть) | radical servant au passé et aux participes passés | proshedshee
+управление | rection | вид связи: главное слово требует определённого падежа зависимого (ждать + Р. п./В. п.) | le mot principal impose un cas au mot dépendant | upravlenie
+глаголы движения | verbes de mouvement | пары однонаправленных и разнонаправленных глаголов (идти – ходить) | paires de verbes unidirectionnels et pluridirectionnels | dvizhenie-obzor
+однонаправленный глагол | verbe unidirectionnel | движение в одном направлении, в конкретный момент (идти, ехать) | déplacement dans un seul sens, à un moment donné | dvizhenie-obzor
+разнонаправленный глагол | verbe pluridirectionnel | движение туда и обратно, повторяющееся, вообще (ходить, ездить) | aller-retour, répétition, déplacement en général | dvizhenie-obzor
+действительное причастие | participe actif | признак предмета, который сам совершает действие (читающий, прочитавший) | qualité de celui qui fait l’action | prichastiya
+страдательное причастие | participe passif | признак предмета, над которым совершают действие (читаемый, прочитанный) | qualité de ce qui subit l’action | prichastiya
+причастный оборот | proposition participiale | причастие с зависимыми словами (книга, прочитанная мной) | participe avec ses compléments | prichastnyj-oborot
+деепричастный оборот | proposition gérondive | деепричастие с зависимыми словами (прочитав письмо, …) | gérondif avec ses compléments | deeprichastiya
+# Синтаксис · Syntaxe
+словосочетание | syntagme | два и более слова, связанные подчинительной связью (читать книгу) | deux mots ou plus liés par subordination | upravlenie
+согласование | accord | вид связи: зависимое слово повторяет род, число, падеж главного (новая книга) | le mot dépendant reprend genre, nombre, cas du mot principal | soglasovanie-osnovnoe
+примыкание | juxtaposition (adjonction) | вид связи: неизменяемое зависимое слово связано по смыслу (очень быстро, читать вслух) | le mot dépendant invariable est lié par le sens seul | soglasovanie-osnovnoe
+грамматическая основа | noyau prédicatif | подлежащее и сказуемое (или один главный член) | sujet et prédicat (ou un seul terme principal) | odnosostavnye
+подлежащее | sujet | главный член, обозначающий предмет, о котором говорится (кто? что?) | terme principal désignant ce dont on parle | odnosostavnye
+сказуемое | prédicat | главный член, обозначающий, что говорится о подлежащем | terme principal : ce que l’on dit du sujet | svyazka
+дополнение | complément d’objet | второстепенный член, обозначающий предмет (вопросы косвенных падежей) | terme secondaire désignant un objet (cas obliques) | upravlenie
+определение | épithète / complément du nom | второстепенный член, обозначающий признак предмета (какой? чей?) | terme secondaire désignant une qualité de l’objet | soglasovanie-osnovnoe
+обстоятельство | complément circonstanciel | второстепенный член: место, время, причина, образ действия | terme secondaire : lieu, temps, cause, manière | narechiya
+односоставное предложение | phrase à un seul terme principal | предложение с одним главным членом (Темнеет. Мне холодно. Зима.) | phrase n’ayant qu’un terme principal | odnosostavnye
+безличное предложение | phrase impersonnelle | односоставное без подлежащего и без возможности его подставить (Светает. Мне не спится.) | phrase sans sujet possible (Светает) | bezlichnye
+неопределённо-личное предложение | phrase personnelle indéfinie | сказуемое в 3 л. мн. ч., деятель не назван (Здесь строят дом.) | prédicat à la 3ᵉ pers. du plur., agent non nommé (« on ») | neopredelenno-lichnye
+назывное предложение | phrase nominale | главный член — подлежащее в И. п. (Ночь. Улица. Фонарь.) | terme principal au nominatif seul | nominativnye
+сложносочинённое предложение (ССП) | phrase complexe par coordination | части равноправны, связаны сочинительными союзами (и, а, но) | propositions égales reliées par coordination | sochinenie
+сложноподчинённое предложение (СПП) | phrase complexe par subordination | главная и придаточная части, союз или союзное слово (что, который, если) | principale et subordonnée reliées par une conjonction ou un relatif | otnositelnye-predlozheniya
+бессоюзное сложное предложение (БСП) | phrase complexe asyndétique | части связаны без союзов, интонацией и пунктуацией | propositions reliées sans conjonction | bessoyuznye
+союзное слово | mot relatif / conjonctif | местоимение или наречие, связывающее части СПП и являющееся членом предложения (который, где) | pronom ou adverbe reliant les propositions et ayant une fonction | otnositelnye-predlozheniya
+актуальное членение | articulation thème–rhème | деление высказывания на тему (известное) и рему (новое) | division de l’énoncé en thème (connu) et rhème (nouveau) | poryadok-slov
+порядок слов | ordre des mots | расположение членов предложения; в русском служит прежде всего актуальному членению | disposition des termes ; en russe, il sert surtout l’articulation thème–rhème | poryadok-slov
+# Две традиции · Deux traditions
+школьная грамматика | grammaire scolaire | традиция учебников (1-е скл. = сущ. на -а/-я; I и II спряжение; разбор по признакам) | tradition des manuels scolaires (1ʳᵉ décl. = noms en -а/-я) | sklonenie
+академическая грамматика | grammaire académique | традиция «Русской грамматики» 1980 г. (1-е скл. = м. и ср. р.; 2-е = на -а) | tradition de la « Grammaire russe » de 1980 (1ʳᵉ décl. = masculins et neutres) | sklonenie
+грамматическая категория | catégorie grammaticale | система противопоставленных форм с общим значением (падеж, вид, время) | système de formes opposées partageant un sens général | fleksiya
+грамматическое значение | sens grammatical | общее значение формы, выраженное аффиксом или служебным словом (мн. ч., прош. вр.) | sens général d’une forme, exprimé par affixe ou mot-outil | fleksiya
+синтетическая форма | forme synthétique | форма, образованная внутри слова (читал, читаю) | forme construite dans le mot même | budushchee
+аналитическая форма | forme analytique | форма из нескольких слов (буду читать, более интересный, читал бы) | forme composée de plusieurs mots | budushchee
+супплетивизм | supplétisme | образование форм от разных корней (человек – люди, хороший – лучше, брать – взять) | formes tirées de racines différentes | vid-obrazovanie
+синкретизм (омонимия форм) | syncrétisme (homonymie des formes) | совпадение разных форм в одной (книги: Р. п. ед. ч. = И. п. мн. ч.) | une même forme pour plusieurs valeurs (книги) | fleksiya

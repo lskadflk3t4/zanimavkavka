@@ -1,0 +1,36 @@
+## Еры и беглые гласные || Les jers et les voyelles mobiles
+T: В древнерусском были сверхкраткие гласные ъ и ь (еры). В XII–XIII вв. они исчезли в «слабой» позиции (в конце слова, перед слогом с полной гласной) и превратились в о/е в «сильной» (перед слогом со слабым ером). Отсюда беглые гласные: сънъ → сон (ъ сильный), но съна → сна (ъ слабый). Поэтому о/е появляются только в некоторых формах одного слова.
+U: Le vieux russe avait deux voyelles ultra-brèves, ъ et ь (les « jers »). Aux XIIᵉ–XIIIᵉ s., elles disparaissent en position faible et deviennent о/е en position forte : сънъ → сон, mais съна → сна. D’où les voyelles mobiles d’aujourd’hui.
+## Буква ё || La lettre ё
+T: Звук [о] после мягких согласных на месте старого е под ударением (сестра → сёстры, нёс) возник в XIII–XVI вв. Буква ё введена в конце XVIII в. (Карамзин, Дашкова) и до сих пор факультативна на письме, кроме словарей, учебников и случаев двусмысленности (всё / все). Под ударением ё — признак чередования е/ё в парадигме.
+U: Le son [o] après consonne molle à la place d’un ancien е accentué apparaît aux XIIIᵉ–XVIᵉ s. La lettre ё date de la fin du XVIIIᵉ s. ; son emploi reste facultatif, sauf dans les dictionnaires, manuels et cas ambigus (всё / все).
+## Второй родительный и второй предложный || Second génitif et second locatif
+T: Окончания -у (чаю, в лесу) — остаток древнего склонения на *-ŭ (u-основы: сынъ, домъ, медъ, вьрхъ), которое слилось со склонением на *-ŏ. Формы на -у сохранились как особые значения: партитив (чашка чаю) и местный (в лесу, на мосту).
+U: Les désinences en -у (чаю, в лесу) viennent de l’ancienne déclinaison en *-ŭ (thèmes en u : сынъ, домъ, медъ), fondue avec celle en *-ŏ. Elles survivent comme partitif (чашка чаю) et locatif (в лесу).
+## Звательный падеж || Le vocatif
+T: Древнерусский имел седьмой падеж — звательный (отьче, боже, жено). В современном языке он остался в застывших формах (Боже! Господи!), а в разговорной речи возник «новый звательный» с нулевым окончанием: мам!, Саш!, Тань!
+U: Le vieux russe avait un septième cas, le vocatif (отьче, боже). Il survit dans des formes figées (Боже ! Господи !) ; le russe parlé a créé un « nouveau vocatif » à désinence zéro : мам !, Саш !
+## Двойственное число || Le duel
+T: Древнерусский различал ед., двойственное и мн. ч. Двойственное число исчезло к XIV в., но оставило следы: формы после 2, 3, 4 (два стола — бывший двойственный И. п., позднее переосмысленный как Р. п. ед. ч.), мн. ч. глаза, рога, бока, плечи, уши.
+U: Le vieux russe distinguait singulier, duel et pluriel. Le duel disparaît vers le XIVᵉ s. mais laisse des traces : la forme après 2, 3, 4 (два стола, ancien nominatif duel), et des pluriels comme глаза, рога, бока, плечи, уши.
+## Перфект и прошедшее время на -л || Le parfait et le passé en -л
+T: Прошедшее время на -л — бывшее причастие: древний перфект «есмь писалъ» (я есть писавший). Вспомогательный глагол отпал, и причастие стало формой времени. Поэтому прошедшее изменяется по родам и числам, как прилагательное, а не по лицам. Аорист и имперфект исчезли.
+U: Le passé en -л est un ancien participe : parfait « есмь писалъ » (je suis ayant-écrit). L’auxiliaire est tombé, d’où un passé qui varie en genre et nombre (comme un adjectif), non en personne. Aoriste et imparfait ont disparu.
+## Церковнославянизмы || Les slavonismes
+T: Русский литературный язык вобрал множество слов из церковнославянского (старославянского по происхождению). Отсюда пары: город / -град, голова / глава, ворота / врата, молоко / млечный (неполногласие -ра-, -ла-, -ре- против полногласия -оро-, -оло-, -ере-), а также суффиксы причастий -ущ-/-ащ- (против исконного -уч-/-ач-: горячий, текучий).
+U: Le russe littéraire a absorbé de nombreux mots slavons : голова / глава, город / -град (formes « brèves » -ра-, -ла- contre les formes « pleines » -оро-, -оло-), et les suffixes participiaux -ущ-/-ащ- (contre les formes russes -уч-/-ач- : горячий).
+## Вид и приставки || L’aspect et les préfixes
+T: Видовая система — праславянское наследие, оформившееся в истории русского языка: приставки, первоначально пространственные (вы- «наружу», при- «к»), стали превращать глагол в совершенный вид, а для образования НСВ от приставочных глаголов развились суффиксы -ыва-/-ива-. Так возникли «тройки»: писать → переписать → переписывать.
+U: Le système aspectuel s’est consolidé au cours de l’histoire : les préfixes, d’abord spatiaux, ont rendu le verbe perfectif, et les suffixes -ыва-/-ива- ont permis de refaire des imperfectifs : писать → переписать → переписывать.
+## Склонение прилагательных: полные и краткие || Adjectifs : formes longues et courtes
+T: Полные прилагательные возникли из кратких с присоединённым указательным местоимением *jь, *ja, *je (добръ + и → добрый). Краткие формы когда-то склонялись (сохранилось: на босу ногу, средь бела дня), а теперь употребляются только как сказуемое.
+U: Les adjectifs longs viennent des formes courtes suivies d’un démonstratif *jь, *ja, *je (добръ + и → добрый). Les formes courtes se déclinaient jadis (traces : средь бела дня) ; aujourd’hui elles ne sont que prédicats.
+## Белорусский и русский: что разошлось || Biélorusse et russe : ce qui a divergé
+T: Оба языка восходят к древнерусскому. Белорусский отражает на письме аканье (вада, малако), цеканье и дзеканье (цiха, дзень), твёрдые р и ч (рака, чалавек), ў неслоговое (воўк, прыйшоў), фрикативное г. В морфологии: формы на -ам/-ом в Т. п. м. р., зв. падеж (браце, сынку), окончание -у/-ю в Р. п. шире, чем в русском.
+U: Les deux langues remontent au vieux russe. Le biélorusse note l’akanié (вада), le tsékanié et le dzékanié (цiха, дзень), le р et le ч durs, le ў non syllabique (воўк), le г fricatif ; il garde un vocatif (браце) et un génitif en -у plus large.
+## Старославянский и русский: формы, которые объясняют нормы || Vieux slave et russe : des formes qui expliquent les normes
+T: Старославянский имел аорист, имперфект, двойственное число, звательный падеж и носовые гласные (ѫ, ѧ), перешедшие в русском в у и я (рѫка → рука, имѧ → имя). Существительные на -мя (время, имя) — бывшая основа на согласный *-men-: отсюда наращение -ен- (времени).
+U: Le vieux slave avait aoriste, imparfait, duel, vocatif et voyelles nasales (ѫ, ѧ), devenues у et я en russe (рѫка → рука). Les noms en -мя sont d’anciens thèmes en *-men- : d’où l’élargissement -ен- (времени).
+## Почему «двух» и «пять студентов» по-разному || Pourquoi « два студента » mais « пять студентов »
+T: Числительные 5–20 исторически — существительные (пять — «пятёрка», как «десяток»), поэтому они управляют Р. п. мн. ч. (пять студентов, как «группа студентов»). Числительные 2–4 были прилагательными при старом двойственном/множественном числе; сочетание с формой, совпавшей с Р. п. ед. ч., закрепилось (два студента).
+U: Les numéraux 5–20 étaient des noms (пять = « une cinquaine »), d’où le génitif pluriel (пять студентов). 2–4 étaient adjectivaux, accordés avec l’ancien duel ; la forme en -а a été réinterprétée comme génitif singulier.

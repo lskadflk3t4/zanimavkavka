@@ -1,0 +1,159 @@
+? h1 | hs1 | beglye-glasnye
+Q: Почему в слове «сон» есть о, а в «сна» — нет?
+F: Pourquoi « сон » a-t-il un о, mais pas « сна » ?
++ Древний ер (ъ) в сильной позиции стал о, а в слабой исчез || L’ancien jer (ъ) en position forte est devenu о, en position faible il a disparu
+- О выпадает перед ударным окончанием по правилу фонетики || Le о tombe devant une désinence accentuée par une règle phonétique
+- Это заимствование из церковнославянского || C’est un emprunt au slavon
+- Гласная вставляется в И. п. для удобства произношения || On insère une voyelle au nominatif pour faciliter la prononciation
+= Беглые гласные — следствие падения редуцированных (XII–XIII вв.): сънъ → сон, съна → сна.
+~ Les voyelles mobiles résultent de la chute des jers : сънъ → сон, съна → сна.
+
+? h1 | hs2 | mestnyj
+Q: Откуда окончание -у в «в лесу», «чашка чаю»?
+F: D’où vient le -у de « в лесу », « чашка чаю » ?
++ Из древнего склонения на -ŭ (u-основы), слившегося с основным мужским склонением || De l’ancienne déclinaison en -ŭ, fondue avec la déclinaison masculine principale
+- Из дательного падежа || Du datif
+- Из белорусского языка || Du biélorusse
+- Это современная разговорная инновация || C’est une innovation récente du russe parlé
+= Формы бывших u-основ (сынъ, домъ, медъ) сохранились как особые значения: партитив и местный.
+~ Les formes des anciens thèmes en u survivent comme partitif et locatif.
+
+? h1 | hs3 | proshedshee
+Q: Почему прошедшее время изменяется по родам, а не по лицам?
+F: Pourquoi le passé varie-t-il en genre et non en personne ?
++ Это бывшее причастие древнего перфекта (есмь писалъ); вспомогательный глагол исчез || C’est l’ancien participe du parfait (есмь писалъ) ; l’auxiliaire a disparu
+- Это бывший аорист || C’est l’ancien aoriste
+- Под влиянием французского || Sous l’influence du français
+- Потому что в прошедшем нет личных окончаний ни в одном славянском языке || Aucune langue slave n’a de désinences personnelles au passé
+= Форма на -л — причастие, а причастия изменяются по родам и числам. В польском, например, личные окончания вернулись (pisałem).
+~ La forme en -л est un participe ; en polonais des désinences personnelles se sont réagglutinées (pisałem).
+
+? h1 | hs4 | chislitelnye-soglasovanie
+Q: Почему «пять студентов» (Р. п. мн. ч.)?
+F: Pourquoi « пять студентов » (génitif pluriel) ?
++ Числительные 5–20 исторически были существительными («пятёрка студентов») || Les numéraux 5–20 étaient historiquement des noms (« une cinquaine d’étudiants »)
+- Это след двойственного числа || C’est une trace du duel
+- Р. п. обозначает неопределённое количество || Le génitif marque une quantité indéfinie
+- Это правило ввели в XX в. || Règle introduite au XXᵉ s.
+= Существительное-числительное управляет Р. п., как «группа студентов». А «два студента» — след двойственного числа.
+~ Un numéral-nom régit le génitif, comme « un groupe d’étudiants ». « Два студента » est une trace du duel.
+
+? h1 | hs5 | chislitelnye-soglasovanie
+Q: Что объясняет форму «два стола»?
+F: Qu’est-ce qui explique la forme « два стола » ?
++ Бывшее двойственное число, позднее совпавшее с Р. п. ед. ч. || L’ancien duel, plus tard confondu avec le génitif singulier
+- Исконный Р. п. ед. ч. после всех числительных || Un génitif singulier originel après tous les numéraux
+- Влияние церковнославянского || L’influence du slavon
+- Сокращение от «два столов» || Une abréviation de « два столов »
+= Окончание -а у «два стола» — бывший И. п. двойственного числа; отсюда и ударение «два часа́» (не «ча́са»).
+~ Le -а de « два стола » est l’ancien nominatif duel ; d’où l’accent « два часа́ ».
+
+? h1 | hs6 | istoriya
+Q: Какая пара показывает полногласие и неполногласие?
+F: Quelle paire illustre les formes « pleines » et « brèves » ?
++ голова — глава || голова — глава
+- рука — ручка || рука — ручка
+- сон — сна || сон — сна
+- брат — братья || брат — братья
+= -оло- (исконно русское полногласие) против -ла- (церковнославянское неполногласие): голова/глава, город/град, ворота/врата.
+~ -оло- (russe) contre -ла- (slavon) : голова/глава, город/град.
+
+? h1 | hs7 | istoriya
+Q: Почему причастия на -ущ-/-ащ- (горящий), а прилагательные на -уч-/-ач- (горячий)?
+F: Pourquoi -ущ-/-ащ- pour les participes mais -уч-/-ач- pour certains adjectifs ?
++ -ущ-/-ащ- — церковнославянские суффиксы, -уч-/-ач- — исконно русские || -ущ-/-ащ- sont slavons, -уч-/-ач- russes
+- -уч- — разговорная, -ущ- — книжная орфография одного суффикса || Simple variante orthographique
+- -уч- пишется после ударения || -уч- s’écrit après l’accent
+- Это результат реформы 1918 г. || Résultat de la réforme de 1918
+= Восточнославянское *tj > ч, южнославянское > щ: горячий (русск.) — горящий (ц.-сл.).
+~ *tj a donné ч en slave oriental et щ en slavon : горячий / горящий.
+
+? h1 | hs8 | prilag-sklonenie
+Q: Как возникли полные прилагательные?
+F: Comment sont nées les formes longues des adjectifs ?
++ Краткая форма + указательное местоимение (*jь, *ja, *je): добръ + и → добрый || Forme courte + démonstratif (*jь, *ja, *je)
+- Из причастий настоящего времени || Des participes présents
+- Под влиянием греческого артикля || Sous l’influence de l’article grec
+- Из сравнительной степени || Du comparatif
+= Отсюда «местоименное» склонение полных форм. Следы склонения кратких форм: средь бела дня, на босу ногу.
+~ D’où la déclinaison « pronominale » des formes longues ; traces des formes courtes déclinées : средь бела дня.
+
+? h1 | hs9 | sklonenie
+Q: Почему «время — времени»?
+F: Pourquoi « время — времени » ?
++ Это бывшая основа на *-men-; -ен- сохранилось в косвенных падежах || Ancien thème en *-men- ; le -ен- reste aux cas obliques
+- Это вставная гласная, как в «окон» || Voyelle insérée, comme dans « окон »
+- Это суффикс множественного числа || Suffixe du pluriel
+- Влияние слова «семя» || Influence du mot « семя »
+= Носовой ѧ в И. п. (врѣмѧ) дал я, а основа *-men- проявляется в косвенных падежах (времени, именем).
+~ La nasale ѧ du nominatif a donné я ; le thème *-men- apparaît aux cas obliques.
+
+? h1 | hs10 | istoriya
+Q: Что стало с носовыми гласными ѫ и ѧ в русском?
+F: Que sont devenues les voyelles nasales ѫ et ѧ en russe ?
++ ѫ → у, ѧ → я (рѫка → рука, имѧ → имя) || ѫ → у, ѧ → я
+- ѫ → о, ѧ → е || ѫ → о, ѧ → е
+- Они сохранились в произношении || Elles se sont maintenues à l’oral
+- ѫ → ы, ѧ → и || ѫ → ы, ѧ → и
+= Восточнославянские языки утратили носовые очень рано; польский их сохранил (ręka).
+~ Les langues slaves orientales ont perdu les nasales très tôt ; le polonais les garde (ręka).
+
+? h1 | hs11 | zvatelnyj
+Q: Что такое «новый звательный» (мам!, Саш!)?
+F: Qu’est-ce que le « nouveau vocatif » (мам !, Саш !) ?
++ Разговорная форма обращения с нулевым окончанием, возникшая независимо от древнего звательного || Forme d’adresse familière à désinence zéro, née indépendamment de l’ancien vocatif
+- Прямое продолжение древнего звательного падежа || Continuation directe de l’ancien vocatif
+- Ошибка, которую исправляет норма || Faute corrigée par la norme
+- Родительный падеж мн. ч. || Génitif pluriel
+= Древний звательный (отче, боже) сохранился лишь в застывших формах; «мам!» — новое образование разговорной речи.
+~ L’ancien vocatif ne survit que figé ; « мам ! » est une création du russe parlé.
+
+? h1 | hs12 | istoriya
+Q: Какой из этих признаков есть в белорусском, но не в русском литературном?
+F: Quel trait existe en biélorusse mais pas en russe standard ?
++ ў неслоговое (воўк, прыйшоў) || ў non syllabique (воўк, прыйшоў)
+- шесть падежей || six cas
+- различение вида || l’opposition d’aspect
+- беглые гласные || voyelles mobiles
+= Ў отражает переход л/в в неслоговой звук в конце слога; русский пишет «волк», «пришёл».
+~ Le ў note la vocalisation de л/в en fin de syllabe ; le russe écrit « волк », « пришёл ».
+
+? h1 | hs13 | istoriya
+Q: Почему в белорусском пишется «вада», а в русском «вода»?
+F: Pourquoi le biélorusse écrit-il « вада » et le russe « вода » ?
++ Белорусская орфография фонетическая и отражает аканье, русская — морфологическая || L’orthographe biélorusse note l’akanié, la russe est morphologique
+- В русском нет аканья || Le russe ne connaît pas l’akanié
+- Это разные корни || Ce sont des racines différentes
+- «Вада» — устаревшая форма || « Вада » est archaïque
+= Оба языка произносят [вада]; русская орфография сохраняет единообразие корня (вода — воды).
+~ Les deux prononcent [vada] ; l’orthographe russe garde l’unité de la racine (вода — воды).
+
+? h1 | hs14 | vid-obrazovanie
+Q: Как исторически возникла «тройка» писать → переписать → переписывать?
+F: Comment est née la triade писать → переписать → переписывать ?
++ Приставка сделала глагол совершенным, затем суффикс -ыва- образовал новый НСВ || Le préfixe a rendu le verbe perfectif, puis -ыва- a refait un imperfectif
+- Все три формы существовали в праславянском одновременно || Les trois existaient déjà ensemble
+- Суффикс -ыва- обозначает прошедшее время || -ыва- marque le passé
+- Это заимствование из греческого || Emprunt au grec
+= Пространственные приставки «перфективировали» глагол и одновременно меняли значение; вторичная имперфективация восстанавливает пару.
+~ Les préfixes spatiaux ont perfectivé le verbe en modifiant son sens ; l’imperfectivation secondaire refait la paire.
+
+? h1 | hs15 | istoriya
+Q: Какой падеж древнерусского исчез как продуктивная категория?
+F: Quel cas du vieux russe a disparu comme catégorie productive ?
++ звательный || le vocatif
+- местный || le locatif
+- творительный || l’instrumental
+- родительный || le génitif
+= Древнерусский имел 7 падежей; звательный утрачен (остатки: Боже, Господи, отче).
+~ Le vieux russe avait 7 cas ; le vocatif s’est perdu (restes : Боже, Господи).
+
+? h1 | hs16 | orfografiya-pravila
+Q: Почему после ж, ш, ц пишется и, но звучит [ы] (жить, шило)?
+F: Pourquoi écrit-on и après ж, ш mais prononce-t-on [ы] ?
++ Ж и ш когда-то были мягкими; написание сохраняет старое произношение || ж et ш étaient jadis mous ; l’orthographe garde l’ancienne prononciation
+- Это ошибка реформы 1918 г. || Erreur de la réforme de 1918
+- И после ж обозначает ударение || и après ж marque l’accent
+- Это влияние церковнославянского || Influence du slavon
+= Шипящие отвердели в XIV–XVI вв., а правило «жи, ши пиши с и» закрепило историческое написание.
+~ Les chuintantes se sont durcies aux XIVᵉ–XVIᵉ s. ; la règle « жи, ши avec и » fige l’ancienne graphie.
