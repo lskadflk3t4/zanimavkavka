@@ -1,0 +1,56 @@
+"""句型 · ✍ Find & fix: tap the word that's wrong, then type the corrected sentence.
+Some sentences are correct (they only look wrong): then the answer is “✓ Nothing wrong”.
+F(en, 'tok|tok|…', bad=[token numbers that count as the mistake, from 0], fix=['corrected', …], note, card)
+F(en, 'tok|tok|…', ok=True, note=…, card=…)   a correct sentence"""
+
+FIX = []
+
+
+def F(en, toks, bad=None, fix=None, note='', card='', ok=False):
+    FIX.append(dict(en=en, toks=toks.split('|'), bad=bad or [], fix=fix or [], note=note, card=card, ok=ok))
+
+
+# ------------------------------------------------ wrong (tap the mistake, then fix it)
+F('He is very busy.', '他|是|很|忙', [1], ['他很忙。'], 'No 是 before an adjective.', 'zerocopula')
+F('I went to the shop yesterday.', '我|去|商店|昨天', [3], ['我昨天去商店了。', '昨天我去商店了。', '我昨天去了商店。', '我昨天去商店。'], 'Time goes before the verb.', 'time-place')
+F('She works at a hospital.', '她|工作|在|医院', [2, 3], ['她在医院工作。'], 'Where an action happens goes before the verb: 在医院工作.', 'zai-prep')
+F('I don’t have a phone.', '我|不|有|手机', [1], ['我没有手机。', '我没手机。'], '有 is negated with 没, never 不.', 'bu-mei')
+F('He didn’t come yesterday.', '他|昨天|不|来', [2], ['他昨天没来。', '他昨天没有来。', '昨天他没来。', '昨天他没有来。'], 'Something that didn’t happen → 没.', 'bu-mei')
+F('I didn’t drink coffee.', '我|没|喝|咖啡|了', [4], ['我没喝咖啡。', '我没有喝咖啡。'], '没 already says it didn’t happen: no 了.', 'le-not')
+F('This one is more expensive than that one.', '这个|比|那个|很|贵', [3], ['这个比那个贵。', '这个比那个更贵。', '这个比那个还贵。'], 'No 很 in a 比 sentence.', 'bi')
+F('two cups of tea', '二|杯|茶', [0], ['两杯茶'], '两 (not 二) before a measure word.', 'er-liang')
+F('three books', '三|书', [0, 1], ['三本书'], 'A number needs a measure word: 三本书.', 'mw-rule')
+F('I like coffee too.', '也|我|喜欢|咖啡', [0], ['我也喜欢咖啡。'], '也 goes after the subject.', 'ye')
+F('We are all students.', '都|我们|是|学生', [0], ['我们都是学生。'], '都 goes after the subject.', 'dou')
+F('Who is he?', '他|是|谁|吗', [3], ['他是谁？'], 'A question word already makes the question: no 吗.', 'ma')
+F('Are you going or not?', '你|去|不|去|吗', [4], ['你去不去？'], 'A-not-A is already a question: no 吗.', 'anota')
+F('Do you want tea or coffee?', '你|要|茶|或者|咖啡', [3], ['你要茶还是咖啡？'], '“Or” in a question is 还是.', 'haishi-huozhe')
+F('He runs fast.', '他|跑|的|很|快', [2], ['他跑得很快。'], 'How well or how fast → 得.', 'degree-comp')
+F('She speaks Chinese well.', '她|说|汉语|很|好', [1, 3], ['她汉语说得很好。', '她说汉语说得很好。'], 'How well you do something needs 得: 说得很好.', 'degree-comp')
+F('I waited for an hour.', '我|一个小时|等|了', [1], ['我等了一个小时。'], 'How long comes after the verb.', 'dur-comp')
+F('I put the book on the table.', '我|把|书|放', [3], ['我把书放在桌子上。', '我把书放在桌子上了。'], 'After 把 the verb needs more: here the place (放在桌子上).', 'ba-must')
+F('My apple got eaten by him.', '我的|苹果|把|他|吃|了', [2], ['我的苹果被他吃了。'], 'The thing it happened to comes first → 被.', 'bei')
+F('I came by plane.', '我|是|坐|飞机|来|了', [5], ['我是坐飞机来的。'], '是…的, not 是…了.', 'shide')
+F('It’s getting colder and colder.', '天气|越来越|很|冷', [2], ['天气越来越冷了。', '天气越来越冷。'], 'No 很 after 越来越.', 'yue-lai-yue')
+F('He didn’t come until eight.', '他|八点|才|来|了', [4], ['他八点才来。'], '才 (later than expected) takes no 了.', 'jiu-cai')
+F('Please say it again.', '请|又|说|一遍', [1], ['请再说一遍。'], '“Again” for something still to come → 再.', 'you-zai-hai')
+F('I can’t understand.', '我|不|能|听懂', [1, 2], ['我听不懂。'], 'Can’t understand → 听不懂 (potential complement), not 不能听懂.', 'potential')
+F('She’s sleeping.', '她|在|睡觉|着', [3], ['她在睡觉。', '她在睡觉呢。', '她正在睡觉。'], '在 + verb already means “right now”: no 着.', 'zai-prog')
+F('I’ve been to Beijing.', '我|去|了|北京|过', [2, 4], ['我去过北京。'], '过 goes right after the verb: 去过北京.', 'guo')
+F('I’m not as tall as him.', '我|没有|他|很|高', [3], ['我没有他高。', '我没有他那么高。'], 'A 没有 B (那么) + adjective — no 很.', 'meiyou-name')
+F('Mom told me to go home.', '妈妈|让|回家|我', [2, 3], ['妈妈让我回家。'], '让 + person + verb.', 'pivot')
+F('There’s a cat under the table.', '一只|猫|有|桌子|下面', [0, 1, 2], ['桌子下面有一只猫。'], 'Place first, then 有 + the new thing.', 'you-zai')
+F('I’m going to the shop to buy fruit.', '我|买|水果|去|商店', [3, 4], ['我去商店买水果。'], 'Go first, then do: 去商店买水果.', 'serialverb')
+F('He has finished eating.', '他|吃|饭|完|了', [3], ['他吃完饭了。'], '完 attaches to the verb: 吃完饭.', 'res-wan')
+F('This dish is cheap and tasty.', '这个|菜|又|便宜|也|好吃', [4], ['这个菜又便宜又好吃。'], '又…又… is a pair.', 'youyou')
+# ------------------------------------------------ correct (they only look wrong)
+F('I’ve read this book.', '这本书|我|看|过', ok=True, note='Correct: the topic (这本书) can come first.', card='topic')
+F('None of us are going.', '我们|都|不|去', ok=True, note='Correct: 都不 = none of us. (不都 = not all of us.)', card='dou')
+F('He’s much taller than me.', '他|比|我|高|多了', ok=True, note='Correct: 多了 after the adjective = much more.', card='bi-de-duo')
+F('I’m not tired at all.', '我|一点儿|也|不|累', ok=True, note='Correct: 一点儿也不 = not at all.', card='yidian-ye-bu')
+F('I waited ages for you.', '我|等|你|等|了|半天', ok=True, note='Correct: with an object, repeat the verb before the duration.', card='dur-comp')
+F('Can you understand?', '你|听|得|懂|吗', ok=True, note='Correct: 听得懂 = can understand.', card='potential')
+F('We met in Beijing.', '我们|是|在|北京|认识|的', ok=True, note='Correct: 是…的 for where it happened.', card='shide')
+F('She didn’t get up until ten.', '她|十点|才|起床', ok=True, note='Correct: 才 = later than expected, no 了.', card='jiu-cai')
+F('The door is open.', '门|开|着', ok=True, note='Correct: verb + 着 = a lasting state.', card='zhe')
+F('I haven’t eaten yet.', '我|还|没|吃饭|呢', ok=True, note='Correct: 还没…呢 = not yet.', card='bu-mei')
