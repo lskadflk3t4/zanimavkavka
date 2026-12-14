@@ -331,3 +331,16 @@
 .plbar .plb-n{display:block;font-size:.74rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
 .plbar .plb-i b{display:block;font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:760px){.plbar{margin:6px 8px calc(env(safe-area-inset-bottom,0px) + 4px)}.pl-grid{grid-template-columns:1fr}}
+
+/* Dec 2026: one Settings button (This drill · App), path and search in the computer's top bar */
+.dps-tabs{display:flex;gap:4px;margin:0 0 12px}.dps-tabs[hidden]{display:none}
+.dps-tabs button{flex:1;appearance:none;border:1.5px solid var(--line,rgba(0,0,0,.15));background:none;color:inherit;border-radius:10px;min-height:42px;padding:6px 10px;font:600 .9rem system-ui,sans-serif;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dps-tabs button[aria-pressed="true"]{background:var(--accent-soft,rgba(47,122,95,.12));border-color:var(--accent,#2f7a5f)}
+#menu svg{width:19px;height:19px}
+.crumbs{display:flex;align-items:center;gap:6px;flex:1;min-width:0;padding:0 8px;font:500 .9rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden}
+.crumbs[hidden],.srch[hidden]{display:none!important}
+.crumbs .cr{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}.crumbs .cr-on{color:var(--fg);font-weight:650;flex-shrink:2}.crumbs .cr-s{flex:none;opacity:.55}
+.srch{display:inline-flex;align-items:center;gap:8px;flex:none;appearance:none;border:1px solid var(--line,rgba(0,0,0,.15));background:var(--bar,transparent);color:var(--muted);border-radius:10px;height:32px;padding:0 8px 0 10px;margin-right:10px;font:500 .85rem system-ui,sans-serif;cursor:pointer}
+.srch:hover{color:var(--fg);border-color:var(--accent,#2f7a5f)}.srch svg{width:15px;height:15px}
+.srch kbd{font:600 11px/1.6 ui-monospace,Menlo,monospace;border:1px solid var(--line,rgba(0,0,0,.15));border-radius:5px;padding:0 5px}
+@media (max-width:640px){.crumbs,.srch{display:none!important}}
