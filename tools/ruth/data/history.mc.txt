@@ -149,8 +149,8 @@ F: Quel cas du vieux russe a disparu comme catégorie productive ?
 ~ Le vieux russe avait 7 cas ; le vocatif s’est perdu (restes : Боже, Господи).
 
 ? h1 | hs16 | orfografiya-pravila
-Q: Почему после ж, ш, ц пишется и, но звучит [ы] (жить, шило)?
-F: Pourquoi écrit-on и après ж, ш mais prononce-t-on [ы] ?
+Q: Почему после ж и ш пишется и, но звучит [ы] (жить, шило)?
+F: Pourquoi écrit-on и après ж et ш mais prononce-t-on [ы] ?
 + Ж и ш когда-то были мягкими; написание сохраняет старое произношение || ж et ш étaient jadis mous ; l’orthographe garde l’ancienne prononciation
 - Это ошибка реформы 1918 г. || Erreur de la réforme de 1918
 - И после ж обозначает ударение || и après ж marque l’accent
