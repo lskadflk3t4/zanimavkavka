@@ -259,6 +259,22 @@ def contrast_items(PAIRS):
     return out
 
 
+def reversed_items(PAIRS):
+    """🔀 字序: the same two characters in the other order — two gap sentences (the context decides) and one typing task"""
+    out = []
+    for r in PAIRS:
+        note = f"{r['w1']} {py(r['w1'])} = {r['m1']} · {r['w2']} {py(r['w2'])} = {r['m2']}"
+        if r['head']:
+            note += f" · The last character says what it is: {r['w1']} is a kind of {r['w1'][1]}, {r['w2']} a kind of {r['w2'][1]}."
+        if r['note']:
+            note += ' · ' + r['note']
+        out.append(M(r['e1'], r['s1'], r['w1'] + '|' + r['w2'], note=note, card='reverse-words'))
+        out.append(M(r['e2'], r['s2'], r['w2'] + '|' + r['w1'], note=note, card='reverse-words'))
+        out.append(T(f"Type the word for ‘{r['m2']}’ — the characters of {r['w1']} ({r['m1']}) in the other order", [r['w2']],
+                     note=note, card='reverse-words'))
+    return out
+
+
 def real_examples(cards, per=4):
     """up to 4 short sentences per 💡 card from 语料 (your own recordings), for “Heard in your recordings”"""
     try:
@@ -317,11 +333,13 @@ NEW_SECS = [
     ('fr', '🔄 新句子 Fresh sentences', 'a new sentence on every review · single-word tiles with traps · translate and type · learned after 3 different sentences', 'wordorder'),
     ('fx', '✍ 改错 Find & fix', 'tap the mistake, then type the corrected sentence · some sentences only look wrong', 'wordorder'),
     ('cx', '⚖ 对比 Contrast pairs', '不/没 · 就/才 · 又/再 · 了/过 · 有点儿/一点儿 · 会/能/可以 · 的/得/地 · 还是/或者 · 二/两 · 有/在', 'bu-mei'),
+    ('rv', '🔀 字序 Reversed words', '蜜蜂 bee / 蜂蜜 honey · the same two characters in the other order make a different word', 'reverse-words'),
 ]
 NEW_INTRO = (' <br><br><b>New:</b> 🔄 <i>Fresh sentences</i> gives you a different sentence for the same pattern on every review, '
              'so you practise the rule rather than one sentence; ✍ <i>Find & fix</i> asks you to locate the mistake and type the fix; '
              '⚖ <i>Contrast rounds</i> (below the sections) mix just one confusable pair. Once you know a pattern, '
-             '🎧 a sentence from your own recordings (语料) appears under the answer.')
+             '🎧 a sentence from your own recordings (语料) appears under the answer.'
+             ' 🔀 <i>Reversed words</i> drills pairs like 蜜蜂 (bee) / 蜂蜜 (honey), where swapping the characters changes the meaning.')
 
 
 def write(name, txt):
@@ -344,12 +362,13 @@ def main():
             sec = max(secs, key=lambda k: (secs[k], k != 's15'))   # the section with most items on this card
             links.setdefault(c, []).append([fid, sec, label + ' · ' + names[sec]])
 
-    import zhpat_fresh, zhpat_fix, zhpat_contrast
+    import zhpat_fresh, zhpat_fix, zhpat_contrast, zhpat_reversed
 
     class PAT:   # the existing sections, then 🔄 fresh sentences, ✍ find & fix, ⚖ contrast pairs
         TITLE, DOC_TITLE, INTRO = zhpat_data.TITLE, zhpat_data.DOC_TITLE, zhpat_data.INTRO + NEW_INTRO
         SECS = list(zhpat_data.SECS) + NEW_SECS
-        ITEMS = dict(zhpat_data.ITEMS, fr=fresh_items(zhpat_fresh.PATS), fx=fix_items(zhpat_fix.FIX), cx=contrast_items(zhpat_contrast.PAIRS))
+        ITEMS = dict(zhpat_data.ITEMS, fr=fresh_items(zhpat_fresh.PATS), fx=fix_items(zhpat_fix.FIX), cx=contrast_items(zhpat_contrast.PAIRS),
+                     rv=reversed_items(zhpat_reversed.PAIRS))
     cards = {x.get('card') for its in PAT.ITEMS.values() for x in its if x.get('card')}
     extra = dict(fade=True, learnN=3, real=real_examples(cards),
                  pairs=[dict(id=p['id'], t=p['t'], d=p['d']) for p in zhpat_contrast.PAIRS])
@@ -359,6 +378,7 @@ def main():
     write('zhpat.html', txt)
     old_secs = [s[0] for s in zhpat_data.SECS]
     link(dict(items=[x for x in cfg['items'] if x['sec'] in old_secs], secs=cfg['secs']), 'zhpat', '句型')
+    links.setdefault('reverse-words', []).append(['zhpat', 'rv', '句型 · 🔀 Reversed words'])
     for x in cfg['items']:
         if x['sec'] == 'fr':
             e = ['zhpat', 'fr', '句型 · 🔄 Fresh sentences']
@@ -366,7 +386,7 @@ def main():
                 links[x['card']].append(e)
     print('句型 extras:', len(PAT.ITEMS['fr']), 'patterns ·', sum(len(p['v']) for p in PAT.ITEMS['fr']), 'sentences ·',
           len(PAT.ITEMS['fx']), 'find & fix ·', len(PAT.ITEMS['cx']), 'contrast in', len(zhpat_contrast.PAIRS), 'pairs ·',
-          len(extra['real']), 'cards with real-speech examples')
+          len(extra['real']), 'cards with real-speech examples', '·', len(PAT.ITEMS['rv']), 'reversed-word tasks')
     n_pat = len(cfg['items'])
 
     txt, cfg = page(zhkou_data, '中文 · 口语 Daily phrases',
