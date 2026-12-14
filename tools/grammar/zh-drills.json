@@ -1,0 +1,1247 @@
+{
+"a": [
+[
+"zhkou",
+"k7",
+"口语 · 语气 Particles & tone"
+]
+],
+"adverb-pos": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
+"anota": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+],
+[
+"zhreal",
+"g:anota",
+"语料 · A 不 A questions (去不去？)"
+]
+],
+"anzhao": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"ba-basic": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:ba",
+"语料 · 把 sentences"
+]
+],
+"ba-must": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+]
+],
+"ba-not": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+]
+],
+"ba-suggest": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+],
+[
+"zhkou",
+"k2",
+"口语 · 建议 Suggesting & offering"
+]
+],
+"badang": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"bei": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:bei",
+"语料 · 被 passive"
+]
+],
+"bei-part": [
+[
+"zhkou",
+"k7",
+"口语 · 语气 Particles & tone"
+]
+],
+"bi": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+],
+[
+"zhreal",
+"g:bi",
+"语料 · 比 comparisons"
+]
+],
+"bi-de-duo": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+]
+],
+"bie": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
+],
+[
+"zhreal",
+"g:biele",
+"语料 · 别…了 (stop doing)"
+]
+],
+"bu-mei": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
+],
+[
+"zhreal",
+"g:haimei",
+"语料 · 还没…呢 (not yet)"
+]
+],
+"bu-tai": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
+],
+[
+"zhkou",
+"k4",
+"口语 · 看法 Opinions & agreeing"
+]
+],
+"budan": [
+[
+"zhreal",
+"g:budan",
+"语料 · 不但 / 不仅…而且 / 还"
+]
+],
+"bushi-ershi": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
+]
+],
+"butong": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+]
+],
+"buyong": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+],
+[
+"zhkou",
+"k3",
+"口语 · 回应 Thanks, sorry, yes & no"
+]
+],
+"chule": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:chule",
+"语料 · 除了…以外"
+]
+],
+"clarify": [
+[
+"zhkou",
+"k6",
+"口语 · 听不懂 When you don’t understand"
+]
+],
+"compound-dir": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"cong": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"congmei": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
+"congqi": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"degree-comp": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+],
+[
+"zhreal",
+"g:degree",
+"语料 · V 得 + how (degree complement)"
+]
+],
+"dehua": [
+[
+"zhreal",
+"g:dehua",
+"语料 · …的话 (if)"
+]
+],
+"dei-bixu": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+]
+],
+"deshihou": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"dou": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
+"dur-comp": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"er-liang": [
+[
+"zhpat",
+"s15",
+"句型 · 15 · 找错 Common mistakes"
+]
+],
+"eryi": [
+[
+"zhkou",
+"k7",
+"口语 · 语气 Particles & tone"
+]
+],
+"fillers": [
+[
+"zhkou",
+"k8",
+"口语 · 嗯… Fillers & interjections"
+]
+],
+"fixed-potentials": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"freq-comp": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"gang": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+]
+],
+"gei-prep": [
+[
+"zhpat",
+"s1",
+"句型 · 1 · 基本句 Basic structure"
+]
+],
+"geng": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+]
+],
+"greetings": [
+[
+"zhkou",
+"k5",
+"口语 · 寒暄 Greetings, guests & goodbyes"
+]
+],
+"guo": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+],
+[
+"zhreal",
+"g:guo",
+"语料 · V 过 (have ever done)"
+]
+],
+"hai": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
+"haihao": [
+[
+"zhkou",
+"k3",
+"口语 · 回应 Thanks, sorry, yes & no"
+]
+],
+"haishi-huozhe": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
+"haoxiang": [
+[
+"zhkou",
+"k4",
+"口语 · 看法 Opinions & agreeing"
+]
+],
+"hui": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+]
+],
+"hui-neng-keyi": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+]
+],
+"interj": [
+[
+"zhkou",
+"k8",
+"口语 · 嗯… Fillers & interjections"
+]
+],
+"ji-duoshao": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+],
+[
+"zhkou",
+"k1",
+"口语 · 请求 Asking & ordering"
+]
+],
+"jihu": [
+[
+"zhreal",
+"g:chadian",
+"语料 · 差点儿 (nearly)"
+]
+],
+"jishi": [
+[
+"zhreal",
+"g:jishi",
+"语料 · 即使…也"
+]
+],
+"jiu-cai": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+],
+[
+"zhreal",
+"g:jiucai",
+"语料 · 就 or 才? (sooner / later than expected)"
+]
+],
+"ken-gan": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+]
+],
+"keyi": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+],
+[
+"zhkou",
+"k1",
+"口语 · 请求 Asking & ordering"
+]
+],
+"la-lou": [
+[
+"zhkou",
+"k7",
+"口语 · 语气 Particles & tone"
+]
+],
+"lai-qu-purpose": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"le-double": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+]
+],
+"le-not": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
+]
+],
+"le-sentence": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
+]
+],
+"le-verb": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+]
+],
+"li-cong": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"lian-dou": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:lian",
+"语料 · 连…都 / 也"
+]
+],
+"lihe": [
+[
+"zhpat",
+"s15",
+"句型 · 15 · 找错 Common mistakes"
+]
+],
+"ma": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
+"ma-obvious": [
+[
+"zhkou",
+"k7",
+"口语 · 语气 Particles & tone"
+]
+],
+"mei-ge": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"meiyou-name": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+]
+],
+"modal-pos": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+]
+],
+"mw-container": [
+[
+"zhkou",
+"k1",
+"口语 · 请求 Asking & ordering"
+]
+],
+"mw-rule": [
+[
+"zhpat",
+"s15",
+"句型 · 15 · 找错 Common mistakes"
+]
+],
+"nandao": [
+[
+"zhreal",
+"g:nandao",
+"语料 · 难道 (rhetorical question)"
+]
+],
+"ne-other": [
+[
+"zhkou",
+"k7",
+"口语 · 语气 Particles & tone"
+]
+],
+"ne-q": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+],
+[
+"zhkou",
+"k7",
+"口语 · 语气 Particles & tone"
+]
+],
+"neng": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+]
+],
+"ping-chen": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"pivot": [
+[
+"zhpat",
+"s1",
+"句型 · 1 · 基本句 Basic structure"
+]
+],
+"politeness": [
+[
+"zhkou",
+"k3",
+"口语 · 回应 Thanks, sorry, yes & no"
+]
+],
+"pot-liao": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+],
+[
+"zhreal",
+"g:potential",
+"语料 · V 不了 / V 不起 / V 得了 (can / can't)"
+]
+],
+"pot-qi": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"potential": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+],
+[
+"zhkou",
+"k6",
+"口语 · 听不懂 When you don’t understand"
+]
+],
+"prep-intro": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"qilai-fig": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"qing": [
+[
+"zhkou",
+"k1",
+"口语 · 请求 Asking & ordering"
+]
+],
+"qword-indef": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
+"qwords": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
+"redup-verb": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+]
+],
+"res-dao": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"res-jian": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"res-wan": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"result-comp": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"rhetorical": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
+"ruguo": [
+[
+"zhreal",
+"g:ruguo",
+"语料 · 如果…就"
+]
+],
+"serialverb": [
+[
+"zhpat",
+"s1",
+"句型 · 1 · 基本句 Basic structure"
+]
+],
+"shenzhi": [
+[
+"zhreal",
+"g:shenzhi",
+"语料 · 甚至 (even)"
+]
+],
+"shi-copula": [
+[
+"zhpat",
+"s1",
+"句型 · 1 · 基本句 Basic structure"
+]
+],
+"shide": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:shide",
+"语料 · 是…的 (focus on when / where / how)"
+]
+],
+"simple-dir": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"suanle": [
+[
+"zhkou",
+"k3",
+"口语 · 回应 Thanks, sorry, yes & no"
+]
+],
+"suiran": [
+[
+"zhreal",
+"g:suiran",
+"语料 · 虽然…但是 / 可是"
+]
+],
+"suizhe": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"tai-le": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+]
+],
+"time-place": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"tongguo": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"topic": [
+[
+"zhpat",
+"s1",
+"句型 · 1 · 基本句 Basic structure"
+]
+],
+"verb-obj-clause": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+]
+],
+"vv-kan": [
+[
+"zhkou",
+"k2",
+"口语 · 建议 Suggesting & offering"
+]
+],
+"wang-xiang-chao": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+],
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"wo-kan": [
+[
+"zhkou",
+"k4",
+"口语 · 看法 Opinions & agreeing"
+]
+],
+"wolai": [
+[
+"zhkou",
+"k2",
+"口语 · 建议 Suggesting & offering"
+]
+],
+"wulun": [
+[
+"zhreal",
+"g:wulun",
+"语料 · 无论 / 不管…都"
+]
+],
+"xiang": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+],
+[
+"zhkou",
+"k1",
+"口语 · 请求 Asking & ordering"
+]
+],
+"xiaqu-cont": [
+[
+"zhpat",
+"s7",
+"句型 · 7 · 补语 Complements"
+]
+],
+"yanzhe": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"yao-le": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+],
+[
+"zhreal",
+"g:kuaile",
+"语料 · 快 / 快要 / 就要…了 (about to)"
+]
+],
+"yao-want": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+]
+],
+"yaobu": [
+[
+"zhkou",
+"k2",
+"口语 · 建议 Suggesting & offering"
+]
+],
+"ye": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
+"yesno": [
+[
+"zhkou",
+"k4",
+"口语 · 看法 Opinions & agreeing"
+]
+],
+"yi-dou-bu": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
+]
+],
+"yi-jiu": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:yijiu",
+"语料 · 一…就 (as soon as)"
+]
+],
+"yibian": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:yibian",
+"语料 · 一边…一边"
+]
+],
+"yidian-compare": [
+[
+"zhreal",
+"g:youdian",
+"语料 · 有点儿 or 一点儿?"
+]
+],
+"yidian-ye-bu": [
+[
+"zhpat",
+"s2",
+"句型 · 2 · 否定 Negation"
+]
+],
+"yidianr": [
+[
+"zhkou",
+"k1",
+"口语 · 请求 Asking & ordering"
+]
+],
+"yijing": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+]
+],
+"yinggai": [
+[
+"zhpat",
+"s6",
+"句型 · 6 · 能愿动词 Modal verbs"
+],
+[
+"zhkou",
+"k4",
+"口语 · 看法 Opinions & agreeing"
+]
+],
+"yinwei": [
+[
+"zhreal",
+"g:yinwei",
+"语料 · 因为…所以"
+]
+],
+"yiqian-yihou": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"yitianbiyitian": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+]
+],
+"yixia": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhkou",
+"k2",
+"口语 · 建议 Suggesting & offering"
+]
+],
+"yiyang": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+],
+[
+"zhreal",
+"g:yiyang",
+"语料 · 跟 / 像…一样"
+]
+],
+"yizhi": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+]
+],
+"you-have": [
+[
+"zhpat",
+"s1",
+"句型 · 1 · 基本句 Basic structure"
+]
+],
+"you-n-v": [
+[
+"zhpat",
+"s1",
+"句型 · 1 · 基本句 Basic structure"
+]
+],
+"you-prep": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"you-zai": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"you-zai-hai": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
+"youdianr": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+]
+],
+"youyou": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:youyou",
+"语料 · 又…又 (both … and)"
+]
+],
+"yue-lai-yue": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+],
+[
+"zhreal",
+"g:ylyue",
+"语料 · 越来越"
+]
+],
+"yue-yue": [
+[
+"zhpat",
+"s8",
+"句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhreal",
+"g:yueyue",
+"语料 · 越…越"
+]
+],
+"zai-place": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"zai-prep": [
+[
+"zhpat",
+"s4",
+"句型 · 4 · 时间地点 Time & place"
+]
+],
+"zai-prog": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+]
+],
+"zai-then": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
+"zenme": [
+[
+"zhpat",
+"s3",
+"句型 · 3 · 问句 Questions"
+]
+],
+"zerocopula": [
+[
+"zhpat",
+"s1",
+"句型 · 1 · 基本句 Basic structure"
+]
+],
+"zhe": [
+[
+"zhpat",
+"s5",
+"句型 · 5 · 了 过 着 Aspect"
+],
+[
+"zhreal",
+"g:zhe",
+"语料 · V 着 (state, ongoing)"
+]
+],
+"zhe-ne": [
+[
+"zhkou",
+"k7",
+"口语 · 语气 Particles & tone"
+]
+],
+"zhi": [
+[
+"zhpat",
+"s10",
+"句型 · 10 · 副词 Adverb position"
+]
+],
+"zhiyao": [
+[
+"zhreal",
+"g:zhiyao",
+"语料 · 只要…就"
+]
+],
+"zhiyou-cai": [
+[
+"zhreal",
+"g:zhiyou",
+"语料 · 只有…才"
+]
+],
+"zhiyu": [
+[
+"zhprep",
+"more",
+"介词 · 更多介词 More prepositions"
+]
+],
+"zui": [
+[
+"zhpat",
+"s9",
+"句型 · 9 · 比较 Comparison"
+]
+]
+}

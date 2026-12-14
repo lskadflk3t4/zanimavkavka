@@ -1,0 +1,103 @@
+// ===================== 19. Everyday spoken chunks (December 2026, with 句型 and 口语) =====================
+# Everyday spoken chunks | 我来 · 要不 · 算了 · 我看 · 还好 · 试试看 · 再说一遍 · 那个 · 哎呀 — what people say dozens of times a day
+
+@ wolai | 2 | 我来 / 要不要 | Offering: let me, do you want … | offer let me 我来 我来吧 我来付 要不要 do you want help
+我来 (+ V) = let me (do it): the standard way to offer help or to insist on paying. 要不要 + V = do you want to …? offers something to someone.
+- 我来吧 / 我来付 / 我来帮你: let me / I'll pay / I'll help you.
+- 要不要喝点儿什么？ = would you like something to drink?
+- 来 also means "I'll have" when ordering: 来两碗面.
+% Offering twice and refusing once or twice before accepting is normal politeness, especially with food and paying.
+= 你别动，我来吧。 | Don't get up — let me do it.
+= 这顿饭我来付。 | I'll pay for this meal.
+= 要不要我帮你？ | Do you want me to help you?
+> politeness, yaobu
+
+@ yaobu | 3 | 要不 / 不如 / 最好 | Suggesting: how about, might as well, you'd better | suggest how about instead might as well better 要不 不如 最好 要不然
+Three ways to suggest something in speech:
+- 要不 (+ 我们) … = how about … instead? Often with 吧 or as a question: 要不我们明天再去？
+- 不如 + V = it would be better to, might as well: 不如在家吃吧.
+- 你最好 + V = you'd better (advice): 你最好早点儿去.
++ 要不 / 要不然 at the start of the second clause means "otherwise": 快点儿，要不就迟到了. Here it is a suggestion only when it opens your proposal.
+! English "why don't we …" is not 为什么不 — say 要不我们… or …吧.
+= 电影票卖完了，要不我们明天再来？ | The tickets are sold out — how about coming back tomorrow?
+= 外面下雨，不如在家吃吧。 | It's raining — we might as well eat at home.
+= 明天人多，你最好早点儿去。 | It'll be crowded tomorrow, you'd better go early.
+> ba-suggest, yaoburan, wolai
+
+@ suanle | 3 | 算了 | 算了: forget it, never mind | forget it never mind 算了 算 count as give up
+算了 = forget it, never mind, let it go — dropping a plan or letting something pass.
+- 算了，不去了 = forget it, I'm not going.
+- 算了吧 = come on, drop it (also: "yeah, right").
+- 不行就算了 = if it doesn't work, never mind.
++ 算 alone = count as, be considered: 这不算什么 (this is nothing), 算你对 (OK, you win).
+= 太远了，算了，我们不去了。 | It's too far — forget it, we won't go.
+= 算了，别生气了。 | Never mind, don't be angry.
+> bei-part, politeness
+
+@ wo-kan | 2 | 我看 / 我觉得 / 依我看 | Giving your opinion | opinion I think in my view 我看 我觉得 依我看 在我看来 就是 不一定
+- 我觉得 + clause = I think, I feel (the everyday one).
+- 我看 + clause = the way I see it (spoken, a bit more decisive): 我看不行.
+- 依我看 / 在我看来 = in my view (a bit more formal).
+- Agreeing: 对 / 没错 / 就是 / 就是嘛 (exactly!). Disagreeing softly: 不一定吧, 我不这么认为, 我不太同意.
+! "I think" about facts you are unsure of is 我觉得 or 我想; 我认为 sounds formal and firm.
+= 我觉得他说得对。 | I think he's right.
+= 我看这件事不太容易。 | The way I see it, this won't be easy.
+= —他肯定会来。 —不一定吧。 | "He'll definitely come." "Not necessarily."
+> juede-renwei, haoxiang
+
+@ haihao | 3 | 还好 / 幸好 | Luckily (spoken) | luckily fortunately 还好 幸好 好在 phew
+还好 / 幸好 + what happened = luckily: relief that something bad didn't happen. 还好 is the most spoken.
+- Often followed by 不然 / 要不 (otherwise …): 幸好你来了，不然我就迟到了.
++ 还好 alone also means "OK, not bad": —怎么样？ —还好。
+= 还好你带了伞。 | Luckily you brought an umbrella.
+= 幸好没下雨，不然就去不了了。 | Luckily it didn't rain, otherwise we couldn't have gone.
+> xingkui, hai
+
+@ vv-kan | 2 | VV看 / V一下看 | Try and see: 试试看, 尝尝看 | try and see 看看 试试看 尝尝看 问问看 想想看
+A doubled verb + 看 = do it and see (what happens): 试试看, 尝尝看, 问问看, 想想看.
+- Two syllables: 考虑考虑看 (rare); one-syllable verbs are by far the most common.
+- Also V 一下看: 你问一下看.
+~ Here 看 doesn't mean "look": it means "and see how it turns out".
+= 这件衣服你试试看。 | Try this on and see.
+= 你尝尝看，好吃吗？ | Have a taste — is it good?
+> redup-verb, yixia
+
+@ clarify | 1 | 再说一遍 / 什么意思 | When you don't understand | repeat again slowly what does it mean how do you say 再说一遍 慢一点儿 什么意思 怎么说
+The sentences every learner needs:
+- 不好意思，你说什么？ = sorry, what did you say?
+- 请再说一遍 = please say it again (再 = again, future; 一遍 = once through).
+- 你能说慢一点儿吗？ = could you speak more slowly? (慢一点儿 after the verb)
+- X 是什么意思？ = what does X mean?
+- X 用中文怎么说？ = how do you say X in Chinese?
+- 我没听懂 = I didn't understand (what I heard); 我听不懂 = I can't understand.
+x 请又说一遍。 => 请再说一遍。 | 又 is "again" for the past
+x 你能慢说一点儿吗？ => 你能说慢一点儿吗？ | 一点儿 comes after the adjective
+= 不好意思，“加油”是什么意思？ | Sorry, what does 加油 mean?
+= 你能写下来吗？ | Could you write it down?
+> you-zai-hai, potential, yidianr
+
+@ fillers | 2 | 那个 / 就是 / 然后 | Fillers: um, like, and then | filler um like 那个 nèige 就是 然后 对对对 嗯
+Fillers give you time and make speech sound natural:
+- 那个 (nèige / nàge) = um, er (while searching for a word).
+- 就是 = like, I mean: 就是，我想说…
+- 然后 = and then (also as a filler between ideas); 然后呢？ = and then what?
+- 对对对 / 是是是 = right, right (agreeing quickly).
+- 嗯 = mm (I'm listening).
+% Too many 然后 sounds childish in writing, but it is everywhere in speech.
+= 那个……就是，我想跟你说一件事。 | Um… like, I want to tell you something.
+= 我们到了以后，然后呢？ | After we got there — and then what?
+> interj, particles-intro
+
+@ interj | 2 | 哎 / 哎呀 / 唉 / 嗯 / 哦 / 天哪 | Interjections | interjection oh no wow sigh 哎 哎呀 唉 嗯 哦 啊 哇 天哪
+- 哎 āi = hey (calling); oh (surprise).
+- 哎呀 āiyā = oh no, oops, oh dear.
+- 唉 ài = sigh (disappointment).
+- 嗯 ng = mm, yes, I'm listening.
+- 哦 ò = oh, I see; 噢 = oh (realising).
+- 啊？ á = huh? (didn't hear, surprised); 啊 à = ah, right (understanding).
+- 哇 wā = wow; 天哪 = oh my god.
+- 喂 wéi = hello (on the phone); wèi = hey (calling someone rudely).
+= 哎呀，我忘带钥匙了！ | Oh no, I forgot my keys!
+= 哦，我明白了。 | Oh, I see.
+= 唉，又下雨了。 | Sigh, it's raining again.
+> fillers, a
