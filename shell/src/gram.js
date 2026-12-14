@@ -101,7 +101,7 @@ var css=''+
 '.zg-m{padding:6px 9px;border-radius:10px;border:1px dashed var(--line);font-size:.95em}'+
 '.zg-m .no{color:#c0392b;text-decoration:line-through;text-decoration-color:rgba(192,57,43,.6)}.zg-m .ok{color:var(--accent);font-weight:600}'+
 '.zg-m .why{display:block;font-size:.85em;color:var(--muted)}'+
-'.zg-see{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.85em;color:var(--muted)}'+
+'.zg-see{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.85em;color:var(--muted)}'+'.zg-pr button{font-weight:600;border-width:1.5px}'+
 '.zg-see button{height:30px;border-radius:15px;border:1px solid var(--line);background:var(--bar);color:var(--fg);font:inherit;font-size:1em;padding:0 10px;cursor:pointer}'+
 '.zg-tools{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}'+
 '.zg-star,.zg-st{height:30px;border-radius:15px;border:1px solid var(--line);background:var(--bar);color:var(--fg);font:inherit;font-size:.85em;padding:0 10px;cursor:pointer}'+
@@ -229,6 +229,7 @@ function detail(it){var q=fold(S.q.trim()),h='',ln=LANG==='zh'?'zh-CN':LANG;
   if(it.x&&it.x.length)h+='<div class="zg-x2">'+it.x.map(function(x){return '<div class="zg-m"><span class="no" lang="'+ln+'">✗ '+esc(x[0])+'</span><br><span class="ok" lang="'+ln+'">✓ '+esc(x[1])+'</span>'+(x[2]?'<span class="why">'+esc(x[2])+'</span>':'')+'</div>'}).join('')+'</div>';
   var by=cur().byId;
   if(it.s&&it.s.length)h+='<div class="zg-see">See also:'+it.s.filter(function(id){return by[id]}).map(function(id){return '<button type="button" data-go="'+esc(id)+'" lang="'+ln+'">'+esc(by[id].t)+'</button>'}).join('')+'</div>';
+  if(it.dr&&it.dr.length&&window.__dpOpenSec)h+='<div class="zg-see zg-pr">▶ Practise:'+it.dr.map(function(d){return '<button type="button" data-pr="'+esc(d[0]+'|'+d[1])+'" lang="'+ln+'">'+esc(d[2])+'</button>'}).join('')+'</div>';
   var on=!!stars()[it.id],sv=statuses()[it.id]||0;
   h+='<div class="zg-tools">'+[0,1,2].map(function(v){return '<button type="button" class="zg-st" data-set="'+v+'" aria-pressed="'+(sv===v)+'">'+dot(v)+STN[v]+'</button>'}).join('')+
     '<button type="button" class="zg-star" data-star="1" aria-pressed="'+on+'">'+(on?'★ Saved':'☆ Save')+'</button></div>';
@@ -265,6 +266,7 @@ function goTo(id){var c=cur();if(!c.byId||!c.byId[id])return;var el=B.querySelec
 B.addEventListener('click',function(e){var t=e.target,c=cur();
   var sp=t.closest('.zg-sp');if(sp){var it=c.byId[sp.closest('.zg-c').dataset.id];if(sp.classList.contains('on')){ttsStop();return}say(it.e[+sp.dataset.say][0],sp);return}
   var g=t.closest('[data-go]');if(g){goTo(g.dataset.go);return}
+  var pr=t.closest('[data-pr]');if(pr){var d=pr.dataset.pr.split('|');closeG();setTimeout(function(){window.__dpOpenSec(d[0],d[1])},60);return}
   var s=t.closest('[data-star]');if(s){var id=s.closest('.zg-c').dataset.id,on=s.getAttribute('aria-pressed')!=='true';setStar(id,on);s.setAttribute('aria-pressed',String(on));s.textContent=on?'★ Saved':'☆ Save';if(S.st==='star'&&!on)draw(false);return}
   var mk=t.closest('[data-mk]');if(mk){var ce=mk.closest('.zg-c'),v=((+mk.dataset.st||0)+1)%3;setStatus(ce.dataset.id,v);repaintMark(ce,v);return}
   var ss=t.closest('[data-set]');if(ss){var ce2=ss.closest('.zg-c'),v2=+ss.dataset.set;setStatus(ce2.dataset.id,v2);repaintMark(ce2,v2);return}

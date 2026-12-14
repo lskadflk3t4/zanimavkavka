@@ -117,7 +117,7 @@ var ADAPT={ru:GRAM,de:GRAM,by:GRAM,
   zhl:LIS,zhl2:LIS,zhmy:LIS,zhpod:LIS,zhfog:LIS,zhalien:LIS,dehoer:LIS,
   zhv:{h:'header.top',hide:'header.top>h1,header.top>.stats',st:[['#hDue','Due'],['#hMiss','Mistakes'],['#hNew','New']]},
   deirr:{h:'header.top',hide:'header.top',st:DMP},derek:{h:'header.top',hide:'header.top',st:DMP},
-  zhprep:TOP,rudeprep:TOP,derupre:TOP,
+  zhprep:TOP,zhpat:TOP,zhkou:TOP,rudeprep:TOP,derupre:TOP,
   bridge:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},
   deakad:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},frakad:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},ruan:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},dean:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},fran:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},zhan:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},ruwr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},dewr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},zhwr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},desatz:HD,zhsent:HD,zhtone:HD,ruconn:HD,deconn:HD,frconn:HD,enconn:HD,zhconn:HD,zhpart:{h:'header#hd',hide:'header#hd>.eyebrow,header#hd>h1,.stats',pairs:'.stats>div'},zhhom:{h:'header#hd',hide:'header#hd',st:[['#sDue','Practised'],['#sKnown','Mastered'],['#sMiss','Mistakes']]},ruend:{h:'header#hd',hide:'header#hd',st:[['#sDue','Gaps done'],['#sKnown','Correct'],['#sMiss','Mistakes']]},deend:{h:'header#hd',hide:'header#hd',st:[['#sDue','Gaps done'],['#sKnown','Correct'],['#sMiss','Mistakes']]},zhreal:{h:'header#hd',hide:'header#hd',st:[['#sDue','Done'],['#sKnown','Right'],['#sMiss','Mistakes']]},dereal:{h:'header#hd',hide:'header#hd',st:[['#sDue','Done'],['#sKnown','Right'],['#sMiss','Mistakes']]},rureal:{h:'header#hd',hide:'header#hd',st:[['#sDue','Done'],['#sKnown','Right'],['#sMiss','Mistakes']]},
   dekarten:{h:'header.top',hide:'header.top',st:CARDS},zhkarten:{h:'header.top',hide:'header.top',st:CARDS}};
@@ -563,6 +563,7 @@ function plClick(e){var t=e.target,b;if(!ldr||!ldr._mode||ldr._mode==='cat')retu
     else{b.dataset.sure='1';b.textContent='Tap again to delete';b.classList.add('sure')}return true}
   return false}
 window.__dpOpenRec=function(f,p){libOpen(f,p)};   /* used by 语料 / Echt / Живая речь → "Open the recording" */
+window.__dpOpenSec=function(f,sec){if(todayOn)setToday(false);openFid(f,false);if(sec)whenReady(f,function(w){return typeof w.__dpJump==='function'},function(w){try{w.__dpJump(sec)}catch(e){}})};   /* 💡 card → ▶ Practise: open a drill at one section */
 function libOpen(f,p){var b=baseOf(f);openFid(f,false);
   if(f==='rul')whenReady(b,function(w){return w.document.getElementById('lessonList')},function(w){w.location.hash='#l/'+encodeURIComponent(p)});
   else whenReady(b,function(w){var s=w.document.getElementById('psel');return s&&s.options.length>1},function(w){var s=w.document.getElementById('psel');

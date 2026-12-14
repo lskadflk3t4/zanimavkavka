@@ -480,6 +480,10 @@ function vKey(){const VU=U.vocab,vb=$('vb');let ri=S.vk!=null&&V.recs[S.vk]?S.vk
 /* ---------- tabs and boot ---------- */
 function tabs(){$('tabs').innerHTML=TABS[L].map(t=>'<button role="tab" data-t="'+t.k+'" aria-selected="'+(S.tab===t.k)+'">'+esc(t.t)+'</button>').join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)}}
+/* jump from a 💡 card's ▶ Practise button: 'g:ba' opens that grammar topic, a tab key opens that tab */
+let JMP=null;function jump(sec){sec=String(sec||'');if(!D){JMP=sec;return}
+  if(sec.indexOf('g:')===0){const k=sec.slice(2),T=TABS[L].find(x=>x.g);if(!T||!D.gram||!D.gram[k])return;go(T.k);gTopic(T,k)}else if(TABS[L].some(x=>x.k===sec))go(sec)}
+window.__dpJump=jump;addEventListener('message',e=>{const m=e.data;if(m&&m.dp==='jump'&&e.source===parent)jump(m.sec)});
 function go(t){const T=TABS[L].find(x=>x.k===t)||TABS[L][0];S.tab=T.k;save();R=null;
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===T.k)));
   if(T.v)vVocab(T);else if(T.g)vGram(T);else vDrill(T);scrollTo(0,0)}
@@ -495,7 +499,7 @@ function boot(){FID=window.__dpFID||'';let l=INST[FID];if(!l){try{l=new URLSearc
   $('lDue').textContent=U.st[0];$('lKnown').textContent=U.st[1];$('lMiss').textContent=U.st[2];
   $('app').innerHTML='<p class="sub">Loading…</p>';
   tabs();stats();
-  get('real-'+L+'.json').then(d=>{D=d;go(S.tab||TABS[L][0].k)},e=>{$('app').innerHTML='<p class="fb bad">real-'+L+'.json could not be loaded. Open the app once while online.</p>'})}
+  get('real-'+L+'.json').then(d=>{D=d;go(S.tab||TABS[L][0].k);if(JMP){const j=JMP;JMP=null;jump(j)}},e=>{$('app').innerHTML='<p class="fb bad">real-'+L+'.json could not be loaded. Open the app once while online.</p>'})}
 /* the shell adds the drill's id (window.__dpFID) in a script after this one: start once the page is parsed */
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 </script>

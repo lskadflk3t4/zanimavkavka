@@ -247,7 +247,23 @@ GRAM = [  # key, name, card, regex, groups to hide (indices of capturing groups,
     ('dehua', '…的话 (if)', 'dehua', r'(的话)(?=[，,])', [1]),
     ('shenzhi', '甚至 (even)', 'shenzhi', r'(甚至)', [1]),
     ('nandao', '难道 (rhetorical question)', 'nandao', r'(难道)', [1]),
+    # added with 句型 · Sentence patterns (December 2026): the everyday frames of the spoken-grammar list
+    ('yijiu', '一…就 (as soon as)', 'yi-jiu', r'(?<![第这那每一两几\d])(一)(?![个些点下样起直共定般切边面方天年次口半])[^，。？！一]{1,6}?(就)', [1, 2]),
+    ('youyou', '又…又 (both … and)', 'youyou', r'(又)[^，。？！又]{1,4}(又)', [1, 2]),
+    ('haimei', '还没…呢 (not yet)', 'bu-mei', r'(还没)有?[^，。？！呢]{1,8}(呢)', [1, 2]),
+    ('kuaile', '快 / 快要 / 就要…了 (about to)', 'yao-le', r'(?<![很越赶更飞尽愉凉痛爽畅加])(快要|就要|快)(?![乐速餐点递就])[^，。？！了快]{1,6}(了)(?=[，。？！]|$)', [1, 2]),
+    ('biele', '别…了 (stop doing)', 'bie', r'(别)(?![人的])[^，。？！了]{1,6}(了)(?=[，。？！]|$)', [1, 2]),
+    ('guo', 'V 过 (have ever done)', 'guo', r'[一-鿿](过)', [1]),
+    ('zhe', 'V 着 (state, ongoing)', 'zhe', r'[一-鿿](着)', [1]),
+    ('anota', 'A 不 A questions (去不去？)', 'anota', r'(([一-鿿])(?:不|没)\2)', [1]),
+    ('potential', 'V 不了 / V 不起 / V 得了 (can / can\'t)', 'pot-liao', r'(?<!了)(?![对了来])[一-鿿](不了|得了|不起|得起)(?![解])', [1]),
+    ('youdian', '有点儿 or 一点儿?', 'yidian-compare', r'(?<![一二两三四五六七八九十零百\d.])(有点儿?|一点儿?)(?![点钟半零一二三四五六七八九十百千万\d])', [1]),
+    ('jiucai', '就 or 才? (sooner / later than expected)', 'jiu-cai', r'[一二两三四五六七八九十几半\d]个?(?:点钟|点多|点半|点|天|岁|年|个月|月|号|分钟|小时|星期|周)(就|才)', [1]),
+    ('chadian', '差点儿 (nearly)', 'jihu', r'(差点儿?|差一点儿?)(?!的)', [1]),
 ]
+NEWGRAM = {'guo', 'zhe'}   # checked word by word below: a real verb before 过 / 着
+NOT_GUO = set('经过 通过 超过 不过 难过 度过 错过 路过 只不过 越过 穿过 胜过 过于 太过 过去 过来 过分 过年 过节 过日子'.split())
+NOT_ZHE = set('着急 着凉 着火 着迷 睡着 找着 接着 跟着 随着 沿着 顺着 对着 朝着 向着 本着 为着 意味着 看着办 这么着 那么着'.split())
 
 
 def grammar():
@@ -264,9 +280,39 @@ def grammar():
                     tokat = next((x for x in SP[li] if x[1] <= mm.start(1) < x[2]), None)
                     if not tokat or (tokat[0] != '得' and tokat[0] not in ('变得', '显得')):
                         continue
+                if key == 'potential':
+                    k = next((n for n, x in enumerate(SP[li]) if x[1] <= mm.start(1) - 1 < x[2]), None)
+                    if k is None:
+                        continue
+                    w = SP[li][k][0]
+                    if not (w.endswith(mm.group(1)) and len(w) > 2) and not (isverb(w) and SP[li][k][2] == mm.start(1)):
+                        continue
+                elif key == 'yijiu':   # 一 + verb … 就: 一听到…就, 一买就买 (jieba may join 一听)
+                    k = next((n for n, x in enumerate(SP[li]) if x[1] <= mm.start(1) < x[2]), None)
+                    if k is None:
+                        continue
+                    w = SP[li][k][0]
+                    if w == '一':
+                        if k + 1 >= len(SP[li]) or not isverb(SP[li][k + 1][0]):
+                            continue
+                    elif not (w[0] == '一' and SP[li][k][1] == mm.start(1) and isverb(w[1:]) and w not in ('一起', '一定', '一直', '一共', '一般', '一样', '一切')):
+                        continue
+                elif key in NEWGRAM:
+                    k = next((n for n, x in enumerate(SP[li]) if x[1] <= mm.start(1) < x[2]), None)
+                    if k is None or k == 0 or SP[li][k][0] != mm.group(1):
+                        continue
+                    prev = SP[li][k - 1][0]
+                    if not isverb(prev) or prev + mm.group(1) in (NOT_GUO if key == 'guo' else NOT_ZHE):
+                        continue
+                if key == 'anota' and not re.search(r'[？?]\s*$', t):
+                    continue
                 gs = [[mm.start(g), mm.end(g), mm.group(g), ''.join(lazy_pinyin(mm.group(g)))] for g in grp]
                 d = item(li, gs[0][0], gs[0][1], gs[0][2])
                 d['g'] = gs
+                if key in ('youdian', 'chadian'):   # 有点 = 有点儿, 差点 = 差点儿 = 差一点
+                    w = gs[0][2]
+                    base = w.rstrip('儿')
+                    d['acc'] = [v for v in {base, base + '儿', base.replace('差一', '差'), base.replace('差点', '差一点')} if v != w]
                 its.append(d)
                 break
         out[key] = dict(n=name, c=card, items=cap(its, 150))

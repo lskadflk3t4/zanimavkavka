@@ -8,6 +8,7 @@ Needs (for Chinese only):  pip install pypinyin jieba
 Run from the repo folder:  python3 tools/build_grammar.py            (all languages)
                            python3 tools/build_grammar.py de ru      (some of them)
 Then raise VERSION in sw.js so installed copies pick up the new files.
+(中文: tools/grammar/zh-drills.json, made by tools/zhdrills/build.py, adds a ▶ Practise button to the cards its drills train.)
 
 Source format (one file per group of sections, read in file-name order):
   # Section title | one-line description of the section
@@ -361,6 +362,17 @@ def build(lang):
         print('\n'.join(errs))
         return False
     out = {'v': 1, 'lang': lang, 's': []}
+    # ▶ Practise: drill sections that train a card (written by tools/zhdrills/build.py: 句型, 口语, 介词, 语料)
+    drills = {}
+    dp = os.path.join(HERE, 'grammar', f'{lang}-drills.json')
+    if os.path.exists(dp):
+        drills = json.load(open(dp, encoding='utf-8'))
+        for c in drills:
+            if c not in ids:
+                errs.append(f'{lang}-drills.json: card {c} does not exist')
+        if errs:
+            print('\n'.join(errs))
+            return False
     for s in secs:
         items = []
         for it in s['i']:
@@ -370,6 +382,8 @@ def build(lang):
             for k in ('k', 'p', 'b', 'c', 'w', 'f', 'u', 'e', 'x', 's'):
                 if it[k]:
                     d[k] = it[k]
+            if drills.get(it['id']):
+                d['dr'] = drills[it['id']]
             items.append(d)
         out['s'].append({'t': s['t'], 'b': s['b'], 'i': items})
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
