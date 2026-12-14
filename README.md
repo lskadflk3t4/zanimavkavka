@@ -148,6 +148,25 @@ During a pause, the voice is faded out and held, then faded back in. The audio i
 
 **🎬 Vidéos courtes (lessons 21–30):** ten short Russian social-media videos (23 seconds to 2½ minutes), in fast, colloquial Russian: two cat videos (“bad advice” and a kitten trying to become the best version of himself – with swearing, marked ⚠), a review of a game about a night kiosk in the Russian provinces, a zombie-apocalypse checklist, and six suspense stories in the “if … don’t …” format (a knock at the door at night, an old lady with heavy bags, a building chat at 3 a.m., an old flat with a rule about knocking on the wall, a commuter train stuck in the forest, a train stopped in the taiga at −40°). The video plays muted above the transcript and follows the audio player, so ▶, sentence jumps, speed and loop work as usual; “Vidéo affichée / masquée” hides it. Each lesson has a French translation, tap-a-word grammar and translation, 8–10 true / false / not-mentioned questions and 2–4 gap-fill exercises on cases. The videos have Russian subtitles burnt in, so for pure listening, hide the video. The audio is in `audio-ru/`, the silent videos in `video-ru/`. The transcripts were made with Whisper, checked against the burnt-in subtitles and corrected by hand; word timings within a sentence are approximate.
 
+## Grammar theory (Русский → Теория · Théorie, and «Почему?» in Грамматика)
+
+For learning to **explain** Russian grammar, not only to use it. Instructions in Russian and French; the language of explanations (both, Russian only, French only) is chosen on the start screen. Built by `tools/ruth/build.py` from the text files in `tools/ruth/data/`.
+
+- **Терминология · Terminologie** (103 terms × 3 tasks): the Russian term ↔ its French equivalent, definition → term, and typing the term; plus the school and academic traditions (declension numbering, conjugation rules, the status of participles and of the «категория состояния»).
+- **Морфологический разбор** (43 words in sentences): base form, part of speech, fixed and variable features, role in the sentence, chosen field by field.
+- **Морфемный разбор** (56 words): pick the right segmentation into prefix, root, suffix, ending and postfix, colour-coded; the stem is shown afterwards.
+- **Синтаксический разбор** (28): members of the sentence, types of predicates, one-member sentences, complex sentences and subordinate clauses.
+- **Диагностика ошибок** (40): tap the wrong word, type the correction, name the error type, read the rule.
+- **Объясните сами** (21) and **Экзаменационные вопросы** (11): write your own explanation or exam answer, then compare it with a model answer (Russian and French) and tick the key points you covered; *Copy for correction* sends it to a teacher or Claude.
+- **Смысловые контрасты** (28): two sentences that differ in one grammatical feature (aspect, case, word order, negation…); choose the right description of the difference.
+- **Вопросы к карточкам 💡** (182): one question for every card of the Russian 💡 explanations; every card now has ▶ Practise buttons that open the matching sections.
+- **История языка** (16 questions + 12 notes): jers and fleeting vowels, ё, the second genitive and locative, the dual, the past in -л, slavonisms, Belarusian and Old Church Slavonic.
+- **Таблицы**: compact reference tables (declension in both numberings, adjectives, conjugation and the two stems, participles, aspect pairs, spelling rules, the order of разбор, members of the sentence), the history notes and a glossary of all terms.
+
+Spaced repetition, a Mistakes tab and Stats as in the other drills; wrong answers go to the 📒 Mistakes log.
+
+In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Prepositions), **Settings → Почему? · Pourquoi ?** adds a second question after each answer: which rule explains the form (declension type and stem, adjective type, conjugation and alternations, how a participle or imperative is formed, how an aspect pair is built, what a preposition + case expresses). It is on by default and can be switched off. 💡 opens the card with the rule; the Progress tab shows the theory score separately from the practice score.
+
 ## Custom sessions with your own words (Русский and Deutsch grammar drills)
 
 In the German grammar drill, **Verbs** → Settings → **Passive (Passiv)** adds the passive (off by default): Vorgangspassiv in Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Konjunktiv II, Konjunktiv II Plusquamperfekt and Konjunktiv I, passive with a modal verb (Präsens and Präteritum), and Zustandspassiv (Präsens, Präteritum). 310 of the verbs have a passive: those whose object can be a person are practised in all persons (*ich werde gefragt*), those whose object is usually a thing in er/sie/es and sie (*das Buch wird gelesen*), and verbs without an accusative object only as the impersonal passive (*es wird getanzt*, *mir wird geholfen*). Zustandspassiv is offered only for verbs where the resulting state makes sense (*die Tür ist geöffnet*). The full table of each verb shows its passive forms.

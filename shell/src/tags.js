@@ -23,7 +23,7 @@ var DRILL={
   zhl:'listening audio', zhl2:'listening audio', zhmy:'listening audio', zhpod:'listening audio', zhfog:'listening audio', zhalien:'listening audio',
   zhtone:'pron listening audio quick', zhsent:'listening grammar wordorder real audio quick', zhan:'writing usage academic phrases typing', zhwr:'writing typing',
   /* Русский */
-  ru:'grammar endings quick typing', rudeprep:'grammar preps quick', ruconn:'usage connectors quick typing',
+  ru:'grammar endings quick typing', rudeprep:'grammar preps quick', ruconn:'usage connectors quick typing', ruth:'grammar academic quick typing',
   ruend:'grammar listening endings preps real typing', rureal:'grammar listening real quick typing', rul:'listening audio',
   ruan:'writing usage academic phrases typing', ruwr:'writing typing',
   /* Deutsch */

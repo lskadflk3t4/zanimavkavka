@@ -1,0 +1,307 @@
+? c1 | ct1 | vid-proshedshee
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Я читал «Анну Каренину». — (б) Я прочитал «Анну Каренину».
++ (а) факт действия в прошлом (общефактическое значение НСВ); (б) действие доведено до конца, есть результат || (a) le fait que l’action a eu lieu (valeur factuelle de l’imperfectif) ; (b) action menée à terme, avec résultat
+- (а) действие было один раз; (б) много раз || (a) une fois ; (b) plusieurs fois
+- (а) прошлое; (б) будущее || (a) passé ; (b) futur
+- разницы нет, это стилистические варианты || aucune différence, simples variantes de style
+= НСВ в прошедшем часто лишь называет действие как факт («читал ли ты?»), не сообщая о результате; СВ — целостное действие, дошедшее до предела.
+~ L’imperfectif au passé peut simplement nommer l’action comme fait ; le perfectif la présente comme un tout ayant atteint sa limite.
+
+? c1 | ct2 | vid-proshedshee
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Кто-то открывал окно. — (б) Кто-то открыл окно.
++ (а) действие было, но результат аннулирован (окно сейчас закрыто); (б) результат сохраняется (окно открыто) || (a) l’action a eu lieu mais son résultat est annulé (fenêtre refermée) ; (b) le résultat persiste
+- (а) окно открыто сейчас; (б) окно закрыто || (a) la fenêtre est ouverte maintenant ; (b) elle est fermée
+- (а) вежливее, чем (б) || (a) est plus poli que (b)
+- (а) действие повторялось каждый день || (a) l’action se répétait tous les jours
+= «Двунаправленное» (аннулированное) действие выражается НСВ: открывал = открыл и потом закрыли.
+~ Une action « annulée » (aller-retour) s’exprime par l’imperfectif.
+
+? c1 | ct3 | vid-imperativ
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Закройте дверь! — (б) Закрывайте дверь!
++ (а) просьба выполнить конкретное действие; (б) приглашение начать, торопление или правило «всегда закрывайте» || (a) demande d’une action concrète ; (b) invitation à commencer, insistance ou règle générale
+- (а) вежливо; (б) грубо — всегда || (a) toujours poli ; (b) toujours grossier
+- (а) единственное число; (б) множественное || (a) singulier ; (b) pluriel
+- разницы нет || aucune différence
+= Императив СВ — конкретное однократное действие; НСВ — начало действия («Ну, закрывайте!»), повторяемость или вежливое приглашение («Садитесь!»).
+~ Impératif perfectif : action concrète unique ; imperfectif : commencement, répétition ou invitation polie.
+
+? c1 | ct4 | vid-otricanie
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Не открывай окно! — (б) Не открой окно (случайно)!
++ (а) запрет; (б) предостережение от нечаянного действия || (a) interdiction ; (b) mise en garde contre une action involontaire
+- (а) предостережение; (б) запрет || (a) mise en garde ; (b) interdiction
+- оба — запреты, но (б) вежливее || deux interdictions, (b) plus polie
+- (б) невозможно в русском языке || (b) est impossible en russe
+= При отрицании императив обычно НСВ (запрет). СВ с «не» — предупреждение о нежелательном случайном действии («Смотри, не упади!»).
+~ À la forme négative, l’impératif est en général imperfectif (interdiction) ; le perfectif avertit d’un accident.
+
+? c1 | ct5 | vid-infinitiv
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Здесь нельзя переходить улицу. — (б) Здесь нельзя перейти улицу.
++ (а) запрещено; (б) невозможно (физически) || (a) c’est interdit ; (b) c’est impossible
+- (а) невозможно; (б) запрещено || (a) impossible ; (b) interdit
+- оба значат «запрещено» || les deux signifient « interdit »
+- (а) — разговорное, (б) — книжное || (a) familier, (b) livresque
+= «Нельзя» + НСВ = запрет; «нельзя» + СВ = невозможность.
+~ « Нельзя » + imperfectif = interdiction ; + perfectif = impossibilité.
+
+? c1 | ct6 | vinitelnyj
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Я жду автобус. — (б) Я жду автобуса.
++ (а) конкретный, определённый объект; (б) объект менее определённый, ожидание результата, книжнее || (a) objet concret, déterminé ; (b) objet moins déterminé, attente d’un résultat, plus soutenu
+- (а) одушевлённый объект; (б) неодушевлённый || (a) objet animé ; (b) inanimé
+- (а) ошибка, нужно только (б) || (a) est fautif
+- (а) — прошедшее, (б) — настоящее || (a) passé ; (b) présent
+= «Ждать» допускает В. п. (конкретное: жду маму, жду свой автобус) и Р. п. (неопределённое или абстрактное: жду ответа, помощи).
+~ « Ждать » admet l’accusatif (objet concret) et le génitif (objet indéterminé ou abstrait).
+
+? c1 | ct7 | otricanie-roditelnyj
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Я не видел этот фильм. — (б) Я не видел этого фильма.
++ Оба возможны: В. п. — более конкретный объект и разговорный стиль, Р. п. — усиленное отрицание и книжный стиль || Les deux sont possibles : accusatif plus concret et familier, génitif = négation renforcée, plus soutenu
+- (а) ошибочно: после «не» нужен только Р. п. || (a) fautif : génitif obligatoire après « не »
+- (б) ошибочно: Р. п. только при «нет» || (b) fautif : génitif seulement après « нет »
+- (а) — один фильм, (б) — несколько || (a) un film ; (b) plusieurs
+= Родительный отрицания при переходных глаголах в современном языке факультативен; Р. п. обязателен при «никакой» и в устойчивых сочетаниях («не имеет значения»).
+~ Le génitif de négation est facultatif avec les transitifs ; il est obligatoire avec « никакой » et dans les tournures figées.
+
+? c1 | ct8 | net
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Брат не дома. — (б) Брата нет дома.
++ (а) отрицается место (он где-то ещё); (б) отрицается наличие субъекта (Р. п. + «нет») || (a) on nie le lieu (il est ailleurs) ; (b) on nie la présence (génitif + « нет »)
+- (а) брат умер; (б) брат уехал || (a) le frère est mort ; (b) il est parti
+- (а) — прошедшее, (б) — настоящее || (a) passé ; (b) présent
+- никакой разницы || aucune différence
+= Генитивная конструкция «нет + Р. п.» сообщает об отсутствии; «не дома» противопоставляет место (не дома, а на работе).
+~ « нет + génitif » exprime l’absence ; « не дома » oppose un lieu à un autre.
+
+? c1 | ct9 | poryadok-slov
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) В комнату вошла девушка. — (б) Девушка вошла в комнату.
++ (а) девушка — новая информация (рема); (б) девушка известна, новое — куда она вошла || (a) la jeune fille est l’information nouvelle ; (b) elle est connue, le nouveau est où elle entre
+- (а) поэтичнее, смысл одинаков || (a) plus poétique, même sens
+- (а) ошибка порядка слов || (a) est une faute d’ordre des mots
+- (б) — вопрос || (b) est une question
+= Порядок слов передаёт актуальное членение: рема (новое) стоит в конце при нейтральной интонации. Французский выражает то же артиклем: « une jeune fille entra » / « la jeune fille entra ».
+~ L’ordre des mots code thème/rhème ; le français utilise l’article : « une jeune fille entra » / « la jeune fille entra ».
+
+? c1 | ct10 | dvizhenie-obzor
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Вчера я ходил в театр. — (б) Вчера я шёл в театр (и встретил друга).
++ (а) поездка «туда и обратно» как факт; (б) движение в одном направлении в какой-то момент (фон для другого события) || (a) aller-retour, fait accompli ; (b) déplacement en cours, cadre d’un autre événement
+- (а) пешком; (б) на транспорте || (a) à pied ; (b) en transport
+- (а) — СВ; (б) — НСВ || (a) perfectif ; (b) imperfectif
+- разницы нет || aucune différence
+= «Ходил» = был там и вернулся. «Шёл» — процесс в одном направлении (часто фон: шёл и встретил).
+~ « Ходил » = j’y suis allé et revenu ; « шёл » = j’étais en route.
+
+? c1 | ct11 | dvizhenie-pristavki
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Отец ушёл. — (б) Отец уходил.
++ (а) ушёл и сейчас его нет; (б) уходил, но вернулся (результат аннулирован) или уходил часто || (a) il est parti et n’est pas là ; (b) il était parti mais est revenu, ou il partait souvent
+- (а) ушёл пешком; (б) уехал || (a) à pied ; (b) en voiture
+- (а) один раз; (б) никогда || (a) une fois ; (b) jamais
+- (а) и (б) значат одно и то же || même sens
+= Приставочные глаголы движения образуют видовые пары (уходить – уйти); НСВ в прошедшем часто обозначает аннулированный результат.
+~ Les verbes de mouvement préfixés forment des paires ; l’imperfectif passé indique souvent un résultat annulé.
+
+? c1 | ct12 | svoj
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Иван рассказал Петру о своей сестре. — (б) Иван рассказал Петру о его сестре.
++ (а) сестра Ивана (свой → подлежащее); (б) сестра Петра (или кого-то третьего) || (a) la sœur d’Ivan (свой renvoie au sujet) ; (b) la sœur de Piotr (ou d’un tiers)
+- (а) сестра Петра; (б) сестра Ивана || (a) sœur de Piotr ; (b) sœur d’Ivan
+- оба — сестра Ивана || dans les deux cas, celle d’Ivan
+- (б) ошибочно || (b) est fautif
+= «Свой» указывает на подлежащее (обычно в 3 л. обязателен при совпадении); «его» — на другое лицо.
+~ « Свой » renvoie au sujet ; « его » à une autre personne.
+
+? c1 | ct13 | tvoritelnyj-predikat
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он был учитель. — (б) Он был учителем.
++ (а) постоянное, неотъемлемое качество (книжн. или разг. оттенок); (б) нейтральная норма, часто — временное состояние или роль || (a) qualité permanente, inhérente (nuance stylistique) ; (b) norme neutre, souvent état temporaire ou rôle
+- (а) настоящее; (б) прошедшее || (a) présent ; (b) passé
+- (а) правильно, (б) ошибка || (a) correct, (b) fautif
+- (а) — о женщине, (б) — о мужчине || (a) pour une femme ; (b) pour un homme
+= При связке «быть» в прош./буд. вр. норма — Т. п.; И. п. возможен как стилистически маркированный (постоянный признак, разговорное).
+~ Avec « быть » au passé/futur, l’instrumental est la norme ; le nominatif est stylistiquement marqué.
+
+? c1 | ct14 | kratkie
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Эти туфли маленькие. — (б) Эти туфли мне малы.
++ (а) постоянный признак (маленький размер); (б) признак по отношению к чему-то (не подходят мне) || (a) qualité permanente (petite pointure) ; (b) qualité relative (trop petites pour moi)
+- (а) — прошедшее; (б) — настоящее || (a) passé ; (b) présent
+- (б) грубее || (b) est plus grossier
+- (а) только в письменной речи || (a) seulement à l’écrit
+= Краткая форма часто обозначает временный признак или «избыточность» по отношению к ситуации: мал, велик, узок, широк.
+~ La forme courte exprime souvent une qualité temporaire ou excessive par rapport à la situation.
+
+? c1 | ct15 | uslovnye-predlozheniya
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Если он придёт, мы поговорим. — (б) Если бы он пришёл, мы бы поговорили.
++ (а) реальное условие (возможно в будущем); (б) нереальное условие (гипотеза, сожаление), время определяется контекстом || (a) condition réelle (possible) ; (b) condition irréelle, le temps dépend du contexte
+- (а) прошедшее; (б) будущее || (a) passé ; (b) futur
+- (б) — разговорный вариант (а) || (b) variante familière de (a)
+- (а) — вопрос, (б) — утверждение || (a) question ; (b) affirmation
+= Сослагательное наклонение (прош. вр. + бы) не имеет времени: «если бы он пришёл (вчера/завтра)». Французский различает « s’il venait » и « s’il était venu ».
+~ Le conditionnel russe n’a pas de temps : « если бы он пришёл » couvre « s’il venait » et « s’il était venu ».
+
+? c1 | ct16 | chto-chtoby
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он сказал, что я пришёл. — (б) Он сказал, чтобы я пришёл.
++ (а) сообщение о факте; (б) передача просьбы или приказа (чтобы + прош. вр.) || (a) rapport d’un fait ; (b) rapport d’une demande ou d’un ordre (чтобы + passé)
+- (а) просьба; (б) факт || (a) demande ; (b) fait
+- (б) неверно, нужно «чтобы я приду» || (b) fautif
+- разницы нет || aucune différence
+= После «чтобы» с другим субъектом — форма прош. вр. (сослагательное): «чтобы я пришёл». Ср. франц. subjonctif : « qu’il vienne ».
+~ Après « чтобы » avec un autre sujet : forme du passé (subjonctif russe) ; cf. le subjonctif français.
+
+? c1 | ct17 | neopredelennye
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Тебе кто-то звонил. — (б) Тебе кто-нибудь звонил?
++ (а) звонил конкретный, но неизвестный человек; (б) неважно кто, существование под вопросом || (a) quelqu’un de réel mais inconnu ; (b) n’importe qui, existence en question
+- (а) вопрос; (б) утверждение || (a) question ; (b) affirmation
+- (а) разговорное, (б) книжное || (a) familier ; (b) soutenu
+- (а) — мужчина, (б) — женщина || (a) homme ; (b) femme
+= -то: реальный, но неизвестный говорящему; -нибудь: любой, неопределённый, в вопросах, императиве, будущем, условии.
+~ -то : réel mais inconnu ; -нибудь : quelconque, dans les questions, l’impératif, le futur.
+
+? c1 | ct18 | otricatelnye-mest
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Мне не с кем поговорить. — (б) Я ни с кем не говорил.
++ (а) нет собеседника (некого/не с кем + инфинитив, безличное); (б) отрицается факт разговора (ни + не, двойное отрицание) || (a) absence d’interlocuteur possible (construction impersonnelle + infinitif) ; (b) on nie le fait (double négation)
+- (а) прошедшее; (б) будущее || (a) passé ; (b) futur
+- оба значат «я ни с кем не говорил» || même sens
+- (а) ошибочно || (a) fautif
+= «Не́кого / не́ с кем» (ударное не-) + инфинитив — отсутствие возможности; «никто / ни с кем» + «не» при глаголе — отрицание действия.
+~ « Не́кого » (не- accentué) + infinitif : impossibilité ; « никто » + « не » : négation de l’action.
+
+? c1 | ct19 | v-na
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Мама на кухне. — (б) Мама в кухне.
++ (а) обычная норма: кухня как место деятельности; (б) подчёркнуто «внутри помещения», реже и книжнее || (a) norme courante : la cuisine comme lieu d’activité ; (b) insiste sur l’intérieur de la pièce, plus rare
+- (а) ошибочно, правильно только «в кухне» || (a) fautif
+- (а) — направление, (б) — место || (a) direction ; (b) lieu
+- (б) — прошедшее время || (b) passé
+= Выбор «в/на» с местом во многом лексикализован: на почте, на вокзале, на заводе, на кухне — но в магазине, в банке, в театре. «В» подчёркивает замкнутое пространство.
+~ Le choix в/на est en partie lexical : на почте, на вокзале, на кухне… mais в магазине, в банке ; « в » souligne l’espace clos.
+
+? c1 | ct20 | passiv
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Дом строится рабочими. — (б) Дом построен рабочими.
++ (а) процесс (возвратный пассив НСВ); (б) результат (краткое причастие СВ) || (a) processus (passif en -ся, imperfectif) ; (b) résultat (participe court, perfectif)
+- (а) прошедшее; (б) будущее || (a) passé ; (b) futur
+- (а) актив; (б) пассив || (a) actif ; (b) passif
+- (б) неверно || (b) fautif
+= Пассив НСВ выражается глаголом на -ся, пассив СВ — кратким страдательным причастием (построен, -а, -о, -ы).
+~ Passif imperfectif : verbe en -ся ; passif perfectif : participe passif court.
+
+? c1 | ct21 | sravnitelnaya
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он старше брата. — (б) Он старее брата.
++ (а) возраст людей (старше — супплетивная форма); (б) «более старый, изношенный» — о вещах, редко и разговорно || (a) l’âge des personnes ; (b) « plus vieux, usé », pour les choses, rare
+- оба — норма для возраста || les deux pour l’âge
+- (а) — превосходная степень || (a) est un superlatif
+- (б) — книжный вариант (а) || (b) variante soutenue de (a)
+= «Старше / младше» — о возрасте; «старее / моложе» — о состоянии и виде.
+~ « Старше / младше » pour l’âge ; « старее » pour l’état d’usure.
+
+? c1 | ct22 | igrat-v-na
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) играть в шахматы — (б) играть на скрипке
++ (а) в + В. п.: игры и спорт; (б) на + П. п.: музыкальные инструменты || (a) в + accusatif : jeux et sports ; (b) на + prépositionnel : instruments
+- (а) на улице; (б) дома || (a) dehors ; (b) à la maison
+- оба управляют В. п. || les deux régissent l’accusatif
+- оба управляют П. п. || les deux régissent le prépositionnel
+= Классическая пара управления: играть во что? (футбол, карты) / на чём? (гитаре, пианино).
+~ Paire classique de rection : jouer à quoi ? / jouer de quoi ?
+
+? c1 | ct23 | nravitsya-lyubit
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Мне нравится этот город. — (б) Я люблю этот город.
++ (а) оценка, симпатия; субъект в Д. п., город — подлежащее; (б) сильное, устойчивое чувство; субъект в И. п., объект в В. п. || (a) appréciation ; expérient au datif, « город » sujet ; (b) sentiment fort et durable ; sujet au nominatif, objet à l’accusatif
+- (а) прошлое, (б) настоящее || (a) passé ; (b) présent
+- одна и та же конструкция || même construction
+- (а) — вопрос || (a) est une question
+= Разные синтаксические структуры: «кому нравится что» (что — подлежащее) против «кто любит что».
+~ Structures différentes : « à qui plaît quoi » (quoi = sujet) vs « qui aime quoi ».
+
+? c1 | ct24 | u-menya-est
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) У меня есть машина. — (б) У меня красная машина.
++ (а) сообщается о наличии (есть — рема); (б) наличие известно, сообщается признак — «есть» опускается || (a) on affirme l’existence ; (b) l’existence est connue, on qualifie — « есть » s’omet
+- (а) прошлое; (б) настоящее || (a) passé ; (b) présent
+- (б) ошибочно без «есть» || (b) fautif sans « есть »
+- (а) разговорное, (б) книжное || (a) familier ; (b) soutenu
+= «Есть» сохраняется, когда утверждается само наличие; если речь о качестве или количестве — опускается.
+~ « Есть » apparaît quand on affirme l’existence ; il disparaît quand on qualifie.
+
+? c1 | ct25 | proshedshee-budushchee
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Я буду писать письмо весь вечер. — (б) Я напишу письмо вечером.
++ (а) процесс в будущем, длительность (НСВ, составное будущее); (б) результат в будущем (СВ, простое будущее) || (a) processus, durée (imperfectif, futur composé) ; (b) résultat (perfectif, futur simple)
+- (а) СВ; (б) НСВ || (a) perfectif ; (b) imperfectif
+- оба — настоящее время || présent tous les deux
+- (б) невозможно || (b) impossible
+= Будущее НСВ — составное (буду + инф.), будущее СВ — простое (личные формы СВ).
+~ Futur imperfectif composé (буду + infinitif) ; futur perfectif simple.
+
+? c1 | ct26 | vid-nastoyashchee
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Завтра я еду в Москву. — (б) Завтра я поеду в Москву.
++ (а) запланированное, решённое действие (настоящее в значении будущего); (б) нейтральное сообщение о будущем || (a) action planifiée, décidée (présent à valeur de futur) ; (b) simple annonce d’un futur
+- (а) ошибка, «завтра» требует будущего || (a) fautif
+- (а) — прошлое || (a) passé
+- (б) — привычное действие || (b) habitude
+= Настоящее время НСВ (особенно глаголов движения) обозначает запланированное ближайшее будущее, как франц. « je pars demain ».
+~ Le présent imperfectif exprime un futur proche planifié, comme « je pars demain ».
+
+? c1 | ct27 | ne-ni
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он не мог не прийти. — (б) Он не мог прийти.
++ (а) обязательно пришёл бы / не прийти было невозможно (двойное «не» = утверждение); (б) прийти было невозможно || (a) il ne pouvait pas ne pas venir (= il est forcément venu) ; (b) il n’a pas pu venir
+- оба значат «не пришёл» || les deux = il n’est pas venu
+- (а) ошибка || (a) fautif
+- (а) — вопрос || (a) question
+= Два отрицания при разных словах дают утверждение («не мог не» = должен был).
+~ Deux négations portant sur des mots différents donnent une affirmation.
+
+? c1 | ct28 | sebya
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он видит себя в зеркале. — (б) Он видит его в зеркале.
++ (а) видит самого себя (себя → подлежащее); (б) видит другого человека || (a) il se voit lui-même ; (b) il voit quelqu’un d’autre
+- оба — «самого себя» || les deux : lui-même
+- (б) — «самого себя» || (b) : lui-même
+- (а) ошибочно || (a) fautif
+= «Себя» всегда возвратно к субъекту; личное местоимение 3 л. в той же позиции указывает на другое лицо.
+~ « Себя » renvoie toujours au sujet ; le pronom personnel désigne une autre personne.

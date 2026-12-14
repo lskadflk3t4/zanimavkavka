@@ -1,0 +1,59 @@
+? t1 | tr1 | sklonenie
+Q: «Мама, папа, неделя» — какое это склонение?
+F: « Мама, папа, неделя » : quelle déclinaison ?
++ 1-е в школьной грамматике, 2-е в академической («Русская грамматика» 1980) || 1ʳᵉ à l’école, 2ᵉ dans la grammaire académique (1980)
+- 2-е в обеих традициях || 2ᵉ dans les deux traditions
+- 3-е в обеих традициях || 3ᵉ dans les deux traditions
+- 1-е в обеих традициях || 1ʳᵉ dans les deux traditions
+= Нумерация склонений в двух традициях не совпадает: школа считает 1-м склонение на -а/-я, академическая грамматика — склонение м. и ср. р.
+~ La numérotation diffère : l’école appelle 1ʳᵉ la déclinaison en -а/-я, la grammaire académique celle des masculins et neutres.
+
+? t1 | tr2 | sklonenie
+Q: «Стол, окно, музей» — какое это склонение?
+F: « Стол, окно, музей » : quelle déclinaison ?
++ 2-е в школьной грамматике, 1-е в академической || 2ᵉ à l’école, 1ʳᵉ dans la grammaire académique
+- 1-е в обеих традициях || 1ʳᵉ dans les deux
+- 3-е в школьной, 2-е в академической || 3ᵉ à l’école, 2ᵉ en académique
+- это разносклоняемые || ce sont des noms hétéroclites
+= М. р. с нулевым окончанием и ср. р. на -о/-е склоняются одинаково (кроме И./В. п.), поэтому их объединяют в один тип.
+~ Masculins à désinence zéro et neutres en -о/-е se déclinent de même (sauf nom./acc.) : un seul type.
+
+? t1 | tr3 | spryazhenie
+Q: Как в школе определяют спряжение глагола с безударным окончанием (строить, видеть)?
+F: Comment l’école détermine-t-elle la conjugaison d’un verbe à désinence inaccentuée ?
++ По инфинитиву: на -ить — II (кроме брить, стелить), плюс 11 исключений на -еть/-ать (смотреть, видеть, гнать, держать…) || D’après l’infinitif : en -ить = 2ᵉ (sauf брить, стелить), plus 11 exceptions en -еть/-ать
+- По окончанию 1 л. ед. ч. || D’après la 1ʳᵉ pers. du singulier
+- По виду глагола || D’après l’aspect
+- По наличию -ся || D’après la présence de -ся
+= Школьное правило работает для безударных окончаний; при ударном окончании спряжение видно прямо (несёшь — I, говоришь — II).
+~ La règle scolaire vaut pour les désinences inaccentuées ; sous l’accent, la conjugaison est visible directement.
+
+? t1 | tr4 | spryazhenie
+Q: Что такое «одноосновная» система описания глагола (Р. Якобсон)?
+F: Qu’est-ce que le système « à un seul radical » de Jakobson ?
++ Все формы выводятся из одной (полной) основы правилами усечения и наращения: чита(й)- → читаю, читал || Toutes les formes dérivent d’un radical complet par troncation et ajout : чита(й)- → читаю, читал
+- Глагол имеет одну основу, без чередований || Le verbe n’a qu’un radical, sans alternance
+- Описание только инфинитива || Description de l’infinitif seul
+- Деление глаголов на I и II спряжение || Division en 1ʳᵉ et 2ᵉ conjugaison
+= В школе используют две основы (инфинитива и настоящего времени); в одноосновной системе базовая основа (напр. пиш-а-) даёт все формы по правилам «согласный + согласный → усечение первого».
+~ L’école utilise deux radicaux (infinitif et présent) ; le système de Jakobson dérive tout d’un radical de base par des règles de troncation.
+
+? t1 | tr5 | prichastiya
+Q: Как разные грамматики квалифицируют причастие?
+F: Comment les grammaires classent-elles le participe ?
++ В школе — часто особая часть речи; в академической грамматике — форма глагола || À l’école, souvent une partie du discours ; en grammaire académique, une forme du verbe
+- Везде — разновидность прилагательного || Partout, un type d’adjectif
+- Везде — форма существительного || Partout, une forme du nom
+- Только как наречие || Comme un adverbe
+= Причастие совмещает глагольные признаки (вид, залог, время, управление) и прилагательные (род, число, падеж, согласование) — отсюда спор о его статусе.
+~ Le participe combine des traits verbaux (aspect, voix, temps, rection) et adjectivaux (genre, nombre, cas) : d’où le débat.
+
+? t1 | tr6 | chasti-rechi
+Q: Чем «категория состояния» отличается от наречия?
+F: En quoi la « catégorie d’état » diffère-t-elle de l’adverbe ?
++ Она — главный член безличного предложения (Мне холодно), а наречие поясняет глагол (холодно ответил) || C’est le terme principal d’une phrase impersonnelle ; l’adverbe qualifie un verbe
+- Она изменяется по падежам || Elle se décline
+- Она всегда стоит в начале предложения || Elle est toujours en tête de phrase
+- Разницы нет: это одно и то же || Aucune différence
+= Л. В. Щерба и В. В. Виноградов выделили категорию состояния; некоторые грамматики считают её функцией наречия (предикативы).
+~ Distinguée par Chtcherba et Vinogradov ; certaines grammaires y voient une fonction de l’adverbe (prédicatifs).
