@@ -98,6 +98,9 @@ var T={sections:'Разделы · Sections',all:'Все · Tout',none:'Ниче
  exam:'Экзаменационный вопрос: ответьте связным текстом по-русски (10–15 предложений) · Question d’examen : répondez en russe, en texte suivi.',
  taPh:'Ваше объяснение (по-русски или по-французски) · Votre explication (en russe ou en français)',copy:'📋 Скопировать для проверки · Copier pour correction',copied:'✓ Скопировано · Copié',
  copyIntro:'Проверь, пожалуйста, моё объяснение (грамматика русского языка) / Corrige mon explication, s’il te plaît.',copyQ:'Вопрос: ',copyA:'Мой ответ:',
+ huntQ:'Find the error and fix it',huntHow:'Tap a wrong word and type the correction. Some sentences are correct.',huntHowP:'Several errors are hidden in this text. Tap each wrong word and type the correction.',huntHowL:'Listen: the voice reads the correct text. Tap the word that differs and type what you heard.',huntLoc:'Tap the part of the sentence where the error is — or ✓ No error.',
+ noErr:'✓ No error',fixLbl:'Correction',okFix:'OK',unmark:'Not an error',found:'errors found and fixed',falsePos:'marked by mistake',correctTxt:'Correct',wasRight:'The sentence was correct.',
+ typeQ:'What kind of error is it?',nameT:'Name the error type',timed:'⏱ Timed round',timeOff:'off',timeUp:'⏱ Time is up',
  plan:'План ответа · Plan',model:'Образец · Modèle',tick:'Отметьте, что вы сказали · Cochez ce que vous avez dit',assess:'Оценить · Évaluer',need:'нужно · il faut',listen:'🔊'};
 if(M.ui)for(var k in M.ui)T[k]=M.ui[k];
 var IT=CFG.items,BYID={};IT.forEach(function(x){BYID[x.id]=x});
@@ -106,7 +109,7 @@ var STORE=(function(){try{for(var w=window;;w=w.parent){if(w.__dpShell)return w.
 var KEY=M.key||'ruth-v1',S;var FID=M.f||'ruth';
 function load(){try{S=JSON.parse(STORE.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S!=='object')S={};S.it=S.it||{};S.o=S.o||{};S.log=S.log||{}}
 function save(){try{STORE.setItem(KEY,JSON.stringify(S))}catch(e){}}
-load();var O=S.o;if(!O.secs)O.secs=SECS.map(function(s){return s.id});if(!O.n)O.n=12;if(!O.lang)O.lang='both';
+load();var O=S.o;if(!O.secs)O.secs=SECS.map(function(s){return s.id});if(!O.n)O.n=12;if(!O.lang)O.lang='both';if(O.nt==null)O.nt=1;if(O.tm==null)O.tm=0;
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}
 function today(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
@@ -132,12 +135,12 @@ function logShell(id,ok){var lg=dpLog();if(!lg)return;var x=BYID[id];if(!x)retur
     var r={f:FID,k:id,q:plainQ(x),ty:x.sec,tl:SEC[x.sec].t,src:M.src||'Théorie',ex:(x.ex&&(x.ex.fr||x.ex.ru))||''};
     if(x.k==='mc'){r.opts=x.opts.map(function(o){return o.ru});r.a=x.a;r.y=LASTY}
     else if(x.k==='type'){r.a=x.acc[0];r.acc=x.acc;r.y=LASTY}
-    else if(x.k==='fix'){r.a=x.full;r.acc=[x.full];r.y=LASTY}
+    else if(x.k==='fix'||x.k==='hunt'){r.a=x.full;r.acc=[x.full];r.y=LASTY}
     else if(x.k==='build'){r.a=x.acc[0];r.acc=x.acc;r.y=LASTY}
     else if(x.k==='seg'){r.opts=x.opts.map(segText);r.a=x.a;r.y=LASTY}
     else {r.a=x.mru?x.mru.slice(0,200):'';r.y=LASTY}
     lg.wrong(r)}catch(e){}}
-function plainQ(x){var q=(x.q||'')+(x.ctx?' — '+x.ctx:'');if(x.k==='parse')q='Разбор: '+x.w+' — '+x.s.replace(/\[|\]/g,'');if(x.k==='seg')q='Морфемный разбор: '+x.w;if(x.k==='fix')q='Найдите ошибку: '+x.words.join(' ');return q.replace(/\*\*|\[\[|\]\]/g,'')}
+function plainQ(x){var q=(x.q||'')+(x.ctx?' — '+x.ctx:'');if(x.k==='parse')q='Разбор: '+x.w+' — '+x.s.replace(/\[|\]/g,'');if(x.k==='seg')q='Морфемный разбор: '+x.w;if(x.k==='fix')q='Найдите ошибку: '+x.words.join(' ');if(x.k==='hunt')q=(x.q||T.huntQ)+': '+x.words.join(x.sep==null?' ':x.sep);return q.replace(/\*\*|\[\[|\]\]/g,'')}
 /* ---------- language of explanations ---------- */
 function SR(){return M.langs===false||O.lang!=='fr'}function SF(){return M.langs===false||O.lang!=='ru'}
 function bi(ru,fr,cls){var h='';if(SR()&&ru)h+='<div class="'+(cls||'')+' lru" lang="'+(M.exl||'ru')+'">'+md(ru)+'</div>';if(SF()&&fr)h+='<div class="'+(cls||'')+' lfr" lang="fr">'+md(fr)+'</div>';return h}
@@ -153,12 +156,16 @@ function home(){RUN=null;CUR=null;
     return '<button class="mode" data-sec="'+s.id+'" aria-pressed="'+(O.secs.indexOf(s.id)>=0)+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+'</small><i>'+seen+'/'+all.length+(due?' · '+due+' '+T.due:'')+'</i></button>'}).join('')+'</div>'+
     '<div class="row"><button class="ghost" id="all">'+T.all+'</button><button class="ghost" id="none">'+T.none+'</button></div>'+
     '<div class="lbl">'+T.perRound+'</div><div class="chips">'+[8,12,20,30].map(function(n){return '<button class="ghost" data-n="'+n+'" aria-pressed="'+(O.n===n)+'">'+n+'</button>'}).join('')+'</div>'+
+    (M.nameType?'<div class="lbl">'+T.nameT+'</div><div class="chips"><button class="ghost" data-nt="1" aria-pressed="'+(O.nt===1)+'">✓</button><button class="ghost" data-nt="0" aria-pressed="'+(O.nt===0)+'">'+T.timeOff+'</button></div>':'')+
+    (M.timed?'<div class="lbl">'+T.timed+'</div><div class="chips">'+[0,3,5,10].map(function(n){return '<button class="ghost" data-tm="'+n+'" aria-pressed="'+(O.tm===n)+'">'+(n?n+' min':T.timeOff)+'</button>'}).join('')+'</div>':'')+
     (M.langs===false?'':'<div class="lbl">'+T.langLbl+'</div><div class="chips">'+T.langs.map(function(l){return '<button class="ghost" data-lang="'+l[0]+'" aria-pressed="'+(O.lang===l[0])+'">'+l[1]+'</button>'}).join('')+'</div>')+
     '<div class="row"><button class="pri" id="go">'+T.start+'</button>'+(dueCount()?'<button class="ghost" id="due">'+T.review+' ('+dueCount()+')</button>':'')+'</div></div>';
   VP.innerHTML=h;
   VP.querySelectorAll('[data-sec]').forEach(function(b){b.onclick=function(){var i=O.secs.indexOf(b.dataset.sec);if(i>=0)O.secs.splice(i,1);else O.secs.push(b.dataset.sec);save();home()}});
   VP.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){O.n=+b.dataset.n;save();home()}});
   VP.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){O.lang=b.dataset.lang;save();home()}});
+  VP.querySelectorAll('[data-nt]').forEach(function(b){b.onclick=function(){O.nt=+b.dataset.nt;save();home()}});
+  VP.querySelectorAll('[data-tm]').forEach(function(b){b.onclick=function(){O.tm=+b.dataset.tm;save();home()}});
   VP.querySelector('#all').onclick=function(){O.secs=SECS.map(function(s){return s.id});save();home()};
   VP.querySelector('#none').onclick=function(){O.secs=[];save();home()};
   VP.querySelector('#go').onclick=function(){start(pick(O.secs,O.n))};
@@ -168,11 +175,13 @@ function pick(secs,n){var pool=IT.filter(function(x){return secs.indexOf(x.sec)>
   var due=shuf(pool.filter(function(x){return isDue(x.id)})),nw=shuf(pool.filter(function(x){return !(S.it[x.id]&&S.it[x.id].n)})),rest=shuf(pool.filter(function(x){return S.it[x.id]&&S.it[x.id].n&&!isDue(x.id)}));
   var seen={},out=[];due.concat(nw).concat(rest).forEach(function(x){if(out.length<n&&!seen[x.id]){seen[x.id]=1;out.push(x)}});return out}
 function start(list){if(!list.length){VP.innerHTML='<div class="panel">'+T.pickSec+'</div>';return}
-  RUN={list:list,i:0,res:[]};show()}
+  RUN={list:list,i:0,res:[]};if(M.timed&&O.tm){RUN.end=Date.now()+O.tm*60000;RUN.list=list.concat(pick(O.secs,400).filter(function(x){return list.indexOf(x)<0}))}show()}
+var TICK=setInterval(function(){if(!RUN||!RUN.end)return;var el=VP.querySelector('#tmr'),left=Math.max(0,RUN.end-Date.now());if(el)el.textContent='⏱ '+Math.floor(left/60000)+':'+('0'+Math.floor(left%60000/1000)).slice(-2);
+  if(!left&&(!CUR||CUR.ok!==null||CUR.step===0)){RUN.timeUp=1;done()}},500);
 window.__dpJump=function(sec){if(sec&&SEC[sec]){O.secs=[sec];save()}tab('pr');start(pick(O.secs,O.n))};
 /* ---------- one task ---------- */
 function show(){if(RUN.i>=RUN.list.length)return done();var x=RUN.list[RUN.i];CUR={x:x,ok:null,step:0};LASTY=null;
-  var h='<div class="panel card"><div class="qh"><span>'+esc(SEC[x.sec].t)+'</span><span>'+(RUN.i+1)+' / '+RUN.list.length+'</span></div><div class="bar"><i style="width:'+(100*RUN.i/RUN.list.length)+'%"></i></div>';
+  var h='<div class="panel card"><div class="qh"><span>'+esc(SEC[x.sec].t)+'</span><span>'+(RUN.end?'<b id="tmr"></b> · '+(RUN.i+1):(RUN.i+1)+' / '+RUN.list.length)+'</span></div><div class="bar"><i style="width:'+(100*RUN.i/RUN.list.length)+'%"></i></div>';
   h+=RENDER[x.k](x)+'<div class="fb" id="fb"></div><div class="row" id="acts"></div></div>';VP.innerHTML=h;WIRE[x.k](x);acts();}
 function acts(){var x=CUR.x,a=VP.querySelector('#acts');if(!a)return;var h='';
   if(CUR.ok===null){if(NEEDCHK[x.k])h+='<button class="pri" id="chk">'+T.check+'</button>';h+='<button class="ghost" id="sk">'+T.skip+'</button>'}
@@ -184,7 +193,7 @@ function finish(ok,extra){var x=CUR.x;CUR.ok=ok;RUN.res.push({x:x,ok:ok});grade(
   var fb=VP.querySelector('#fb');fb.className='fb '+(ok?'ok':'bad');
   fb.innerHTML='<b>'+(ok?T.right:T.wrong)+'</b>'+(extra||'')+(x.fs?'<div class="qsent fs" lang="'+(x.cl||'ru')+'">'+md(x.fs)+sayBtn(x.fs)+'</div>':'')+(x.ex?bi(x.ex.ru,x.ex.fr,'exl'):'');acts()}
 /* mc */
-var RENDER={},WIRE={},CHECK={},NEEDCHK={type:1,parse:1,fix:1,expl:1,build:1};
+var RENDER={},WIRE={},CHECK={},NEEDCHK={type:1,parse:1,fix:1,expl:1,build:1,hunt:1};
 function say(t,l){try{var u=new SpeechSynthesisUtterance(String(t).replace(/\*\*|\[\[|\]\]/g,'').replace(/[＿_]{1,}/g,'…'));u.lang=l;var v=speechSynthesis.getVoices().filter(function(z){return z.lang&&z.lang.replace('_','-').toLowerCase().indexOf(l.slice(0,2).toLowerCase())===0});if(v.length)u.voice=v[0];u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(!b)return;e.preventDefault();say(b.dataset.say,b.dataset.sl||M.tts)});
 function sayBtn(t,l){return M.tts&&window.speechSynthesis?' <button class="say" type="button" data-say="'+esc(String(t).replace(/\*\*|\[\[|\]\]/g,''))+'" data-sl="'+esc(l||M.tts)+'" title="Listen" aria-label="Listen">🔊</button>':''}
@@ -264,12 +273,52 @@ WIRE.build=function(x){VP.querySelector('#bank').addEventListener('click',functi
 CHECK.build=function(x){if(!CUR.ans.length)return;var got=CUR.ans.map(function(i){return CUR.bank[i]}).join(x.sep==null?' ':x.sep);LASTY=got;
   var ok=x.acc.some(function(a){return cmpS(a)===cmpS(got)});VP.querySelector('#bans').classList.add(ok?'ok':'bad');
   finish(ok,' — <span lang="'+(x.tl||'ru')+'">'+esc(x.acc[0])+'</span>'+(x.py?'<div class="py">'+esc(x.py)+'</div>':'')+(x.tr?'<div class="muted">'+esc(x.tr)+'</div>':''))};
-var KEYS=['mc','type','parse','seg','fix','expl','build'];KEYS.forEach(function(k){if(!WIRE[k])WIRE[k]=function(){}});
+/* hunt (find & fix): tap the wrong word(s), type the correction, or say there is no error; optional: name the error type.
+   x.words tokens · x.bad {index: [accepted fixes]} (empty = the sentence is correct) · x.loc [indices] = sentence-level error: tap anywhere in it, no typing
+   x.full the correct text · x.multi = a text with several errors · x.listen = the voice reads the correct text · x.types + x.ta = error types */
+function huntHow(x){return x.listen?T.huntHowL:x.loc?T.huntLoc:x.multi?T.huntHowP:T.huntHow}
+RENDER.hunt=function(x){CUR.fx={};CUR.sel=null;
+  return '<div class="qp" lang="'+(M.ql||'en')+'">'+md(x.q||T.huntQ)+'</div><div class="qsrc">'+md(huntHow(x))+'</div>'+(x.ctx?'<div class="py">'+md(x.ctx)+'</div>':'')+
+   (x.listen?'<div class="row" style="margin:6px 0"><button class="ghost say big" type="button" data-say="'+esc(x.full)+'">🔊 Listen</button></div>':'')+
+   '<div class="words'+(x.sep===''?' cjk':'')+'" lang="'+(x.cl||M.tl||'ru')+'">'+x.words.map(function(w,i){return /^[\s.,!?;:。，！？、：；“”„«»"'()（）—–-]+$/.test(w)?'<span class="wp">'+esc(w)+'</span>':'<button class="wd" data-wi="'+i+'">'+esc(w)+'</button>'}).join(x.sep===''?'':' ')+'</div>'+
+   '<div id="hed"></div><div class="row"><button class="ghost" id="noerr">'+T.noErr+'</button></div><div id="fx2"></div>'};
+function huntMark(){VP.querySelectorAll('.wd').forEach(function(b){var i=+b.dataset.wi,f=CUR.fx[i];b.classList.toggle('sel',f!=null||CUR.sel===i);var s=b.querySelector('sup');if(s)s.remove();
+  if(f!=null&&!CUR.x.loc&&norm(f)!==norm(CUR.x.words[i]))b.insertAdjacentHTML('beforeend','<sup>'+esc(f)+'</sup>')})}
+function huntCommit(){var i=VP.querySelector('#hfi');if(!i||CUR.sel==null)return;CUR.fx[CUR.sel]=i.value;CUR.sel=null;VP.querySelector('#hed').innerHTML='';huntMark()}
+WIRE.hunt=function(x){if(x.listen)setTimeout(function(){say(x.full,M.tts)},250);
+  VP.querySelector('.words').addEventListener('click',function(e){var b=e.target.closest('.wd');if(!b||CUR.ok!==null||CUR.step>0)return;var i=+b.dataset.wi;
+    if(x.loc){CUR.fx={};CUR.fx[i]=x.words[i];huntMark();return}
+    huntCommit();if(!x.multi){var keep=CUR.fx[i];CUR.fx={};if(keep!=null)CUR.fx[i]=keep}CUR.sel=i;huntMark();
+    VP.querySelector('#hed').innerHTML='<div class="pf"><label>'+T.fixLbl+': <b lang="'+(x.cl||'ru')+'">'+esc(x.words[i])+'</b> →</label><div class="row" style="margin:4px 0"><input class="inp" id="hfi" lang="'+(x.cl||'ru')+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(CUR.fx[i]!=null?CUR.fx[i]:x.words[i])+'" style="flex:1;min-width:8em"><button class="ghost" id="hok">'+T.okFix+'</button><button class="ghost" id="hun">'+T.unmark+'</button></div></div>';
+    var inp=VP.querySelector('#hfi');setTimeout(function(){try{inp.focus();inp.select()}catch(z){}},20);
+    inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();ev.stopPropagation();huntCommit();if(!x.multi)CHECK.hunt(x)}});
+    VP.querySelector('#hok').onclick=huntCommit;VP.querySelector('#hun').onclick=function(){delete CUR.fx[CUR.sel];CUR.sel=null;VP.querySelector('#hed').innerHTML='';huntMark()}});
+  VP.querySelector('#noerr').onclick=function(){if(CUR.ok!==null||CUR.step>0)return;CUR.fx={};CUR.sel=null;VP.querySelector('#hed').innerHTML='';CHECK.hunt(x)}};
+function huntFull(x){var bad=x.bad||{};return x.words.map(function(w,i){var a=bad[i];return a?'[['+a[0]+']]':w}).join(x.sep==null?' ':x.sep).replace(/ ([,.!?;:])/g,'$1')}
+CHECK.hunt=function(x){if(CUR.step>0)return;huntCommit();var bad=x.bad||{},bk=Object.keys(bad).map(Number),picks=Object.keys(CUR.fx).map(Number),ok,extra='';
+  LASTY=picks.length?picks.map(function(i){return x.words[i]+' → '+CUR.fx[i]}).join('; '):T.noErr;
+  if(x.loc){var hit=picks.length===1&&x.loc.indexOf(picks[0])>=0;ok=x.loc.length?hit:!picks.length;
+    VP.querySelectorAll('.wd').forEach(function(b){var i=+b.dataset.wi;b.disabled=true;if(x.loc.indexOf(i)>=0)b.classList.add('okc');else if(picks.indexOf(i)>=0)b.classList.add('badc')})}
+  else{var good=0,fp=0;bk.forEach(function(i){if(picks.indexOf(i)>=0&&bad[i].some(function(a){return norm(a)===norm(CUR.fx[i])}))good++});
+    picks.forEach(function(i){if(bk.indexOf(i)<0&&norm(CUR.fx[i])!==norm(x.words[i]))fp++;else if(bk.indexOf(i)<0&&norm(CUR.fx[i])===norm(x.words[i]))fp++});
+    ok=good===bk.length&&!fp;if(bk.length>1||fp)extra=' — '+good+' / '+bk.length+' '+T.found+(fp?' · '+fp+' '+T.falsePos:'');
+    VP.querySelectorAll('.wd').forEach(function(b){var i=+b.dataset.wi;b.disabled=true;if(bk.indexOf(i)>=0){b.classList.add(picks.indexOf(i)>=0&&bad[i].some(function(a){return norm(a)===norm(CUR.fx[i])})?'okc':'miss');var s=b.querySelector('sup');if(s)s.remove();b.insertAdjacentHTML('beforeend','<sup class="fixc">'+esc(bad[i][0])+'</sup>')}else if(picks.indexOf(i)>=0)b.classList.add('badc')})}
+  VP.querySelector('#noerr').disabled=true;VP.querySelector('#hed').innerHTML='';
+  var none=!(bk.length||(x.loc&&x.loc.length));
+  var txt=none?'<div class="note">'+T.wasRight+'</div>':'<div class="note">'+T.correctTxt+': <span lang="'+(x.cl||'ru')+'">'+md(x.full||huntFull(x))+'</span>'+sayBtn((x.full||huntFull(x)).replace(/\[\[|\]\]/g,''))+'</div>';
+  if(x.notes&&x.notes.length)txt+='<ul class="hnotes">'+x.notes.map(function(n){return '<li>'+md(n)+'</li>'}).join('')+'</ul>';
+  if(O.nt&&x.types&&x.ta!=null&&!none){CUR.step=1;CUR.hok=ok;CUR.ord=shuf(x.types.map(function(o,i){return i}));VP.querySelector('#chk').hidden=true;
+    VP.querySelector('#fx2').innerHTML=txt+'<div class="pf"><label>'+T.typeQ+'</label><div class="opts wide">'+CUR.ord.map(function(oi,j){return '<button class="opt" data-oi="'+oi+'"><kbd>'+(j+1)+'</kbd><span>'+md(x.types[oi])+'</span></button>'}).join('')+'</div></div>';
+    VP.querySelectorAll('#fx2 .opt').forEach(function(b){b.onclick=function(){if(CUR.ok!==null)return;var oi=+b.dataset.oi;LASTY+=' · '+x.types[oi];
+      VP.querySelectorAll('#fx2 .opt').forEach(function(c){c.disabled=true;var ci=+c.dataset.oi;if(ci===x.ta)c.classList.add('right');else if(ci===oi)c.classList.add('wrong');else c.classList.add('dim')});
+      finish(CUR.hok&&oi===x.ta,extra)}});return}
+  VP.querySelector('#fx2').innerHTML=txt;finish(ok,extra)};
+var KEYS=['mc','type','parse','seg','fix','expl','build','hunt'];KEYS.forEach(function(k){if(!WIRE[k])WIRE[k]=function(){}});
 /* digits choose an option, Enter checks or goes on */
 document.addEventListener('keydown',function(e){if(TAB!=='pr'||!CUR||e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
   if(e.key==='Backspace'&&CUR.x&&CUR.x.k==='build'&&CUR.ok===null&&CUR.ans.length){e.preventDefault();CUR.ans.pop();drawAns();return}
   var n=+e.key;if(n>=1&&n<=9){var o=[].slice.call(VP.querySelectorAll('.opt:not(:disabled)'));if(o[n-1]){e.preventDefault();o[n-1].click()}}});
-function done(){var ok=RUN.res.filter(function(r){return r.ok}).length;var h='<div class="panel done"><h3>'+ok+' / '+RUN.res.length+'</h3><p class="muted">'+T.roundDone+'</p><ul class="rev">'+
+function done(){var ok=RUN.res.filter(function(r){return r.ok}).length;var h='<div class="panel done"><h3>'+ok+' / '+RUN.res.length+'</h3><p class="muted">'+(RUN.timeUp?T.timeUp+' · ':'')+T.roundDone+'</p><ul class="rev">'+
   RUN.res.map(function(r){return '<li class="'+(r.ok?'':'x')+'"><small>'+esc(SEC[r.x.sec].t)+'</small><br>'+esc(plainQ(r.x).slice(0,140))+'</li>'}).join('')+'</ul><div class="row"><button class="pri" id="again">'+T.again+'</button><button class="ghost" id="hm">'+T.sections+'</button></div></div>';
   VP.innerHTML=h;VP.querySelector('#again').onclick=function(){start(pick(O.secs,O.n))};VP.querySelector('#hm').onclick=home;RUN=null;CUR=null}
 /* ---------- mistakes, reference, stats ---------- */
