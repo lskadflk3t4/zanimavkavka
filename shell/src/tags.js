@@ -28,7 +28,7 @@ var DRILL={
   ruan:'writing usage academic phrases typing', ruwr:'writing typing',
   /* Deutsch */
   de:'grammar endings quick typing', satz:'grammar wordorder quick', deirr:'grammar words verbs quick', derek:'grammar usage verbs preps quick',
-  deconn:'usage connectors quick typing', deend:'grammar listening endings preps real typing', dereal:'grammar listening real quick typing',
+  deconn:'usage connectors quick typing', denat:'usage particles phrases writing quick', frnat:'usage phrases writing quick', ennat:'usage phrases writing quick', deend:'grammar listening endings preps real typing', dereal:'grammar listening real quick typing',
   dekarten:'words quick', dehoer:'listening audio', desatz:'listening grammar wordorder real audio quick',
   deakad:'writing usage academic phrases typing', dean:'writing usage academic phrases typing', dewr:'writing typing',
   /* Français · English */

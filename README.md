@@ -398,6 +398,19 @@ python3 tools/real/build_zh.py && python3 tools/real/build_de.py && python3 tool
 
 The analysis is automatic (jieba, spaCy, pymorphy3), then filtered by rules written for each drill (for example: no figurative идти for the one-way / round-trip drill, no 讨好 or 开会 among the complements, no state passive in the haben-or-sein drill). Hints can occasionally name the wrong case; the answer is always what is in the transcript.
 
+## Natural language: Natürlich · Naturel · Natural English (Deutsch, Français, English → Grammar & usage)
+
+Three drills for sounding natural rather than correct-but-translated, built by `python3 tools/natural/build.py` from `tools/natural/{de,fr,en}.py` with the shared engine of Теория (`tools/ruth/engine.js`). Instructions are in English; 🔊 reads sentences with the device's voice.
+
+- **Modalpartikeln** (German only): which particle fits the situation (doch, ja, mal, halt, eben, schon, wohl, denn, eigentlich, bloß/nur, etwa, ruhig, vielleicht, auch, and Doch! after a negative question), and what a particle adds to a sentence. ▶ Practise links on the 💡 cards *Modalpartikeln*, *Antwortpartikeln*, *Gesprächspartikeln* and *Register*.
+- **Register**: is a sentence formal, neutral or casual; the same message in another register; word ladders (erhalten · bekommen · kriegen, l'emploi · le travail · le boulot, obtain · get · grab).
+- **Idioms & set phrases**: meaning, then which one fits a situation, with register and usage notes (Das ist nicht mein Bier, avoir la flemme, Fair enough…). Near-synonyms and short reply phrases are never used as each other's wrong answers.
+- **Natural or not?**: the natural sentence among calques and stiff versions, typical for speakers of Russian, Bulgarian, French or English (Ich bin mit dir einverstanden, Je suis froid, I am agree).
+- **Write it naturally**: rewrite a stiff, translated-sounding text (emails, a complaint, an opinion, small talk, an apology), compare with a natural version, tick the key points, or copy it for correction.
+- **Reference** tab: particles, register table, word ladders, idioms, natural vs. not, a checklist.
+
+The write-and-compare task texts of the shared engine are now configurable (`meta.ui`: taPh, copy, model, tick …); Теория and Движение keep their wording.
+
 ## Словѣньскъ · Old Church Slavonic: declension tables
 
 A **Tables · склонение и спряжение** tab, also opened by the **📜** button under every exercise (it jumps to the part the exercise needs: the noun's stem class, the preposition's case, pronouns, adjectives, numerals or participles). One colour per case everywhere (N, G, D, A, I, L, V; Russian in grey):
