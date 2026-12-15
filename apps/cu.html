@@ -214,6 +214,23 @@ table.dt-t .dt-long{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--rubric) 45%
 .dtov-body{overflow:auto;padding:4px 14px 20px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 body.dt-lock{overflow:hidden}
 @media (max-width:620px){.dtov{padding:0}.dtov-box{border-radius:0}table.dt-t .dt-rh .dt-cn{display:none}table.dt-t{font-size:.82rem}table.dt-t td.tw{min-width:120px}}
+/* conjugation tables: person colours and language colours */
+:root{--p1:#6A3B9E;--p2:#1E4F8F;--p3:#8A5300;--lr:#9B1B3A;--lb:#1C6B50}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--p1:#C6A6F0;--p2:#8DB6F2;--p3:#E8B25C;--lr:#FF8FA6;--lb:#7FD8B0}}
+:root[data-theme="dark"]{--p1:#C6A6F0;--p2:#8DB6F2;--p3:#E8B25C;--lr:#FF8FA6;--lb:#7FD8B0}
+.p1{--k:var(--p1)}.p2{--k:var(--p2)}.p3{--k:var(--p3)}
+table.dt-t span.lr,table.dt-t span.lb{display:block;font:400 .76rem/1.25 var(--f-body)}
+.lr{color:var(--lr)}.lb{color:var(--lb)}
+table.dt-t span.lr::before{content:"ru ";font-size:.62rem;opacity:.7}table.dt-t span.lb::before{content:"bg ";font-size:.62rem;opacity:.7}
+table.dt-t span.lx{opacity:.55}
+.dt-leg .lr,.dt-leg .lb{font-weight:700}
+table.dt-t b.tr{color:var(--lr)}table.dt-t b.tb{color:var(--lb)}
+table.dt-t th.hr{color:var(--lr)}table.dt-t th.hb{color:var(--lb)}
+.stc{font:600 .66rem var(--f-body);font-style:normal;padding:0 5px;border-radius:4px;white-space:nowrap}
+.st-k .stc,.stc.st-k{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.st-c .stc,.stc.st-c{background:color-mix(in srgb,var(--kG) 18%,transparent);color:var(--kG)}
+.st-l .stc,.stc.st-l{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.st-n .stc,.stc.st-n{background:color-mix(in srgb,var(--kA) 18%,transparent);color:var(--kA)}
 /* keyboard */
 .kb{margin-top:16px;display:flex;flex-direction:column;gap:5px;align-items:center}
 .kb .kr{display:flex;gap:4px;flex-wrap:nowrap;justify-content:center;width:100%}
@@ -1559,9 +1576,9 @@ function dtComparHtml(){
    <tr class="k-N"><th class="dt-rh"><span class="dt-cn">-ѣи type</span></th><td><b lang="cu">новѣи</b></td><td><b lang="cu">новѣе</b></td><td><b lang="cu">новѣиши</b></td><td class="tw">stem <span lang="cu">новѣиш-</span>, like конь / душа (<span lang="cu">новѣиша, новѣишу</span>; masc. N pl <span lang="cu">новѣише</span>)</td><td class="tw" lang="ru">новее (from the neuter); новейший (from the oblique stem) became a superlative</td></tr>
    <tr class="k-N"><th class="dt-rh"><span class="dt-cn">-ии type</span></th><td><b lang="cu">болии</b></td><td><b lang="cu">боле</b></td><td><b lang="cu">больши</b></td><td class="tw">stem <span lang="cu">больш-</span> (<span lang="cu">больша</span>; masc. N pl <span lang="cu">больше</span>)</td><td class="tw" lang="ru">более, больше, больший</td></tr></tbody></table></div>`;
 }
-const DT_SECS=[['dt-cases','Cases'],['dt-noun','Nouns'],['dt-adj','Adjectives'],['dt-part','Participles'],['dt-pron','Pronouns'],['dt-num','Numerals'],['dt-prep','Prepositions']];
+const DT_SECS=[['dt-cases','Cases'],['dt-noun','Nouns'],['dt-adj','Adjectives'],['dt-verb','Verbs'],['dt-part','Participles'],['dt-pron','Pronouns'],['dt-num','Numerals'],['dt-prep','Prepositions']];
 function tablesHtml(){
-  let h=`<div class="dt"><p class="lead">Every word class that declines in Old Church Slavonic, with the Russian counterpart. Each case has its own colour everywhere in these tables.</p>
+  let h=`<div class="dt"><p class="lead">Every word class that declines or conjugates in Old Church Slavonic, with Russian (and Bulgarian for verbs). Each case has its own colour everywhere in these tables.</p>
    <nav class="dt-nav" aria-label="Jump to">${DT_SECS.map(([id,l])=>`<button type="button" class="chip" data-dtgo="${id}">${l}</button>`).join('')}</nav>
    <div class="dt-leg">${DT_CASE.map(c=>`<span>${dtChip(c[0])} ${esc(c[1])}</span>`).join('')}<span>${dtChip('R','RU')} Russian</span><span><span class="dt-long dt-sw"></span> long (compound) forms</span></div>`;
   h+=`<section class="dt-s" id="dt-cases"><h3>Cases: what each one does, in OCS and in Russian</h3>${dtCasesHtml()}</section>`;
@@ -1572,6 +1589,7 @@ function tablesHtml(){
    ${dtAdjTable('h')}${dtAdjTable('s')}
    <p class="dt-note">Russian: short forms live on only as predicates (<span lang="ru">добр, добра, добро, добры</span>) and in fixed phrases (<span lang="ru">на босу ногу, средь бела дня, по белу свету</span>). The long forms became the Russian adjective: <span lang="ru">доброго</span> continues the contracted <span lang="cu">добраго</span> (spelled -ого, still said -ово), <span lang="ru">добрую</span> = <span lang="cu">добрѫѭ</span>, <span lang="ru">доброю</span> = <span lang="cu">доброѭ</span>.</p>
    <h4 class="dt-h4" id="dt-comp">Comparatives</h4>${dtComparHtml()}</section>`;
+  h+=dvHtml();
   h+=`<section class="dt-s" id="dt-part"><h3>Participles</h3>${dtPartHtml()}</section>`;
   h+=`<section class="dt-s" id="dt-pron"><h3>Pronouns · 6 cases, no vocative</h3>${dtPronHtml()}</section>`;
   h+=`<section class="dt-s" id="dt-num"><h3>Numerals</h3>${dtNumHtml()}</section>`;
@@ -1583,16 +1601,18 @@ function dtTarget(){
   const m=S.mode,it=cur&&cur.item;
   if(m==='noun'){const n=it&&NOUNS.find(x=>x.w===it.word);return n&&['i','u','n','s','nt','r','v'].includes(n.cls)?'dt-noun-b':'dt-noun-a';}
   if(m==='phr'){const p=cur&&cur.prompts&&cur.prompts[0];return p&&p.c?'dt-prep-'+DT_PCASE[p.c]:'dt-prep';}
-  return {adj:'dt-adj',num:'dt-num',pron:'dt-pron',verb:'dt-part'}[m]||'dt-cases';
+  if(m==='verb'){const k=cur&&cur.prompts&&cur.prompts[0]&&cur.prompts[0].k;return k?'dt-verb-'+k:'dt-verb';}
+  return {adj:'dt-adj',num:'dt-num',pron:'dt-pron'}[m]||'dt-cases';
 }
 function dtOpen(target){
   let ov=document.getElementById('dtov');
   if(!ov){ov=document.createElement('div');ov.id='dtov';ov.className='dtov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Declension tables');
-    ov.innerHTML=`<div class="dtov-box"><div class="dtov-top"><b>Declension tables · таблицы</b><button type="button" class="btn ghost" data-dtx="1" aria-label="Close the tables">✕ Close</button></div><div class="dtov-body">${tablesHtml()}</div></div>`;
+    ov.innerHTML=`<div class="dtov-box"><div class="dtov-top"><b>Tables · склонение и спряжение</b><button type="button" class="btn ghost" data-dtx="1" aria-label="Close the tables">✕ Close</button></div><div class="dtov-body">${tablesHtml()}</div></div>`;
     document.body.appendChild(ov);if(typeof glagify==='function')glagify(ov);}
+  const th=document.getElementById('dt-verb-this');if(th){th.innerHTML=dvThis();if(typeof glagify==='function')glagify(th);}
   ov.hidden=false;document.body.classList.add('dt-lock');
   const el=document.getElementById(target)||ov.querySelector('.dt');const body=ov.querySelector('.dtov-body');
-  requestAnimationFrame(()=>{body.scrollTop=Math.max(0,el.offsetTop-body.offsetTop-8);el.classList.add('dt-flash');setTimeout(()=>el.classList.remove('dt-flash'),1400);});
+  ov.querySelectorAll('.dt-flash').forEach(x=>x.classList.remove('dt-flash'));requestAnimationFrame(()=>{body.scrollTop=Math.max(0,el.offsetTop-body.offsetTop-8);el.classList.add('dt-flash');setTimeout(()=>el.classList.remove('dt-flash'),1400);});
   const x=ov.querySelector('[data-dtx]');if(x)x.focus({preventScroll:true});
 }
 function dtClose(){const ov=document.getElementById('dtov');if(ov&&!ov.hidden){ov.hidden=true;document.body.classList.remove('dt-lock');return true;}return false;}
@@ -1604,9 +1624,116 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dtClose())e.stopPropagation();},true);
 
+/* ============ CONJUGATION TABLES (Dec 2026): OCS with Russian and Bulgarian, colour-coded by person and language ============ */
+const DV_ROWS=[['1 sg','p1','азъ'],['2 sg','p2','ты'],['3 sg','p3','онъ'],['1 du','p1','вѣ'],['2 du','p2','ва'],['3 du','p3','она'],['1 pl','p1','мы'],['2 pl','p2','вы'],['3 pl','p3','они']];
+const DV_RU_PRON=['я','ты','он','—','—','—','мы','вы','они'],DV_BG_PRON=['аз','ти','той','—','—','—','ние','вие','те'];
+const dvV=w=>VERBS.find(v=>v.w===w),dvB=w=>BG_VERBS.find(b=>b.o===w);
+/* Russian: 6 forms (1–3 sg, 1–3 pl); Bulgarian comes from BG_VERBS */
+const DV_RU={
+ pres:{'бьрати':'беру,берёшь,берёт,берём,берёте,берут','пити':'пью,пьёшь,пьёт,пьём,пьёте,пьют','хвалити':'хвалю,хвалишь,хвалит,хвалим,хвалите,хвалят',
+   'быти':'есмь,еси,есть,есмы,есте,суть','дати':'дам,дашь,даст,дадим,дадите,дадут'},
+ impf:{'бьрати':'брал,брал,брал,брали,брали,брали','пити':'пил,пил,пил,пили,пили,пили','хвалити':'хвалил,хвалил,хвалил,хвалили,хвалили,хвалили','быти':'был,был,был,были,были,были'},
+ aor:{'бьрати':'брал,брал,брал,брали,брали,брали','рещи':'рёк,рёк,рёк,рекли,рекли,рекли','хвалити':'похвалил,похвалил,похвалил,похвалили,похвалили,похвалили','дати':'дал,дал,дал,дали,дали,дали'}};
+const DV_IMV={ /* 2 sg, 1 du, 2 du, 1 pl, 2 pl */
+ 'бьрати':{ru:['бери','—','—','давай(те) брать','берите'],bg:['бери','—','—','нека берем','берете']},
+ 'пити':{ru:['пей','—','—','давай(те) пить','пейте'],bg:['пий','—','—','нека пием','пийте']},
+ 'хвалити':{ru:['хвали','—','—','давай(те) хвалить','хвалите'],bg:['хвали','—','—','нека хвалим','хвалете']},
+ 'быти':{ru:['будь','—','—','давай(те) будем','будьте'],bg:['бъди','—','—','нека бъдем','бъдете']},
+ 'дати':{ru:['дай','—','—','давай(те) дадим','дайте'],bg:['дай','—','—','нека дадем','дайте']}};
+const DV_LP={'бьрати':['брал,брало,брала,брали','брал,брало,брала,брали'],'пити':['пил,пило,пила,пили','пил,пило,пила,пили'],
+ 'хвалити':['хвалил,хвалило,хвалила,хвалили','хвалил,хвалило,хвалила,хвалили'],'быти':['был,было,была,были','бил,било,била,били'],
+ 'рещи':['рёк,рекло,рекла,рекли','рекъл,рекло,рекла,рекли']};
+const dvRU=(map,w,i)=>{const r=map[w];if(!r||(i>=3&&i<=5))return null;return r.split(',')[i<3?i:i-3];};
+const dvBG=(k,w,i)=>{const b=dvB(w);if(!b||!b[k]||(i>=3&&i<=5))return null;return b[k][i<3?i:i-3];};
+function dvCell(o,r,b){return `<td><b lang="cu">${esc(o==null?'—':o)}</b>${r!=null?`<span class="lr${r==='—'?' lx':''}" lang="ru">${esc(r)}</span>`:''}${b!=null?`<span class="lb${b==='—'?' lx':''}" lang="bg">${esc(b)}</span>`:''}</td>`;}
+function dvRowHead(i){const r=DV_ROWS[i];return `<th class="dt-rh ${r[1]}"><span class="kc ${r[1]}">${r[0]}</span><span class="dt-cn" lang="cu">${r[2]}</span></th>`;}
+function dvTense(k,ws,id,title,note){
+  const V=ws.map(dvV).filter(Boolean);
+  let h=`<h4 class="dt-h4" id="${id}">${title}</h4><div class="tbl-wrap"><table class="dt-t dv-t"><thead><tr><th class="dt-rh"></th>${V.map(v=>`<th class="dt-ch"><span lang="cu">${esc(v.w)}</span><small>${esc(v.tr)} · ${esc(VCLS[v.cls].split(' (')[0])}</small></th>`).join('')}</tr></thead><tbody>`;
+  DV_ROWS.forEach((r,i)=>{if(i===3)h+=`<tr class="dt-sep"><th colspan="${V.length+1}">Dual · lost in Russian and Bulgarian</th></tr>`;if(i===6)h+=`<tr class="dt-sep"><th colspan="${V.length+1}">Plural</th></tr>`;
+    h+=`<tr class="${r[1]}">${dvRowHead(i)}${V.map(v=>dvCell(v.f[k]?v.f[k][i]:null,dvRU(DV_RU[k],v.w,i),dvBG(k,v.w,i))).join('')}</tr>`;});
+  return h+`</tbody></table></div>${note?`<p class="dt-note">${note}</p>`:''}`;
+}
+function dvImv(){
+  const W=['бьрати','пити','хвалити','быти','дати'],V=W.map(dvV),P=[1,3,4,6,7];
+  let h=`<h4 class="dt-h4" id="dt-verb-imv">Imperative</h4><div class="tbl-wrap"><table class="dt-t dv-t"><thead><tr><th class="dt-rh"></th>${V.map(v=>`<th class="dt-ch"><span lang="cu">${esc(v.w)}</span><small>${esc(v.tr)}</small></th>`).join('')}</tr></thead><tbody>`;
+  P.forEach((pi,j)=>{h+=`<tr class="${DV_ROWS[pi][1]}">${dvRowHead(pi)}${V.map(v=>dvCell(v.f.imv?v.f.imv[j]:null,j===1||j===2?null:DV_IMV[v.w].ru[j],j===1||j===2?null:DV_IMV[v.w].bg[j])).join('')}</tr>`;});
+  return h+`</tbody></table></div><p class="dt-note">OCS: -и / -ѣте after thematic -е- verbs (<span lang="cu">бери, берѣте</span>), -и / -ите after -je- and -i- verbs (<span lang="cu">хвали, хвалите</span>); athematic verbs have -ждь (<span lang="cu">даждь, яждь, вѣждь</span>). Russian and Bulgarian keep -и / -й (<span lang="ru">бери, пей</span>; <span lang="bg">бери, пий</span>); Bulgarian 2 pl has -ете where Russian has -ите (<span lang="bg">берете, хвалете</span>). Neither has a 1st-person imperative: Russian uses <span lang="ru">давай(те)</span>, Bulgarian <span lang="bg">нека</span>.</p>`;
+}
+function dvLp(){
+  const W=['бьрати','пити','хвалити','быти','рещи'],V=W.map(dvV),G=['masc. sg','neut. sg','fem. sg','pl.'];
+  let h=`<h4 class="dt-h4" id="dt-verb-lp">l-participle → Russian past tense, Bulgarian past participle</h4><div class="tbl-wrap"><table class="dt-t dv-t"><thead><tr><th class="dt-rh"></th>${V.map(v=>`<th class="dt-ch"><span lang="cu">${esc(v.w)}</span><small>${esc(v.tr)}</small></th>`).join('')}</tr></thead><tbody>`;
+  G.forEach((g,i)=>{h+=`<tr class="p3"><th class="dt-rh p3"><span class="dt-cn">${g}</span></th>${V.map(v=>{const L=DV_LP[v.w];return dvCell(v.f.lp[i],L?L[0].split(',')[i]:null,L?L[1].split(',')[i]:null);}).join('')}</tr>`;});
+  return h+`</tbody></table></div><p class="dt-note">OCS -лъ, -ла, -ло, -ли is a participle that agrees in gender and number. Russian dropped the auxiliary <span lang="cu">есмь</span>, so the participle alone became the past tense — which is why the Russian past agrees in gender, not in person (<span lang="ru">я брал / я брала</span>). Masc. -лъ was lost after a consonant (<span lang="cu">неслъ, реклъ</span> → <span lang="ru">нёс, рёк</span>). Bulgarian keeps it with the auxiliary: <span lang="bg">брал съм</span>.</p>`;
+}
+function dvCompound(){
+  const C=[
+   ['Perfect','бьралъ есмь, бьралъ еси, бьралъ естъ','бьрала есвѣ, бьрала еста, бьрала есте','бьрали есмъ, бьрали есте, бьрали сѫтъ','брал(а), брал(а), брал(а, -о)','—','брали, брали, брали','брал съм, брал си, брал е','—','брали сме, брали сте, брали са','A past action with a present result. In Russian the auxiliary disappeared and the perfect became the ordinary past.'],
+   ['Pluperfect','бьралъ бѣахъ, бьралъ бѣаше, бьралъ бѣаше','бьрала бѣаховѣ, бьрала бѣашета, бьрала бѣашете','бьрали бѣахомъ, бьрали бѣашете, бьрали бѣахѫ','— (trace: брал было “was about to take, but didn’t”)','—','—','бях брал, беше брал, беше брал','—','бяхме брали, бяхте брали, бяха брали','Past before another past. The auxiliary is the imperfect (or aorist бѣхъ) of быти.'],
+   ['Conditional','бьралъ бимь, бьралъ би, бьралъ би','—','бьрали бимъ, бьрали бисте, бьрали бѫ','брал бы, брал бы, брал бы','—','брали бы, брали бы, брали бы','бих брал, би брал, би брал','—','бихме брали, бихте брали, биха брали','Auxiliary бимь (also the aorist forms быхъ, бы, бы … бышѧ). Russian froze the 3 sg бы as a particle; Bulgarian conjugates бих like an aorist.'],
+   ['Future','хощѫ / имамь / начьнѫ бьрати; perfective present: съберѫ','—','хощемъ / имамъ бьрати','буду брать, будешь брать, будет брать; соберу','—','будем брать, будете брать, будут брать','ще бера, ще береш, ще бере','—','ще берем, ще берете, ще берат','OCS had no single future: “want / have / begin” + infinitive, or a perfective present. Bulgarian ще is the old хощетъ “wants”; Russian took буду + infinitive.']];
+  let h=`<h4 class="dt-h4" id="dt-verb-comp">Compound tenses of <span lang="cu">бьрати</span></h4><div class="tbl-wrap"><table class="dt-t dv-t dt-wide"><thead><tr><th class="dt-rh"></th><th class="dt-ch">singular · 1 · 2 · 3</th><th class="dt-ch">dual</th><th class="dt-ch">plural · 1 · 2 · 3</th><th class="dt-ch">how it works</th></tr></thead><tbody>`;
+  C.forEach(r=>{h+=`<tr class="p3"><th class="dt-rh p3"><span class="dt-cn">${r[0]}</span></th>${[[1,4,7],[2,5,8],[3,6,9]].map(([o,ru,bg])=>`<td class="tw"><b lang="cu">${esc(r[o])}</b><span class="lr${r[ru]==='—'?' lx':''}" lang="ru">${esc(r[ru])}</span><span class="lb${r[bg]==='—'?' lx':''}" lang="bg">${esc(r[bg])}</span></td>`).join('')}<td class="tw">${esc(r[10])}</td></tr>`;});
+  return h+'</tbody></table></div>';
+}
+const DV_SYS=[ /* form | OCS | Russian | status | Bulgarian | status */
+ ['Infinitive','бьрати','брать','k','— (да бера)','l','Bulgarian lost the infinitive: да + present.'],
+ ['Supine','бьратъ (after verbs of motion: идѫ ловитъ)','—','l','—','l','Replaced by the infinitive.'],
+ ['Present','берѫ, береши','беру, берёшь','k','бера, береш','k','2 sg -ши → -шь / -ш; 3 sg -тъ → -т / lost in Bulgarian (бере).'],
+ ['Future','хощѫ бьрати · perfective present','буду брать · соберу','c','ще бера','c','Both grammaticalised one OCS option.'],
+ ['Imperfect','бьраахъ','—','l','берях','k','Russian uses the imperfective past (брал).'],
+ ['Aorist','бьрахъ','—','l','брах','k','Russian uses the perfective past (взял, собрал).'],
+ ['Perfect','бьралъ есмь','брал','c','брал съм','k','Russian lost the auxiliary.'],
+ ['Pluperfect','бьралъ бѣахъ','— (брал было)','l','бях брал','k',''],
+ ['Conditional','бьралъ бимь','брал бы','c','бих брал','k',''],
+ ['Imperative','бери, берѣте','бери, берите','k','бери, берете','k',''],
+ ['Participles','несы, несъ, несомъ, несенъ · declined','несущий, нёсший, несомый, несённый; gerunds неся, (при)неся','c','носещ (bookish), носил, носен; gerund носейки (from нося)','c','Russian took the -щий participles back from Church Slavonic; its gerunds are frozen short participles.'],
+ ['Dual','беревѣ, берета, берете','—','l','—','l','Lost in both.'],
+ ['Reported (renarrative) mood','—','—','l','брал, бил брал','n','A Bulgarian innovation: “they say he took”.']];
+const DV_ST={k:['kept','st-k'],c:['changed','st-c'],l:['lost','st-l'],n:['new','st-n']};
+function dvSys(){
+  return `<div class="tbl-wrap"><table class="dt-t dt-wide"><thead><tr><th class="dt-rh">form</th><th class="dt-ch">Old Church Slavonic</th><th class="dt-ch">Russian</th><th class="dt-ch">Bulgarian</th><th class="dt-ch">note</th></tr></thead><tbody>${
+    DV_SYS.map(r=>`<tr><th class="dt-rh"><span class="dt-cn">${esc(r[0])}</span></th><td class="tw"><b lang="cu">${esc(r[1])}</b></td><td class="tw ${DV_ST[r[3]][1]}"><span lang="ru">${esc(r[2])}</span> <i class="stc">${DV_ST[r[3]][0]}</i></td><td class="tw ${DV_ST[r[5]][1]}"><span lang="bg">${esc(r[4])}</span> <i class="stc">${DV_ST[r[5]][0]}</i></td><td class="tw">${esc(r[6])}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const DV_END=[ /* row: OCS e | je | i | athematic | RU I | RU II | BG I | BG II | BG III */
+ ['-ѫ','-ѭ','-ѭ / -ѫ','-мь','-у / -ю','-у / -ю','-а / -я','-я / -а','-м'],['-еши','-еши','-иши','-си','-ешь','-ишь','-еш','-иш','-ш'],['-етъ','-етъ','-итъ','-стъ','-ет','-ит','-е','-и','∅'],
+ ['-евѣ','-евѣ','-ивѣ','-вѣ','—','—','—','—','—'],['-ета','-ета','-ита','-ста','—','—','—','—','—'],['-ете','-ете','-ите','-сте','—','—','—','—','—'],
+ ['-емъ','-емъ','-имъ','-мъ','-ем','-им','-ем','-им','-ме'],['-ете','-ете','-ите','-сте','-ете','-ите','-ете','-ите','-те'],['-ѫтъ','-ѭтъ','-ѧтъ','-дѧтъ','-ут / -ют','-ат / -ят','-ат / -ят','-ят / -ат','-т']];
+const DV_PAST=[ /* OCS imperfect | BG imperfect | OCS aorist (vowel stems) | OCS aorist (-o-) | BG aorist */
+ ['-хъ','-х','-хъ','-охъ','-х'],['-ше','-ше','∅','-е','∅'],['-ше','-ше','∅ (-тъ)','-е','∅'],['-ховѣ','—','-ховѣ','-оховѣ','—'],['-шета','—','-ста','-оста','—'],['-шете','—','-сте','-осте','—'],
+ ['-хомъ','-хме','-хомъ','-охомъ','-хме'],['-шете','-хте','-сте','-осте','-хте'],['-хѫ','-ха','-шѧ','-ошѧ','-ха']];
+function dvEnds(){
+  const hd=(t,l)=>`<th class="dt-ch ${l}">${t}</th>`;
+  let h=`<h4 class="dt-h4" id="dt-verb-end">Endings at a glance</h4><div class="tbl-wrap"><table class="dt-t dv-t"><thead><tr><th class="dt-rh">present</th>${hd('OCS -е-','')}${hd('OCS -je-','')}${hd('OCS -i-','')}${hd('OCS athem.','')}${hd('RU I (-е-)','hr')}${hd('RU II (-и-)','hr')}${hd('BG I','hb')}${hd('BG II','hb')}${hd('BG III (-м)','hb')}</tr></thead><tbody>${
+    DV_END.map((r,i)=>`${i===3?'<tr class="dt-sep"><th colspan="10">Dual</th></tr>':i===6?'<tr class="dt-sep"><th colspan="10">Plural</th></tr>':''}<tr class="${DV_ROWS[i][1]}">${dvRowHead(i)}${r.map((e,j)=>`<td><b class="${j>=4&&j<6?'tr':j>=6?'tb':''}">${esc(e)}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  h+=`<div class="tbl-wrap"><table class="dt-t dv-t" style="margin-top:8px"><thead><tr><th class="dt-rh">past</th>${hd('OCS imperfect<small>after -ѣа- / -аа-</small>','')}${hd('BG imperfect<small>after -я- / -е- / -а-</small>','hb')}${hd('OCS aorist<small>vowel stems: бьра-хъ</small>','')}${hd('OCS aorist<small>consonant stems: нес-охъ</small>','')}${hd('BG aorist<small>бра-х, чет-ох</small>','hb')}</tr></thead><tbody>${
+    DV_PAST.map((r,i)=>`${i===3?'<tr class="dt-sep"><th colspan="6">Dual</th></tr>':i===6?'<tr class="dt-sep"><th colspan="6">Plural</th></tr>':''}<tr class="${DV_ROWS[i][1]}">${dvRowHead(i)}${r.map((e,j)=>`<td><b class="${j===1||j===4?'tb':''}">${esc(e)}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+   <p class="dt-note">Russian has neither tense: both became the past in -л. Bulgarian kept both, with endings close to OCS (<span lang="cu">-хъ, -хомъ</span> → <span lang="bg">-х, -хме</span>); <span lang="bg">-хте, -ха</span> spread by analogy in place of <span lang="cu">-сте, -шѧ</span>. 2/3 sg of the aorist has no ending (<span lang="cu">бьра, хвали</span>; Bulgarian <span lang="bg">бра, хвали</span>); some short roots add -тъ (<span lang="cu">битъ, питъ</span>).</p>`;
+  return h;
+}
+function dvThis(){
+  const it=cur&&cur.item;const v=S.mode==='verb'&&it&&it.src&&it.src.f?it.src:null;
+  if(!v)return '<p class="dt-note">Open these tables from a verb exercise to see that verb here, next to Bulgarian.</p>';
+  const b=dvB(v.w),f=v.f,K=[['pres','present'],['impf','imperfect'],['aor','aorist']];
+  let h=`<h4 class="dt-h4">This exercise: <span lang="cu">${esc(v.w)}</span> “${esc(v.tr)}” → Russian <span lang="ru">${esc(v.ru)}</span>${b?` · Bulgarian <span lang="bg">${esc(b.b)}</span>`:' · not in the Bulgarian list'}</h4><div class="tbl-wrap"><table class="dt-t dv-t"><thead><tr><th class="dt-rh"></th>${K.map(k=>`<th class="dt-ch">${k[1]}</th>`).join('')}</tr></thead><tbody>`;
+  DV_ROWS.forEach((r,i)=>{if(i===3)h+=`<tr class="dt-sep"><th colspan="4">Dual</th></tr>`;if(i===6)h+=`<tr class="dt-sep"><th colspan="4">Plural</th></tr>`;
+    h+=`<tr class="${r[1]}">${dvRowHead(i)}${K.map(([k])=>dvCell(f[k]?f[k][i]:null,null,b?(i>=3&&i<=5?null:dvBG(k,v.w,i)||(b[k]===null?'—':null)):null)).join('')}</tr>`;});
+  return h+`</tbody></table></div><p class="dt-note">l-participle: <b lang="cu">${esc(f.lp.join(', '))}</b>${f.imv?` · imperative: <b lang="cu">${esc(f.imv[0])}, ${esc(f.imv[4])}</b>`:''}.</p>`;
+}
+function dvHtml(){
+  return `<section class="dt-s" id="dt-verb"><h3>Verbs · conjugation with Russian and Bulgarian</h3>
+   <div class="dt-leg"><span><b>OCS</b></span><span class="lr">Russian</span><span class="lb">Bulgarian</span><span>${['1st','2nd','3rd'].map((p,i)=>`<span class="kc p${i+1}">${p}</span>`).join(' ')} person</span><span><i class="stc st-k">kept</i> <i class="stc st-c">changed</i> <i class="stc st-l">lost</i> <i class="stc st-n">new</i></span></div>
+   <div id="dt-verb-this">${dvThis()}</div>
+   <h4 class="dt-h4" id="dt-verb-sys">The verb system: what Russian and Bulgarian kept</h4>${dvSys()}
+   ${dvTense('pres',['бьрати','пити','хвалити','быти','дати'],'dt-verb-pres','Present (perfective verbs: future meaning)','<span lang="cu">быти</span>: Russian <span lang="ru">есмь, еси … суть</span> are archaic; today only <span lang="ru">есть</span> (or nothing). <span lang="cu">дати</span> is perfective, so its present is a future: Russian <span lang="ru">дам</span> “I will give”. The athematic 1 sg -мь survives as Bulgarian -м (<span lang="bg">дам, ям, имам</span>) and in Russian <span lang="ru">дам, ем</span>.')}
+   ${dvTense('impf',['бьрати','пити','хвалити','быти'],'dt-verb-impf','Imperfect (Russian: the imperfective past instead)','Background, repeated or ongoing past action. Bulgarian kept the tense (<span lang="bg">берях</span>); Russian replaced it with the past in -л of an imperfective verb (<span lang="ru">брал</span>).')}
+   ${dvTense('aor',['бьрати','рещи','хвалити','дати'],'dt-verb-aor','Aorist (Russian: the perfective past instead)','The narrative past. Bulgarian kept it (<span lang="bg">брах, рекох, хвалих, дадох</span>); Russian uses the past in -л, usually of a perfective verb (<span lang="ru">похвалил, дал</span>). <span lang="ru">рёк</span> is archaic for <span lang="ru">сказал</span>.')}
+   ${dvImv()}${dvLp()}${dvCompound()}${dvEnds()}</section>`;
+}
+
 /* ============ STATE ============ */
 const MODES=[['noun','Nouns','склонение'],['adj','Adjectives','краткая и полная форма'],['num','Numerals','числа'],['verb','Verbs','спряжение'],
- ['pron','Pronouns','местоимения'],['phr','Prep. + Adj. + Noun','предлог · прилагательное · имя'],['tbl','Tables','таблицы склонения'],['vocab','Word bank','300 слов'],
+ ['pron','Pronouns','местоимения'],['phr','Prep. + Adj. + Noun','предлог · прилагательное · имя'],['tbl','Tables','склонение и спряжение'],['vocab','Word bank','300 слов'],
  ['bulg','Bulgarian ↔ OCS','български'],['glag','Glagolitic','глаголица'],['miss','Review & mistakes','работа над ошибками'],['prog','Progress','прогресс']];
 const ALLC=[0,1,2,3,4,5,6];
 const XM=()=>S.mode==='miss'||S.mode==='prog'||S.mode==='tbl';
@@ -1942,7 +2069,7 @@ function renderSheet(){
     h+=`<div class="actions"><button class="btn" id="go">Check all</button><button class="btn ghost" id="skip">${it.isList?'New set':'New word'}</button></div><div class="fb" id="fb"></div>`;
   }
   h+=`<details class="ref" id="ref"><summary>${it.isList?'Answers':'Full paradigm'}</summary><div id="ref-body"></div></details>`;
-  h+=`<button type="button" class="dt-cue" data-dt="auto">📜 Declension tables · prepositions · Russian</button>`;
+  h+=`<button type="button" class="dt-cue" data-dt="auto">${S.mode==='verb'?'📜 Conjugation tables · Russian · Bulgarian':'📜 Declension tables · prepositions · Russian'}</button>`;
   if(S.mode==='glag')h+=glagChart();
   if(S.mode==='vocab')h+=bankHtml();
   if(S.mode==='bulg')h+=bgSummaryHtml();
