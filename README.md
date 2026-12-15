@@ -248,7 +248,7 @@ Russian, German and Chinese also have meaning-first modes (the Mode row is split
 
 Every drill has tags. They power the menu search, ⌘K search, Today → Focus and the Mistakes log.
 
-**Menu (December 2026, v3).** One switch at the top of the side menu (computer) and of the drill list (phone): **By language** (every language with the same four sections, *Grammar & usage · Words · Listening · Writing*; Беларуская, Словѣньскъ and Мосты as their own entries) or **By drill type** (Grammar · Prepositions & endings · Connectors · Words & phrases · Listening · Real speech · Writing & analysis · Cross-language, each drill with its flag). Each device remembers the choice. Both views show your pinned drills and the three you used last first, and one search field finds drills by name or `#tag` (Enter opens the first). The lists of drill types are `TYPES` in `shell/src/side.js`; a drill not listed there appears under *Other*.
+**Menu (December 2026, v3).** One switch at the top of the side menu (computer) and of the drill list (phone): **By language** (every language with the same four sections, *Grammar & usage · Words · Listening · Writing*; Беларуская and Словѣньскъ as their own entries; Мосты is not a language, so it appears only under *By drill type → Cross-language* and in search) or **By drill type** (Grammar · Prepositions & endings · Connectors · Words & phrases · Listening · Real speech · Writing & analysis · Cross-language, each drill with its flag). Each device remembers the choice. Both views show your pinned drills and the three you used last first, and one search field finds drills by name or `#tag` (Enter opens the first). The lists of drill types are `TYPES` in `shell/src/side.js`; a drill not listed there appears under *Other*.
 
 - **Skill:** Grammar · Usage (what people actually say: phrases, connectors, register) · Words · Listening · Pronunciation · Writing.
 - **Topic** (the same kind of drill in every language): Connectors · Prepositions · Endings & cases · Word order · Particles · Verbs · Phrases & chunks · Real speech · Academic & analysis. *Connectors* shows 关联词, Konnektoren, Связки, Connecteurs and Connectors together.
@@ -397,6 +397,20 @@ python3 tools/real/build_zh.py && python3 tools/real/build_de.py && python3 tool
 ```
 
 The analysis is automatic (jieba, spaCy, pymorphy3), then filtered by rules written for each drill (for example: no figurative идти for the one-way / round-trip drill, no 讨好 or 开会 among the complements, no state passive in the haben-or-sein drill). Hints can occasionally name the wrong case; the answer is always what is in the transcript.
+
+## Словѣньскъ · Old Church Slavonic: declension tables
+
+A **Tables · таблицы склонения** tab, also opened by the **📜 Declension tables** button under every exercise (it jumps to the part the exercise needs: the noun's stem class, the preposition's case, pronouns, adjectives, numerals or participles). One colour per case everywhere (N, G, D, A, I, L, V; Russian in grey):
+
+- **Cases:** what each case does in OCS and in Russian, with the Russian question words.
+- **Nouns:** all 13 declension types in two tables (o-, jo-, a-, ja-stems; i-, u-, n-, s-, nt-, r-, ū-stems), singular, dual and plural, the full form with its ending, and a "Russian today" row.
+- **Adjectives:** short and long forms, hard (добръ) and soft (синь), with the contracted long forms, and comparatives (новѣи, болии).
+- **Participles:** present and past active, present and past passive, the l-participle, the full declension of несы, and their Russian descendants (gerunds, -щий, -вший, -мый, -нный, the past tense).
+- **Pronouns:** personal, reflexive, interrogative, и/онъ, тъ, сь, possessives, with the Russian form under every OCS form.
+- **Numerals:** 1, 2, both, 3, 4, 5, 10, 100, 1000 with Russian, and how counting works in each language.
+- **Prepositions:** all 33 uses grouped by case, with the Russian preposition and case; ⚠ marks the four whose case changed (прѣмо, противѫ, прѣдъ + A, по + L).
+
+The forms come from the same engine as the drills (`nounForms`, `ADJS`, `PRONS`, `CARD`, `PREPS` in `apps/cu.html`); the long adjective forms, participles and the Russian lines are written out in `DT_*` next to `tablesHtml()`.
 
 ## Мосты · Bridges (EN · DE · RU · FR · 中文)
 

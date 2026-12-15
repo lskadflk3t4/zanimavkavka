@@ -172,6 +172,48 @@ th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;white-space:n
 th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 td.hl{background:var(--accent-soft);font-weight:700}
 td{font-family:var(--f-display)}
+/* declension tables (Dec 2026): one colour per case */
+:root{--kN:#4F5468;--kG:#8A5300;--kD:#2E6B3A;--kA:#1E4F8F;--kI:#6A3B9E;--kL:#0D6B6B;--kV:#A3254F;--kR:#6B5254}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kN:#B6BBD0;--kG:#E8B25C;--kD:#8FD09A;--kA:#8DB6F2;--kI:#C6A6F0;--kL:#6FD3CE;--kV:#F28FB2;--kR:#B9A6A6}}
+:root[data-theme="dark"]{--kN:#B6BBD0;--kG:#E8B25C;--kD:#8FD09A;--kA:#8DB6F2;--kI:#C6A6F0;--kL:#6FD3CE;--kV:#F28FB2;--kR:#B9A6A6}
+.k-N{--k:var(--kN)}.k-G{--k:var(--kG)}.k-D{--k:var(--kD)}.k-A{--k:var(--kA)}.k-I{--k:var(--kI)}.k-L{--k:var(--kL)}.k-V{--k:var(--kV)}.k-R{--k:var(--kR)}
+.kc{display:inline-block;min-width:1.7em;text-align:center;padding:1px 5px;border-radius:4px;background:var(--k);color:var(--sheet);font:700 .68rem/1.4 var(--f-body);letter-spacing:.04em;vertical-align:middle}
+.dt .lead{margin-top:0}
+.dt-nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.dt-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin-bottom:6px;align-items:center}
+.dt-s{margin-top:22px;scroll-margin-top:12px}
+.dt-s h3{font-size:1.05rem;margin:0 0 6px;color:var(--rubric)}
+.dt-h4{font-size:.88rem;margin:14px 0 4px;font-weight:700;scroll-margin-top:12px}
+.dt-h4 small{font-weight:400;color:var(--muted)}
+.dt-note{font-size:.8rem;color:var(--muted);margin:8px 0 0;line-height:1.45}
+table.dt-t{font-size:.86rem;min-width:0}
+table.dt-t th,table.dt-t td{padding:3px 7px;vertical-align:top}
+table.dt-t td{background:color-mix(in srgb,var(--k,transparent) 9%,var(--sheet))}
+table.dt-t td b{font-weight:600;color:var(--ink)}
+table.dt-t td small.dte{display:block;font:700 .72rem/1.2 var(--f-body);color:var(--k)}
+table.dt-t td small.dtr,table.dt-t th small.dtr{display:block;font:400 .74rem/1.2 var(--f-body);color:var(--muted);font-style:italic}
+table.dt-t .dt-rh{text-transform:none;letter-spacing:0;font-size:.78rem;color:var(--ink);background:color-mix(in srgb,var(--k,transparent) 16%,var(--sheet));border-left:4px solid var(--k,var(--line));white-space:nowrap}
+table.dt-t .dt-rh .dt-cn{margin-left:5px;font-weight:600}
+table.dt-t thead .dt-rh{border-left-color:var(--line);background:var(--sheet)}
+table.dt-t .dt-ch{text-transform:none;letter-spacing:0;font-size:.82rem;color:var(--ink);font-family:var(--f-display);white-space:nowrap}
+table.dt-t .dt-ch small{display:block;font:400 .68rem/1.2 var(--f-body);color:var(--muted)}
+table.dt-t tr.dt-sep th{background:var(--sheet-2);color:var(--muted);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px}
+table.dt-t tr.dt-ru td{font:400 .74rem/1.35 var(--f-body);color:var(--muted);white-space:normal;min-width:150px;background:var(--sheet)}
+table.dt-t td.tw{white-space:normal;font-family:var(--f-body);font-size:.8rem;min-width:140px}
+table.dt-t .dt-long{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--rubric) 45%,transparent)}
+.dt-sw{display:inline-block;width:14px;height:12px;vertical-align:middle;background:var(--sheet)}
+.dt-chg{font:700 .7rem var(--f-body);color:var(--red)}.dt-same{font:400 .7rem var(--f-body);color:var(--muted)}
+.dt-pg{margin-top:4px}
+.dt-flash{animation:dtf 1.4s ease-out}@keyframes dtf{0%{outline:3px solid var(--accent)}100%{outline:3px solid transparent}}
+.dt-cue{margin-top:10px;appearance:none;border:1px dashed var(--accent);background:transparent;color:var(--accent);font:600 .84rem var(--f-body);padding:6px 12px;border-radius:8px;cursor:pointer}
+.dt-cue:hover{background:var(--accent-soft)}
+.dtov{position:fixed;inset:0;z-index:60;background:rgba(10,4,6,.62);display:flex;align-items:stretch;justify-content:center;padding:18px}
+.dtov[hidden]{display:none}
+.dtov-box{background:var(--sheet);color:var(--ink);width:min(1100px,100%);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}
+.dtov-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dtov-body{overflow:auto;padding:4px 14px 20px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.dt-lock{overflow:hidden}
+@media (max-width:620px){.dtov{padding:0}.dtov-box{border-radius:0}table.dt-t .dt-rh .dt-cn{display:none}table.dt-t{font-size:.82rem}table.dt-t td.tw{min-width:120px}}
 /* keyboard */
 .kb{margin-top:16px;display:flex;flex-direction:column;gap:5px;align-items:center}
 .kb .kr{display:flex;gap:4px;flex-wrap:nowrap;justify-content:center;width:100%}
@@ -1352,11 +1394,222 @@ const CASE_USE=[
  ['Dual','Three dual forms for any pair: рѫцѣ "two hands", дъва раба "two slaves", очима "with both eyes".','Lost. Traces: два стола (the old dual -а, reread as a genitive singular), plurals in -а (глаза, рога, берега) and очи, уши, плечи, колени.']];
 
 
+/* ============ DECLENSION TABLES (Dec 2026): every word class that declines, colour-coded by case, with Russian ============ */
+/* Opened from the «Tables» tab and from the 📜 button under every exercise. Forms come from the same engine the drills use. */
+const DT_K=['N','G','D','A','I','L','V'];
+const DT_CASE=[
+ ['N','Nominative','кто? что?','Именительный · кто? что?'],['G','Genitive','кого? чего?','Родительный · кого? чего?'],
+ ['D','Dative','кому? чему?','Дательный · кому? чему?'],['A','Accusative','кого? что?','Винительный · кого? что?'],
+ ['I','Instrumental','кем? чем?','Творительный · кем? чем?'],['L','Locative','о ком? о чём?','Предложный · о ком? о чём?'],
+ ['V','Vocative','—','lost (Боже, Господи, отче; spoken мам, Тань)']];
+const DT_DUK=[['NAV','N','N · A · V'],['GL','G','G · L'],['DI','D','D · I']];
+const dtChip=(k,lab)=>`<span class="kc k-${k}">${esc(lab||k)}</span>`;
+const dtE=(e)=>e&&e.length<20&&!/nom/.test(e)?`<small class="dte">${esc(e)}</small>`:'';
+const dtFind=w=>NOUNS.find(n=>n.w===w&&n.f);
+/* noun columns: [example, END key, Russian today] */
+const DT_NA=[
+ ['рабъ','o-m','II decl. раб: раба, рабу, рабом, о рабе; pl. рабы, рабов, рабам'],
+ ['село','o-n','II decl. село: села, селу, селом, о селе; pl. сёла, сёл'],
+ ['конь','jo-m','II decl. (soft) конь: коня, коню, конём, о коне; pl. кони, коней'],
+ ['поле','jo-n','II decl. (soft) поле: поля, полю, полем; pl. поля, полей'],
+ ['жена','a','I decl. жена: жены, жене, жену, женой (-ою), о жене; pl. жёны, жён'],
+ ['душа','ja','I decl. (soft) душа, земля: души, душе, душу, душой (-ою)']];
+const DT_NB=[
+ ['пѫть','i-m','путь keeps the i-endings (пути, пути, путём); other masculine i-stems (гость, зверь) joined the II decl.'],
+ ['кость','i-f','III decl. кость: кости, кости, кость, костью, о кости; pl. кости, костей'],
+ ['сынъ','u','Joined the II decl. Traces: сыновья, -ов in the gen. pl. (домов), в саду / в лесу (2nd locative), чаю (2nd genitive)'],
+ ['камы','n-m','камень, ремень: the nominative was rebuilt from the accusative камень; II decl. (камня)'],
+ ['имѧ','c-n','имя, время, знамя: имени, именем; pl. имена — the -ен- stem survives'],
+ ['слово','c-n','слово joined the II decl. (слова); -ес- survives in небеса, чудеса, словеса'],
+ ['отроча','c-n','-ёнок / -ята nouns (телёнок – телята, котёнок – котята) continue the -ѧт- plural'],
+ ['мати','r','мать, дочь: матери, матерью; pl. матери, матерей — the -ер- stem survives'],
+ ['цьркы','v','церковь, свекровь, любовь: III decl. (церкви, церковью); the nominative is the old accusative цьркъвь']];
+function dtNounTable(cols,id,cap){
+  const ns=cols.map(c=>dtFind(c[0])).filter(Boolean);
+  const head=`<tr><th class="dt-rh"></th>${cols.map((c,i)=>{const n=ns[i];return `<th class="dt-ch"><span lang="cu">${esc(c[0])}</span><small>${esc(CLS_LABEL[n.cls])} · ${esc(GN[n.g])}</small></th>`;}).join('')}</tr>`;
+  const sec=(t,n)=>`<tr class="dt-sep"><th colspan="${n+1}">${t}</th></tr>`;
+  let b=sec('Singular · единственное число',cols.length);
+  DT_K.forEach((k,ci)=>{b+=`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${ns.map((n,i)=>`<td><b lang="cu">${esc(n.f.sg[ci])}</b>${dtE(END[cols[i][1]][1][ci])}</td>`).join('')}</tr>`;});
+  b+=sec('Dual · двойственное число',cols.length);
+  DT_DUK.forEach(([dk,k,lab],di)=>{b+=`<tr class="k-${k}"><th class="dt-rh">${dtChip(k,dk)}<span class="dt-cn">${esc(lab)}</span></th>${ns.map((n,i)=>`<td><b lang="cu">${esc(n.f.du[di])}</b>${dtE(END[cols[i][1]][2][di])}</td>`).join('')}</tr>`;});
+  b+=sec('Plural · множественное число',cols.length);
+  DT_K.forEach((k,ci)=>{b+=`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${ns.map((n,i)=>`<td><b lang="cu">${esc(n.f.pl[ci])}</b>${dtE(END[cols[i][1]][3][ci])}</td>`).join('')}</tr>`;});
+  b+=`<tr class="dt-ru"><th class="dt-rh"><span class="kc k-R">RU</span><span class="dt-cn">Russian today</span></th>${cols.map(c=>`<td lang="ru">${esc(c[2])}</td>`).join('')}</tr>`;
+  return `<h4 class="dt-h4" id="${id}">${cap}</h4><div class="tbl-wrap"><table class="dt-t"><thead>${head}</thead><tbody>${b}</tbody></table></div>`;
+}
+/* adjectives: short forms from the engine; long (compound) forms written out */
+const DT_LONG={
+ h:{w:'добръ',m:['добрыи','добраего / добраго','добруему / добруму','добрыи (persons: добраего)','добрыимь','добрѣемь / добрѣмь','добрыи'],
+    n:['доброе','добраего / добраго','добруему / добруму','доброе','добрыимь','добрѣемь / добрѣмь','доброе'],
+    f:['добрая','добрыѩ','добрѣи','добрѫѭ','доброѭ','добрѣи','добрая'],
+    du:{m:['добрая','добрую','добрыима'],f:['добрѣи','добрую','добрыима'],n:['добрѣи','добрую','добрыима']},
+    pm:['добрии','добрыихъ','добрыимъ','добрыѩ','добрыими','добрыихъ','добрии'],pn:['добрая','добрыихъ','добрыимъ','добрая','добрыими','добрыихъ','добрая'],
+    pf:['добрыѩ','добрыихъ','добрыимъ','добрыѩ','добрыими','добрыихъ','добрыѩ']},
+ s:{w:'синь',m:['синии','синяего / синяго','синюему / синюму','синии','синиимь','синиемь / синимь','синии'],
+    n:['синее','синяего / синяго','синюему / синюму','синее','синиимь','синиемь / синимь','синее'],
+    f:['синяя','синѩѩ','синии','синѭѭ','синеѭ','синии','синяя'],
+    du:{m:['синяя','синюю','синиима'],f:['синии','синюю','синиима'],n:['синии','синюю','синиима']},
+    pm:['синии','синиихъ','синиимъ','синѩѩ','синиими','синиихъ','синии'],pn:['синяя','синиихъ','синиимъ','синяя','синиими','синиихъ','синяя'],
+    pf:['синѩѩ','синиихъ','синиимъ','синѩѩ','синиими','синиихъ','синѩѩ']}};
+function dtAdjTable(t){
+  const L=DT_LONG[t],a=ADJS.find(x=>x.w===L.w);if(!a)return '';
+  const F=a.forms,G3=['m','n','f'];
+  const head=`<tr><th class="dt-rh"></th>${G3.map(g=>`<th class="dt-ch">short · ${({m:'masc.',n:'neut.',f:'fem.'})[g]}<small>nominal, like ${g==='f'?(t==='s'?'душа':'жена'):(t==='s'?(g==='m'?'конь':'поле'):(g==='m'?'рабъ':'село'))}</small></th>`).join('')}${G3.map(g=>`<th class="dt-ch dt-long">long · ${({m:'masc.',n:'neut.',f:'fem.'})[g]}<small>compound: short form + и, я, е</small></th>`).join('')}</tr>`;
+  const sec=t=>`<tr class="dt-sep"><th colspan="7">${t}</th></tr>`;
+  let b=sec('Singular');
+  DT_K.forEach((k,ci)=>{b+=`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${G3.map(g=>`<td><b lang="cu">${esc(F[g].sg[ci])}</b></td>`).join('')}${G3.map(g=>`<td class="dt-long"><b lang="cu">${esc(L[g][ci])}</b></td>`).join('')}</tr>`;});
+  b+=sec('Dual');
+  DT_DUK.forEach(([dk,k,lab],di)=>{b+=`<tr class="k-${k}"><th class="dt-rh">${dtChip(k,dk)}<span class="dt-cn">${esc(lab)}</span></th>${G3.map(g=>`<td><b lang="cu">${esc(F[g].du[di])}</b></td>`).join('')}${G3.map(g=>`<td class="dt-long"><b lang="cu">${esc(L.du[g][di])}</b></td>`).join('')}</tr>`;});
+  b+=sec('Plural');
+  const PL={m:'pm',n:'pn',f:'pf'};
+  DT_K.forEach((k,ci)=>{b+=`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${G3.map(g=>`<td><b lang="cu">${esc(F[g].pl[ci])}</b></td>`).join('')}${G3.map(g=>`<td class="dt-long"><b lang="cu">${esc(L[PL[g]][ci])}</b></td>`).join('')}</tr>`;});
+  return `<h4 class="dt-h4">${t==='h'?'Hard stem':'Soft stem'}: <span lang="cu">${esc(a.w)}</span> “${esc(a.tr)}” → Russian <span lang="ru">${esc(a.ru)}</span></h4><div class="tbl-wrap"><table class="dt-t"><thead>${head}</thead><tbody>${b}</tbody></table></div>`;
+}
+/* participles: the active ones decline as jo/ja stems, the passive ones as hard adjectives */
+function dtPartRows(){
+  const m=nounForms({w:'несѫщь',g:'m',cls:'jo'}),n=nounForms({w:'несѫще',g:'n',cls:'jo'}),f=nounForms({w:'несѫщи',g:'f',cls:'ja'});
+  m.sg[0]=m.sg[6]='несы';n.sg[0]=n.sg[3]=n.sg[6]='несы';m.pl[0]=m.pl[6]='несѫще';
+  return {m,n,f};
+}
+const DT_PART=[
+ ['Present active','несы','несы','несѫщи','несѫщ- · like конь / душа','несѫщии','несущий (a Church Slavonic loan: -щ-); the short form gave the gerund неся','хвалѧ, хвалѧщи (-i- verbs) · знаѩ, знаѭщи (-je- verbs)'],
+ ['Past active I','несъ','несъ','несъши','несъш- · like конь / душа','несъшии','нёсший; the short form gave the gerund (при)неся / несши','vowel stems: знавъ, знавъши · хваливъ, хваливъши'],
+ ['Present passive','несомъ','несомо','несома','like добръ (рабъ / жена)','несомыи','несомый (bookish)','знаемъ · хвалимъ, видимъ'],
+ ['Past passive','несенъ','несено','несена','like добръ (рабъ / жена)','несеныи','несённый; short forms as predicates: несён, несена','знанъ · хваленъ, видѣнъ · битъ (-т- after some roots)'],
+ ['l-participle','неслъ','несло','несла','nominative only (sg. · du. · pl.): неслъ, несла, несли','—','the Russian past tense: нёс, несла, несло, несли','used with есмь (perfect) and бимь (conditional)']];
+function dtPartHtml(){
+  const P=dtPartRows();
+  let h=`<div class="tbl-wrap"><table class="dt-t dt-wide"><thead><tr><th class="dt-rh">participle</th><th class="dt-ch">masc. N sg</th><th class="dt-ch">neut. N sg</th><th class="dt-ch">fem. N sg</th><th class="dt-ch">other cases</th><th class="dt-ch dt-long">long form</th><th class="dt-ch">Russian</th><th class="dt-ch">other verb types</th></tr></thead><tbody>${
+    DT_PART.map(r=>`<tr class="k-N"><th class="dt-rh"><span class="dt-cn">${esc(r[0])}</span></th><td><b lang="cu">${esc(r[1])}</b></td><td><b lang="cu">${esc(r[2])}</b></td><td><b lang="cu">${esc(r[3])}</b></td><td class="tw" lang="cu">${esc(r[4])}</td><td class="dt-long"><b lang="cu">${esc(r[5])}</b></td><td class="tw" lang="ru">${esc(r[6])}</td><td class="tw" lang="cu">${esc(r[7])}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<h4 class="dt-h4">Full declension of the present active participle <span lang="cu">несы</span> “carrying”</h4><div class="tbl-wrap"><table class="dt-t"><thead><tr><th class="dt-rh"></th><th class="dt-ch">masc.</th><th class="dt-ch">neut.</th><th class="dt-ch">fem.</th></tr></thead><tbody>`;
+  h+=`<tr class="dt-sep"><th colspan="4">Singular</th></tr>`+DT_K.map((k,ci)=>`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${['m','n','f'].map(g=>`<td><b lang="cu">${esc(P[g].sg[ci])}</b></td>`).join('')}</tr>`).join('');
+  h+=`<tr class="dt-sep"><th colspan="4">Dual</th></tr>`+DT_DUK.map(([dk,k,lab],di)=>`<tr class="k-${k}"><th class="dt-rh">${dtChip(k,dk)}<span class="dt-cn">${esc(lab)}</span></th>${['m','n','f'].map(g=>`<td><b lang="cu">${esc(P[g].du[di])}</b></td>`).join('')}</tr>`).join('');
+  h+=`<tr class="dt-sep"><th colspan="4">Plural</th></tr>`+DT_K.map((k,ci)=>`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${['m','n','f'].map(g=>`<td><b lang="cu">${esc(P[g].pl[ci])}</b></td>`).join('')}</tr>`).join('');
+  return h+`</tbody></table></div><p class="dt-note">Only three forms stand outside the soft pattern: masc. and neut. nominative singular <span lang="cu">несы</span> and masc. nominative plural <span lang="cu">несѫще</span>. Russian gerunds are these frozen short nominatives: <span lang="ru">неся</span> (from <span lang="cu">несѧ</span>, the -i-/-je- type), <span lang="ru">знав</span> (from <span lang="cu">знавъ</span>).</p>`;
+}
+/* pronouns with Russian under every form (6 cases: pronouns have no vocative) */
+const DT_RU_PRON={
+ 'азъ':'я,меня,мне,меня,мной (мною),(обо) мне','ты':'ты,тебя,тебе,тебя,тобой (тобою),(о) тебе','себе':'—,себя,себе,себя,собой (собою),(о) себе',
+ 'мы':'мы,нас,нам,нас,нами,(о) нас','вы':'вы,вас,вам,вас,вами,(о) вас','вѣ':'—,—,—,—,—,—','ва':'—,—,—,—,—,—',
+ 'къто':'кто,кого,кому,кого,кем,(о) ком','чьто':'что,чего,чему,что,чем,(о) чём'};
+const DT_RU_G={
+ 'и (онъ)':{m:'он,его,ему,его,им,(о) нём',n:'оно,его,ему,его (оно),им,(о) нём',f:'она,её,ей,её,ей (ею),(о) ней',p:'они,их,им,их,ими,(о) них'},
+ 'тъ':{m:'тот,того,тому,тот / того,тем,(о) том',n:'то,того,тому,то,тем,(о) том',f:'та,той,той,ту,той (тою),(о) той',p:'те,тех,тем,те / тех,теми,(о) тех'},
+ 'сь':{m:'сей,сего,сему,сей,сим,(о) сём',n:'сие,сего,сему,сие,сим,(о) сём',f:'сия,сей,сей,сию,сей (сею),(о) сей',p:'сии,сих,сим,сии,сими,(о) сих'},
+ 'мои':{m:'мой,моего,моему,мой / моего,моим,(о) моём',n:'моё,моего,моему,моё,моим,(о) моём',f:'моя,моей,моей,мою,моей (моею),(о) моей',p:'мои,моих,моим,мои / моих,моими,(о) моих'},
+ 'нашь':{m:'наш,нашего,нашему,наш / нашего,нашим,(о) нашем',n:'наше,нашего,нашему,наше,нашим,(о) нашем',f:'наша,нашей,нашей,нашу,нашей (нашею),(о) нашей',p:'наши,наших,нашим,наши / наших,нашими,(о) наших'}};
+const dtCell=(o,r)=>`<td><b lang="cu">${esc(o)}</b>${r!=null?`<small class="dtr" lang="ru">${esc(r)}</small>`:''}</td>`;
+function dtPronHtml(){
+  const P=PRONS.filter(p=>p.one);
+  let h=`<h4 class="dt-h4" id="dt-pron-pers">Personal, reflexive and interrogative</h4><div class="tbl-wrap"><table class="dt-t"><thead><tr><th class="dt-rh"></th>${P.map(p=>`<th class="dt-ch"><span lang="cu">${esc(p.w)}</span><small>${esc(p.tr)}</small></th>`).join('')}</tr></thead><tbody>${
+    DT_K.slice(0,6).map((k,ci)=>`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${P.map(p=>dtCell(p.one[ci],(DT_RU_PRON[p.w]||'').split(',')[ci])).join('')}</tr>`).join('')}</tbody></table></div>
+   <p class="dt-note">Grey line = Russian. Short forms (<span lang="cu">ми, ти, си, мѧ, тѧ, сѧ, ны, вы</span>) are unstressed: Russian kept <span lang="ru">-ся</span> (from <span lang="cu">сѧ</span>) as a verb ending. The dual (<span lang="cu">вѣ, ва</span>) was lost; Russian says <span lang="ru">мы оба, мы с тобой</span>.</p>`;
+  PRONS.filter(p=>p.g).forEach((p,pi)=>{
+    const R=DT_RU_G[p.w]||null,cols=[['m','masc.'],['n','neut.'],['f','fem.'],['pm','pl. masc.'],['pn','pl. neut.'],['pf','pl. fem.']];
+    const ru=(g,ci)=>{if(!R||g==='pn'||g==='pf')return null;return (R[g==='pm'?'p':g]||'').split(',')[ci];};
+    h+=`<h4 class="dt-h4" id="dt-pron-g${pi}"><span lang="cu">${esc(p.w)}</span> “${esc(p.tr)}”${R?` → Russian <span lang="ru">${esc(R.m.split(',')[0])}</span>`:''}</h4><div class="tbl-wrap"><table class="dt-t"><thead><tr><th class="dt-rh"></th>${cols.map(c=>`<th class="dt-ch">${c[1]}</th>`).join('')}</tr></thead><tbody>${
+      DT_K.slice(0,6).map((k,ci)=>`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${cols.map(c=>dtCell(p.g[c[0]][ci],ru(c[0],ci))).join('')}</tr>`).join('')}</tbody></table></div>${p.note?`<p class="dt-note">${esc(p.note)}</p>`:''}`;
+  });
+  h+=`<p class="dt-note">Russian has one plural for all genders (shown under pl. masc.). Like <span lang="cu">тъ</span>: <span lang="cu">онъ, овъ, самъ, инъ, единъ</span>. Like <span lang="cu">мои</span>: <span lang="cu">твои, свои</span>; like <span lang="cu">нашь</span>: <span lang="cu">вашь</span>. <span lang="cu">вьсь</span> “all” (<span lang="ru">весь</span>) is soft but has ѣ in <span lang="cu">вьсѣмь, вьсѣхъ, вьсѣмъ, вьсѣми</span> — exactly where Russian has <span lang="ru">всем, всех, всеми</span>. After a preposition the 3rd-person pronoun takes н-: <span lang="cu">отъ него, къ нему</span>, as in Russian <span lang="ru">от него, к нему</span>. <span lang="cu">сь</span> survives in <span lang="ru">сегодня, сейчас, до сих пор, сию минуту</span>.</p>`;
+  return h;
+}
+/* numerals */
+const DT_RU_NUM={1:'один,одного,одному,один / одного,одним,(об) одном',2:'два,двух,двум,два / двух,двумя,(о) двух','both':'оба,обоих,обоим,оба / обоих,обоими,(об) обоих',
+ 3:'три,трёх,трём,три / трёх,тремя,(о) трёх',4:'четыре,четырёх,четырём,четыре / четырёх,четырьмя,(о) четырёх',5:'пять,пяти,пяти,пять,пятью,(о) пяти',
+ 10:'десять,десяти,десяти,десять,десятью,(о) десяти',100:'сто,ста,ста,сто,ста,(о) ста',1000:'тысяча,тысячи,тысяче,тысячу,тысячей (тысячью),(о) тысяче'};
+function dtNumHtml(){
+  const C=CARD.filter(c=>[1,2,'both',3,4,5,10,100,1000].includes(c.v));
+  const fm=(c,ci)=>c.f?c.f[ci]:c.g.m[ci];
+  let h=`<div class="tbl-wrap"><table class="dt-t"><thead><tr><th class="dt-rh"></th>${C.map(c=>`<th class="dt-ch"><span lang="cu">${esc(c.w)}</span><small>${c.v==='both'?'both':c.v}${c.g?' · masc.':''}</small></th>`).join('')}</tr></thead><tbody>${
+    DT_K.slice(0,6).map((k,ci)=>`<tr class="k-${k}"><th class="dt-rh">${dtChip(k)}<span class="dt-cn">${esc(DT_CASE[ci][1])}</span></th>${C.map(c=>dtCell(fm(c,ci),(DT_RU_NUM[c.v]||'').split(',')[ci])).join('')}</tr>`).join('')}
+    <tr class="dt-ru"><th class="dt-rh"><span class="kc k-R">≈</span><span class="dt-cn">rule</span></th>${C.map(c=>`<td class="tw">${esc(c.rule.split(':')[0].replace(/^\S+ (declines|is|takes)/,'$1'))}</td>`).join('')}</tr></tbody></table></div>`;
+  h+=`<div class="tbl-wrap"><table class="dt-t dt-wide"><thead><tr><th class="dt-rh">number</th><th class="dt-ch">Old Church Slavonic</th><th class="dt-ch">Russian</th></tr></thead><tbody>
+   <tr class="k-N"><th class="dt-rh">1</th><td class="tw">agrees with the noun: <span lang="cu">единъ рабъ, една жена, едино село</span></td><td class="tw" lang="ru">один раб, одна жена, одно село</td></tr>
+   <tr class="k-D"><th class="dt-rh">2</th><td class="tw">noun in the dual: <span lang="cu">дъва раба, дъвѣ женѣ, дъвѣ селѣ</span></td><td class="tw"><span lang="ru">два раба, две жены</span>: the old dual -а was reread as a genitive singular, and the genitive singular spread to the feminines</td></tr>
+   <tr class="k-A"><th class="dt-rh">3–4</th><td class="tw">noun in the nominative plural: <span lang="cu">трие раби, четыре раби</span></td><td class="tw"><span lang="ru">три раба, четыре стола</span>: genitive singular by analogy with 2</td></tr>
+   <tr class="k-G"><th class="dt-rh">5 +</th><td class="tw">numeral is a noun + genitive plural: <span lang="cu">пѧть хлѣбъ</span></td><td class="tw" lang="ru">пять хлебов — unchanged</td></tr>
+   <tr class="k-I"><th class="dt-rh">ordinals</th><td class="tw">long adjectives: <span lang="cu">прьвыи, въторыи, третии (soft), четврьтыи, пѧтыи</span></td><td class="tw" lang="ru">первый, второй, третий, четвёртый, пятый</td></tr></tbody></table></div>`;
+  return h;
+}
+/* prepositions: OCS case → Russian counterpart and case; ⚠ where the case changed */
+const DT_RU_PREP={
+ 'безъ|1':['без','G'],'до|1':['до','G'],'изъ|1':['из','G'],'отъ|1':['от','G'],'у|1':['у','G'],'близъ|1':['близ (bookish), около, возле','G'],
+ 'вънѣ|1':['вне','G'],'посрѣдѣ|1':['посреди, среди','G'],'ради|1':['ради','G'],'съ|1':['с (с горы)','G'],
+ 'къ|2':['к','D'],'по|2':['по','D'],'прѣмо|2':['напротив','G'],'противѫ|2':['против (навстречу + D)','G'],
+ 'въ|3':['в','A'],'на|3':['на','A'],'за|3':['за','A'],'подъ|3':['под','A'],'прѣдъ|3':['перед — no motion form left','I'],'о|3':['о (удариться о стену)','A'],
+ 'чрѣсъ|3':['через (чрез)','A'],'сквозѣ|3':['сквозь','A'],
+ 'съ|4':['с','I'],'за|4':['за','I'],'подъ|4':['под','I'],'надъ|4':['над','I'],'прѣдъ|4':['перед (пред)','I'],'междю|4':['между','I'],
+ 'въ|5':['в','L'],'на|5':['на','L'],'о|5':['о, об, обо','L'],'при|5':['при','L'],'по|5':['после (по + P only in по приезде, по окончании)','G']};
+const DT_PCASE=['','G','D','A','I','L'];
+function dtPrepHtml(){
+  let h='';
+  [1,2,3,4,5].forEach(c=>{const k=DT_PCASE[c],rows=PREPS.filter(p=>p.c===c);
+    h+=`<div class="dt-pg k-${k}"><h4 class="dt-h4" id="dt-prep-${k}">${dtChip(k)} + ${esc(CASES[c].en)} <small>${rows.length} prepositions</small></h4><div class="tbl-wrap"><table class="dt-t dt-wide"><thead><tr><th class="dt-rh">OCS</th><th class="dt-ch">meaning</th><th class="dt-ch">Russian</th><th class="dt-ch">Russian case</th></tr></thead><tbody>${
+      rows.map(p=>{const r=DT_RU_PREP[p.w+'|'+p.c]||['—',k];const ch=r[1]!==k;
+        return `<tr class="k-${k}"><th class="dt-rh"><b lang="cu">${esc(p.w)}</b></th><td class="tw">${esc(p.m)}</td><td class="tw" lang="ru">${esc(r[0])}</td><td>${dtChip(r[1],r[1]==='L'?'P':r[1])} ${ch?'<span class="dt-chg" title="The case changed">⚠ changed</span>':'<span class="dt-same">same</span>'}</td></tr>`;}).join('')}</tbody></table></div></div>`;});
+  return h+`<p class="dt-note">Russian calls the locative the <i>prepositional</i> (P). The same preposition can take two or three cases: <span lang="cu">въ, на</span> + A = motion, + L = place; <span lang="cu">за, подъ, прѣдъ</span> + A = motion, + I = place; <span lang="cu">съ</span> + G = down from, + I = with; <span lang="cu">по</span> + D = along, + L = after. Russian keeps all of these except <span lang="cu">прѣдъ</span> + A and <span lang="cu">по</span> + L.</p>`;
+}
+function dtCasesHtml(){
+  const ru=DT_CASE.map(c=>c[3]);
+  return `<div class="tbl-wrap"><table class="dt-t dt-wide"><thead><tr><th class="dt-rh">case</th><th class="dt-ch">Old Church Slavonic</th><th class="dt-ch">Russian</th></tr></thead><tbody>${
+    CASE_USE.map((r,i)=>{const k=i<7?DT_K[i]:'R';return `<tr class="k-${k}"><th class="dt-rh">${dtChip(k,i<7?k:'du')}<span class="dt-cn">${esc(r[0])}</span>${i<7?`<small class="dtr" lang="ru">${esc(ru[i])}</small>`:''}</th><td class="tw">${esc(r[1])}</td><td class="tw">${esc(r[2])}</td></tr>`;}).join('')}</tbody></table></div>`;
+}
+function dtComparHtml(){
+  return `<div class="tbl-wrap"><table class="dt-t dt-wide"><thead><tr><th class="dt-rh"></th><th class="dt-ch">masc. N sg</th><th class="dt-ch">neut. N sg</th><th class="dt-ch">fem. N sg</th><th class="dt-ch">other cases</th><th class="dt-ch">Russian</th></tr></thead><tbody>
+   <tr class="k-N"><th class="dt-rh"><span class="dt-cn">-ѣи type</span></th><td><b lang="cu">новѣи</b></td><td><b lang="cu">новѣе</b></td><td><b lang="cu">новѣиши</b></td><td class="tw">stem <span lang="cu">новѣиш-</span>, like конь / душа (<span lang="cu">новѣиша, новѣишу</span>; masc. N pl <span lang="cu">новѣише</span>)</td><td class="tw" lang="ru">новее (from the neuter); новейший (from the oblique stem) became a superlative</td></tr>
+   <tr class="k-N"><th class="dt-rh"><span class="dt-cn">-ии type</span></th><td><b lang="cu">болии</b></td><td><b lang="cu">боле</b></td><td><b lang="cu">больши</b></td><td class="tw">stem <span lang="cu">больш-</span> (<span lang="cu">больша</span>; masc. N pl <span lang="cu">больше</span>)</td><td class="tw" lang="ru">более, больше, больший</td></tr></tbody></table></div>`;
+}
+const DT_SECS=[['dt-cases','Cases'],['dt-noun','Nouns'],['dt-adj','Adjectives'],['dt-part','Participles'],['dt-pron','Pronouns'],['dt-num','Numerals'],['dt-prep','Prepositions']];
+function tablesHtml(){
+  let h=`<div class="dt"><p class="lead">Every word class that declines in Old Church Slavonic, with the Russian counterpart. Each case has its own colour everywhere in these tables.</p>
+   <nav class="dt-nav" aria-label="Jump to">${DT_SECS.map(([id,l])=>`<button type="button" class="chip" data-dtgo="${id}">${l}</button>`).join('')}</nav>
+   <div class="dt-leg">${DT_CASE.map(c=>`<span>${dtChip(c[0])} ${esc(c[1])}</span>`).join('')}<span>${dtChip('R','RU')} Russian</span><span><span class="dt-long dt-sw"></span> long (compound) forms</span></div>`;
+  h+=`<section class="dt-s" id="dt-cases"><h3>Cases: what each one does, in OCS and in Russian</h3>${dtCasesHtml()}</section>`;
+  h+=`<section class="dt-s" id="dt-noun"><h3>Nouns · 13 declension types</h3><p class="dt-note">Each cell: the full form, and under it the ending. Masculine persons take the genitive form in the accusative singular (<span lang="cu">раба</span>). The dual has three forms only.</p>
+   ${dtNounTable(DT_NA,'dt-noun-a','Vowel stems I: o-, jo-, a-, ja-stems (most nouns)')}${dtNounTable(DT_NB,'dt-noun-b','Vowel stems II and consonant stems: i-, u-, n-, s-, nt-, r-, ū-stems')}
+   <p class="dt-note">Velars change before ѣ and и (second palatalization): <span lang="cu">богъ – бозѣ, бози; рѫка – рѫцѣ; духъ – дусѣ</span>; before the vocative -е (first palatalization): <span lang="cu">боже, отьче</span>. Russian undid the second change (<span lang="ru">о боге, руке</span>) and kept the first only in <span lang="ru">Боже, отче</span>.</p></section>`;
+  h+=`<section class="dt-s" id="dt-adj"><h3>Adjectives: short (nominal) and long (compound)</h3><p class="dt-note">Short forms decline like nouns (hard like рабъ / село / жена, soft like конь / поле / душа). Long forms add the pronoun и, я, е to every case; the forms after “/” are the contracted ones of later texts.</p>
+   ${dtAdjTable('h')}${dtAdjTable('s')}
+   <p class="dt-note">Russian: short forms live on only as predicates (<span lang="ru">добр, добра, добро, добры</span>) and in fixed phrases (<span lang="ru">на босу ногу, средь бела дня, по белу свету</span>). The long forms became the Russian adjective: <span lang="ru">доброго</span> continues the contracted <span lang="cu">добраго</span> (spelled -ого, still said -ово), <span lang="ru">добрую</span> = <span lang="cu">добрѫѭ</span>, <span lang="ru">доброю</span> = <span lang="cu">доброѭ</span>.</p>
+   <h4 class="dt-h4" id="dt-comp">Comparatives</h4>${dtComparHtml()}</section>`;
+  h+=`<section class="dt-s" id="dt-part"><h3>Participles</h3>${dtPartHtml()}</section>`;
+  h+=`<section class="dt-s" id="dt-pron"><h3>Pronouns · 6 cases, no vocative</h3>${dtPronHtml()}</section>`;
+  h+=`<section class="dt-s" id="dt-num"><h3>Numerals</h3>${dtNumHtml()}</section>`;
+  h+=`<section class="dt-s" id="dt-prep"><h3>Prepositions and the cases they govern</h3>${dtPrepHtml()}</section>`;
+  return h+'</div>';
+}
+/* which part of the tables an exercise needs */
+function dtTarget(){
+  const m=S.mode,it=cur&&cur.item;
+  if(m==='noun'){const n=it&&NOUNS.find(x=>x.w===it.word);return n&&['i','u','n','s','nt','r','v'].includes(n.cls)?'dt-noun-b':'dt-noun-a';}
+  if(m==='phr'){const p=cur&&cur.prompts&&cur.prompts[0];return p&&p.c?'dt-prep-'+DT_PCASE[p.c]:'dt-prep';}
+  return {adj:'dt-adj',num:'dt-num',pron:'dt-pron',verb:'dt-part'}[m]||'dt-cases';
+}
+function dtOpen(target){
+  let ov=document.getElementById('dtov');
+  if(!ov){ov=document.createElement('div');ov.id='dtov';ov.className='dtov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Declension tables');
+    ov.innerHTML=`<div class="dtov-box"><div class="dtov-top"><b>Declension tables · таблицы</b><button type="button" class="btn ghost" data-dtx="1" aria-label="Close the tables">✕ Close</button></div><div class="dtov-body">${tablesHtml()}</div></div>`;
+    document.body.appendChild(ov);if(typeof glagify==='function')glagify(ov);}
+  ov.hidden=false;document.body.classList.add('dt-lock');
+  const el=document.getElementById(target)||ov.querySelector('.dt');const body=ov.querySelector('.dtov-body');
+  requestAnimationFrame(()=>{body.scrollTop=Math.max(0,el.offsetTop-body.offsetTop-8);el.classList.add('dt-flash');setTimeout(()=>el.classList.remove('dt-flash'),1400);});
+  const x=ov.querySelector('[data-dtx]');if(x)x.focus({preventScroll:true});
+}
+function dtClose(){const ov=document.getElementById('dtov');if(ov&&!ov.hidden){ov.hidden=true;document.body.classList.remove('dt-lock');return true;}return false;}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-dt]');if(o){e.preventDefault();dtOpen(o.dataset.dt==='auto'?dtTarget():o.dataset.dt);return;}
+  if(e.target.closest('[data-dtx]')||e.target.id==='dtov'){dtClose();return;}
+  const g=e.target.closest('[data-dtgo]');if(g){const el=document.getElementById(g.dataset.dtgo);if(!el)return;
+    const box=g.closest('.dtov-body');if(box)box.scrollTop=Math.max(0,el.offsetTop-box.offsetTop-8);else el.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dtClose())e.stopPropagation();},true);
+
 /* ============ STATE ============ */
 const MODES=[['noun','Nouns','склонение'],['adj','Adjectives','краткая и полная форма'],['num','Numerals','числа'],['verb','Verbs','спряжение'],
- ['pron','Pronouns','местоимения'],['phr','Prep. + Adj. + Noun','предлог · прилагательное · имя'],['vocab','Word bank','300 слов'],
+ ['pron','Pronouns','местоимения'],['phr','Prep. + Adj. + Noun','предлог · прилагательное · имя'],['tbl','Tables','таблицы склонения'],['vocab','Word bank','300 слов'],
  ['bulg','Bulgarian ↔ OCS','български'],['glag','Glagolitic','глаголица'],['miss','Review & mistakes','работа над ошибками'],['prog','Progress','прогресс']];
 const ALLC=[0,1,2,3,4,5,6];
+const XM=()=>S.mode==='miss'||S.mode==='prog'||S.mode==='tbl';
 const DEF={mode:'noun',style:'single',kb:false,strict:true,script:'cyr',
  noun:{cases:[0,1,2,3,4,5,6],num:['sg','du','pl'],cls:['o','jo','a','ja','i','u','cons'],gen:['m','f','n']},
  adj:{types:['short','long'],gn:['m','n','f'],num:['sg','du','pl'],cases:[0,1,2,3,4,5]},
@@ -1620,9 +1873,9 @@ function typingGrp(){return `<div class="grp"><h3>Script</h3><div class="chips">
   <button class="chip" data-strict="1" aria-pressed="${S.strict}">Tell ѧ from ѩ, ѫ from ѭ</button></div></div>
   <p class="note">${GL()?'Glagolitic mode: type with the Glagolitic keys under the answer, or in ordinary Cyrillic. ⱑ counts as both ѣ and я. ':''}Either spelling is accepted: ы or ꙑ, я or ꙗ, е or ѥ, у or оу, з or ѕ, и or і, щ or шт. Stress and titlo marks are ignored.${S.mode==='verb'?' A leading pronoun (азъ, ты…) is ignored.':''}</p>`;}
 function renderSettings(){
-  const xm=S.mode==='miss'||S.mode==='prog';
-  document.querySelector('.main').classList.toggle('solo',S.mode==='prog');
-  document.getElementById('settings').hidden=S.mode==='prog';
+  const xm=XM();
+  document.querySelector('.main').classList.toggle('solo',S.mode==='prog'||S.mode==='tbl');
+  document.getElementById('settings').hidden=S.mode==='prog'||S.mode==='tbl';
   if(xm){document.getElementById('settings-body').innerHTML=typingGrp();return;}
   const list=['vocab','glag','phr'].includes(S.mode);
   let h=`<div class="grp"><h3>Drill style</h3><div class="chips">
@@ -1652,7 +1905,7 @@ function renderSettings(){
 
 /* ============ RENDER: sheet ============ */
 function newItem(){
-  if(S.mode==='miss'||S.mode==='prog'){cur=null;renderExtra();return;}
+  if(XM()){cur=null;renderExtra();return;}
   const item=GEN[S.mode]();
   if(!item){cur=null;renderSheet();return;}
   let prompts=item.prompts;
@@ -1689,6 +1942,7 @@ function renderSheet(){
     h+=`<div class="actions"><button class="btn" id="go">Check all</button><button class="btn ghost" id="skip">${it.isList?'New set':'New word'}</button></div><div class="fb" id="fb"></div>`;
   }
   h+=`<details class="ref" id="ref"><summary>${it.isList?'Answers':'Full paradigm'}</summary><div id="ref-body"></div></details>`;
+  h+=`<button type="button" class="dt-cue" data-dt="auto">📜 Declension tables · prepositions · Russian</button>`;
   if(S.mode==='glag')h+=glagChart();
   if(S.mode==='vocab')h+=bankHtml();
   if(S.mode==='bulg')h+=bgSummaryHtml();
@@ -1901,7 +2155,7 @@ function glagify(root){if(!GL()||!root)return;
 new MutationObserver(ms=>{if(!GL())return;for(const m of ms){if(m.type==='characterData')glagify(m.target);else m.addedNodes.forEach(glagify);}})
   .observe(document.body,{childList:true,subtree:true,characterData:true});
 function setScript(s){if(S.script===s)return;S.script=s;save();renderBrand();renderSettings();
-  if(S.mode==='miss'||S.mode==='prog')renderExtra();else if(cur&&!cur.checked)renderSheet();else newItem();
+  if(XM())renderExtra();else if(cur&&!cur.checked)renderSheet();else newItem();
   glagify(document.body);}
 
 /* ============ EVENTS ============ */
@@ -1938,7 +2192,7 @@ sheet.addEventListener('click',e=>{
   if(b.dataset.oi!==undefined){if(S.mode==='miss'){if(!MQ||MQ.checked)return;}else if(!cur||cur.checked)return;
     const box=b.closest('.cch');box.querySelectorAll('[data-oi]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));return;}
   if(b.dataset.k){typeKey(b.dataset.k);return;}
-  if(S.mode==='miss'||S.mode==='prog')return;
+  if(XM())return;
   if(b.id==='go'){cur&&cur.checked?newItem():check();}
   else if(b.id==='skip'){if(cur&&!cur.checked&&S.style==='single'){score.streak=0;updScore();}newItem();}
   else if(b.id==='hint')hint();
@@ -1948,7 +2202,7 @@ sheet.addEventListener('focusin',e=>{if(e.target.classList.contains('ans'))lastI
 sheet.addEventListener('input',e=>{if(e.target.id==='bank-q')document.getElementById('bank-body').innerHTML=bankRows(e.target.value);});
 sheet.addEventListener('toggle',e=>{if(e.target.id==='bank'){S.bankOpen=e.target.open?1:0;save();}},true);
 sheet.addEventListener('keydown',e=>{
-  if(e.key!=='Enter'||S.mode==='miss'||S.mode==='prog'||!cur||e.target.id==='bank-q')return;
+  if(e.key!=='Enter'||XM()||!cur||e.target.id==='bank-q')return;
   if(cur.checked){e.preventDefault();newItem();return;}
   if(e.target.classList.contains('ans')){e.preventDefault();
     if(S.style==='table'){const i=+e.target.dataset.i;const nx=document.getElementById('ans-'+(i+1));if(nx){nx.focus();return;}}
@@ -1993,7 +2247,7 @@ async function pCloudInit(){
     let r=null;const d=snap.exists&&snap.data();if(d&&typeof d.json==='string'){try{r=JSON.parse(d.json);}catch(e){}}
     pCloud=ref;
     if(r&&(!pgLocal||(r.ts||0)>(PG.ts||0))){PG=Object.assign(PDEF(),r);pFix();try{localStorage.setItem(PKEY,JSON.stringify(PG));}catch(e){}
-      renderTabs();if(S.mode==='miss'||S.mode==='prog')renderExtra();}
+      renderTabs();if(XM())renderExtra();}
     else if(!r||(PG.ts||0)>(r.ts||0))pCloudSave();
   }catch(e){pCloud=null;}
 }
@@ -2109,7 +2363,7 @@ function missHtml(){
   if(!all.length)return h+`<p class="muted">No mistakes yet. Start with any tab.</p></section>`;
   let f=S.missF||'all';if(f!=='all'&&!all.some(x=>x.r.m===f))f='all';
   const cnt=m=>all.filter(x=>m==='all'||x.r.m===m).length;
-  const modes=['all',...MODES.map(m=>m[0]).filter(m=>m!=='prog'&&cnt(m))];
+  const modes=['all',...MODES.map(m=>m[0]).filter(m=>m!=='prog'&&m!=='tbl'&&cnt(m))];
   h+=`<div class="chips" role="group" aria-label="Show">${modes.map(m=>`<button class="chip" data-act="mf" data-v="${m}" aria-pressed="${m===f}">${m==='all'?'All':esc(ML[m])} · ${cnt(m)}</button>`).join('')}</div>`;
   const list=all.filter(x=>f==='all'||x.r.m===f);const n=Math.min(10,list.length);
   h+=`<div class="xrow"><button class="btn" data-act="practise" data-n="${n}">Practise ${n} ${n===1?'item':'items'}</button><button class="btn ghost" data-act="clear" data-label="${f==='all'?'Clear the list':'Clear these'}">${f==='all'?'Clear the list':'Clear these'}</button></div>`;
@@ -2170,6 +2424,7 @@ function progHtml(){
 function renderExtra(){
   const el=document.getElementById('sheet');
   if(S.mode==='prog'){el.innerHTML=progHtml();return;}
+  if(S.mode==='tbl'){el.innerHTML=tablesHtml();return;}
   if(MQ&&MQ.done){el.innerHTML=mqDoneHtml();return;}
   if(MQ){el.innerHTML=mqHtml();const f=document.getElementById('ans-0');if(f){f.focus({preventScroll:true});lastInput=f;}return;}
   el.innerHTML=missHtml();
@@ -2307,7 +2562,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script>
 /* ===== phone layer (as in Инглишко на шиш) ===== */
 (function(){
-  const C={"bp": 820, "items": [["📜", "Nouns"], ["🛡️", "Adj."], ["🧮", "Numbers"], ["⚔️", "Verbs"], ["👑", "Pronouns"], ["🏰", "Phrases"], ["📖", "Words"], ["🇧🇬", "Bulgarian"], ["Ⰰ", "Glagolitic"], ["🔔", "Review"], ["🪶", "Progress"]], "dot": ".cnt,.tcount:not(.list)", "dotRe": null, "root": "#sheet", "heads": "#sheet h2.xh,#sheet h2.ph", "helpTexts": "#sheet .xsub,#sheet .howto,#sheet .mp>p.muted:first-of-type", "hap": {"ok": ".mark.ok", "bad": ".mark.bad"}, "fb": "#fb"};
+  const C={"bp": 820, "items": [["📜", "Nouns"], ["🛡️", "Adj."], ["🧮", "Numbers"], ["⚔️", "Verbs"], ["👑", "Pronouns"], ["🏰", "Phrases"], ["📚", "Tables"], ["📖", "Words"], ["🇧🇬", "Bulgarian"], ["Ⰰ", "Glagolitic"], ["🔔", "Review"], ["🪶", "Progress"]], "dot": ".cnt,.tcount:not(.list)", "dotRe": null, "root": "#sheet", "heads": "#sheet h2.xh,#sheet h2.ph", "helpTexts": "#sheet .xsub,#sheet .howto,#sheet .mp>p.muted:first-of-type", "hap": {"ok": ".mark.ok", "bad": ".mark.bad"}, "fb": "#fb"};
   const MQ=window.matchMedia('(max-width:'+C.bp+'px)');
   const tabsEl=document.getElementById('tabs');if(!tabsEl)return;
   const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

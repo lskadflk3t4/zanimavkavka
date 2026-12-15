@@ -1880,6 +1880,8 @@ function curLang(c){c=c||cur();if(!c)return null;var L=langs();for(var i=0;i<L.l
 function byAct(ms){var out=[];ms.forEach(function(m){var a=m[3]||0;(out[a]=out[a]||[]).push(m)});return out}
 /* ---------- Dec 2026: one switch, two views of the same drills (By language · By drill type) and one search field ---------- */
 var TG=window.__dpTags||null;
+/* Dec 2026: drills that are not a language (Мосты) show only in the By-drill-type view and in search */
+var NOTLANG={bridge:1};
 var VK='drillpack:shell:menuview';function view(){return lg(VK)==='type'?'type':'lang'}
 var TYPES=[['grammar','Grammar',['ru','ruth','de','satz','deirr','zhpat','zhpart','hsk','fr','en','by','cu']],
   ['preps','Prepositions & endings',['zhprep','derek','ruend','deend']],
@@ -1932,7 +1934,7 @@ function listHTML(c,cl){var h='';
   if(view()==='type'){byType().forEach(function(t){var open=openT[t.id]!=null?openT[t.id]:t.ds.some(function(d){return d.id===c});
       h+='<details class="v3l" data-t="'+esc(t.id)+'"'+(open?' open':'')+'><summary class="v3a"><span class="ic v3ti" aria-hidden="true">'+TICON[t.id]+'</span><span>'+esc(t.label)+'</span><small class="tg-cnt">'+t.ds.length+'</small><span class="chev" aria-hidden="true">▶</span></summary><div class="v3body">'+
         t.ds.map(function(d){return rowD(d,c,true)}).join('')+'</div></details>'});return h}
-  langs().forEach(function(L){
+  langs().forEach(function(L){if(NOTLANG[L.id])return;
     if(!L.ms){h+='<button type="button" class="v3a" data-go="'+esc(L.id)+'" aria-current="'+(c===L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span></button>';return}
     var open=openL[L.id]!=null?openL[L.id]:L.id===cl;
     h+='<details class="v3l" data-l="'+esc(L.id)+'"'+(open?' open':'')+'><summary class="v3a" aria-current="'+(L.id===cl)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><span class="chev" aria-hidden="true">▶</span></summary><div class="v3body">';
@@ -1970,7 +1972,7 @@ function dirList(openId){var c=cur(),h='';
   function row(d,lang){return '<div class="v3r"><button type="button" class="v3c" data-go="'+esc(d.id)+'" aria-current="'+(d.id===c)+'">'+esc(d.name)+(lang&&d.lang?' <small class="v3lg">'+esc(d.lang)+'</small>':'')+'</button>'+star(d.id,d.name)+'</div>'}
   if(QS.trim()){var M=allDrills().filter(function(d){return qMatch(d,QS)});return '<div class="v3dl on"><div class="v3dr"><b>'+M.length+' found</b><div class="v3rows">'+M.map(function(d){return row(d,true)}).join('')+'</div></div></div>'}
   if(view()==='type'){byType().forEach(function(t){h+='<details class="v3dl"'+(t.ds.some(function(d){return d.id===c})?' open':'')+'><summary><span class="ic v3ti" aria-hidden="true">'+TICON[t.id]+'</span><span>'+esc(t.label)+'</span><small>'+t.ds.length+' drills</small></summary><div class="v3dr"><div class="v3rows">'+t.ds.map(function(d){return row(d,true)}).join('')+'</div></div></details>'});return h}
-  langs().forEach(function(L){
+  langs().forEach(function(L){if(NOTLANG[L.id])return;
     if(!L.ms){h+='<div class="v3dl"><button type="button" class="v3one" data-go="'+esc(L.id)+'"><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>open ›</small></button></div>';return}
     h+='<details class="v3dl"'+(L.id===openId?' open':'')+'><summary><span class="ic" aria-hidden="true">'+icon(L.btn)+'</span><span>'+esc(L.label)+'</span><small>'+L.ms.length+' drills</small></summary><div class="v3dr">';
     byAct(L.ms).forEach(function(list,a){if(!list)return;h+='<b>'+esc(ACT[a]||'')+'</b><div class="v3rows">'+list.map(function(m){return row({id:m[0],name:m[1]},false)}).join('')+'</div>'});
