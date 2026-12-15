@@ -58,5 +58,9 @@ def apply(s):
     a, b, tp = _json_at(s, 'TILEPY')
     for t, v in TILE_FIX.items():
         if t in tp and tp[t] != v: tp[t] = v; n_tile += 1
+    extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards.tiles.json')
+    if os.path.exists(extra):
+        for t, v in json.load(open(extra, encoding='utf-8')).items():
+            if t not in tp: tp[t] = v; n_tile += 1
     s = s[:a] + json.dumps(tp, ensure_ascii=False, separators=(',', ':')) + s[b:]
     return s, f'data: {n_head} headword pinyin fixed, {n_ex} example sentences replaced, {n_py} example pinyin regenerated, {n_tile} tile pinyin fixed'

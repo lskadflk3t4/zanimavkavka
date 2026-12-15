@@ -23,6 +23,19 @@ def main():
     else:
         assert s.count(ANCHOR) == 1, 'anchor not found'
         s = s.replace(ANCHOR, block + ANCHOR)
+    # full-coverage picture cards: must come before the app indexes which words each scene shows
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'build_cards.py')], capture_output=True, text=True)
+    print(r.stdout.strip()); 
+    if r.returncode: print(r.stderr[-2000:]); sys.exit('build_cards failed')
+    CS, CE, CANCHOR = '/*<zhv-cards>*/', '/*</zhv-cards>*/', 'var SCENEWORDS={},PICT={};'
+    cblock = CS + '\n' + open(os.path.join(HERE, 'cards.gen.js'), encoding='utf-8').read().strip() + '\n' + CE + '\n'
+    if CS in s:
+        a = s.index(CS); b = s.index(CE) + len(CE) + 1
+        s = s[:a] + cblock + s[b:]
+    else:
+        assert s.count(CANCHOR) == 1, 'cards anchor not found'
+        s = s.replace(CANCHOR, cblock + CANCHOR)
     sys.path.insert(0, HERE)
     import datafix
     s, report = datafix.apply(s)
