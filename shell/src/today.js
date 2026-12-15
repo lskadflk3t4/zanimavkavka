@@ -16,7 +16,7 @@ function langOf(fid){var b=baseOf(fid);
   for(var i=0;i<GROUPS.length;i++){var g=GROUPS[i];if(g.ms.some(function(m){return m[0]===b}))return {id:g.id,label:g.label,btn:g.btn,ms:g.ms}}
   var t=T(b);return t?{id:b,label:lb(t),btn:t,ms:[[b,lb(t),lb(t)]]}:null}
 var SUBN={wf:'Word formation','case':'Prepositions + case'};
-var CATN=['Learn','Words','Listen','Write'];window.__dpCATN=CATN;
+var CATN=['Grammar & usage','Words','Listening','Writing'];window.__dpCATN=CATN;
 function nameOf(fid){var b=baseOf(fid),L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0],n=m?m[1]:fid;
   if(L&&L.ms.length<2)n=L.label;var k=String(fid).split('-')[0];if(SUBN[k]&&k!==fid)n+=' · '+SUBN[k];return n}
 function iconOf(fid){var t=T(baseOf(fid)),ic=t&&t.querySelector('.ic');return ic?ic.innerHTML:''}

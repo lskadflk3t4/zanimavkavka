@@ -181,19 +181,23 @@ var SOURCES=[
   {id:'pv',file:'bridge-pv.json',name:'Phrasal verbs',sub:'English Phrasal Verbs in Use (Adv.) + Work on your Phrasal Verbs'},
   {id:'col',file:'bridge-col.json',name:'Collocations',sub:'English Collocations in Use (Advanced)'}];
 /* progress (cards, mistakes, steps…) is shared by every place that opens Мосты; the view (book, mode, languages) belongs to each place */
-var FID=window.__dpFID||'bridge',KEY='bridge-v1',VKEY='bridge-view-'+FID,PROG=['srs','miss','seen','steps','cq','vnm','drafts'];
+var FID=window.__dpSID||window.__dpFID||'bridge',KEY='bridge-v1',VKEY='bridge-view',PROG=['srs','miss','seen','steps','cq','vnm','drafts'];
 var PRESET={deredem:{src:'rm',from:'ru',to:'de',mode:'steps'},enpv:{src:'pv',from:'de',to:'en',mode:'steps'},encol:{src:'col',from:'de',to:'en',mode:'steps'}};
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+/* inside the app every drill has its own storage; progress lives under Мосты' own key so Deutsch → Redemittel and English → Phrasal verbs share it */
+var PST=(function(){if(!window.__dpSID&&!window.__dpFID)return {get:function(){return rd(KEY)},set:function(v){localStorage.setItem(KEY,v)}};
+  var top=null;try{top=window.top.__dpStore||window.top.localStorage}catch(e){}if(!top)return {get:function(){return rd(KEY)},set:function(v){localStorage.setItem(KEY,v)}};
+  var K2='drillpack:bridge:'+KEY;return {get:function(){try{return JSON.parse(top.getItem(K2)||'null')}catch(e){return null}},set:function(v){top.setItem(K2,v)}}})();
 var SNAP={},S=load();
 function snap(){PROG.forEach(function(p){var o={};for(var k in S[p])o[k]=JSON.stringify(S[p][k]);SNAP[p]=o})}
-function load(){var d={src:'rm',mode:'browse',from:'de',to:'ru',sec:'*',py:true},x=rd(KEY),v=rd(VKEY),k;
+function load(){var d={src:'rm',mode:'browse',from:'de',to:'ru',sec:'*',py:true},x=PST.get(),v=rd(VKEY),k;
   if(x)for(k in x)if(!v||PROG.indexOf(k)>=0)d[k]=x[k];
   if(v){for(k in v)if(PROG.indexOf(k)<0)d[k]=v[k]}else if(PRESET[FID]){for(k in PRESET[FID])d[k]=PRESET[FID][k]}
   PROG.forEach(function(p){if(!d[p]||typeof d[p]!=='object')d[p]={}});S=d;snap();return d}
 function save(){try{var v={},k;for(k in S)if(PROG.indexOf(k)<0)v[k]=S[k];localStorage.setItem(VKEY,JSON.stringify(v));
-    var st=rd(KEY)||{},out={};PROG.forEach(function(p){var base=(st[p]&&typeof st[p]==='object')?st[p]:{},o=SNAP[p]||{},m=S[p];
+    var st=PST.get()||{},out={};PROG.forEach(function(p){var base=(st[p]&&typeof st[p]==='object')?st[p]:{},o=SNAP[p]||{},m=S[p];
       for(var a in m)if(JSON.stringify(m[a])!==o[a])base[a]=m[a];for(var b in o)if(!(b in m))delete base[b];out[p]=base;S[p]=base});
-    localStorage.setItem(KEY,JSON.stringify(out));snap()}catch(e){}stats()}
+    PST.set(JSON.stringify(out));snap()}catch(e){}stats()}
 var DATA={},CUR=null,ALL=[];
 var $=function(s,r){return (r||document).querySelector(s)},main=$('#main');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

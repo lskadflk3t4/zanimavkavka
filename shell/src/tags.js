@@ -35,7 +35,8 @@ var DRILL={
   fr:'grammar quick typing', frconn:'usage connectors quick typing', frakad:'writing usage academic phrases typing', fran:'writing usage academic phrases typing',
   en:'grammar quick typing', enconn:'usage connectors quick typing',
   /* on their own */
-  by:'grammar endings quick typing', cu:'grammar words endings quick typing', bridge:'usage words phrases quick'};
+  by:'grammar endings quick typing', cu:'grammar words endings quick typing', bridge:'usage words phrases quick',
+  deredem:'usage words phrases academic quick', enpv:'usage words phrases verbs quick', encol:'usage words phrases quick'};
 var OF={};Object.keys(DRILL).forEach(function(f){var t=DRILL[f].split(/\s+/);if(t.indexOf('audio')<0)t.push('silent');OF[f]=t});
 var LAB={},KIND={};TAGS.forEach(function(t){LAB[t[0]]=t[1];KIND[t[0]]=t[2]});
 function base(f){return String(f||'').replace(/^(wf|case)-/,'')}
