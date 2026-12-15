@@ -167,6 +167,18 @@ Spaced repetition, a Mistakes tab and Stats as in the other drills; wrong answer
 
 In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Prepositions), **Settings → Почему? · Pourquoi ?** adds a second question after each answer: which rule explains the form (declension type and stem, adjective type, conjugation and alternations, how a participle or imperative is formed, how an aspect pair is built, what a preposition + case expresses). It is on by default and can be switched off. 💡 opens the card with the rule; the Progress tab shows the theory score separately from the practice score.
 
+## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
+
+`apps/motion.html`, built by `python3 tools/motion/build.py` from `tools/motion/data.py` with the shared engine in `tools/ruth/engine.js`.
+362 tasks in 15 sections: Russian (идти/ходить, prefixes, preposition + case, aspect, typed forms), Chinese (来/去, direction complements,
+word-order tiles, the corrected Anki deck sentences), German (hin/her, gehen/fahren, separable-verb tiles, RU → DE), placing things
+(ставить / stellen / 放) and gaps from the Аудирование recordings. French and English appear only in the Reference tab.
+
+- `tools/motion/src/` — the original deck and study guide as received.
+- `tools/motion/deck_fix.py` → `tools/motion/CHINESE101-chru-corrected.txt` (Anki import: same GUIDs, changed notes tagged `исправлено`).
+- `tools/motion/guide_fix.py` → `tools/motion/Russian-verbs-of-movement-guide-corrected.txt`.
+- ▶ Practise links: `tools/grammar/{ru,zh,de}-drills-motion.json` (merged by `tools/build_grammar.py`).
+
 ## Custom sessions with your own words (Русский and Deutsch grammar drills)
 
 In the German grammar drill, **Verbs** → Settings → **Passive (Passiv)** adds the passive (off by default): Vorgangspassiv in Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Konjunktiv II, Konjunktiv II Plusquamperfekt and Konjunktiv I, passive with a modal verb (Präsens and Präteritum), and Zustandspassiv (Präsens, Präteritum). 310 of the verbs have a passive: those whose object can be a person are practised in all persons (*ich werde gefragt*), those whose object is usually a thing in er/sie/es and sie (*das Buch wird gelesen*), and verbs without an accusative object only as the impersonal passive (*es wird getanzt*, *mir wird geholfen*). Zustandspassiv is offered only for verbs where the resulting state makes sense (*die Tür ist geöffnet*). The full table of each verb shows its passive forms.

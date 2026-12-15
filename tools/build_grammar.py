@@ -364,9 +364,11 @@ def build(lang):
     out = {'v': 1, 'lang': lang, 's': []}
     # ▶ Practise: drill sections that train a card (written by tools/zhdrills/build.py: 句型, 口语, 介词, 语料)
     drills = {}
-    dp = os.path.join(HERE, 'grammar', f'{lang}-drills.json')
-    if os.path.exists(dp):
-        drills = json.load(open(dp, encoding='utf-8'))
+    # {lang}-drills.json and {lang}-drills-*.json (one per builder) are merged
+    for dp in sorted(glob.glob(os.path.join(HERE, 'grammar', f'{lang}-drills*.json'))):
+        for c, v in json.load(open(dp, encoding='utf-8')).items():
+            drills.setdefault(c, []).extend(x for x in v if x not in drills.get(c, []))
+    if drills:
         for c in drills:
             if c not in ids:
                 errs.append(f'{lang}-drills.json: card {c} does not exist')

@@ -1,0 +1,100 @@
+#separator:tab
+#html:false
+#guid column:1
+#notetype column:2
+#deck column:3
+#tags column:6
+"I#ap71Zji}"	Basic	CHINESE101::语法::chru	идти / ходить (идти пешком)	去 / 走路去 (qù / zǒulù qù) — один раз, в одну сторону; ходить регулярно: 常去 (cháng qù), туда-сюда: 走来走去 (zǒu lái zǒu qù). В китайском нет пары «однонаправленный — разнонаправленный»: 来 / 去 = к говорящему / от говорящего.	исправлено
+J%eB$7.]ke	Basic	CHINESE101::语法::chru	Я иду в парк.	我走路去公园。(Wǒ zǒulù qù gōngyuán.)	исправлено
+n)38ei|wz,	Basic	CHINESE101::语法::chru	ехать / ездить (ехать на транспорте)	坐车去 / 开车去 (zuò chē qù / kāi chē qù) — один раз; ездить регулярно: 常坐车去 / 常开车去.	исправлено
+Pot*aA(4H=	Basic	CHINESE101::语法::chru	Он едет на работу.	他坐车去上班 (Tā zuò chē qù shàngbān)	
+"yf#rQveXB&"	Basic	CHINESE101::语法::chru	бежать / бегать	跑 (pǎo): 往…跑 / 跑过去 — в одну сторону; 跑来跑去 (pǎo lái pǎo qù) — туда-сюда; бегать как спорт — 跑步 (pǎobù).	исправлено
+yY$4VuS!ez	Basic	CHINESE101::语法::chru	Дети бегут в школу.	孩子们跑着去学校。(Háizimen pǎozhe qù xuéxiào.)	исправлено
+jDl172-{!]	Basic	CHINESE101::语法::chru	лететь / летать	飞 (fēi): 往…飞 / 飞向 — в одну сторону; 飞来飞去 (fēi lái fēi qù) — кружить, летать туда-сюда; летать регулярно: 常坐飞机去.	исправлено
+"E)b#S(>VhK"	Basic	CHINESE101::语法::chru	Птица летит на юг.	鸟儿往南飞。(Niǎo'ér wǎng nán fēi.)	исправлено
+OB3d],)btl	Basic	CHINESE101::语法::chru	плыть / плавать	游 (yóu): 往…游 — в одну сторону; 游来游去 (yóu lái yóu qù) — туда-сюда; плавать (уметь, как спорт) — 游泳 (yóuyǒng).	исправлено
+m$,X_mK`tN	Basic	CHINESE101::语法::chru	Он плывёт к берегу.	他往岸边游。(Tā wǎng ànbiān yóu.)	исправлено
+mh1)&I4}QA	Basic	CHINESE101::语法::chru	ползти / ползать	爬 (pá): 往…爬 / 爬进 — в одну сторону; 爬来爬去 (pá lái pá qù) — туда-сюда.	исправлено
+ybb=bq]O=4	Basic	CHINESE101::语法::chru	Змея ползёт в нору.	蛇往洞里爬。(Shé wǎng dòng lǐ pá.)	исправлено
+ycMhzE9:n0	Basic	CHINESE101::语法::chru	нести / носить (нести пешком)	拿着 / 带着 (názhe / dàizhe) — нести в руках, с собой; 拿来 = принести сюда, 拿去 = отнести туда.	исправлено
+bo4Z<jS(3*	Basic	CHINESE101::语法::chru	Я несу книгу.	我拿着一本书。(Wǒ názhe yī běn shū.)	исправлено
+z<x1Ql3SqT	Basic	CHINESE101::语法::chru	везти / возить (везти на транспорте)	运 / 送 (yùn / sòng); 用车运 — везти машиной; 运来 = привезти, 运走 = увезти.	исправлено
+EoFTdUwko%	Basic	CHINESE101::语法::chru	Он везёт мебель.	他在用车运家具。(Tā zài yòng chē yùn jiājù.)	исправлено
+nWhEL1io8D	Basic	CHINESE101::语法::chru	вести / водить (вести кого-то пешком)	带 / 领 (dài / lǐng): 带…去 — вести куда-то, 带…来 — приводить сюда; водить регулярно: 常带…去.	исправлено
+bAby:~eV.~	Basic	CHINESE101::语法::chru	Я веду ребёнка в сад.	我带孩子去幼儿园。(Wǒ dài háizi qù yòu'éryuán.)	исправлено
+AkYZE=Wef1	Basic	CHINESE101::语法::chru	лезть / лазить (карабкаться)	爬 (pá): 往上爬 — лезть вверх (процесс); 爬上去 / 爬上来 — залезть (от / к говорящему); лазить: 爬来爬去.	исправлено
+lmGW@H*DQE	Basic	CHINESE101::语法::chru	Кот лезет на дерево.	猫往树上爬。(Māo wǎng shù shang pá.)	исправлено
+O8YKPkA>{.	Basic	CHINESE101::语法::chru	прийти / приходить (прибыть пешком)	来 / 到 (lái / dào); 回来 — вернуться сюда; 到家 — прийти домой.	исправлено
+p%?u-[(D:z	Basic	CHINESE101::语法::chru	Он пришёл домой.	他回家了。/ 他到家了。(Tā huí jiā le. / Tā dào jiā le.)	исправлено
+"C-19#F<:K5"	Basic	CHINESE101::语法::chru	уйти / уходить (уйти пешком)	走 / 离开 (zǒu / líkāi): 他走了 — он ушёл; 离开 + место — уйти откуда-то.	исправлено
+B8k>Y>RYzA	Basic	CHINESE101::语法::chru	Она ушла с работы.	她下班走了。(Tā xiàbān zǒu le.) — если «уволилась»: 她辞职了。(Tā cízhí le.)	исправлено
+q+xMw[C;d.	Basic	CHINESE101::语法::chru	приехать / приезжать (прибыть на транспорте)	来 / 到 (lái / dào) — 坐车 говорят, только если важно, на чём.	исправлено
+"G`t:q#-=gT"	Basic	CHINESE101::语法::chru	Гости приехали.	客人来了。/ 客人到了。(Kèrén lái le. / Kèrén dào le.)	исправлено
+QE~RrQ/QD!	Basic	CHINESE101::语法::chru	уехать / уезжать (уехать на транспорте)	走 / 离开 / 去 + место (zǒu / líkāi / qù)	исправлено
+kB7p9i$Z5P	Basic	CHINESE101::语法::chru	Он уехал в Москву.	他去莫斯科了。(Tā qù Mòsīkē le.)	исправлено
+PeE)mHQUH{	Basic	CHINESE101::语法::chru	принести / приносить	拿来 / 带来 (ná lái / dài lái) — к говорящему; неопределённый объект ставится перед 来: 拿水来.	исправлено
+NTz8aB8Tlz	Basic	CHINESE101::语法::chru	Принеси воды.	拿点儿水来。(Ná diǎnr shuǐ lái.)	исправлено
+ox6uVZlN65	Basic	CHINESE101::语法::chru	унести / уносить	拿去 (ná qù) — унести от говорящего	
+h&VD)renD7	Basic	CHINESE101::语法::chru	Унеси это отсюда.	把这个拿走。(Bǎ zhège ná zǒu.)	исправлено
+`1nSI:6<:	Basic	CHINESE101::语法::chru	привезти / привозить	运来 / 带来 (yùn lái / dài lái) — привезти к говорящему	
+ru9o>$c;,p	Basic	CHINESE101::语法::chru	Он привёз подарок.	他带来了一份礼物。(Tā dài lái le yī fèn lǐwù.)	исправлено
+EDJ5xTqmXY	Basic	CHINESE101::语法::chru	входить / войти	进来 / 进去 (jìnlái / jìnqù) — 来 к говорящему, 去 от говорящего; место стоит между 进 и 来/去: 进房间来.	исправлено
+PM(@g8Nx3K	Basic	CHINESE101::语法::chru	Войдите в комнату.	请进房间来。/ 请进来。(Qǐng jìn fángjiān lái. / Qǐng jìnlái.)	исправлено
+KH$O4%k*68	Basic	CHINESE101::语法::chru	выходить / выйти	出来 / 出去 (chūlái / chūqù); 从…出去 — выйти откуда-то; место между 出 и 去: 走出教室去.	исправлено
+NK}E^hYl6C	Basic	CHINESE101::语法::chru	Выйди из класса.	从教室出去。(Cóng jiàoshì chūqù.)	исправлено
+QOszBhXh.H	Basic	CHINESE101::语法::chru	вбегать / вбежать	跑进来 / 跑进去 (pǎo jìnlái / pǎo jìnqù) — к / от говорящего.	исправлено
+rVG)^c[/2{	Basic	CHINESE101::语法::chru	Он вбежал в дом.	他跑进屋里来了。(Tā pǎo jìn wū lǐ lái le.)	исправлено
+Pg<g?ztny(	Basic	CHINESE101::语法::chru	выбегать / выбежать	跑出去 / 跑出来 (pǎo chūqù / pǎo chūlái) — от / к говорящему.	исправлено
+A(.6@g0c?K	Basic	CHINESE101::语法::chru	Дети выбежали на улицу.	孩子们跑出去了 (Háizimen pǎo chūqù le)	
+D7~:vZ{Asv	Basic	CHINESE101::语法::chru	влетать / влететь	飞进来 / 飞进去 (fēi jìnlái / fēi jìnqù)	исправлено
+EVS~FI(fZx	Basic	CHINESE101::语法::chru	Птица влетела в окно.	一只鸟从窗户飞进来了。(Yī zhī niǎo cóng chuānghu fēi jìnlái le.)	исправлено
+c=P!2YHB};	Basic	CHINESE101::语法::chru	вылетать / вылететь	飞出去 / 飞出来 (fēi chūqù / fēi chūlái) — из помещения; самолёт вылетел = 起飞 (qǐfēi).	исправлено
+v_WDE0ciLb	Basic	CHINESE101::语法::chru	Самолёт вылетел.	飞机起飞了。(Fēijī qǐfēi le.)	исправлено
+xn!HvpY2T<	Basic	CHINESE101::语法::chru	подниматься / подняться	走上来 / 走上去 (zǒu shànglái / zǒu shàngqù) — 来 к говорящему	
+"B#^g4_8v%@"	Basic	CHINESE101::语法::chru	Поднимись на второй этаж.	上二楼去。(Shàng èr lóu qù.)	исправлено
+O*ika=lFke	Basic	CHINESE101::语法::chru	спускаться / спуститься	走下来 / 走下去 (zǒu xiàlái / zǒu xiàqù) — 来 к говорящему	
+pcbS&Y)^$1	Basic	CHINESE101::语法::chru	Спустись вниз.	下来！(Xiàlái!) — говорящий внизу; 下去 — если говорящий наверху.	исправлено
+G<-.qu/.fk	Basic	CHINESE101::语法::chru	взбираться / взобраться (карабкаться вверх)	爬上来 / 爬上去 (pá shànglái / pá shàngqù) — с усилием	
+v/a2c:T5CO	Basic	CHINESE101::语法::chru	Он взобрался на гору.	他爬上山了。(Tā pá shàng shān le.)	исправлено
+h0GP?;Bq,z	Basic	CHINESE101::语法::chru	слезать / слезть (карабкаться вниз)	爬下来 / 爬下去 (pá xiàlái / pá xiàqù) — с усилием	
+o(N{[wF0QI	Basic	CHINESE101::语法::chru	Кот слез с дерева.	猫从树上爬下来了。(Māo cóng shù shang pá xiàlái le.)	исправлено
+s~DGY`*K%&	Basic	CHINESE101::语法::chru	переходить / перейти (пересекать)	走过去 / 穿过去 (zǒu guòqù / chuān guòqù) — пересечь препятствие	
+y%IG0+>mcg	Basic	CHINESE101::语法::chru	Перейди дорогу.	过马路吧。(Guò mǎlù ba.)	исправлено
+I`$9}s/z*C	Basic	CHINESE101::语法::chru	подходить / подойти (приближаться)	走过来 (zǒu guòlái) — приблизиться к говорящему	
+D6i9dH!Oz]	Basic	CHINESE101::语法::chru	Подойди ко мне.	过来！/ 到我这儿来。(Guòlái! / Dào wǒ zhèr lái.)	исправлено
+"qS4#l#RvY>"	Basic	CHINESE101::语法::chru	отходить / отойти (отдаляться)	走开 (zǒukāi); 离…远一点 (lí… yuǎn yīdiǎn) — отойти подальше. 离开 = уйти, покинуть место (не «отойти»).	исправлено
+N>I`>IIV%K	Basic	CHINESE101::语法::chru	Отойди от окна.	离窗户远一点。(Lí chuānghu yuǎn yīdiǎn.) / 从窗户边走开。(Cóng chuānghu biān zǒukāi.)	исправлено
+"G$)_7I?/#z"	Basic	CHINESE101::语法::chru	доходить / дойти (достигать)	走到 (zǒu dào) — достичь точки назначения	
+oaW=QL`FMq	Basic	CHINESE101::语法::chru	Мы дошли до станции.	我们走到车站了 (Wǒmen zǒu dào chēzhàn le)	
+FMq2/Nv[Yi	Basic	CHINESE101::语法::chru	обходить / обойти (огибать)	绕过 / 绕开 (ràoguò / ràokāi)	исправлено
+dTVK}dR/zm	Basic	CHINESE101::语法::chru	Обойди лужу.	绕过水坑。(Ràoguò shuǐkēng.)	исправлено
+klD<b(=Fw1	Basic	CHINESE101::语法::chru	возвращаться / вернуться	回来 / 回去 (huílái / huíqù) — 来 к говорящему	
+rmBwF9;MAP	Basic	CHINESE101::语法::chru	Он вернулся домой.	他回家了 / 他回家来了 (Tā huí jiā le / Tā huí jiā lái le)	
+zy[WB5fdjI	Basic	CHINESE101::语法::chru	ставить / поставить (вертикально)	放 (fàng); 竖着放 (shùzhe fàng) — только если важно, что вертикально. Китайский обычно не различает «ставить» и «класть».	исправлено
+"ns{.#GWq2U"	Basic	CHINESE101::语法::chru	Поставь стакан на стол.	把杯子放在桌子上。(Bǎ bēizi fàng zài zhuōzi shang.)	исправлено
+l`Po]@r?ai	Basic	CHINESE101::语法::chru	класть / положить (горизонтально)	放 (fàng); 平放 (píngfàng) — только если важно «плашмя».	исправлено
+A;2[us5`dB	Basic	CHINESE101::语法::chru	Положи книгу на полку.	把书放在书架上。(Bǎ shū fàng zài shūjià shang.)	исправлено
+HS{?56aO`u	Basic	CHINESE101::语法::chru	сажать / посадить (усаживать)	让…坐 (ràng… zuò) — посадить человека; 放 — куклу, предмет; посадить дерево — 种 (zhòng).	исправлено
+g?+hy<pXbV	Basic	CHINESE101::语法::chru	Посади куклу на стул.	把娃娃放在椅子上 (Bǎ wáwa fàng zài yǐzi shàng)	
+IN`$.W)ohX	Basic	CHINESE101::语法::chru	вешать / повесить	挂 (guà) — на крючок или вешалку	
+byv!,8D5_Q	Basic	CHINESE101::语法::chru	Повесь пальто в шкаф.	把大衣挂在衣柜里。(Bǎ dàyī guà zài yīguì lǐ.)	исправлено
+b<mzBg4=%r	Basic	CHINESE101::语法::chru	вставлять / вставить (втыкать)	插 / 塞 (chā / sāi) — в отверстие или щель	
+N/(ldfWccD	Basic	CHINESE101::语法::chru	Вставь ключ в замок.	把钥匙插进锁里 (Bǎ yàoshi chā jìn suǒ lǐ)	
+gka8LD3I`-	Basic	CHINESE101::语法::chru	наливать / налить (жидкость)	倒 (dào) — налить в ёмкость	
+PA(]u~^fP`	Basic	CHINESE101::语法::chru	Налей чай в чашку.	把茶倒进杯子里 (Bǎ chá dào jìn bēizi lǐ)	
+iGdC_5ra_m	Basic	CHINESE101::语法::chru	сыпать / посыпать (сухое вещество)	撒 (sǎ) — посыпать на поверхность	
+E@I@C$hd2O	Basic	CHINESE101::语法::chru	Посыпь сахар на блин.	往薄饼上撒点儿糖。(Wǎng báobǐng shang sǎ diǎnr táng.)	исправлено
+Cx}F-1FzV=	Basic	CHINESE101::语法::chru	класть / положить или ставить / поставить (универсально)	放 (fàng) — универсальный глагол размещения	
+hv*6+>^D1b	Basic	CHINESE101::语法::chru	Поставь/Положи это туда.	把这个放在那里 (Bǎ zhège fàng zài nàlǐ)	
+"J#dG7oX1h7"	Basic	CHINESE101::语法::chru	устанавливать / установить	安装 (ānzhuāng) — оборудование, программы; 放好 — поставить на место.	исправлено
+xgy9>G2`00	Basic	CHINESE101::语法::chru	Установи оборудование.	把设备安装好。(Bǎ shèbèi ānzhuāng hǎo.)	исправлено
+qkGbqjVcq<	Basic	CHINESE101::语法::chru	брать / взять	拿 (ná) — универсально взять	
+M]G[Z.vC%I	Basic	CHINESE101::语法::chru	Возьми яблоко.	拿一个苹果 (Ná yī gè píngguǒ)	
+k]|16gU7&:	Basic	CHINESE101::语法::chru	доставать / достать (вынимать)	拿出来 (ná chūlái) — достать изнутри к говорящему	
+mqonT$bew?	Basic	CHINESE101::语法::chru	Достань кошелёк.	拿出钱包来 (Ná chū qiánbāo lái)	
+e9MaU:9ITw	Basic	CHINESE101::语法::chru	убирать / убрать (удалять)	收起来 (shōu qǐlái) — убрать на место; 拿走 / 收走 — унести прочь.	исправлено
+"C2/O3W4x(#"	Basic	CHINESE101::语法::chru	Убери игрушки.	把玩具收起来。(Bǎ wánjù shōu qǐlái.)	исправлено
+g4Ww[f=u)R	Basic	CHINESE101::语法::chru	поднимать / поднять (подбирать с поверхности)	拿起来 / 捡起来 (ná qǐlái / jiǎn qǐlái) — поднять с пола или поверхности	
+F$D7|Q{}Wz	Basic	CHINESE101::语法::chru	Подними ручку.	把笔捡起来 (Bǎ bǐ jiǎn qǐlái)	
+"t#DbG/t,MC"	Basic	CHINESE101::语法::chru	снимать / снять (снимать сверху или со стены)	拿下来 / 摘下来 (ná xiàlái / zhāi xiàlái) — снять с высоты или стены	
+"ogqOG?~uB#"	Basic	CHINESE101::语法::chru	Сними картину.	把画摘下来。(Bǎ huà zhāi xiàlái.)	исправлено

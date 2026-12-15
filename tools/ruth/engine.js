@@ -1,10 +1,20 @@
 (function(){
 "use strict";
-/* ===== Теория · Théorie — Russian grammar theory drill (built by tools/ruth/build.py) ===== */
+/* ===== Shared engine of Теория · Théorie (tools/ruth/build.py) and Движение · Motion (tools/motion/build.py).
+   CFG.meta: key (storage), f (Mistakes-log id), src, langs (false = no Russian/French toggle), ql (language of questions), ui (label overrides). ===== */
+var M=CFG.meta||{};
+var T={sections:'Разделы · Sections',all:'Все · Tout',none:'Ничего · Rien',perRound:'Заданий за раз · Questions par série',langLbl:'Язык пояснений · Langue des explications',
+ langs:[['both','Русский + français'],['ru','Только русский'],['fr','Français seulement']],start:'Начать · Commencer ▶',review:'Повторить · Réviser',due:'к повторению',
+ pickSec:'Выберите хотя бы один раздел · Choisissez au moins une section.',check:'Проверить · Vérifier',skip:'Пропустить · Passer',next:'Дальше · Suivant ▶',card:'💡 Карточка · Fiche',
+ right:'Верно · Exact',wrong:'Неверно · Inexact',typeHere:'Введите ответ · Tapez la réponse',roundDone:'Серия окончена · Série terminée',again:'Ещё · Encore ▶',
+ noMist:'Ошибок нет · Aucune erreur 👍',redo:'Повторить ошибки · Refaire',stSec:'Раздел · Section',stSeen:'Пройдено',stKnown:'Усвоено',stAcc:'Точность',
+ stTotal:'Всего ответов · Réponses',stNote:'«Усвоено» = верно дважды подряд · « acquis » = juste deux fois de suite.',buildHint:'Нажимайте на блоки по порядку · Touchez les blocs dans l’ordre',
+ h1:'Теория грамматики <small>· Théorie de la grammaire russe</small>'};
+if(M.ui)for(var k in M.ui)T[k]=M.ui[k];
 var IT=CFG.items,BYID={};IT.forEach(function(x){BYID[x.id]=x});
 var SECS=CFG.secs,SEC={};SECS.forEach(function(s){SEC[s.id]=s});
 var STORE=(function(){try{for(var w=window;;w=w.parent){if(w.__dpShell)return w.localStorage;if(w===w.parent)break}}catch(e){}return window.localStorage})();
-var KEY='ruth-v1',S;
+var KEY=M.key||'ruth-v1',S;var FID=M.f||'ruth';
 function load(){try{S=JSON.parse(STORE.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S!=='object')S={};S.it=S.it||{};S.o=S.o||{};S.log=S.log||{}}
 function save(){try{STORE.setItem(KEY,JSON.stringify(S))}catch(e){}}
 load();var O=S.o;if(!O.secs)O.secs=SECS.map(function(s){return s.id});if(!O.n)O.n=12;if(!O.lang)O.lang='both';
@@ -29,17 +39,19 @@ function shellW(){try{for(var w=window;;w=w.parent){if(w.__dpShell)return w;if(w
 function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
 var LASTY=null;
 function logShell(id,ok){var lg=dpLog();if(!lg)return;var x=BYID[id];if(!x)return;
-  try{if(ok){lg.right({f:'ruth',k:id});return}
-    var r={f:'ruth',k:id,q:plainQ(x),ty:x.sec,tl:SEC[x.sec].t,src:'Théorie',ex:(x.ex&&(x.ex.fr||x.ex.ru))||''};
+  try{if(ok){lg.right({f:FID,k:id});return}
+    var r={f:FID,k:id,q:plainQ(x),ty:x.sec,tl:SEC[x.sec].t,src:M.src||'Théorie',ex:(x.ex&&(x.ex.fr||x.ex.ru))||''};
     if(x.k==='mc'){r.opts=x.opts.map(function(o){return o.ru});r.a=x.a;r.y=LASTY}
     else if(x.k==='type'){r.a=x.acc[0];r.acc=x.acc;r.y=LASTY}
     else if(x.k==='fix'){r.a=x.full;r.acc=[x.full];r.y=LASTY}
+    else if(x.k==='build'){r.a=x.acc[0];r.acc=x.acc;r.y=LASTY}
     else if(x.k==='seg'){r.opts=x.opts.map(segText);r.a=x.a;r.y=LASTY}
     else {r.a=x.mru?x.mru.slice(0,200):'';r.y=LASTY}
     lg.wrong(r)}catch(e){}}
 function plainQ(x){var q=(x.q||'')+(x.ctx?' — '+x.ctx:'');if(x.k==='parse')q='Разбор: '+x.w+' — '+x.s.replace(/\[|\]/g,'');if(x.k==='seg')q='Морфемный разбор: '+x.w;if(x.k==='fix')q='Найдите ошибку: '+x.words.join(' ');return q.replace(/\*\*|\[\[|\]\]/g,'')}
 /* ---------- language of explanations ---------- */
-function bi(ru,fr,cls){var h='';if(O.lang!=='fr'&&ru)h+='<div class="'+(cls||'')+' lru" lang="ru">'+md(ru)+'</div>';if(O.lang!=='ru'&&fr)h+='<div class="'+(cls||'')+' lfr" lang="fr">'+md(fr)+'</div>';return h}
+function SR(){return M.langs===false||O.lang!=='fr'}function SF(){return M.langs===false||O.lang!=='ru'}
+function bi(ru,fr,cls){var h='';if(SR()&&ru)h+='<div class="'+(cls||'')+' lru" lang="'+(M.exl||'ru')+'">'+md(ru)+'</div>';if(SF()&&fr)h+='<div class="'+(cls||'')+' lfr" lang="fr">'+md(fr)+'</div>';return h}
 /* ---------- tabs ---------- */
 var TAB='pr';
 document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)});
@@ -48,12 +60,12 @@ function tab(t){TAB=t;document.querySelectorAll('.tabs [data-tab]').forEach(func
   if(t==='pr'&&!RUN)home();if(t==='mi')mist();if(t==='rf')ref();if(t==='st')stats();scrollTo(0,0)}
 var RUN=null,CUR=null,VP=document.getElementById('v-pr');
 function home(){RUN=null;CUR=null;
-  var h='<div class="panel"><div class="lbl">Разделы · Sections</div><div class="modes">'+SECS.map(function(s){var all=IT.filter(function(x){return x.sec===s.id}),seen=all.filter(function(x){return S.it[x.id]&&S.it[x.id].n}).length,due=all.filter(function(x){return isDue(x.id)}).length;
-    return '<button class="mode" data-sec="'+s.id+'" aria-pressed="'+(O.secs.indexOf(s.id)>=0)+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+'</small><i>'+seen+'/'+all.length+(due?' · '+due+' к повторению':'')+'</i></button>'}).join('')+'</div>'+
-    '<div class="row"><button class="ghost" id="all">Все · Tout</button><button class="ghost" id="none">Ничего · Rien</button></div>'+
-    '<div class="lbl">Заданий за раз · Questions par série</div><div class="chips">'+[8,12,20,30].map(function(n){return '<button class="ghost" data-n="'+n+'" aria-pressed="'+(O.n===n)+'">'+n+'</button>'}).join('')+'</div>'+
-    '<div class="lbl">Язык пояснений · Langue des explications</div><div class="chips">'+[['both','Русский + français'],['ru','Только русский'],['fr','Français seulement']].map(function(l){return '<button class="ghost" data-lang="'+l[0]+'" aria-pressed="'+(O.lang===l[0])+'">'+l[1]+'</button>'}).join('')+'</div>'+
-    '<div class="row"><button class="pri" id="go">Начать · Commencer ▶</button>'+(dueCount()?'<button class="ghost" id="due">Повторить '+dueCount()+' · Réviser</button>':'')+'</div></div>';
+  var h='<div class="panel"><div class="lbl">'+T.sections+'</div><div class="modes">'+SECS.map(function(s){var all=IT.filter(function(x){return x.sec===s.id}),seen=all.filter(function(x){return S.it[x.id]&&S.it[x.id].n}).length,due=all.filter(function(x){return isDue(x.id)}).length;
+    return '<button class="mode" data-sec="'+s.id+'" aria-pressed="'+(O.secs.indexOf(s.id)>=0)+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+'</small><i>'+seen+'/'+all.length+(due?' · '+due+' '+T.due:'')+'</i></button>'}).join('')+'</div>'+
+    '<div class="row"><button class="ghost" id="all">'+T.all+'</button><button class="ghost" id="none">'+T.none+'</button></div>'+
+    '<div class="lbl">'+T.perRound+'</div><div class="chips">'+[8,12,20,30].map(function(n){return '<button class="ghost" data-n="'+n+'" aria-pressed="'+(O.n===n)+'">'+n+'</button>'}).join('')+'</div>'+
+    (M.langs===false?'':'<div class="lbl">'+T.langLbl+'</div><div class="chips">'+T.langs.map(function(l){return '<button class="ghost" data-lang="'+l[0]+'" aria-pressed="'+(O.lang===l[0])+'">'+l[1]+'</button>'}).join('')+'</div>')+
+    '<div class="row"><button class="pri" id="go">'+T.start+'</button>'+(dueCount()?'<button class="ghost" id="due">'+T.review+' ('+dueCount()+')</button>':'')+'</div></div>';
   VP.innerHTML=h;
   VP.querySelectorAll('[data-sec]').forEach(function(b){b.onclick=function(){var i=O.secs.indexOf(b.dataset.sec);if(i>=0)O.secs.splice(i,1);else O.secs.push(b.dataset.sec);save();home()}});
   VP.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){O.n=+b.dataset.n;save();home()}});
@@ -66,7 +78,7 @@ function home(){RUN=null;CUR=null;
 function pick(secs,n){var pool=IT.filter(function(x){return secs.indexOf(x.sec)>=0});if(!pool.length)return [];
   var due=shuf(pool.filter(function(x){return isDue(x.id)})),nw=shuf(pool.filter(function(x){return !(S.it[x.id]&&S.it[x.id].n)})),rest=shuf(pool.filter(function(x){return S.it[x.id]&&S.it[x.id].n&&!isDue(x.id)}));
   var seen={},out=[];due.concat(nw).concat(rest).forEach(function(x){if(out.length<n&&!seen[x.id]){seen[x.id]=1;out.push(x)}});return out}
-function start(list){if(!list.length){VP.innerHTML='<div class="panel">Выберите хотя бы один раздел · Choisissez au moins une section.</div>';return}
+function start(list){if(!list.length){VP.innerHTML='<div class="panel">'+T.pickSec+'</div>';return}
   RUN={list:list,i:0,res:[]};show()}
 window.__dpJump=function(sec){if(sec&&SEC[sec]){O.secs=[sec];save()}tab('pr');start(pick(O.secs,O.n))};
 /* ---------- one task ---------- */
@@ -74,24 +86,24 @@ function show(){if(RUN.i>=RUN.list.length)return done();var x=RUN.list[RUN.i];CU
   var h='<div class="panel card"><div class="qh"><span>'+esc(SEC[x.sec].t)+'</span><span>'+(RUN.i+1)+' / '+RUN.list.length+'</span></div><div class="bar"><i style="width:'+(100*RUN.i/RUN.list.length)+'%"></i></div>';
   h+=RENDER[x.k](x)+'<div class="fb" id="fb"></div><div class="row" id="acts"></div></div>';VP.innerHTML=h;WIRE[x.k](x);acts();}
 function acts(){var x=CUR.x,a=VP.querySelector('#acts');if(!a)return;var h='';
-  if(CUR.ok===null){if(NEEDCHK[x.k])h+='<button class="pri" id="chk">Проверить · Vérifier</button>';h+='<button class="ghost" id="sk">Пропустить · Passer</button>'}
-  else{h+='<button class="pri" id="nx">Дальше · Suivant ▶</button>';var sh=shellW();if(x.card&&sh&&sh.__dpGram)h+='<button class="ghost" id="exp" data-card="'+esc(x.card)+'">💡 Карточка · Fiche</button>'}
+  if(CUR.ok===null){if(NEEDCHK[x.k])h+='<button class="pri" id="chk">'+T.check+'</button>';h+='<button class="ghost" id="sk">'+T.skip+'</button>'}
+  else{h+='<button class="pri" id="nx">'+T.next+'</button>';var sh=shellW();if(x.card&&sh&&sh.__dpGram)h+='<button class="ghost" id="exp" data-card="'+esc(x.card)+'">'+T.card+'</button>'}
   a.innerHTML=h;var c=a.querySelector('#chk');if(c)c.onclick=function(){CHECK[x.k](x)};var s=a.querySelector('#sk');if(s)s.onclick=function(){RUN.i++;show()};
   var n=a.querySelector('#nx');if(n){n.onclick=function(){RUN.i++;show()};setTimeout(function(){try{n.focus({preventScroll:true})}catch(e){}},30)}
   var e=a.querySelector('#exp');if(e)e.onclick=function(){try{shellW().__dpGram.go(e.dataset.card)}catch(z){}}}
 function finish(ok,extra){var x=CUR.x;CUR.ok=ok;RUN.res.push({x:x,ok:ok});grade(x.id,ok);
   var fb=VP.querySelector('#fb');fb.className='fb '+(ok?'ok':'bad');
-  fb.innerHTML='<b>'+(ok?'Верно · Exact':'Неверно · Inexact')+'</b>'+(extra||'')+(x.ex?bi(x.ex.ru,x.ex.fr,'exl'):'');acts()}
+  fb.innerHTML='<b>'+(ok?T.right:T.wrong)+'</b>'+(extra||'')+(x.ex?bi(x.ex.ru,x.ex.fr,'exl'):'');acts()}
 /* mc */
-var RENDER={},WIRE={},CHECK={},NEEDCHK={type:1,parse:1,fix:1,expl:1};
-function qHead(x){return '<div class="qp" lang="ru">'+md(x.q)+'</div>'+(x.qf&&O.lang!=='ru'?'<div class="qsrc" lang="fr">'+md(x.qf)+'</div>':'')+(x.ctx?'<div class="qsent" lang="ru">'+md(x.ctx)+'</div>':'')}
+var RENDER={},WIRE={},CHECK={},NEEDCHK={type:1,parse:1,fix:1,expl:1,build:1};
+function qHead(x){return '<div class="qp" lang="'+(x.ql||M.ql||'ru')+'">'+md(x.q)+'</div>'+(x.qf&&SF()?'<div class="qsrc" lang="'+(x.qfl||'fr')+'">'+md(x.qf)+'</div>':'')+(x.ctx?'<div class="qsent" lang="'+(x.cl||'ru')+'">'+md(x.ctx)+'</div>':'')+(x.ctx2?'<div class="py">'+md(x.ctx2)+'</div>':'')}
 RENDER.mc=function(x){CUR.ord=shuf(x.opts.map(function(o,i){return i}));
-  return qHead(x)+'<div class="opts wide">'+CUR.ord.map(function(oi,j){var o=x.opts[oi];return '<button class="opt" data-oi="'+oi+'"><kbd>'+(j+1)+'</kbd><span lang="ru">'+md(o.ru)+'</span>'+(o.fr&&O.lang!=='ru'?'<small lang="fr">'+md(o.fr)+'</small>':'')+'</button>'}).join('')+'</div>'};
+  return qHead(x)+'<div class="opts wide">'+CUR.ord.map(function(oi,j){var o=x.opts[oi];return '<button class="opt" data-oi="'+oi+'"><kbd>'+(j+1)+'</kbd><span lang="'+(x.ol||'ru')+'">'+md(o.ru)+'</span>'+(o.fr&&SF()?'<small lang="'+(x.ofl||'fr')+'">'+md(o.fr)+'</small>':'')+'</button>'}).join('')+'</div>'};
 WIRE.mc=function(x){VP.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(CUR.ok!==null)return;var oi=+b.dataset.oi;LASTY=oi;
   VP.querySelectorAll('.opt').forEach(function(c){c.disabled=true;var ci=+c.dataset.oi;if(ci===x.a)c.classList.add('right');else if(ci===oi)c.classList.add('wrong');else c.classList.add('dim')});
-  finish(oi===x.a,oi===x.a?'':' — <span lang="ru">'+md(x.opts[x.a].ru)+'</span>')}})};
+  finish(oi===x.a,oi===x.a?'':' — <span lang="'+(x.ol||'ru')+'">'+md(x.opts[x.a].ru)+'</span>')}})};
 /* type */
-RENDER.type=function(x){return qHead(x)+'<input class="inp" id="ti" lang="ru" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Введите ответ · Tapez la réponse">'};
+RENDER.type=function(x){return qHead(x)+'<input class="inp" id="ti" lang="ru" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+T.typeHere+'">'};
 WIRE.type=function(x){var i=VP.querySelector('#ti');setTimeout(function(){try{i.focus()}catch(e){}},30);i.addEventListener('keydown',function(e){if(e.key==='Enter'&&CUR.ok===null){e.preventDefault();e.stopPropagation();CHECK.type(x)}})};
 CHECK.type=function(x){var i=VP.querySelector('#ti'),v=i.value;if(!v.trim())return;LASTY=v;var ok=x.acc.some(function(a){return norm(a)===norm(v)});i.readOnly=true;i.classList.add(ok?'ok':'bad');finish(ok,' — <span lang="ru">'+esc(x.acc[0])+'</span>')};
 /* parse (морфологический разбор): typed initial form + one chip row per feature */
@@ -128,7 +140,7 @@ CHECK.fix=function(x){if(CUR.step===0){if(CUR.pick==null)return;var v=VP.querySe
     VP.querySelectorAll('.wd').forEach(function(z,i){z.disabled=true;if(x.bad.indexOf(i)>=0)z.classList.add('okc');else if(i===CUR.pick)z.classList.add('badc')});
     var fi=VP.querySelector('#fxi');fi.readOnly=true;fi.classList.add(hitF&&hitW?'ok':'bad');CUR.step=1;CUR.ord=shuf(x.types.map(function(o,i){return i}));
     VP.querySelector('#fx2').insertAdjacentHTML('beforeend','<div class="note">Правильно · correct : <b lang="ru">'+esc(x.full)+'</b></div><div class="pf"><label>Какая это ошибка? · De quelle erreur s’agit-il ?</label><div class="opts wide">'+
-      CUR.ord.map(function(oi,j){var o=x.types[oi];return '<button class="opt" data-oi="'+oi+'"><kbd>'+(j+1)+'</kbd><span lang="ru">'+esc(o.ru)+'</span>'+(O.lang!=='ru'?'<small lang="fr">'+esc(o.fr)+'</small>':'')+'</button>'}).join('')+'</div></div>');
+      CUR.ord.map(function(oi,j){var o=x.types[oi];return '<button class="opt" data-oi="'+oi+'"><kbd>'+(j+1)+'</kbd><span lang="ru">'+esc(o.ru)+'</span>'+(SF()?'<small lang="fr">'+esc(o.fr)+'</small>':'')+'</button>'}).join('')+'</div></div>');
     VP.querySelector('#chk').hidden=true;
     VP.querySelectorAll('#fx2 .opt').forEach(function(b){b.onclick=function(){if(CUR.ok!==null)return;var oi=+b.dataset.oi;
       VP.querySelectorAll('#fx2 .opt').forEach(function(c){c.disabled=true;var ci=+c.dataset.oi;if(ci===x.ta)c.classList.add('right');else if(ci===oi)c.classList.add('wrong');else c.classList.add('dim')});
@@ -148,24 +160,37 @@ CHECK.expl=function(x){if(CUR.step===0){CUR.step=1;LASTY=VP.querySelector('#ta')
   VP.querySelector('#mdl').innerHTML=h;VP.querySelector('#chk').hidden=true;
   VP.querySelector('#sg').onclick=function(){var n=VP.querySelectorAll('.pts input:checked').length,need=Math.ceil(x.pts.length*2/3);VP.querySelector('#sg').hidden=true;
     VP.querySelectorAll('.pts input').forEach(function(c){c.disabled=true});finish(n>=need,' — '+n+' / '+x.pts.length+' (нужно · il faut '+need+')')}}};
-var KEYS=['mc','type','parse','seg','fix','expl'];KEYS.forEach(function(k){if(!WIRE[k])WIRE[k]=function(){}});
+/* build: put tiles in order (Chinese / German / Russian word order) */
+function cmpS(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[\s.,!?;:。，！？、“”«»"'—-]/g,'')}
+RENDER.build=function(x){CUR.ans=[];CUR.bank=shuf(x.tiles.concat(x.extra||[]));
+  return qHead(x)+'<div class="qsrc">'+T.buildHint+'</div><div class="tiles ans" id="bans" lang="'+(x.tl||'ru')+'"></div><div class="tiles bank" id="bank" lang="'+(x.tl||'ru')+'">'+
+   CUR.bank.map(function(t,i){return '<button class="tile" data-bi="'+i+'">'+esc(t)+'</button>'}).join('')+'</div>'};
+function drawAns(){var a=VP.querySelector('#bans');a.innerHTML=CUR.ans.map(function(bi,j){return '<button class="tile" data-aj="'+j+'">'+esc(CUR.bank[bi])+'</button>'}).join('');
+  VP.querySelectorAll('#bank .tile').forEach(function(b){b.classList.toggle('used',CUR.ans.indexOf(+b.dataset.bi)>=0)})}
+WIRE.build=function(x){VP.querySelector('#bank').addEventListener('click',function(e){var b=e.target.closest('[data-bi]');if(!b||CUR.ok!==null)return;var i=+b.dataset.bi;if(CUR.ans.indexOf(i)<0){CUR.ans.push(i);drawAns()}});
+  VP.querySelector('#bans').addEventListener('click',function(e){var b=e.target.closest('[data-aj]');if(!b||CUR.ok!==null)return;CUR.ans.splice(+b.dataset.aj,1);drawAns()})};
+CHECK.build=function(x){if(!CUR.ans.length)return;var got=CUR.ans.map(function(i){return CUR.bank[i]}).join(x.sep==null?' ':x.sep);LASTY=got;
+  var ok=x.acc.some(function(a){return cmpS(a)===cmpS(got)});VP.querySelector('#bans').classList.add(ok?'ok':'bad');
+  finish(ok,' — <span lang="'+(x.tl||'ru')+'">'+esc(x.acc[0])+'</span>'+(x.py?'<div class="py">'+esc(x.py)+'</div>':'')+(x.tr?'<div class="muted">'+esc(x.tr)+'</div>':''))};
+var KEYS=['mc','type','parse','seg','fix','expl','build'];KEYS.forEach(function(k){if(!WIRE[k])WIRE[k]=function(){}});
 /* digits choose an option, Enter checks or goes on */
 document.addEventListener('keydown',function(e){if(TAB!=='pr'||!CUR||e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  if(e.key==='Backspace'&&CUR.x&&CUR.x.k==='build'&&CUR.ok===null&&CUR.ans.length){e.preventDefault();CUR.ans.pop();drawAns();return}
   var n=+e.key;if(n>=1&&n<=9){var o=[].slice.call(VP.querySelectorAll('.opt:not(:disabled)'));if(o[n-1]){e.preventDefault();o[n-1].click()}}});
-function done(){var ok=RUN.res.filter(function(r){return r.ok}).length;var h='<div class="panel done"><h3>'+ok+' / '+RUN.res.length+'</h3><p class="muted">Серия окончена · Série terminée</p><ul class="rev">'+
-  RUN.res.map(function(r){return '<li class="'+(r.ok?'':'x')+'"><small>'+esc(SEC[r.x.sec].t)+'</small><br>'+esc(plainQ(r.x).slice(0,140))+'</li>'}).join('')+'</ul><div class="row"><button class="pri" id="again">Ещё · Encore ▶</button><button class="ghost" id="hm">Разделы · Sections</button></div></div>';
+function done(){var ok=RUN.res.filter(function(r){return r.ok}).length;var h='<div class="panel done"><h3>'+ok+' / '+RUN.res.length+'</h3><p class="muted">'+T.roundDone+'</p><ul class="rev">'+
+  RUN.res.map(function(r){return '<li class="'+(r.ok?'':'x')+'"><small>'+esc(SEC[r.x.sec].t)+'</small><br>'+esc(plainQ(r.x).slice(0,140))+'</li>'}).join('')+'</ul><div class="row"><button class="pri" id="again">'+T.again+'</button><button class="ghost" id="hm">'+T.sections+'</button></div></div>';
   VP.innerHTML=h;VP.querySelector('#again').onclick=function(){start(pick(O.secs,O.n))};VP.querySelector('#hm').onclick=home;RUN=null;CUR=null}
 /* ---------- mistakes, reference, stats ---------- */
-function mist(){var m=missList(),v=document.getElementById('v-mi');if(!m.length){v.innerHTML='<div class="panel">Ошибок нет · Aucune erreur 👍</div>';return}
-  v.innerHTML='<div class="panel"><div class="row" style="margin-top:0"><button class="pri" id="pm">Повторить ошибки · Refaire ('+m.length+') ▶</button></div><ul class="rev ml">'+m.map(function(x){return '<li class="x"><div><small>'+esc(SEC[x.sec].t)+'</small><br>'+esc(plainQ(x).slice(0,160))+'</div></li>'}).join('')+'</ul></div>';
+function mist(){var m=missList(),v=document.getElementById('v-mi');if(!m.length){v.innerHTML='<div class="panel">'+T.noMist+'</div>';return}
+  v.innerHTML='<div class="panel"><div class="row" style="margin-top:0"><button class="pri" id="pm">'+T.redo+' ('+m.length+') ▶</button></div><ul class="rev ml">'+m.map(function(x){return '<li class="x"><div><small>'+esc(SEC[x.sec].t)+'</small><br>'+esc(plainQ(x).slice(0,160))+'</div></li>'}).join('')+'</ul></div>';
   v.querySelector('#pm').onclick=function(){tab('pr');start(shuf(m).slice(0,30))}}
 function ref(){var v=document.getElementById('v-rf');if(v.dataset.done)return;v.innerHTML='<div class="panel ref">'+CFG.ref+'</div>';v.dataset.done=1;
   v.querySelectorAll('.rnav a').forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
   v.querySelectorAll('[data-card]').forEach(function(b){b.onclick=function(){try{shellW().__dpGram.go(b.dataset.card)}catch(z){}}})}
-function stats(){var v=document.getElementById('v-st');var h='<div class="panel"><div class="sc"><table class="st"><thead><tr><th>Раздел · Section</th><th class="n">Пройдено</th><th class="n">Усвоено</th><th class="n">Точность</th></tr></thead><tbody>';
-  var T={n:0,w:0};SECS.forEach(function(s){var all=IT.filter(function(x){return x.sec===s.id}),n=0,k=0,ans=0,wr=0;all.forEach(function(x){var q=S.it[x.id];if(q&&q.n){n++;ans+=q.n;wr+=q.w;if(q.b>=2)k++}});T.n+=ans;T.w+=wr;
+function stats(){var v=document.getElementById('v-st');var h='<div class="panel"><div class="sc"><table class="st"><thead><tr><th>'+T.stSec+'</th><th class="n">'+T.stSeen+'</th><th class="n">'+T.stKnown+'</th><th class="n">'+T.stAcc+'</th></tr></thead><tbody>';
+  var TT={n:0,w:0};SECS.forEach(function(s){var all=IT.filter(function(x){return x.sec===s.id}),n=0,k=0,ans=0,wr=0;all.forEach(function(x){var q=S.it[x.id];if(q&&q.n){n++;ans+=q.n;wr+=q.w;if(q.b>=2)k++}});TT.n+=ans;TT.w+=wr;
     h+='<tr><td>'+esc(s.t)+'</td><td class="n">'+n+'/'+all.length+'</td><td class="n">'+k+'</td><td class="n">'+(ans?Math.round(100*(ans-wr)/ans)+'%':'–')+'</td></tr>'});
-  h+='</tbody></table></div><p class="muted">Всего ответов · Réponses : '+T.n+(T.n?' · '+Math.round(100*(T.n-T.w)/T.n)+'%':'')+'. «Усвоено» = верно дважды подряд · « acquis » = juste deux fois de suite.</p></div>';v.innerHTML=h}
-document.getElementById('h1').innerHTML='Теория грамматики <small>· Théorie de la grammaire russe</small>';
+  h+='</tbody></table></div><p class="muted">'+T.stTotal+' : '+TT.n+(TT.n?' · '+Math.round(100*(TT.n-TT.w)/TT.n)+'%':'')+'. '+T.stNote+'</p></div>';v.innerHTML=h}
+document.getElementById('h1').innerHTML=T.h1;
 head();tab('pr');
 })();
