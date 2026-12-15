@@ -231,8 +231,12 @@ x Я иду в Москву на поезде. => Я еду в Москву на
 
 @ dvizhenie-pristavki | B1! | Приставочные глаголы движения | Prefixed verbs of motion | prefixed motion verbs прийти приходить уйти уходить выйти войти зайти перейти пройти подойти отойти доехать
 Prefixes add direction; with the unidirectional base they make PERFECTIVE verbs, with the multidirectional base IMPERFECTIVE verbs: прийти (СВ) / приходить (НСВ), уехать / уезжать.
-- при- (arrive), у- (leave), в-/во- (enter), вы- (exit), за- (drop in; behind), под-/подо- (approach), от-/ото- (move away), пере- (cross), про- (pass by/through; a distance), до- (reach), об-/обо- (go round; visit all), с-/со- (go down; там-сюда: сходить = go and come back, СВ), раз-…-ся (disperse), вз-/вс- (go up).
-- Stem changes: -йти (прийти, войти, but с идти: прийти → приду), -езжать for -ездить (приезжать, not *приездить), -плывать, -бегать (stress: прибега́ть).
+- при- (arrive), у- (leave), в-/во- (enter), вы- (exit), за- (drop in; behind; заехать за кем-то = pick up), под-/подо- (approach), от-/ото- (move away; with нести/везти/вести: take somewhere and leave: отвезти детей в школу), пере- (cross; переехать = move house), про- (pass by/through; a distance), до- (reach), об-/обо- (go round; visit all), с-/со- (get off, go down), раз-…-ся (disperse), вз-/вс- (go up), по- (set off: пойти, поехать).
++ With the multidirectional base a few prefixes give PERFECTIVES: с- = one round trip (сходить, съездить, слетать: Я схожу в магазин), по- = for a while (походить, поездить), из- = all over (исходить, изъездить).
+~ Trap: сходить is two verbs — сходить (НСВ of сойти: он сходит с поезда, is getting off) and сходить (СВ, round trip: я схожу в аптеку).
+- Spelling: прийти (not *притти), but приду, пришёл; consonant prefixes add о before -йти/-шёл (войти, вошёл, подойти, отойти, обойти, сойти); before е they take ъ (въехать, подъехать, отъехать, объехать, съехать). вы- is always stressed: вы́шел, вы́йдешь, вы́несешь.
+- Imperfective stems: -ходить, -езжать (приезжать, not *приездить), -летать, -бегать (stress: прибега́ть), -плывать (not *-плавать), -носить, -возить, -водить, -лезать, -ползать.
+% Scheduled transport "goes": поезд идёт / ушёл / пришёл, автобус ходит (not *поезд уехал).
 - Prepositions match the prefix: в → в, вы → из, при → в/на/к, у → из/от/с, под → к, от → от, до → до, пере → через / Acc, про → мимо/через.
 x Он ушёл в дом. => Он вошёл в дом. | into: в-
 x Мы приездили => Мы приезжали | prefixed imperfective of ездить: -езжать

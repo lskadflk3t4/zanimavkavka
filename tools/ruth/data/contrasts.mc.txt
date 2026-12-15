@@ -305,3 +305,47 @@ C: (а) Он видит себя в зеркале. — (б) Он видит е�
 - (а) ошибочно || (a) fautif
 = «Себя» всегда возвратно к субъекту; личное местоимение 3 л. в той же позиции указывает на другое лицо.
 ~ « Себя » renvoie toujours au sujet ; le pronom personnel désigne une autre personne.
+
+? c1 | ct29 | dvizhenie-pristavki
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он вошёл в магазин. — (б) Он зашёл в магазин.
++ (а) пересёк границу помещения; (б) зашёл ненадолго, «по пути», с целью || (a) il a franchi le seuil ; (b) il est passé brièvement, en chemin, dans un but
+- (а) пешком; (б) на машине || (a) à pied ; (b) en voiture
+- (а) НСВ; (б) СВ || (a) imperfectif ; (b) perfectif
+- разницы нет никогда || aucune différence, jamais
+= Войти подчёркивает вход внутрь; зайти — короткий визит или заход по дороге (зайти к другу, зайти в аптеку). Во многих контекстах оба возможны.
+~ Войти souligne l’entrée ; зайти, une visite brève ou un arrêt en chemin. Souvent, les deux sont possibles.
+
+? c1 | ct30 | dvizhenie-pristavki
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он вышел из комнаты. — (б) Он ушёл из комнаты.
++ (а) пересёк границу «изнутри наружу», может быть рядом; (б) покинул место, его здесь больше нет || (a) il a franchi le seuil vers l’extérieur, il peut être tout près ; (b) il a quitté l’endroit, il n’est plus là
+- (а) навсегда; (б) на минуту || (a) pour toujours ; (b) pour une minute
+- (а) — на машине || (a) en voiture
+- (б) — НСВ || (b) imperfectif
+= Вы- — выход за границу пространства; у- — удаление, отсутствие («Он вышел на минутку» / «Он ушёл домой»).
+~ вы- = sortir d’un espace ; у- = s’éloigner, être absent.
+
+? c1 | ct31 | dvizhenie-pristavki
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он приехал в Москву. — (б) Он съездил в Москву.
++ (а) прибыл и сейчас там (или прибыл к нам); (б) съездил туда и вернулся — законченная поездка || (a) il est arrivé (et y est) ; (b) il y est allé et revenu
+- (а) СВ; (б) НСВ || (a) perfectif ; (b) imperfectif
+- (а) на поезде; (б) на самолёте || (a) en train ; (b) en avion
+- одно и то же || la même chose
+= Съездить, сходить, слетать — СВ от разнонаправленных глаголов с приставкой с-: одна поездка «туда и обратно».
+~ Съездить, сходить, слетать : perfectifs des verbes pluridirectionnels avec с- = un aller-retour.
+
+? c1 | ct32 | dvizhenie-pristavki
+Q: В чём разница?
+F: Quelle est la différence ?
+C: (а) Он прошёл через парк. — (б) Он перешёл улицу.
++ (а) прошёл сквозь пространство; (б) пересёк линию и оказался на другой стороне || (a) traverser un espace ; (b) franchir une ligne et passer de l’autre côté
+- (а) медленно; (б) быстро || (a) lentement ; (b) vite
+- (а) НСВ; (б) СВ || (a) imperfectif ; (b) perfectif
+- (б) невозможно без «через» || (b) impossible sans « через »
+= Пройти через — движение сквозь пространство (парк, зал); перейти — на другую сторону линии (улица, река, граница), с В. п. или через + В. п.
+~ Пройти через = à travers un espace ; перейти = de l’autre côté d’une ligne.

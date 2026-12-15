@@ -1,0 +1,33 @@
+{
+"ba-basic": [
+[
+"motion",
+"pl",
+"Движение · Ставить · stellen · 放 — placing things"
+]
+],
+"compound-dir": [
+[
+"motion",
+"zh2",
+"Движение · 趋向补语 · Direction complements"
+],
+[
+"motion",
+"zh3",
+"Движение · 语序 · Chinese word order"
+],
+[
+"motion",
+"x1",
+"Движение · Русский → 中文 · Deck sentences"
+]
+],
+"simple-dir": [
+[
+"motion",
+"zh1",
+"Движение · 来 还是 去 · 来 or 去"
+]
+]
+}
