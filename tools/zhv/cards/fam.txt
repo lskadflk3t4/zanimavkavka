@@ -1,0 +1,7 @@
+# family words that a family tree can't show · word | picture | sentence (optional) | German
+继父 | kb('room')+kp('woman',-10,{af:[40,-40],face:'smile'})+kp('man',70,{af:'fwd',face:'smile'},1.05,1)+kp('boy',-80,{face:'smile',af:'fwd'},.75)+kplus(30,-250,'#4fa361')+khi(70,-260,28)
+继母 | kb('room')+kp('man',-10,{af:[40,-40],face:'smile'})+kp('woman',70,{af:'fwd',face:'smile'},1,1)+kp('girl',-80,{face:'smile',af:'fwd'},.75)+kplus(30,-250,'#4fa361')+khi(70,-255,28)
+继子 | kb('room')+kp('man',-60,{af:'fwd',face:'smile'})+kp('woman',0,{face:'smile'})+kp('boy',70,{face:'smile'},.75,1)+kplus(70,-200,'#4fa361')+khi(70,-90,40)
+继女 | kb('room')+kp('woman',-60,{af:'fwd',face:'smile'})+kp('man',0,{face:'smile'})+kp('girl',70,{face:'smile'},.75,1)+kplus(70,-200,'#4fa361')+khi(70,-90,40)
+老公 | kb('room')+kp('woman',-50,{af:'point',face:'smile'})+kp('man',50,{face:'smile',prop:'spatula',af:'fwd',apron:1},1.05,1)+C(-30,-130,5,'none',2).replace(K,'#f2c230')+kheart(0,-250,.7)
+老婆 | kb('room')+kp('man',-50,{af:'point',face:'smile'})+kp('woman',50,{face:'smile',af:'fwd',prop:'paper'},1,1)+C(20,-125,5,'none',2).replace(K,'#f2c230')+kheart(0,-250,.7)

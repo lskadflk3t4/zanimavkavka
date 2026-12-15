@@ -1083,14 +1083,14 @@ function openSheet(rec){/* rec: {w, ctxSyl (array per char), pid, s, e, h, p, en
     (alt.length?`<div class="zw-alt">Also read: ${alt.slice(0,3).map(a=>`<b>${esc(a[0])}</b>${esc(a[1])}`).join(' · ')}</div>`:'')+
     partsHTML(parts,rec.ctxSyl)+
     `<div class="zw-row">${rec.ws!=null?`<button class="zw-btn" type="button" data-zw="pw">${PLAY} Word</button>`:''}${rec.s!=null?`<button class="zw-btn" type="button" data-zw="pl">${PLAY} Line</button>`:''}`+
-    `<button class="zw-btn star" type="button" data-zw="star" aria-pressed="${on}">${on?'★ In my words · tap to remove':'☆ I don’t know this · add to my words'}</button></div>`;
+    `<button class="zw-btn star" type="button" data-zw="star" aria-pressed="${on}">${on?'★ In my words · tap to remove':'☆ I don’t know this · add to my words'}</button><button class="zw-btn" type="button" data-zw="pic" title="Bild in 看图 · Picture words">🖼 看图</button></div>`;
   sheet.querySelector('.zw-x').onclick=closeSheet;
   sheet.onclick=e=>{const nv=e.target.closest('[data-nav]');if(nv){stepWord(+nv.dataset.nav);return}const b=e.target.closest('[data-zw]'),pt=e.target.closest('.zw-part');
     if(pt){const w=pt.dataset.w,py=pt.dataset.py;openSheet({w,ctxSyl:py?sylFrom(w,py):null,pid:rec.pid,s:rec.s,e:rec.e,h:rec.h,p:rec.p,en:rec.en,parent:rec});return}
     if(!b)return;const a=b.dataset.zw;
     if(a==='pw')clip(rec.pid,rec.ws,rec.we,null,0.05);
     else if(a==='pl')clip(rec.pid,rec.s,rec.e,null);
-    else if(a==='star'){toggle(rec,d);openSheet(rec)}};
+    else if(a==='star'){toggle(rec,d);openSheet(rec)}else if(a==='pic'){try{var sw=window.top||window.parent;if(sw.__dpOpenSec){closeSheet();sw.__dpOpenSec('zhv','w:'+rec.w)}}catch(z){}}};
   sheet.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closeSheet()}};
   setTimeout(()=>{const x=sheet&&sheet.querySelector('.star');if(x)x.focus({preventScroll:true})},30)}
 /* ‹ › in the word sheet: step to the previous / next word of the transcript without closing the sheet (also ← →) */

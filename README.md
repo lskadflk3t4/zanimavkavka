@@ -177,6 +177,16 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
 - `tools/zhv/datafix.py` corrects the word data from CHINESE101: wrong headword pinyin, example sentences that did not show their
   word, tile pinyin, and regenerates all example-sentence pinyin with `tools/zhv/pinyin_gen.py` (words grouped, correct readings
   of 还/长/得/觉/了/着/都, neutral tones, the tone changes of 一 and 不).
+- Every deck word has a picture. `tools/zhv/build_cards.py` turns `tools/zhv/cards/*.txt` (one line per word:
+  `word | picture | [sentence] | [German]`, drawn with the helpers in `tools/zhv/cards/kit.js`) into `tools/zhv/cards.gen.js`,
+  which `apply.py` injects between `/*<zhv-cards>*/` markers. Cards are grouped into scenes by topic and level
+  (HSK 1–3, 4–5, 6–9). The build stops if a word is not in the deck or appears twice.
+- `tools/zhv/cards/scenes.js` (added to the same block): the 家谱 family tree (堂/表 cousins, 叔叔/舅舅, 姑姑/阿姨 by position),
+  three look-alike shelves (tableware, clothes, vehicles), up to eight 同音不同字 scenes of word pairs that differ only by tone,
+  measure words for the new cards (`MWW`) and verb + object partners (`COLL`) for the 动宾 question.
+- `apply.py` also patches the quiz engine for the 动宾 question (which verb goes with this thing?) and runs
+  `tools/zhv/listen_link.py`, which adds a 🖼 看图 button to the word popup of 听力, 听力 2, 神秘的电话, 外星人在上海, 播客 and 雾中信.
+  Words marked “I don’t know this” there (`zhl-words`) come first among the new words in ▶ Heute and get priority in quizzes.
 
 ## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
 
