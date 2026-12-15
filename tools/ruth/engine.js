@@ -9,7 +9,11 @@ var T={sections:'Разделы · Sections',all:'Все · Tout',none:'Ниче
  right:'Верно · Exact',wrong:'Неверно · Inexact',typeHere:'Введите ответ · Tapez la réponse',roundDone:'Серия окончена · Série terminée',again:'Ещё · Encore ▶',
  noMist:'Ошибок нет · Aucune erreur 👍',redo:'Повторить ошибки · Refaire',stSec:'Раздел · Section',stSeen:'Пройдено',stKnown:'Усвоено',stAcc:'Точность',
  stTotal:'Всего ответов · Réponses',stNote:'«Усвоено» = верно дважды подряд · « acquis » = juste deux fois de suite.',buildHint:'Нажимайте на блоки по порядку · Touchez les blocs dans l’ordre',
- h1:'Теория грамматики <small>· Théorie de la grammaire russe</small>'};
+ h1:'Теория грамматики <small>· Théorie de la grammaire russe</small>',
+ exam:'Экзаменационный вопрос: ответьте связным текстом по-русски (10–15 предложений) · Question d’examen : répondez en russe, en texte suivi.',
+ taPh:'Ваше объяснение (по-русски или по-французски) · Votre explication (en russe ou en français)',copy:'📋 Скопировать для проверки · Copier pour correction',copied:'✓ Скопировано · Copié',
+ copyIntro:'Проверь, пожалуйста, моё объяснение (грамматика русского языка) / Corrige mon explication, s’il te plaît.',copyQ:'Вопрос: ',copyA:'Мой ответ:',
+ plan:'План ответа · Plan',model:'Образец · Modèle',tick:'Отметьте, что вы сказали · Cochez ce que vous avez dit',assess:'Оценить · Évaluer',need:'нужно · il faut',listen:'🔊'};
 if(M.ui)for(var k in M.ui)T[k]=M.ui[k];
 var IT=CFG.items,BYID={};IT.forEach(function(x){BYID[x.id]=x});
 var SECS=CFG.secs,SEC={};SECS.forEach(function(s){SEC[s.id]=s});
@@ -93,10 +97,13 @@ function acts(){var x=CUR.x,a=VP.querySelector('#acts');if(!a)return;var h='';
   var e=a.querySelector('#exp');if(e)e.onclick=function(){try{shellW().__dpGram.go(e.dataset.card)}catch(z){}}}
 function finish(ok,extra){var x=CUR.x;CUR.ok=ok;RUN.res.push({x:x,ok:ok});grade(x.id,ok);
   var fb=VP.querySelector('#fb');fb.className='fb '+(ok?'ok':'bad');
-  fb.innerHTML='<b>'+(ok?T.right:T.wrong)+'</b>'+(extra||'')+(x.ex?bi(x.ex.ru,x.ex.fr,'exl'):'');acts()}
+  fb.innerHTML='<b>'+(ok?T.right:T.wrong)+'</b>'+(extra||'')+(x.fs?'<div class="qsent fs" lang="'+(x.cl||'ru')+'">'+md(x.fs)+sayBtn(x.fs)+'</div>':'')+(x.ex?bi(x.ex.ru,x.ex.fr,'exl'):'');acts()}
 /* mc */
 var RENDER={},WIRE={},CHECK={},NEEDCHK={type:1,parse:1,fix:1,expl:1,build:1};
-function qHead(x){return '<div class="qp" lang="'+(x.ql||M.ql||'ru')+'">'+md(x.q)+'</div>'+(x.qf&&SF()?'<div class="qsrc" lang="'+(x.qfl||'fr')+'">'+md(x.qf)+'</div>':'')+(x.ctx?'<div class="qsent" lang="'+(x.cl||'ru')+'">'+md(x.ctx)+'</div>':'')+(x.ctx2?'<div class="py">'+md(x.ctx2)+'</div>':'')}
+function say(t,l){try{var u=new SpeechSynthesisUtterance(String(t).replace(/\*\*|\[\[|\]\]/g,'').replace(/[＿_]{1,}/g,'…'));u.lang=l;var v=speechSynthesis.getVoices().filter(function(z){return z.lang&&z.lang.replace('_','-').toLowerCase().indexOf(l.slice(0,2).toLowerCase())===0});if(v.length)u.voice=v[0];u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(!b)return;e.preventDefault();say(b.dataset.say,b.dataset.sl||M.tts)});
+function sayBtn(t,l){return M.tts&&window.speechSynthesis?' <button class="say" type="button" data-say="'+esc(String(t).replace(/\*\*|\[\[|\]\]/g,''))+'" data-sl="'+esc(l||M.tts)+'" title="Listen" aria-label="Listen">🔊</button>':''}
+function qHead(x){return '<div class="qp" lang="'+(x.ql||M.ql||'ru')+'">'+md(x.q)+'</div>'+(x.qf&&SF()?'<div class="qsrc" lang="'+(x.qfl||'fr')+'">'+md(x.qf)+'</div>':'')+(x.ctx?'<div class="qsent" lang="'+(x.cl||'ru')+'">'+md(x.ctx)+(x.say?sayBtn(x.say):'')+'</div>':'')+(x.ctx2?'<div class="py">'+md(x.ctx2)+'</div>':'')}
 RENDER.mc=function(x){CUR.ord=shuf(x.opts.map(function(o,i){return i}));
   return qHead(x)+'<div class="opts wide">'+CUR.ord.map(function(oi,j){var o=x.opts[oi];return '<button class="opt" data-oi="'+oi+'"><kbd>'+(j+1)+'</kbd><span lang="'+(x.ol||'ru')+'">'+md(o.ru)+'</span>'+(o.fr&&SF()?'<small lang="'+(x.ofl||'fr')+'">'+md(o.fr)+'</small>':'')+'</button>'}).join('')+'</div>'};
 WIRE.mc=function(x){VP.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(CUR.ok!==null)return;var oi=+b.dataset.oi;LASTY=oi;
@@ -146,20 +153,20 @@ CHECK.fix=function(x){if(CUR.step===0){if(CUR.pick==null)return;var v=VP.querySe
       VP.querySelectorAll('#fx2 .opt').forEach(function(c){c.disabled=true;var ci=+c.dataset.oi;if(ci===x.ta)c.classList.add('right');else if(ci===oi)c.classList.add('wrong');else c.classList.add('dim')});
       finish(CUR.part[0]&&CUR.part[1]&&oi===x.ta,'')}})}};
 /* expl / exam: write, compare with the model, tick the key points */
-RENDER.expl=function(x){var h=qHead(x);if(x.plan)h+='<div class="note">Экзаменационный вопрос: ответьте связным текстом по-русски (10–15 предложений) · Question d’examen : répondez en russe, en texte suivi.</div>';
-  h+='<textarea id="ta" lang="ru" rows="7" placeholder="Ваше объяснение (по-русски или по-французски) · Votre explication (en russe ou en français)">'+esc((S.dr||{})[x.id]||'')+'</textarea>';
-  h+='<div class="row"><button class="ghost" id="cp">📋 Скопировать для проверки · Copier pour correction</button></div><div id="mdl"></div>';return h};
+RENDER.expl=function(x){var h=qHead(x);if(x.plan)h+='<div class="note">'+T.exam+'</div>';
+  h+='<textarea id="ta" lang="'+(x.tl||M.tl||'ru')+'" rows="7" placeholder="'+esc(x.ph||T.taPh)+'">'+esc((S.dr||{})[x.id]||'')+'</textarea>';
+  h+='<div class="row"><button class="ghost" id="cp">'+T.copy+'</button></div><div id="mdl"></div>';return h};
 WIRE.expl=function(x){var ta=VP.querySelector('#ta');ta.addEventListener('input',function(){S.dr=S.dr||{};S.dr[x.id]=ta.value;save()});
-  VP.querySelector('#cp').onclick=function(){var t='Проверь, пожалуйста, моё объяснение (грамматика русского языка) / Corrige mon explication, s’il te plaît.\n\nВопрос: '+x.q+(x.qf?'\nQuestion : '+x.qf:'')+'\n\nМой ответ:\n'+ta.value;
-    try{navigator.clipboard.writeText(t).then(function(){VP.querySelector('#cp').textContent='✓ Скопировано · Copié'})}catch(e){}}};
+  VP.querySelector('#cp').onclick=function(){var t=T.copyIntro+'\n\n'+T.copyQ+x.q+(x.qf?'\nQuestion : '+x.qf:'')+(x.ctx?'\n\n'+String(x.ctx).replace(/\*\*|\[\[|\]\]/g,''):'')+'\n\n'+T.copyA+'\n'+ta.value;
+    try{navigator.clipboard.writeText(t).then(function(){VP.querySelector('#cp').textContent=T.copied})}catch(e){}}};
 CHECK.expl=function(x){if(CUR.step===0){CUR.step=1;LASTY=VP.querySelector('#ta').value.slice(0,200);VP.querySelector('#ta').readOnly=true;
-  var h='';if(x.plan)h+='<div class="lbl">План ответа · Plan</div><ol class="plan">'+x.plan.map(function(p){return '<li>'+bi(p.ru,p.fr)+'</li>'}).join('')+'</ol>';
-  h+='<div class="lbl">Образец · Modèle</div>'+bi(x.mru,x.mfr,'model');
-  h+='<div class="lbl">Отметьте, что вы сказали · Cochez ce que vous avez dit</div><div class="pts">'+x.pts.map(function(p,i){return '<label class="pt"><input type="checkbox" data-pi="'+i+'"> '+bi(p.ru,p.fr)+'</label>'}).join('')+'</div>'+
-    '<div class="row"><button class="pri" id="sg">Оценить · Évaluer</button></div>';
+  var h='';if(x.plan)h+='<div class="lbl">'+T.plan+'</div><ol class="plan">'+x.plan.map(function(p){return '<li>'+bi(p.ru,p.fr)+'</li>'}).join('')+'</ol>';
+  h+='<div class="lbl">'+T.model+'</div>'+bi(x.mru,x.mfr,'model');
+  h+='<div class="lbl">'+T.tick+'</div><div class="pts">'+x.pts.map(function(p,i){return '<label class="pt"><input type="checkbox" data-pi="'+i+'"> '+bi(p.ru,p.fr)+'</label>'}).join('')+'</div>'+
+    '<div class="row"><button class="pri" id="sg">'+T.assess+'</button></div>';
   VP.querySelector('#mdl').innerHTML=h;VP.querySelector('#chk').hidden=true;
   VP.querySelector('#sg').onclick=function(){var n=VP.querySelectorAll('.pts input:checked').length,need=Math.ceil(x.pts.length*2/3);VP.querySelector('#sg').hidden=true;
-    VP.querySelectorAll('.pts input').forEach(function(c){c.disabled=true});finish(n>=need,' — '+n+' / '+x.pts.length+' (нужно · il faut '+need+')')}}};
+    VP.querySelectorAll('.pts input').forEach(function(c){c.disabled=true});finish(n>=need,' — '+n+' / '+x.pts.length+' ('+T.need+' '+need+')')}}};
 /* build: put tiles in order (Chinese / German / Russian word order) */
 function cmpS(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[\s.,!?;:。，！？、“”«»"'—-]/g,'')}
 RENDER.build=function(x){CUR.ans=[];CUR.bank=shuf(x.tiles.concat(x.extra||[]));

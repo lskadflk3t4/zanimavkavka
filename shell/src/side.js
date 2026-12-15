@@ -26,6 +26,7 @@ var TYPES=[['grammar','Grammar',['ru','ruth','de','satz','deirr','zhpat','zhpart
   ['listen','Listening',['zhl','zhl2','zhmy','zhpod','zhfog','zhalien','zhtone','rul','dehoer']],
   ['real','Real speech',['zhreal','dereal','rureal','zhsent','desatz']],
   ['write','Writing & analysis',['zhwr','ruwr','dewr','deakad','frakad','zhan','ruan','dean','fran']],
+  ['natural','Natural & idiomatic',['denat','frnat','ennat']],
   ['cross','Cross-language',['bridge','motion','rudeprep']]];
 function allDrills(){var out=[];langs().forEach(function(L){if(L.ms)L.ms.forEach(function(m){out.push({id:m[0],name:m[1],lang:L.label,lid:L.id})});else out.push({id:L.id,name:L.label,lang:'',lid:L.id,solo:1})});return out}
 function byType(){var A=allDrills(),by={},used={};A.forEach(function(d){by[d.id]=d});
@@ -78,7 +79,7 @@ function listHTML(c,cl){var h='';
       list.map(function(m){return '<div class="v3r"><button type="button" class="v3d" data-go="'+esc(m[0])+'" aria-current="'+(m[0]===c)+'">'+esc(m[1])+'</button>'+star(m[0],m[1])+'</div>'}).join('')});
     h+='</div></details>'});
   return h}
-var TICON={grammar:'📐',preps:'🔗',conn:'🧩',words:'🗂',listen:'🎧',real:'🎙',write:'✍',cross:'🌉',other:'•'};
+var TICON={grammar:'📐',preps:'🔗',conn:'🧩',words:'🗂',listen:'🎧',real:'🎙',write:'✍',natural:'🗣',cross:'🌉',other:'•'};
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
   var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button>'+
     '<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&!!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button><div class="v3sep"></div>';
