@@ -1,0 +1,289 @@
+{
+"позняках": [
+"Позняки",
+"Pozniaky (quartier de Kyiv)",
+"nom propre, prépositionnel, pluriel"
+],
+"кутепов": [
+"Кутепов",
+"Koutepov (nom de famille)",
+"nom propre, nominatif, masculin, singulier"
+],
+"тата": [
+"тато (ukr.)",
+"papa (ukrainien) ; « Хата на тата » : émission de STB",
+"nom ukrainien"
+],
+"хата": [
+"хата",
+"maison rurale, chaumière (ukr.)",
+"nom, nominatif, féminin, singulier",
+[
+"хаты",
+"хате",
+"хату",
+"хатой",
+"хаты",
+"хат"
+]
+],
+"пересунько": [
+"Пересунько",
+"Peressounko (nom de famille, invariable)",
+"nom propre, invariable"
+],
+"продакшен": [
+"продакшен",
+"boîte de production (anglicisme)",
+"nom, nominatif, masculin, singulier"
+],
+"болгаринка": [
+"болгаринка",
+"Bulgare (femme)",
+"nom, nominatif, féminin, singulier",
+[
+"болгаринки",
+"болгаринке",
+"болгаринку",
+"болгаринкой",
+"болгарок"
+]
+],
+"шлайф-машина": [
+"шлайф-машина",
+"meuleuse (du bulgare шлайф машина)",
+"nom, nominatif, féminin, singulier"
+],
+"шлайф": [
+"шлайф",
+"ponçage, meulage (bulgare, de l'allemand Schleif-)",
+"nom, nominatif, masculin, singulier"
+],
+"яссы": [
+"Яссы",
+"Iași (ville de Roumanie)",
+"nom propre, nominatif, pluriel"
+],
+"верующий": [
+"верующий",
+"croyant",
+"adjectif substantivé, nominatif, masculin, singulier",
+[
+"верующего",
+"верующему",
+"верующим",
+"верующем",
+"верующая",
+"верующие"
+]
+],
+"фигушки": [
+"фигушки",
+"des clous ! penses-tu ! (familier)",
+"particule (familier)"
+],
+"заробитчане": [
+"заробитчанин",
+"travailleur émigré (de l'ukr. заробітчанин)",
+"nom, nominatif, masculin, pluriel",
+[
+"заробитчанин",
+"заробитчанина",
+"заробитчан",
+"заробитчанам"
+]
+],
+"обшарпанная": [
+"обшарпанный",
+"décrépi, délabré",
+"adjectif, nominatif, féminin, singulier",
+[
+"обшарпанный",
+"обшарпанного",
+"обшарпанной",
+"обшарпанное",
+"обшарпанные"
+]
+],
+"супервылизанным": [
+"супервылизанный",
+"tiré à quatre épingles, ultra-léché (familier)",
+"adjectif, instrumental, masculin, singulier"
+],
+"жигуль": [
+"жигуль",
+"Jigouli, voiture soviétique (familier)",
+"nom, nominatif, masculin, singulier",
+[
+"жигуля",
+"жигулю",
+"жигулём",
+"жигули"
+]
+],
+"едьте": [
+"ехать",
+"aller (en véhicule) ; едьте : forme familière de поезжайте",
+"impératif (familier), pluriel",
+[
+"ехать",
+"еду",
+"едешь",
+"ехал",
+"поезжай",
+"поезжайте"
+]
+],
+"ти": [
+"ти",
+"tu (ukrainien)",
+"pronom ukrainien, 2ᵉ pers., singulier"
+],
+"був": [
+"бути",
+"être (ukrainien) ; був : « tu étais / il était »",
+"verbe ukrainien, passé, masculin, singulier"
+],
+"коли": [
+"коли",
+"quand (ukrainien)",
+"conjonction ukrainienne"
+],
+"де": [
+"де",
+"où (ukrainien)",
+"adverbe ukrainien"
+],
+"загородях": [
+"загородь",
+"enclos, clôture",
+"nom, prépositionnel, féminin, pluriel",
+[
+"загородь",
+"загороди",
+"загородью",
+"загороди"
+]
+],
+"стайнях": [
+"стайня",
+"étable, écurie (de l'ukr. стайня)",
+"nom, prépositionnel, féminin, pluriel",
+[
+"стайня",
+"стайни",
+"стайне",
+"стайню",
+"стайней"
+]
+],
+"лёш": [
+"Лёша",
+"Liocha (diminutif d'Alexeï)",
+"nom, vocatif familier, masculin, singulier",
+[
+"Лёша",
+"Лёши",
+"Лёше",
+"Лёшу",
+"Лёшей"
+]
+],
+"каскадно": [
+"каскадно",
+"en cascade",
+"adverbe"
+],
+"непредвиденно": [
+"непредвиденно",
+"de façon imprévue",
+"adverbe"
+],
+"кума": [
+"кум",
+"parrain de son enfant ; ami proche",
+"nom, génitif, masculin, singulier",
+[
+"кум",
+"куму",
+"кумом",
+"куме",
+"кумовья"
+]
+],
+"bolt": [
+"Bolt",
+"Bolt (application de VTC)",
+"nom propre"
+],
+"uber": [
+"Uber",
+"Uber (application de VTC)",
+"nom propre"
+],
+"youtube": [
+"YouTube",
+"YouTube",
+"nom propre"
+],
+"google-переводчик": [
+"Google-переводчик",
+"Google Traduction",
+"nom, nominatif, masculin, singulier"
+],
+"а1": [
+"A1",
+"niveau A1 (CECRL)",
+"sigle"
+],
+"а2": [
+"A2",
+"niveau A2 (CECRL)",
+"sigle"
+],
+"б1": [
+"B1",
+"niveau B1 (CECRL)",
+"sigle"
+],
+"б2": [
+"B2",
+"niveau B2 (CECRL)",
+"sigle"
+],
+"стб": [
+"СТБ",
+"STB (chaîne de télévision ukrainienne)",
+"sigle"
+],
+"крт": [
+"КРТ",
+"KRT (chaîne de télévision de Kyiv)",
+"sigle"
+],
+"кинохаб": [
+"Кинохаб",
+"Kinokhab (société de production)",
+"nom propre"
+],
+"остеррайх": [
+"Österreich",
+"Österreich, l'Autriche (mot allemand)",
+"nom propre (allemand)"
+],
+"мия": [
+"Мия",
+"Mia (prénom)",
+"nom propre, nominatif, féminin, singulier"
+],
+"предположим": [
+"предположим",
+"disons, supposons",
+"mot introductif"
+],
+"заробитчанин": [
+"заробитчанин",
+"travailleur émigré (de l'ukr. заробітчанин)",
+"nom, nominatif, masculin, singulier"
+]
+}
