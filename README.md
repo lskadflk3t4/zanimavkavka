@@ -398,6 +398,15 @@ python3 tools/real/build_zh.py && python3 tools/real/build_de.py && python3 tool
 
 The analysis is automatic (jieba, spaCy, pymorphy3), then filtered by rules written for each drill (for example: no figurative идти for the one-way / round-trip drill, no 讨好 or 开会 among the complements, no state passive in the haben-or-sein drill). Hints can occasionally name the wrong case; the answer is always what is in the transcript.
 
+## Find & fix: Fehlerjagd · Найди ошибку · 改错 (Deutsch, Русский, 中文 → Grammar & usage)
+
+Three error-hunting drills built by `python3 tools/findfix/build.py` (needs `pip install jieba`) from `tools/findfix/{de,ru,zh}.py` and from existing, checked exercise data, with the shared engine of Теория (new task type `hunt`). Also in *By drill type → Find & fix*.
+
+- **How a task works:** tap the wrong word and type the correction, or press **✓ No error** (some sentences are correct). Sentence-level errors (word order, a dangling gerund) are found by tapping the faulty part. Then name the error type (can be switched off). The rule, the corrected sentence with 🔊, 💡 Explain where a card exists, and the 📒 Mistakes log.
+- **Hand-written typical errors:** German (auxiliary, case after prepositions, adjective endings, verb position, wenn/als, dass/das, verb + preposition, separable verbs, false friends, seit/vor/für); Russian exam error types (управление, согласование, деепричастный и причастный оборот, однородные члены, приложение, косвенная речь, СПП, вид и время) plus paronyms, pleonasm, collocation, word forms and spelling; Chinese (了, 不/没, measure words, word order, 的/得/地, 是, 比, 把, complements, collocations, connectors, 有/在, 会/能, wrong characters).
+- **Generated from data the app already has:** a wrong option of an existing exercise put back into its sentence — Предлоги RU↔DE (both sides), German verb + preposition and relative pronouns (Grammatik), Движение (Russian and German, without the real-speech section and without pairs that also make sense out of context), 句型, 介词 and 同音字. The exercise's English meaning or situation is shown as context.
+- **Proofreading:** short texts with 2–4 errors. **Listen & spot:** the voice reads the correct sentence; find the word that differs. **⏱ Timed rounds** of 3, 5 or 10 minutes.
+
 ## Natural language: Natürlich · Naturel · Natural English (Deutsch, Français, English → Grammar & usage)
 
 Three drills for sounding natural rather than correct-but-translated, built by `python3 tools/natural/build.py` from `tools/natural/{de,fr,en}.py` with the shared engine of Теория (`tools/ruth/engine.js`). Instructions are in English; 🔊 reads sentences with the device's voice.
