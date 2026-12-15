@@ -400,7 +400,7 @@ The analysis is automatic (jieba, spaCy, pymorphy3), then filtered by rules writ
 
 ## Словѣньскъ · Old Church Slavonic: declension tables
 
-A **Tables · таблицы склонения** tab, also opened by the **📜 Declension tables** button under every exercise (it jumps to the part the exercise needs: the noun's stem class, the preposition's case, pronouns, adjectives, numerals or participles). One colour per case everywhere (N, G, D, A, I, L, V; Russian in grey):
+A **Tables · склонение и спряжение** tab, also opened by the **📜** button under every exercise (it jumps to the part the exercise needs: the noun's stem class, the preposition's case, pronouns, adjectives, numerals or participles). One colour per case everywhere (N, G, D, A, I, L, V; Russian in grey):
 
 - **Cases:** what each case does in OCS and in Russian, with the Russian question words.
 - **Nouns:** all 13 declension types in two tables (o-, jo-, a-, ja-stems; i-, u-, n-, s-, nt-, r-, ū-stems), singular, dual and plural, the full form with its ending, and a "Russian today" row.
@@ -408,6 +408,7 @@ A **Tables · таблицы склонения** tab, also opened by the **📜
 - **Participles:** present and past active, present and past passive, the l-participle, the full declension of несы, and their Russian descendants (gerunds, -щий, -вший, -мый, -нный, the past tense).
 - **Pronouns:** personal, reflexive, interrogative, и/онъ, тъ, сь, possessives, with the Russian form under every OCS form.
 - **Numerals:** 1, 2, both, 3, 4, 5, 10, 100, 1000 with Russian, and how counting works in each language.
+- **Verbs (conjugation, with Russian and Bulgarian):** colour per person (1st, 2nd, 3rd) and per language (Russian red, Bulgarian green). The verb system side by side (kept / changed / lost / new: infinitive, supine, present, future, imperfect, aorist, perfect, pluperfect, conditional, imperative, participles, dual, Bulgarian renarrative); present, imperfect and aorist of model verbs of every class with the Russian and Bulgarian form under each OCS form; imperative; l-participle → Russian past and Bulgarian past participle; compound tenses of бьрати; endings at a glance. From a verb exercise the 📜 button opens these tables at the form being drilled and shows that verb's own conjugation next to Bulgarian.
 - **Prepositions:** all 33 uses grouped by case, with the Russian preposition and case; ⚠ marks the four whose case changed (прѣмо, противѫ, прѣдъ + A, по + L).
 
 The forms come from the same engine as the drills (`nounForms`, `ADJS`, `PRONS`, `CARD`, `PREPS` in `apps/cu.html`); the long adjective forms, participles and the Russian lines are written out in `DT_*` next to `tablesHtml()`.
