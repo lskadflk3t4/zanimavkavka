@@ -137,6 +137,7 @@ def main():
         scenes.append([f'w_{gkey}', title, f'{CATDE[cat]} · {bn}', icon, f'v_w{gkey}_', bg])
     js.append('(function(){%s.forEach(function(a){SCENES.push(cardScene({id:a[0],place:a[1],de:a[2],icon:a[3],pre:a[4],bgc:a[5],plan:KPLAN}))})})();'
               % json.dumps(scenes, ensure_ascii=False))
+    js.append(open(os.path.join(HERE, 'cards', 'scenes.js'), encoding='utf-8').read())   # family tree, look-alikes, sound pairs, word partners
     open(os.path.join(HERE, 'cards.gen.js'), 'w', encoding='utf-8').write('\n'.join(js) + '\n')
     json.dump(tilepy, open(os.path.join(HERE, 'cards.tiles.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     for e in errors: print('!!', e)

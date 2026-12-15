@@ -88,7 +88,7 @@ function ktv(x,y,inner){return R(x-50,y-70,100,64,'#45403b',6)+R(x-44,y-64,88,52
 function kwall(x,y,w,h,c){return R(x-w/2,y-h,w,h,c||'#e9e4d8',3,2)}
 function kbld(x,w,h,c,sign){var s=R(x-w/2,-30-h,w,h,c||'#e9d7b8',3);for(var yy=-30-h+16;yy<-70;yy+=34)for(var xx=x-w/2+12;xx<x+w/2-20;xx+=30)s+=R(xx,yy,18,22,'#bfe3f5',2,1.6);if(sign)s+=R(x-w/2+10,-30-h-26,w-20,22,'#fff',4,1.8)+T(x,-30-h-10,0,sign,13,RED);return s}
 function kpair(a,b){return a+b}
-var KPLAN=['find','listen','name','build','tf','type','find','tone','listen','name','build','find'];
+var KPLAN=['find','listen','name','build','tf','mw','type','find','tone','coll','listen','name','build','find'];
 
 kc("v_whsk3a_1","啊",function(c){return kb('out')+sunI(70,-240,22)+kp('woman',-20,{af:'up',ab:[-150,10],face:'open'})+kspark(40,-200)+kspark(-75,-185)},["今天", "天气", "真", "好", "啊"],"今天天气真好啊！","Heute ist das Wetter wirklich schön!");
 kc("v_whsk3a_2","还",function(c){return k2(kp('woman',-50,{af:'fwd',prop:'book'})+kp('man',50,{af:'fwd'},1,1)+karr(-30,-230,0,60),kp('woman',-50,{af:'fwd'})+kp('man',50,{af:'fwd',prop:'book'},1,1)+karr(30,-230,180,60),['1','2'])},["我", "把", "书", "还", "给", "你", "了"],"我把书还给你了。","Ich habe dir das Buch zurückgegeben.");
@@ -1050,14 +1050,14 @@ kc("v_wbodyc_10","肝脏",function(c){return kb('hosp')+P('M-80 -180q40-40 120-2
 kc("v_wbodyc_11","肾脏",function(c){return kb('hosp')+P('M-70 -200q-40 0-40 60q0 60 40 60q20 0 20-30q-10-30 0-60q0-30-20-30z','#b04a5a',3)+P('M70 -200q40 0 40 60q0 60-40 60q-20 0-20-30q10-30 0-60q0-30 20-30z','#b04a5a',3)+kbig('2',0,-130,40,'#3f7fd0')},["人", "有", "两", "个", "肾脏"],"人有两个肾脏。","Der Mensch hat zwei Nieren.");
 kc("v_wbodyc_12","胰腺",function(c){return kb('hosp')+P('M-4 -170q30-14 40 10q4 30-30 30q-10 0-8-10q16 0 18-16q0-8-10-6z','#f29bb8',2,0)+P('M-70 -130q50-30 120-10q20 6 10 16q-70-6-120 10z','#f2c890',2.4)+kt(0,-230,'胃 ↓',14,'#9aa0a4')},["胰腺", "在", "胃", "的", "后面"],"胰腺在胃的后面。","Die Bauchspeicheldrüse liegt hinter dem Magen.");
 kc("v_wbodyc_13","膀胱",function(c){return kb('hosp')+P('M-50 -160q0-40 50-40q50 0 50 40q0 50-50 60q-50-10-50-60z','#f2e7b8',3)+NR(-44,-150,88,46,'#f2d48a')+L(0,-100,0,-70,6,'#f2d48a')},["膀胱", "里", "有", "水"],"膀胱里有水。","In der Blase ist Flüssigkeit.");
-kc("v_wbodyc_14","甲状腺",function(c){return kb('hosp')+kp('man',0,{},1.05)+G('translate(0 46)',P('M-12 -200q-14 0-12 12q4 10 12 4l12 0q8 6 12-4q2-12-12-12z','#e88a96',2))+zhalo(0,-150,20)},["甲状腺", "在", "脖子", "里"],"甲状腺在脖子里。","Die Schilddrüse sitzt im Hals.");
+kc("v_wbodyc_14","甲状腺",function(c){return kb('hosp')+kp('man',0,{},1.05)+G('translate(0 34)',P('M-12 -200q-14 0-12 12q4 10 12 4l12 0q8 6 12-4q2-12-12-12z','#e88a96',2))+zhalo(0,-162,20)},["甲状腺", "在", "脖子", "里"],"甲状腺在脖子里。","Die Schilddrüse sitzt im Hals.");
 kc("v_wbodyc_15","气管",function(c){return kb('hosp')+kp('man',0,{},1.05)+L(0,-160,0,-118,6,'#9fc7e2')+PL('M0 -118l-18 18M0 -118l18 18',5,'#9fc7e2')+karr(40,-240,90,40,'#5fb2e8')},["空气", "通过", "气管", "到", "肺", "里"],"空气通过气管到肺里。","Luft gelangt durch die Luftröhre in die Lunge.");
 kc("v_wbodyc_16","睾丸",function(c){return kb('hosp')+kp('man',0,{},1.05)+zhalo(0,-115,18)+kdoc(80,-200,.8)},["医生", "检查", "了", "他", "的", "睾丸"],"医生检查了他的睾丸。","Der Arzt hat seine Hoden untersucht.");
 kc("v_wbodyc_17","卵巢",function(c){return kb('hosp')+P('M-60 -160q0-40 60-40q60 0 60 40l-10 60l-100 0z','#f29bb8',2.4)+PL('M-60 -160q-30-20-50 10M60 -160q30-20 50 10',4,'#f29bb8')+E(-104,-150,14,10,'#e88a96',2.4)+E(104,-150,14,10,'#e88a96',2.4)+zhalo(-104,-150,22)+zhalo(104,-150,22)},["卵巢", "是", "女性", "的", "器官"],"卵巢是女性的器官。","Die Eierstöcke sind weibliche Organe.");
 kc("v_wbodyc_18","子宫",function(c){return kb('hosp')+P('M-60 -180q0-30 60-30q60 0 60 30l-30 90q-30 20-60 0z','#f29bb8',2.4)+PL('M-60 -180q-30-20-50 10M60 -180q30-20 50 10',4,'#f29bb8')+kheart(0,-150,.6)},["孩子", "在", "妈妈", "的", "子宫", "里", "长大"],"孩子在妈妈的子宫里长大。","Das Kind wächst in der Gebärmutter der Mutter.");
 kc("v_wbodyc_19","直肠",function(c){return kb('hosp')+P('M-60 -220q-20 0-20 20l0 80q0 20 20 20l120 0q20 0 20-20l0-80q0-20-20-20z','none',10).replace(K,'#e7a58a')+L(0,-100,0,-60,10,'#e7a58a')+zhalo(0,-80,24)},["医生", "检查", "了", "直肠"],"医生检查了直肠。","Der Arzt hat den Mastdarm untersucht.");
 kc("v_wbodyc_20","肛门",function(c){return kb('hosp')+L(0,-230,0,-90,12,'#e7a58a')+C(0,-84,10,'#c96a5a',2)+zhalo(0,-84,26)},["肛门", "是", "消化", "道", "的", "末端"],"肛门是消化道的末端。","Der After ist das Ende des Verdauungstrakts.");
-kc("v_wbodyc_21","膈肌",function(c){return kb('hosp')+kp('man',0,{},1.05)+PL('M-30 -100q30-24 60 0',4,'#e0523f')+karr(60,-180,90,30,'#3f7fd0')+karr(60,-140,-90,30,'#3f7fd0')},["膈肌", "帮助", "我们", "呼吸"],"膈肌帮助我们呼吸。","Das Zwerchfell hilft uns beim Atmen.");
+kc("v_wbodyc_21","膈肌",function(c){return kb('hosp')+kp('man',0,{},1.05)+PL('M-30 -112q30-24 60 0',4,'#e0523f')+karr(60,-180,90,30,'#3f7fd0')+karr(60,-140,-90,30,'#3f7fd0')},["膈肌", "帮助", "我们", "呼吸"],"膈肌帮助我们呼吸。","Das Zwerchfell hilft uns beim Atmen.");
 kc("v_wbodyc_22","胆囊",function(c){return kb('hosp')+P('M-70 -180q40-40 120-20q40 10 30 40q-20 40-80 40q-60 10-70-60z','#b04a3a',2.4)+P('M0 -140q-10 30 10 40q20 0 14-30z','#6aa84f',2.4)+zhalo(8,-120,24)},["他", "做", "了", "胆囊", "手术"],"他做了胆囊手术。","Er hatte eine Gallenblasen-OP.");
 kc("v_wbodyc_23","喉",function(c){return kb('hosp')+kp('man',0,{af:[30,-10],face:'sad'},1.05)+zhalo(0,-156,14)+R(-6,-163,12,14,'#e88a96',4,1.6)},["他", "的", "喉", "发炎", "了"],"他的喉发炎了。","Sein Kehlkopf ist entzündet.");
 kc("v_wemoc_11","嫉妒",function(c){return kb('room')+kp('woman',-50,{face:'grr'},.9)+kp('girl',50,{af:'up',prop:'kite',face:'smile'},.9,1)+P('M-70 -250q10-20 20 0','none',3).replace(K,'#4fa361')+kt(-50,-240,'😒',20)},["她", "嫉妒", "她", "的", "姐姐"],"她嫉妒她的姐姐。","Sie ist eifersüchtig auf ihre Schwester.");
@@ -1164,4 +1164,97 @@ kc("v_wshopc_16","物流信息",function(c){return kb('room')+kphone(-40,-150,2,
 kc("v_wtravelc_6","疫苗接种证明",function(c){return kb('hosp')+kdoc(-30,-150,1.8)+ko('syringe',60,-120,1)+kok(-10,-90,14)},["疫苗接种证明"],"疫苗接种证明。","der Impfnachweis");
 kc("v_wtransc_7","轻轨",function(c){return kb('out')+R(-118,-90,236,10,'#9aa0a4',0,0)+L(-100,-80,-100,-30,4,'#9aa0a4')+L(100,-80,100,-30,4,'#9aa0a4')+ko('train',0,-96,.55)},["我", "坐", "轻轨", "上班"],"我坐轻轨上班。","Ich fahre mit der Stadtbahn zur Arbeit.");
 kc("v_wtransc_8","轮胎没气",function(c){return kb('street')+ko('car',-20,-40,.7)+E(30,-46,22,10,'#45403b',0)+kx(30,-120)},["轮胎没气"],"轮胎没气。","Der Reifen ist platt.");
+kc("v_wfamc_6","继父",function(c){return kb('room')+kp('woman',-10,{af:[40,-40],face:'smile'})+kp('man',70,{af:'fwd',face:'smile'},1.05,1)+kp('boy',-80,{face:'smile',af:'fwd'},.75)+kplus(30,-250,'#4fa361')+khi(70,-260,28)},["我", "的", "继父", "对", "我", "很", "好"],"我的继父对我很好。","Mein Stiefvater ist sehr gut zu mir.");
+kc("v_wfamc_7","继母",function(c){return kb('room')+kp('man',-10,{af:[40,-40],face:'smile'})+kp('woman',70,{af:'fwd',face:'smile'},1,1)+kp('girl',-80,{face:'smile',af:'fwd'},.75)+kplus(30,-250,'#4fa361')+khi(70,-255,28)},["她", "的", "继母", "很", "温柔"],"她的继母很温柔。","Ihre Stiefmutter ist sehr sanft.");
+kc("v_wfamb_6","继子",function(c){return kb('room')+kp('man',-60,{af:'fwd',face:'smile'})+kp('woman',0,{face:'smile'})+kp('boy',70,{face:'smile'},.75,1)+kplus(70,-200,'#4fa361')+khi(70,-90,40)},["他", "有", "一", "个", "继子"],"他有一个继子。","Er hat einen Stiefsohn.");
+kc("v_wfamb_7","继女",function(c){return kb('room')+kp('woman',-60,{af:'fwd',face:'smile'})+kp('man',0,{face:'smile'})+kp('girl',70,{face:'smile'},.75,1)+kplus(70,-200,'#4fa361')+khi(70,-90,40)},["她", "的", "继女", "很", "聪明"],"她的继女很聪明。","Ihre Stieftochter ist sehr klug.");
+kc("v_wfamb_8","老公",function(c){return kb('room')+kp('woman',-50,{af:'point',face:'smile'})+kp('man',50,{face:'smile',prop:'spatula',af:'fwd',apron:1},1.05,1)+C(-30,-130,5,'none',2).replace(K,'#f2c230')+kheart(0,-250,.7)},["我", "老公", "在", "做饭"],"我老公在做饭。","Mein Mann kocht gerade.");
+kc("v_wfamb_9","老婆",function(c){return kb('room')+kp('man',-50,{af:'point',face:'smile'})+kp('woman',50,{face:'smile',af:'fwd',prop:'paper'},1,1)+C(20,-125,5,'none',2).replace(K,'#f2c230')+kheart(0,-250,.7)},["我", "老婆", "今天", "加班"],"我老婆今天加班。","Meine Frau macht heute Überstunden.");
 (function(){[["w_verba", "动作", "Tätigkeiten · HSK 1–3", "✋", "v_wverba_", "#eef3e6"], ["w_hsk3a", "常用词", "Grundwortschatz · HSK 1–3", "🔤", "v_whsk3a_", "#f4efe6"], ["w_moneya", "钱", "Geld & Bank · HSK 1–3", "💰", "v_wmoneya_", "#eef3e6"], ["w_homea", "家里", "Haus & Wohnung · HSK 1–3", "🏠", "v_whomea_", "#f6eedb"], ["w_worka", "工作", "Arbeit · HSK 1–3", "💼", "v_wworka_", "#eef1f4"], ["w_clotha", "穿的", "Kleidung · HSK 1–3", "👕", "v_wclotha_", "#f3eef8"], ["w_schoola", "学习", "Schule & Studium · HSK 1–3", "🏫", "v_wschoola_", "#f4f1e6"], ["w_shopa", "购物", "Einkaufen · HSK 1–3", "🛍️", "v_wshopa_", "#fbf1e4"], ["w_citya", "城市", "Stadt · HSK 1–3", "🏙️", "v_wcitya_", "#e6eef4"], ["w_fama", "家人", "Familie · HSK 1–3", "👪", "v_wfama_", "#fbeee9"], ["w_naturea", "自然", "Natur & Wetter · HSK 1–3", "🌿", "v_wnaturea_", "#e9f4dc"], ["w_travela", "旅行", "Reisen · HSK 1–3", "🧳", "v_wtravela_", "#e3f2f8"], ["w_transa", "交通", "Verkehr · HSK 1–3", "🚦", "v_wtransa_", "#e6eef4"], ["w_resta", "饭店", "Restaurant & Hotel · HSK 1–3", "🏨", "v_wresta_", "#f6ece0"], ["w_fooda", "吃的", "Essen & Trinken · HSK 1–3", "🍜", "v_wfooda_", "#fbf3e4"], ["w_adja", "形容词", "Adjektive · HSK 1–3", "📏", "v_wadja_", "#f5eefb"], ["w_cola", "颜色", "Farben & Formen · HSK 1–3", "🎨", "v_wcola_", "#fdf6e9"], ["w_verbb", "动作", "Tätigkeiten · HSK 4–5", "✋", "v_wverbb_", "#eef3e6"], ["w_hsk3b", "常用词", "Grundwortschatz · HSK 4–5", "🔤", "v_whsk3b_", "#f4efe6"], ["w_moneyb", "钱", "Geld & Bank · HSK 4–5", "💰", "v_wmoneyb_", "#eef3e6"], ["w_homeb", "家里", "Haus & Wohnung · HSK 4–5", "🏠", "v_whomeb_", "#f6eedb"], ["w_workb", "工作", "Arbeit · HSK 4–5", "💼", "v_wworkb_", "#eef1f4"], ["w_clothb", "穿的", "Kleidung · HSK 4–5", "👕", "v_wclothb_", "#f3eef8"], ["w_healthb", "健康", "Gesundheit · HSK 4–5", "🩺", "v_whealthb_", "#eef6f8"], ["w_schoolb", "学习", "Schule & Studium · HSK 4–5", "🏫", "v_wschoolb_", "#f4f1e6"], ["w_shopb", "购物", "Einkaufen · HSK 4–5", "🛍️", "v_wshopb_", "#fbf1e4"], ["w_cityb", "城市", "Stadt · HSK 4–5", "🏙️", "v_wcityb_", "#e6eef4"], ["w_famb", "家人", "Familie · HSK 4–5", "👪", "v_wfamb_", "#fbeee9"], ["w_natureb", "自然", "Natur & Wetter · HSK 4–5", "🌿", "v_wnatureb_", "#e9f4dc"], ["w_emob", "感情", "Gefühle · HSK 4–5", "😊", "v_wemob_", "#fdf3e3"], ["w_travelb", "旅行", "Reisen · HSK 4–5", "🧳", "v_wtravelb_", "#e3f2f8"], ["w_bodyb", "身体", "Körper · HSK 4–5", "🧍", "v_wbodyb_", "#fbf1e8"], ["w_transb", "交通", "Verkehr · HSK 4–5", "🚦", "v_wtransb_", "#e6eef4"], ["w_restb", "饭店", "Restaurant & Hotel · HSK 4–5", "🏨", "v_wrestb_", "#f6ece0"], ["w_foodb", "吃的", "Essen & Trinken · HSK 4–5", "🍜", "v_wfoodb_", "#fbf3e4"], ["w_adjb", "形容词", "Adjektive · HSK 4–5", "📏", "v_wadjb_", "#f5eefb"], ["w_colb", "颜色", "Farben & Formen · HSK 4–5", "🎨", "v_wcolb_", "#fdf6e9"], ["w_hobbyb", "爱好", "Hobbys & Sport · HSK 4–5", "⚽", "v_whobbyb_", "#eef6e4"], ["w_verbc", "动作", "Tätigkeiten · HSK 6–9", "✋", "v_wverbc_", "#eef3e6"], ["w_moneyc", "钱", "Geld & Bank · HSK 6–9", "💰", "v_wmoneyc_", "#eef3e6"], ["w_homec", "家里", "Haus & Wohnung · HSK 6–9", "🏠", "v_whomec_", "#f6eedb"], ["w_workc", "工作", "Arbeit · HSK 6–9", "💼", "v_wworkc_", "#eef1f4"], ["w_clothc", "穿的", "Kleidung · HSK 6–9", "👕", "v_wclothc_", "#f3eef8"], ["w_healthc", "健康", "Gesundheit · HSK 6–9", "🩺", "v_whealthc_", "#eef6f8"], ["w_schoolc", "学习", "Schule & Studium · HSK 6–9", "🏫", "v_wschoolc_", "#f4f1e6"], ["w_shopc", "购物", "Einkaufen · HSK 6–9", "🛍️", "v_wshopc_", "#fbf1e4"], ["w_cityc", "城市", "Stadt · HSK 6–9", "🏙️", "v_wcityc_", "#e6eef4"], ["w_famc", "家人", "Familie · HSK 6–9", "👪", "v_wfamc_", "#fbeee9"], ["w_naturec", "自然", "Natur & Wetter · HSK 6–9", "🌿", "v_wnaturec_", "#e9f4dc"], ["w_emoc", "感情", "Gefühle · HSK 6–9", "😊", "v_wemoc_", "#fdf3e3"], ["w_travelc", "旅行", "Reisen · HSK 6–9", "🧳", "v_wtravelc_", "#e3f2f8"], ["w_bodyc", "身体", "Körper · HSK 6–9", "🧍", "v_wbodyc_", "#fbf1e8"], ["w_transc", "交通", "Verkehr · HSK 6–9", "🚦", "v_wtransc_", "#e6eef4"], ["w_restc", "饭店", "Restaurant & Hotel · HSK 6–9", "🏨", "v_wrestc_", "#f6ece0"], ["w_foodc", "吃的", "Essen & Trinken · HSK 6–9", "🍜", "v_wfoodc_", "#fbf3e4"], ["w_colc", "颜色", "Farben & Formen · HSK 6–9", "🎨", "v_wcolc_", "#fdf6e9"], ["w_hobbyc", "爱好", "Hobbys & Sport · HSK 6–9", "⚽", "v_whobbyc_", "#eef6e4"]].forEach(function(a){SCENES.push(cardScene({id:a[0],place:a[1],de:a[2],icon:a[3],pre:a[4],bgc:a[5],plan:KPLAN}))})})();
+/* ===== 看图 extra scenes (Dec 2026): family tree, look-alikes, same-sound pairs, word partners ===== */
+/* --- family tree: where each relative sits decides the word (堂 = father's brother's children, 表 = mother's side) --- */
+(function(){
+  var A=.78,K1=.64,K2=.5;
+  var FT=[ /* key, word, look, options, scale */
+    ['yeye','爷爷','old',{top:'#8d5a35'},A],['nainai','奶奶','oldw',{top:'#8e63c7'},A],
+    ['waigong','外公','old',{top:'#2f8a4a',glasses:1},A],['waipo','外婆','oldw',{top:'#c0392b'},A],
+    ['shushu','叔叔','man',{top:'#3f7fd0'},A],['gugu','姑姑','woman',{top:'#f2a516'},A],['baba','爸爸','man',{top:'#2c4570',tie:1},A],
+    ['mama','妈妈','woman',{top:'#e0523f'},A],['jiujiu','舅舅','man',{top:'#4fa361'},A],['ayi','阿姨','woman',{top:'#f29bb8'},A],
+    ['tanggege','堂哥','boy',{top:'#3f7fd0'},K1],['tangjie','堂姐','girl',{top:'#f2a516'},K1],['tangdi','堂弟','boy',{top:'#5fb2e8'},K2],['tangmei','堂妹','girl',{top:'#f29bb8'},K2],
+    ['gege','哥哥','boy',{top:'#2c4570'},K1],['jiejie','姐姐','girl',{top:'#8e63c7'},K1],['didi','弟弟','boy',{top:'#4fa361'},K2],['meimei','妹妹','girl',{top:'#e0523f'},K2],
+    ['biaoge','表哥','boy',{top:'#2f8a4a'},K1],['biaojie','表姐','girl',{top:'#c0392b'},K1],['biaodi','表弟','boy',{top:'#f2a516'},K2],['biaomei','表妹','girl',{top:'#5fb2e8'},K2]];
+  FT.forEach(function(f){var o={face:'smile',y:0};for(var k in f[3])o[k]=f[3][k];
+    sp('ft_'+f[0],f[1],f[4]*150,f[4]*250,function(){return E(0,0,40*f[4],6,'#000',0).replace('/>',' opacity=".1"/>')+kp(f[2],0,o,f[4])})});
+  var P={yeye:[150,300],nainai:[270,300],waigong:[930,300],waipo:[1050,300],shushu:[70,530],gugu:[190,530],baba:[470,530],mama:[730,530],jiujiu:[1010,530],ayi:[1130,530],
+    tanggege:[35,750],tangjie:[105,750],tangdi:[175,750],tangmei:[240,750],gege:[425,750],jiejie:[510,750],didi:[690,750],meimei:[765,750],
+    biaoge:[955,750],biaojie:[1035,750],biaodi:[1100,750],biaomei:[1165,750]};
+  function ln(a,b,c,d){return L(a,b,c,d,4,'#c9b896')}
+  function bg(){var s=NR(-80,0,1360,760,'#f6f1e6')+NR(600,90,2,670,'#e6dcc6');
+    s+=T(300,118,0,'Vaterseite',16,'#9a8a6a')+T(900,118,0,'Mutterseite',16,'#9a8a6a');
+    /* grandparents → their children */
+    s+=ln(150,235,270,235)+ln(210,235,210,345)+ln(70,345,470,345)+[70,190,470].map(function(x){return ln(x,345,x,385)}).join('');
+    s+=ln(930,235,1050,235)+ln(990,235,990,345)+ln(730,345,1130,345)+[730,1010,1130].map(function(x){return ln(x,345,x,385)}).join('');
+    /* parents → us; 叔叔 → 堂…; 舅舅 → 表哥/表姐; 阿姨 → 表弟/表妹 */
+    s+=ln(470,465,730,465)+ln(600,465,600,585)+ln(425,585,765,585)+[425,510,600,690,765].map(function(x){return ln(x,585,x,615)}).join('');
+    s+=ln(70,545,70,585)+ln(35,585,240,585)+[35,105,175,240].map(function(x){return ln(x,585,x,615)}).join('');
+    s+=ln(1010,545,1010,585)+ln(955,585,1035,585)+[955,1035].map(function(x){return ln(x,585,x,615)}).join('');
+    s+=ln(1130,545,1130,600)+ln(1100,600,1165,600)+[1100,1165].map(function(x){return ln(x,600,x,650)}).join('');
+    s+=kheart(210,243,.8)+kheart(990,243,.8)+kheart(600,473,.8);
+    /* 我 */
+    s+='<circle cx="600" cy="682" r="66" fill="#f2c230" opacity=".25"/>'+G('translate(600 750)',kp('boy',0,{face:'smile',y:0,top:'#e0523f'},.58))+R(632,660,40,28,'#f2c230',8,2)+T(652,680,0,'我',18,K);
+    return s}
+  var items=Object.keys(P).map(function(k,i){return {id:'f'+i,s:'ft_'+k,x:P[k][0],y:P[k][1]}});
+  SCENES.push({id:'familytree',place:'家谱',en:'Stammbaum · Verwandte',icon:'🌳',vb:[-15,72,1230,700],static:1,bg:bg,items:items,slots:[],spots:[],
+    plan:['find','listen','name','find','tf','listen','find','type','name','listen','find','tone']});
+})();
+
+/* --- look-alikes side by side: you have to see the difference, not guess from the room --- */
+(function(){
+  function shelf(){var s=NR(0,0,1200,760,'#f4efe6')+NR(60,438,1080,16,'#c99560')+NR(60,454,1080,8,'#a87a4a')+NR(60,688,1080,16,'#c99560')+NR(60,704,1080,8,'#a87a4a');return s}
+  function row(keys,y,sc){var out=[],n=keys.length;keys.forEach(function(k,i){if(SP[k])out.push({s:k,x:Math.round(150+i*(900/(n-1||1))),y:y,sc:sc||1})});return out}
+  function mk(id,place,en,icon,r1,r2,s1,s2,bgf){var it=row(r1,438,s1).concat(row(r2,688,s2));it.forEach(function(o,i){o.id='l'+i});
+    SCENES.push({id:id,place:place,en:en,icon:icon,vb:[0,190,1200,570],static:1,bg:bgf||shelf,items:it,slots:[],spots:[],
+      plan:['find','find','listen','name','find','tf','listen','find','name','type','find','listen']})}
+  mk('look_table','碗还是盘子','Ähnliche Dinge · Geschirr','🥣',['cup','bowl','plate','bottle','kettle','teapot'],['spoon','fork','knife','chopsticks','pot','pan'],1.8,1.8);
+  mk('look_clothes','衣服比一比','Ähnliche Dinge · Kleidung','👕',['tshirt','shirt','sweater','coat','dress'],['skirt','jeans','trousers','shorts','sneakers','leathershoes','slippers'],.9,.9,
+    function(){return NR(0,0,1200,760,'#f3eef6')+NR(60,438,1080,6,'#b9a8c8')+NR(60,688,1080,6,'#b9a8c8')});
+  mk('look_ride','车比一比','Ähnliche Dinge · Fahrzeuge','🚗',['car','taxi','bus','truck'],['bicycle','motorbike','train','boat'],.75,.75,
+    function(){return NR(0,0,1200,760,'#e8edf2')+NR(0,430,1200,30,'#8a9096')+NR(0,680,1200,30,'#8a9096')});
+})();
+
+/* --- same sound, different tone or character: tap the one you hear --- */
+(function(){
+  function bare(p){return (p||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zü]/gi,'').toLowerCase()}
+  var byW={};Object.keys(SP).forEach(function(k){if(k.indexOf('v_')!==0)return;var w=SP[k].w;if(!w||!WORDS[w]||!WORDS[w].deck||isSent(w)||byW[w])return;byW[w]=k});
+  var g={};Object.keys(byW).forEach(function(w){var b=bare(W(w).p);if(!b)return;(g[b]=g[b]||[]).push(w)});
+  function tones(w){return (W(w).p||'').replace(/\s+/g,'').toLowerCase()}
+  var pairs=[];Object.keys(g).sort().forEach(function(b){var ws=g[b].slice(),done={};ws.forEach(function(x,i){if(done[x])return;for(var j=i+1;j<ws.length;j++){var y=ws[j];if(!done[y]&&tones(x)!==tones(y)){done[x]=done[y]=1;pairs.push([x,y]);return}}})});  /* only pairs you can tell apart by ear */
+  var per=4,n=Math.min(8,Math.floor(pairs.length/per));
+  for(var s=0;s<n;s++){var seq=[];pairs.slice(s*per,s*per+per).forEach(function(p){seq.push([byW[p[0]]],[byW[p[1]]])});
+    SCENES.push(cardScene({id:'sound'+(s+1),place:'同音不同字',de:'Gleicher Klang · '+(s+1),icon:'👂',seq:seq,bgc:'#eaf0f6',
+      plan:['listen','listen','tone','listen','find','listen','tone','name','listen','type']}))}
+})();
+
+/* --- word partners: the measure word and the verbs that go with a thing --- */
+var MWW={书:'本',词典:'本',杂志:'本',笔:'支',铅笔:'支',椅子:'把',伞:'把',雨伞:'把',刀:'把',钥匙:'把',桌子:'张',床:'张',纸:'张',照片:'张',票:'张',车票:'张',机票:'张',地图:'张',
+  衣服:'件',衬衫:'件',外套:'件',毛衣:'件',礼物:'件',裤子:'条',裙子:'条',鱼:'条',狗:'只',猫:'只',鸟:'只',鸡:'只',鞋:'双',袜子:'双',筷子:'双',手套:'双',眼镜:'副',
+  汽车:'辆',自行车:'辆',出租车:'辆',公共汽车:'辆',飞机:'架',树:'棵',花:'朵',房子:'座',楼:'座',山:'座',桥:'座',电脑:'台',电视:'台',冰箱:'台',空调:'台',
+  手机:'部',电影:'部',信:'封',药:'片',蛋糕:'块',手表:'块',门:'扇',窗户:'扇',灯:'盏',河:'条',路:'条',马:'匹',牛:'头',猪:'头',大象:'头',帽子:'顶',
+  包:'个',书包:'个',杯子:'个',碗:'个',苹果:'个',鸡蛋:'个',电话:'部',钱包:'个',行李箱:'个',医生:'位',老师:'位',学生:'个',朋友:'个',家:'个'};
+var COLL={书:['看','读','借'],报纸:['看'],电视:['看'],电影:['看'],地图:['看'],菜单:['看'],苹果:['吃','洗'],面条:['吃','煮'],米饭:['吃'],饺子:['包','吃'],面包:['吃','烤'],
+  水:['喝'],茶:['喝','泡'],咖啡:['喝'],牛奶:['喝'],啤酒:['喝'],汤:['喝'],药:['吃'],汽车:['开','修'],出租车:['打','坐'],自行车:['骑'],摩托车:['骑'],公共汽车:['坐'],
+  飞机:['坐'],火车:['坐'],船:['坐'],马:['骑'],衣服:['穿','洗'],衬衫:['穿'],裤子:['穿'],裙子:['穿'],外套:['穿'],毛衣:['穿'],运动鞋:['穿'],鞋:['穿'],袜子:['穿'],
+  帽子:['戴'],眼镜:['戴'],墨镜:['戴'],手套:['戴'],手表:['戴'],口罩:['戴'],围巾:['围'],领带:['系','打'],电话:['打','接'],门:['开','关'],窗户:['开','关'],灯:['开','关'],
+  空调:['开','关'],电脑:['用'],钢琴:['弹'],吉他:['弹'],篮球:['打'],足球:['踢'],风筝:['放'],歌:['唱'],信:['写','寄'],照片:['拍'],牙:['刷'],头发:['剪','洗','梳'],
+  房间:['打扫'],菜:['做','点'],车票:['买'],机票:['订','买'],护照:['办','带'],钱:['花','换','存'],伞:['打','带'],雨伞:['打','带'],椅子:['坐','搬'],沙发:['坐'],
+  桌子:['擦','搬'],碗:['洗'],盘子:['洗'],筷子:['用'],杯子:['洗'],狗:['养','遛'],猫:['养'],花:['浇','种','送'],树:['种'],蛋糕:['切','做'],礼物:['送'],
+  书包:['背'],包:['背'],行李箱:['拉'],作业:['做','写'],账单:['付'],鸡蛋:['煮'],床:['铺'],澡:['洗'],车:['开','修'],字:['写'],钥匙:['带','丢']};
+var VDE={看:'sehen, lesen',读:'lesen',借:'leihen',吃:'essen',洗:'waschen',煮:'kochen',包:'einwickeln',烤:'backen, rösten',喝:'trinken',泡:'aufbrühen',开:'fahren, öffnen, einschalten',
+  修:'reparieren',打:'schlagen, (Taxi) nehmen, spielen',坐:'sitzen, fahren mit',骑:'reiten, Rad fahren',穿:'anziehen (Kleidung, Schuhe)',戴:'tragen (Hut, Brille, Uhr)',
+  围:'umlegen',系:'binden',接:'abnehmen (Telefon)',关:'schließen, ausschalten',用:'benutzen',弹:'spielen (Saiten, Tasten)',踢:'kicken',放:'steigen lassen',唱:'singen',
+  写:'schreiben',寄:'schicken',拍:'fotografieren',刷:'putzen, bürsten',剪:'schneiden',梳:'kämmen',打扫:'putzen, sauber machen',做:'machen, kochen',点:'bestellen',
+  买:'kaufen',订:'buchen',办:'beantragen',带:'mitnehmen',花:'ausgeben',换:'wechseln',存:'sparen, einzahlen',搬:'tragen, rücken',擦:'abwischen',养:'halten (Tier)',
+  遛:'Gassi gehen',浇:'gießen',种:'pflanzen',送:'schenken',切:'schneiden',背:'auf dem Rücken tragen',拉:'ziehen',付:'bezahlen',铺:'machen (Bett)',丢:'verlieren'};
+var COLLV=[];(function(){var s={};Object.keys(COLL).forEach(function(w){COLL[w].forEach(function(v){if(!s[v]){s[v]=1;COLLV.push(v)}})})})();
+Object.keys(SP).forEach(function(k){var w=SP[k].w;if(w&&MWW[w]&&!MW[k])MW[k]=MWW[w]});
+

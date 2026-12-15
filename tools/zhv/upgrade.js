@@ -152,3 +152,16 @@ bodyFront=function(){var cx=300,sk='#f3cba8',skd='#e2b48e',skl='#f8dcc0',s='';
   s+=E(cx-22,193,8,6,'#fff',1.4)+E(cx+22,193,8,6,'#fff',1.4)+C(cx-21,193,4,'#6b4a2a',1)+C(cx+23,193,4,'#6b4a2a',1)+NE(cx-21,193,1.8,1.8,K)+NE(cx+23,193,1.8,1.8,K)+NE(cx-19.6,191.6,1,1,'#fff')+NE(cx+24.4,191.6,1,1,'#fff');
   s+=PL('M'+cx+' 200l-5 18q5 4 10 0',2)+NE(cx-40,214,9,6,'#f08a7a',.35)+NE(cx+40,214,9,6,'#f08a7a',.35)+P('M'+(cx-16)+' 230q16 12 32 0q-16 4-32 0z','#c0504a',1.8);
   return s};
+
+/* ===== Dec 2026: word partners, words from your listening, jump from a listening popup ===== */
+TYPES.coll='动宾 · Was macht man damit?';
+/* words you marked "I don't know this" in 播客 · 听力 · audiobooks (shared key zhl-words) come first */
+function listenMarked(){try{var o=JSON.parse(localStorage.getItem('zhl-words')||'{}');return Object.keys(o).filter(function(h){return WORDS[h]&&W(h).deck})}catch(e){return []}}
+var LMARK={};function refreshLM(){LMARK={};listenMarked().forEach(function(h){LMARK[h]=1})}refreshLM();
+window.addEventListener('storage',function(e){if(e.key==='zhl-words')refreshLM()});
+var _prio=priority;priority=function(h,t){return _prio(h,t)+(LMARK[h]?3:0)};
+var _pickNew=pickNew;pickNew=function(k){refreshLM();var m=Object.keys(LMARK).filter(function(h){return !S.cards[h]&&!W(h).s}).sort(function(a,b){return (PICT[b]?1:0)-(PICT[a]?1:0)}).slice(0,k);
+  var rest=_pickNew(k).filter(function(h){return m.indexOf(h)<0});return m.concat(rest).slice(0,k)};
+/* 🖼 from a listening popup: open the picture that shows this word */
+window.__dpJump=function(sec){if(!sec||sec.indexOf('w:')!==0)return;var h=sec.slice(2),tg={};tg[h]=1;var sc=PICT[h]?bestScene(tg):null;
+  if(!sc){go('words');return}TODAY=null;openScene(sc.id,'explore',tg)};

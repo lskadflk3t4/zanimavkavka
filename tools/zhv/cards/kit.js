@@ -88,4 +88,4 @@ function ktv(x,y,inner){return R(x-50,y-70,100,64,'#45403b',6)+R(x-44,y-64,88,52
 function kwall(x,y,w,h,c){return R(x-w/2,y-h,w,h,c||'#e9e4d8',3,2)}
 function kbld(x,w,h,c,sign){var s=R(x-w/2,-30-h,w,h,c||'#e9d7b8',3);for(var yy=-30-h+16;yy<-70;yy+=34)for(var xx=x-w/2+12;xx<x+w/2-20;xx+=30)s+=R(xx,yy,18,22,'#bfe3f5',2,1.6);if(sign)s+=R(x-w/2+10,-30-h-26,w-20,22,'#fff',4,1.8)+T(x,-30-h-10,0,sign,13,RED);return s}
 function kpair(a,b){return a+b}
-var KPLAN=['find','listen','name','build','tf','type','find','tone','listen','name','build','find'];
+var KPLAN=['find','listen','name','build','tf','mw','type','find','tone','coll','listen','name','build','find'];
