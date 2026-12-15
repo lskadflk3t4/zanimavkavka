@@ -246,12 +246,14 @@ Russian, German and Chinese also have meaning-first modes (the Mode row is split
 
 ## 🏷 Tags (December 2026)
 
-Every drill has tags. They filter the menu; every drill keeps its one place (Learn · Words · Listen · Write).
+Every drill has tags. They power the menu search, ⌘K search, Today → Focus and the Mistakes log.
+
+**Menu (December 2026, v3).** One switch at the top of the side menu (computer) and of the drill list (phone): **By language** (every language with the same four sections, *Grammar & usage · Words · Listening · Writing*; Беларуская, Словѣньскъ and Мосты as their own entries) or **By drill type** (Grammar · Prepositions & endings · Connectors · Words & phrases · Listening · Real speech · Writing & analysis · Cross-language, each drill with its flag). Each device remembers the choice. Both views show your pinned drills and the three you used last first, and one search field finds drills by name or `#tag` (Enter opens the first). The lists of drill types are `TYPES` in `shell/src/side.js`; a drill not listed there appears under *Other*.
 
 - **Skill:** Grammar · Usage (what people actually say: phrases, connectors, register) · Words · Listening · Pronunciation · Writing.
 - **Topic** (the same kind of drill in every language): Connectors · Prepositions · Endings & cases · Word order · Particles · Verbs · Phrases & chunks · Real speech · Academic & analysis. *Connectors* shows 关联词, Konnektoren, Связки, Connecteurs and Connectors together.
 - **Session:** ⏱ Quick (rounds of about 10 tasks) · 🔇 No sound · 🎧 Audio · ⌨ Typing.
-- **Where:** *🏷 Filter by tag* in the side menu (computer) and at the top of the drill list (phone). Tags combine (Grammar + ⏱ Quick); the count shows how many drills match, *Clear* resets. The filter stays on each device.
+- **Where:** type `#tag` in the menu's search field (`#connectors`, `#grammar #quick`); tags combine.
 - **Search (Ctrl+K):** `#connectors`, `#grammar #quick 中文` … lists the matching drills; `#` alone lists every tag, and choosing a 🏷 entry filters the menu.
 - **Today → Focus:** pick one tag; its drills come first in *Mistakes*, *Due for review* and in sessions (marked with the tag).
 - **Mistakes log:** a *Tag* filter next to Language and Type; *Review* then reviews only that tag.
@@ -399,6 +401,20 @@ The analysis is automatic (jieba, spaCy, pymorphy3), then filtered by rules writ
 ## Мосты · Bridges (EN · DE · RU · FR · 中文)
 
 A cross-language tab (`apps/bridge.html`) that links phrase books across five languages. Batch 1: all Redemittel from *Mittelpunkt B2/C1* (929 phrases in 88 sections) with English, French, Russian and Chinese (with pinyin) analogues and 115 “trap” notes on calques and false friends. Modes: Browse (search all five languages), Cards (spaced repetition + Anki export), Pick the analogue, Fill the gap (type or choose; Chinese gaps are whole words and accept pinyin) and Traps. Data: `bridge-rm.json`. Phrasal verbs (`bridge-pv.json`): all 60 units of *English Phrasal Verbs in Use Advanced*, plus the new verbs and meanings from the 25 units of *Work on your Phrasal Verbs* (Collins COBUILD) as sections WO-1–25 (1,172 entries in total: verbs, phrasal nouns and adjectives, each with a definition, an example with the particle as the gap, DE/RU/FR/中文 analogues and notes linking English particles to German/Russian prefixes). Collocations (`bridge-col.json`): *English Collocations in Use Advanced*, all 60 units (1,334 collocations in total, each with a definition, an example with the collocate as the gap, DE/RU/FR/中文 analogues and notes on calques such as *strong rain* → *heavy rain* or *make a party* → *have a party*).
+
+**December 2026: drills that teach, not only browse.** You choose one pair (e.g. RU → DE); questions show only those two languages, and the other three wait behind “＋” after you answer.
+- **Steps:** sets of up to 8 phrases from one situation, in four steps: meet → recognise → complete (typed) → write 3–5 sentences of your own, with *Copy for correction* (phrases + your text + a request, ready to paste to a teacher or to Claude). Progress per set and language pair.
+- **Situations:** the situation and what you want to say in your language; say or type it in the other, then compare with the model and other ways to say it from the same situation; grade yourself (Had it · Close · Missed).
+- **Heard (Redemittel):** 79 phrases occur in your own recordings (Deutsch → Hören, Русский → Аудирование; `bridge-heard.json`, built by `python3 tools/bridge/heard.py`). Listen, then pick the phrase; every answer box shows “🎧 Heard in your recordings” with ▶ and *open the recording*.
+- **Particles (phrasal verbs):** 58 phrasal verbs in 18 meaning groups (up = finished, off = cancel, out = discover…) next to the German and Russian prefixes that do the same job.
+- **Fix the calque:** 87 sentences with a typical transfer error (EN 43 · DE 16 · RU 15 · FR 13): tap the giveaway word, then write the sentence as a native speaker would; the note says where the error comes from.
+- **One noun · five verbs:** 28 nouns; pick the verb that goes with each in EN, DE, RU, FR and 中文 (make/treffen/принять/prendre/做 a decision).
+- **Where you use them:** Deutsch → Words → *Redemittel · Phrases* and English C2 → *Phrasal verbs*, *Collocations* open Мосты at that book in Steps (RU → DE, DE → EN). Progress is shared with the Мосты tab.
+- Data: `bridge-x.json` from `tools/bridge/build_x.py` (calques, noun + verb, particles; every wrong option checked to be wrong in that language).
+
+## Предлоги RU↔DE: English cues
+
+Every English cue is a full sentence whose context decides the preposition (*He got out of the car.* · *Dad brushed the snow off the car.* · *I’ll get it done by Friday.*). The cues are set by `python3 tools/rudeprep/cues.py`.
 
 ## Русский → Окончания и предлоги (endings & prepositions)
 
