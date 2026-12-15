@@ -167,6 +167,17 @@ Spaced repetition, a Mistakes tab and Stats as in the other drills; wrong answer
 
 In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Prepositions), **Settings → Почему? · Pourquoi ?** adds a second question after each answer: which rule explains the form (declension type and stem, adjective type, conjugation and alternations, how a participle or imperative is formed, how an aspect pair is built, what a preposition + case expresses). It is on by default and can be switched off. 💡 opens the card with the rule; the Progress tab shows the theory score separately from the practice score.
 
+## Picture words (中文 → 看图 · Picture words)
+
+`apps/zhv.html` has no generator of its own; `python3 tools/zhv/apply.py` patches it and can be re-run safely.
+- `tools/zhv/upgrade.js` + `tools/zhv/fixes.js` are injected between `/*<zhv-upgrade>*/` markers: about 90 redrawn pictures
+  (same keys, words, sizes and colour options, so scenes, quizzes and progress are unchanged), a detailed body figure for 身体
+  (fingers, elbows, knees, ankles, toes), every card clipped to its frame, redrawn cards 打折 / 豆角 / 胖 / 软, and an evening sky
+  in 街上 and 公园 when the moon is out.
+- `tools/zhv/datafix.py` corrects the word data from CHINESE101: wrong headword pinyin, example sentences that did not show their
+  word, tile pinyin, and regenerates all example-sentence pinyin with `tools/zhv/pinyin_gen.py` (words grouped, correct readings
+  of 还/长/得/觉/了/着/都, neutral tones, the tone changes of 一 and 不).
+
 ## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
 
 `apps/motion.html`, built by `python3 tools/motion/build.py` from `tools/motion/data.py` with the shared engine in `tools/ruth/engine.js`.
