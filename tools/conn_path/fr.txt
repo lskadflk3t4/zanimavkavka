@@ -1,0 +1,63 @@
+# Connectors path — French. Hand-written, checked one by one.
+# [tw] id ¦ sentence (___ = gap) ¦ right ¦ wrong ⁞ wrong ¦ English ¦ why
+
+[tw]
+alors_que ¦ Il fait beau à Nice, ___ il pleut à Paris. ¦ alors qu' ¦ au lieu d' ⁞ pourvu qu' ¦ It's sunny in Nice, whereas it's raining in Paris. ¦ Contrast between two facts, indicative: alors que.
+en_revanche ¦ Le loyer est élevé. ___, l'appartement est très lumineux. ¦ En revanche ¦ Alors que ⁞ Au lieu de ¦ The rent is high. On the other hand, the flat is very bright. ¦ A new sentence opposing the previous one: en revanche (alors que needs a main clause).
+au_lieu ¦ ___ te plaindre, aide-moi ! ¦ Au lieu de ¦ Alors que ⁞ Bien que ¦ Instead of complaining, help me! ¦ + infinitive: au lieu de.
+a_moins_que ¦ Nous partirons demain, ___ il ne fasse mauvais temps. ¦ à moins qu' ¦ pourvu qu' ⁞ au cas où ¦ We'll leave tomorrow, unless the weather is bad. ¦ Unless + subjunctive (with optional ne): à moins que.
+pourvu_que ¦ Tu peux sortir, ___ tu rentres avant minuit. ¦ pourvu que ¦ à moins que ⁞ au cas où ¦ You can go out, provided you're back before midnight. ¦ Provided that + subjunctive: pourvu que.
+a_condition ¦ Je te prête ma voiture, ___ tu me la rendes demain. ¦ à condition que ¦ au cas où ⁞ alors que ¦ I'll lend you my car on condition that you give it back tomorrow. ¦ On condition that + subjunctive: à condition que.
+au_cas_ou ¦ Prends un parapluie, ___ il pleuvrait. ¦ au cas où ¦ pourvu qu' ⁞ à moins qu' ¦ Take an umbrella in case it rains. ¦ In case + conditional: au cas où.
+avant_que ¦ Rentrons ___ il ne pleuve. ¦ avant qu' ¦ après qu' ⁞ dès qu' ¦ Let's go home before it rains. ¦ Before + subjunctive: avant que.
+apres_que ¦ Nous sommes sortis ___ la pluie s'est arrêtée. ¦ après que ¦ avant que ⁞ jusqu'à ce que ¦ We went out after the rain had stopped. ¦ After + indicative: après que.
+des_que ¦ Appelle-moi ___ tu seras arrivé. ¦ dès que ¦ avant que ⁞ jusqu'à ce que ¦ Call me as soon as you've arrived. ¦ As soon as + futur antérieur: dès que.
+jusqua_ce ¦ Attends ici ___ je revienne. ¦ jusqu'à ce que ¦ dès que ⁞ après que ¦ Wait here until I come back. ¦ Until + subjunctive (revienne): jusqu'à ce que.
+non_seulement ¦ Ce projet est ___ coûteux, ___ inutile. ¦ non seulement … mais encore ¦ soit … soit ⁞ ni … ni ¦ This project is not only expensive but also useless. ¦ Not only … but also: non seulement … mais (encore).
+ni_ni ¦ Il n'aime ___ le thé ___ le café. ¦ ni … ni ¦ soit … soit ⁞ non seulement … mais ¦ He likes neither tea nor coffee. ¦ With ne before the verb: ni … ni.
+soit_soit ¦ Vous pouvez payer ___ par carte, ___ en espèces. ¦ soit … soit ¦ ni … ni ⁞ non seulement … mais ¦ You can pay either by card or in cash. ¦ Either … or: soit … soit.
+voire ¦ Ce travail prendra des semaines, ___ des mois. ¦ voire ¦ donc ⁞ en revanche ¦ This work will take weeks, or even months. ¦ Or even: voire.
+cependant ¦ L'idée est séduisante. ___, elle paraît difficile à réaliser. ¦ Cependant ¦ Donc ⁞ En effet ¦ The idea is attractive. However, it seems hard to carry out. ¦ However: cependant.
+donc ¦ Il est malade ; il ne viendra ___ pas. ¦ donc ¦ cependant ⁞ en revanche ¦ He's ill, so he won't come. ¦ The consequence: donc.
+certes ¦ ___, ce film est long, mais il vaut la peine. ¦ Certes ¦ Donc ⁞ Puisque ¦ Admittedly, this film is long, but it's worth it. ¦ Concedes before a mais: certes.
+en_effet ¦ Il n'est pas venu. ___, il était malade. ¦ En effet ¦ Donc ⁞ Cependant ¦ He didn't come. Indeed, he was ill. ¦ Confirms with an explanation: en effet.
+puisque ¦ ___ tu es là, aide-moi à porter ces cartons. ¦ Puisque ¦ Bien que ⁞ Pour que ¦ Since you're here, help me carry these boxes. ¦ A cause we both know, indicative: puisque.
+dans_la_mesure ¦ Ce résultat est intéressant ___ il confirme notre hypothèse. ¦ dans la mesure où ¦ pour qu' ⁞ à moins qu' ¦ This result is interesting insofar as it confirms our hypothesis. ¦ Insofar as + indicative: dans la mesure où.
+dautant_que ¦ Je ne sortirai pas, ___ il commence à pleuvoir. ¦ d'autant qu' ¦ pour qu' ⁞ bien qu' ¦ I won't go out, all the more so as it's starting to rain. ¦ An extra reason, indicative: d'autant que.
+etant_donne ¦ ___ la réunion est annulée, nous pouvons partir plus tôt. ¦ Étant donné que ¦ Bien que ⁞ Pour que ¦ Given that the meeting is cancelled, we can leave earlier. ¦ Given that + indicative: étant donné que.
+sous_pretexte ¦ Il a refusé de venir ___ il était fatigué. ¦ sous prétexte qu' ¦ pour qu' ⁞ bien qu' ¦ He refused to come on the pretext that he was tired. ¦ A cause we think is false: sous prétexte que.
+non_que ¦ Je ne viendrai pas, ___ je sois fâché, mais je suis très occupé. ¦ non que ¦ puisque ⁞ parce que ¦ I won't come — not that I'm angry, but I'm very busy. ¦ A rejected cause + subjunctive (sois): non que.
+bien_que ¦ ___ il soit malade, il est venu travailler. ¦ Bien qu' ¦ Même s' ⁞ Puisqu' ¦ Although he's ill, he came to work. ¦ Although + subjunctive (soit): bien que.
+quoique ¦ ___ fatigué, il a terminé son rapport. ¦ Quoique ¦ Quoi que ⁞ Puisque ¦ Though tired, he finished his report. ¦ Although (in one word), here without a verb: quoique.
+quoi_que ¦ ___ tu fasses, fais-le bien. ¦ Quoi que ¦ Quoique ⁞ Bien que ¦ Whatever you do, do it well. ¦ Whatever (in two words): quoi que.
+meme_si ¦ ___ il pleut demain, nous irons à la plage. ¦ Même s' ¦ Bien qu' ⁞ À moins qu' ¦ Even if it rains tomorrow, we'll go to the beach. ¦ Even if + indicative (pleut): même si.
+encore_que ¦ Le film est réussi, ___ la fin soit un peu longue. ¦ encore que ¦ puisque ⁞ même si ¦ The film is a success, although the ending is a little long. ¦ Nuancing what precedes + subjunctive: encore que.
+a_mesure ¦ ___ le temps passait, il devenait plus calme. ¦ À mesure que ¦ Comme si ⁞ Bien que ¦ As time went by, he became calmer. ¦ Progressively: à mesure que.
+plus_plus ¦ ___ on lit, ___ on apprend. ¦ Plus … plus ¦ Le plus … le plus ⁞ Plus que … plus ¦ The more you read, the more you learn. ¦ No article and no que: plus …, plus.
+comme_si ¦ Il parle ___ il savait tout. ¦ comme s' ¦ même s' ⁞ bien qu' ¦ He talks as if he knew everything. ¦ As if + imparfait: comme si.
+ainsi_que ¦ Le directeur, ___ ses collaborateurs, assistera à la réunion. ¦ ainsi que ¦ alors que ⁞ en revanche ¦ The director, as well as his staff, will attend the meeting. ¦ As well as: ainsi que.
+dautant_plus ¦ Ce succès est ___ remarquable ___ l'équipe était très jeune. ¦ d'autant plus … que ¦ si … que ⁞ plus … plus ¦ This success is all the more remarkable because the team was very young. ¦ All the more … because: d'autant plus … que.
+afin_que ¦ Je parle lentement ___ tu me comprennes. ¦ afin que ¦ si bien que ⁞ parce que ¦ I'm speaking slowly so that you understand me. ¦ A purpose + subjunctive: afin que.
+de_crainte ¦ Il a pris un parapluie ___ il ne pleuve. ¦ de crainte qu' ¦ afin qu' ⁞ pourvu qu' ¦ He took an umbrella for fear it might rain. ¦ For fear that + subjunctive with ne: de crainte que.
+en_sorte ¦ Fais ___ tout soit prêt à huit heures. ¦ en sorte que ¦ si bien que ⁞ de crainte que ¦ Make sure everything is ready by eight. ¦ An aim + subjunctive: faire en sorte que.
+tant_que ¦ Tu ne sortiras pas ___ tu n'auras pas fini tes devoirs. ¦ tant que ¦ depuis que ⁞ dès que ¦ You won't go out as long as you haven't finished your homework. ¦ As long as: tant que.
+depuis_que ¦ ___ il habite à Lyon, il fait du vélo tous les jours. ¦ Depuis qu' ¦ Avant qu' ⁞ Jusqu'à ce qu' ¦ Since he's been living in Lyon, he cycles every day. ¦ From then until now, indicative: depuis que.
+a_peine ¦ ___ étais-je rentré que le téléphone a sonné. ¦ À peine ¦ Dès que ⁞ Depuis que ¦ Hardly had I come home when the phone rang. ¦ At the start with inversion (étais-je): à peine … que.
+dailleurs ¦ Je n'ai pas envie de sortir ; ___, il est trop tard. ¦ d'ailleurs ¦ en revanche ⁞ cependant ¦ I don't feel like going out; besides, it's too late. ¦ Adds another argument: d'ailleurs.
+par_ailleurs ¦ Le rapport souligne les retards. ___, il recommande de nouvelles mesures. ¦ Par ailleurs ¦ Puisque ⁞ Au lieu de ¦ The report highlights the delays. Furthermore, it recommends new measures. ¦ Furthermore, in another respect: par ailleurs.
+tantot ¦ ___ il rit, ___ il pleure. ¦ Tantôt … tantôt ¦ Ni … ni ⁞ Plus … plus ¦ One moment he laughs, the next he cries. ¦ Alternating: tantôt …, tantôt.
+autrement_dit ¦ Il a démissionné ; ___, il ne travaille plus chez nous. ¦ autrement dit ¦ quant à ⁞ or ¦ He has resigned; in other words, he no longer works for us. ¦ The same thing in other words: autrement dit.
+quant_a ¦ Marie part en Italie. ___ moi, je reste ici. ¦ Quant à ¦ Autrement dit ⁞ Or ¦ Marie is going to Italy. As for me, I'm staying here. ¦ As for: quant à.
+or ¦ Tous les hommes sont mortels. ___, Socrate est un homme. Donc Socrate est mortel. ¦ Or ¦ Donc ⁞ Quant à ¦ All men are mortal. Now, Socrates is a man. So Socrates is mortal. ¦ Introduces the decisive fact: or.
+si_bien_que ¦ Il a beaucoup neigé, ___ les routes sont fermées. ¦ si bien que ¦ afin que ⁞ bien que ¦ It snowed a lot, so that the roads are closed. ¦ A real result + indicative: si bien que.
+au_point_que ¦ Il était fatigué ___ il s'est endormi au cinéma. ¦ au point qu' ¦ pour qu' ⁞ bien qu' ¦ He was so tired that he fell asleep at the cinema. ¦ To the point that: au point que.
+aussi_inv ¦ Le train était en retard ; ___ avons-nous manqué la correspondance. ¦ aussi ¦ donc ⁞ alors ¦ The train was late, and so we missed the connection. ¦ Followed by inversion (avons-nous): aussi.
+partant ¦ Il n'avait plus d'argent, et ___ plus d'amis. ¦ partant ¦ pourtant ⁞ toutefois ¦ He had no money left, and consequently no friends. ¦ Literary "consequently": partant (not pourtant!).
+si_que ¦ ___ intelligent ___ il soit, il ne peut pas tout savoir. ¦ Si … que ¦ Plus … plus ⁞ Tant … que ¦ However intelligent he may be, he can't know everything. ¦ Si + adjective + que + subjunctive.
+quelque_que ¦ ___ efforts ___ vous fassiez, vous n'y arriverez pas. ¦ Quelques … que ¦ Si … que ⁞ Plus … plus ¦ Whatever efforts you make, you won't manage. ¦ Quelque + noun (agreed) + que + subjunctive.
+quand_bien ¦ ___ il me supplierait, je ne céderais pas. ¦ Quand bien même ¦ Bien qu' ⁞ Puisqu' ¦ Even if he begged me, I wouldn't give in. ¦ Conditional in both clauses: quand bien même.
+pour_autant ¦ Il est riche ; il n'est pas ___ heureux. ¦ pour autant ¦ partant ⁞ voire ¦ He is rich; he isn't happy for all that. ¦ For all that: pour autant.
+il_nen_reste ¦ Le projet a des défauts. ___ qu'il représente un progrès. ¦ Il n'en reste pas moins ¦ Autrement dit ⁞ Par conséquent ¦ The project has flaws. The fact remains that it represents progress. ¦ The fact remains that: il n'en reste pas moins que.
+pour_peu_que ¦ ___ on l'encourage, il fera des progrès. ¦ Pour peu qu' ¦ Pour qu' ⁞ Puisqu' ¦ If he gets even a little encouragement, he'll make progress. ¦ If only a little + subjunctive: pour peu que.
+si_tant_est ¦ Il nous aidera, ___ qu'il ait le temps. ¦ si tant est ¦ si bien ⁞ d'autant ¦ He'll help us — assuming he has the time. ¦ Assuming that (doubtful) + subjunctive: si tant est que.
+pour_peu ¦ ___ qu'il accepte, qui paiera le voyage ? ¦ À supposer ¦ Étant donné ⁞ Si bien ¦ Supposing he accepts, who will pay for the trip? ¦ Supposing + subjunctive (accepte): à supposer que.

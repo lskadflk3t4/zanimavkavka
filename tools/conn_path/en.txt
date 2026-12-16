@@ -1,0 +1,65 @@
+# Connectors path — English. Hand-written, checked one by one.
+# [tw] id ¦ sentence (___ = gap) ¦ right ¦ wrong ⁞ wrong ¦ English (empty) ¦ why
+
+[tw]
+although ¦ ___ it was raining, we went out. ¦ Although ¦ Despite ⁞ However ¦  ¦ A full clause follows (it was raining): although. Despite needs a noun or -ing.
+even_though ¦ She kept smiling, ___ she was furious inside. ¦ even though ¦ even if ⁞ unless ¦  ¦ A real fact, stressed: even though. Even if is hypothetical.
+however_adj ¦ ___ hard he tried, he couldn't open the door. ¦ However ¦ Although ⁞ Whatever ¦  ¦ However + adverb = no matter how.
+whatever ¦ ___ you decide, I'll support you. ¦ Whatever ¦ However ⁞ Whereas ¦  ¦ No matter what: whatever.
+granted ¦ ___, the plan is risky, but it's our best option. ¦ Granted ¦ Hence ⁞ Unless ¦  ¦ Concedes a point before but: granted.
+nonetheless ¦ The evidence was weak. ___, the jury convicted him. ¦ Nonetheless ¦ Hence ⁞ Moreover ¦  ¦ Despite that: nonetheless.
+whereas ¦ Tom is outgoing, ___ his sister is very shy. ¦ whereas ¦ by contrast ⁞ so that ¦  ¦ Joins two contrasting clauses in one sentence: whereas.
+by_contrast ¦ Northern Europe is wet. ___, the south is dry. ¦ By contrast ¦ Whereas ⁞ Hence ¦  ¦ A new sentence: by contrast (whereas cannot start a sentence on its own here).
+rather_than ¦ I'd prefer to walk ___ take the bus. ¦ rather than ¦ instead ⁞ whereas ¦  ¦ Rather than + bare infinitive.
+yet ¦ He is rich, ___ he lives very simply. ¦ yet ¦ so ⁞ hence ¦  ¦ A surprising contrast: yet.
+provided ¦ You can borrow my car, ___ you bring it back by six. ¦ provided ¦ unless ⁞ otherwise ¦  ¦ On condition that: provided.
+unless ¦ We'll go for a walk ___ it rains. ¦ unless ¦ provided ⁞ whether ¦  ¦ If it does not: unless.
+supposing ¦ ___ you won the lottery, what would you do? ¦ Supposing ¦ Unless ⁞ Whereas ¦  ¦ Imagining a situation: supposing.
+otherwise ¦ Leave now; ___ you'll miss the train. ¦ otherwise ¦ unless ⁞ hence ¦  ¦ If not: otherwise (unless would need a clause after it).
+whether_or ¦ I'm going, ___ you like it or not. ¦ whether ¦ unless ⁞ whatever ¦  ¦ Regardless of: whether … or not.
+not_only ¦ ___ did he arrive late, but he also forgot the tickets. ¦ Not only ¦ Moreover ⁞ Both ¦  ¦ Fronted not only takes inversion (did he arrive).
+let_alone ¦ I can't afford a car, ___ a house. ¦ let alone ¦ moreover ⁞ as well as ¦  ¦ Still less: let alone, after a negative.
+moreover ¦ The flat is too small. ___, it's far too expensive. ¦ Moreover ¦ Nonetheless ⁞ Hence ¦  ¦ Adds a point: moreover.
+nor ¦ He didn't call, ___ did he write. ¦ nor ¦ or ⁞ so ¦  ¦ And … not, with inversion: nor did he.
+both_and ¦ She speaks ___ French ___ German fluently. ¦ both … and ¦ either … nor ⁞ neither … or ¦  ¦ The pairs are fixed: both … and, either … or, neither … nor.
+that_is ¦ The course lasts a semester, ___ about four months. ¦ that is ¦ that said ⁞ in turn ¦  ¦ In other words: that is.
+that_said ¦ The hotel was expensive. ___, the service was excellent. ¦ That said ¦ That is ⁞ In turn ¦  ¦ Even so: that said.
+indeed ¦ The task was difficult; ___, it was almost impossible. ¦ indeed ¦ that said ⁞ in turn ¦  ¦ Confirms and goes further: indeed.
+in_short ¦ The food was cold, the staff were rude and the bill was wrong. ___, it was a disaster. ¦ In short ¦ In turn ⁞ Granted ¦  ¦ Summing up: in short.
+in_turn ¦ Higher prices reduce demand, which ___ leads to lower production. ¦ in turn ¦ in short ⁞ that said ¦  ¦ A chain of consequences: in turn.
+to_be_sure ¦ ___, the theory has its weaknesses, but it explains most of the data. ¦ To be sure ¦ Hence ⁞ In turn ¦  ¦ Concedes before but: to be sure.
+hence ¦ The road was closed, ___ the delay. ¦ hence ¦ consequently ⁞ therefore ¦  ¦ Hence can stand directly before a noun.
+consequently ¦ He didn't revise. ___, he failed the exam. ¦ Consequently ¦ Whereas ⁞ Nonetheless ¦  ¦ As a result: consequently.
+so_that_res ¦ It was ___ cold ___ the lake froze. ¦ so … that ¦ such … that ⁞ too … to ¦  ¦ So + adjective … that (such needs a noun).
+thereby ¦ The company cut its prices, ___ attracting new customers. ¦ thereby ¦ hence ⁞ whereas ¦  ¦ By that means + -ing: thereby.
+the_moment ¦ Call me ___ you arrive. ¦ the moment ¦ by the time ⁞ until ¦  ¦ As soon as: the moment.
+by_the_time ¦ ___ we got to the station, the train had left. ¦ By the time ¦ Until ⁞ Unless ¦  ¦ Before a deadline, with the past perfect: by the time.
+until ¦ Wait here ___ I come back. ¦ until ¦ by the time ⁞ unless ¦  ¦ Up to that moment: until.
+no_sooner ¦ ___ had she sat down than the phone rang. ¦ No sooner ¦ Hardly ⁞ As soon as ¦  ¦ No sooner … than (hardly goes with when).
+hardly ¦ ___ had we left when it started to rain. ¦ Hardly ¦ No sooner ⁞ As soon as ¦  ¦ Hardly … when (no sooner goes with than).
+so_that ¦ Speak slowly ___ everyone can understand. ¦ so that ¦ so as ⁞ in order to ¦  ¦ A clause with its own subject: so that.
+so_as ¦ He left early ___ miss the train. ¦ so as not to ¦ so that not to ⁞ in order that not ¦  ¦ Negative purpose with an infinitive: so as not to.
+lest ¦ He hid the letter ___ anyone find it. ¦ lest ¦ unless ⁞ so that ¦  ¦ For fear that + bare subjunctive (find): lest.
+with_a_view ¦ They bought the land ___ building a hotel. ¦ with a view to ¦ in order to ⁞ so as to ¦  ¦ + -ing: with a view to.
+the_more ¦ ___ you practise, ___ you'll get. ¦ The more … the better ¦ More … more ⁞ The more … better ¦  ¦ The … the, with the in both halves.
+as_if ¦ He behaves ___ he were the boss. ¦ as if ¦ as ⁞ like ¦  ¦ Unreal comparison + were: as if.
+just_as ¦ ___ the Romans built roads, ___ the Chinese built canals. ¦ Just as … so ¦ As if … so ⁞ Whereas … so ¦  ¦ In the same way: just as …, so.
+no_more_than ¦ I'm ___ a magician ___ you are. ¦ no more … than ¦ not more … as ⁞ no more … as ¦  ¦ Just as little: no more … than.
+seeing_that ¦ ___ you're here, you might as well help. ¦ Seeing that ¦ Even though ⁞ In order that ¦  ¦ Since, considering that: seeing that.
+owing_to ¦ The flight was cancelled ___ the storm. ¦ owing to ¦ because ⁞ in that ¦  ¦ Before a noun: owing to (because needs of).
+inasmuch ¦ The study is useful ___ it confirms earlier findings. ¦ inasmuch as ¦ whereas ⁞ so that ¦  ¦ To the extent that: inasmuch as.
+in_that ¦ The two plans differ ___ one is much cheaper. ¦ in that ¦ so that ⁞ unless ¦  ¦ In the sense that: in that.
+for ¦ He left at once, ___ he knew they were coming. ¦ for ¦ so ⁞ unless ¦  ¦ Literary "because", always second: for.
+albeit ¦ It was a small, ___ important, step. ¦ albeit ¦ despite ⁞ whereas ¦  ¦ Before a word or phrase, not a clause: albeit.
+much_as ¦ ___ I admire her, I can't agree with her. ¦ Much as ¦ So much ⁞ Even ¦  ¦ Although very much: much as.
+adj_as ¦ ___, she kept walking. ¦ Tired as she was ¦ As tired she was ⁞ Tired as was she ¦  ¦ Adjective + as + subject + verb.
+notwithstanding ¦ These objections ___, the plan was approved. ¦ notwithstanding ¦ despite ⁞ although ¦  ¦ notwithstanding can follow its noun; despite cannot.
+for_all ¦ ___ his money, he isn't happy. ¦ For all ¦ Although ⁞ Despite of ¦  ¦ Despite all + noun: for all.
+be_that ¦ The plan is expensive. ___, we have no alternative. ¦ Be that as it may ¦ Be that it may ⁞ As it may be that ¦  ¦ The fixed formula: be that as it may.
+in_the_event ¦ ___ of a fire, use the stairs. ¦ In the event ¦ In spite ⁞ On condition ¦  ¦ If it happens: in the event of.
+but_for ¦ ___ your help, I would have failed. ¦ But for ¦ Except ⁞ Unless ¦  ¦ Without, before a noun: but for.
+should_inv ¦ ___ you need any help, please call me. ¦ Should ¦ Would ⁞ Were ¦  ¦ A condition without if: Should + subject + verb.
+had_inv ¦ ___ I known, I would have come earlier. ¦ Had ¦ If ⁞ Have ¦  ¦ Past unreal condition without if: Had I known.
+so_much ¦ He loved the city, ___ he decided to stay forever. ¦ so much so that ¦ so much that ⁞ such so that ¦  ¦ After a comma: so much so that.
+so_adj_inv ¦ ___ the storm that all flights were cancelled. ¦ So severe was ¦ So severe it was ⁞ Such severe was ¦  ¦ Fronted so + adjective takes inversion: So severe was the storm.
+whereupon ¦ He insulted the referee, ___ he was sent off. ¦ whereupon ¦ whereas ⁞ so that ¦  ¦ At which point: whereupon.
