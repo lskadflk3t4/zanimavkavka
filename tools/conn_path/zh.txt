@@ -1,0 +1,155 @@
+# Connectors path — Chinese. Hand-written, checked one by one. Pinyin is added by build.py.
+# Readings the converter gets wrong: write them after the character, e.g. 得{děi}.
+# [tw] id ¦ sentence (___ = gap) ¦ right ¦ wrong ⁞ wrong ¦ English ¦ why
+# [ord] id ¦ English ¦ right sentence ¦ wrong ⁞ wrong ¦ why
+# [cls] id ¦ codes, one per part: F before or after the subject · A after the subject (adverb) · S starts the clause · E ends the clause
+
+[tw]
+yihou ¦ 我吃完饭___，就去洗碗。 ¦ 以后 ¦ 以前 ⁞ 一边 ¦ After I finish eating, I'll go and wash the dishes. ¦ First eat, then wash: … 以后.
+yiqian ¦ 上飞机___，要先过{guò}安检。 ¦ 以前 ¦ 以后 ⁞ 的时候 ¦ Before boarding the plane you have to go through security. ¦ Security comes first (先): … 以前.
+deshihou ¦ 我小___，很喜欢画画儿。 ¦ 的时候 ¦ 以后 ⁞ 以前 ¦ When I was little, I loved drawing. ¦ A period of time: … 的时候.
+yi_jiu ¦ 他___到家___开始做饭。 ¦ 一 … 就 ¦ 又 … 又 ⁞ 越 … 越 ¦ As soon as he gets home, he starts cooking. ¦ As soon as: 一 + verb … 就 + verb.
+budan_erqie ¦ 她___会说英语，___会说法语。 ¦ 不但 … 而且 ¦ 一边 … 一边 ⁞ 越 … 越 ¦ She can speak not only English but also French. ¦ Not only … but also: 不但 … 而且.
+erqie ¦ 这家饭馆很便宜，___菜也很好吃。 ¦ 而且 ¦ 但是 ⁞ 所以 ¦ This restaurant is cheap, and the food is good too. ¦ Two good things, no contrast: 而且.
+yibian ¦ 他喜欢___听音乐___写作业。 ¦ 一边 … 一边 ¦ 越 … 越 ⁞ 不是 … 而是 ¦ He likes to listen to music while doing his homework. ¦ Two actions at the same time: 一边 … 一边.
+you_you ¦ 这个苹果___大___甜。 ¦ 又 … 又 ¦ 一边 … 一边 ⁞ 先 … 然后 ¦ This apple is both big and sweet. ¦ Two qualities: 又 + adjective … 又 + adjective.
+huozhe ¦ 你可以坐地铁___坐公交车去。 ¦ 或者 ¦ 还是 ⁞ 而且 ¦ You can go by underground or by bus. ¦ "Or" in a statement: 或者 (还是 is for questions).
+yinwei_suoyi ¦ ___今天太累了，___我不想出去。 ¦ 因为 … 所以 ¦ 一边 … 一边 ⁞ 越 … 越 ¦ Because I'm too tired today, I don't want to go out. ¦ Reason first, result second: 因为 … 所以.
+yinwei ¦ 我没去上课，___我生病了。 ¦ 因为 ¦ 所以 ⁞ 但是 ¦ I didn't go to class because I was ill. ¦ The reason comes second: 因为.
+youyu ¦ ___天气原因，航班推迟了。 ¦ 由于 ¦ 所以 ⁞ 虽然 ¦ Owing to the weather, the flight was delayed. ¦ Written "owing to": 由于.
+jiran ¦ ___你已经决定了，我们就不说什么了。 ¦ 既然 ¦ 虽然 ⁞ 只有 ¦ Since you've already decided, we won't say anything more. ¦ A fact both accept, followed by 就: 既然 … 就.
+nanguai ¦ 他昨天晚上没睡觉，___今天这么累。 ¦ 难怪 ¦ 虽然 ⁞ 即使 ¦ He didn't sleep last night — no wonder he's so tired today. ¦ Now the reason is clear: 难怪.
+suoyi ¦ 外面下雨了，___我们不去公园了。 ¦ 所以 ¦ 但是 ⁞ 因为 ¦ It's raining outside, so we're not going to the park. ¦ The result: 所以.
+jieguo ¦ 我早上六点就出门了，___还是迟到了。 ¦ 结果 ¦ 所以 ⁞ 因为 ¦ I left home at six in the morning, and in the end I was still late. ¦ An unexpected outcome: 结果.
+yinci ¦ 这种药副作用很大，___医生不建议长期服用。 ¦ 因此 ¦ 但是 ⁞ 因为 ¦ This medicine has strong side effects, so doctors don't recommend taking it for long. ¦ Formal "therefore": 因此.
+yushi ¦ 他看到门开着，___走了进去。 ¦ 于是 ¦ 但是 ⁞ 因为 ¦ He saw the door was open, so he walked in. ¦ What happened next in a story: 于是.
+keshi ¦ 这件衣服很漂亮，___太贵了。 ¦ 可是 ¦ 所以 ⁞ 而且 ¦ This piece of clothing is very pretty, but it's too expensive. ¦ But: 可是 / 但是.
+buguo ¦ 这个办法不错，___我们还得{děi}再想想。 ¦ 不过 ¦ 所以 ⁞ 因为 ¦ This idea is not bad, but we still need to think about it. ¦ A softer "but": 不过.
+que ¦ 大家都去了，他___没去。 ¦ 却 ¦ 但是 ⁞ 所以 ¦ Everyone went, but he didn't. ¦ The gap is after the subject (他): only the adverb 却 can go there.
+fan_er ¦ 吃了药以后，他的病不但没好，___更严重了。 ¦ 反而 ¦ 于是 ⁞ 难怪 ¦ After taking the medicine, his illness didn't get better — on the contrary, it got worse. ¦ The opposite of what you'd expect: 不但没 … 反而.
+bushi_ershi ¦ 他___不想去，___没有时间。 ¦ 不是 … 而是 ¦ 一边 … 一边 ⁞ 越 … 越 ¦ It's not that he doesn't want to go; he doesn't have time. ¦ Corrects a wrong idea: 不是 … 而是.
+ruguo_jiu ¦ ___明天下雨，我们___不去爬山了。 ¦ 如果 … 就 ¦ 虽然 … 但是 ⁞ 因为 … 所以 ¦ If it rains tomorrow, we won't go hiking. ¦ The second gap is after the subject: only 就 fits there.
+dehua ¦ 你累了___，就休息一下吧。 ¦ 的话 ¦ 所以 ⁞ 但是 ¦ If you're tired, have a rest. ¦ "If" at the end of the condition: … 的话.
+yaoshi ¦ ___你不喜欢，就别买了。 ¦ 要是 ¦ 虽然 ⁞ 不但 ¦ If you don't like it, don't buy it. ¦ Spoken "if": 要是 … 就.
+zhiyao ¦ ___你努力，就一定能学好汉语。 ¦ 只要 ¦ 只有 ⁞ 虽然 ¦ As long as you work hard, you can definitely learn Chinese well. ¦ With 就: 只要 (只有 goes with 才).
+zhiyou ¦ ___多练习，才能说得流利。 ¦ 只有 ¦ 只要 ⁞ 虽然 ¦ Only by practising a lot can you speak fluently. ¦ With 才: 只有 (only if).
+yue_yue ¦ 雨___下___大。 ¦ 越 … 越 ¦ 又 … 又 ⁞ 一边 … 一边 ¦ The rain is getting heavier and heavier. ¦ The more … the more: 越 … 越.
+yuelaiyue ¦ 天气___冷了。 ¦ 越来越 ¦ 一边 ⁞ 不但 ¦ The weather is getting colder and colder. ¦ More and more: 越来越 + adjective.
+xiang_yiyang ¦ 她的汉语说得___中国人___好。 ¦ 像 … 一样 ¦ 越 … 越 ⁞ 又 … 又 ¦ She speaks Chinese as well as a Chinese person. ¦ As … as: 像 … 一样.
+yuqi ¦ 天气这么好，___在家里睡觉，___出去走走。 ¦ 与其 … 不如 ¦ 虽然 … 但是 ⁞ 一边 … 一边 ¦ The weather is so nice — rather than sleeping at home, better go out for a walk. ¦ Rather than … better to: 与其 … 不如.
+ningke ¦ 我___走路，___坐他的车。 ¦ 宁可 … 也不 ¦ 一边 … 一边 ⁞ 越 … 越 ¦ I'd rather walk than take his car. ¦ Would rather … than: 宁可 … 也不.
+suiran_danshi ¦ ___他很忙，___每天都给妈妈打电话。 ¦ 虽然 … 但是 ¦ 一边 … 一边 ⁞ 越 … 越 ¦ Although he's very busy, he calls his mum every day. ¦ Although … (but): 虽然 … 但是 — Chinese keeps both halves.
+suiran_haishi ¦ 虽然下雨了，我们___去了公园。 ¦ 还是 ¦ 但是 ⁞ 所以 ¦ Although it rained, we still went to the park. ¦ The gap is after the subject (我们): only 还是 can go there.
+jishi ¦ ___明天下大雨，比赛___照常进行。 ¦ 即使 … 也 ¦ 虽然 … 但是 ⁞ 因为 … 所以 ¦ Even if it rains heavily tomorrow, the match will go ahead as usual. ¦ A hypothetical that changes nothing: 即使 … 也.
+jiusuan ¦ ___你不说，我___知道。 ¦ 就算 … 也 ¦ 因为 … 所以 ⁞ 一 … 就 ¦ Even if you don't tell me, I know. ¦ Spoken "even if": 就算 … 也.
+jinguan ¦ ___他已经很努力了，___没有通过考试。 ¦ 尽管 … 还是 ¦ 只要 … 就 ⁞ 因为 … 所以 ¦ Even though he worked very hard, he still didn't pass the exam. ¦ Even though (fact): 尽管 … 还是.
+napa ¦ ___只有一点儿希望，我们___不能放弃。 ¦ 哪怕 … 也 ¦ 只有 … 才 ⁞ 因为 … 所以 ¦ Even if there's only a little hope, we can't give up. ¦ A strong "even if": 哪怕 … 也.
+weile ¦ ___学好汉语，他每天看中国电影。 ¦ 为了 ¦ 因为 ⁞ 所以 ¦ In order to learn Chinese well, he watches Chinese films every day. ¦ The purpose comes first: 为了.
+hao ¦ 早点儿睡，明天___早起。 ¦ 好 ¦ 为了 ⁞ 所以 ¦ Go to bed early so you can get up early tomorrow. ¦ Spoken "so that", right before the verb: 好.
+mian_de ¦ 多穿点儿衣服，___感冒。 ¦ 免得 ¦ 为了 ⁞ 因为 ¦ Put on more clothes so you don't catch a cold. ¦ So as not to: 免得.
+xian_ranhou ¦ 我们___吃饭，___去看电影。 ¦ 先 … 然后 ¦ 越 … 越 ⁞ 又 … 又 ¦ We'll eat first, then go to the cinema. ¦ First … then: 先 … 然后.
+deng_zai ¦ ___你回来___说吧。 ¦ 等 … 再 ¦ 一 … 就 ⁞ 越 … 越 ¦ Let's talk about it when you get back. ¦ Wait until …, then: 等 … 再.
+gang_jiu ¦ 我___到家，雨___下起来了。 ¦ 刚 … 就 ¦ 又 … 又 ⁞ 越 … 越 ¦ I had just got home when it started to rain. ¦ Had just … when: 刚 … 就.
+zicong ¦ ___他来了北京以后，每天都很忙。 ¦ 自从 ¦ 因为 ⁞ 如果 ¦ Ever since he came to Beijing, he has been busy every day. ¦ Ever since: 自从 … 以后.
+qishi ¦ 大家都以为他是日本人，___他是韩国人。 ¦ 其实 ¦ 比如 ⁞ 所以 ¦ Everyone thought he was Japanese; actually, he's Korean. ¦ The truth, against what people think: 其实.
+duile ¦ 明天见！___，你的书还在我这儿。 ¦ 对了 ¦ 比如 ⁞ 总之 ¦ See you tomorrow! Oh, by the way, your book is still at my place. ¦ Remembering something: 对了.
+biru ¦ 我喜欢运动，___跑步、游泳。 ¦ 比如 ¦ 其实 ⁞ 所以 ¦ I like sport, for example running and swimming. ¦ For example: 比如.
+fanzheng ¦ 你去不去都行，___我要去。 ¦ 反正 ¦ 比如 ⁞ 所以 ¦ Whether you go or not is up to you — I'm going anyway. ¦ Anyway, whatever happens: 反正.
+yejiushishuo ¦ 他下个月退休，___，他还能工作三十天。 ¦ 也就是说 ¦ 比如 ⁞ 对了 ¦ He retires next month, that is to say, he can work thirty more days. ¦ In other words: 也就是说.
+zongzhi ¦ 有的人喜欢吃辣，有的人不喜欢。___，每个人的口味都不一样。 ¦ 总之 ¦ 比如 ⁞ 对了 ¦ Some people like spicy food, some don't. In short, everyone's taste is different. ¦ Summing up: 总之.
+buguan ¦ ___天气怎么样，他每天都去跑步。 ¦ 不管 ¦ 虽然 ⁞ 如果 ¦ Whatever the weather, he goes running every day. ¦ With a question word (怎么样) and 都: 不管.
+fouze ¦ 快点儿走，___我们要迟到了。 ¦ 不然 ¦ 所以 ⁞ 因为 ¦ Walk faster, otherwise we'll be late. ¦ Otherwise: 不然 / 否则.
+chufei ¦ ___你亲自去，___他不会同意的。 ¦ 除非 … 否则 ¦ 只要 … 就 ⁞ 如果 … 就 ¦ Unless you go in person, he won't agree. ¦ Unless … otherwise: 除非 … 否则.
+wanyi ¦ 带上雨伞吧，___下雨呢。 ¦ 万一 ¦ 因为 ⁞ 虽然 ¦ Take an umbrella, in case it rains. ¦ In case something bad happens: 万一.
+lian_dou ¦ 这个字太难了，___老师___不认识。 ¦ 连 … 都 ¦ 又 … 又 ⁞ 越 … 越 ¦ This character is so hard that even the teacher doesn't know it. ¦ Even: 连 + the surprising item + 都.
+zaishuo ¦ 今天太晚了，___外面还在下雨，明天再去吧。 ¦ 再说 ¦ 比如 ⁞ 于是 ¦ It's too late today; besides, it's still raining — let's go tomorrow. ¦ Adds another reason: 再说.
+yaome ¦ ___你去，___我去，总得有一个人去。 ¦ 要么 … 要么 ¦ 不但 … 而且 ⁞ 越 … 越 ¦ Either you go or I go — one of us has to. ¦ Either … or: 要么 … 要么.
+yifangmian ¦ ___我想出国留学，___又舍不得离开家人。 ¦ 一方面 … 另一方面 ¦ 越 … 越 ⁞ 一 … 就 ¦ On the one hand I want to study abroad; on the other, I can't bear to leave my family. ¦ Two sides: 一方面 … 另一方面.
+shenzhi ¦ 他工作太忙了，___连周末都要加班。 ¦ 甚至 ¦ 但是 ⁞ 比如 ¦ He's so busy at work that he even has to work weekends. ¦ Even, going further: 甚至.
+
+[ord]
+ruguo_jiu ¦ If it rains tomorrow, we won't go. ¦ 如果明天下雨，我们就不去了。 ¦ 如果明天下雨，就我们不去了。 ⁞ 如果明天下雨，我们不去就了。 ¦ 就 is an adverb: after the subject, before the verb.
+jishi ¦ Even if you don't say it, I know. ¦ 即使你不说，我也知道。 ¦ 即使你不说，也我知道。 ⁞ 即使你不说，我知道也。 ¦ 也 is an adverb: after the subject, before the verb.
+que ¦ Everyone went, but he didn't. ¦ 大家都去了，他却没去。 ¦ 大家都去了，却他没去。 ⁞ 却大家都去了，他没去。 ¦ 却 is an adverb: after the subject (unlike 但是).
+suiran_haishi ¦ Although he was tired, he still went to work. ¦ 虽然很累，他还是去上班了。 ¦ 虽然很累，还是他去上班了。 ⁞ 虽然很累，他去上班还是了。 ¦ 还是 goes after the subject, before the verb.
+suiran_danshi ¦ Although he's busy, he exercises every day. ¦ 虽然他很忙，但是他每天都运动。 ¦ 虽然他很忙，他但是每天都运动。 ⁞ 他很忙虽然，但是每天都运动。 ¦ 但是 starts its clause, before the subject; 虽然 goes before or after the subject, never at the end.
+suiran_danshi ¦ He is busy, but (although) he exercises every day. ¦ 他虽然很忙，但是每天都运动。 ¦ 他很忙虽然，但是每天都运动。 ⁞ 虽然很忙他，但是每天都运动。 ¦ With one subject, 虽然 can follow it: 他虽然很忙 … .
+yinwei_suoyi ¦ Because it rained, we didn't go. ¦ 因为下雨，所以我们没去。 ¦ 因为下雨，我们所以没去。 ⁞ 下雨因为，所以我们没去。 ¦ 所以 starts the clause, before the subject.
+yi_jiu ¦ As soon as he got home, he went to sleep. ¦ 他一到家就睡觉了。 ¦ 一他到家就睡觉了。 ⁞ 他一到家睡觉就了。 ¦ 一 and 就 both stand after the subject, right before their verbs.
+yue_yue ¦ The more he talked, the happier he got. ¦ 他越说越高兴。 ¦ 越他说越高兴。 ⁞ 他说越越高兴。 ¦ 越 … 越: each 越 right before its verb or adjective, after the subject.
+budan_erqie ¦ He can not only sing but also dance. ¦ 他不但会唱歌，而且会跳舞。 ¦ 他不但会唱歌，他而且会跳舞。 ⁞ 不但他会唱歌，而且他会跳舞。 ¦ One subject: put it before 不但. 而且 starts the second clause.
+zhiyao ¦ As long as you work hard, you'll succeed. ¦ 只要你努力，你就能成功。 ¦ 只要你努力，就你能成功。 ⁞ 你只要努力，能成功就。 ¦ 就 after the subject, before the verb.
+zhiyou ¦ Only by practising a lot can you speak well. ¦ 只有多练习，你才能说好。 ¦ 只有多练习，才你能说好。 ⁞ 只有多练习，你能才说好。 ¦ 才 after the subject, right before the verb phrase (能说好).
+lian_dou ¦ He didn't write a single character. ¦ 他连一个字都没写。 ¦ 他连都一个字没写。 ⁞ 他一个字连都没写。 ¦ 连 + the item + 都 + verb.
+yibian ¦ He eats while watching TV. ¦ 他一边吃饭，一边看电视。 ¦ 他一边吃饭，看电视一边。 ⁞ 他吃饭一边，一边看电视。 ¦ Each 一边 stands right before its verb.
+jiran ¦ Since you've come, stay a few more days. ¦ 既然你来了，就多住几天吧。 ¦ 既然你来了，多住几天就吧。 ⁞ 你来了既然，就多住几天吧。 ¦ 既然 opens the reason (before or after the subject), 就 before the verb.
+xian_ranhou ¦ We'll eat first, then go to the cinema. ¦ 我们先吃饭，然后去看电影。 ¦ 先我们吃饭，然后去看电影。 ⁞ 我们先吃饭，去看电影然后。 ¦ 先 is an adverb after the subject; 然后 starts the next step.
+buguan ¦ Whatever the weather, he goes running. ¦ 不管天气怎么样，他都去跑步。 ¦ 不管天气怎么样，都他去跑步。 ⁞ 不管天气很好，他都去跑步。 ¦ 都 after the subject; 不管 needs a question word or A还是B.
+chufei ¦ Unless you go, he won't come. ¦ 除非你去，否则他不会来。 ¦ 除非你去，他否则不会来。 ⁞ 除非你去，否则不他会来。 ¦ 否则 starts the clause, before the subject.
+fan_er ¦ Not only was he not angry — he laughed. ¦ 他不但没生气，反而笑了。 ¦ 他不但没生气，笑反而了。 ⁞ 他反而不但没生气，笑了。 ¦ 反而 right before the verb of the second clause.
+gang_jiu ¦ I had just got home when it started to rain. ¦ 我刚到家，雨就下起来了。 ¦ 我刚到家，就雨下起来了。 ⁞ 刚我到家，雨就下起来了。 ¦ 刚 and 就 are adverbs: after their subjects (我 / 雨).
+deng_zai ¦ Wait until you're back, then we'll eat. ¦ 等你回来，我们再吃饭。 ¦ 等你回来，再我们吃饭。 ⁞ 你等回来，我们再吃饭。 ¦ 等 + event; 再 after the subject of the second clause.
+yinwei ¦ I didn't go to class because I was ill. ¦ 我没去上课，因为我病了。 ¦ 我没去上课，我因为病了。 ⁞ 我没去上课，因为病了我。 ¦ A second-place 因为 starts its clause.
+
+[cls]
+yihou ¦ E
+yiqian ¦ E
+deshihou ¦ E
+yi_jiu ¦ A A
+budan_erqie ¦ F S
+erqie ¦ S
+yibian ¦ A A
+you_you ¦ A A
+huozhe ¦ S
+yinwei_suoyi ¦ F S
+yinwei ¦ F
+youyu ¦ F
+jiran ¦ F A
+nanguai ¦ S
+suoyi ¦ S
+jieguo ¦ S
+yinci ¦ S
+yushi ¦ S
+keshi ¦ S
+buguo ¦ S
+que ¦ A
+fan_er ¦ A
+bushi_ershi ¦ A S
+ruguo_jiu ¦ F A
+dehua ¦ E
+yaoshi ¦ F A
+zhiyao ¦ F A
+zhiyou ¦ F A
+yue_yue ¦ A A
+yuelaiyue ¦ A
+xiang_yiyang ¦ A
+yuqi ¦ F S
+ningke ¦ A A
+suiran_danshi ¦ F S
+suiran_haishi ¦ F A
+jishi ¦ F A
+jiusuan ¦ F A
+jinguan ¦ F A
+napa ¦ F A
+weile ¦ S
+hao ¦ A
+mian_de ¦ S
+xian_ranhou ¦ A S
+deng_zai ¦ S A
+gang_jiu ¦ A A
+zicong ¦ F
+qishi ¦ F
+duile ¦ S
+biru ¦ S
+fanzheng ¦ F
+yejiushishuo ¦ S
+zongzhi ¦ S
+buguan ¦ S A
+fouze ¦ S
+chufei ¦ F S
+wanyi ¦ F
+lian_dou ¦ A A
+zaishuo ¦ S
+yaome ¦ S S
+yifangmian ¦ S S
+shenzhi ¦ F

@@ -1,0 +1,222 @@
+# Connectors path — German. Hand-written, checked one by one.
+# [tw] Tell apart: one sentence per connector; only the first option fits.
+#   id ¦ sentence (___ = gap; two gaps for two-part connectors) ¦ right ¦ wrong ⁞ wrong ¦ English ¦ why
+# [ord] Word order: choose the correct sentence.
+#   id ¦ English ¦ right sentence ¦ wrong ⁞ wrong ¦ why
+# [cls] Word order after the connector (shown on the cards): id ¦ codes, one per part
+#   (space = parts of a two-part connector, | = either)
+#   E verb last · I verb right after it · Z no change · M inside the clause · INF infinitive with zu · V1 verb first · C comparison, no clause
+
+[tw]
+als ¦ ___ ich gestern nach Hause kam, war niemand da. ¦ Als ¦ Wenn ⁞ Bis ¦ When I got home yesterday, nobody was there. ¦ One single event in the past: als.
+wenn_t ¦ Immer ___ ich in Berlin bin, besuche ich meine Tante. ¦ wenn ¦ als ⁞ bis ¦ Whenever I'm in Berlin I visit my aunt. ¦ Repeated events (immer …): wenn, never als.
+waehrend ¦ Ich kann nicht lesen, ___ der Fernseher läuft. ¦ während ¦ als ⁞ bis ¦ I can't read while the TV is on. ¦ Two things at the same time: während.
+bevor ¦ Schalte bitte das Licht aus, ___ du das Haus verlässt. ¦ bevor ¦ nachdem ⁞ als ¦ Please turn off the light before you leave the house. ¦ First the light, then leaving: bevor.
+bis ¦ Wir warten hier, ___ der Regen aufhört. ¦ bis ¦ als ⁞ seit ¦ We'll wait here until the rain stops. ¦ The waiting ends when the rain stops: bis.
+weil ¦ Ich komme heute nicht, ___ ich arbeiten muss. ¦ weil ¦ denn ⁞ deshalb ¦ I'm not coming today because I have to work. ¦ The verb (muss) is at the end, so it must be a subordinating connector: weil.
+da ¦ ___ du ja schon alles weißt, muss ich dir nichts erklären. ¦ Da ¦ Denn ⁞ Nämlich ¦ Since you already know everything, I don't need to explain anything. ¦ A known reason at the start of the sentence: da. denn and nämlich never stand first.
+denn ¦ Nimm einen Regenschirm mit, ___ es soll heute regnen. ¦ denn ¦ weil ⁞ da ¦ Take an umbrella, because it's supposed to rain today. ¦ Normal word order after the gap (es soll …): only denn.
+naemlich ¦ Ich kann heute nicht kommen, ich muss ___ arbeiten. ¦ nämlich ¦ denn ⁞ weil ¦ I can't come today — I have to work, you see. ¦ The gap is inside the clause, after the verb: only nämlich goes there.
+schliesslich ¦ Er muss es wissen, ___ ist er Arzt. ¦ schließlich ¦ denn ⁞ weil ¦ He must know — after all, he's a doctor. ¦ The verb follows the gap directly (ist er): schließlich in position 1.
+deshalb ¦ Ich hatte Hunger, ___ habe ich mir ein Brot gemacht. ¦ deshalb ¦ sodass ⁞ denn ¦ I was hungry, so I made myself a sandwich. ¦ The result comes next and the verb follows directly: deshalb.
+also ¦ Der Laden hat schon zu. ___ fahren wir morgen noch einmal hin. ¦ Also ¦ Sodass ⁞ Denn ¦ The shop is already closed. So we'll go again tomorrow. ¦ A conclusion, with the verb right after it: also.
+daher ¦ Die Nachfrage ist stark gestiegen; ___ wurden die Preise erhöht. ¦ daher ¦ sodass ⁞ denn ¦ Demand has risen sharply; prices were therefore raised. ¦ Result + verb right after it, in a formal text: daher.
+sodass ¦ Es regnete stundenlang, ___ die Straßen überflutet waren. ¦ sodass ¦ deshalb ⁞ damit ¦ It rained for hours, so that the streets were flooded. ¦ A result with the verb at the end (waren): sodass. damit is purpose.
+so_dass ¦ Er war ___ müde, ___ er sofort einschlief. ¦ so … dass ¦ zu … als dass ⁞ sowohl … als auch ¦ He was so tired that he fell asleep at once. ¦ so + adjective, then dass + result.
+aber ¦ Das Hotel war teuer, ___ sehr schön. ¦ aber ¦ sondern ⁞ stattdessen ¦ The hotel was expensive but very nice. ¦ No negation before it: aber, not sondern.
+sondern ¦ Wir fahren nicht mit dem Auto, ___ mit dem Zug. ¦ sondern ¦ aber ⁞ jedoch ¦ We're not going by car but by train. ¦ After a negation, replacing the wrong item: sondern.
+waehrend_c ¦ Mein Bruder liebt Fußball, ___ ich mich überhaupt nicht dafür interessiere. ¦ während ¦ aber ⁞ jedoch ¦ My brother loves football, whereas I'm not interested in it at all. ¦ Contrast with the verb at the end (interessiere): während.
+jedoch ¦ Die Methode ist schnell, ___ ist sie sehr teuer. ¦ jedoch ¦ aber ⁞ sondern ¦ The method is fast; however, it is very expensive. ¦ The verb follows directly (ist sie): jedoch can be in position 1, aber cannot.
+stattdessen ¦ Er hat nicht gelernt. ___ hat er den ganzen Abend gespielt. ¦ Stattdessen ¦ Sondern ⁞ Aber ¦ He didn't study. Instead, he played all evening. ¦ A new sentence with the verb right after the gap: Stattdessen.
+entweder ¦ Du musst dich entscheiden: Wir können ___ ins Kino gehen ___ zu Hause bleiben. ¦ entweder … oder ¦ weder … noch ⁞ sowohl … als auch ¦ You have to decide: we can either go to the cinema or stay at home. ¦ One of two options: entweder … oder.
+ausserdem ¦ Die Wohnung ist zu klein. ___ ist sie viel zu teuer. ¦ Außerdem ¦ Sondern ⁞ Stattdessen ¦ The flat is too small. Besides, it's far too expensive. ¦ Adds another point: außerdem.
+sowohl ¦ Sie spricht ___ Englisch ___ Französisch fließend – beide Sprachen hat sie im Ausland gelernt. ¦ sowohl … als auch ¦ entweder … oder ⁞ weder … noch ¦ She speaks both English and French fluently — she learned both abroad. ¦ Both: sowohl … als auch.
+weder ¦ Ich habe ___ Zeit ___ Lust auszugehen, deshalb bleibe ich zu Hause. ¦ weder … noch ¦ sowohl … als auch ⁞ entweder … oder ¦ I have neither the time nor the wish to go out, so I'm staying at home. ¦ Neither … nor: weder … noch (no extra nicht).
+nicht_nur ¦ Das Restaurant ist ___ billig, ___ auch sehr gut. ¦ nicht nur … sondern ¦ entweder … oder ⁞ weder … noch ¦ The restaurant is not only cheap but also very good. ¦ The auch belongs to nicht nur …, sondern auch.
+obwohl ¦ ___ es regnete, gingen wir spazieren. ¦ Obwohl ¦ Trotzdem ⁞ Weil ¦ Although it was raining, we went for a walk. ¦ A concession with the verb at the end (regnete): obwohl.
+trotzdem ¦ Es regnete. ___ gingen wir spazieren. ¦ Trotzdem ¦ Obwohl ⁞ Deshalb ¦ It was raining. We went for a walk anyway. ¦ The verb follows directly (gingen wir): trotzdem.
+dennoch ¦ Die Ergebnisse waren nicht eindeutig; ___ hielt die Regierung an ihrem Plan fest. ¦ dennoch ¦ obwohl ⁞ deshalb ¦ The results were not clear; nevertheless the government stuck to its plan. ¦ Concession + verb right after it, formal: dennoch.
+zwar_aber ¦ Das Auto ist ___ alt, ___ es fährt noch sehr gut. ¦ zwar … aber ¦ nicht nur … sondern ⁞ weder … noch ¦ The car is old, admittedly, but it still runs very well. ¦ First you admit something, then comes the but: zwar … aber.
+auch_wenn ¦ ___ du dich beeilst, schaffst du den Zug nicht mehr. ¦ Auch wenn ¦ Weil ⁞ Damit ¦ Even if you hurry, you won't make the train. ¦ The result doesn't change: auch wenn.
+allerdings ¦ Die Wohnung ist schön, ___ etwas laut. ¦ allerdings ¦ sondern ⁞ denn ¦ The flat is nice, though a bit noisy. ¦ Restricts what was just said: allerdings.
+wenn ¦ ___ du Zeit hast, ruf mich an. ¦ Wenn ¦ Als ⁞ Ob ¦ If you have time, give me a call. ¦ A condition: wenn. als is for one past event, ob for indirect questions.
+sonst ¦ Beeil dich, ___ verpassen wir den Bus. ¦ sonst ¦ wenn ⁞ deshalb ¦ Hurry up, otherwise we'll miss the bus. ¦ What happens if not, with the verb right after it: sonst.
+falls ¦ Nimm einen Schirm mit, ___ es regnen sollte. ¦ falls ¦ obwohl ⁞ damit ¦ Take an umbrella in case it rains. ¦ A possible case: falls.
+wenn_irreal ¦ Wenn ich mehr Zeit ___, ___ ich öfter Sport machen. ¦ hätte … würde ¦ habe … werde ⁞ hatte … wurde ¦ If I had more time, I'd do more sport. ¦ An unreal condition: Konjunktiv II in both clauses.
+sofern ¦ Die Veranstaltung findet draußen statt, ___ das Wetter es zulässt. ¦ sofern ¦ sodass ⁞ obwohl ¦ The event takes place outdoors, provided the weather allows it. ¦ A condition, formal: sofern.
+das_heisst ¦ Der Kurs dauert drei Monate, ___ bis Ende Juni. ¦ das heißt ¦ übrigens ⁞ jedenfalls ¦ The course lasts three months, that is, until the end of June. ¦ Says the same thing more precisely: das heißt.
+uebrigens ¦ Schönes Wetter heute! ___, hast du schon gehört, dass Anna heiratet? ¦ Übrigens ¦ Das heißt ⁞ Und zwar ¦ Nice weather today! By the way, have you heard that Anna is getting married? ¦ A new topic: übrigens.
+und_zwar ¦ Ich brauche noch etwas, ___ einen Adapter für die Steckdose. ¦ und zwar ¦ übrigens ⁞ sondern ¦ I need one more thing, namely an adapter for the socket. ¦ Adds the precise detail: und zwar.
+sprich ¦ Wir treffen uns am Wochenende, ___ am Samstag oder Sonntag. ¦ sprich ¦ jedenfalls ⁞ sondern ¦ We'll meet at the weekend, i.e. on Saturday or Sunday. ¦ Spoken "in other words": sprich.
+jedenfalls ¦ Ich weiß nicht, ob er kommt. ___ hat er nicht abgesagt. ¦ Jedenfalls ¦ Das heißt ⁞ Und zwar ¦ I don't know if he's coming. At any rate, he hasn't cancelled. ¦ Whatever else is true, this much is: jedenfalls.
+beziehungsweise ¦ Ich wohne in Berlin, ___ in einem Vorort von Berlin. ¦ beziehungsweise ¦ sondern ⁞ übrigens ¦ I live in Berlin, or rather in a suburb of Berlin. ¦ Corrects or narrows what was said: beziehungsweise (bzw.).
+damit ¦ Ich erkläre es dir noch einmal, ___ du es verstehst. ¦ damit ¦ um ⁞ weil ¦ I'll explain it again so that you understand it. ¦ Purpose with a different subject (ich / du): damit.
+um_zu ¦ Ich spare Geld, ___ mir ein Auto ___ kaufen. ¦ um … zu ¦ damit … zu ⁞ sodass … zu ¦ I'm saving money to buy a car. ¦ Purpose with the same subject: um … zu + infinitive.
+auf_dass ¦ Er betete, ___ der Krieg bald ende. ¦ auf dass ¦ sodass ⁞ als ob ¦ He prayed that the war might soon end. ¦ Solemn, archaic purpose: auf dass.
+indem ¦ Man lernt eine Sprache am besten, ___ man viel spricht. ¦ indem ¦ damit ⁞ ohne dass ¦ You learn a language best by speaking a lot. ¦ The means (by doing): indem.
+ohne_dass ¦ Er verließ das Zimmer, ___ ihn jemand bemerkte. ¦ ohne dass ¦ indem ⁞ damit ¦ He left the room without anyone noticing him. ¦ Different subject (er / jemand): ohne dass.
+als_ob ¦ Er tut so, ___ er nichts gehört hätte. ¦ als ob ¦ indem ⁞ ob ¦ He acts as if he hadn't heard anything. ¦ An unreal comparison: als ob + Konjunktiv.
+wie_wenn ¦ Das klingt, ___ jemand an der Tür klopfen würde. ¦ wie wenn ¦ indem ⁞ ohne dass ¦ It sounds as if someone were knocking at the door. ¦ Spoken "as if": wie wenn.
+wie_comp ¦ Sie ist ___ groß ___ ihr Bruder. ¦ so … wie ¦ so … als ⁞ so … dass ¦ She's as tall as her brother. ¦ Equality: so … wie (als is for comparatives: größer als).
+je_desto ¦ ___ länger ich warte, ___ nervöser werde ich. ¦ Je … desto ¦ So … wie ⁞ Wenn … dann ¦ The longer I wait, the more nervous I get. ¦ The … the: je + comparative, desto + comparative.
+als_dass ¦ Das Problem ist zu kompliziert, ___ man es schnell lösen könnte. ¦ als dass ¦ sodass ⁞ damit ¦ The problem is too complicated to be solved quickly. ¦ zu … als dass, with Konjunktiv II.
+nachdem ¦ ___ er gegessen hatte, legte er sich hin. ¦ Nachdem ¦ Seitdem ⁞ Solange ¦ After he had eaten, he lay down. ¦ One action finished before the next (Plusquamperfekt → Präteritum): nachdem.
+seitdem ¦ ___ er in München wohnt, fährt er jeden Tag Fahrrad. ¦ Seitdem ¦ Nachdem ⁞ Bis ¦ Since he's been living in Munich, he cycles every day. ¦ From a point in the past until now: seitdem.
+sobald ¦ Ich rufe dich an, ___ ich angekommen bin. ¦ sobald ¦ solange ⁞ seitdem ¦ I'll call you as soon as I've arrived. ¦ Immediately after: sobald.
+solange ¦ Du kannst hier bleiben, ___ du willst. ¦ solange ¦ sobald ⁞ nachdem ¦ You can stay here as long as you like. ¦ For the whole time: solange.
+ehe ¦ Es dauerte lange, ___ er die Wahrheit begriff. ¦ ehe ¦ sobald ⁞ seitdem ¦ It was a long time before he understood the truth. ¦ Elevated "before": ehe.
+dann_halt ¦ Der Bus kommt nicht. ___ gehen wir eben zu Fuß. ¦ Dann ¦ Sodass ⁞ Weil ¦ The bus isn't coming. Then we'll just walk. ¦ Shrugging acceptance: dann … eben / halt.
+folglich ¦ Alle Menschen sind sterblich; Sokrates ist ein Mensch, ___ ist Sokrates sterblich. ¦ folglich ¦ obwohl ⁞ sodass ¦ All humans are mortal; Socrates is a human, consequently Socrates is mortal. ¦ A logical conclusion with the verb right after it: folglich.
+infolgedessen ¦ Der Fluss trat über die Ufer; ___ mussten mehrere Dörfer evakuiert werden. ¦ infolgedessen ¦ sodass ⁞ damit ¦ The river burst its banks; as a result, several villages had to be evacuated. ¦ Result, official style, verb right after it: infolgedessen.
+somit ¦ Der Antrag ist unvollständig und ___ ungültig. ¦ somit ¦ sodass ⁞ damit ¦ The application is incomplete and thus invalid. ¦ A short logical consequence: somit.
+anstatt ¦ ___ zu lernen, sah er den ganzen Abend fern. ¦ Anstatt ¦ Um ⁞ Damit ¦ Instead of studying, he watched TV all evening. ¦ Instead of doing: (an)statt … zu.
+wohingegen ¦ In Norddeutschland sagt man „Moin“, ___ man im Süden eher „Grüß Gott“ sagt. ¦ wohingegen ¦ dagegen ⁞ sondern ¦ In northern Germany people say "Moin", whereas in the south they say "Grüß Gott". ¦ Contrast with the verb at the end (sagt): wohingegen.
+dagegen ¦ In Norddeutschland sagt man „Moin“. Im Süden ___ sagt man „Grüß Gott“. ¦ dagegen ¦ wohingegen ⁞ sondern ¦ In northern Germany people say "Moin". In the south, by contrast, they say "Grüß Gott". ¦ An adverb inside a main clause: dagegen / hingegen.
+doch ¦ Er rief um Hilfe, ___ niemand hörte ihn. ¦ doch ¦ sondern ⁞ sodass ¦ He called for help, but nobody heard him. ¦ Elevated "but", normal word order after it: doch.
+ja ¦ Du kennst ihn ___ – er kommt immer zu spät. ¦ ja ¦ denn ⁞ zumal ¦ You know him, after all — he's always late. ¦ Something we both know, as a particle inside the clause: ja.
+zumal ¦ Ich bleibe lieber zu Hause, ___ ich morgen früh aufstehen muss. ¦ zumal ¦ sodass ⁞ als ¦ I'd rather stay at home, especially as I have to get up early tomorrow. ¦ An extra, stronger reason: zumal.
+umso_mehr_als ¦ Die Entscheidung ist ärgerlich, ___ niemand vorher gefragt wurde. ¦ umso mehr, als ¦ sodass ⁞ damit ¦ The decision is annoying, all the more so as nobody was asked beforehand. ¦ Strengthens the point with a reason: umso mehr, als.
+insofern_als ¦ Er hat ___ recht, ___ die Kosten tatsächlich gestiegen sind. ¦ insofern … als ¦ zwar … aber ⁞ so … dass ¦ He is right insofar as the costs really have risen. ¦ Limits a statement to one respect: insofern … als.
+es_sei_denn ¦ Wir gehen morgen wandern, ___ es regnet. ¦ es sei denn ¦ vorausgesetzt ⁞ sodass ¦ We're going hiking tomorrow unless it rains. ¦ The only case that stops it: es sei denn (+ main-clause order).
+vorausgesetzt ¦ Ich helfe dir gern, ___ du mir rechtzeitig Bescheid gibst. ¦ vorausgesetzt ¦ es sei denn ⁞ sodass ¦ I'm happy to help you, provided you let me know in time. ¦ The condition that must be met: vorausgesetzt (dass).
+sollte ¦ ___ es Probleme geben, rufen Sie mich bitte an. ¦ Sollte ¦ Wenn ⁞ Falls ¦ Should there be any problems, please call me. ¦ geben stays an infinitive, so the gap must be the verb: Sollte … (a condition without wenn).
+haette ¦ ___ ich das gewusst, wäre ich früher gekommen. ¦ Hätte ¦ Wenn ⁞ Habe ¦ Had I known that, I would have come earlier. ¦ No wenn: the verb comes first, in Konjunktiv II.
+dadurch_dass ¦ Er hat die Prüfung bestanden, ___ er jeden Tag geübt hat. ¦ dadurch, dass ¦ sodass ⁞ damit ¦ He passed the exam by practising every day. ¦ The means: dadurch, dass.
+als_inv ¦ Er tat so, ___ nichts geschehen. ¦ als wäre ¦ als ob wäre ⁞ wie wäre ¦ He acted as if nothing had happened. ¦ als without ob: the verb comes directly after als.
+soweit ¦ ___ ich weiß, ist das Museum montags geschlossen. ¦ Soweit ¦ Sobald ⁞ Solange ¦ As far as I know, the museum is closed on Mondays. ¦ As far as: soweit.
+einerseits ¦ ___ möchte ich reisen, ___ habe ich kein Geld. ¦ Einerseits … andererseits ¦ Entweder … oder ⁞ Sowohl … als auch ¦ On the one hand I'd like to travel, on the other I have no money. ¦ Two sides of one question: einerseits … andererseits.
+zum_einen ¦ Die Studie ist problematisch: ___ ist die Stichprobe zu klein, ___ fehlt eine Kontrollgruppe. ¦ zum einen … zum anderen ¦ entweder … oder ⁞ weder … noch ¦ The study is problematic: for one thing the sample is too small, for another there's no control group. ¦ Two separate reasons: zum einen … zum anderen.
+ferner ¦ Die Bewerber müssen gut Englisch sprechen. ___ werden Grundkenntnisse in Statistik erwartet. ¦ Ferner ¦ Sondern ⁞ Stattdessen ¦ Applicants must speak good English. Furthermore, basic knowledge of statistics is expected. ¦ Formal "furthermore": ferner.
+bald_bald ¦ ___ lachte sie, ___ weinte sie. ¦ Bald … bald ¦ Entweder … oder ⁞ Zwar … aber ¦ Now she laughed, now she cried. ¦ Alternating states, literary: bald … bald.
+kaum ¦ ___ war er zu Hause, ___ das Telefon klingelte. ¦ Kaum … als ¦ Sobald … dann ⁞ Wenn … dann ¦ Hardly was he home when the phone rang. ¦ kaum (verb next) … als (verb last).
+sowie ¦ Wir benachrichtigen Sie, ___ die Ware eingetroffen ist. ¦ sowie ¦ soweit ⁞ solange ¦ We'll notify you as soon as the goods have arrived. ¦ Written "as soon as": sowie.
+indessen ¦ Die Kinder spielten im Garten; die Mutter ___ bereitete das Essen vor. ¦ indessen ¦ wohingegen ⁞ sodass ¦ The children played in the garden; meanwhile their mother prepared the meal. ¦ Meanwhile, as an adverb inside the clause: indessen.
+immerhin ¦ Wir haben verloren, aber ___ haben wir ein Tor geschossen. ¦ immerhin ¦ obwohl ⁞ sodass ¦ We lost, but at least we scored a goal. ¦ Something positive despite everything: immerhin.
+obgleich ¦ ___ er müde war, arbeitete er bis spät in die Nacht. ¦ Obgleich ¦ Trotzdem ⁞ Zwar ¦ Although he was tired, he worked late into the night. ¦ Elevated obwohl, verb at the end: obgleich.
+wenngleich ¦ Das ist ein kleiner, ___ wichtiger Schritt. ¦ wenngleich ¦ trotzdem ⁞ sondern ¦ This is a small, albeit important, step. ¦ Short form without a verb: wenngleich.
+wie_auch ¦ ___ sehr er sich ___ bemühte, er schaffte es nicht. ¦ Wie … auch ¦ So … wie ⁞ Je … desto ¦ However hard he tried, he didn't manage it. ¦ wie … auch; the main clause keeps its normal order (er schaffte).
+ungeachtet ¦ ___, dass die Kritik groß war, hielt er an seinem Plan fest. ¦ Ungeachtet dessen ¦ Infolgedessen ⁞ Dadurch ¦ Notwithstanding the fact that the criticism was strong, he stuck to his plan. ¦ Despite the fact: ungeachtet dessen, dass.
+
+[ord]
+weil ¦ I'm staying at home because I'm ill. ¦ Ich bleibe zu Hause, weil ich krank bin. ¦ Ich bleibe zu Hause, weil ich bin krank. ⁞ Ich bleibe zu Hause, weil bin ich krank. ¦ weil sends the verb to the end. (In speech you hear „weil ich bin krank“, but not in writing.)
+denn ¦ I'm staying at home, because I'm ill. ¦ Ich bleibe zu Hause, denn ich bin krank. ¦ Ich bleibe zu Hause, denn ich krank bin. ⁞ Ich bleibe zu Hause, denn bin ich krank. ¦ denn is in position 0: normal order follows (ich bin).
+deshalb ¦ I'm ill, so I'm staying at home. ¦ Ich bin krank, deshalb bleibe ich zu Hause. ¦ Ich bin krank, deshalb ich bleibe zu Hause. ⁞ Ich bin krank, deshalb ich zu Hause bleibe. ¦ deshalb fills position 1, so the verb comes right after it.
+obwohl ¦ Although it's raining, we're going for a walk. ¦ Obwohl es regnet, gehen wir spazieren. ¦ Obwohl es regnet, wir gehen spazieren. ⁞ Obwohl regnet es, gehen wir spazieren. ¦ Verb last in the obwohl clause; the whole clause is position 1, so the main clause starts with the verb.
+trotzdem ¦ It's raining. We're going for a walk anyway. ¦ Es regnet. Trotzdem gehen wir spazieren. ¦ Es regnet. Trotzdem wir gehen spazieren. ⁞ Es regnet. Trotzdem wir spazieren gehen. ¦ trotzdem fills position 1: the verb follows directly.
+aber ¦ It's raining, but we're going for a walk. ¦ Es regnet, aber wir gehen spazieren. ¦ Es regnet, aber gehen wir spazieren. ⁞ Es regnet, aber wir spazieren gehen. ¦ aber is in position 0: normal order follows.
+wenn ¦ If you hurry, you'll catch the bus. ¦ Wenn du dich beeilst, schaffst du den Bus. ¦ Wenn du dich beeilst, du schaffst den Bus. ⁞ Wenn du beeilst dich, schaffst du den Bus. ¦ Verb last after wenn; the main clause then starts with its verb.
+sonst ¦ Hurry up, otherwise you'll miss the bus. ¦ Beeil dich, sonst verpasst du den Bus. ¦ Beeil dich, sonst du verpasst den Bus. ⁞ Beeil dich, sonst du den Bus verpasst. ¦ sonst fills position 1: the verb follows directly.
+um_zu ¦ I'm learning German in order to study in Vienna. ¦ Ich lerne Deutsch, um in Wien zu studieren. ¦ Ich lerne Deutsch, um zu in Wien studieren. ⁞ Ich lerne Deutsch, um in Wien studieren zu. ¦ um opens the group, zu + infinitive closes it.
+damit ¦ I'm speaking slowly so that you understand me. ¦ Ich spreche langsam, damit du mich verstehst. ¦ Ich spreche langsam, damit du verstehst mich. ⁞ Ich spreche langsam, damit verstehst du mich. ¦ damit (conjunction) sends the verb to the end.
+nachdem ¦ After we had eaten, we went for a walk. ¦ Nachdem wir gegessen hatten, gingen wir spazieren. ¦ Nachdem wir hatten gegessen, gingen wir spazieren. ⁞ Nachdem wir gegessen hatten, wir gingen spazieren. ¦ The conjugated verb (hatten) goes last; the main clause starts with its verb.
+sodass ¦ It snowed heavily, so school was cancelled. ¦ Es schneite stark, sodass die Schule ausfiel. ¦ Es schneite stark, sodass fiel die Schule aus. ⁞ Es schneite stark, sodass die Schule fiel aus. ¦ sodass sends the verb to the end, and separable verbs join up again: ausfiel.
+waehrend_c ¦ I drink tea, whereas my wife drinks coffee. ¦ Ich trinke Tee, während meine Frau Kaffee trinkt. ¦ Ich trinke Tee, während trinkt meine Frau Kaffee. ⁞ Ich trinke Tee, während meine Frau trinkt Kaffee. ¦ während is subordinating: verb last.
+dagegen ¦ I drink tea. My wife, by contrast, drinks coffee. ¦ Ich trinke Tee. Meine Frau dagegen trinkt Kaffee. ¦ Ich trinke Tee. Meine Frau dagegen Kaffee trinkt. ⁞ Ich trinke Tee. Dagegen meine Frau trinkt Kaffee. ¦ dagegen is an adverb: right after the subject, or in position 1 with the verb next (Dagegen trinkt meine Frau …).
+je_desto ¦ The more I practise, the better I play. ¦ Je mehr ich übe, desto besser spiele ich. ¦ Je mehr ich übe, desto besser ich spiele. ⁞ Je mehr übe ich, desto besser spiele ich. ¦ je: verb last; desto + comparative, then the verb.
+auch_wenn ¦ Even if it's expensive, I'm buying it. ¦ Auch wenn es teuer ist, kaufe ich es. ¦ Auch wenn es ist teuer, kaufe ich es. ⁞ Auch wenn es teuer ist, ich kaufe es. ¦ Verb last after auch wenn; the main clause starts with its verb.
+zwar_aber ¦ The car is old, admittedly, but it runs well. ¦ Das Auto ist zwar alt, aber es fährt gut. ¦ Zwar das Auto ist alt, aber es fährt gut. ⁞ Das Auto ist zwar alt, aber fährt es gut. ¦ zwar sits in the middle of the first clause (or in position 1: Zwar ist das Auto alt); aber is position 0.
+naemlich ¦ He isn't coming — he's ill, you see. ¦ Er kommt nicht, er ist nämlich krank. ¦ Er kommt nicht, nämlich er ist krank. ⁞ Er kommt nicht, nämlich ist er krank. ¦ nämlich never stands first: it goes after the verb.
+es_sei_denn ¦ We're going hiking unless it rains. ¦ Wir gehen wandern, es sei denn, es regnet. ¦ Wir gehen wandern, es sei denn, regnet es. ⁞ Wir gehen wandern, es sei denn, wenn es regnet. ¦ After es sei denn comes a normal main clause (es regnet).
+sollte ¦ If you have any questions, call us. ¦ Sollten Sie Fragen haben, rufen Sie uns an. ¦ Sollten Sie Fragen haben, Sie rufen uns an. ⁞ Sie sollten Fragen haben, rufen Sie uns an. ¦ A condition without wenn starts with the verb; the main clause then starts with its verb too.
+haette ¦ Had I known that, I would have come. ¦ Hätte ich das gewusst, wäre ich gekommen. ¦ Hätte ich das gewusst, ich wäre gekommen. ⁞ Ich hätte das gewusst, wäre ich gekommen. ¦ Verb first in the condition, verb first in the main clause.
+entweder ¦ Either you come along or you stay here. ¦ Entweder du kommst mit, oder du bleibst hier. ¦ Entweder du kommst mit, oder bleibst du hier. ⁞ Entweder du kommst mit, oder du hier bleibst. ¦ oder is position 0: normal order. (Entweder kommst du mit, … is also correct.)
+weder ¦ He neither called nor wrote. ¦ Er hat weder angerufen noch geschrieben. ¦ Er hat weder angerufen noch hat geschrieben. ⁞ Er hat nicht weder angerufen noch geschrieben. ¦ weder … noch replaces the negation: no nicht, and the shared verb isn't repeated.
+indem ¦ He saved money by going out less. ¦ Er sparte Geld, indem er weniger ausging. ¦ Er sparte Geld, indem ging er weniger aus. ⁞ Er sparte Geld, indem er ging weniger aus. ¦ indem sends the verb to the end (ausging).
+als_ob ¦ He acts as if he knew nothing. ¦ Er tut so, als ob er nichts wüsste. ¦ Er tut so, als ob er wüsste nichts. ⁞ Er tut so, als ob wüsste er nichts. ¦ als ob: verb last.
+als_inv ¦ He acts as if he knew nothing. ¦ Er tut so, als wüsste er nichts. ¦ Er tut so, als er wüsste nichts. ⁞ Er tut so, als er nichts wüsste. ¦ als without ob: the verb comes straight after als.
+seitdem ¦ Since he's been living in Berlin, he's happier. ¦ Seitdem er in Berlin wohnt, ist er glücklicher. ¦ Seitdem er wohnt in Berlin, ist er glücklicher. ⁞ Seitdem er in Berlin wohnt, er ist glücklicher. ¦ Verb last after seitdem; the main clause starts with its verb.
+ohne_dass ¦ He left without saying goodbye. ¦ Er ging, ohne sich zu verabschieden. ¦ Er ging, ohne zu sich verabschieden. ⁞ Er ging, ohne dass sich zu verabschieden. ¦ Same subject: ohne … zu + infinitive, with zu right before the verb.
+anstatt ¦ Instead of studying, he's playing. ¦ Anstatt zu lernen, spielt er. ¦ Anstatt zu lernen, er spielt. ⁞ Anstatt lernt er, spielt er. ¦ (an)statt … zu + infinitive; the main clause then starts with its verb.
+kaum ¦ Hardly was he home when the phone rang. ¦ Kaum war er zu Hause, als das Telefon klingelte. ¦ Kaum er war zu Hause, als das Telefon klingelte. ⁞ Kaum war er zu Hause, als klingelte das Telefon. ¦ kaum takes position 1 (verb next); als sends its verb to the end.
+jedoch ¦ The idea is good; however, it's expensive. ¦ Die Idee ist gut, jedoch ist sie teuer. ¦ Die Idee ist gut, jedoch sie teuer ist. ⁞ Die Idee ist gut, jedoch teuer sie ist. ¦ jedoch is position 1 (verb next) or position 0 (jedoch sie ist teuer) — never verb last.
+ausserdem ¦ The flat is small. Besides, it's noisy. ¦ Die Wohnung ist klein. Außerdem ist sie laut. ¦ Die Wohnung ist klein. Außerdem sie ist laut. ⁞ Die Wohnung ist klein. Außerdem sie laut ist. ¦ außerdem fills position 1: the verb follows directly.
+
+[cls]
+als ¦ E
+wenn_t ¦ E
+waehrend ¦ E
+bevor ¦ E
+bis ¦ E
+weil ¦ E
+da ¦ E
+denn ¦ Z
+naemlich ¦ M
+schliesslich ¦ I|M
+deshalb ¦ I
+also ¦ I
+daher ¦ I
+sodass ¦ E
+so_dass ¦ C E
+aber ¦ Z
+sondern ¦ Z
+waehrend_c ¦ E
+jedoch ¦ Z|I
+stattdessen ¦ I
+entweder ¦ Z|I Z
+ausserdem ¦ I
+sowohl ¦ C
+weder ¦ C
+nicht_nur ¦ C
+obwohl ¦ E
+trotzdem ¦ I
+dennoch ¦ I
+zwar_aber ¦ M Z
+auch_wenn ¦ E
+allerdings ¦ I|M
+wenn ¦ E
+sonst ¦ I
+falls ¦ E
+wenn_irreal ¦ E
+sofern ¦ E
+das_heisst ¦ Z
+uebrigens ¦ I|M
+und_zwar ¦ Z
+sprich ¦ Z
+jedenfalls ¦ I|M
+beziehungsweise ¦ Z
+damit ¦ E
+um_zu ¦ INF
+auf_dass ¦ E
+indem ¦ E
+ohne_dass ¦ INF|E
+als_ob ¦ E
+wie_wenn ¦ E
+wie_comp ¦ C
+je_desto ¦ E I
+als_dass ¦ E
+nachdem ¦ E
+seitdem ¦ E
+sobald ¦ E
+solange ¦ E
+ehe ¦ E
+dann_halt ¦ I
+folglich ¦ I
+infolgedessen ¦ I
+somit ¦ I
+anstatt ¦ INF|E
+wohingegen ¦ E
+dagegen ¦ M|I
+doch ¦ Z
+ja ¦ M
+zumal ¦ E
+umso_mehr_als ¦ E
+insofern_als ¦ E
+es_sei_denn ¦ Z
+vorausgesetzt ¦ E
+sollte ¦ V1
+haette ¦ V1
+dadurch_dass ¦ E
+als_inv ¦ V1
+soweit ¦ E
+einerseits ¦ I I
+zum_einen ¦ I I
+ferner ¦ I
+bald_bald ¦ I I
+kaum ¦ I E
+sowie ¦ E
+indessen ¦ M
+immerhin ¦ I
+obgleich ¦ E
+wenngleich ¦ E
+wie_auch ¦ E
+ungeachtet ¦ E
