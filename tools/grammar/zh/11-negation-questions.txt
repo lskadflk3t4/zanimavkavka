@@ -12,6 +12,8 @@
 = 他昨天不在家。 | He wasn't at home yesterday.
 x 我昨天不去。 => 我昨天没去。 | a past action that didn't happen: 没
 x 我不有时间。 => 我没有时间。 | 有 only takes 没
+x 她不要吃巧克力。 (for "she won't eat chocolate") => 她不会吃巧克力。 | the negative of 会 (will) is 不会; 不要吃 = doesn't want to eat, or "don't eat!"
+x 他不在吃饭。 => 他没在吃饭。 | negative of 在 + V (right now): 没(在)
 > yesno, guo, le-verb
 
 @ bie | 2 | 别 / 不要 | 别, 不要: don't! | don't imperative prohibition 别 不要 甭 别…了 stop
@@ -142,6 +144,7 @@ x 什么你想吃？ => 你想吃什么？ | the question word stays where the a
 = 你今天去还是明天去？ | Are you going today or tomorrow?
 = 周末我常常看书或者看电影。 | At weekends I usually read or watch films.
 x 你要茶或者咖啡？ => 你要茶还是咖啡？ | a question: 还是
+- 或者 does appear in yes/no questions with 吗: 你想喝茶或者咖啡吗？ (Would you like tea or coffee — anything?) A choice question uses 还是 and no 吗.
 > hai-shi-still, yaome
 
 @ qword-indef | 3 | 疑问代词的活用 | Question words as "any-", "some-", "every-" | indefinite 什么都 谁都 哪儿都 有什么 谁…谁 any some everything nothing
@@ -154,6 +157,10 @@ Question words don't always ask questions:
 = 你想去哪儿就去哪儿。 | Go wherever you like.
 = 你有什么问题吗？ | Do you have any questions?
 = 我好像在哪儿见过他。 | I think I've seen him somewhere.
+- 哪 + measure word + 都 = every / any one: 哪本书都很有意思; with a long noun, the noun goes first: 中文书我哪本都喜欢.
+- 怎么 + 都 / 也 = no matter how, mostly with a negative: 怎么都睡不着, 怎么也找不到.
+- When the question word is the object, it moves before 都: 他什么都不喜欢, 我哪儿都不想去.
+x 现在他怎么都高兴。 => 现在他什么时候都很高兴。 | 怎么都 is used with a negative or "no matter how"
 > qwords, dou, renhe
 
 @ nandao | 4 | 难道…吗 | 难道…吗: surely not? (rhetorical) | rhetorical question 难道 surely don't tell me 吗

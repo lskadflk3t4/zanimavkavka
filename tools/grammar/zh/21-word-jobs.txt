@@ -1,0 +1,161 @@
+// ===================== 21. One character, many jobs (December 2026, from the video series Chinese Grammar Simplified) =====================
+# One character, many jobs | 就 · 才 · 有 · 过 · 多 / 少 + verb · more doubling · pictures to remember the patterns — from the video series Chinese Grammar Simplified
+
+@ pictures | 2 | 语法画面 | Pictures to remember the patterns | mental image picture metaphor remember 把 complement trailer 就 arrow rocket placeholder time machine
+A picture often sticks better than a rule. These come from the video series Chinese Grammar Simplified:
+- 把 = click and drag. You first click on the object (把 + 书), then do something to it (放在桌子上). That's why the verb needs a result: dragging means moving it somewhere.
+- A complement is a trailer behind the verb-truck: the verb says what you do, the trailer carries the result or direction (看完, 走进来, 听不懂).
+- 就 is an arrow → (emphasis, "then", "as soon as") or a rocket 🚀 (earlier, sooner than expected); 才 is its opposite, a snail (later, harder, less than expected).
+- Question words are blanks: put 谁, 什么, 哪儿, 几点 exactly where the answer would stand (他几点在家踢足球？).
+- 以前 / 以后 are time machines placed after the event: 去中国以前 = "go to China — and before that…".
+- 时候 is a point on the time line, 时间 a stretch of it: 什么时候 (when?) vs 多少时间 (how much time?).
+- 都 looks back: it sums up the people or things standing before it, never after it.
+- V + 着 is the background action, the main verb the foreground one: 躺着看电视 (watch TV, lying down).
+> ba-basic, comp-intro, jiu-jobs, qwords, yiqian-yihou, shijian-shihou, dou, zhe
+
+@ jiu-jobs | 3 | 就 (全部用法) | All the jobs of 就: arrow, rocket, "only", "even if" | jiu all uses arrow rocket only even if 就算 就连 就是 就你 想买什么就买什么 坏了就坏了
+就 is the busiest little word in Chinese. In everyday speech it does five jobs:
+- Arrow → emphasis, "exactly": 那个就是Taylor (that one IS Taylor), 这里就是我家.
+- Arrow → "then" (sequence or result): 吃完饭就走, 一回家就吃饭, 只要你高兴，我就买 · 如果 / 只要 / 一旦 / 等到 … 就 ….
+- Rocket 🚀 earlier / sooner / less than expected: 他七点就来了, 我早就知道了, 明天就要考试了.
+- "Only, just" before a person or thing (spoken): 就他没来 (he's the only one who didn't come), 就你聪明！ (oh sure, only YOU are clever — sarcastic).
+- "Even (if)": 就算 + clause + 也 (就算下雨，我也去), 就连 + noun + 都 / 也 (就连他也不知道), and 就是 for both.
+- Patterns: 想 V 什么就 V 什么 (whatever you like), 不是 A 就是 B (either A or B), V 了就 V 了 (so what if…): 坏了就坏了，再买一个.
+= 你想吃什么就吃什么。 | Eat whatever you like.
+= 这个电脑不是爸爸的，就是妈妈的。 | This computer is either Dad's or Mom's.
+= 爸爸妈妈都忘了，就我还记得。 | Mom and Dad both forgot — I'm the only one who remembered.
+= 就算你不说，我也知道。 | Even if you don't say it, I know.
+x 就连他知道。 => 就连他都知道。 / 就连他也知道。 | 就连 needs 都 or 也 before the verb
+> jiu, jiu-cai, yi-jiu, jishi, lian-dou, bushi-jiushi, v-jiu-v, jiu-prep
+
+@ jiu-prep | 5 | 就 + 话题 | 就 as a preposition: "on, regarding" (formal) | jiu preposition regarding on 就…而言 就此 就近 就地 就事论事 formal
+In formal speech and writing, 就 + topic + verb limits what you talk about: "on, regarding".
+- 就 + topic + 谈 / 讨论 / 发表意见: 请大家就今年的计划谈谈看法.
+- 就…而言 / 就…来说 = as far as … is concerned (spoken: 对…来说): 就我而言，我更喜欢爬山.
+- 就事论事 = stick to the point, judge the matter on its own merits.
+- 就此 = right here, at this point (就此结束 end here); 就近 = nearby, at the nearest place (就近找个饭馆); 就地 = on the spot, right where you are (就地休息).
+= 请你就这个问题写一篇文章。 | Please write an essay on this question.
+= 大家都累了，今天就此结束吧。 | Everyone's tired — let's stop here for today.
+= 我们就近找个地方吃饭吧。 | Let's find somewhere nearby to eat.
+= 吵架的时候要就事论事。 | When you argue, stick to the issue at hand.
+> jiuer-yan, dui-laishuo, jiu-jobs
+
+@ jiu-verbs | 6 | 就医 / 就业 / 将就 | 就 as a verb: go to, take up (就医, 就业, 就座, 将就, 迁就) | jiu verb 就医 就餐 就寝 就职 就任 就座 就位 就业 就绪 成就 将就 迁就 formal
+As a verb, 就 means "go to, take up, get into". It lives in formal two-character words:
+- 就医 see a doctor · 就餐 have a meal · 就寝 go to bed · 就座 take a seat · 就位 take your position.
+- 就职 hold a job · 就任 take office · 就业 find employment (就业率 employment rate) · 就绪 be ready, in order (准备就绪).
+- 成就: noun "achievement" (他有很多成就) and verb "make possible" (是家人成就了我).
+- 将就 = make do, put up with something not ideal (no object): 菜不太好，你将就一下吧.
+- 迁就 = give in to, accommodate someone (with a person as object): 你就迁就一下妈妈吧.
+= 今天有三百个人在这家医院就医。 | Three hundred people were treated at this hospital today.
+= 请大家就座，会议马上开始。 | Please take your seats; the meeting is about to begin.
+= 一切准备就绪。 | Everything is ready.
+= 毕业以后就业不容易。 | Finding a job after graduating isn't easy.
+~ 将就 is about putting up with a THING; 迁就 is about giving in to a PERSON.
+> jiu-jobs, jiu-idioms
+
+@ jiu-idioms | 6 | 带"就"的成语 | Idioms with 就 | idiom chengyu 就 按部就班 一蹴而就 驾轻就熟 将错就错 将计就计 避重就轻 功成名就 半推半就 行将就木 因陋就简 避实就虚 高不成低不就
+In idioms 就 usually means "go toward, take up, accomplish":
+- 按部就班 follow the usual steps, one by one.
+- 一蹴而就 done in one step (mostly negative: 学语言不可能一蹴而就).
+- 驾轻就熟 do easily what you know well.
+- 将错就错 go on with a mistake instead of fixing it.
+- 将计就计 turn someone's trick against them.
+- 避重就轻 dodge the important part and talk about the trivial.
+- 避实就虚 avoid the opponent's strengths and hit the weak points.
+- 功成名就 achieve success and fame.
+- 半推半就 give in while pretending to refuse.
+- 因陋就简 make do with simple means.
+- 行将就木 have one foot in the grave.
+- 高不成，低不就 (also 高低不就) good jobs (or partners) are out of reach, ordinary ones aren't good enough.
+= 学中文不可能一蹴而就。 | You can't learn Chinese in one go.
+= 他总是避重就轻，不回答真正的问题。 | He always dodges the real question and talks about trivia.
+> chengyu-intro, jiu-verbs
+
+@ cai-jobs | 3 | 才 (全部用法) | All the jobs of 才: not until, only, actually, talent | cai all uses not until only actually this one 这个才是 talent 人才 天才 刚才
+Behind every adverb 才 is one idea: reality turns out different from what was expected (the opposite of the rocket 就).
+- Later or harder than expected = not until, only then: 他八点才起床, 找了三家店才买到. No 了 at the end.
+- Less than expected = only, merely (often + number): 才看了二十页, 他才二十岁, 这本书才二十块.
+- "Actually, THIS is the one" — correcting a wrong idea: 那个不是Lucy，这个才是 · 我以为这本是她的，原来那本才是.
+- Strong emphasis with 呢: 我才不去呢！ (I'm certainly not going!)
+- As a noun, 才 means talent: 有才 talented, 才艺 artistic talent, 才能 ability, 人才 talented people, 天才 genius, 奇才 rare genius, 庸才 mediocre person (rude).
+~ The 才 in 刚才 (just now) is the adverb "only just", not "talent" — the two used to be written differently (纔 and 才).
+= 那个女孩不是露西，这个才是。 | That girl isn't Lucy — this one is.
+= 他去了很多家书店才买到这本书。 | He only got the book after trying lots of bookshops.
+= 这本书才五十页，可是我刚才才看完。 | The book is only fifty pages, but I only just finished it.
+x 他十点才起床了。 => 他十点才起床。 | 才 (late) takes no 了
+> cai, jiu-cai, zhiyou-cai, cai-idioms, gang
+
+@ cai-idioms | 6 | 带"才"的成语 | Idioms with 才 (talent) | idiom chengyu 才 talent 多才多艺 才疏学浅 怀才不遇 德才兼备 江郎才尽 真才实学 博学多才 才貌双全 雄才大略 人尽其才 量才录用 文才武略
+In these idioms 才 means talent:
+- 多才多艺 versatile, good at many things · 博学多才 learned and talented.
+- 德才兼备 both good character and ability · 才貌双全 both talented and good-looking.
+- 真才实学 real ability and real knowledge.
+- 雄才大略 great talent and bold vision (of leaders).
+- 文才武略 skilled with both the pen and the sword.
+- 怀才不遇 talented but never given a chance.
+- 人尽其才 everyone's talent is put to full use · 量才录用 hire people according to their ability.
+- 江郎才尽 someone's talent or inspiration has run dry.
+- 才疏学浅 "of little talent and learning" — a modest way to talk about yourself.
+= 她多才多艺，会唱歌、跳舞，还会画画。 | She's very versatile: she sings, dances and paints.
+= 我才疏学浅，请大家多多指教。 | I don't know much — I'd welcome your advice.
+> chengyu-intro, cai-jobs
+
+@ you-family | 3 | 有的 / 所有 / 有意思 / 有兴趣 / 还有 | The 有 family: 有的, 所有, 有一点, 有意思, 有兴趣, 还有 | you family 有的 一些 所有 都 有一点 有意思 有趣 有兴趣 还有 some all interesting interested
+有 builds many everyday words:
+- 有的 = some (of them) — a part of a group, often in pairs: 有的人喝茶，有的人喝咖啡. 一些 = some, a few — an amount: 我有一些中国朋友.
+- 所有 (的) + noun = all; usually 都 follows: 所有的人都来了.
+- 有一点(儿) + adjective = a bit (often negative): 今天有一点忙. 一点(儿) + noun = a little: 喝一点水.
+- 有意思 = 有趣 = interesting (said of a thing): 这本书很有意思. 有兴趣 = interested (said of a person): 我对中国音乐很有兴趣.
+- 还有 = and also, what's more — it can join sentences, which 和 can't: 这里的咖啡很好，还有，音乐也不错.
+= 我有一些中国朋友，有的喜欢喝茶，有的喜欢喝咖啡。 | I have some Chinese friends; some like tea, some like coffee.
+= 我对历史很有兴趣。 | I'm very interested in history.
+x 这个电影很有兴趣。 => 这个电影很有意思。 | a thing is 有意思; a person 有兴趣
+x 我们所有的人喜欢猫。 => 我们所有的人都喜欢猫。 | 所有 + subject needs 都
+x 今天我是一点忙。 => 今天我有一点忙。 | "a bit + adjective" = 有一点
+> you-have, youdianr, yidianr, dui, he-and, youguan
+
+@ youguan | 4 | 有关 / 跟…有关 | 有关: related to; regarding | youguan related to regarding about 跟…有关 有关 关于
+- A 跟 / 和 B 有关 = A is related to B: 他的病跟抽烟有关.
+- 跟…没有关系 / 无关 = has nothing to do with.
+- 有关 + noun (+ 的…) = regarding, about (more formal than 关于): 有关这个问题的资料, 有关部门 (the relevant departments).
+= 他早上喝不喝咖啡，跟他累不累有关。 | Whether he drinks coffee in the morning depends on how tired he is.
+= 我想找一些有关中国历史的书。 | I'd like to find some books about Chinese history.
+> duiyu, you-family
+
+@ guo-jobs | 3 | 过 (全部用法) | All the jobs of 过: cross, spend (time), have done, too | guo verb cross spend 过马路 过生日 过日子 过得好吗 过多 过奖 experience
+过 always has to do with passing through or over something:
+- Verb: cross a place — 过马路, 过桥, 过红绿灯.
+- Verb: spend a stretch of time — 过生日 (celebrate a birthday), 过年, 过周末, 过日子 (live one's life). 你过得好吗？ = How are you getting on? · 时间过得真快！
+- After a verb: have done (at least once) — 我去过上海 · 没(有) + V + 过.
+- Both at once: 我没在中国过过春节 (I've never spent the Spring Festival in China).
+- Before a one-syllable adjective: too, over- (formal) — 过多, 过长, 过大. 过奖了！ = You flatter me! (a polite reply to praise)
+= 刚才过马路的时候，我看见你了。 | I saw you just now when I was crossing the road.
+= 好久不见，你过{guò}得怎么样？ | Long time no see — how have you been?
+= 你说得太好了！— 哪里哪里，过奖了。 | You speak so well! — Oh, not at all, you flatter me.
+> guo, guolai
+
+@ duo-shao-v | 3 | 多 / 少 + 动词 | 多 / 少 + verb: one too many, one too few; more, less | duo shao more less too many too few 多写了一个字 少点了一个菜 多吃一点 少喝一点 再 又
+多 and 少 can stand before a verb:
+- 多 + V + number + MW = one (or more) too many: 你多写了一个字 (you wrote an extra character).
+- 少 + V + number + MW = too few: 我们少点了一个菜 (we ordered one dish too few).
+- 多 + V + 一点 / 一些 = do more; 少 + V + 一点 = do less — the usual way to give advice: 多喝水，少吃糖.
+- Compare: 再 + V = (do) again / one more, still to come (再吃一个); 又 + V + 了 = again, already happened (又吃了一个).
+= 你要多吃一些水果，少吃一{yì}点糖。 | You should eat more fruit and less sugar.
+= 今天很冷，我少穿了一件衣服。 | It's cold today and I'm one layer short.
+= 服务员多算了我们十块钱。 | The waiter charged us ten yuan too much.
+x 你写了多一个字。 => 你多写了一个字。 | 多 / 少 go before the verb
+> you-zai-hai, zai-then, duo-adj
+
+@ redup-more | 4 | ABAB / AABB / 一本本 | More doubling: 热闹热闹, 大大小小, 一本本 | reduplication ABAB adjective as verb 热闹热闹 轻松轻松 AABB opposites 大大小小 一本本 一个个 one after another 好好
+Three more kinds of doubling:
+- A two-syllable adjective doubled as ABAB works like a verb: "get a bit…": 热闹热闹 (liven things up, have a little party), 轻松轻松 (relax a bit), 高兴高兴, 凉快凉快. Compare AABB (高高兴兴), which describes.
+- AABB from two opposite adjectives = all sorts: 大大小小的苹果 (apples of all sizes), 长长短短, 多多少少 (more or less).
+- 一 + doubled measure word = one after another: 书一本本都看完了, 客人一个个都走了. Without 一 it means "every": 本本都好看, 个个都很聪明.
+- 好好(儿) + verb = properly, to your heart's content: 好好休息, 好好学习. In speech the second 好 is often first tone: hǎohāor.
+= 周末我们请朋友来家里热闹热闹。 | At the weekend we'll have friends over for a bit of fun.
+= 院子里种{zhòng}着大大小小的果树。 | There are fruit trees of all sizes in the garden.
+= 他把这些书一本本都看完了。 | He read all these books, one after another.
+= 你要好好休息。 | You need to rest properly.
+x 我们热热闹闹吧。 => 我们热闹热闹吧。 | as a verb: ABAB
+> redup-adj, redup-verb, mw-redup

@@ -100,6 +100,7 @@ x 不管天气很冷，他都去跑步。 => 不管天气多冷，他都去跑�
 只要 + condition (enough), 就 + result = as long as, provided that. It's an easy condition.
 = 只要努力，就一定能学好。 | As long as you work hard, you'll definitely learn it well.
 = 只要你愿意，我们就可以一起去。 | As long as you're willing, we can go together.
+~ 只要…就 is "as long as, provided that", not "as soon as" (that's 一…就): 只要你来上海，我就请你吃饭.
 > zhiyou-cai
 
 @ zhiyou-cai | 3 | 只有…才… | 只有…才…: only if… then | only if only when 只有 才 necessary condition

@@ -29,6 +29,9 @@ x 我喜欢喝茶也。 => 我也喜欢喝茶。 | 也 before the verb
 = 他们不都是中国人。 | They're not all Chinese.
 = 都十点了，快起床！ | It's already ten — get up!
 x 我都喜欢这些菜。 => 这些菜我都喜欢。 | 都 sums up what stands BEFORE it
+- 所有 / 全部 (all) before the subject still needs 都: 所有的人都来了.
+- To cover an object, move it before 都: 我们喜欢所有的猫 or 猫我们都喜欢.
+x 我们所有的人喜欢猫。 => 我们所有的人都喜欢猫。 | 所有 + subject: 都 is still needed
 > ye, mei-ge, qword-indef, dou-yijing
 
 @ dou-yijing | 4 | 都…了 | 都 … 了: already (surprised) | already 都…了 surprise late 已经

@@ -342,6 +342,13 @@ NEW_INTRO = (' <br><br><b>New:</b> 🔄 <i>Fresh sentences</i> gives you a diffe
              ' 🔀 <i>Reversed words</i> drills pairs like 蜜蜂 (bee) / 蜂蜜 (honey), where swapping the characters changes the meaning.')
 
 
+VIDEO_MD = open(os.path.join(HERE, 'video-series.md'), encoding='utf-8').read()
+NEW_INTRO += (' <br><br><b>📺 New (December 2026):</b> twelve sections from the video series <i>Chinese Grammar Simplified</i>: '
+              'the many jobs of 就, 才, 有 and 过, question words + 都, 多 / 少 + verb, 越, 次 and 多久, doubling, complements up close, '
+              '对 / 为 / 给, the HSK 5–6 words with 就 and 才, and the traps — including the few slips in the videos themselves. '
+              'The Rules tab lists all 50 videos and where each one is practised.')
+
+
 def write(name, txt):
     open(os.path.join(ROOT, 'apps', name), 'w', encoding='utf-8').write(txt)
     print('apps/' + name, len(txt.encode()) // 1024, 'KB')
@@ -362,23 +369,26 @@ def main():
             sec = max(secs, key=lambda k: (secs[k], k != 's15'))   # the section with most items on this card
             links.setdefault(c, []).append([fid, sec, label + ' · ' + names[sec]])
 
-    import zhpat_fresh, zhpat_fix, zhpat_contrast, zhpat_reversed
+    import zhpat_fresh, zhpat_fix, zhpat_contrast, zhpat_reversed, zhpat_video
 
     class PAT:   # the existing sections, then 🔄 fresh sentences, ✍ find & fix, ⚖ contrast pairs
         TITLE, DOC_TITLE, INTRO = zhpat_data.TITLE, zhpat_data.DOC_TITLE, zhpat_data.INTRO + NEW_INTRO
-        SECS = list(zhpat_data.SECS) + NEW_SECS
+        SECS = list(zhpat_data.SECS) + NEW_SECS + zhpat_video.SECS
         ITEMS = dict(zhpat_data.ITEMS, fr=fresh_items(zhpat_fresh.PATS), fx=fix_items(zhpat_fix.FIX), cx=contrast_items(zhpat_contrast.PAIRS),
-                     rv=reversed_items(zhpat_reversed.PAIRS))
+                     rv=reversed_items(zhpat_reversed.PAIRS), **zhpat_video.ITEMS, vx=fix_items(zhpat_video.FIX))
     cards = {x.get('card') for its in PAT.ITEMS.values() for x in its if x.get('card')}
     extra = dict(fade=True, learnN=3, real=real_examples(cards),
                  pairs=[dict(id=p['id'], t=p['t'], d=p['d']) for p in zhpat_contrast.PAIRS])
     txt, cfg = page(PAT, '中文 · 句型 Sentence patterns',
                     ref_of(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '12', '15'],
-                           'Your spoken-grammar list. Connectors (11) are in 关联词, particles and daily phrases (13–14) in 口语, prepositions (16) in 介词.'), extra)
+                           'Your spoken-grammar list. Connectors (11) are in 关联词, particles and daily phrases (13–14) in 口语, prepositions (16) in 介词.')
+                    + '\n' + md_html(VIDEO_MD.split('\n')), extra)
     write('zhpat.html', txt)
     old_secs = [s[0] for s in zhpat_data.SECS]
     link(dict(items=[x for x in cfg['items'] if x['sec'] in old_secs], secs=cfg['secs']), 'zhpat', '句型')
     links.setdefault('reverse-words', []).append(['zhpat', 'rv', '句型 · 🔀 Reversed words'])
+    vsecs = [s_[0] for s_ in zhpat_video.SECS]   # 📺 sections: each card links to the 📺 section with most items on it
+    link(dict(items=[x for x in cfg['items'] if x['sec'] in vsecs], secs=cfg['secs']), 'zhpat', '句型')
     for x in cfg['items']:
         if x['sec'] == 'fr':
             e = ['zhpat', 'fr', '句型 · 🔄 Fresh sentences']

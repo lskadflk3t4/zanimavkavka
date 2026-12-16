@@ -195,6 +195,7 @@ x 一件裤子 => 一条裤子 | trousers, skirts: 条 (long); upper-body clothe
 场 (chǎng) counts events: 比赛, 电影 (a showing), 演出, 考试, 雨, 雪, 病, 战争, 梦.
 = 昨天下了一场大雨。 | There was a heavy downpour yesterday.
 = 他大病了一场。 | He was seriously ill (for a while).
+~ 场 says nothing about size or amount: 下了一场雪 is just "there was a snowfall"; for a big one say 一场大雪.
 > mw-verb
 
 @ mw-dun | 4 | 顿 | 顿: meals; a scolding | meal scolding beating 顿

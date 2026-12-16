@@ -198,6 +198,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"vx",
+"句型 · 📺 找错 Traps"
 ]
 ],
 "bu-tai": [
@@ -226,6 +231,13 @@
 "句型 · 2 · 否定 Negation"
 ]
 ],
+"bushi-jiushi": [
+[
+"zhpat",
+"v1",
+"句型 · 📺 就 · arrow & rocket"
+]
+],
 "butong": [
 [
 "zhpat",
@@ -245,6 +257,20 @@
 "口语 · 回应 Thanks, sorry, yes & no"
 ]
 ],
+"cai-idioms": [
+[
+"zhpat",
+"v11",
+"句型 · 📺 HSK 5–6 · 就 & 才 words"
+]
+],
+"cai-jobs": [
+[
+"zhpat",
+"v2",
+"句型 · 📺 才 · 只"
+]
+],
 "chule": [
 [
 "zhpat",
@@ -255,6 +281,13 @@
 "zhreal",
 "g:chule",
 "语料 · 除了…以外"
+]
+],
+"ci-bian": [
+[
+"zhpat",
+"v7",
+"句型 · 📺 次 · 多久 · how long"
 ]
 ],
 "clarify": [
@@ -276,6 +309,11 @@
 "zhpat",
 "s7",
 "句型 · 7 · 补语 Complements"
+],
+[
+"zhpat",
+"v9",
+"句型 · 📺 补语 up close"
 ]
 ],
 "cong": [
@@ -311,6 +349,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v10",
+"句型 · 📺 对 为 给 · 方位 · 的"
 ]
 ],
 "de-nominal": [
@@ -349,6 +392,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v9",
+"句型 · 📺 补语 up close"
 ]
 ],
 "dehua": [
@@ -377,6 +425,11 @@
 "zhpat",
 "s12",
 "句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+],
+[
+"zhpat",
+"v9",
+"句型 · 📺 补语 up close"
 ]
 ],
 "dou": [
@@ -384,6 +437,18 @@
 "zhpat",
 "s10",
 "句型 · 10 · 副词 Adverb position"
+],
+[
+"zhpat",
+"v3",
+"句型 · 📺 有 family"
+]
+],
+"dui": [
+[
+"zhpat",
+"v10",
+"句型 · 📺 对 为 给 · 方位 · 的"
 ]
 ],
 "dui-laishuo": [
@@ -398,6 +463,13 @@
 "zhpat",
 "s3",
 "句型 · 3 · 问句 Questions"
+]
+],
+"duo-shao-v": [
+[
+"zhpat",
+"v6",
+"句型 · 📺 多 少 再 又 · 越"
 ]
 ],
 "duoshao-q": [
@@ -417,6 +489,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v7",
+"句型 · 📺 次 · 多久 · how long"
 ]
 ],
 "er-liang": [
@@ -469,6 +546,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v7",
+"句型 · 📺 次 · 多久 · how long"
 ]
 ],
 "gang": [
@@ -483,6 +565,11 @@
 "zhpat",
 "s1",
 "句型 · 1 · 基本句 Basic structure"
+],
+[
+"zhpat",
+"v10",
+"句型 · 📺 对 为 给 · 方位 · 的"
 ]
 ],
 "geng": [
@@ -514,6 +601,18 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v4",
+"句型 · 📺 过 · 起来"
+]
+],
+"guo-jobs": [
+[
+"zhpat",
+"v4",
+"句型 · 📺 过 · 起来"
 ]
 ],
 "hai": [
@@ -540,6 +639,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"vx",
+"句型 · 📺 找错 Traps"
 ]
 ],
 "haoxiang": [
@@ -547,6 +651,13 @@
 "zhkou",
 "k4",
 "口语 · 看法 Opinions & agreeing"
+]
+],
+"he-and": [
+[
+"zhpat",
+"v3",
+"句型 · 📺 有 family"
 ]
 ],
 "hebi": [
@@ -599,6 +710,11 @@
 "zhpat",
 "s7",
 "句型 · 7 · 补语 Complements"
+],
+[
+"zhpat",
+"v9",
+"句型 · 📺 补语 up close"
 ]
 ],
 "jianzhi": [
@@ -620,6 +736,18 @@
 "zhreal",
 "g:jishi",
 "语料 · 即使…也"
+],
+[
+"zhpat",
+"v1",
+"句型 · 📺 就 · arrow & rocket"
+]
+],
+"jiu": [
+[
+"zhpat",
+"v1",
+"句型 · 📺 就 · arrow & rocket"
 ]
 ],
 "jiu-cai": [
@@ -637,6 +765,46 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v2",
+"句型 · 📺 才 · 只"
+]
+],
+"jiu-idioms": [
+[
+"zhpat",
+"v11",
+"句型 · 📺 HSK 5–6 · 就 & 才 words"
+]
+],
+"jiu-jobs": [
+[
+"zhpat",
+"v1",
+"句型 · 📺 就 · arrow & rocket"
+]
+],
+"jiu-prep": [
+[
+"zhpat",
+"v11",
+"句型 · 📺 HSK 5–6 · 就 & 才 words"
+]
+],
+"jiu-verbs": [
+[
+"zhpat",
+"v11",
+"句型 · 📺 HSK 5–6 · 就 & 才 words"
+]
+],
+"jiuer-yan": [
+[
+"zhpat",
+"v11",
+"句型 · 📺 HSK 5–6 · 就 & 才 words"
 ]
 ],
 "ken-gan": [
@@ -682,6 +850,11 @@
 "zhpat",
 "s5",
 "句型 · 5 · 了 过 着 Aspect"
+],
+[
+"zhpat",
+"v7",
+"句型 · 📺 次 · 多久 · how long"
 ]
 ],
 "le-not": [
@@ -732,6 +905,11 @@
 "zhreal",
 "g:lian",
 "语料 · 连…都 / 也"
+],
+[
+"zhpat",
+"v5",
+"句型 · 📺 都 · question words · 一…都不"
 ]
 ],
 "lihe": [
@@ -793,6 +971,13 @@
 "句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
 ]
 ],
+"mw-chang": [
+[
+"zhpat",
+"vx",
+"句型 · 📺 找错 Traps"
+]
+],
 "mw-container": [
 [
 "zhkou",
@@ -803,6 +988,13 @@
 "zhpat",
 "s12",
 "句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"mw-redup": [
+[
+"zhpat",
+"v8",
+"句型 · 📺 叠词 Doubling"
 ]
 ],
 "mw-rule": [
@@ -822,6 +1014,13 @@
 "zhpat",
 "s12",
 "句型 · 12 · 的 量词 数字 Modifiers, measure words & numbers"
+]
+],
+"mw-verb": [
+[
+"zhpat",
+"v7",
+"句型 · 📺 次 · 多久 · how long"
 ]
 ],
 "nandao": [
@@ -897,6 +1096,13 @@
 "句型 · 🔄 Fresh sentences"
 ]
 ],
+"place-word": [
+[
+"zhpat",
+"v10",
+"句型 · 📺 对 为 给 · 方位 · 的"
+]
+],
 "politeness": [
 [
 "zhkou",
@@ -938,6 +1144,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v9",
+"句型 · 📺 补语 up close"
 ]
 ],
 "prep-intro": [
@@ -952,6 +1163,18 @@
 "zhpat",
 "s7",
 "句型 · 7 · 补语 Complements"
+],
+[
+"zhpat",
+"v4",
+"句型 · 📺 过 · 起来"
+]
+],
+"qilai-start": [
+[
+"zhpat",
+"v4",
+"句型 · 📺 过 · 起来"
 ]
 ],
 "qing": [
@@ -966,6 +1189,11 @@
 "zhpat",
 "s3",
 "句型 · 3 · 问句 Questions"
+],
+[
+"zhpat",
+"v5",
+"句型 · 📺 都 · question words · 一…都不"
 ]
 ],
 "qwords": [
@@ -985,6 +1213,18 @@
 "zhpat",
 "s8",
 "句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhpat",
+"v8",
+"句型 · 📺 叠词 Doubling"
+]
+],
+"redup-more": [
+[
+"zhpat",
+"v8",
+"句型 · 📺 叠词 Doubling"
 ]
 ],
 "redup-verb": [
@@ -992,6 +1232,11 @@
 "zhpat",
 "s8",
 "句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhpat",
+"v8",
+"句型 · 📺 叠词 Doubling"
 ]
 ],
 "res-dao": [
@@ -1018,6 +1263,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v9",
+"句型 · 📺 补语 up close"
 ]
 ],
 "res-zhu": [
@@ -1032,6 +1282,11 @@
 "zhpat",
 "s7",
 "句型 · 7 · 补语 Complements"
+],
+[
+"zhpat",
+"v9",
+"句型 · 📺 补语 up close"
 ]
 ],
 "reverse-words": [
@@ -1072,6 +1327,11 @@
 "zhreal",
 "g:shenzhi",
 "语料 · 甚至 (even)"
+],
+[
+"zhpat",
+"v5",
+"句型 · 📺 都 · question words · 一…都不"
 ]
 ],
 "shi-copula": [
@@ -1103,6 +1363,13 @@
 "zhpat",
 "s7",
 "句型 · 7 · 补语 Complements"
+]
+],
+"state-comp": [
+[
+"zhpat",
+"v9",
+"句型 · 📺 补语 up close"
 ]
 ],
 "suanle": [
@@ -1143,6 +1410,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"vx",
+"句型 · 📺 找错 Traps"
 ]
 ],
 "tongguo": [
@@ -1157,6 +1429,13 @@
 "zhpat",
 "s1",
 "句型 · 1 · 基本句 Basic structure"
+]
+],
+"v-jiu-v": [
+[
+"zhpat",
+"v1",
+"句型 · 📺 就 · arrow & rocket"
 ]
 ],
 "verb-obj-clause": [
@@ -1183,6 +1462,25 @@
 "zhprep",
 "more",
 "介词 · 更多介词 More prepositions"
+],
+[
+"zhpat",
+"v10",
+"句型 · 📺 对 为 给 · 方位 · 的"
+]
+],
+"wei-ti": [
+[
+"zhpat",
+"v10",
+"句型 · 📺 对 为 给 · 方位 · 的"
+]
+],
+"weile": [
+[
+"zhpat",
+"v10",
+"句型 · 📺 对 为 给 · 方位 · 的"
 ]
 ],
 "wo-kan": [
@@ -1252,6 +1550,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"vx",
+"句型 · 📺 找错 Traps"
 ]
 ],
 "yao-want": [
@@ -1287,6 +1590,11 @@
 "zhpat",
 "s2",
 "句型 · 2 · 否定 Negation"
+],
+[
+"zhpat",
+"v5",
+"句型 · 📺 都 · question words · 一…都不"
 ]
 ],
 "yi-jiu": [
@@ -1304,6 +1612,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v1",
+"句型 · 📺 就 · arrow & rocket"
 ]
 ],
 "yibian": [
@@ -1335,6 +1648,11 @@
 "zhpat",
 "s2",
 "句型 · 2 · 否定 Negation"
+],
+[
+"zhpat",
+"v5",
+"句型 · 📺 都 · question words · 一…都不"
 ]
 ],
 "yidianr": [
@@ -1342,6 +1660,11 @@
 "zhkou",
 "k1",
 "口语 · 请求 Asking & ordering"
+],
+[
+"zhpat",
+"v3",
+"句型 · 📺 有 family"
 ]
 ],
 "yijing": [
@@ -1380,6 +1703,11 @@
 "zhpat",
 "s4",
 "句型 · 4 · 时间地点 Time & place"
+],
+[
+"zhpat",
+"vx",
+"句型 · 📺 找错 Traps"
 ]
 ],
 "yitianbiyitian": [
@@ -1425,11 +1753,23 @@
 "句型 · 5 · 了 过 着 Aspect"
 ]
 ],
+"you-family": [
+[
+"zhpat",
+"v3",
+"句型 · 📺 有 family"
+]
+],
 "you-have": [
 [
 "zhpat",
 "s1",
 "句型 · 1 · 基本句 Basic structure"
+],
+[
+"zhpat",
+"vx",
+"句型 · 📺 找错 Traps"
 ]
 ],
 "you-n-v": [
@@ -1437,6 +1777,11 @@
 "zhpat",
 "s1",
 "句型 · 1 · 基本句 Basic structure"
+],
+[
+"zhpat",
+"v3",
+"句型 · 📺 有 family"
 ]
 ],
 "you-prep": [
@@ -1468,6 +1813,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v6",
+"句型 · 📺 多 少 再 又 · 越"
 ]
 ],
 "youdianr": [
@@ -1475,6 +1825,18 @@
 "zhpat",
 "s8",
 "句型 · 8 · 把 被 是…的 Key constructions"
+],
+[
+"zhpat",
+"v3",
+"句型 · 📺 有 family"
+]
+],
+"youguan": [
+[
+"zhpat",
+"v3",
+"句型 · 📺 有 family"
 ]
 ],
 "youyou": [
@@ -1509,6 +1871,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"v6",
+"句型 · 📺 多 少 再 又 · 越"
 ]
 ],
 "yue-yue": [
@@ -1521,6 +1888,11 @@
 "zhreal",
 "g:yueyue",
 "语料 · 越…越"
+],
+[
+"zhpat",
+"v6",
+"句型 · 📺 多 少 再 又 · 越"
 ]
 ],
 "zai-place": [
@@ -1573,6 +1945,11 @@
 "zhpat",
 "fr",
 "句型 · 🔄 Fresh sentences"
+],
+[
+"zhpat",
+"vx",
+"句型 · 📺 找错 Traps"
 ]
 ],
 "zhe": [
@@ -1599,6 +1976,18 @@
 "zhpat",
 "s10",
 "句型 · 10 · 副词 Adverb position"
+],
+[
+"zhpat",
+"v2",
+"句型 · 📺 才 · 只"
+]
+],
+"zhihao": [
+[
+"zhpat",
+"v2",
+"句型 · 📺 才 · 只"
 ]
 ],
 "zhiyao": [
@@ -1606,6 +1995,11 @@
 "zhreal",
 "g:zhiyao",
 "语料 · 只要…就"
+],
+[
+"zhpat",
+"v1",
+"句型 · 📺 就 · arrow & rocket"
 ]
 ],
 "zhiyou-cai": [
@@ -1613,6 +2007,11 @@
 "zhreal",
 "g:zhiyou",
 "语料 · 只有…才"
+],
+[
+"zhpat",
+"v2",
+"句型 · 📺 才 · 只"
 ]
 ],
 "zhiyu": [
