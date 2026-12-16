@@ -160,6 +160,8 @@ x 明天快要考试了。 => 明天就要考试了。 | with an exact time: 就
 = 听到这个消息，她哭了起来。 | When she heard the news she started to cry.
 = 最近天气暖和起来了。 | The weather has started to warm up recently.
 = 说着说着，他们吵起架来了。 | As they talked, they started to quarrel.
+- This "start" is for things that begin on their own (laughing, rain, getting hot), not for planned activities: 几点开始工作, not *几点工作起来.
+x 你每天几点工作起来？ => 你每天几点开始工作？ | planned activities: 开始
 > qilai-fig, xiaqu-cont, compound-dir
 
 @ xiaqu-cont | 3 | 下去 (继续) | V + 下去: keep on doing | continue keep on 下去 坚持下去 说下去

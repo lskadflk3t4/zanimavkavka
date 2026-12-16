@@ -221,6 +221,8 @@ x 越来越很好 => 越来越好 | no degree adverb after 越来越
 = 雨越下越大。 | The rain got heavier and heavier.
 = 你越说，他越生气。 | The more you talk, the angrier he gets.
 = 汉语越学越有意思。 | The more you learn Chinese, the more interesting it gets.
+- After the second 越 comes an adjective or a verb of feeling or wanting (喜欢, 想, 怕), not a plain action verb: 越看越想买, not *越看越买. For two actions: 看得越多，买得越多.
+x 她越看越买。 => 她越看越想买。 / 她看得越多，买得越多。 | the second 越 needs an adjective or a feeling verb
 > yue-lai-yue
 
 @ duo-adj | 2 | 多 + adj | 多 + adjective: how (tall, far…)? | how tall how far how old 多 多大 多高 多远 多长时间 how

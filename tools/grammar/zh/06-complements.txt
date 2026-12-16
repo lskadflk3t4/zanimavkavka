@@ -88,6 +88,9 @@ Verb + (上/下/进/出/回/过/起) + (来/去): 走上来 (walk up here), 跑�
 = 他从书包里拿出一本书来。 | He took a book out of his schoolbag.
 = 老师走进教室来了。 | The teacher came into the classroom.
 = 请站起来。 | Please stand up.
+- A place object and a thing object can't both follow the complement: put the thing before it (买了一个蛋糕回家来) or use 把 (把蛋糕买回家来了).
+- "Dummy" objects of verb-object words always go in the middle: 走路回来, 跑步上来, 开车过去.
+x 我买回家来了一个蛋糕。 => 我买了一个蛋糕回家来。 / 我把蛋糕买回家来了。 | a place and a thing can't both come after the complement
 > simple-dir, qilai-fig, xialai-fig, chulai-fig
 
 @ qilai-fig | 4 | 起来 (引申) | 起来: start; remember; put together; "when it comes to" | 起来 想起来 看起来 说起来 figurative start recall seem
@@ -100,6 +103,7 @@ Verb + (上/下/进/出/回/过/起) + (来/去): 走上来 (walk up here), 跑�
 = 这个主意听起来不错。 | This idea sounds good.
 = 把玩具收起来吧。 | Put the toys away.
 = 说起来容易，做起来难。 | Easier said than done.
+- Senses + 起来 = a first impression: 看起来很大, 听起来不错, 摸起来很软, 闻起来很香. Keeping and recalling: 存起来 (save up), 记起来 (remember).
 > qilai-start, compound-dir, kanqilai
 
 @ xialai-fig | 4 | 下来 (引申) | 下来: settle, stay, come to rest | 下来 停下来 留下来 记下来 安静下来 figurative stop remain
@@ -149,6 +153,7 @@ Put 得 (can) or 不 (can't) between the verb and its result or direction comple
 = 门锁了，进不去。 | The door's locked; you can't get in.
 = 黑板上的字你看得清楚吗？ | Can you see the writing on the board clearly?
 x 我不能听懂。 => 我听不懂。 | can't + result: the potential form
+x 我不可以看见你。 => 我看不见你。 | 不可以 = not allowed; "can't see" is the potential complement
 > pot-liao, pot-qi, result-comp
 
 @ pot-liao | 4 | V 得了 / V 不了 | V 得了 / 不了 (liǎo): can / can't manage | 了 liao 不了 得了 来不了 吃不了 can't manage too much
@@ -236,6 +241,7 @@ Length of time goes AFTER the verb: 我睡了八个小时. With an object:
 = 我等你等了半个小时。 | I waited for you for half an hour.
 = 我们三年没见面了。 | We haven't seen each other for three years.
 x 我两个小时学习了汉语。 => 我学了两个小时(的)汉语。 | the duration follows the verb
+~ For a stretch with no action, the time goes BEFORE 没: 我两年没弹钢琴了, but 我弹了两年钢琴.
 > duration, le-double, time-since
 
 @ time-since | 3 | V + 时间 (了) | How long since: 来中国三年了 | since how long ago 毕业两年了 来中国三年了 non-durative
@@ -252,6 +258,10 @@ Number + verbal measure word goes after the verb: 去过两次, 看了三遍, �
 - With a place: before or after (我去过北京两次 / 去过两次北京).
 = 这个电影我看过三遍。 | I've seen this film three times.
 = 我找过他好几次，他都不在。 | I've looked for him several times but he's never in.
+- 每次 + V… (subject) + 都… = every time: 我每次去他家，他都不在.
+- How often: time span + V + 一次: 你多久去一次中国？ — 我两年去一次. 每 is optional in the answer: (每)三个星期滑两次雪.
+- With a noun object (not a person or place) you can also repeat the verb: 我们滑雪滑了三次.
+x 你每几个星期滑一次雪？ => 你几个星期滑一次雪？ / 你多久滑一次雪？ | no 每 before a question word
 > mw-verb
 
 @ compare-comp | 4 | 数量补语 (比较) | Exact difference after adjective: 高三厘米 | difference amount comparison 比 高三厘米 大两岁 多 一点儿

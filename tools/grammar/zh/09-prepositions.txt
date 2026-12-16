@@ -79,6 +79,7 @@ x 我吃了饭和看了电视。 => 我吃了饭，还看了电视。 | 和 link
 = 我晚上给你打电话。 | I'll call you tonight.
 = 我给大家介绍一下。 | Let me introduce (someone) to everyone.
 = 这本书送给你。 | This book is for you (as a present).
+x 我买他一个礼物。 => 我给他买了一个礼物。 | English "buy / write / send someone something" → 给 + person + V + thing
 > v-zai-dao-gei, wei-ti
 
 @ wei-ti | 3 | 为 / 替 / 给 | 为, 替: for (someone's benefit); instead of | for on behalf of instead of 为 替 给 为了

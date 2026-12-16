@@ -217,7 +217,9 @@ def to_pinyin(text):
                 toks[i] = 'bú' if nt == 4 else 'bù'
             continue
         # 一 as a number stays yī: counting, ordinals, dates, inside numbers, at the end of a word
-        clock = nxt == '点' and not (i + 2 < len(s) and s[i + 2] == '儿')
+        # 一点 is a clock time only after a time word (下午一点, 到一点) or before 钟 / 半 / 零 / 多 / numbers; else it's "a bit" (yì diǎn)
+        clock = nxt == '点' and not (i + 2 < len(s) and s[i + 2] == '儿') and (
+            (prev and prev in '午上晚早晨凌中夜到至从等于是在') or (i + 2 < len(s) and s[i + 2] in '钟半零多一二三四五六七八九十过左'))
         if (prev and prev in numeric) or (nxt and nxt in '零〇一二三四五六七八九十两第月号日楼') or clock or not nxt or not han(nxt) \
                 or covered(s, i, {'唯一', '万一', '之一', '一一', '星期一', '周一', '初一', '一九', '一〇'}):
             toks[i] = 'yī'

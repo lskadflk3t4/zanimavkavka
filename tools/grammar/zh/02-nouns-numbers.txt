@@ -270,6 +270,7 @@ A doubled measure word (or some nouns) means "every, each one": 个个 (every on
 = 他的孩子个个都很聪明。 | His children are all clever, every one of them.
 = 我天天都锻炼身体。 | I exercise every day.
 = 这件事人人都知道。 | Everyone knows about this.
+- With 一 in front, a doubled measure word means "one after another": 客人一个个都走了, 书一本本都看完了.
 > mei-ge, dou
 
 @ mw-verb | 2 | 动量词 | Measure words for actions: 次 遍 趟 下 顿 | verbal measure words 动量 次 遍 趟 回 下 顿 times how many times

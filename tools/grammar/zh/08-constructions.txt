@@ -160,6 +160,7 @@ x 我都不知道连他的名字。 => 我连他的名字都不知道。 | 连 +
 = 教室里一个人也没有。 | There's not a single person in the classroom.
 = 我一点儿都不饿。 | I'm not hungry at all.
 = 他一分钱也没给我。 | He didn't give me a cent.
+- With a longer noun, put the noun first and leave 一 + MW: 这些书我一本都不喜欢, 我家的人一个都不会做饭.
 > lian-dou, yidian-ye-bu
 
 @ yidian-ye-bu | 3 | 一点儿也不 / 都不 | 一点儿也不 / 都不: not at all | not at all 一点儿也不 一点儿都不 not in the least

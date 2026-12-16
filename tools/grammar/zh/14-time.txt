@@ -77,4 +77,5 @@ Time / event + 以来 = since (then until now): 改革开放以来, 去年以来
 - 时候 = a point in time, "when": 什么时候？ …的时候.
 = 你什么时候有时间？ | When do you have time?
 x 我没有时候。 => 我没有时间。 | "no time" (amount): 时间
+- 有时候 = sometimes; 有时间 = have time: 我有时候星期天去公园 / 我星期天有时间去公园.
 > deshihou

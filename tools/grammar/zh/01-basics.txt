@@ -10,6 +10,7 @@ Chinese verbs never change their form. 去 is "go, goes, went, gone, going". Whe
 = 我明天去超市。 | I'm going to the supermarket tomorrow.
 = 我每天都去超市。 | I go to the supermarket every day.
 = 以前我住在北京，现在住在上海。 | I used to live in Beijing; now I live in Shanghai.
+~ Some courses call 会 / 在 / 了 / 过 "future, progressive, past and perfect tense". That helps at first but misleads later: 了 and 过 mark how an action is seen (completed, experienced), not when it happens — 明天吃了饭再走 is the future.
 > le-verb, le-sentence, guo, zhe, zai-prog
 
 @ noplural | 1 | 没有复数 | No plural: nouns don't change | plural -s 们 many
@@ -66,6 +67,7 @@ When a sentence has both a time and a place, the time comes first. Bigger units 
 = 我们下午三点在门口见。 | Let's meet at the entrance at 3 pm.
 = 他二〇二〇年在上海工作。 | He worked in Shanghai in 2020.
 x 我们在门口下午三点见。 => 我们下午三点在门口见。 | time first, then place
+- When-clauses go first too: 我高兴的时候喜欢跑步 (I like to jog when I'm happy).
 > wordorder, dates, address
 
 @ bigsmall | 1 | 从大到小 | From big to small: dates, addresses, names | address date name order surname
