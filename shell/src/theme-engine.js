@@ -21,18 +21,20 @@ var DARK={bg:['#141a18','#111715'],bg3:['#0f1a15'],bar:['#1c2422','#19211f'],fg:
   gold:['#e0b357','#e0b45e'],goldS:['#3a2f17','#2f2717'],ok:['#7fd49a'],okS:['#1d3326']};
 /* other drills' own palettes: recoloured by Spring morning and Cosmic violet only (Sun stays as it always was) */
 var LIGHTX={'bg': ['#f3f4f1'], 'fg': ['#1d2320'], 'muted': ['#5e6a64'], 'line': ['#d9dfdb'], 'acc': ['#2b6f8f'], 'soft': ['#e2eef4']},DARKX={'bg': ['#121615', '#0f121b'], 'bar': ['#1a201e', '#171b28'], 'line': ['#2c3633', '#2c3346'], 'fg': ['#e5e9f4'], 'muted': ['#9aa2bc'], 'acc': ['#7cc0e0', '#8fa8ff'], 'soft': ['#1c2c34', '#232c4a']};
+/* drills with their own cream paper (Аудирование): softened by Spring morning only */
+var SPRINGX={bg:['#f6f3ec'],bar:['#fffdf8']};
 var PAL={
  sun:{l:{bg:'#fbf2e2',bg2:'#fdf7ec',bar:'#fffaf0',fg:'#33281c',muted:'#7b6a52',line:'#ecd9b8',line2:'#dcc196',line3:'#f3e4c8',line4:'#f6e8cf',acc:'#4a8636',soft:'#fde2cc',
         gold:'#b7790a',goldS:'#ffefb8',ok:'#3f7f2f',okS:'#e8f3d6',bad:'#fde3d6',badL:'#f0a879',tint:'rgba(222,146,70,.13)'},
       d:{bg:'#1c1611',bg3:'#1d1610',bar:'#271f17',fg:'#f4e7d2',muted:'#c0a98a',line:'#45372a',line2:'#5a4733',line3:'#33291f',acc:'#a8d27a',soft:'#4a2f22',
         gold:'#f5c242',goldS:'#47360f',ok:'#a8d27a',okS:'#2c3a1b'}},
- spring:{l:{bg:'#e7eee8',bg2:'#edf2ed',bar:'#f2f5f0',fg:'#27332e',muted:'#5f7069',line:'#cbd9ce',line2:'#afc5b5',line3:'#dbe6dd',line4:'#e2eae3',acc:'#3c7b59',soft:'#f0dfe5',
-        gold:'#916c1e',goldS:'#efe5c6',ok:'#3a7d56',okS:'#d8e8db',bad:'#f1dee3',badL:'#d6a5b4',tint:'rgba(190,130,150,.11)'},force:'light'},
+ spring:{l:{bg:'#dde6df',bg2:'#e3eae3',bar:'#e9eee6',fg:'#26312c',muted:'#56665f',line:'#c2d1c6',line2:'#a6bdac',line3:'#d2ded4',line4:'#d9e3da',acc:'#356f50',soft:'#e9d6dd',
+        gold:'#7f5f17',goldS:'#e8ddbd',ok:'#336e4c',okS:'#d0e2d4',bad:'#ecd7dd',badL:'#cf9cac',tint:'rgba(190,130,150,.12)'},force:'light'},
  cosmic:{d:{bg:'#0c0915',bg2:'#120d20',bg3:'#0e0a19',bar:'#171127',fg:'#ece6ff',muted:'#a99dcc',line:'#2c2347',line2:'#3c3062',line3:'#1f1836',line4:'#1f1836',acc:'#b39bff',soft:'#2b1e52',
         gold:'#f0c46a',goldS:'#3a2c12',ok:'#7ee0b5',okS:'#16332a',bad:'#3d1a2c',badL:'#e88aa8',tint:'rgba(179,155,255,.14)'},force:'dark'}};
 function mapFor(t){var P=PAL[t],M={};if(!P)return M;
   function put(src,dst){if(!dst)return;for(var k in src){var to=dst[k]||(k==='bg2'||k==='bg3'?dst.bg:k==='line4'?dst.line3:null);if(!to)continue;src[k].forEach(function(c){M[c]=to})}}
-  if(P.force==='light'){put(DARK,P.l);put(DARKX,P.l);put(LIGHT,P.l);put(LIGHTX,P.l)}else if(P.force==='dark'){put(LIGHT,P.d);put(LIGHTX,P.d);put(DARK,P.d);put(DARKX,P.d)}else{put(LIGHT,P.l);put(DARK,P.d)}
+  if(P.force==='light'){put(DARK,P.l);put(DARKX,P.l);put(LIGHT,P.l);put(LIGHTX,P.l);if(t==='spring')put(SPRINGX,P.l)}else if(P.force==='dark'){put(LIGHT,P.d);put(LIGHTX,P.d);put(DARK,P.d);put(DARKX,P.d)}else{put(LIGHT,P.l);put(DARK,P.d)}
   return M}
 /* colours written directly into rules (not pictures): swapped too */
 var LIT={'#2f7a5f':1,'#2b7a5e':1,'#6cc4a0':1,'#62c39c':1,'#f2f4f0':1,'#141a18':1,'#e2efe9':1,'#1d3029':1,'#d5ddd8':1,'#2f3b37':1};
@@ -57,7 +59,7 @@ function apply(){var t=theme();CUR=t;MAP=mapFor(t);var P=PAL[t]||{},force=P.forc
   root.classList.toggle('dp-sun',t==='sun');root.classList.toggle('dp-spring',t==='spring');root.classList.toggle('dp-cosmic',t==='cosmic');
   try{root.style.colorScheme=force||''}catch(e){}
   [].forEach.call(D.styleSheets,function(sh2){var o=sh2.ownerNode;if(o&&o.id==='dp-sun-extra')return;var L;try{L=sh2.cssRules}catch(e){return}if(L)rules(L,force)});
-  if(D===(sh||window).document){var m=D.querySelectorAll('meta[name=theme-color]'),c={sun:['#fbf2e2','#1c1611'],spring:['#e7eee8','#e7eee8'],cosmic:['#0c0915','#0c0915'],classic:['#f2f4f0','#141a18']}[t];
+  if(D===(sh||window).document){var m=D.querySelectorAll('meta[name=theme-color]'),c={sun:['#fbf2e2','#1c1611'],spring:['#dde6df','#dde6df'],cosmic:['#0c0915','#0c0915'],classic:['#f2f4f0','#141a18']}[t];
     if(m[0])m[0].content=c[0];if(m[1])m[1].content=c[1]}}
 if(!D.getElementById('dp-sun-extra')&&D!==(sh||window).document){var x=D.createElement('style');x.id='dp-sun-extra';
   x.textContent='html.dp-sun .dp-khb{background:rgba(255,250,240,.95);border-color:#ecd9b8;color:#6b5a44}html.dp-sun .dp-khb kbd{background:#fff3dc;border-color:#e3c99c;color:#33281c}'+

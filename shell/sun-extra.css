@@ -26,14 +26,14 @@ html.dp-sun .ses-bar .sb-n{color:#c98a0b}
 @media (prefers-color-scheme:dark) and (min-width:561px){html.dp-sun:not(.dp-eink) .brand{color:#f5c242}}
 
 /* 🌸 Spring morning: dew, blossom and a pale morning sky */
-html.dp-spring header.bar{background:linear-gradient(90deg,#f2f5f0 0%,#e4ece5 55%,#eedde3 100%)}
+html.dp-spring header.bar{background:linear-gradient(90deg,#e9eee6 0%,#dbe5dc 55%,#e8d6dc 100%)}
 html.dp-spring .brand::before{content:"✿";color:#c27f95;margin-right:6px}
 html.dp-spring #today{background:radial-gradient(700px 360px at 95% -120px,rgba(222,186,198,.32),rgba(226,206,213,.12) 48%,transparent 72%),radial-gradient(600px 320px at -10% 110%,rgba(170,200,214,.22),transparent 70%),radial-gradient(420px 220px at 30% -60px,rgba(232,220,176,.2),transparent 70%),var(--bg)}
-html.dp-spring .td h1{color:#27332e}
+html.dp-spring .td h1{color:#26312c}
 html.dp-spring .td6-pin .punpin,html.dp-spring .v3st[aria-pressed="true"]{color:#c27f95}
 html.dp-spring .ses-bar{border-color:#c27f95;box-shadow:0 8px 24px rgba(194,127,149,.18)}
 html.dp-spring .ses-bar .sb-n{color:#a9607a}
-html.dp-spring .v3side{background:linear-gradient(180deg,#f2f5f0,#e7eee8)}
+html.dp-spring .v3side{background:linear-gradient(180deg,#e9eee6,#dde6df)}
 /* 🌌 Cosmic violet: black space, violet nebula, a few stars */
 html.dp-cosmic header.bar{background:linear-gradient(90deg,#120d20 0%,#1a1030 55%,#26123c 100%)}
 html.dp-cosmic .brand::before{content:"✦";color:#c9b6ff;margin-right:6px;text-shadow:0 0 8px rgba(179,155,255,.9)}
