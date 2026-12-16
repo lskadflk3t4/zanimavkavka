@@ -246,6 +246,8 @@ Russian, German and Chinese also have meaning-first modes (the Mode row is split
 - 🔍 **Find the mistake** — tap the wrong word(s); some sentences are correct.
 - 🎧 **Real speech** (German and Chinese) — sentences from Hören and 听力 with their audio: name the relation, then type the missing connector (Chinese: characters or pinyin).
 
+**① One by one (December 2026) — the first tab, before Practise and Learn.** The connectors listed as in Learn (same level and register filters), each with its meaning, note, an example, the exercise types it has (❓ 🧩 ➡️ ⚖️ 🧭 🎧 🔗 🔁 🔍 with counts) and a progress bar. **▶ Practise this connector** runs a round of up to 10 exercises of every type, only for that connector, in learning order: recognise it (pick), build with it, meaning (what comes next, which one, relation, real speech), then produce it (combine, rewrite, find the mistake). Exercises not yet right come first, every type taking turns. **▶ Continue** at the top opens the next connector that isn't finished; the summary offers ↻ the same connector or the next one. Results are the same as in the Practise tab (one result per exercise and type), and the exercise type chosen for Practise is kept. The tab opens once by itself after the update; after that the drill remembers your tab. Code: `tools/conn_one.js`, added to the end of the script in each `apps/*conn.html` (the existing code is unchanged).
+
 ## 🏷 Tags (December 2026)
 
 Every drill has tags. They power the menu search, ⌘K search, Today → Focus and the Mistakes log.
