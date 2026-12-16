@@ -189,6 +189,12 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
 - `apply.py` also patches the quiz engine for the 动宾 question (which verb goes with this thing?) and runs
   `tools/zhv/listen_link.py`, which adds a 🖼 看图 button to the word popup of 听力, 听力 2, 神秘的电话, 外星人在上海, 播客 and 雾中信.
   Words marked “I don’t know this” there (`zhl-words`) come first among the new words in ▶ Heute and get priority in quizzes.
+- **Two skills per word, sentence track, scene talk (December 2026)** — `tools/zhv/skills.js`, put in by `python3 tools/zhv/skills.py` (wraps the existing functions):
+  - **Recognise ● / produce ●●:** a right recognition answer (tap, pick, listen) takes a word to its first step (1 day); after that only producing it moves it on — typing it with the thing marked in the picture, into a gap in a deck sentence, or from its meaning. Due words you already recognise get production questions in ▶ Heute; a mistake sends a word back to recognising first. Using a hint (🖼 picture or "Anfang zeigen") counts only as recognised. Dots ●○ / ●● in Wörter, counts in Statistik and Wiederholen.
+  - **Sentence track:** the ~990 words whose only picture is a symbol card (the w_* scenes: 于是, 减少, 一旦 …) are taught and reviewed through the deck's sentences: new word card → gap sentence (choose), then build the sentence from tiles and type the word into the gap; the picture is a 🖼 hint.
+  - **Sentences in picture reviews:** every picture word gets a sentence task (build it / fill the gap) at least every third review.
+  - **🗣 Scene talk:** ▶ Heute ends with three sentences about one picture with the day's words — first from tiles, then typed (汉字 or pinyin) or spoken (🎤 where the browser has speech recognition).
+  - **Time per day** (Wiederholen, default 15 min): ▶ Heute stops at the limit and offers to continue; the end screen and Wiederholen show tomorrow's forecast. Tone questions and tone pairs skip words the device voice tends to read wrongly (一, 不 and single polyphonic characters).
 
 ## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
 
