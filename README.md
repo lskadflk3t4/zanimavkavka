@@ -385,7 +385,7 @@ The German twin of Русский → Окончания (`apps/deend.html`): th
 
 ## 句子 Sentences: podcasts and audiobooks
 
-中文 → 句子 now also has about 12 sentences from each 播客 episode and each audiobook chapter (100 sets, 1,179 sentences, `zhsent-more.json`), under *播客 Podcasts* (by level, HSK 1–3 first) and *Audiobooks*.
+中文 → 句子 now also has about 12 sentences from each 播客 episode and each audiobook chapter (103 sets, 1,215 sentences, `zhsent-more.json`), under *播客 Podcasts* (by level, HSK 1–3 first) and *Audiobooks*.
 
 ## How the real-speech data is made (`tools/real/`)
 
