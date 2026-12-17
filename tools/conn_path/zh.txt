@@ -153,3 +153,61 @@ zaishuo ¦ S
 yaome ¦ S S
 yifangmian ¦ S S
 shenzhi ¦ F
+
+# [no] for 🤔 Does it fit?: id ¦ connectors in whose first [tw] sentence it does NOT fit
+[no]
+youyu ¦ mian_de que
+jinguan ¦ yuqi yaome
+yaoshi ¦ ningke yaome
+dehua ¦ mian_de yushi
+buguan ¦ ningke yuqi
+wanyi ¦ yushi que
+hao ¦ yushi que
+yihou ¦ mian_de que
+yiqian ¦ mian_de que
+deshihou ¦ mian_de yushi
+zicong ¦ ningke yuqi
+huozhe ¦ mian_de que
+yuelaiyue ¦ yushi mian_de
+xiang_yiyang ¦ ningke yuqi
+yejiushishuo ¦ mian_de que
+biru ¦ yushi que
+fanzheng ¦ mian_de yushi
+
+# [more] id ¦ sentence cut into words, the connector in {braces} ¦ wrong ⁞ wrong ¦ English
+# Every connector has at least five sentences in all. Add new ones at the end (progress is kept by position).
+[more]
+yushi ¦ 外面 突然 下 大雨 了 ， {于是} 我们 进 了 一 家 咖啡馆 。 ¦ 免得 ⁞ 自从 ¦ It suddenly started pouring outside, so we went into a café.
+suiran_haishi ¦ {虽然} 他 很 累 ， 但是 {还是} 来 帮 我 搬家 。 ¦ 既然 … 就 ⁞ 要么 … 要么 ¦ Although he was tired, he still came to help me move.
+jinguan ¦ {尽管} 外面 很 冷 ， 爷爷 {还是} 每天 出去 散步 。 ¦ 既然 … 就 ⁞ 除非 … 否则 ¦ Even though it's cold outside, Grandpa still goes for a walk every day.
+jinguan ¦ {尽管} 他 没 说话 ， 我 {也} 知道 他 不 高兴 。 ¦ 一方面 … 另一方面 ⁞ 与其 … 不如 ¦ Even though he said nothing, I knew he was unhappy.
+jiusuan ¦ {就算} 明天 下雪 ， 我们 {也} 要 去 爬山 。 ¦ 因为 … 所以 ⁞ 要么 … 要么 ¦ Even if it snows tomorrow, we'll still go hiking.
+jiusuan ¦ {就算} 你 生气 ， 我 {也} 要 说 真话 。 ¦ 与其 … 不如 ⁞ 除非 … 否则 ¦ Even if you get angry, I'm going to tell the truth.
+jiusuan ¦ {就算} 没有 人 帮 我 ， 我 {也} 能 做完 。 ¦ 一边 … 一边 ⁞ 因为 … 所以 ¦ Even if nobody helps me, I can finish it.
+napa ¦ {哪怕} 工作 再 忙 ， 他 {也} 每天 给 妈妈 打 电话 。 ¦ 除非 … 否则 ⁞ 与其 … 不如 ¦ No matter how busy he is at work, he phones his mum every day.
+napa ¦ {哪怕} 走路 去 ， 我 {也} 要 去 看 这 场 比赛 。 ¦ 一方面 … 另一方面 ⁞ 因为 … 所以 ¦ Even if I have to walk there, I'm going to see this match.
+napa ¦ {哪怕} 只 睡 了 三 个 小时 ， 他 {也} 会 准时 上班 。 ¦ 越 … 越 ⁞ 要么 … 要么 ¦ Even if he has slept only three hours, he'll be at work on time.
+que ¦ 外面 很 冷 ， 他 {却} 只 穿 了 一 件 衬衫 。 ¦ 因此 ⁞ 比如 ¦ It's cold outside, yet he's wearing only a shirt.
+que ¦ 她 学 了 很 久 ， {却} 没 考 好 。 ¦ 因此 ⁞ 免得 ¦ She studied for a long time, yet she didn't do well in the exam.
+chufei ¦ {除非} 下雨 ， {否则} 我 每天 都 跑步 。 ¦ 即使 … 也 ⁞ 虽然 … 但是 ¦ Unless it rains, I go running every day.
+chufei ¦ {除非} 你 陪 我 ， {否则} 我 不 敢 去 。 ¦ 既然 … 就 ⁞ 就算 … 也 ¦ Unless you go with me, I don't dare to go.
+chufei ¦ {除非} 有 急 事 ， {否则} 别 给 我 打 电话 。 ¦ 宁可 … 也不 ⁞ 哪怕 … 也 ¦ Unless it's urgent, don't phone me.
+hao ¦ 你 告诉 我 几 点 到 ， 我 {好} 去 接 你 。 ¦ 却 ⁞ 反而 ¦ Tell me what time you arrive, so that I can pick you up.
+hao ¦ 把 灯 打开 ， 我 {好} 找 钥匙 。 ¦ 却 ⁞ 甚至 ¦ Turn on the light so that I can look for the keys.
+mian_de ¦ 把 手机 关 了 吧 ， {免得} 影响 别人 。 ¦ 结果 ⁞ 要是 ¦ Turn off your phone, so as not to disturb others.
+yihou ¦ 搬家 {以后} ， 我们 很少 见面 。 ¦ 以前 ⁞ 的话 ¦ After moving, we seldom saw each other.
+yiqian ¦ 吃 饭 {以前} 要 洗手 。 ¦ 以后 ⁞ 再说 ¦ You should wash your hands before eating.
+yiqian ¦ 出门 {以前} ， 别 忘 了 带 钥匙 。 ¦ 以后 ⁞ 再说 ¦ Before going out, don't forget to take your keys.
+deshihou ¦ 上课 {的时候} ， 请 不要 说话 。 ¦ 以前 ⁞ 再说 ¦ Please don't talk during class.
+yaome ¦ {要么} 坐 地铁 ， {要么} 打车 ， 走路 太 远 了 。 ¦ 虽然 … 还是 ⁞ 越 … 越 ¦ Either we take the metro or a taxi; it's too far to walk.
+yaome ¦ 周末 他 {要么} 睡觉 ， {要么} 玩 游戏 。 ¦ 宁可 … 也不 ⁞ 尽管 … 也 ¦ At the weekend he either sleeps or plays games.
+yaome ¦ {要么} 吃 面条 ， {要么} 吃 饺子 ， 你 选 吧 。 ¦ 即使 … 也 ⁞ 连 … 都 ¦ Either noodles or dumplings: you choose.
+yifangmian ¦ 我 学 中文 ， {一方面} 是 因为 工作 ， {另一方面} 是 因为 喜欢 。 ¦ 除非 … 否则 ⁞ 虽然 … 还是 ¦ I study Chinese partly because of work and partly because I like it.
+yifangmian ¦ 住 在 这儿 {一方面} 便宜 ， {另一方面} 离 公司 近 。 ¦ 与其 … 不如 ⁞ 刚 … 就 ¦ Living here is cheap, for one thing, and close to the office, for another.
+yifangmian ¦ 跑步 {一方面} 对 身体 好 ， {另一方面} 能 让 人 放松 。 ¦ 与其 … 不如 ⁞ 宁可 … 也不 ¦ On the one hand running is good for your health, on the other it helps you relax.
+yuqi ¦ {与其} 买 新 的 ， {不如} 修 一下 旧 的 。 ¦ 因为 … 所以 ⁞ 连 … 都 ¦ Rather than buying a new one, it'd be better to fix the old one.
+ningke ¦ 他 {宁可} 饿 着 ， {也不} 吃 辣 的 。 ¦ 刚 … 就 ⁞ 越 … 越 ¦ He would rather go hungry than eat spicy food.
+ningke ¦ 我 {宁可} 在家 看 书 ， {也不} 去 那个 晚会 。 ¦ 等 … 再 ⁞ 越 … 越 ¦ I'd rather stay at home and read than go to that party.
+ningke ¦ 她 {宁可} 一个人 住 ， {也不} 跟 他 住 在 一起 。 ¦ 等 … 再 ⁞ 刚 … 就 ¦ She'd rather live alone than live with him.
+zongzhi ¦ 票 贵 、 路 远 、 天气 又 不 好 ， {总之} 我 不 去 了 。 ¦ 比如 ⁞ 却 ¦ The tickets are expensive, it's far and the weather's bad; in short, I'm not going.
+zongzhi ¦ 多 喝 水 ， 早 睡觉 ， 别 生气 。 {总之} ， 要 照顾 好 自己 。 ¦ 否则 ⁞ 不过 ¦ Drink lots of water, go to bed early, don't get angry. In short, take good care of yourself.

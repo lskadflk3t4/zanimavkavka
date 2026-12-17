@@ -77,8 +77,8 @@ ja ¦ Du kennst ihn ___ – er kommt immer zu spät. ¦ ja ¦ denn ⁞ zumal ¦ 
 zumal ¦ Ich bleibe lieber zu Hause, ___ ich morgen früh aufstehen muss. ¦ zumal ¦ sodass ⁞ als ¦ I'd rather stay at home, especially as I have to get up early tomorrow. ¦ An extra, stronger reason: zumal.
 umso_mehr_als ¦ Die Entscheidung ist ärgerlich, ___ niemand vorher gefragt wurde. ¦ umso mehr, als ¦ sodass ⁞ damit ¦ The decision is annoying, all the more so as nobody was asked beforehand. ¦ Strengthens the point with a reason: umso mehr, als.
 insofern_als ¦ Er hat ___ recht, ___ die Kosten tatsächlich gestiegen sind. ¦ insofern … als ¦ zwar … aber ⁞ so … dass ¦ He is right insofar as the costs really have risen. ¦ Limits a statement to one respect: insofern … als.
-es_sei_denn ¦ Wir gehen morgen wandern, ___ es regnet. ¦ es sei denn ¦ vorausgesetzt ⁞ sodass ¦ We're going hiking tomorrow unless it rains. ¦ The only case that stops it: es sei denn (+ main-clause order).
-vorausgesetzt ¦ Ich helfe dir gern, ___ du mir rechtzeitig Bescheid gibst. ¦ vorausgesetzt ¦ es sei denn ⁞ sodass ¦ I'm happy to help you, provided you let me know in time. ¦ The condition that must be met: vorausgesetzt (dass).
+es_sei_denn ¦ Wir gehen morgen wandern, ___ es regnet. ¦ es sei denn, ¦ vorausgesetzt, ⁞ sodass ¦ We're going hiking tomorrow unless it rains. ¦ The only case that stops it: es sei denn (+ main-clause order).
+vorausgesetzt ¦ Ich helfe dir gern, ___ du mir rechtzeitig Bescheid gibst. ¦ vorausgesetzt, dass ¦ es sei denn, ⁞ sodass ¦ I'm happy to help you, provided you let me know in time. ¦ The condition that must be met: vorausgesetzt (dass).
 sollte ¦ ___ es Probleme geben, rufen Sie mich bitte an. ¦ Sollte ¦ Wenn ⁞ Falls ¦ Should there be any problems, please call me. ¦ geben stays an infinitive, so the gap must be the verb: Sollte … (a condition without wenn).
 haette ¦ ___ ich das gewusst, wäre ich früher gekommen. ¦ Hätte ¦ Wenn ⁞ Habe ¦ Had I known that, I would have come earlier. ¦ No wenn: the verb comes first, in Konjunktiv II.
 dadurch_dass ¦ Er hat die Prüfung bestanden, ___ er jeden Tag geübt hat. ¦ dadurch, dass ¦ sodass ⁞ damit ¦ He passed the exam by practising every day. ¦ The means: dadurch, dass.
@@ -220,3 +220,163 @@ obgleich ¦ E
 wenngleich ¦ E
 wie_auch ¦ E
 ungeachtet ¦ E
+
+# [no] for 🤔 Does it fit?: id ¦ connectors in whose first [tw] sentence it does NOT fit
+[no]
+schliesslich ¦ bis falls
+umso_mehr_als ¦ bis ehe
+ja ¦ bis sobald
+daher ¦ denn bis
+somit ¦ denn bis
+dann_halt ¦ je_desto entweder
+wie_auch ¦ entweder je_desto
+sondern ¦ denn trotzdem
+anstatt ¦ sobald bis
+doch ¦ bis sobald
+sollte ¦ bis solange
+auf_dass ¦ sobald soweit
+indessen ¦ denn bis
+als_inv ¦ bis denn
+nicht_nur ¦ je_desto so_dass
+einerseits ¦ je_desto so_dass
+zum_einen ¦ je_desto so_dass
+beziehungsweise ¦ denn bis
+
+# [more] id ¦ sentence, the connector in {braces} ¦ wrong ⁞ wrong ¦ English
+# Every connector has at least five sentences in all. Add new ones at the end (progress is kept by position).
+[more]
+da ¦ {Da} der Aufzug kaputt ist, müssen wir die Treppe nehmen. ¦ Obgleich ⁞ Denn ¦ As the lift is broken, we have to take the stairs.
+denn ¦ Wir müssen leise sein, {denn} das Baby ist gerade eingeschlafen. ¦ da ⁞ also ¦ We have to be quiet because the baby has just fallen asleep.
+denn ¦ Ich kann nicht zahlen, {denn} ich habe mein Geld vergessen. ¦ da ⁞ sonst ¦ I can't pay, because I've forgotten my money.
+zumal ¦ Er sollte sich ausruhen, {zumal} er letzte Woche krank war. ¦ damit ⁞ ehe ¦ He should rest, especially as he was ill last week.
+zumal ¦ Niemand glaubte ihm, {zumal} er schon oft gelogen hatte. ¦ obwohl ⁞ sofern ¦ Nobody believed him, especially as he had often lied before.
+schliesslich ¦ Lass ihn ausschlafen, er hat {schließlich} die ganze Nacht gearbeitet. ¦ trotzdem ⁞ stattdessen ¦ Let him sleep in; after all, he worked all night.
+schliesslich ¦ Natürlich helfe ich dir, wir sind {schließlich} Freunde. ¦ allerdings ⁞ dennoch ¦ Of course I'll help you; we're friends, after all.
+insofern_als ¦ Der Film ist {insofern} interessant, {als} er auf einer wahren Geschichte beruht. ¦ zu … als dass ⁞ kaum … als ¦ The film is interesting in that it is based on a true story.
+insofern_als ¦ Wir hatten {insofern} Glück, {als} niemand verletzt wurde. ¦ so … dass ⁞ bald … bald ¦ We were lucky insofar as nobody was hurt.
+insofern_als ¦ Das betrifft uns {insofern}, {als} wir im selben Haus wohnen. ¦ ohne dass ⁞ ehe ¦ It concerns us insofar as we live in the same building.
+umso_mehr_als ¦ Ich freue mich über das Lob, {umso} {mehr}, {als} es von dir kommt. ¦ ohne dass ⁞ auch wenn ¦ I'm pleased about the praise, all the more so as it comes from you.
+umso_mehr_als ¦ Wir sollten vorsichtig sein, {umso} {mehr}, {als} die Straße glatt ist. ¦ es sei denn ⁞ damit ¦ We should be careful, all the more so as the road is slippery.
+umso_mehr_als ¦ Sein Erfolg überrascht mich, {umso} {mehr}, {als} er kaum geübt hat. ¦ sofern ⁞ damit ¦ His success surprises me, all the more so as he hardly practised.
+ja ¦ Wir können zu Fuß gehen, es ist {ja} nicht weit. ¦ sonst ⁞ trotzdem ¦ We can walk; it's not far, after all.
+ja ¦ Du musst nicht kochen, wir haben {ja} noch Pizza. ¦ dennoch ⁞ stattdessen ¦ You don't have to cook; we've still got pizza, after all.
+ja ¦ Frag Peter, der war {ja} schon einmal in Japan. ¦ sonst ⁞ dennoch ¦ Ask Peter, he's been to Japan before, you know.
+also ¦ Ich habe morgen frei, {also} können wir ausschlafen. ¦ denn ⁞ sodass ¦ I've got tomorrow off, so we can sleep in.
+also ¦ Sein Auto steht da, {also} ist er zu Hause. ¦ dennoch ⁞ sonst ¦ His car is there, so he's at home.
+so_dass ¦ Der Koffer war {so} schwer, {dass} ich ihn nicht tragen konnte. ¦ zu … als dass ⁞ je … desto ¦ The suitcase was so heavy that I couldn't carry it.
+so_dass ¦ Sie spricht {so} schnell, {dass} ich kein Wort verstehe. ¦ kaum … als ⁞ insofern … als ¦ She talks so fast that I don't understand a word.
+folglich ¦ Er hat keinen Führerschein, {folglich} darf er nicht fahren. ¦ dennoch ⁞ sonst ¦ He has no driving licence; consequently he is not allowed to drive.
+folglich ¦ Die Nachfrage steigt, {folglich} steigen auch die Preise. ¦ sonst ⁞ stattdessen ¦ Demand is rising, and consequently prices are rising too.
+folglich ¦ Das Licht ist aus. {Folglich} ist niemand im Büro. ¦ Dennoch ⁞ Immerhin ¦ The light is off. Consequently, nobody is in the office.
+infolgedessen ¦ Der Strom fiel aus; {infolgedessen} blieben alle Züge stehen. ¦ stattdessen ⁞ dennoch ¦ There was a power cut; as a result, all the trains stopped.
+infolgedessen ¦ Der Sommer war sehr trocken. {Infolgedessen} fiel die Ernte schlecht aus. ¦ Trotzdem ⁞ Sonst ¦ The summer was very dry. As a result, the harvest was poor.
+infolgedessen ¦ Viele Mitarbeiter waren krank, {infolgedessen} musste das Büro schließen. ¦ dennoch ⁞ sodass ¦ Many employees were ill; as a result, the office had to close.
+somit ¦ Wir haben das letzte Spiel gewonnen und sind {somit} Meister. ¦ dennoch ⁞ stattdessen ¦ We won the last match and are thus champions.
+somit ¦ Das Zimmer ist seit gestern leer und {somit} wieder frei. ¦ dennoch ⁞ sonst ¦ The room has been empty since yesterday and is thus available again.
+dann_halt ¦ Es gibt keine Milch mehr. {Dann} trinke ich den Kaffee {halt} schwarz. ¦ Weder … noch ⁞ Bald … bald ¦ There's no milk left. Then I'll just drink my coffee black.
+dann_halt ¦ Der Film ist ausverkauft? {Dann} sehen wir {eben} einen anderen. ¦ Entweder … oder ⁞ Weder … noch ¦ The film is sold out? Then we'll just see another one.
+obgleich ¦ {Obgleich} es schon dunkel wurde, gingen sie weiter. ¦ Dennoch ⁞ Damit ¦ Although it was getting dark, they walked on.
+obgleich ¦ Sie half ihm, {obgleich} er sie oft enttäuscht hatte. ¦ dennoch ⁞ sodass ¦ She helped him, although he had often disappointed her.
+wenngleich ¦ Der Plan ist gut, {wenngleich} er viel Geld kostet. ¦ dennoch ⁞ zumal ¦ The plan is good, although it costs a lot of money.
+wenngleich ¦ {Wenngleich} sie gewonnen haben, sind sie nicht zufrieden. ¦ Weil ⁞ Dennoch ¦ Although they won, they are not satisfied.
+dennoch ¦ Es war sehr kalt, {dennoch} trug er keine Jacke. ¦ obwohl ⁞ deshalb ¦ It was very cold; nevertheless he wasn't wearing a jacket.
+dennoch ¦ Sie hatte große Angst und sprang {dennoch}. ¦ deshalb ⁞ wenngleich ¦ She was very scared and jumped nevertheless.
+dennoch ¦ Der Arzt hat es verboten. {Dennoch} raucht er weiter. ¦ Folglich ⁞ Obgleich ¦ The doctor has forbidden it. Nevertheless he goes on smoking.
+auch_wenn ¦ {Selbst} {wenn} er sich entschuldigt, verzeihe ich ihm nicht. ¦ Sofern ⁞ Dennoch ¦ Even if he apologises, I won't forgive him.
+wie_auch ¦ {Wie} spät es {auch} ist, du kannst mich anrufen. ¦ Entweder … oder ⁞ Bald … bald ¦ However late it is, you can call me.
+wie_auch ¦ {So} klug er {auch} sein mag, das weiß er nicht. ¦ Zwar … aber ⁞ Je … desto ¦ However clever he may be, he doesn't know that.
+ungeachtet ¦ {Ungeachtet} {dessen}, {dass} es regnete, spielten sie weiter. ¦ Dadurch, dass ⁞ Für den Fall, dass ¦ Notwithstanding the fact that it was raining, they went on playing.
+ungeachtet ¦ Er wurde gewählt, {ungeachtet} {dessen}, {dass} er kaum Erfahrung hatte. ¦ dadurch, dass ⁞ es sei denn, dass ¦ He was elected notwithstanding the fact that he had hardly any experience.
+ungeachtet ¦ {Ungeachtet} {dessen}, {dass} viele dagegen waren, wurde die Straße gebaut. ¦ Vorausgesetzt, dass ⁞ Für den Fall, dass ¦ Notwithstanding the fact that many people were against it, the road was built.
+aber ¦ Ich bin müde, {aber} ich kann nicht schlafen. ¦ sondern ⁞ obwohl ¦ I'm tired, but I can't sleep.
+aber ¦ Sie spricht gut Deutsch, {aber} sie macht noch Fehler. ¦ sondern ⁞ sodass ¦ She speaks good German, but she still makes mistakes.
+sondern ¦ Das ist kein Hund, {sondern} ein Wolf. ¦ aber ⁞ trotzdem ¦ That's not a dog but a wolf.
+waehrend_c ¦ {Während} er alles ausgibt, spart sie jeden Cent. ¦ Indem ⁞ Hingegen ¦ While he spends everything, she saves every penny.
+waehrend_c ¦ Im Süden scheint die Sonne, {während} es im Norden schneit. ¦ dagegen ⁞ sodass ¦ In the south the sun is shining, while it's snowing in the north.
+wohingegen ¦ Mein Vater isst gern Fleisch, {wohingegen} meine Mutter Vegetarierin ist. ¦ hingegen ⁞ damit ¦ My father likes meat, whereas my mother is a vegetarian.
+wohingegen ¦ Früher schrieb man Briefe, {wohingegen} man heute Nachrichten tippt. ¦ dagegen ⁞ indem ¦ People used to write letters, whereas today they type messages.
+dagegen ¦ Gestern war es warm. Heute {dagegen} friere ich. ¦ deshalb ⁞ wohingegen ¦ Yesterday it was warm. Today, by contrast, I'm freezing.
+dagegen ¦ Anna lernt jeden Tag, Tom {hingegen} tut gar nichts. ¦ während ⁞ folglich ¦ Anna studies every day; Tom, on the other hand, does nothing at all.
+stattdessen ¦ Wir wollten ans Meer fahren, sind {stattdessen} aber zu Hause geblieben. ¦ außerdem ⁞ deshalb ¦ We wanted to go to the seaside, but stayed at home instead.
+stattdessen ¦ Iss nicht so viel Schokolade! Nimm {stattdessen} einen Apfel. ¦ nämlich ⁞ dennoch ¦ Don't eat so much chocolate! Have an apple instead.
+anstatt ¦ {Statt} mir {zu} helfen, lachte er nur. ¦ Um … zu ⁞ Weder … noch ¦ Instead of helping me, he just laughed.
+doch ¦ Er suchte überall, {doch} der Schlüssel blieb verschwunden. ¦ denn ⁞ sondern ¦ He looked everywhere, but the key remained missing.
+doch ¦ Sie klopfte, {doch} niemand öffnete. ¦ sondern ⁞ obwohl ¦ She knocked, but nobody opened.
+wenn ¦ {Wenn} du Hunger hast, mache ich dir ein Brot. ¦ Als ⁞ Ob ¦ If you're hungry, I'll make you a sandwich.
+wenn ¦ Du wirst krank, {wenn} du keine Jacke anziehst. ¦ damit ⁞ sonst ¦ You'll get ill if you don't put on a jacket.
+falls ¦ Hier ist meine Nummer, {falls} du Hilfe brauchst. ¦ als ⁞ sonst ¦ Here's my number in case you need help.
+falls ¦ {Falls} der Zug Verspätung hat, nehme ich ein Taxi. ¦ Damit ⁞ Als ¦ If the train is late, I'll take a taxi.
+sofern ¦ Sie können gehen, {sofern} Sie keine Fragen mehr haben. ¦ als ⁞ sonst ¦ You may go, provided you have no more questions.
+sofern ¦ {Sofern} nichts dazwischenkommt, sehen wir uns am Freitag. ¦ Als ⁞ Obgleich ¦ As long as nothing comes up, we'll see each other on Friday.
+sofern ¦ Haustiere sind erlaubt, {sofern} sie die Nachbarn nicht stören. ¦ damit ⁞ ehe ¦ Pets are allowed provided they don't disturb the neighbours.
+es_sei_denn ¦ Er isst alles, {es} {sei} {denn}, es ist scharf. ¦ damit ⁞ sodass ¦ He eats everything, unless it's spicy.
+es_sei_denn ¦ Ich bin um acht da, {es} {sei} {denn}, der Bus kommt zu spät. ¦ wenn ⁞ sofern ¦ I'll be there at eight, unless the bus is late.
+vorausgesetzt ¦ Wir gehen baden, {vorausgesetzt}, {dass} das Wasser warm genug ist. ¦ ohne dass ⁞ obgleich ¦ We'll go swimming, provided that the water is warm enough.
+vorausgesetzt ¦ Du darfst mitkommen, {vorausgesetzt}, {dass} du pünktlich bist. ¦ dadurch, dass ⁞ ehe ¦ You can come along, provided that you're on time.
+sollte ¦ {Sollte} es regnen, bleiben wir zu Hause. ¦ Wenn ⁞ Hätte ¦ Should it rain, we'll stay at home.
+sollte ¦ {Sollten} Sie mich nicht erreichen, sprechen Sie auf die Mailbox. ¦ Hätten ⁞ Wären ¦ Should you not reach me, leave a voicemail.
+haette ¦ {Wäre} ich reich, würde ich ein Schiff kaufen. ¦ Wenn ⁞ Hätte ¦ If I were rich, I'd buy a ship.
+wenn_irreal ¦ {Wenn} ich fliegen könnte, {würde} ich dich sofort besuchen. ¦ Je … desto ⁞ Als … wurde ¦ If I could fly, I'd visit you at once.
+wenn_irreal ¦ {Wenn} es nicht so weit wäre, {würden} wir zu Fuß gehen. ¦ Sobald … werden ⁞ Als … wurden ¦ If it weren't so far, we would walk.
+auf_dass ¦ Lasst uns die Gläser heben, {auf} {dass} wir uns bald wiedersehen! ¦ ohne dass ⁞ weil ¦ Let us raise our glasses, that we may meet again soon!
+auf_dass ¦ Schreibt alles auf, {auf} {dass} nichts verloren gehe! ¦ ohne dass ⁞ obgleich ¦ Write everything down, that nothing may be lost!
+auf_dass ¦ Man baute hohe Mauern, {auf} {dass} kein Feind die Stadt betrete. ¦ um ⁞ sodass ¦ High walls were built, that no enemy might enter the city.
+als ¦ {Als} ich klein war, hatte ich Angst im Dunkeln. ¦ Wenn ⁞ Ob ¦ When I was little, I was afraid of the dark.
+wenn_t ¦ Immer {wenn} ich dieses Lied höre, muss ich weinen. ¦ als ⁞ ob ¦ Every time I hear this song, I have to cry.
+wenn_t ¦ {Wenn} es Sommer wird, fahren wir ans Meer. ¦ Als ⁞ Ob ¦ When summer comes, we'll go to the seaside.
+waehrend ¦ {Während} wir schliefen, hat es geschneit. ¦ Sobald ⁞ Ehe ¦ While we were asleep, it snowed.
+waehrend ¦ Man darf nicht telefonieren, {während} man Auto fährt. ¦ bevor ⁞ bis ¦ You mustn't phone while you're driving.
+waehrend ¦ {Während} der Kuchen backt, räume ich die Küche auf. ¦ Nachdem ⁞ Bis ¦ While the cake is baking, I'm tidying the kitchen.
+ehe ¦ {Ehe} du gehst, gib mir noch den Schlüssel. ¦ Seitdem ⁞ Nachdem ¦ Before you go, give me the key.
+ehe ¦ Trink den Tee, {ehe} er kalt wird. ¦ solange ⁞ nachdem ¦ Drink the tea before it gets cold.
+ehe ¦ Es vergingen Jahre, {ehe} sie sich wiedersahen. ¦ sobald ⁞ während ¦ Years went by before they saw each other again.
+sobald ¦ {Sobald} die Sonne untergeht, wird es kalt. ¦ Ehe ⁞ Bis ¦ As soon as the sun goes down, it gets cold.
+solange ¦ {Solange} es regnet, bleiben wir drinnen. ¦ Bis ⁞ Ehe ¦ As long as it's raining, we'll stay inside.
+solange ¦ Iss die Suppe, {solange} sie heiß ist. ¦ bis ⁞ ehe ¦ Eat the soup while it's hot.
+bis ¦ Ich bleibe bei dir, {bis} du eingeschlafen bist. ¦ seitdem ⁞ sowie ¦ I'll stay with you until you've fallen asleep.
+bis ¦ Es dauerte lange, {bis} er antwortete. ¦ solange ⁞ sobald ¦ It took a long time until he answered.
+kaum ¦ {Kaum} saßen wir im Garten, {als} es zu regnen begann. ¦ Je … desto ⁞ Weder … noch ¦ We had hardly sat down in the garden when it began to rain.
+sowie ¦ Ich sage dir Bescheid, {sowie} ich etwas höre. ¦ ehe ⁞ bis ¦ I'll let you know as soon as I hear something.
+sowie ¦ {Sowie} er den Raum betrat, wurde es still. ¦ Bis ⁞ Solange ¦ As soon as he entered the room, it went quiet.
+sowie ¦ {Sowie} die Ampel grün wird, fahren wir los. ¦ Ehe ⁞ Bis ¦ As soon as the light turns green, we'll set off.
+indessen ¦ Alle redeten durcheinander; sie {indessen} schwieg. ¦ deshalb ⁞ folglich ¦ Everyone was talking at once; she, meanwhile, said nothing.
+indessen ¦ Der Vater kochte; die Kinder deckten {indessen} den Tisch. ¦ sonst ⁞ folglich ¦ The father cooked; meanwhile the children laid the table.
+indessen ¦ Draußen tobte der Sturm, er {indes} schlief ruhig. ¦ folglich ⁞ nämlich ¦ Outside the storm raged; he, meanwhile, slept peacefully.
+dadurch_dass ¦ {Dadurch}, {dass} er viel liest, hat er einen großen Wortschatz. ¦ Ohne dass ⁞ Ungeachtet dessen, dass ¦ Because he reads a lot, he has a large vocabulary.
+dadurch_dass ¦ Sie spart Geld {dadurch}, {dass} sie zu Hause isst. ¦ ohne dass ⁞ ungeachtet dessen, dass ¦ She saves money by eating at home.
+ohne_dass ¦ Er ging vorbei, {ohne} mich {zu} grüßen. ¦ um … zu ⁞ weder … noch ¦ He walked past without greeting me.
+als_inv ¦ Er sah mich an, {als} hätte ich etwas Dummes gesagt. ¦ als ob ⁞ wie wenn ¦ He looked at me as if I had said something stupid.
+als_inv ¦ Es war, {als} stünde die Zeit still. ¦ als ob ⁞ obgleich ¦ It was as if time stood still.
+wie_wenn ¦ Es sieht aus, {wie} {wenn} es gleich regnen würde. ¦ damit ⁞ auch wenn ¦ It looks as if it's about to rain.
+wie_wenn ¦ Er läuft, {wie} {wenn} ihm die Füße wehtäten. ¦ ohne dass ⁞ ehe ¦ He walks as if his feet hurt.
+wie_wenn ¦ Das fühlt sich an, {wie} {wenn} man auf Wolken ginge. ¦ auch wenn ⁞ indem ¦ It feels as if you were walking on clouds.
+soweit ¦ {Soweit} ich mich erinnere, war das Haus gelb. ¦ Sobald ⁞ Damit ¦ As far as I remember, the house was yellow.
+soweit ¦ {Soviel} ich weiß, ist sie schon verheiratet. ¦ Obgleich ⁞ Damit ¦ As far as I know, she's already married.
+soweit ¦ Ich helfe dir, {soweit} ich kann. ¦ damit ⁞ ehe ¦ I'll help you as far as I can.
+entweder ¦ {Entweder} du isst jetzt, {oder} du bekommst nichts mehr. ¦ Weder … noch ⁞ Je … desto ¦ Either you eat now or you won't get anything else.
+entweder ¦ Er ist {entweder} krank {oder} im Urlaub. ¦ um … zu ⁞ je … desto ¦ He's either ill or on holiday.
+entweder ¦ Wir treffen uns {entweder} am Montag {oder} am Dienstag. ¦ weder … noch ⁞ zwar … aber ¦ We'll meet either on Monday or on Tuesday.
+einerseits ¦ {Einerseits} liebt er die Stadt, {andererseits} ist sie ihm zu laut. ¦ Weder … noch ⁞ Je … desto ¦ On the one hand he loves the city, on the other hand it's too noisy for him.
+einerseits ¦ {Einerseits} ist der Job gut bezahlt, {andererseits} langweilt er mich. ¦ Weder … noch ⁞ Kaum … als ¦ On the one hand the job is well paid, on the other hand it bores me.
+einerseits ¦ Sie will {einerseits} Kinder, {andererseits} will sie frei bleiben. ¦ weder … noch ⁞ je … desto ¦ On the one hand she wants children, on the other hand she wants to stay free.
+zum_einen ¦ Ich fahre nicht mit: {zum} {einen} bin ich müde, {zum} {anderen} habe ich kein Geld. ¦ weder … noch ⁞ kaum … als ¦ I'm not coming: for one thing I'm tired, for another I've got no money.
+zum_einen ¦ Das Rad ist praktisch: {zum} {einen} ist es billig, {zum} {anderen} hält es fit. ¦ weder … noch ⁞ bald … bald ¦ The bike is practical: for one thing it's cheap, for another it keeps you fit.
+zum_einen ¦ Er zog um, {zum} {einen} wegen der Arbeit, {zum} {anderen} wegen der Liebe. ¦ weder … noch ⁞ je … desto ¦ He moved, for one thing because of work, for another because of love.
+ferner ¦ Das Hotel hat einen Pool. {Ferner} gibt es eine Sauna. ¦ Folglich ⁞ Dennoch ¦ The hotel has a pool. Furthermore, there's a sauna.
+ferner ¦ Bitte bringen Sie Ihren Ausweis mit. {Des} {Weiteren} brauchen wir zwei Fotos. ¦ Stattdessen ⁞ Folglich ¦ Please bring your ID. In addition, we need two photos.
+ferner ¦ Zeugen sahen einen Mann; {ferner} wurde ein rotes Auto beobachtet. ¦ sonst ⁞ folglich ¦ Witnesses saw a man; furthermore, a red car was observed.
+bald_bald ¦ {Bald} regnet es, {bald} scheint die Sonne. ¦ Je … desto ⁞ Kaum … als ¦ One moment it's raining, the next the sun is shining.
+bald_bald ¦ Er lief {bald} nach links, {bald} nach rechts. ¦ je … desto ⁞ kaum … als ¦ He ran now to the left, now to the right.
+bald_bald ¦ {Bald} will sie gehen, {bald} will sie bleiben. ¦ Je … desto ⁞ Um … zu ¦ One moment she wants to go, the next she wants to stay.
+wie_comp ¦ Er ist nicht {so} alt, {wie} er aussieht. ¦ je … desto ⁞ zu … als dass ¦ He's not as old as he looks.
+wie_comp ¦ Der Urlaub war genau {so} schön, {wie} ich gehofft hatte. ¦ kaum … als ⁞ zu … als dass ¦ The holiday was just as nice as I had hoped.
+wie_comp ¦ Es kam ganz {anders}, {als} wir geplant hatten. ¦ ohne dass ⁞ als ob ¦ It turned out quite differently from what we had planned.
+als_dass ¦ Er ist {zu} stolz, {als} {dass} er um Hilfe bitten würde. ¦ so … dass ⁞ je … desto ¦ He's too proud to ask for help.
+als_dass ¦ Es war {zu} laut, {als} {dass} man sich unterhalten konnte. ¦ insofern … als ⁞ je … desto ¦ It was too loud to have a conversation.
+beziehungsweise ¦ Die Karten kosten zehn {beziehungsweise} zwölf Euro. ¦ sprich ⁞ sondern ¦ The tickets cost ten and twelve euros respectively.
+beziehungsweise ¦ Ich rufe dich an, {beziehungsweise} ich schreibe dir. ¦ sprich ⁞ sondern ¦ I'll call you, or rather, I'll write to you.
+beziehungsweise ¦ Meine Söhne sind drei {beziehungsweise} fünf Jahre alt. ¦ sondern ⁞ sprich ¦ My sons are three and five years old respectively.
+sprich ¦ Er ist Vegetarier, {sprich}, er isst kein Fleisch. ¦ sondern ⁞ ferner ¦ He's a vegetarian; in other words, he doesn't eat meat.
+sprich ¦ Wir brauchen mehr Personal, {sprich} mindestens drei Leute. ¦ sondern ⁞ zumal ¦ We need more staff, i.e. at least three people.
+sprich ¦ Der Laden ist am Feiertag zu, {sprich} am Montag. ¦ sondern ⁞ obgleich ¦ The shop is closed on the public holiday, i.e. on Monday.
+jedenfalls ¦ Vielleicht regnet es. Ich nehme {jedenfalls} einen Schirm mit. ¦ stattdessen ⁞ nämlich ¦ Maybe it'll rain. I'm taking an umbrella in any case.
