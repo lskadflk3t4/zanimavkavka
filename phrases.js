@@ -428,11 +428,11 @@ function tabSearch(q){
   const el=body();
   el.innerHTML=`<input class="phr-inp" id="phrS" lang="${LANG}" placeholder="${esc(S.searchPh)}" value="${esc(q)}" enterkeyhint="search"><div class="phr-sub" style="margin:4px 0 8px">${esc(S.searchHelp)}</div><div id="phrHits"></div>`;
   let shown=40,res=null,last='';
-  const run=async()=>{const v=$('#phrS').value.trim();if(!v){$('#phrHits').innerHTML='';return}if(v===last&&res)return paint();last=v;$('#phrHits').innerHTML='<p class="phr-muted">…</p>';res=await search(v);shown=40;paint()};
+  const run=async()=>{const inp=$('#phrS');if(!inp)return;const v=inp.value.trim();if(!v){$('#phrHits').innerHTML='';return}if(v===last&&res)return paint();last=v;$('#phrHits').innerHTML='<p class="phr-muted">…</p>';res=await search(v);shown=40;paint()};
   const hit=(h,i)=>`<div class="phr-hit" data-h="${i}"><button class="pl" data-a="play" aria-label="▶">▶</button><div style="min-width:0"><div class="phr-sent" lang="${LANG}">${hlText(h.line.t,h.r)}</div>${h.line.tr?`<div class="phr-sub">${esc(h.line.tr)}</div>`:''}
     <div class="phr-row" style="margin-top:4px"><span class="phr-sub" style="flex:1">${esc(srcLabel(h.line))}</span><button class="phr-b sm" data-a="keep">${esc(S.saveThis)}</button></div></div></div>`;
   let list=[];
-  const paint=()=>{if(!res)return;list=res.ex.concat(res.lo);const n=list.length;
+  const paint=()=>{if(!res||!$('#phrHits'))return;list=res.ex.concat(res.lo);const n=list.length;
     if(!n){$('#phrHits').innerHTML=`<p class="phr-muted">${esc(S.noHits)}</p>`;return}
     let h=`<div class="phr-sub">${res.ex.length+res.lo.length}${res.ex.length>=400||res.lo.length>=400?'+':''} ${esc(S.hits)}</div>`,k=0;
     if(res.ex.length){h+=`<h3 style="margin:10px 0 2px;font-size:15px">${esc(S.exact)} · ${res.ex.length}</h3>`;res.ex.forEach((x,i)=>{if(k++<shown)h+=hit(x,i)})}
@@ -448,7 +448,7 @@ function tabSearch(q){
       const rec={id:uid(),lang:LANG,ph:h.r.map(([a,b])=>L.t.slice(a,b)).join(GAP),m:$('#phrS').value.trim(),mean:'',tag:'',note:'',src:{app:L.app,pid:L.pid,pt:L.pt,sub:L.sub},
         sent:{t:L.t,py:L.py,tr:L.tr,toks:tk.map(t=>[t.a,t.b])},hl:h.r,clip:L.clip,own:[],added:Date.now(),srs:{b:0,due:dayNo(),need:3,n:0},_new:1};
       const back=$('#phrS').value;DECKBACK=()=>openDeck('search',back);openEdit(rec)}};
-  if(q)run();else setTimeout(()=>$('#phrS').focus(),50)}
+  if(q)run();else setTimeout(()=>{const i=$('#phrS');if(i)i.focus()},50)}
 function zhToks(L){if(L.tw){const out=[];let cur=0;L.tw.forEach(([w,t])=>{const a=L.t.indexOf(w,cur);if(a<0)return;cur=a+w.length;if(t!=null)out.push({a,b:a+w.length,w,f:w,l:w})});if(out.length)return out}
   const out=[];[...L.t].forEach((c,i)=>{if(/\p{L}/u.test(c))out.push({a:i,b:i+1,w:c,f:c,l:c})});return out}
 

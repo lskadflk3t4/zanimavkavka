@@ -12,7 +12,7 @@ import corpus
 from common import cap, gloss_trim  # noqa
 
 # lines not used as exercises (violence in horror videos, slurs, swearing)
-SKIP = re.compile(r'убий|убит|труп|суицид|самоубий|повеси|изнасил|хер|блят|бляд|сука|дерьм|жоп|пидор|говн|хохл|\bжид|нигг|ебан|[её]бан|пизд|хуй|нахер|секс|'
+SKIP = re.compile(r'покончи|застрел|зарезал|das Leben (zu )?nehmen|umbring|umgebracht|erhäng|erschoss|自尽|轻生|跳楼|割腕|убий|убит|труп|суицид|самоубий|повеси|изнасил|хер|блят|бляд|сука|дерьм|жоп|пидор|говн|хохл|\bжид|нигг|ебан|[её]бан|пизд|хуй|нахер|секс|'
                   r'vergewalt|selbstmord|suizid|scheiß|arschl|fick|nutte|hure|leiche|mord|getötet|vergast|'
                   r'自杀|强奸|操你|他妈的|傻逼|做爱|性交|尸体', re.I)
 
@@ -30,19 +30,45 @@ def used(lang):
     return U
 
 
-def pick(items, n, seed, key=None, maxlen=150, per_line=True):
-    """at most n, spread over the recordings; every sentence once per topic"""
-    seen, out = set(), []
+def _norm(t):
+    return re.sub(r'[\W_]', '', t).lower()
+
+
+def published():
+    """the exercises already in the program, with their place: they are chosen first and stay where they are,
+    so a rebuild never swaps them (and the progress on them) for others"""
+    K = {}
+    for f in sorted(os.listdir(corpus.P('.'))):
+        if re.match(r'lx-.*\.json$', f):
+            for t in corpus.load_json(f)['topics']:
+                for n, i in enumerate(t['items']):
+                    K[(t['id'], i['s'], _norm(i['t']), i.get('a'))] = n
+    for l in ('ru', 'de', 'zh'):
+        p = os.path.join(HERE, '..', 'conn_path', 'listen-%s.json' % l)
+        if os.path.exists(p):
+            for n, i in enumerate(json.load(open(p, encoding='utf-8'))):
+                K[('c:' + i['c'], i['clip'][1], _norm(i['s']), None)] = n
+    return K
+
+
+KEEP = published()
+
+
+def pick(items, n, seed, key=None, maxlen=150, per_line=True, tid=''):
+    """at most n, spread over the recordings; every sentence once per topic. First what is already published"""
+    at = lambda i: KEEP.get((tid, round(i['s'], 2), _norm(i['t']), i.get('a')))
+    seen, old, out = set(), [], []
     rnd = random.Random(seed)
     items = items[:]
     rnd.shuffle(items)
-    for it in items:
+    for it in sorted((i for i in items if at(i) is not None), key=at) + [i for i in items if at(i) is None]:
         k = it['t'].strip().lower()
         if per_line and k in seen:
             continue
         seen.add(k)
-        out.append(it)
-    return cap(out, n, key=key, seed=seed, maxlen=maxlen)
+        (out if at(it) is None else old).append(it)
+    old = old[:n]
+    return old + (cap(out, n - len(old), key=key, seed=seed, maxlen=maxlen) if len(old) < n else [])
 
 
 def opts(ans, wrong, n=3, rnd=random):

@@ -286,7 +286,7 @@ function pickers(v,key,cb){const box=el('<div class="opts"></div>');v.appendChil
   let h='';if(ss.length>1)h+='<select class="sel" id="'+key+'-s" aria-label="'+esc(U.src)+'">'+ss.map(s=>'<option value="'+s.k+'"'+(s.k===sel.src?' selected':'')+'>'+esc(s.n)+'</option>').join('')+'</select>';
   h+='<select class="sel" id="'+key+'-e" aria-label="'+esc(U.ep)+'" style="flex:1;min-width:0"><option>'+esc(U.loading)+'</option></select>';box.innerHTML=h;
   const fill=()=>{const src=ss.filter(s=>s.k===sel.src)[0];const es=$(key+'-e');es.disabled=true;
-    loadSrc(src).then(eps=>{es.disabled=false;es.innerHTML=(cb.noAny?'':'<option value="">'+esc(U.any)+'</option>')+eps.map(e=>'<option value="'+esc(e.key)+'"'+(e.key===sel.ep?' selected':'')+'>'+esc(e.title)+'</option>').join('');
+    loadSrc(src).then(eps=>{if(!es.isConnected)return;es.disabled=false;es.innerHTML=(cb.noAny?'':'<option value="">'+esc(U.any)+'</option>')+eps.map(e=>'<option value="'+esc(e.key)+'"'+(e.key===sel.ep?' selected':'')+'>'+esc(e.title)+'</option>').join('');
       if(cb.noAny&&!eps.some(e=>e.key===sel.ep)){sel.ep=eps[0]&&eps[0].key||'';es.value=sel.ep}
       if(!cb.noAny&&sel.ep&&!eps.some(e=>e.key===sel.ep))sel.ep='';
       cb(eps,eps.filter(e=>e.key===sel.ep)[0]||null)},err=>{try{console.warn('write: could not load',src.k,err)}catch(x){}es.innerHTML='<option>'+esc(U.loadErr)+'</option>';cb(null,null)})};
@@ -410,7 +410,7 @@ function viewBt(v){const re=()=>go('bt');intro(v,U.btLede);
     const pool=[];(ep?[ep]:eps).forEach(e=>e.lines.forEach(x=>{if(x.tr&&!/^\[/.test(x.tr)&&lenOk(x))pool.push({t:x.t,py:x.py,tr:x.tr,au:e.au,s:x.s,e:x.e,src:e.title,id:e.key+':'+x.s})}));
     drawBt(card,pool,ep)});
   opts.appendChild(chips(U.len,U.btLens,S.o.btl||'m',x=>{S.o.btl=x;save();re()}));modeChips(opts,re);v.appendChild(card)}
-function drawBt(card,pool,ep){if(!pool.length){card.innerHTML='<p class="empty">'+esc(U.none)+'</p>';return}
+function drawBt(card,pool,ep){if(!card.isConnected)return;if(!pool.length){card.innerHTML='<p class="empty">'+esc(U.none)+'</p>';return}
   const it=rnd(pool),py=L==='zh'&&S.o.zm==='py';
   card.innerHTML='<div class="prog"><span>'+esc(U.btFrom)+(it.src?' · '+esc(it.src):'')+'</span><span>'+pool.length+'</span></div><div class="q src">'+esc(it.tr)+'</div>'+
     '<textarea class="txt" id="ans" placeholder="'+esc(U.btPh)+'" lang="'+(L==='zh'?'zh-CN':L)+'" style="min-height:90px"></textarea>'+
