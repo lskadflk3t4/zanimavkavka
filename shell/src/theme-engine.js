@@ -22,14 +22,14 @@ var DARK={bg:['#141a18','#111715'],bg3:['#0f1a15'],bar:['#1c2422','#19211f'],fg:
 /* other drills' own palettes: recoloured by Spring morning and Cosmic violet only (Sun stays as it always was) */
 var LIGHTX={'bg': ['#f3f4f1'], 'fg': ['#1d2320'], 'muted': ['#5e6a64'], 'line': ['#d9dfdb'], 'acc': ['#2b6f8f'], 'soft': ['#e2eef4']},DARKX={'bg': ['#121615', '#0f121b'], 'bar': ['#1a201e', '#171b28'], 'line': ['#2c3633', '#2c3346'], 'fg': ['#e5e9f4'], 'muted': ['#9aa2bc'], 'acc': ['#7cc0e0', '#8fa8ff'], 'soft': ['#1c2c34', '#232c4a']};
 /* drills with their own cream paper (Аудирование): softened by Spring morning only */
-var SPRINGX={bg:['#f6f3ec'],bar:['#fffdf8']};
+var SPRINGX={bg:['#f6f3ec','#eef1f6','#f4f2ee'],bar:['#fffdf8'],line:['#d5dbe8','#dedad3']};
 var PAL={
  sun:{l:{bg:'#fbf2e2',bg2:'#fdf7ec',bar:'#fffaf0',fg:'#33281c',muted:'#7b6a52',line:'#ecd9b8',line2:'#dcc196',line3:'#f3e4c8',line4:'#f6e8cf',acc:'#4a8636',soft:'#fde2cc',
         gold:'#b7790a',goldS:'#ffefb8',ok:'#3f7f2f',okS:'#e8f3d6',bad:'#fde3d6',badL:'#f0a879',tint:'rgba(222,146,70,.13)'},
       d:{bg:'#1c1611',bg3:'#1d1610',bar:'#271f17',fg:'#f4e7d2',muted:'#c0a98a',line:'#45372a',line2:'#5a4733',line3:'#33291f',acc:'#a8d27a',soft:'#4a2f22',
         gold:'#f5c242',goldS:'#47360f',ok:'#a8d27a',okS:'#2c3a1b'}},
- spring:{l:{bg:'#e5e2d6',bg2:'#e9e6db',bar:'#ece9df',fg:'#2c2f29',muted:'#5b6156',line:'#d0cbba',line2:'#b8b19c',line3:'#dcd8ca',line4:'#e1ddd1',acc:'#356f50',soft:'#eaded9',
-        gold:'#7a5a14',goldS:'#ebdcb6',ok:'#336e4c',okS:'#d6e0c8',bad:'#eed8d6',badL:'#d1a097',tint:'rgba(196,140,120,.12)'},force:'light'},
+ spring:{l:{bg:'#e1dccd',bg2:'#e5e0d2',bar:'#e9e4d7',fg:'#2d2c26',muted:'#57584d',line:'#ccc5b1',line2:'#b4ab93',line3:'#d8d2c1',line4:'#ddd7c8',acc:'#33694b',soft:'#e8d9d1',
+        gold:'#765612',goldS:'#e8d6ab',ok:'#316a49',okS:'#d3dcc0',bad:'#ecd3cd',badL:'#cc9a8f',tint:'rgba(196,140,110,.13)'},force:'light'},
  cosmic:{d:{bg:'#0c0915',bg2:'#120d20',bg3:'#0e0a19',bar:'#171127',fg:'#ece6ff',muted:'#a99dcc',line:'#2c2347',line2:'#3c3062',line3:'#1f1836',line4:'#1f1836',acc:'#b39bff',soft:'#2b1e52',
         gold:'#f0c46a',goldS:'#3a2c12',ok:'#7ee0b5',okS:'#16332a',bad:'#3d1a2c',badL:'#e88aa8',tint:'rgba(179,155,255,.14)'},force:'dark'}};
 function mapFor(t){var P=PAL[t],M={};if(!P)return M;
@@ -59,12 +59,12 @@ function apply(){var t=theme();CUR=t;MAP=mapFor(t);var P=PAL[t]||{},force=P.forc
   root.classList.toggle('dp-sun',t==='sun');root.classList.toggle('dp-spring',t==='spring');root.classList.toggle('dp-cosmic',t==='cosmic');
   try{root.style.colorScheme=force||''}catch(e){}
   [].forEach.call(D.styleSheets,function(sh2){var o=sh2.ownerNode;if(o&&o.id==='dp-sun-extra')return;var L;try{L=sh2.cssRules}catch(e){return}if(L)rules(L,force)});
-  if(D===(sh||window).document){var m=D.querySelectorAll('meta[name=theme-color]'),c={sun:['#fbf2e2','#1c1611'],spring:['#e5e2d6','#e5e2d6'],cosmic:['#0c0915','#0c0915'],classic:['#f2f4f0','#141a18']}[t];
+  if(D===(sh||window).document){var m=D.querySelectorAll('meta[name=theme-color]'),c={sun:['#fbf2e2','#1c1611'],spring:['#e1dccd','#e1dccd'],cosmic:['#0c0915','#0c0915'],classic:['#f2f4f0','#141a18']}[t];
     if(m[0])m[0].content=c[0];if(m[1])m[1].content=c[1]}}
 if(!D.getElementById('dp-sun-extra')&&D!==(sh||window).document){var x=D.createElement('style');x.id='dp-sun-extra';
   x.textContent='html.dp-sun .dp-khb{background:rgba(255,250,240,.95);border-color:#ecd9b8;color:#6b5a44}html.dp-sun .dp-khb kbd{background:#fff3dc;border-color:#e3c99c;color:#33281c}'+
   '@media (prefers-color-scheme:dark){html.dp-sun .dp-khb{background:rgba(39,31,23,.95);border-color:#45372a;color:#d9c6a8}html.dp-sun .dp-khb kbd{background:#33291f;border-color:#5a4733;color:#f4e7d2}}'+
-  'html.dp-spring .dp-khb{background:rgba(242,245,240,.95);border-color:#cbd9ce;color:#5f7069}html.dp-spring .dp-khb kbd{background:#e7eee8;border-color:#afc5b5;color:#27332e}'+
+  'html.dp-spring .dp-khb{background:rgba(233,228,215,.96);border-color:#ccc5b1;color:#57584d}html.dp-spring .dp-khb kbd{background:#e1dccd;border-color:#b4ab93;color:#2d2c26}'+
   'html.dp-cosmic .dp-khb{background:rgba(23,17,39,.95);border-color:#2c2347;color:#a99dcc}html.dp-cosmic .dp-khb kbd{background:#1f1836;border-color:#3c3062;color:#ece6ff}';
   (D.head||root).appendChild(x)}
 var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;if(isOn())apply()},60)}
