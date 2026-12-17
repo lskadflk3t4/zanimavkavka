@@ -8,6 +8,10 @@ const PU={tw:'Which one fits?',ord:'Word order',fit:'Does it fit?',twQ:'Only one
   fitQ:'Does {c} fit in the gap?',yes:'Yes, it fits',no:'No'};
 /* more sentences: they work like the page's own (build, does it fit, pick) */
 PD.more.forEach(x=>{const T=toks(x.s);T.forEach((t,k)=>t.p=(x.tp||[])[k]||'');ITEMS.push(Object.assign({T},x))});
+/* sentences from the listenings (tools/listenx): with their audio, for Build, Does it fit? and Real speech */
+PD.listen.forEach(x=>{const T=toks(x.s);T.forEach((t,k)=>t.p=(x.tp||[])[k]||'');ITEMS.push(Object.assign({T,src:'l',lx:1},x))});
+if(PX&&PD.listen.length){if(!XI.real.length)MODES.real=XM.real=['🎧',XU.real];
+  ITEMS.forEach(it=>{if(it.lx)XI.real.push({i:'real'+it.i,c:it.c,lv:(CONN[it.c]||{}).lv,base:it,s:it.s})})}
 const PI={tw:PD.tw.map((x,n)=>({i:x.i||'tw'+n,c:x.c,lv:(CONN[x.c]||{}).lv,s:x.f,x})),ord:PD.ord.map((x,n)=>({i:'od'+n,c:x.c,lv:(CONN[x.c]||{}).lv,s:x.ok,x})),fit:[]};
 /* Does it fit? — yes: the connector's own sentences; no: sentences where it was one of the wrong options */
 (()=>{const key=s=>norm(String(s).replace(/\([^)]*\)/g,' ').replace(/…+/g,' zqz ')).replace(/^zqz | zqz$/g,'').replace(/qu'$/,'que').replace(/d'$/,'de').replace(/(^|\s)s'$/,'$1si');
@@ -29,7 +33,7 @@ const SOLO=['fit','cont','ord','pairs','build','rw','fix','comb'];
 const MIXC=['tw','pairs','ord','cont','build','real','comb','rw','fix'],MIXE=['tw','pairs','rel','ord','pick','cont','build','real','comb','rw','fix'];
 const TK={};
 function tasksOf(cid,kinds){const A=TK[cid]=TK[cid]||ALLK.reduce((o,m)=>{
-    o[m]=m==='comb'?ITEMS.filter(it=>it.c===cid&&it.a&&it.b):m==='build'||m==='pick'?ITEMS.filter(it=>it.c===cid):PI[m]?PI[m].filter(it=>it.c===cid):PX&&XI[m]?XI[m].filter(it=>it.c===cid):[];return o},{});
+    o[m]=m==='comb'?ITEMS.filter(it=>it.c===cid&&it.a&&it.b):m==='build'?ITEMS.filter(it=>it.c===cid&&!(it.lx&&it.T.length>13)):m==='pick'?ITEMS.filter(it=>it.c===cid):PI[m]?PI[m].filter(it=>it.c===cid):PX&&XI[m]?XI[m].filter(it=>it.c===cid):[];return o},{});
   return kinds.reduce((out,m)=>out.concat((A[m]||[]).map(it=>[it,m])),[])}
 /* on its own, a confusable pair counts when this connector is one of the options */
 const soloTasks=cid=>tasksOf(cid,SOLO.filter(m=>m!=='pairs')).concat(PX&&XI.pairs?XI.pairs.filter(it=>it.set.ids.includes(cid)).map(it=>[it,'pairs']):[]);

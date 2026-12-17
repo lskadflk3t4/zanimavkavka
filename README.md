@@ -263,6 +263,18 @@ Russian, German and Chinese also have meaning-first exercises:
 - Results from the former tabs still count: the keys in `S.res` are the same.
 - Code and data: `tools/conn_path/` — `<lang>.txt` (exercises; `[more]` = the extra sentences, `[no]` = where a connector doesn't fit), `conn_app.js` (the screen and the rounds), `build.py` (checks the sentences and puts both into each `apps/*conn.html` between `/*<conn-path>*/` markers). Run `python3 tools/conn_path/build.py` (Chinese needs `pip install pypinyin jieba`), then raise VERSION in sw.js.
 
+## 🎧 Listenings: exercises from the recordings inside the drills (December 2026)
+
+7,229 exercises made from the transcripts of every recording, added to the grammar, preposition and sentence drills as one extra tab, **🎧 Listenings** (in 句子: **🎧 By pattern**). Everything that was there before is unchanged. Each exercise is a real line with its audio, the source, an explanation and (Русский, 中文) the translation.
+
+- **Русский:** Грамматика (nouns by case, adjective endings, pronouns, present / future, past: 1,030) · Предлоги (в or на, где or куда, из / с / от, verb + preposition, preposition by case: 650) · **Фразы · Sentence builder**, a new drill (671).
+- **Deutsch:** Grammatik (articles, adjective endings, mich / mir, present tense, Partizip II, plural: 860) · Verb + Präp. (verb, noun and adjective + preposition, darauf / davon …, wo or wohin, preposition by case, am / im / um: 682) · Satzbau (Vorfeld, questions, modal verbs, Perfekt, separable verbs, passive, subordinate and relative clauses, zu + infinitive: 907).
+- **中文:** 句型 (的 / 得 / 地, 不 / 没, 了 / 过 / 着, where the adverb goes, question words, 把 / 被, 还是 / 或者, 二 / 两: 890) · 助词 (sentence endings by ear, 才 / 只, 又 / 再, 有点儿 / 一点儿: 380) · 介词 (choose it, place the phrase, 里 / 上 / 下 / 外: 360) · 句子 by pattern (把, 被, 比, 是…的, V得 …: 799).
+- **Connectors:** 1,032 more sentences with audio (DE 319, RU 315, ZH 398) in the practice rounds and mixes; Русский now has 🎧 Real speech too.
+- **Using it:** choose a topic or *Mix everything*; 10 exercises a round, new ones first and up to three earlier mistakes. *Options:* choosing or typing, translation before or after, when the audio plays. In the sentence builders two blocks are too many; if your words are right but the order differs from the recording, you can count yours as right.
+- None of the gaps repeats one from Echt / Живая речь / 语料.
+- **Code and data:** `tools/listenx/` — `ru.py`, `de.py`, `zh.py` choose the sentences and write `lx-<drill>.json` and `tools/conn_path/listen-<lang>.json`; `lx.js` + `lx.css` are the tab; `build.py` puts it into the pages between `/*<lx>*/` markers. After adding recordings run the three, then `build.py` and `tools/conn_path/build.py`, and raise VERSION in sw.js. Progress is kept by recording and time, so it survives a rebuild. The analysis is automatic (pymorphy3, spaCy, jieba) and filtered by rules: the answer is always what the speaker said, but an explanation can occasionally name the wrong case.
+
 ## 🏷 Tags (December 2026)
 
 Every drill has tags. They power the menu search, ⌘K search, Today → Focus and the Mistakes log.

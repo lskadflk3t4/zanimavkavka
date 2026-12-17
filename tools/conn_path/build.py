@@ -14,7 +14,7 @@ into each page between the markers /*<conn-path>*/ … /*</conn-path>*/, just be
 The page's own code before it (the exercise types) is not changed.
 
 Run from the repo folder:  python3 tools/conn_path/build.py   then raise VERSION in sw.js."""
-import json, os, re, sys
+import hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -192,7 +192,12 @@ def main():
         for n, x in enumerate(d['tw']):
             first.setdefault(x['c'], n)
         no = [[k, first[o]] for k, v in d['no'].items() for o in v]
-        PD = {'tw': tw, 'ord': od, 'more': more, 'no': no, 'cls': d['cls'], 'clsL': CLS.get(lang, {})}
+        # sentences from the recordings, mined by tools/listenx/<lang>.py
+        lf = os.path.join(HERE, f'listen-{lang}.json')
+        listen = json.load(open(lf, encoding='utf-8')) if os.path.exists(lf) else []
+        known = {x['id'] for x in c['conns']}
+        listen = [dict(x, i='lx_' + hashlib.md5((x['c'] + x['s'] + x['clip'][0] + str(x['clip'][1])).encode()).hexdigest()[:8]) for x in listen if x['c'] in known]
+        PD = {'tw': tw, 'ord': od, 'more': more, 'no': no, 'listen': listen, 'cls': d['cls'], 'clsL': CLS.get(lang, {})}
         js = open(os.path.join(HERE, 'conn_app.js'), encoding='utf-8').read().strip()
         block = '/*<conn-path>*/\nconst PD=' + json.dumps(PD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n' + js + '\n/*</conn-path>*/\n'
         if '/*<conn-path>*/' in s:
@@ -202,8 +207,8 @@ def main():
             assert k > 0, page
             s = s[:k + 1] + block + s[k + 1:]
         open(os.path.join(ROOT, 'apps', page + '.html'), 'w', encoding='utf-8').write(s)
-        tot[lang] = (len(tw), len(od), len(more))
-    print('connectors:', ', '.join(f'{k} {a} which-one + {b} word order + {m} more sentences' for k, (a, b, m) in tot.items()))
+        tot[lang] = (len(tw), len(od), len(more), len(listen))
+    print('connectors:', ', '.join(f'{k} {a} which-one + {b} word order + {m} more sentences + {n} from the listenings' for k, (a, b, m, n) in tot.items()))
 
 
 if __name__ == '__main__':
