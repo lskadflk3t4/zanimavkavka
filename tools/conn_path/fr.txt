@@ -61,3 +61,164 @@ il_nen_reste ¦ Le projet a des défauts. ___ qu'il représente un progrès. ¦ 
 pour_peu_que ¦ ___ on l'encourage, il fera des progrès. ¦ Pour peu qu' ¦ Pour qu' ⁞ Puisqu' ¦ If he gets even a little encouragement, he'll make progress. ¦ If only a little + subjunctive: pour peu que.
 si_tant_est ¦ Il nous aidera, ___ qu'il ait le temps. ¦ si tant est ¦ si bien ⁞ d'autant ¦ He'll help us — assuming he has the time. ¦ Assuming that (doubtful) + subjunctive: si tant est que.
 pour_peu ¦ ___ qu'il accepte, qui paiera le voyage ? ¦ À supposer ¦ Étant donné ⁞ Si bien ¦ Supposing he accepts, who will pay for the trip? ¦ Supposing + subjunctive (accepte): à supposer que.
+
+# [no] for 🤔 Does it fit?: id ¦ connectors in whose first [tw] sentence it does NOT fit
+[no]
+quand_bien ¦ afin_que des_que
+pour_autant ¦ dailleurs en_effet
+il_nen_reste ¦ afin_que des_que
+non_que ¦ afin_que des_que
+si_tant_est ¦ des_que depuis_que
+pour_peu ¦ des_que depuis_que
+aussi_inv ¦ en_effet cependant
+en_sorte ¦ des_que depuis_que
+
+# [more] id ¦ sentence, the connector in {braces} ¦ wrong ⁞ wrong ¦ English
+# Every connector has at least five sentences in all. Add new ones at the end (progress is kept by position).
+[more]
+bien_que ¦ {Bien} {que} la route soit longue, nous arriverons avant ce soir. ¦ Puisque ⁞ Pour peu que ¦ Although the road is long, we'll arrive before this evening.
+quoique ¦ Elle a accepté ce poste, {quoiqu'}il soit mal payé. ¦ pour qu' ⁞ à condition qu' ¦ She took the job, although it is badly paid.
+quoique ¦ {Quoique} nous soyons en retard, personne ne s'inquiète. ¦ Étant donné que ⁞ Sous prétexte que ¦ Although we are late, nobody is worried.
+encore_que ¦ C'est un excellent roman, {encore} {que} certains passages soient trop longs. ¦ pour que ⁞ sous prétexte que ¦ It's an excellent novel, although some passages are too long.
+encore_que ¦ Le voyage s'est bien passé, {encore} {que} le retour ait été fatigant. ¦ avant que ⁞ dans la mesure où ¦ The trip went well, although the return was tiring.
+si_que ¦ {Si} tard {qu'}il rentre, elle l'attend toujours. ¦ Plus … plus ⁞ À peine … qu' ¦ However late he comes home, she always waits for him.
+si_que ¦ {Si} étrange {que} cela paraisse, c'est la vérité. ¦ À peine … que ⁞ D'autant plus … que ¦ Strange as it may seem, it's the truth.
+quelque_que ¦ {Quelques} raisons {que} vous invoquiez, votre demande sera refusée. ¦ Tantôt … tantôt ⁞ À peine … que ¦ Whatever reasons you give, your request will be refused.
+quelque_que ¦ {Quelque} riches {qu'}ils soient, ils ne sont pas heureux. ¦ À peine … qu' ⁞ D'autant plus … qu' ¦ However rich they are, they are not happy.
+quoi_que ¦ {Qui} {que} vous soyez, vous devez respecter le règlement. ¦ Bien que ⁞ À moins que ¦ Whoever you are, you must respect the rules.
+quand_bien ¦ {Quand} {bien} {même} tu me le jurerais, je ne te croirais pas. ¦ Dès que ⁞ Étant donné que ¦ Even if you swore it to me, I wouldn't believe you.
+quand_bien ¦ Il ne vendrait pas la maison, {quand} {bien} {même} il serait ruiné. ¦ puisqu' ⁞ si bien qu' ¦ He wouldn't sell the house even if he were ruined.
+meme_si ¦ Je t'aiderai, {même} {si} je n'ai pas beaucoup de temps. ¦ bien que ⁞ pourvu que ¦ I'll help you even if I haven't got much time.
+meme_si ¦ {Même} {si} tu cours, tu ne rattraperas pas le bus. ¦ Bien que ⁞ Puisque ¦ Even if you run, you won't catch the bus.
+pour_autant ¦ Elle a beaucoup travaillé ; elle n'a pas réussi {pour} {autant}. ¦ en effet ⁞ autrement dit ¦ She worked hard; that doesn't mean she succeeded.
+pour_autant ¦ Il a présenté ses excuses, mais je ne lui ai pas pardonné {pour} {autant}. ¦ d'ailleurs ⁞ en effet ¦ He apologised, but I haven't forgiven him for all that.
+il_nen_reste ¦ L'accusé a des excuses ; {il} {n'en} {reste} {pas} {moins} {qu'}il a menti. ¦ d'autant qu' ⁞ à mesure qu' ¦ The defendant has excuses; the fact remains that he lied.
+il_nen_reste ¦ Le film a été critiqué ; {il} {n'en} {reste} {pas} {moins} {que} le public l'adore. ¦ étant donné que ⁞ sous prétexte que ¦ The film was criticised; the fact remains that audiences love it.
+il_nen_reste ¦ Tu étais fatigué, soit ; {il} {n'en} {reste} {pas} {moins} {que} tu aurais dû prévenir. ¦ si bien que ⁞ au point que ¦ You were tired, fine; the fact remains that you should have let us know.
+alors_que ¦ Mon frère parle cinq langues, {alors} {que} moi, je n'en parle que deux. ¦ pour que ⁞ au point que ¦ My brother speaks five languages, whereas I only speak two.
+alors_que ¦ Les uns applaudissaient, {tandis} {que} les autres sifflaient. ¦ d'autant que ⁞ puisque ¦ Some were clapping while others were booing.
+en_revanche ¦ Je n'aime pas le café ; {en} {revanche}, je bois beaucoup de thé. ¦ en effet ⁞ par conséquent ¦ I don't like coffee; on the other hand, I drink a lot of tea.
+en_revanche ¦ L'hiver est rude ici ; l'été, {en} {revanche}, est très agréable. ¦ autrement dit ⁞ par conséquent ¦ Winter is harsh here; summer, on the other hand, is very pleasant.
+en_revanche ¦ Il est nul en maths. {Par} {contre}, il dessine très bien. ¦ En effet ⁞ Autrement dit ¦ He's hopeless at maths. On the other hand, he draws very well.
+au_lieu ¦ {Au} {lieu} {de} prendre la voiture, nous irons à pied. ¦ Afin de ⁞ Avant que ¦ Instead of taking the car, we'll walk.
+au_lieu ¦ Il a regardé la télé {au} {lieu} {de} faire ses devoirs. ¦ pour que ⁞ de crainte que ¦ He watched TV instead of doing his homework.
+au_lieu ¦ {Plutôt} {que} {de} crier, explique-moi ce qui ne va pas. ¦ Afin que ⁞ De crainte que ¦ Rather than shouting, tell me what's wrong.
+puisque ¦ {Puisque} personne ne veut répondre, je vais interroger quelqu'un. ¦ Pour que ⁞ Quoique ¦ Since nobody wants to answer, I'll ask someone.
+puisque ¦ Ne l'invite pas, {puisqu'}il refuse toujours de venir. ¦ bien qu' ⁞ à moins qu' ¦ Don't invite him, since he always refuses to come.
+dans_la_mesure ¦ Je vous aiderai {dans} {la} {mesure} {où} je le peux. ¦ afin que ⁞ à peine que ¦ I'll help you insofar as I can.
+dans_la_mesure ¦ Le sport est bon pour la santé {dans} {la} {mesure} {où} on le pratique sans excès. ¦ bien que ⁞ encore que ¦ Sport is good for your health insofar as you do it without excess.
+dans_la_mesure ¦ Cette loi est injuste {dans} {la} {mesure} {où} elle pénalise les plus pauvres. ¦ jusqu'à ce que ⁞ pour que ¦ This law is unfair insofar as it penalises the poorest.
+dautant_que ¦ Prenons un taxi, {d'autant} {que} nous avons beaucoup de bagages. ¦ à moins que ⁞ bien que ¦ Let's take a taxi, especially as we've got a lot of luggage.
+dautant_que ¦ Je comprends sa déception, {d'autant} {qu'}il avait beaucoup travaillé. ¦ pour qu' ⁞ tandis qu' ¦ I understand his disappointment, all the more so as he had worked hard.
+etant_donne ¦ {Étant} {donné} {qu'}il est mineur, ses parents doivent signer. ¦ Quoiqu' ⁞ À condition qu' ¦ Given that he's a minor, his parents have to sign.
+etant_donne ¦ {Vu} {que} le musée est fermé, allons au cinéma. ¦ Encore que ⁞ Pourvu que ¦ Seeing that the museum is closed, let's go to the cinema.
+etant_donne ¦ {Étant} {donné} {que} les prix augmentent, les gens dépensent moins. ¦ Sans que ⁞ Afin que ¦ Given that prices are rising, people are spending less.
+non_que ¦ Elle refuse, {non} {qu'}elle soit contre, mais elle préfère attendre. ¦ puisqu' ⁞ étant donné qu' ¦ She's refusing, not that she's against it, but she'd rather wait.
+non_que ¦ J'ai quitté ce travail, {non} {que} le salaire fût mauvais, mais je m'ennuyais. ¦ parce que ⁞ dès que ¦ I left that job — not that the pay was bad, but I was bored.
+sous_pretexte ¦ Elle ne l'a pas aidé, {sous} {prétexte} {qu'}elle n'avait pas le temps. ¦ bien qu' ⁞ à condition qu' ¦ She didn't help him, on the pretext that she had no time.
+sous_pretexte ¦ {Sous} {prétexte} {qu'}il a mal au ventre, mon fils ne veut pas aller à l'école. ¦ Pour peu qu' ⁞ Avant qu' ¦ On the pretext that his tummy hurts, my son won't go to school.
+sous_pretexte ¦ On l'a licencié {sous} {prétexte} {que} l'entreprise perdait de l'argent. ¦ afin que ⁞ encore que ¦ They fired him on the pretext that the company was losing money.
+a_moins_que ¦ La fête aura lieu dans le jardin, {à} {moins} {qu'}il ne pleuve. ¦ puisqu' ⁞ pourvu qu' ¦ The party will be in the garden unless it rains.
+a_moins_que ¦ Il ne viendra pas, {à} {moins} {que} tu ne l'invites toi-même. ¦ étant donné que ⁞ à condition que ¦ He won't come unless you invite him yourself.
+pourvu_que ¦ Il est content, {pourvu} {qu'}on le laisse tranquille. ¦ à moins qu' ⁞ quoiqu' ¦ He's happy as long as people leave him alone.
+pourvu_que ¦ Peu importe l'heure, {pourvu} {que} tu viennes. ¦ à moins que ⁞ encore que ¦ The time doesn't matter, as long as you come.
+pourvu_que ¦ Tu peux prendre mon vélo, {pourvu} {que} tu en prennes soin. ¦ de peur que ⁞ à moins que ¦ You can take my bike, provided you look after it.
+pour_peu_que ¦ {Pour} {peu} {qu'}il fasse beau, les terrasses sont pleines. ¦ Puisqu' ⁞ À moins qu' ¦ As soon as the weather is the least bit nice, the café terraces are full.
+pour_peu_que ¦ {Pour} {peu} {que} vous soyez patient, vous verrez des oiseaux rares. ¦ À moins que ⁞ Étant donné que ¦ If you're just a little patient, you'll see rare birds.
+pour_peu_que ¦ Ce vase se casse {pour} {peu} {qu'}on le touche. ¦ à moins qu' ⁞ encore qu' ¦ This vase breaks if you so much as touch it.
+a_condition ¦ Tu réussiras, {à} {condition} {que} tu travailles régulièrement. ¦ à moins que ⁞ sous prétexte que ¦ You'll succeed, on condition that you work regularly.
+a_condition ¦ Vous pouvez entrer, {à} {condition} {que} vous ne fassiez pas de bruit. ¦ de peur que ⁞ étant donné que ¦ You may come in, on condition that you make no noise.
+a_condition ¦ Il a promis de nous aider, {à} {condition} {qu'}on le paie. ¦ quoiqu' ⁞ bien qu' ¦ He promised to help us on condition that we pay him.
+au_cas_ou ¦ Je te laisse mon numéro {au} {cas} {où} tu aurais un problème. ¦ pour que ⁞ quoique ¦ I'm leaving you my number in case you have a problem.
+au_cas_ou ¦ Emporte un pull, {au} {cas} {où} il ferait froid ce soir. ¦ à condition qu' ⁞ puisqu' ¦ Take a jumper in case it's cold tonight.
+au_cas_ou ¦ J'ai acheté du pain, {au} {cas} {où} les voisins resteraient dîner. ¦ pourvu que ⁞ étant donné que ¦ I bought bread in case the neighbours stayed for dinner.
+si_tant_est ¦ Son génie, {si} {tant} {est} {qu'}il en ait, reste bien caché. ¦ étant donné qu' ⁞ puisqu' ¦ His genius, if indeed he has any, remains well hidden.
+si_tant_est ¦ Nous partirons demain, {si} {tant} {est} {que} la voiture soit réparée. ¦ étant donné que ⁞ alors que ¦ We'll leave tomorrow, assuming the car is repaired.
+si_tant_est ¦ Dites-lui la vérité, {si} {tant} {est} {qu'}il veuille l'entendre. ¦ dès qu' ⁞ de crainte qu' ¦ Tell him the truth, if indeed he wants to hear it.
+pour_peu ¦ {À} {supposer} {que} tu aies raison, que proposes-tu ? ¦ À moins que ⁞ Puisque ¦ Supposing you're right, what do you suggest?
+pour_peu ¦ {En} {admettant} {qu'}il dise vrai, cela ne change rien. ¦ De crainte qu' ⁞ Étant donné qu' ¦ Assuming he's telling the truth, it changes nothing.
+pour_peu ¦ {À} {supposer} {que} le train soit à l'heure, nous arriverons à midi. ¦ Sans que ⁞ De peur que ¦ Supposing the train is on time, we'll arrive at noon.
+si_bien_que ¦ La rue était bloquée, {si} {bien} {que} j'ai dû faire demi-tour. ¦ parce que ⁞ tant que ¦ The street was blocked, so I had to turn round.
+si_bien_que ¦ Elle a perdu ses clés, {si} {bien} {qu'}elle a dormi chez une amie. ¦ étant donné qu' ⁞ sous prétexte qu' ¦ She lost her keys, so she slept at a friend's.
+si_bien_que ¦ Il parlait très bas, {de} {sorte} {que} personne ne l'entendait. ¦ puisque ⁞ tant que ¦ He spoke very quietly, so nobody could hear him.
+au_point_que ¦ Elle a changé {au} {point} {que} je ne l'ai pas reconnue. ¦ afin que ⁞ étant donné que ¦ She has changed so much that I didn't recognise her.
+au_point_que ¦ Il aimait ce livre {au} {point} {qu'}il le connaissait par cœur. ¦ à mesure qu' ⁞ avant qu' ¦ He loved this book so much that he knew it by heart.
+au_point_que ¦ J'ai {tellement} mangé {que} je ne peux plus bouger. ¦ plutôt … que ⁞ non seulement … mais ¦ I've eaten so much that I can't move.
+aussi_inv ¦ Il ignorait le règlement ; {aussi} a-t-il commis une erreur. ¦ en effet ⁞ d'ailleurs ¦ He didn't know the rules, and so he made a mistake.
+aussi_inv ¦ La salle était glaciale ; {aussi} avons-nous gardé nos manteaux. ¦ en revanche ⁞ en effet ¦ The room was freezing, and so we kept our coats on.
+partant ¦ Il a tout avoué ; {dès} {lors}, le procès devenait inutile. ¦ en revanche ⁞ par ailleurs ¦ He confessed everything; consequently, the trial became pointless.
+partant ¦ Les témoins se sont rétractés ; {dès} {lors}, l'accusation s'effondre. ¦ par contre ⁞ toutefois ¦ The witnesses have withdrawn their statements; consequently the case collapses.
+partant ¦ Le sol était pauvre et, {partant}, les récoltes insuffisantes. ¦ néanmoins ⁞ en revanche ¦ The soil was poor and, consequently, the harvests insufficient.
+afin_que ¦ J'ai baissé la musique {afin} {que} le bébé puisse dormir. ¦ à moins que ⁞ bien que ¦ I turned the music down so that the baby could sleep.
+afin_que ¦ Ils ont tout préparé {pour} {que} la fête soit réussie. ¦ quoique ⁞ à moins que ¦ They prepared everything so that the party would be a success.
+de_crainte ¦ Elle parle tout bas, {de} {peur} {que} les voisins ne l'entendent. ¦ pour que ⁞ bien que ¦ She speaks very softly, for fear that the neighbours might hear her.
+de_crainte ¦ Il ferme toutes les portes, {de} {crainte} {qu'}on ne le vole. ¦ afin qu' ⁞ à condition qu' ¦ He locks every door for fear of being robbed.
+en_sorte ¦ Faites {en} {sorte} {que} chacun comprenne la consigne. ¦ à moins que ⁞ de crainte que ¦ Make sure that everyone understands the instructions.
+en_sorte ¦ Parlez plus fort, {de} {sorte} {que} tout le monde vous entende. ¦ de peur que ⁞ quoique ¦ Speak up so that everyone can hear you.
+en_sorte ¦ Place la lampe {de} {sorte} {qu'}elle éclaire bien la table. ¦ de crainte qu' ⁞ à moins qu' ¦ Place the lamp so that it lights the table well.
+avant_que ¦ Range ta chambre {avant} {que} ta mère ne rentre. ¦ afin que ⁞ après que ¦ Tidy your room before your mother comes home.
+apres_que ¦ Elle est arrivée {après} {que} tout le monde était parti. ¦ jusqu'à ce que ⁞ tant que ¦ She arrived after everyone had left.
+apres_que ¦ {Après} {qu'}il a pris ce médicament, il s'est senti mieux. ¦ Avant qu' ⁞ Tant qu' ¦ After he took this medicine, he felt better.
+des_que ¦ {Dès} {que} le soleil se lève, les oiseaux chantent. ¦ Avant que ⁞ Au point que ¦ As soon as the sun rises, the birds sing.
+des_que ¦ Nous passerons à table {aussitôt} {qu'}il sera là. ¦ jusqu'à ce qu' ⁞ avant qu' ¦ We'll sit down to eat as soon as he's here.
+a_peine ¦ {À} {peine} le film avait-il commencé {qu'}il s'est endormi. ¦ Si … qu' ⁞ D'autant plus … qu' ¦ The film had hardly started when he fell asleep.
+a_peine ¦ {À} {peine} sommes-nous sortis {qu'}il s'est mis à pleuvoir. ¦ Tellement … qu' ⁞ Quelque … qu' ¦ We had hardly gone out when it started to rain.
+jusqua_ce ¦ Remuez la sauce {jusqu'à} {ce} {qu'}elle épaississe. ¦ dès qu' ⁞ depuis qu' ¦ Stir the sauce until it thickens.
+jusqua_ce ¦ Il a insisté {jusqu'à} {ce} {que} j'accepte. ¦ tant que ⁞ après que ¦ He insisted until I agreed.
+tant_que ¦ Je ne signerai rien {tant} {que} je n'aurai pas tout lu. ¦ jusqu'à ce que ⁞ depuis que ¦ I won't sign anything until I've read everything.
+tant_que ¦ {Tant} {qu'}il y a de la vie, il y a de l'espoir. ¦ Avant qu' ⁞ Jusqu'à ce qu' ¦ As long as there's life, there's hope.
+tant_que ¦ Profitons de la plage {tant} {qu'}il fait chaud. ¦ jusqu'à ce qu' ⁞ au point qu' ¦ Let's enjoy the beach as long as it's warm.
+depuis_que ¦ {Depuis} {qu'}elle a un chien, elle marche beaucoup. ¦ Jusqu'à ce qu' ⁞ Avant qu' ¦ Since she got a dog, she's been walking a lot.
+depuis_que ¦ Je dors mieux {depuis} {que} j'ai arrêté le café. ¦ jusqu'à ce que ⁞ avant que ¦ I've been sleeping better since I gave up coffee.
+depuis_que ¦ {Depuis} {que} l'usine a fermé, le village se vide. ¦ Avant que ⁞ Au point que ¦ Since the factory closed, the village has been emptying.
+a_mesure ¦ {À} {mesure} {que} nous montions, l'air devenait plus frais. ¦ Dès que ⁞ Avant que ¦ As we climbed, the air became cooler.
+a_mesure ¦ Je note les questions {au} {fur} {et} {à} {mesure} {qu'}elles arrivent. ¦ au point qu' ⁞ avant qu' ¦ I write the questions down as they come in.
+a_mesure ¦ {À} {mesure} {qu'}il vieillissait, il ressemblait à son père. ¦ À peine qu' ⁞ Afin qu' ¦ As he grew older, he came to look like his father.
+plus_plus ¦ {Plus} je le connais, {plus} je l'apprécie. ¦ Soit … soit ⁞ Ni … ni ¦ The more I know him, the more I like him.
+plus_plus ¦ {Plus} tu manges de sucre, {plus} tu as faim. ¦ Tantôt … tantôt ⁞ Ni … ni ¦ The more sugar you eat, the hungrier you get.
+dautant_plus ¦ Je suis {d'autant} {plus} surpris {qu'}il n'avait rien dit. ¦ à peine … qu' ⁞ tantôt … tantôt ¦ I'm all the more surprised because he hadn't said anything.
+dautant_plus ¦ Ce silence est {d'autant} {plus} inquiétant {qu'}elle écrit tous les jours. ¦ non seulement … mais ⁞ soit … soit ¦ This silence is all the more worrying because she writes every day.
+dautant_plus ¦ La chute fut {d'autant} {plus} dure {que} personne ne s'y attendait. ¦ tantôt … tantôt ⁞ non seulement … mais ¦ The fall was all the harder because nobody was expecting it.
+comme_si ¦ Il dépense {comme} {s'}il était millionnaire. ¦ même s' ⁞ bien qu' ¦ He spends money as if he were a millionaire.
+comme_si ¦ Elle m'a parlé {comme} {si} j'étais un enfant. ¦ même si ⁞ pour que ¦ She spoke to me as if I were a child.
+ainsi_que ¦ Le français, {ainsi} {que} l'italien, vient du latin. ¦ alors que ⁞ afin que ¦ French, like Italian, comes from Latin.
+ainsi_que ¦ Apportez votre passeport {ainsi} {que} deux photos. ¦ voire ⁞ à moins que ¦ Bring your passport as well as two photos.
+ainsi_que ¦ Ma sœur, {de} {même} {que} son mari, travaille à l'hôpital. ¦ tandis que ⁞ plutôt que ¦ My sister, like her husband, works at the hospital.
+non_seulement ¦ {Non} {seulement} il est arrivé en retard, {mais} il n'a pas prévenu. ¦ Soit … soit ⁞ Tantôt … tantôt ¦ Not only did he arrive late, but he didn't let anyone know.
+non_seulement ¦ Elle parle {non} {seulement} l'anglais, {mais} {encore} le japonais. ¦ d'autant plus … que ⁞ certes … mais ¦ She speaks not only English but also Japanese.
+non_seulement ¦ Ce médicament est {non} {seulement} inutile, {mais} {encore} dangereux. ¦ ni … ni ⁞ à peine … que ¦ This medicine is not only useless but also dangerous.
+ni_ni ¦ Elle ne mange {ni} viande {ni} poisson. ¦ soit … soit ⁞ tantôt … tantôt ¦ She eats neither meat nor fish.
+ni_ni ¦ {Ni} Pierre {ni} Marie ne sont venus. ¦ Soit … soit ⁞ Non seulement … mais ¦ Neither Pierre nor Marie came.
+soit_soit ¦ Je partirai {soit} lundi, {soit} mardi. ¦ ni … ni ⁞ plus … plus ¦ I'll leave either on Monday or on Tuesday.
+soit_soit ¦ {Soit} tu t'excuses, {soit} tu sors d'ici. ¦ Ni … ni ⁞ Plus … plus ¦ Either you apologise or you get out of here.
+soit_soit ¦ On peut y aller {soit} en train, {soit} en voiture. ¦ ni … ni ⁞ plus … plus ¦ You can get there either by train or by car.
+tantot ¦ Il travaille {tantôt} à Paris, {tantôt} à Londres. ¦ ni … ni ⁞ plus … plus ¦ He works sometimes in Paris, sometimes in London.
+tantot ¦ Le ciel était {tantôt} bleu, {tantôt} couvert de nuages. ¦ ni … ni ⁞ d'autant plus … que ¦ The sky was blue one moment, covered in clouds the next.
+tantot ¦ {Tantôt} elle dit oui, {tantôt} elle dit non. ¦ Plus … plus ⁞ À peine … que ¦ One moment she says yes, the next she says no.
+voire ¦ Il est très riche, {voire} milliardaire. ¦ en revanche ⁞ autant dire que ¦ He's very rich, a billionaire even.
+voire ¦ Cela coûtera cent euros, {voire} deux cents. ¦ ainsi que ⁞ quant à ¦ It will cost a hundred euros, or even two hundred.
+voire ¦ C'est difficile, {voire} impossible. ¦ en revanche ⁞ par contre ¦ It's difficult, if not impossible.
+dailleurs ¦ Ce restaurant est excellent ; {d'ailleurs}, il est toujours plein. ¦ en revanche ⁞ néanmoins ¦ This restaurant is excellent; in fact it's always full.
+dailleurs ¦ Je ne lui fais pas confiance ; personne, {d'ailleurs}, ne le croit. ¦ néanmoins ⁞ en revanche ¦ I don't trust him; nobody believes him, for that matter.
+dailleurs ¦ Garde ce livre, je l'ai déjà lu ; {du} {reste}, je ne l'ai pas aimé. ¦ par conséquent ⁞ autrement dit ¦ Keep the book, I've already read it; besides, I didn't like it.
+par_ailleurs ¦ L'hôtel est bien situé ; il est {par} {ailleurs} bon marché. ¦ en revanche ⁞ par conséquent ¦ The hotel is well located; it's also cheap.
+par_ailleurs ¦ Le chômage baisse. {Par} {ailleurs}, les salaires augmentent. ¦ En revanche ⁞ Autrement dit ¦ Unemployment is falling. Furthermore, wages are rising.
+par_ailleurs ¦ Merci de confirmer votre présence ; pensez {par} {ailleurs} à réserver votre chambre. ¦ en revanche ⁞ en effet ¦ Please confirm that you're coming; also remember to book your room.
+cependant ¦ Il a bien préparé son examen ; il est {cependant} très nerveux. ¦ en effet ⁞ par conséquent ¦ He prepared well for his exam; he is nevertheless very nervous.
+cependant ¦ Le traitement est efficace. {Toutefois}, il a des effets secondaires. ¦ Par conséquent ⁞ En effet ¦ The treatment works. However, it has side effects.
+or ¦ Il dit être né à Rome. {Or}, son passeport indique Milan. ¦ Par conséquent ⁞ Autrement dit ¦ He says he was born in Rome. Yet his passport says Milan.
+or ¦ Pour voter, il faut être majeur. {Or}, Léa n'a que seize ans. ¦ Donc ⁞ Autrement dit ¦ To vote you must be of age. Now, Léa is only sixteen.
+donc ¦ La banque est fermée ; nous reviendrons {donc} demain. ¦ néanmoins ⁞ en effet ¦ The bank is closed, so we'll come back tomorrow.
+donc ¦ Il n'a pas payé son loyer. {Par} {conséquent}, il doit quitter l'appartement. ¦ En revanche ⁞ Toutefois ¦ He hasn't paid his rent. Consequently, he has to leave the flat.
+certes ¦ {Certes}, il est jeune, {mais} il a beaucoup d'expérience. ¦ Soit … soit ⁞ Non seulement … mais ¦ Admittedly he's young, but he has a lot of experience.
+certes ¦ C'est {certes} un bon élève, {mais} il manque de confiance. ¦ ni … ni ⁞ tantôt … tantôt ¦ He's certainly a good pupil, but he lacks confidence.
+certes ¦ {Certes}, la maison est vieille, {mais} elle a du charme. ¦ Tantôt … tantôt ⁞ Non seulement … mais ¦ The house is old, admittedly, but it has charm.
+en_effet ¦ Je suis inquiet ; elle n'a {en} {effet} pas appelé depuis trois jours. ¦ toutefois ⁞ par conséquent ¦ I'm worried; indeed, she hasn't called for three days.
+en_effet ¦ Il faut partir tôt. {En} {effet}, la route est longue. ¦ En revanche ⁞ Par conséquent ¦ We must leave early: it's a long way.
+en_effet ¦ Le magasin est vide. {En} {effet}, les soldes sont terminés. ¦ Toutefois ⁞ Par conséquent ¦ The shop is empty. The sales are over, you see.
+autrement_dit ¦ Il est « en réflexion », {autrement} {dit} il ne veut pas venir. ¦ en revanche ⁞ néanmoins ¦ He's 'thinking about it'; in other words, he doesn't want to come.
+autrement_dit ¦ Le contrat prend fin le 31, {c'est-à-dire} vendredi. ¦ voire ⁞ en revanche ¦ The contract ends on the 31st, that is, on Friday.
+autrement_dit ¦ Elle est ophtalmologue, {autrement} {dit} médecin des yeux. ¦ par contre ⁞ voire ¦ She's an ophthalmologist, in other words an eye doctor.
+quant_a ¦ Paul fait la cuisine ; {quant} {à} Julie, elle met la table. ¦ au lieu de ⁞ ainsi que ¦ Paul does the cooking; as for Julie, she's setting the table.
+quant_a ¦ Le repas était bon. {Quant} {à} la musique, elle était trop forte. ¦ Grâce à ⁞ Ainsi que ¦ The meal was good. As for the music, it was too loud.
+quant_a ¦ {Quant} {à} l'avenir, personne ne peut le prédire. ¦ Au lieu de ⁞ Grâce à ¦ As for the future, nobody can predict it.

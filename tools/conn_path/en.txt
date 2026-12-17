@@ -63,3 +63,163 @@ had_inv ¦ ___ I known, I would have come earlier. ¦ Had ¦ If ⁞ Have ¦  ¦ 
 so_much ¦ He loved the city, ___ he decided to stay forever. ¦ so much so that ¦ so much that ⁞ such so that ¦  ¦ After a comma: so much so that.
 so_adj_inv ¦ ___ the storm that all flights were cancelled. ¦ So severe was ¦ So severe it was ⁞ Such severe was ¦  ¦ Fronted so + adjective takes inversion: So severe was the storm.
 whereupon ¦ He insulted the referee, ___ he was sent off. ¦ whereupon ¦ whereas ⁞ so that ¦  ¦ At which point: whereupon.
+
+# [no] for 🤔 Does it fit?: id ¦ connectors in whose first [tw] sentence it does NOT fit
+[no]
+albeit ¦ unless provided
+adj_as ¦ unless until
+however_adj ¦ unless until
+be_that ¦ otherwise in_short
+for ¦ unless until
+should_inv ¦ had_inv unless
+whether_or ¦ both_and the_more
+so_adj_inv ¦ the_more no_sooner
+the_moment ¦ unless so_that
+indeed ¦ otherwise lest
+
+# [more] id ¦ sentence, the connector in {braces} ¦ wrong ⁞ wrong
+# Every connector has at least five sentences in all. Add new ones at the end (progress is kept by position).
+[more]
+although ¦ {Although} he had studied the map, he lost his way. ¦ Lest ⁞ Supposing
+although ¦ She accepted the job, {although} the pay was poor. ¦ so that ⁞ lest
+even_though ¦ {Even} {though} the museum was closing, they let us in. ¦ Inasmuch as ⁞ In order that
+even_though ¦ He failed the test, {even} {though} he had studied for weeks. ¦ seeing that ⁞ lest
+even_though ¦ They went swimming, {even} {though} the water was freezing. ¦ provided that ⁞ so that
+albeit ¦ He agreed to help, {albeit} reluctantly. ¦ whereas ⁞ lest
+albeit ¦ The evening was pleasant, {albeit} rather long. ¦ whereas ⁞ let alone
+much_as ¦ {Much} {as} I would love to stay, I really must go. ¦ Provided that ⁞ As if
+much_as ¦ {Much} {as} she disliked him, she had to admit that he was right. ¦ Lest ⁞ So that
+adj_as ¦ Young {as} he is, he already runs two companies. ¦ lest ⁞ whereas
+however_adj ¦ {However} rich you are, you cannot buy time. ¦ Although ⁞ Much as
+however_adj ¦ The door will not open, {however} hard you push. ¦ as if ⁞ in that
+whatever ¦ {Whoever} told you that was lying. ¦ Wherever ⁞ However
+whatever ¦ {Whatever} happens, do not open this door. ¦ However ⁞ Whereas
+notwithstanding ¦ {Notwithstanding} the bad weather, thousands of people attended the concert. ¦ But for ⁞ In case of
+notwithstanding ¦ {Notwithstanding} his promises, nothing was done. ¦ Owing to ⁞ With a view to
+notwithstanding ¦ The two countries signed the treaty, {notwithstanding} their differences. ¦ for fear of ⁞ whereas
+for_all ¦ {For} {all} her talent, she never became famous. ¦ But for ⁞ Owing to
+for_all ¦ {For} {all} its faults, I still love this city. ¦ In case of ⁞ On account of
+be_that ¦ He says he was tired. {Be} {that} {as} {it} {may}, he should have called. ¦ Consequently ⁞ In other words
+be_that ¦ You may be right; {be} {that} {as} {it} {may}, we have no time to check. ¦ hence ⁞ namely
+be_that ¦ The report contains errors. {Be} {that} {as} {it} {may}, its conclusion is correct. ¦ As a result ⁞ That is to say
+granted ¦ {Granted}, he made a mistake, but he apologised at once. ¦ Consequently ⁞ Conversely
+granted ¦ {Admittedly}, the flat is small, but the view is splendid. ¦ Accordingly ⁞ Otherwise
+granted ¦ The job is, {admittedly}, badly paid, but I enjoy it. ¦ accordingly ⁞ conversely
+nonetheless ¦ He was ill; {nevertheless}, he came to work. ¦ accordingly ⁞ namely
+nonetheless ¦ The climb was exhausting. {Even} {so}, I would do it again. ¦ As a result ⁞ Namely
+whereas ¦ I like tea, {whereas} my husband prefers coffee. ¦ lest ⁞ so that
+whereas ¦ {While} some people love winter, others cannot stand it. ¦ Lest ⁞ As if
+by_contrast ¦ My sister is very tidy; I, {by} {contrast}, can never find anything. ¦ accordingly ⁞ in short
+by_contrast ¦ Summers are hot here. Winters, {by} {contrast}, are extremely cold. ¦ in other words ⁞ consequently
+rather_than ¦ {Instead} {of} complaining, do something about it. ¦ For fear of ⁞ In the event of
+rather_than ¦ She writes by hand {rather} {than} use a computer. ¦ so that ⁞ as though
+rather_than ¦ Why not repair the bike {instead} {of} buying a new one? ¦ with a view to ⁞ but for
+yet ¦ The soup smelled wonderful, {yet} nobody touched it. ¦ lest ⁞ nor
+yet ¦ He has lived here for years and {yet} he knows no one. ¦ hence ⁞ thereby
+inasmuch ¦ Money matters only {insofar} {as} it buys freedom. ¦ lest ⁞ as though
+inasmuch ¦ The film is unusual {inasmuch} {as} it has no dialogue. ¦ in order that ⁞ so much so that
+in_that ¦ Humans are unusual {in} {that} they cook their food. ¦ lest ⁞ so that
+in_that ¦ This phone is better {in} {that} its battery lasts longer. ¦ as if ⁞ whereupon
+in_that ¦ I was lucky {in} {that} my parents could pay for my studies. ¦ lest ⁞ unless
+seeing_that ¦ {Given} {that} he is only six, he reads remarkably well. ¦ Lest ⁞ Unless
+seeing_that ¦ {Seeing} {that} nobody objects, the motion is carried. ¦ Even though ⁞ Lest
+for ¦ She did not answer, {for} she had not heard the question. ¦ lest ⁞ whereupon
+for ¦ The villagers stayed indoors, {for} the wolves were near. ¦ so that ⁞ nor
+owing_to ¦ {On} {account} {of} his age, he was not allowed to drive. ¦ For all ⁞ Instead of
+owing_to ¦ She was promoted {owing} {to} {the} {fact} {that} she speaks Japanese. ¦ even though ⁞ in order that
+owing_to ¦ The road is closed {on} {account} {of} the snow. ¦ instead of ⁞ notwithstanding
+provided ¦ You can come with us, {provided} {that} you are ready by eight. ¦ lest ⁞ even though
+provided ¦ {Providing} the weather is fine, we will eat outside. ¦ Unless ⁞ Lest
+unless ¦ Do not call me {unless} it is urgent. ¦ provided ⁞ lest
+unless ¦ {Unless} we hurry, we will miss the beginning. ¦ Provided ⁞ Although
+in_the_event ¦ {In} {the} {event} {that} the flight is cancelled, you will get your money back. ¦ Lest ⁞ As though
+in_the_event ¦ {In} {case} {of} emergency, break the glass. ¦ For all ⁞ Instead of
+in_the_event ¦ Keep this number {in} {case} {of} trouble. ¦ rather than ⁞ with a view to
+supposing ¦ {Suppose} you lost your passport: what would you do? ¦ Unless ⁞ Although
+supposing ¦ {Assuming} the train is on time, we will be there by noon. ¦ Unless ⁞ Lest
+supposing ¦ {Supposing} he says no, who else could we ask? ¦ Although ⁞ So that
+but_for ¦ {Had} {it} {not} {been} {for} the rain, the party would have been perfect. ¦ Notwithstanding ⁞ In case of
+but_for ¦ {But} {for} the seat belt, he would be dead. ¦ For all ⁞ In case of
+should_inv ¦ {Should} you change your mind, you know where to find me. ¦ Had ⁞ Were
+should_inv ¦ {Should} anything go wrong, press the red button. ¦ Were ⁞ Had
+had_inv ¦ {Had} she left earlier, she would have caught the train. ¦ Should ⁞ Were
+had_inv ¦ {Were} I in your place, I would refuse. ¦ Should ⁞ Had
+otherwise ¦ Put on a coat; {otherwise}, you will catch cold. ¦ hence ⁞ nevertheless
+otherwise ¦ We must be quick. {Otherwise}, the shop will be closed. ¦ Nonetheless ⁞ By contrast
+otherwise ¦ I was tired; {otherwise}, I would have come with you. ¦ furthermore ⁞ accordingly
+whether_or ¦ {Whether} he comes {or} {not}, dinner is at eight. ¦ So … that ⁞ Hardly … when
+whether_or ¦ You will be paid {whether} {or} {not} you finish the work. ¦ as though ⁞ in order that
+whether_or ¦ {Whether} by train {or} by plane, we will get there. ¦ Neither … nor ⁞ So … that
+hence ¦ He grew up in Vienna, {hence} his perfect German. ¦ yet ⁞ nor
+hence ¦ The sample was too small; the results are {thus} unreliable. ¦ nevertheless ⁞ otherwise
+thereby ¦ He broke the window, {thereby} setting off the alarm. ¦ whereas ⁞ nonetheless
+thereby ¦ She learnt to drive, {thereby} gaining her independence. ¦ lest ⁞ whereupon
+consequently ¦ The firm lost its biggest client; {as} {a} {result}, fifty people lost their jobs. ¦ conversely ⁞ even so
+consequently ¦ He forgot to water the plants. {Consequently}, they all died. ¦ Nevertheless ⁞ By contrast
+so_that_res ¦ He spoke {so} quietly {that} no one could hear him. ¦ no sooner … than ⁞ just as … so
+so_that_res ¦ It was {such} a good book {that} I read it twice. ¦ so … that ⁞ no more … than
+so_much ¦ The soup was salty, {so} {much} {so} {that} nobody could eat it. ¦ even though ⁞ lest
+so_much ¦ Prices have risen {to} {such} {an} {extent} {that} many families cannot pay their rent. ¦ in order that ⁞ as though
+so_much ¦ He is shy, {so} {much} {so} {that} he never answers the phone. ¦ whereas ⁞ in that
+so_adj_inv ¦ {So} quickly did she run {that} nobody could catch her. ¦ No sooner … than ⁞ Not only … but
+so_adj_inv ¦ {So} tired was he {that} he fell asleep at the table. ¦ Hardly … when ⁞ The more … the more
+whereupon ¦ She opened the cage, {whereupon} the bird flew away. ¦ lest ⁞ in that
+whereupon ¦ He told a terrible joke, {whereupon} everyone left the table. ¦ as though ⁞ provided
+whereupon ¦ The teacher came in, {whereupon} the class stood up. ¦ unless ⁞ lest
+so_that ¦ Leave the light on {so} {that} the children are not afraid. ¦ lest ⁞ even though
+so_that ¦ He saved for years {in} {order} {that} his daughter could study. ¦ even though ⁞ lest
+lest ¦ He locked the door {lest} anyone disturb him. ¦ so that ⁞ whereas
+lest ¦ Speak softly, {lest} the baby wake up. ¦ so that ⁞ even though
+so_as ¦ We took a taxi {in} {order} {to} arrive on time. ¦ for fear of ⁞ with a view to
+so_as ¦ She took off her shoes {so} {as} {not} {to} make any noise. ¦ with a view to ⁞ for fear of
+so_as ¦ He speaks slowly {so} {as} {to} be understood by everyone. ¦ lest ⁞ for fear of
+with_a_view ¦ He is learning Dutch {with} {a} {view} {to} moving to Amsterdam. ¦ for fear of ⁞ in order to
+with_a_view ¦ She never flies, {for} {fear} {of} crashing. ¦ with a view to ⁞ so as to
+no_sooner ¦ {No} {sooner} had I closed my eyes {than} the alarm went off. ¦ So … that ⁞ Not only … but
+no_sooner ¦ {No} {sooner} did he earn money {than} he spent it. ¦ Hardly … that ⁞ So … that
+hardly ¦ {Barely} had the rain stopped {when} the children ran outside. ¦ No sooner … when ⁞ So … that
+hardly ¦ {Hardly} had I sat down {when} someone knocked at the door. ¦ Not only … but ⁞ So … that
+the_moment ¦ I recognised her {the} {moment} she began to speak. ¦ lest ⁞ as though
+the_moment ¦ {The} {instant} he touched the wire, the lights went out. ¦ Until ⁞ Lest
+by_the_time ¦ {By} {the} {time} you read this letter, I will have left the country. ¦ Until ⁞ Lest
+by_the_time ¦ The food was cold {by} {the} {time} it reached our table. ¦ until ⁞ lest
+by_the_time ¦ {By} {the} {time} she was twenty, she had written three novels. ¦ Whereupon ⁞ Until
+until ¦ He waited {until} everyone had gone. ¦ by the time ⁞ lest
+until ¦ Do not touch the paint {until} it is dry. ¦ by the time ⁞ as though
+not_only ¦ {Not} {only} is he a doctor, {but} he {also} writes novels. ¦ So … that … even ⁞ Hardly … when … then
+not_only ¦ She speaks {not} {only} Spanish {but} {also} Portuguese. ¦ no sooner … than ⁞ no more … than
+let_alone ¦ I have no time to sleep, {let} {alone} go on holiday. ¦ in order to ⁞ rather than
+let_alone ¦ He cannot walk yet, {let} {alone} run. ¦ instead of ⁞ as well as
+moreover ¦ He is a brilliant cook. {Furthermore}, he does the washing-up. ¦ Otherwise ⁞ By contrast
+moreover ¦ The car is cheap and, {what} {is} {more}, it uses very little petrol. ¦ even so ⁞ otherwise
+nor ¦ She does not smoke, {nor} does she drink. ¦ so ⁞ yet
+nor ¦ I did not believe him, and {neither} did the police. ¦ so ⁞ yet
+both_and ¦ You can have {either} soup {or} salad, not both. ¦ neither … nor ⁞ both … and
+both_and ¦ The hotel is {both} cheap {and} comfortable. ¦ either … nor ⁞ no sooner … than
+the_more ¦ {The} {more} he earns, {the} {more} he spends. ¦ No sooner … than ⁞ Not only … but
+the_more ¦ {The} older I get, {the} less I worry. ¦ So … that ⁞ Just as … so
+as_if ¦ It looks {as} {if} it is going to rain. ¦ lest ⁞ even though
+as_if ¦ He spends money {as} {though} he were a millionaire. ¦ lest ⁞ provided that
+just_as ¦ {Just} {as} a plant needs water, {so} a child needs love. ¦ No sooner … than ⁞ Hardly … when
+just_as ¦ {Just} {as} the sea shapes the coast, {so} language shapes thought. ¦ Not only … than ⁞ So … that
+just_as ¦ {Just} {as} you trust me, {so} I trust you. ¦ The more … than ⁞ Hardly … when
+no_more_than ¦ He is {no} {more} a poet {than} my cat is. ¦ so … that ⁞ not only … but
+no_more_than ¦ I can {no} {more} sing {than} fly. ¦ no sooner … that ⁞ so … that
+no_more_than ¦ She was {no} {more} guilty {than} you or I. ¦ both … and ⁞ so … that
+that_is ¦ He is a vegan; {that} {is} {to} {say}, he eats no animal products at all. ¦ nevertheless ⁞ conversely
+that_is ¦ Only one person knew the code, {namely} the director. ¦ hence ⁞ otherwise
+that_said ¦ I do not like horror films. {That} {said}, this one is excellent. ¦ Hence ⁞ As a result
+that_said ¦ The exam was hard. {Having} {said} {that}, most students passed. ¦ In other words ⁞ Consequently
+that_said ¦ She can be difficult. {That} {said}, she is a wonderful friend. ¦ For this reason ⁞ That is to say
+indeed ¦ He is a good player; {indeed}, he may be the best in the world. ¦ conversely ⁞ otherwise
+indeed ¦ It was cold, {indeed} freezing. ¦ nor ⁞ whereas
+indeed ¦ I do not mind waiting. {Indeed}, I prefer it. ¦ Otherwise ⁞ Conversely
+in_short ¦ He lost his keys, his phone and his wallet. {In} {short}, he had a terrible day. ¦ By contrast ⁞ Otherwise
+in_short ¦ She is clever, funny and kind; {in} {a} {word}, perfect. ¦ even so ⁞ otherwise
+in_short ¦ The sun shone, the food was good and everyone danced. {In} {short}, it was a success. ¦ Conversely ⁞ Nevertheless
+to_be_sure ¦ It is a small town, {to} {be} {sure}, but there is plenty to do. ¦ in turn ⁞ as a result
+to_be_sure ¦ {To} {be} {sure}, he is no Mozart, but he plays well. ¦ Consequently ⁞ Otherwise
+to_be_sure ¦ There are risks, {to} {be} {sure}, but the rewards are great. ¦ in turn ⁞ otherwise
+in_turn ¦ Stress causes poor sleep, which {in} {turn} causes more stress. ¦ otherwise ⁞ to be sure
+in_turn ¦ He told his wife, who {in} {turn} told the whole street. ¦ by contrast ⁞ that is to say
+in_turn ¦ Cheaper credit encourages building, which {in} {turn} creates jobs. ¦ conversely ⁞ nevertheless

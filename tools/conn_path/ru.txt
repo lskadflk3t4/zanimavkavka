@@ -26,7 +26,7 @@ to_to ¦ Погода сегодня странная: ___ дождь, ___ со�
 kogda ¦ ___ я был маленьким, я жил в деревне. ¦ Когда ¦ Пока не ⁞ Как только ¦ When I was little, I lived in the countryside. ¦ A period of time: когда.
 poka ¦ ___ мама готовила ужин, дети смотрели мультфильмы. ¦ Пока ¦ Как только ⁞ Чтобы ¦ While mum was cooking dinner, the children watched cartoons. ¦ Two things at the same time: пока.
 kak_tolko ¦ Позвони мне, ___ приедешь. ¦ как только ¦ пока ⁞ пока не ¦ Call me as soon as you arrive. ¦ Immediately after: как только.
-poka_ne ¦ Жди здесь, ___ я вернусь. ¦ пока не ¦ пока ⁞ как только ¦ Wait here until I come back. ¦ Until + perfective: пока не (the не is not a real negation).
+poka_ne ¦ Жди здесь, ___ я ___ вернусь. ¦ пока … не ¦ едва … как ⁞ чем … тем ¦ Wait here until I come back. ¦ Until + perfective: пока … не (the не is not a real negation).
 posle_togo ¦ ___ фильм закончился, все вышли из зала. ¦ После того как ¦ Чтобы ⁞ Пока не ¦ After the film ended, everyone left the hall. ¦ One action after another: после того как.
 esli ¦ ___ будет хорошая погода, пойдём на пляж. ¦ Если ¦ Если бы ⁞ Хотя ¦ If the weather is good, we'll go to the beach. ¦ A real condition with the future: если (если бы needs the past form).
 inache ¦ Нужно торопиться, ___ мы опоздаем на поезд. ¦ иначе ¦ поэтому ⁞ если ¦ We need to hurry, otherwise we'll miss the train. ¦ What happens if not: иначе.
@@ -67,10 +67,163 @@ edva ¦ ___ он вошёл в комнату, как зазвонил теле�
 nesmotrya ¦ Мы пошли гулять, ___ шёл дождь. ¦ несмотря на то что ¦ потому что ⁞ благодаря тому что ¦ We went for a walk despite the fact that it was raining. ¦ Despite the fact: несмотря на то что.
 pust ¦ ___ это дорого, зато качественно. ¦ Пусть ¦ Потому что ⁞ Чтобы ¦ It may be expensive, but it's good quality. ¦ Granting a point: пусть …, зато.
 tem_ne_menee ¦ Задача была очень сложной. ___ мы с ней справились. ¦ Тем не менее ¦ Поэтому ⁞ Потому что ¦ The task was very difficult. Nevertheless, we managed it. ¦ Nevertheless: тем не менее.
-kak_by_ni ¦ ___ он старался, у него ничего не получалось. ¦ Как бы ни ¦ Как бы не ⁞ Как только ¦ However hard he tried, nothing worked. ¦ "However much": как бы НИ — with не it would mean "lest".
+kak_by_ni ¦ ___ он ___ старался, у него ничего не получалось. ¦ Как бы … ни ¦ Чем … тем ⁞ Едва … как ¦ However hard he tried, nothing worked. ¦ "However much": как бы … НИ — with не it would mean "lest".
 v_rezultate ¦ Водитель не справился с управлением, ___ чего произошла авария. ¦ в результате ¦ благодаря ⁞ несмотря на ¦ The driver lost control, as a result of which an accident happened. ¦ As a result: в результате чего.
 tak_chto_daje ¦ Он ___ устал, ___ уснул в метро. ¦ настолько … что ¦ не только … но и ⁞ так … чтобы ¦ He was so tired that he fell asleep on the metro. ¦ So much that: настолько …, что.
 sledovatelno ¦ Все металлы проводят ток. Медь — металл, ___, медь проводит ток. ¦ следовательно ¦ однако ⁞ например ¦ All metals conduct electricity. Copper is a metal; consequently, copper conducts electricity. ¦ A logical conclusion: следовательно.
 lish_by ¦ Пусть едет куда хочет, ___ не было беды. ¦ лишь бы ¦ потому что ⁞ так что ¦ Let him go wherever he wants, as long as nothing bad happens. ¦ The only thing that matters: лишь бы.
 pri_uslovii ¦ Я дам тебе машину ___, что ты вернёшь её завтра. ¦ при условии ¦ в результате ⁞ несмотря на то ¦ I'll lend you the car on condition that you bring it back tomorrow. ¦ Provided that: при условии, что.
 kogda_by ¦ ___ мне сесть за работу, как звонит телефон. ¦ Стоит ¦ Если ⁞ Когда ¦ The moment I sit down to work, the phone rings. ¦ стоит (кому) + infinitive …, как … — the infinitive (сесть) needs стоит.
+
+# [no] for 🤔 Does it fit?: id ¦ connectors in whose first [tw] sentence it does NOT fit
+[no]
+ved ¦ chtoby_ne dlya_togo
+delo ¦ chtoby_ne dlya_togo
+a_to ¦ chtoby_ne dlya_togo
+hot ¦ chtoby_ne dlya_togo
+pust ¦ chtoby_ne dlya_togo
+kak_by_ni ¦ chtoby_ne v_rezultate
+a ¦ chtoby_ne dlya_togo
+esli_by ¦ v_rezultate chtoby_ne
+v_sluchae ¦ chtoby_ne v_rezultate
+kogda_by ¦ ni_ni ne_tolko
+chtoby_ne ¦ v_rezultate dlya_togo
+edva ¦ chtoby_ne v_rezultate
+kak_c ¦ v_rezultate chtoby_ne
+da_i ¦ dlya_togo chtoby_ne
+slovno ¦ dlya_togo chtoby_ne
+budto ¦ dlya_togo chtoby_ne
+tak_zhe_kak ¦ chtoby_ne v_rezultate
+v_smysle ¦ chtoby_ne dlya_togo
+
+# [more] id ¦ sentence, the connector in {braces} ¦ wrong ⁞ wrong ¦ English
+# Every connector has at least five sentences in all. Add new ones at the end (progress is kept by position).
+[more]
+tak_kak ¦ {Так} {как} завтра праздник, банки не работают. ¦ Для того чтобы ⁞ Даже если ¦ As tomorrow is a holiday, the banks are closed.
+poskolku ¦ {Поскольку} директор болен, собрание отменяется. ¦ Даже если ⁞ Для того чтобы ¦ Since the director is ill, the meeting is cancelled.
+poskolku ¦ Мы не можем вернуть деньги, {поскольку} у вас нет чека. ¦ лишь бы ⁞ следовательно ¦ We can't refund the money since you have no receipt.
+ved ¦ Почему ты молчишь? {Ведь} ты знаешь ответ. ¦ Зато ⁞ Иначе ¦ Why are you silent? You know the answer, after all.
+ved ¦ Давай купим торт, {ведь} у мамы сегодня день рождения. ¦ зато ⁞ иначе ¦ Let's buy a cake; it's Mum's birthday today, after all.
+raz ¦ {Раз} все собрались, давайте начнём. ¦ Хотя ⁞ Чтобы ¦ Since everyone's here, let's start.
+iz_za ¦ Матч отменили {из-за} {того}, {что} пошёл сильный снег. ¦ для того чтобы ⁞ при условии, что ¦ The match was cancelled because it started snowing heavily.
+blagodarya ¦ Он выучил язык {благодаря} {тому}, {что} каждый день смотрел фильмы. ¦ несмотря на то, что ⁞ с тем чтобы ¦ He learned the language thanks to watching films every day.
+blagodarya ¦ Мы не заблудились {благодаря} {тому}, {что} у нас была карта. ¦ для того чтобы ⁞ при условии, что ¦ We didn't get lost thanks to having a map.
+tem_bolee ¦ Оставайся у нас, {тем} {более} {что} автобусы уже не ходят. ¦ несмотря на то что ⁞ лишь бы ¦ Stay with us, especially as the buses have stopped running.
+tem_bolee ¦ Надо ей позвонить, {тем} {более} {что} у неё сегодня день рождения. ¦ для того чтобы ⁞ хотя ¦ We should call her, especially as it's her birthday today.
+delo ¦ Я не могу вам помочь. {Дело} {в} {том}, {что} я здесь не работаю. ¦ Для того чтобы ⁞ При условии, что ¦ I can't help you. The thing is, I don't work here.
+delo ¦ Нам нужен другой зал. {Дело} {в} {том}, {что} гостей будет больше ста. ¦ Несмотря на то, что ⁞ Лишь бы ¦ We need another hall. The thing is, there'll be more than a hundred guests.
+tak_chto ¦ Молоко закончилось, {так} {что} пей чай без молока. ¦ потому что ⁞ хотя ¦ We're out of milk, so drink your tea without it.
+tak_chto ¦ У меня нет машины, {так} {что} я езжу на метро. ¦ потому что ⁞ зато ¦ I don't have a car, so I take the metro.
+vot_i ¦ Она ничего не ела, {вот} {и} упала в обморок. ¦ зато ⁞ иначе ¦ She hadn't eaten anything, so she fainted.
+vot_i ¦ Ты никого не слушал, {вот} {и} остался один. ¦ потому что ⁞ иначе ¦ You didn't listen to anyone, and that's why you ended up alone.
+znachit ¦ Его телефон выключен, {значит}, он уже в самолёте. ¦ вообще-то ⁞ наоборот ¦ His phone is off, so he's already on the plane.
+v_rezultate ¦ Завод закрыли, {в} {результате} {чего} сотни людей потеряли работу. ¦ потому что ⁞ для того чтобы ¦ The factory was closed, as a result of which hundreds of people lost their jobs.
+v_rezultate ¦ Он упал с лошади, {в} {результате} {чего} сломал ногу. ¦ с тем чтобы ⁞ потому что ¦ He fell off a horse and broke his leg as a result.
+v_rezultate ¦ Компьютер завис, {в} {результате} {чего} все данные пропали. ¦ из-за того что ⁞ при условии что ¦ The computer froze, and as a result all the data was lost.
+sledovatelno ¦ Сумма углов равна 180 градусам, {следовательно}, третий угол — прямой. ¦ наоборот ⁞ вообще-то ¦ The angles add up to 180 degrees; consequently, the third angle is a right angle.
+sledovatelno ¦ У него алиби, {следовательно}, он невиновен. ¦ наоборот ⁞ кстати ¦ He has an alibi; consequently, he is innocent.
+tak_chto_daje ¦ Он говорил {настолько} тихо, {что} никто ничего не услышал. ¦ чем … тем ⁞ не только … но и ¦ He spoke so quietly that nobody heard anything.
+tak_chto_daje ¦ Она {настолько} изменилась, {что} я её не узнал. ¦ не только … но и ⁞ едва … как ¦ She had changed so much that I didn't recognise her.
+hot ¦ {Хоть} я и устал, спать не хочется. ¦ Раз ⁞ Чтобы ¦ Although I'm tired, I don't feel like sleeping.
+hot ¦ {Хоть} он и богатый, живёт очень скромно. ¦ Поскольку ⁞ Лишь бы ¦ Although he's rich, he lives very modestly.
+vse_ravno ¦ Можешь не торопиться, мы {всё} {равно} уже опоздали. ¦ следовательно ⁞ наоборот ¦ No need to hurry, we're late anyway.
+vse_ravno ¦ Врач запретил ему курить, а он {всё} {равно} курит. ¦ поэтому ⁞ наоборот ¦ The doctor told him not to smoke, but he smokes anyway.
+pust ¦ {Пусть} мы проиграли, зато было весело. ¦ Чтобы ⁞ Раз ¦ We may have lost, but it was fun.
+pust ¦ {Пусть} это трудно, я всё равно попробую. ¦ Лишь бы ⁞ Чтобы ¦ It may be difficult, but I'll try anyway.
+kak_by_ni ¦ {Как} {бы} {ни} было трудно, не сдавайся. ¦ Если бы ⁞ Как будто ¦ However hard it is, don't give up.
+kak_by_ni ¦ {Как} {бы} она {ни} спешила, она всегда завтракает. ¦ Чем … тем ⁞ Едва … как ¦ However much of a hurry she's in, she always has breakfast.
+tem_ne_menee ¦ Ему уже восемьдесят лет, {тем} {не} {менее} он каждый день плавает. ¦ поэтому ⁞ следовательно ¦ He's already eighty; nevertheless he swims every day.
+tem_ne_menee ¦ Погода была ужасная. {Тем} {не} {менее} все пришли. ¦ Следовательно ⁞ Вот и ¦ The weather was terrible. Nevertheless, everyone came.
+dazhe_esli ¦ Я не прощу его, {даже} {если} он извинится. ¦ потому что ⁞ лишь бы ¦ I won't forgive him even if he apologises.
+dazhe_esli ¦ {Даже} {если} у тебя мало времени, позавтракай. ¦ Для того чтобы ⁞ Так что ¦ Even if you're short of time, have breakfast.
+a ¦ Летом здесь жарко, {а} зимой очень холодно. ¦ поэтому ⁞ чтобы ¦ In summer it's hot here, and in winter it's very cold.
+no ¦ Я хотел купить билеты, {но} касса была закрыта. ¦ потому что ⁞ поэтому ¦ I wanted to buy tickets, but the ticket office was closed.
+no ¦ Фильм длинный, {но} интересный. ¦ поэтому ⁞ так что ¦ The film is long but interesting.
+odnako ¦ Лекарство помогло, {однако} кашель остался. ¦ поэтому ⁞ следовательно ¦ The medicine helped; however, the cough remained.
+odnako ¦ Он обещал приехать, {однако} не приехал. ¦ следовательно ⁞ поэтому ¦ He promised to come; however, he didn't.
+odnako ¦ План хороший. {Однако} на него нет денег. ¦ Поэтому ⁞ Поскольку ¦ The plan is good. However, there's no money for it.
+v_to_vremya ¦ Он тратит всё, {в} {то} {время} {как} его жена экономит. ¦ для того чтобы ⁞ в результате чего ¦ He spends everything, whereas his wife saves.
+v_to_vremya ¦ На севере идёт снег, {в} {то} {время} {как} на юге люди купаются. ¦ потому что ⁞ при условии что ¦ In the north it's snowing, whereas in the south people are swimming.
+v_to_vremya ¦ Старший сын любит спорт, {в} {то} {время} {как} младший всё время читает. ¦ так что ⁞ с тем чтобы ¦ The older son loves sport, whereas the younger one reads all the time.
+a_vot ¦ Мясо я не ем, {а} {вот} рыбу люблю. ¦ потому что ⁞ так что ¦ I don't eat meat, but fish I do like.
+naoborot ¦ Я не злюсь, {наоборот}, я очень рад. ¦ значит ⁞ следовательно ¦ I'm not angry; on the contrary, I'm very glad.
+naoborot ¦ Кофе меня не бодрит, а, {наоборот}, усыпляет. ¦ следовательно ⁞ значит ¦ Coffee doesn't wake me up; on the contrary, it makes me sleepy.
+naoborot ¦ Он не ленивый. {Наоборот}, он работает больше всех. ¦ Следовательно ⁞ Короче ¦ He isn't lazy. On the contrary, he works more than anyone.
+esli ¦ {Если} хочешь похудеть, ешь меньше сладкого. ¦ Хотя ⁞ Чтобы ¦ If you want to lose weight, eat fewer sweet things.
+v_sluchae ¦ {В} {случае} {если} вы потеряете ключ, сообщите нам. ¦ Для того чтобы ⁞ Несмотря на то что ¦ In case you lose the key, let us know.
+v_sluchae ¦ Звоните по этому номеру {в} {случае}, {если} начнётся пожар. ¦ с тем чтобы ⁞ потому что ¦ Call this number in case a fire breaks out.
+v_sluchae ¦ {В} {случае} {если} товар вам не подойдёт, его можно вернуть. ¦ Благодаря тому что ⁞ Хотя ¦ If the item doesn't suit you, you can return it.
+pri_uslovii ¦ Я пойду с вами {при} {условии}, {что} мы вернёмся до девяти. ¦ несмотря на то, что ⁞ для того чтобы ¦ I'll go with you provided that we're back by nine.
+pri_uslovii ¦ Вы получите скидку {при} {условии}, {что} купите два билета. ¦ из-за того, что ⁞ хотя ¦ You'll get a discount provided that you buy two tickets.
+inache ¦ Говори громче, {иначе} бабушка тебя не услышит. ¦ чтобы ⁞ зато ¦ Speak louder, otherwise Grandma won't hear you.
+lish_by ¦ Я готов на всё, {лишь} {бы} ты была счастлива. ¦ потому что ⁞ раз ¦ I'm ready to do anything as long as you're happy.
+lish_by ¦ Возьми любую работу, {лишь} {бы} платили. ¦ хотя ⁞ так что ¦ Take any job, as long as they pay.
+kogda_by ¦ {Стоит} мне открыть окно, {как} залетает муха. ¦ Не только … но и ⁞ Чем … тем ¦ As soon as I open the window, a fly comes in.
+kogda_by ¦ {Стоит} ему выпить кофе, {как} у него болит голова. ¦ Либо … либо ⁞ Чем … тем ¦ As soon as he drinks coffee, he gets a headache.
+kogda_by ¦ {Стоило} мне заснуть, {как} заплакал ребёнок. ¦ Не только … но и ⁞ Настолько … что ¦ I had only just fallen asleep when the baby started crying.
+dlya_togo ¦ {Для} {того} {чтобы} испечь хлеб, нужна мука. ¦ Из-за того что ⁞ Несмотря на то что ¦ In order to bake bread, you need flour.
+dlya_togo ¦ Мы встали в пять {для} {того}, {чтобы} увидеть рассвет. ¦ потому что ⁞ так что ¦ We got up at five in order to see the sunrise.
+dlya_togo ¦ {Для} {того} {чтобы} получить визу, нужны две фотографии. ¦ Благодаря тому что ⁞ После того как ¦ In order to get a visa, you need two photos.
+s_tem ¦ Он продал дом, {с} {тем} {чтобы} расплатиться с долгами. ¦ потому что ⁞ хотя ¦ He sold the house in order to pay off his debts.
+s_tem ¦ Мы пишем вам, {с} {тем} {чтобы} сообщить о новых правилах. ¦ из-за того что ⁞ в результате чего ¦ We are writing to you in order to inform you of the new rules.
+s_tem ¦ Дорогу закрыли, {с} {тем} {чтобы} отремонтировать мост. ¦ несмотря на то что ⁞ потому что ¦ The road was closed in order to repair the bridge.
+chtoby_ne ¦ Он надел очки, {чтобы} {не} испортить глаза. ¦ потому что ⁞ лишь бы ¦ He put on glasses so as not to ruin his eyes.
+chtoby_ne ¦ Я записал номер, {чтобы} {не} забыть его. ¦ чтобы ⁞ так что ¦ I wrote the number down so as not to forget it.
+kogda ¦ {Когда} мы вышли на улицу, уже стемнело. ¦ Если ⁞ Чтобы ¦ When we went outside, it was already dark.
+kogda ¦ Я проснулся, {когда} зазвонил будильник. ¦ пока ⁞ чтобы ¦ I woke up when the alarm rang.
+poka ¦ {Пока} я был в душе, кто-то звонил. ¦ После того как ⁞ Чтобы ¦ While I was in the shower, someone phoned.
+poka_ne ¦ Не вставай из-за стола, {пока} {не} доешь суп. ¦ как только ⁞ потому что ¦ Don't get up from the table until you've finished your soup.
+posle_togo ¦ {После} {того} {как} она уехала, в доме стало тихо. ¦ Перед тем как ⁞ Для того чтобы ¦ After she left, the house became quiet.
+posle_togo ¦ Я вымыл посуду, {после} {того} {как} гости ушли. ¦ до того как ⁞ для того чтобы ¦ I washed the dishes after the guests had left.
+posle_togo ¦ {После} {того} {как} прошёл дождь, появилась радуга. ¦ До того как ⁞ Лишь бы ¦ After the rain passed, a rainbow appeared.
+pered_tem ¦ {Перед} {тем} {как} лечь спать, я читаю. ¦ После того как ⁞ С тех пор как ¦ Before going to bed, I read.
+pered_tem ¦ Подумай, {перед} {тем} {как} ответить. ¦ после того как ⁞ с тех пор как ¦ Think before you answer.
+do_togo ¦ {До} {того} {как} изобрели телефон, люди писали письма. ¦ С тех пор как ⁞ После того как ¦ Before the telephone was invented, people wrote letters.
+do_togo ¦ Мы успели домой {до} {того}, {как} начался дождь. ¦ с тех пор, как ⁞ после того, как ¦ We got home before the rain started.
+do_togo ¦ {До} {того} {как} стать актёром, он работал поваром. ¦ После того как ⁞ С тех пор как ¦ Before he became an actor, he worked as a cook.
+s_teh_por ¦ {С} {тех} {пор} {как} у них родилась дочь, они мало спят. ¦ До того как ⁞ Перед тем как ¦ Since their daughter was born, they've been sleeping little.
+s_teh_por ¦ Прошёл год, {с} {тех} {пор} {как} мы виделись в последний раз. ¦ до того как ⁞ в то время как ¦ It's been a year since we last saw each other.
+s_teh_por ¦ {С} {тех} {пор} {как} я живу в деревне, я не болею. ¦ Перед тем как ⁞ Для того чтобы ¦ Since I've been living in the country, I haven't been ill.
+edva ¦ {Едва} мы сели в поезд, {как} он тронулся. ¦ Чем … тем ⁞ Настолько … что ¦ Hardly had we got on the train when it started moving.
+edva ¦ {Едва} взошло солнце, {как} запели птицы. ¦ Не только … но и ⁞ Чем … тем ¦ Hardly had the sun risen when the birds began to sing.
+edva ¦ {Едва} он начал говорить, {как} погас свет. ¦ Либо … либо ⁞ Настолько … что ¦ Hardly had he begun to speak when the lights went out.
+kak_c ¦ {Как} освобожусь, сразу приду. ¦ Пока ⁞ Чтобы ¦ As soon as I'm free, I'll come right over.
+kak_c ¦ {Как} узнаешь результат, напиши мне. ¦ Хотя ⁞ Пока ¦ As soon as you know the result, text me.
+kak_c ¦ {Как} стемнеет, поедем домой. ¦ Чтобы ⁞ Хотя ¦ As soon as it gets dark, we'll go home.
+i_i ¦ Она {и} поёт, {и} танцует. ¦ ни … ни ⁞ чем … тем ¦ She both sings and dances.
+i_i ¦ В этом городе есть {и} театр, {и} музей. ¦ ни … ни ⁞ чем … тем ¦ This town has both a theatre and a museum.
+libo ¦ {Либо} ты идёшь с нами, {либо} остаёшься дома. ¦ Ни … ни ⁞ Чем … тем ¦ Either you come with us or you stay at home.
+libo ¦ На завтрак будет {либо} каша, {либо} омлет. ¦ ни … ни ⁞ едва … как ¦ For breakfast there'll be either porridge or an omelette.
+libo ¦ Ключи {либо} в сумке, {либо} в машине. ¦ чем … тем ⁞ не … а ¦ The keys are either in the bag or in the car.
+prichem ¦ Она прекрасно готовит, {причём} быстро. ¦ поэтому ⁞ иначе ¦ She's a wonderful cook, and a fast one at that.
+k_tomu ¦ Я не голоден, {к} {тому} {же} уже поздно. ¦ зато ⁞ иначе ¦ I'm not hungry; besides, it's already late.
+k_tomu ¦ Гостиница удобная и {к} {тому} {же} недорогая. ¦ иначе ⁞ всё равно ¦ The hotel is comfortable and, on top of that, inexpensive.
+k_tomu ¦ Он забыл паспорт и {к} {тому} {же} потерял билет. ¦ зато ⁞ наоборот ¦ He forgot his passport and, on top of that, lost his ticket.
+da_i ¦ Зачем нам машина? Дорого, {да} {и} парковаться негде. ¦ зато ⁞ хотя ¦ What do we need a car for? It's expensive, and there's nowhere to park anyway.
+da_i ¦ Я не буду ему звонить, {да} {и} номера у меня нет. ¦ чтобы ⁞ иначе ¦ I'm not going to call him, and I don't have his number anyway.
+slovno ¦ Она посмотрела на меня, {словно} видела впервые. ¦ хотя ⁞ поскольку ¦ She looked at me as if she were seeing me for the first time.
+slovno ¦ Он бежал, {словно} за ним гнались волки. ¦ чтобы ⁞ следовательно ¦ He was running as if wolves were chasing him.
+slovno ¦ Озеро блестело, {словно} зеркало. ¦ хотя ⁞ даже если ¦ The lake shone like a mirror.
+budto ¦ Он делает вид, {будто} ничего не знает. ¦ чтобы ⁞ потому что ¦ He's pretending that he knows nothing.
+budto ¦ Мне приснилось, {будто} я умею летать. ¦ чтобы ⁞ поскольку ¦ I dreamed that I could fly.
+budto ¦ Ходят слухи, {будто} школу закроют. ¦ чтобы ⁞ хотя ¦ There are rumours that the school will be closed.
+tak_zhe_kak ¦ Она любит музыку {так} {же}, {как} и её мать. ¦ потому что ⁞ после того, как ¦ She loves music just as her mother does.
+tak_zhe_kak ¦ Я волнуюсь {так} {же}, {как} и ты. ¦ с тех пор, как ⁞ потому что ¦ I'm just as nervous as you are.
+tak_zhe_kak ¦ Сделай всё {так} {же}, {как} в прошлый раз. ¦ с тех пор, как ⁞ для того, чтобы ¦ Do everything the same way as last time.
+to_est ¦ Я вернусь через неделю, {то} {есть} двадцатого. ¦ зато ⁞ иначе ¦ I'll be back in a week, that is, on the twentieth.
+to_est ¦ Он вегетарианец, {то} {есть} не ест мяса. ¦ хотя ⁞ зато ¦ He's a vegetarian, that is, he doesn't eat meat.
+a_imenno ¦ Он говорит на двух языках, {а} {именно} на русском и китайском. ¦ зато ⁞ хотя ¦ He speaks two languages, namely Russian and Chinese.
+a_imenno ¦ Один человек знал правду, {а} {именно} мой дед. ¦ иначе ⁞ зато ¦ One person knew the truth, namely my grandfather.
+a_imenno ¦ Встретимся в нашем кафе, {а} {именно} на Садовой улице. ¦ следовательно ⁞ хотя ¦ Let's meet in our café, namely the one on Sadovaya Street.
+kstati ¦ Завтра приезжает Игорь. {Кстати}, ты купил продукты? ¦ Следовательно ⁞ Наоборот ¦ Igor is arriving tomorrow. By the way, did you buy the groceries?
+kstati ¦ Вкусный суп! {Кстати}, кто его готовил? ¦ Наоборот ⁞ Следовательно ¦ Delicious soup! By the way, who made it?
+kstati ¦ Этот дом, {кстати}, построил мой прадед. ¦ следовательно ⁞ иначе ¦ This house, by the way, was built by my great-grandfather.
+voobshe ¦ — Ты студент? — {Вообще-то} я уже преподаватель. ¦ Следовательно, ⁞ К тому же ¦ 'Are you a student?' 'Actually, I'm already a teacher.'
+voobshe ¦ Не бери этот стул, {вообще-то} здесь сижу я. ¦ следовательно, ⁞ наоборот, ¦ Don't take that chair; actually, I'm sitting here.
+voobshe ¦ — Дай попробовать! — {Вообще-то} это мой обед. ¦ Иначе ⁞ Наоборот, ¦ 'Let me try some!' 'Actually, that's my lunch.'
+koroche ¦ Сначала дождь, потом пробки… {Короче}, мы опоздали. ¦ Наоборот ⁞ Кстати ¦ First the rain, then the traffic… Anyway, we were late.
+koroche ¦ Он то хочет, то не хочет… {Короче}, я иду без него. ¦ Наоборот ⁞ К тому же ¦ One minute he wants to, the next he doesn't… Anyway, I'm going without him.
+koroche ¦ Ни света, ни воды, ни связи. {Короче}, полный кошмар. ¦ Наоборот ⁞ Кстати ¦ No light, no water, no phone signal. In short, a complete nightmare.
+v_smysle ¦ Я завтра не могу, {в} {смысле}, я работаю. ¦ наоборот ⁞ иначе ¦ I can't tomorrow, I mean, I'm working.
+v_smysle ¦ Он странный, {в} {смысле}, ни с кем не разговаривает. ¦ наоборот ⁞ следовательно ¦ He's strange, I mean, he doesn't talk to anyone.
+v_smysle ¦ — Мы закрыты. — {В} {смысле} закрыты? Сейчас же только пять! ¦ К тому же ⁞ Зато ¦ 'We're closed.' 'What do you mean, closed? It's only five!'
