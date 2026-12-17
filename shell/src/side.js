@@ -19,7 +19,7 @@ var TG=window.__dpTags||null;
 /* Dec 2026: drills that are not a language (Мосты) show only in the By-drill-type view and in search */
 var NOTLANG={bridge:1};
 var VK='drillpack:shell:menuview';function view(){return lg(VK)==='type'?'type':'lang'}
-var TYPES=[['grammar','Grammar',['ru','ruth','de','satz','deirr','zhpat','zhpart','hsk','fr','en','by','cu']],
+var TYPES=[['grammar','Grammar',['ru','ruth','rusatz','de','satz','deirr','zhpat','zhpart','hsk','fr','en','by','cu']],
   ['preps','Prepositions & endings',['zhprep','derek','ruend','deend']],
   ['conn','Connectors',['zhconn','ruconn','deconn','frconn','enconn']],
   ['words','Words & phrases',['zhv','zhkarten','zhhom','zhkou','dekarten','deredem','enpv','encol']],
