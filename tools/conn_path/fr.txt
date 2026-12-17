@@ -53,7 +53,7 @@ si_bien_que ¦ Il a beaucoup neigé, ___ les routes sont fermées. ¦ si bien qu
 au_point_que ¦ Il était fatigué ___ il s'est endormi au cinéma. ¦ au point qu' ¦ pour qu' ⁞ bien qu' ¦ He was so tired that he fell asleep at the cinema. ¦ To the point that: au point que.
 aussi_inv ¦ Le train était en retard ; ___ avons-nous manqué la correspondance. ¦ aussi ¦ donc ⁞ alors ¦ The train was late, and so we missed the connection. ¦ Followed by inversion (avons-nous): aussi.
 partant ¦ Il n'avait plus d'argent, et ___ plus d'amis. ¦ partant ¦ pourtant ⁞ toutefois ¦ He had no money left, and consequently no friends. ¦ Literary "consequently": partant (not pourtant!).
-si_que ¦ ___ intelligent ___ il soit, il ne peut pas tout savoir. ¦ Si … que ¦ Plus … plus ⁞ Tant … que ¦ However intelligent he may be, he can't know everything. ¦ Si + adjective + que + subjunctive.
+si_que ¦ ___ intelligent ___ Paul soit, il ne peut pas tout savoir. ¦ Si … que ¦ Plus … plus ⁞ Tant … que ¦ However intelligent Paul may be, he can't know everything. ¦ Si + adjective + que + subjunctive.
 quelque_que ¦ ___ efforts ___ vous fassiez, vous n'y arriverez pas. ¦ Quelques … que ¦ Si … que ⁞ Plus … plus ¦ Whatever efforts you make, you won't manage. ¦ Quelque + noun (agreed) + que + subjunctive.
 quand_bien ¦ ___ il me supplierait, je ne céderais pas. ¦ Quand bien même ¦ Bien qu' ⁞ Puisqu' ¦ Even if he begged me, I wouldn't give in. ¦ Conditional in both clauses: quand bien même.
 pour_autant ¦ Il est riche ; il n'est pas ___ heureux. ¦ pour autant ¦ partant ⁞ voire ¦ He is rich; he isn't happy for all that. ¦ For all that: pour autant.

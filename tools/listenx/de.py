@@ -105,13 +105,16 @@ def articles():
             if pr in P_TWO:
                 v = d[t.i - 1].head
                 c2 = {'Acc': 'Dat', 'Dat': 'Acc'}.get(c)
+                svp = ''.join(x.text.lower() for x in v.children if x.dep_ == 'svp')
+                if (svp + v.lemma_, pr) in VPREP or (svp + v.lemma_, pr) in NOTWO:
+                    continue
                 if not c2 or pr in ('über', 'vor') or v.pos_ not in ('VERB', 'AUX') or (v.lemma_, pr) in VPREP or v.lemma_ in FIXV or d[t.i - 1].dep_ == 'op':
                     continue
                 o2 = tab[(c2, g)]
                 o = opts(t.text, [o2] + [x for x in dict.fromkeys(tab.values()) if x not in (tab[(c, g)], o2, tab.get(('Gen', g)))], 3, random)
                 if o2 not in [x.lower() for x in o]:
                     o[-1] = o2
-                q = 'wo? / wann? (place or time) → dative' if c == 'Dat' else 'wohin? (movement to a goal, or change) → accusative'
+                q = 'wo? / wann? (place, time) or a fixed phrase → dative' if c == 'Dat' else 'wohin? (movement to a goal, change) or a fixed phrase → accusative'
                 wo.append(item(li, t, o=o, h=n.text + ', ' + base(g), x='%s %s %s — %s' % (pr, t.text, d[t.i + 1:n.i + 1].text, q), ty=1, _k=pr + c))
                 continue
             if pr and pr not in PCASE:
@@ -192,6 +195,7 @@ def pronouns():
 
 
 # ---------- verb forms, taken from what the corpus itself uses ----------
+INF = {t.text.lower() for d in DOC.values() for t in d if t.tag_ in ('VVINF', 'VAINF', 'VMINF')} | set('sein haben werden können müssen dürfen sollen wollen mögen wissen boomen'.split())     # infinitives that really occur
 FORM = defaultdict(Counter)
 for d in DOC.values():
     for t in d:
@@ -224,9 +228,22 @@ def verbs():
                     continue
                 fs = [f for k, c in FORM.items() if k[0] == t.lemma_ and k[1] == 'Pres' and k[2] == 'Ind' for f in c] + regular(t.lemma_)
                 w = t.text
+                per2 = {'ich': ('1', 'Sing'), 'du': ('2', 'Sing'), 'wir': ('1', 'Plur')}.get(s.text.lower())
+                if s.text == 'ihr' and t.text.endswith('t'):
+                    per2 = ('2', 'Plur')
+                per, num = per2 or (per, num)
                 ok = {w}
+                if per == '3' and num == 'Sing':
+                    # er könne, sie wolle, es basiere: correct too (Konjunktiv I), so never a wrong option
+                    ok |= {t.lemma_[:-1], t.lemma_[:-2] + 'e'}
+                if s.text.lower() == 'sie':
+                    # «Sie warten» / «Sie wartet»: she, they or you — both are German
+                    ok |= {'könne', 'wolle', 'solle', 'müsse', 'dürfe', 'möge'} | {t.lemma_} | {f for n in ('Sing', 'Plur') for f in FORM.get((t.lemma_, 'Pres', 'Ind', '3', n), ())} | set(regular(t.lemma_)[2:3]) | {t.lemma_[:-2] + 't', t.lemma_[:-2] + 'et'}
+                if t.lemma_[:1] != w[:1] or w in ('weißt', 'weiß') and t.lemma_ != 'wissen' or t.lemma_ not in INF or t.i + 1 < len(d) and d[t.i + 1].text[:1] in '’\'' or not re.search('[aeiouäöüy]', t.lemma_[:-2]):
+                    continue
+                fs = [f for f in fs if f[:1] == w[:1]]
                 o = opts(w, [f for f in dict.fromkeys(fs) if f not in ok and f.islower() and not BAD.search(f) and not f.endswith(("e'",))][:6], 3, random)
-                if len(o) < 4 or not t.lemma_.endswith('n') or not t.lemma_.islower():
+                if len(o) < 3 or not t.lemma_.endswith('n') or not t.lemma_.islower():
                     continue
                 # only real forms: a stem-changing verb must not offer an invented one as right
                 pr.append(item(li, t, o=o, h=t.lemma_, x='%s — present, %s form: the subject is «%s»' % (w, PN.get((per, num), ''), s.text), ty=1, _k=PN.get((per, num), '') if t.tag_ == 'VVFIN' else 'modal'))
@@ -269,6 +286,8 @@ def plurals():
             if t.text not in c + [s + 'n', um, s + 'nen', s[:-2] + 'en']:
                 continue
             c = [x for x in c if not re.search(r'(ee|sss|enen)', x) and x != t.text]
+            if len(opts(t.text, c, 3, random)) < 3:
+                continue
             out.append(item(li, t, o=opts(t.text, c, 3, random), h='%s %s → plural' % (mm.group(1), s), x='%s %s → die %s' % (mm.group(1), s, t.text), ty=1, _k=t.text[-2:] if t.text != s else '0'))
     return out
 
@@ -344,8 +363,9 @@ for ln in MORE_V.split('\n'):
         VP[v].append((p, c, en, v))
 VP['ankommen'] = [('auf', 'Akk', 'es kommt darauf an: it depends on', 'ankommen')]
 VPREP = {(v, x[0]) for v, L in VP.items() for x in L}
+NOTWO = {('festhalten', 'an'), ('verzweifeln', 'an'), ('erkennen', 'an'), ('sterben', 'an'), ('hängen', 'an'), ('zweifeln', 'an'), ('arbeiten', 'an'), ('mitwirken', 'an'), ('reagieren', 'auf'), ('bestehen', 'auf'), ('bestehen', 'in'), ('beharren', 'auf'), ('vertiefen', 'in'), ('verlieben', 'in'), ('messen', 'an'), ('unterscheiden', 'in'), ('irren', 'in')}
 FIXV = set('sein haben werden machen nehmen bringen setzen stellen kommen'.split())
-ALSO = {'sprechen': 'von mit für zu', 'reden': 'von mit', 'diskutieren': 'mit', 'erzählen': 'über', 'kommen': 'aus in auf von an nach mit', 'gehen': 'in nach zu auf an mit aus', 'stehen': 'auf in an vor unter zu', 'führen': 'in auf an', 'suchen': 'in', 'liegen': 'in auf bei', 'halten': 'an in auf', 'wirken': 'in bei', 'handeln': 'von mit', 'gehören': 'in', 'leiden': 'an', 'kämpfen': 'für gegen um mit', 'bestehen': 'auf in', 'entscheiden': 'über gegen', 'denken': 'über in', 'freuen': 'mit', 'arbeiten': 'mit bei für in', 'warten': 'in an', 'glauben': 'in', 'achten': '', 'fragen': 'in', 'schreiben': 'über mit', 'lachen': 'mit', 'leben': 'in mit', 'stoßen': 'an gegen in', 'verbinden': 'in', 'verlassen': 'in', 'einladen': 'in', 'sorgen': 'um', 'gewöhnen': '', 'informieren': 'von', 'ankommen': 'in bei'}
+ALSO = {'sagen': 'auf von über', 'überzeugen': 'mit', 'auffordern': 'mit', 'bitten': 'mit', 'antworten': 'mit für', 'reagieren': 'mit', 'beteiligen': 'mit', 'sprechen': 'von mit für zu', 'reden': 'von mit', 'diskutieren': 'mit', 'erzählen': 'über', 'kommen': 'aus in auf von an nach mit', 'gehen': 'in nach zu auf an mit aus', 'stehen': 'auf in an vor unter zu', 'führen': 'in auf an', 'suchen': 'in', 'liegen': 'in auf bei', 'halten': 'an in auf', 'wirken': 'in bei', 'handeln': 'von mit', 'gehören': 'in', 'leiden': 'an', 'kämpfen': 'für gegen um mit', 'bestehen': 'auf in', 'entscheiden': 'über gegen', 'denken': 'über in', 'freuen': 'mit', 'arbeiten': 'mit bei für in', 'warten': 'in an mit', 'glauben': 'in', 'achten': '', 'fragen': 'in', 'schreiben': 'über mit', 'lachen': 'mit', 'leben': 'in mit', 'stoßen': 'an gegen in', 'verbinden': 'in', 'verlassen': 'in', 'einladen': 'in', 'sorgen': 'um mit', 'gewöhnen': '', 'informieren': 'von', 'ankommen': 'in bei'}
 POOL = 'an auf für mit über um von vor zu nach bei in gegen aus'.split()
 
 
@@ -372,11 +392,13 @@ def verb_prep():
             if not hit or t.dep_ not in ('op', 'mo', 'pd') or lem in ('kommen', 'gehen', 'stehen', 'liegen', 'führen') and t.dep_ != 'op':
                 continue
             bad = {x[0] for x in VP[lem]} | set(ALSO.get(lem, '').split()) | {b}
+            if lem in ('werden', 'sein', 'arbeiten') and t.tag_ != 'PROAV':
+                continue
             good = [p for p in POOL if p not in bad]
             p, c, en, disp = hit[0]
             if t.tag_ == 'PROAV':
                 pre = w[:2]
-                o = opts(t.text, [pre + ('r' if q[0] in 'aeiouäöü' else '') + q for q in good if q != 'in'], 3, random)
+                o = opts(t.text, [pre + ('r' if q[0] in 'aeiouäöü' else '') + q for q in good if q not in ('in', 'nach', 'vor', 'bei', 'zu', 'gegen')], 3, random)   # danach, davor, dabei, dazu, dagegen also stand on their own
                 da.append(item(li, t, o=o, h=disp, x='%s %s (+ %s) — %s → %s' % (disp, p, c + '.' if not c.endswith('.') else c, en, w), _k=w))
             else:
                 if t.tag_ == 'APPRART':
@@ -393,7 +415,7 @@ NP = {'Angst': 'vor', 'Interesse': 'an', 'Einfluss': 'auf', 'Grund': 'für', 'An
       'Recht': 'auf', 'Beispiel': 'für', 'Beitrag': 'zu', 'Verantwortung': 'für', 'Hoffnung': 'auf', 'Mangel': 'an', 'Suche': 'nach', 'Wunsch': 'nach', 'Vertrauen': 'in', 'Beziehung': 'zu', 'Bedarf': 'an', 'Reaktion': 'auf', 'Verhältnis': 'zu', 'Zweifel': 'an',
       'Anspruch': 'auf', 'Umgang': 'mit', 'Kampf': 'gegen', 'Respekt': 'vor', 'Vergleich': 'zu', 'Gefühl': 'für', 'Nachfrage': 'nach', 'Forderung': 'nach', 'Auswirkungen': 'auf', 'Chance': 'auf', 'Gegensatz': 'zu', 'Zusammenarbeit': 'mit', 'Probleme': 'mit', 'Anteil': 'an', 'Teilnahme': 'an', 'Informationen': 'über', 'Frage': 'nach', 'Ursache': 'für', 'Gründe': 'für', 'Voraussetzung': 'für', 'Argument': 'für', 'Schuld': 'an', 'Glaube': 'an', 'Sehnsucht': 'nach', 'Kontakt': 'zu', 'Einblick': 'in'}
 AP = {'abhängig': 'von', 'stolz': 'auf', 'zufrieden': 'mit', 'verantwortlich': 'für', 'interessiert': 'an', 'überzeugt': 'von', 'typisch': 'für', 'wichtig': 'für', 'bekannt': 'für', 'begeistert': 'von', 'verbunden': 'mit', 'vergleichbar': 'mit', 'angewiesen': 'auf', 'einverstanden': 'mit', 'froh': 'über', 'gespannt': 'auf', 'offen': 'für', 'betroffen': 'von', 'weit': 'von', 'neugierig': 'auf', 'unabhängig': 'von', 'geeignet': 'für', 'dankbar': 'für', 'konfrontiert': 'mit', 'beschäftigt': 'mit', 'gut': 'für', 'schlecht': 'für', 'schuld': 'an', 'beteiligt': 'an', 'verheiratet': 'mit', 'befreundet': 'mit', 'bereit': 'zu', 'fertig': 'mit', 'entscheidend': 'für', 'verantwortlich': 'für', 'zuständig': 'für', 'gefährlich': 'für', 'entfernt': 'von'}
-NALT = {'Kontakt': 'mit', 'Vertrauen': 'zu', 'Kampf': 'für um mit', 'Beziehung': 'mit zwischen', 'Verhältnis': 'zwischen', 'Vergleich': 'mit', 'Frage': 'an auf zu über', 'Blick': 'in aus', 'Recht': 'in an', 'gut': 'in mit bei an', 'schlecht': 'in mit bei', 'wichtig': 'bei in', 'bekannt': 'in mit aus', 'froh': 'für', 'bereit': 'für', 'Kritik': 'von', 'Chance': 'für in', 'Einfluss': 'von', 'Probleme': 'bei in', 'Informationen': 'für von aus', 'Antwort': 'von', 'Gefühl': 'von', 'Argument': 'gegen', 'Interesse': 'von', 'Reaktion': 'von', 'Erfahrung': 'in', 'Erfahrungen': 'in', 'Angst': 'um', 'Beispiel': 'aus', 'begeistert': 'über', 'verbunden': 'in', 'Grund': 'gegen', 'Gründe': 'gegen', 'Zusammenarbeit': 'zwischen', 'Teilnahme': 'von', 'offen': 'in gegenüber', 'stolz': 'über', 'dankbar': ''}
+NALT = {'Zugang': 'in bei über von', 'Frage': 'an auf zu über mit bei', 'Kontakt': 'mit', 'Vertrauen': 'zu', 'Kampf': 'für um mit', 'Beziehung': 'mit zwischen', 'Verhältnis': 'zwischen', 'Vergleich': 'mit', 'Blick': 'in aus über von', 'Recht': 'in an', 'gut': 'in mit bei an gegen zu', 'schlecht': 'in mit bei', 'wichtig': 'bei in', 'bekannt': 'in mit aus', 'froh': 'für', 'bereit': 'für', 'Kritik': 'von', 'Chance': 'für in', 'Einfluss': 'von', 'Probleme': 'bei in', 'Informationen': 'für von aus zu', 'Antwort': 'von', 'Gefühl': 'von', 'Argument': 'gegen', 'Interesse': 'von', 'Reaktion': 'von', 'Erfahrung': 'in', 'Erfahrungen': 'in', 'Angst': 'um', 'Beispiel': 'aus', 'begeistert': 'über', 'verbunden': 'in', 'Grund': 'gegen', 'Gründe': 'gegen', 'Unterschied': 'in', 'Anteil': 'von', 'zufrieden': 'über bei', 'Zusammenarbeit': 'zwischen', 'Teilnahme': 'von', 'offen': 'in gegenüber', 'stolz': 'über', 'dankbar': ''}
 
 
 def noun_prep():
@@ -404,6 +426,8 @@ def noun_prep():
             w = t.text
             p = NP.get(w) if t.pos_ == 'NOUN' else AP.get(w) if t.pos_ in ('ADJ', 'ADV', 'VERB') else None
             if not p or n.tag_ not in ('APPR', 'APPRART') or APPR.get(n.text.lower(), n.text.lower()) != p or not free(li, n):
+                continue
+            if w == 'Beispiel' and t.i and d[t.i - 1].text.lower() == 'zum':
                 continue
             bad = {p} | set(NALT.get(w, '').split())
             if n.tag_ == 'APPRART':
@@ -504,7 +528,7 @@ def build():
         fin = next(x for x in W if x.tag_ in ('VVFIN', 'VAFIN', 'VMFIN'))
         if any(x.tag_ in ('PRELS', 'PRELAT') for x in W) and ',' in t:
             k = 'rel'
-        elif 'PTKZU' in tags or 'VVIZU' in tags or 'KOUI' in tags:
+        elif 'PTKZU' in tags or any(x.tag_ == 'VVIZU' and 'zu' in x.text[1:-2] and x.text != x.lemma_ for x in W) or 'KOUI' in tags:
             k = 'zu'
         elif 'KOUS' in tags and ',' in t:
             k = 'neb'
@@ -569,6 +593,9 @@ def connectors():
                     continue
                 if w in ('damit', 'bis', 'als', 'seitdem', 'nachdem', 'ehe') and x.tag_ != 'KOUS' or w == 'als' and not (any(y.tag_ in ('VVFIN', 'VAFIN') and m(y, 'Tense') == 'Past' for y in d) and (x.i == 0 or d[x.i - 1].text == ',')):
                     continue
+                pv = d[x.i - 1].text.lower() if x.i else ''
+                if w == 'nachdem' and pv == 'je' or w == 'daher' and pv == 'von' or w == 'daher' and d[x.i + 1].text.startswith(('komm', 'kam', 'rühr', 'stamm')) or w == 'als' and (pv in ('mehr', 'anders', 'so') or re.search(r'(er|mehr|anders|so|öfter)\b,? *$', d[:x.i].text) and not re.search(r'(aber|immer|Männer|Kinder|\b[A-ZÄÖÜ]\w+er),? *$', d[:x.i].text)):
+                    continue
                 if w in ('denn', 'aber', 'sondern') and not (x.i and d[x.i - 1].text == ',' and x.tag_ == 'KON'):
                     continue
                 hits.append((cid, [(x.idx, x.idx + len(w))]))
@@ -594,37 +621,37 @@ if __name__ == '__main__':
     art, wo = articles()
     pr, pp = verbs()
     write('de', recs, [
-        ('art', 'Artikel · Articles', 'der, den, dem, einen, einer … — gender and case', pick(art, 180, 1, lambda i: i['_k'])),
-        ('adj', 'Adjektivendungen · Adjective endings', 'After der, ein, mein …', pick(adjectives(), 150, 2, lambda i: i['_k'])),
-        ('pron', 'mich oder mir? · Pronouns', 'mich / mir, dich / dir, ihn / ihm, ihnen', pick(pronouns(), 120, 3, lambda i: i['_k'])),
-        ('praes', 'Präsens · Present tense', 'The verb agrees with its subject', pick(pr, 150, 4, lambda i: i['_k'])),
-        ('pii', 'Partizip II · Past participle', 'gemacht, gegangen, verloren …', pick(pp, 140, 5, lambda i: i['_k'])),
-        ('plur', 'Plural · Plural of nouns', 'das Kind → die Kinder', pick(plurals(), 120, 6, lambda i: i['_k']))])
+        ('art', 'Artikel · Articles', 'der, den, dem, einen, einer … — gender and case', pick(art, 180, 1, lambda i: i['_k'], tid='art')),
+        ('adj', 'Adjektivendungen · Adjective endings', 'After der, ein, mein …', pick(adjectives(), 150, 2, lambda i: i['_k'], tid='adj')),
+        ('pron', 'mich oder mir? · Pronouns', 'mich / mir, dich / dir, ihn / ihm, ihnen', pick(pronouns(), 120, 3, lambda i: i['_k'], tid='pron')),
+        ('praes', 'Präsens · Present tense', 'The verb agrees with its subject', pick(pr, 150, 4, lambda i: i['_k'], tid='praes')),
+        ('pii', 'Partizip II · Past participle', 'gemacht, gegangen, verloren …', pick(pp, 140, 5, lambda i: i['_k'], tid='pii')),
+        ('plur', 'Plural · Plural of nouns', 'das Kind → die Kinder', pick(plurals(), 120, 6, lambda i: i['_k'], tid='plur'))])
     vp, da = verb_prep()
     cs, zeit = prep_case()
     write('derek', recs, [
-        ('vp', 'Verb + Präposition', 'warten auf, abhängen von, sich kümmern um …', pick(vp, 160, 11, lambda i: i['_k'])),
-        ('da', 'darauf, davon, daran …', 'Verb + da(r)- + Präposition', pick(da, 90, 12, lambda i: i['_k'])),
-        ('np', 'Nomen und Adjektiv + Präposition', 'Angst vor, Interesse an, stolz auf …', pick(noun_prep(), 120, 13, lambda i: i['_k'])),
-        ('wo', 'Wo oder wohin? · Dative or accusative', 'in der Stadt or in die Stadt — choose the article', pick(wo, 130, 14, lambda i: i['_k'])),
-        ('case', 'Präposition nach Fall · Preposition by case', 'The article shows the case: which preposition is possible?', pick(cs, 130, 15, lambda i: i['_k'])),
-        ('zeit', 'am, im oder um? · Time', 'am Montag, im Juli, um acht Uhr', pick(zeit, 80, 16, lambda i: i['_k']))])
+        ('vp', 'Verb + Präposition', 'warten auf, abhängen von, sich kümmern um …', pick(vp, 160, 11, lambda i: i['_k'], tid='vp')),
+        ('da', 'darauf, davon, daran …', 'Verb + da(r)- + Präposition', pick(da, 90, 12, lambda i: i['_k'], tid='da')),
+        ('np', 'Nomen und Adjektiv + Präposition', 'Angst vor, Interesse an, stolz auf …', pick(noun_prep(), 120, 13, lambda i: i['_k'], tid='np')),
+        ('wo', 'Wo oder wohin? · Dative or accusative', 'in der Stadt or in die Stadt — choose the article', pick(wo, 130, 14, lambda i: i['_k'], tid='wo')),
+        ('case', 'Präposition nach Fall · Preposition by case', 'The article shows the case: which preposition is possible?', pick(cs, 130, 15, lambda i: i['_k'], tid='case')),
+        ('zeit', 'am, im oder um? · Time', 'am Montag, im Juli, um acht Uhr', pick(zeit, 80, 16, lambda i: i['_k'], tid='zeit'))])
     B = build()
     write('satz', recs, [
-        ('short', 'Kurze Sätze · Short sentences', '4–6 words', pick(B['short'], 110, 21)),
-        ('vor', 'Vorfeld · Something else first', 'Not the subject in first place, the verb stays second', pick(B['vor'], 110, 22)),
-        ('q', 'Fragen · Questions', 'Questions from the recordings', pick(B['q'], 100, 23)),
-        ('mod', 'Modalverben · Modal verbs', 'Modal verb second, infinitive at the end', pick(B['mod'], 90, 24)),
-        ('perf', 'Perfekt', 'haben / sein second, participle at the end', pick(B['perf'], 90, 25)),
-        ('trenn', 'Trennbare Verben · Separable verbs', 'The prefix goes to the end', pick(B['trenn'], 90, 26)),
-        ('pass', 'Passiv', 'werden + participle', pick(B['pass'], 60, 27)),
-        ('neb', 'Nebensätze · Subordinate clauses', 'weil, dass, wenn, ob … — verb last', pick(B['neb'], 110, 28)),
-        ('rel', 'Relativsätze · Relative clauses', 'der, die, das … — verb last', pick(B['rel'], 70, 29)),
-        ('zu', 'zu + Infinitiv', 'um … zu, versuchen zu …', pick(B['zu'], 80, 30))])
+        ('short', 'Kurze Sätze · Short sentences', '4–6 words', pick(B['short'], 110, 21, tid='short')),
+        ('vor', 'Vorfeld · Something else first', 'Not the subject in first place, the verb stays second', pick(B['vor'], 110, 22, tid='vor')),
+        ('q', 'Fragen · Questions', 'Questions from the recordings', pick(B['q'], 100, 23, tid='q')),
+        ('mod', 'Modalverben · Modal verbs', 'Modal verb second, infinitive at the end', pick(B['mod'], 90, 24, tid='mod')),
+        ('perf', 'Perfekt', 'haben / sein second, participle at the end', pick(B['perf'], 90, 25, tid='perf')),
+        ('trenn', 'Trennbare Verben · Separable verbs', 'The prefix goes to the end', pick(B['trenn'], 90, 26, tid='trenn')),
+        ('pass', 'Passiv', 'werden + participle', pick(B['pass'], 60, 27, tid='pass')),
+        ('neb', 'Nebensätze · Subordinate clauses', 'weil, dass, wenn, ob … — verb last', pick(B['neb'], 110, 28, tid='neb')),
+        ('rel', 'Relativsätze · Relative clauses', 'der, die, das … — verb last', pick(B['rel'], 70, 29, tid='rel')),
+        ('zu', 'zu + Infinitiv', 'um … zu, versuchen zu …', pick(B['zu'], 80, 30, tid='zu'))])
     C = connectors()
     out = []
     for cid, I in C.items():
-        out += pick(I, 12, 31, maxlen=140)
+        out += pick(I, 12, 31, maxlen=140, tid='c:' + cid)
     print('connectors', len(out), {k: min(12, len(v)) for k, v in C.items()})
     json.dump([dict(c=i['c'], s=i['m'], clip=[recs[i['r']]['au'], round(i['s'], 2), round(i['e'], 2)], srcl='Hören · ' + recs[i['r']]['title']) for i in out],
               open(os.path.join(HERE, '..', 'conn_path', 'listen-de.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

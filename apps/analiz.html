@@ -366,7 +366,7 @@ function viewWs(v){const m=S.o.wm||'f';const re=()=>go('ws');
     '<div class="row"><button class="btn" id="wcp" type="button">'+esc(U.wsCopy)+'</button><button class="btn" id="wdl" type="button">'+esc(U.wsDl)+'</button><button class="btn" id="wcl" type="button">'+esc(U.wsClear)+'</button></div></section>';
   v.insertAdjacentHTML('beforeend',h);
   const sugg=k=>P().filter(p=>PSECS[m][k].includes(p.s)&&(p.m==='b'||p.m===m)&&!/^\{[^}]*\}$/.test(p[L].trim()));
-  function paintSugg(k){const t=W.p[k];const list=sugg(k);
+  function paintSugg(k){if(!$('sg'+k))return;const t=W.p[k];const list=sugg(k);
     $('sg'+k).innerHTML=list.map(p=>'<div class="s'+(used(p,t)?' used':'')+'"><span>'+bold(p[L])+(L==='zh'?'<small class="py">'+esc(p.py)+'</small>':'')+'<small class="sub"> · '+esc(p.en)+'</small></span><button class="btn sm" type="button" data-ins="'+p.id+'" data-k="'+k+'">＋</button></div>').join('')}
   function analyse(){let total=0,tt=0;U.parts.forEach((n,k)=>{const c=count(W.p[k]),t=tgt(m,k);total+=c;tt+=t;const el=$('wc'+k);el.textContent=c+' / '+t+' '+U.unit;el.className='wc'+(c>=t*0.85&&c<=t*1.2?' ok':c>t*1.2?' over':'')});
     const all=W.p.join('\n'),fa=' '+fold(all)+' ';const pills=[];
@@ -393,7 +393,7 @@ function viewWs(v){const m=S.o.wm||'f';const re=()=>go('ws');
     const cur=(pre+sp+ins).length,dots=ins.indexOf('…');ta.focus();if(dots>=0){const at=(pre+sp).length+dots;ta.setSelectionRange(at,at+1)}else ta.setSelectionRange(cur,cur);
     W.p[k]=ta.value;save();analyse();paintSugg(k)});
   const text=()=>(W.title?W.title+'\n\n':'')+W.p.filter(x=>x.trim()).join('\n\n');
-  $('wcp').onclick=()=>{const t=text();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('wcp').textContent=U.wsCopied;setTimeout(()=>{$('wcp').textContent=U.wsCopy},1200)},()=>{})};
+  $('wcp').onclick=()=>{const t=text();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('wcp').textContent=U.wsCopied;setTimeout(()=>{const b=$('wcp');if(b)b.textContent=U.wsCopy},1200)},()=>{})};
   $('wdl').onclick=()=>{const b=new Blob([text()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(W.title||'analiz').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40)+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
   $('wcl').onclick=()=>{if(confirmLite())return;S.ws[m]={title:'',p:['','','','',''],ois:{}};save();re()};
   function confirmLite(){const b=$('wcl');if(b.dataset.sure)return false;b.dataset.sure=1;b.textContent=U.wsSure;b.classList.add('warn');setTimeout(()=>{delete b.dataset.sure;b.textContent=U.wsClear;b.classList.remove('warn')},3000);return true}

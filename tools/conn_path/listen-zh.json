@@ -1,322 +1,5 @@
 [
 {
-"c": "yiqian",
-"s": "来到 {以前} 上过 的 高中 ， 张 大海 想起 了 他 最 讨厌 的 数学课 。",
-"tp": [
-"láidào",
-"yǐqián",
-"shàngguò",
-"de",
-"gāozhōng",
-"",
-"zhāng",
-"dàhǎi",
-"xiǎngqǐ",
-"le",
-"tā",
-"zuì",
-"tǎoyàn",
-"de",
-"shùxuékè",
-""
-],
-"py": "Láidào yǐqián shàng guo de gāozhōng, Zhāng Dàhǎi xiǎngqǐ le tā zuì tǎoyàn de shùxué kè.",
-"tr": "Back at his old high school, Zhang Dahai remembered the maths classes he hated most.",
-"clip": [
-"audio-1/014.webm",
-96.42,
-103.49
-],
-"srcl": "听力 1 · 014"
-},
-{
-"c": "yiqian",
-"s": "过年 {以前} ， 一定 要 把 房子 打扫 干净 。",
-"tp": [
-"guònián",
-"yǐqián",
-"",
-"yídìng",
-"yào",
-"bǎ",
-"fángzi",
-"dǎsǎo",
-"gānjìng",
-""
-],
-"py": "Guònián yǐqián, yídìng yào bǎ fángzi dǎsǎo gānjìng.",
-"tr": "Before New Year, you must clean the house thoroughly.",
-"clip": [
-"audio-2/073.webm",
-10.34,
-15.49
-],
-"srcl": "听力 1 · 073"
-},
-{
-"c": "yiqian",
-"s": "自从 有 了 孩子 ， 我 再也不能 像 {以前} 那样 自由 了 。",
-"tp": [
-"zìcóng",
-"yǒu",
-"le",
-"háizi",
-"",
-"wǒ",
-"zàiyěbùnéng",
-"xiàng",
-"yǐqián",
-"nàyàng",
-"zìyóu",
-"le",
-""
-],
-"py": "Zìcóng yǒu le háizi, wǒ zài yě bù néng xiàng yǐqián nàyàng zìyóu le.",
-"tr": "Since having a child, I've never been as free as before.",
-"clip": [
-"audio-2/104.webm",
-122.28,
-127.27
-],
-"srcl": "听力 1 · 104"
-},
-{
-"c": "yiqian",
-"s": "八十年代 {以前} ， 所有 的 住房 都 是 由 工作 单位 提供 的 。",
-"tp": [
-"bāshíniándài",
-"yǐqián",
-"",
-"suǒyǒu",
-"de",
-"zhùfáng",
-"dōu",
-"shì",
-"yóu",
-"gōngzuò",
-"dānwèi",
-"tígōng",
-"de",
-""
-],
-"py": "Bāshí niándài yǐqián, suǒyǒu de zhùfáng dōu shì yóu gōngzuò dānwèi tígōng de.",
-"tr": "Before the 1980s, all housing was provided by the work unit.",
-"clip": [
-"audio-2/119.webm",
-23.59,
-30.05
-],
-"srcl": "听力 1 · 119"
-},
-{
-"c": "yiqian",
-"s": "现在 的 胡同 和 {以前} 有 什么 不 一样 吗 ？",
-"tp": [
-"xiànzài",
-"de",
-"hútòng",
-"hé",
-"yǐqián",
-"yǒu",
-"shénme",
-"bù",
-"yīyàng",
-"ma",
-""
-],
-"py": "Xiànzài de hútòng hé yǐqián yǒu shénme bù yíyàng ma?",
-"tr": "Are hutongs different now from before?",
-"clip": [
-"audio-4/152.webm",
-24.18,
-27.23
-],
-"srcl": "听力 2 · 152"
-},
-{
-"c": "yiqian",
-"s": "中国 东汉 {以前} ， 人们 通常 用 竹子 和 丝绸 来 记载 文字 。",
-"tp": [
-"Zhōngguó",
-"Dōng Hàn",
-"yǐqián",
-"",
-"rénmen",
-"tōngcháng",
-"yòng",
-"zhúzi",
-"hé",
-"sīchóu",
-"lái",
-"jìzǎi",
-"wénzì",
-""
-],
-"py": "Zhōngguó Dōng Hàn yǐqián, rénmen tōngcháng yòng zhúzi hé sīchóu lái jìzǎi wénzì.",
-"tr": "Before the Eastern Han, people in China usually used bamboo and silk to record writing.",
-"clip": [
-"audio-4/159.webm",
-17.18,
-22.82
-],
-"srcl": "听力 2 · 159"
-},
-{
-"c": "yiqian",
-"s": "但 在 很久很久 {以前} ， 记录 信息 可 没 这么 方便 。",
-"tp": [
-"dàn",
-"zài",
-"hěnjiǔhěnjiǔ",
-"yǐqián",
-"",
-"jìlù",
-"xìnxī",
-"kě",
-"méi",
-"zhème",
-"fāngbiàn",
-""
-],
-"py": "Dàn zài hěn jiǔ hěn jiǔ yǐqián, jìlù xìnxī kě méi zhème fāngbiàn.",
-"tr": "But long, long ago, recording information wasn't so easy.",
-"clip": [
-"audio-4/169.webm",
-14.04,
-18.27
-],
-"srcl": "听力 2 · 169"
-},
-{
-"c": "yiqian",
-"s": "在 二月 十三号 {以前} ， 马加爵 买 了 杀人 的 工具 。",
-"tp": [
-"zài",
-"Èryuè",
-"shísānhào",
-"yǐqián",
-"",
-"mǎjiājué",
-"mǎi",
-"le",
-"shārén",
-"de",
-"gōngjù",
-""
-],
-"py": "Zài èryuè shísānhào yǐqián, Mǎ Jiājué mǎi le shārén de gōngjù.",
-"tr": "Before 13 February, Ma Jiajue bought a tool for killing.",
-"clip": [
-"audio-6/007.webm",
-210.18,
-218.58
-],
-"srcl": "播客 · 007"
-},
-{
-"c": "yiqian",
-"s": "我 觉得 现在 她 的 生活 比 {以前} 应该 是 幸福 很多很多 的 。",
-"tp": [
-"wǒ",
-"juéde",
-"xiànzài",
-"tā",
-"de",
-"shēnghuó",
-"bǐ",
-"yǐqián",
-"yīnggāi",
-"shì",
-"xìngfú",
-"hěnduōhěnduō",
-"de",
-""
-],
-"py": "Wǒ juéde xiànzài tā de shēnghuó bǐ yǐqián yīnggāi shì xìngfú hěnduōhěnduō de.",
-"tr": "I think her life now must be much, much happier than before.",
-"clip": [
-"audio-6/031.webm",
-940.63,
-946.52
-],
-"srcl": "播客 · 031"
-},
-{
-"c": "yiqian",
-"s": "差别 只是 {以前} 在 中原 打仗 ， 现在 在 选票 上 打 。",
-"tp": [
-"chābié",
-"zhǐshì",
-"yǐqián",
-"zài",
-"Zhōngyuán",
-"dǎzhàng",
-"",
-"xiànzài",
-"zài",
-"xuǎnpiào",
-"shàng",
-"dǎ",
-""
-],
-"py": "Chābié zhǐshì yǐqián zài zhōngyuán dǎzhàng, xiànzài zài xuǎnpiào shàng dǎ.",
-"tr": "The only difference is that they used to fight on the Central Plains, and now they fight on the ballot.",
-"clip": [
-"audio-6/035.webm",
-1058.09,
-1061.71
-],
-"srcl": "播客 · 035"
-},
-{
-"c": "yiqian",
-"s": "是 啊 ， 我 自己 {以前} 也 跟 你 一模一样 。",
-"tp": [
-"shì",
-"a",
-"",
-"wǒ",
-"zìjǐ",
-"yǐqián",
-"yě",
-"gēn",
-"nǐ",
-"yìmúyíyàng",
-""
-],
-"py": "Shì a, wǒ zìjǐ yǐqián yě gēn nǐ yìmúyíyàng.",
-"tr": "Yes, I used to be exactly the same.",
-"clip": [
-"audio-6/077.webm",
-813.37,
-816.56
-],
-"srcl": "播客 · 077"
-},
-{
-"c": "yiqian",
-"s": "你们 必须 在 午夜 {以前} 找到 第十三个 门 。",
-"tp": [
-"nǐmen",
-"bìxū",
-"zài",
-"wǔyè",
-"yǐqián",
-"zhǎodào",
-"dìshísāngè",
-"mén",
-""
-],
-"py": "Nǐmen bìxū zài wǔyè yǐqián zhǎodào dìshísāngè mén.",
-"tr": "You must find the thirteenth door before midnight.",
-"clip": [
-"audio-7/002.webm",
-667.57,
-670.32
-],
-"srcl": "雾中信 · 002"
-},
-{
 "c": "fanzheng",
 "s": "算了 ， {反正} 没 时间 了 。",
 "tp": [
@@ -824,47 +507,52 @@
 },
 {
 "c": "yihou",
-"s": "沈夜 看着 他 ， 很 久 {以后} 才 说 。",
+"s": "我 听 了 {以后} 觉得 很 难受 。",
 "tp": [
-"shěnyè",
-"kànzhe",
-"tā",
-"",
-"hěn",
-"jiǔ",
+"wǒ",
+"tīng",
+"le",
 "yǐhòu",
-"cái",
-"shuō",
+"juéde",
+"hěn",
+"nánshòu",
 ""
 ],
-"py": "Shěn Yè kànzhe tā, hěn jiǔ yǐhòu cái shuō.",
-"tr": "Shen Ye looked at him, and only after a long time did he answer:",
+"py": "Wǒ tīng le yǐhòu juéde hěn nánshòu.",
+"tr": "I felt awful when I heard that.",
 "clip": [
-"audio-7/001.webm",
-979.39,
-981.91
+"audio-3/016.webm",
+238.68,
+240.83
 ],
-"srcl": "雾中信 · 001"
+"srcl": "听力 2 · 016"
 },
 {
 "c": "yihou",
-"s": "你 {以后} 想 去 哪里 ？",
+"s": "他 没 说 {以后} 儿子 养老 什么 的 ， 让 你 回去 ？",
 "tp": [
-"nǐ",
+"tā",
+"méi",
+"shuō",
 "yǐhòu",
-"xiǎng",
-"qù",
-"nǎlǐ",
+"érzi",
+"yǎnglǎo",
+"shénme",
+"de",
+"",
+"ràng",
+"nǐ",
+"huíqu",
 ""
 ],
-"py": "Nǐ yǐhòu xiǎng qù nǎlǐ?",
-"tr": "Where do you want to go from here?",
+"py": "Tā méi shuō yǐhòu érzi yǎnglǎo shénme de, ràng nǐ huíqù?",
+"tr": "He never said his son should look after him in old age, that you should go back?",
 "clip": [
-"audio-7/002.webm",
-1401.35,
-1402.44
+"audio-6/065.webm",
+738.92,
+742.16
 ],
-"srcl": "雾中信 · 002"
+"srcl": "播客 · 065"
 },
 {
 "c": "keshi",
@@ -1179,6 +867,326 @@
 63.07
 ],
 "srcl": "雾中信 · 002"
+},
+{
+"c": "yiqian",
+"s": "过年 {以前} ， 一定 要 把 房子 打扫 干净 。",
+"tp": [
+"guònián",
+"yǐqián",
+"",
+"yídìng",
+"yào",
+"bǎ",
+"fángzi",
+"dǎsǎo",
+"gānjìng",
+""
+],
+"py": "Guònián yǐqián, yídìng yào bǎ fángzi dǎsǎo gānjìng.",
+"tr": "Before New Year, you must clean the house thoroughly.",
+"clip": [
+"audio-2/073.webm",
+10.34,
+15.49
+],
+"srcl": "听力 1 · 073"
+},
+{
+"c": "yiqian",
+"s": "八十年代 {以前} ， 所有 的 住房 都 是 由 工作 单位 提供 的 。",
+"tp": [
+"bāshíniándài",
+"yǐqián",
+"",
+"suǒyǒu",
+"de",
+"zhùfáng",
+"dōu",
+"shì",
+"yóu",
+"gōngzuò",
+"dānwèi",
+"tígōng",
+"de",
+""
+],
+"py": "Bāshí niándài yǐqián, suǒyǒu de zhùfáng dōu shì yóu gōngzuò dānwèi tígōng de.",
+"tr": "Before the 1980s, all housing was provided by the work unit.",
+"clip": [
+"audio-2/119.webm",
+23.59,
+30.05
+],
+"srcl": "听力 1 · 119"
+},
+{
+"c": "yiqian",
+"s": "中国 东汉 {以前} ， 人们 通常 用 竹子 和 丝绸 来 记载 文字 。",
+"tp": [
+"Zhōngguó",
+"Dōng Hàn",
+"yǐqián",
+"",
+"rénmen",
+"tōngcháng",
+"yòng",
+"zhúzi",
+"hé",
+"sīchóu",
+"lái",
+"jìzǎi",
+"wénzì",
+""
+],
+"py": "Zhōngguó Dōng Hàn yǐqián, rénmen tōngcháng yòng zhúzi hé sīchóu lái jìzǎi wénzì.",
+"tr": "Before the Eastern Han, people in China usually used bamboo and silk to record writing.",
+"clip": [
+"audio-4/159.webm",
+17.18,
+22.82
+],
+"srcl": "听力 2 · 159"
+},
+{
+"c": "yiqian",
+"s": "但 在 很久很久 {以前} ， 记录 信息 可 没 这么 方便 。",
+"tp": [
+"dàn",
+"zài",
+"hěnjiǔhěnjiǔ",
+"yǐqián",
+"",
+"jìlù",
+"xìnxī",
+"kě",
+"méi",
+"zhème",
+"fāngbiàn",
+""
+],
+"py": "Dàn zài hěn jiǔ hěn jiǔ yǐqián, jìlù xìnxī kě méi zhème fāngbiàn.",
+"tr": "But long, long ago, recording information wasn't so easy.",
+"clip": [
+"audio-4/169.webm",
+14.04,
+18.27
+],
+"srcl": "听力 2 · 169"
+},
+{
+"c": "yiqian",
+"s": "在 二月 十三号 {以前} ， 马加爵 买 了 杀人 的 工具 。",
+"tp": [
+"zài",
+"Èryuè",
+"shísānhào",
+"yǐqián",
+"",
+"mǎjiājué",
+"mǎi",
+"le",
+"shārén",
+"de",
+"gōngjù",
+""
+],
+"py": "Zài èryuè shísānhào yǐqián, Mǎ Jiājué mǎi le shārén de gōngjù.",
+"tr": "Before 13 February, Ma Jiajue bought a tool for killing.",
+"clip": [
+"audio-6/007.webm",
+210.18,
+218.58
+],
+"srcl": "播客 · 007"
+},
+{
+"c": "yiqian",
+"s": "来 法国 {以前} ， 老王 什么 法国菜 都 没吃过 。",
+"tp": [
+"lái",
+"Fǎguó",
+"yǐqián",
+"",
+"lǎowáng",
+"shénme",
+"fǎguócài",
+"dōu",
+"méichīguò",
+""
+],
+"py": "Lái Fǎguó yǐqián, Lǎo Wáng shénme Fǎguó cài dōu méi chī guo.",
+"tr": "Before coming to France, Lao Wang had never had any French food.",
+"clip": [
+"audio-1/047.webm",
+46.25,
+52.19
+],
+"srcl": "听力 1 · 047"
+},
+{
+"c": "yiqian",
+"s": "三十岁 {以前} 我 不 可能 尴尬 啊 。",
+"tp": [
+"sānshísuì",
+"yǐqián",
+"wǒ",
+"bù",
+"kěnéng",
+"gāngà",
+"a",
+""
+],
+"py": "Sānshísuì yǐqián wǒ bù kěnéng gāngà a.",
+"tr": "Before thirty, I was never awkward.",
+"clip": [
+"audio-6/037.webm",
+2362.83,
+2366.31
+],
+"srcl": "播客 · 037"
+},
+{
+"c": "yiqian",
+"s": "我 发现 现在 澳门 的 经济 也 没 {以前} 好 了 。",
+"tp": [
+"wǒ",
+"fāxiàn",
+"xiànzài",
+"Àomén",
+"de",
+"jīngjì",
+"yě",
+"méi",
+"yǐqián",
+"hǎo",
+"le",
+""
+],
+"py": "Wǒ fāxiàn xiànzài àomén de jīngjì yě méi yǐqián hǎo le.",
+"tr": "I've noticed Macau's economy isn't as good as it was.",
+"clip": [
+"audio-6/061.webm",
+554.37,
+557.13
+],
+"srcl": "播客 · 061"
+},
+{
+"c": "yiqian",
+"s": "那 吃 完 晚饭 到 睡觉 {以前} ， 这 段时间 你们 会 做 什么 ？",
+"tp": [
+"nà",
+"chī",
+"wán",
+"wǎnfàn",
+"dào",
+"shuìjiào",
+"yǐqián",
+"",
+"zhè",
+"duànshíjiān",
+"nǐmen",
+"huì",
+"zuò",
+"shénme",
+""
+],
+"py": "Nà chī wán wǎnfàn dào shuìjiào yǐqián, zhè Duànshíjiān nǐmen huì zuò shénme?",
+"tr": "So between dinner and bedtime, what do you do?",
+"clip": [
+"audio-6/066.webm",
+370.33,
+375.71
+],
+"srcl": "播客 · 066"
+},
+{
+"c": "yiqian",
+"s": "那 我们 再 来 看看 睡觉 {以前} 的 事情 吧 。",
+"tp": [
+"nà",
+"wǒmen",
+"zài",
+"lái",
+"kànkan",
+"shuìjiào",
+"yǐqián",
+"de",
+"shìqing",
+"ba",
+""
+],
+"py": "Nà wǒmen zài lái kànkan shuìjiào yǐqián de shìqing ba.",
+"tr": "Now let's look at what we do before bed.",
+"clip": [
+"audio-6/069.webm",
+1300.66,
+1303.44
+],
+"srcl": "播客 · 069"
+},
+{
+"c": "yiqian",
+"s": "我们 家 {以前} 一定 要 守到 凌晨 12 点 ， 听 着 外面 的 钟声 响起 。",
+"tp": [
+"wǒmen",
+"jiā",
+"yǐqián",
+"yídìng",
+"yào",
+"shǒudào",
+"língchén",
+"",
+"diǎn",
+"",
+"tīng",
+"zhe",
+"wàimiàn",
+"de",
+"zhōngshēng",
+"xiǎngqǐ",
+""
+],
+"py": "Wǒmen jiā yǐqián yídìng yào shǒudào língchén 12 diǎn, tīng zhe wàimiàn de Zhōngshēng xiǎngqǐ.",
+"tr": "We always used to stay up until midnight and listen to the bells ringing outside.",
+"clip": [
+"audio-6/070.webm",
+1005.68,
+1011.3
+],
+"srcl": "播客 · 070"
+},
+{
+"c": "yiqian",
+"s": "一家人 吃饭 {以前} ， 还 会 叫 她 的 名字 ， 请 她 一 起来 用餐 。",
+"tp": [
+"yījiārén",
+"chīfàn",
+"yǐqián",
+"",
+"hái",
+"huì",
+"jiào",
+"tā",
+"de",
+"míngzi",
+"",
+"qǐng",
+"tā",
+"yī",
+"qilai",
+"yòngcān",
+""
+],
+"py": "Yìjiārén chīfàn yǐqián, hái huì jiào tā de míngzi, qǐng tā yì qǐlai yòngcān.",
+"tr": "Before eating, the family calls her name and invites her to join the meal.",
+"clip": [
+"audio-6/073.webm",
+399.33,
+403.35
+],
+"srcl": "播客 · 073"
 },
 {
 "c": "yinwei",
@@ -7665,184 +7673,6 @@
 "srcl": "神秘的电话 · 005"
 },
 {
-"c": "zaishuo",
-"s": "好 ， 那 我们 {再说} 回 黄仁勋 的 这个 故事 啊 。",
-"tp": [
-"hǎo",
-"",
-"nà",
-"wǒmen",
-"zàishuō",
-"huí",
-"Huáng Rénxūn",
-"de",
-"zhège",
-"gùshi",
-"a",
-""
-],
-"py": "Hǎo, nà wǒmen zàishuō huí huángrénxūn de zhège gùshì a.",
-"tr": "OK, let's get back to Jensen Huang's story.",
-"clip": [
-"audio-6/022.webm",
-265.4,
-271.27
-],
-"srcl": "播客 · 022"
-},
-{
-"c": "zaishuo",
-"s": "就 一直 ， 他们 也 都 一直 知道 ， 就是 他们 也 没有 {再说} 什么 。",
-"tp": [
-"jiù",
-"yìzhí",
-"",
-"tāmen",
-"yě",
-"dōu",
-"yìzhí",
-"zhīdào",
-"",
-"jiùshì",
-"tāmen",
-"yě",
-"méiyǒu",
-"zàishuō",
-"shénme",
-""
-],
-"py": "Jiù yìzhí, tāmen yě dōu yìzhí zhīdào, jiùshì tāmen yě méiyǒu zàishuō shénme.",
-"tr": "they've always known, and they've never said anything more about it.",
-"clip": [
-"audio-6/060.webm",
-272.25,
-275.53
-],
-"srcl": "播客 · 060"
-},
-{
-"c": "zaishuo",
-"s": "等 一会儿 {再说} 这个 。",
-"tp": [
-"děng",
-"yíhuìr",
-"zàishuō",
-"zhège",
-""
-],
-"py": "Děng yíhuìr zàishuō zhège.",
-"tr": "Let's come back to that.",
-"clip": [
-"audio-6/060.webm",
-1889.31,
-1890.69
-],
-"srcl": "播客 · 060"
-},
-{
-"c": "zaishuo",
-"s": "那么 一会儿 等 我 过 完关 {再说} 吧 。",
-"tp": [
-"nàme",
-"yíhuìr",
-"děng",
-"wǒ",
-"guo",
-"wánguān",
-"zàishuō",
-"ba",
-""
-],
-"py": "Nàme yíhuìr děng wǒ guò wánguān zàishuō ba.",
-"tr": "I'll tell you more once I'm through.",
-"clip": [
-"audio-6/061.webm",
-26.28,
-28.56
-],
-"srcl": "播客 · 061"
-},
-{
-"c": "zaishuo",
-"s": "{再说} 第四个 感触 ， 就是 人工智能 的 发展 。",
-"tp": [
-"zàishuō",
-"dìsìgè",
-"gǎnchù",
-"",
-"jiùshì",
-"réngōngzhìnéng",
-"de",
-"fāzhǎn",
-""
-],
-"py": "Zàishuō dìsìgè gǎnchù, jiùshì réngōngzhìnéng de fāzhǎn.",
-"tr": "Now the fourth: the development of AI.",
-"clip": [
-"audio-6/062.webm",
-564.55,
-567.23
-],
-"srcl": "播客 · 062"
-},
-{
-"c": "zaishuo",
-"s": "{再说} ， 天天 在 外面 吃 ， 花 的 钱 也 不少 。",
-"tp": [
-"zàishuō",
-"",
-"tiāntiān",
-"zài",
-"wàimiàn",
-"chī",
-"",
-"huā",
-"de",
-"qián",
-"yě",
-"bùshǎo",
-""
-],
-"py": "Zàishuō, tiāntiān zài wàimiàn chī, huā de qián yě bùshǎo.",
-"tr": "Besides, eating out every day costs quite a lot.",
-"clip": [
-"audio-6/069.webm",
-398.01,
-401.47
-],
-"srcl": "播客 · 069"
-},
-{
-"c": "zaishuo",
-"s": "那个 姓李 的 队长 做 了 一个 噤声 的 手势 ， 想要 走 出去 {再说} 。",
-"tp": [
-"nàge",
-"xìnglǐ",
-"de",
-"duìzhǎng",
-"zuò",
-"le",
-"yīge",
-"jìnshēng",
-"de",
-"shǒushì",
-"",
-"xiǎngyào",
-"zǒu",
-"chūqu",
-"zàishuō",
-""
-],
-"py": "Nàge xìnglǐ de duìzhǎng zuò le yígè jìnshēng de shǒushì, xiǎngyào zǒu chūqù zàishuō.",
-"tr": "The captain, whose name was Li, signalled for silence and wanted to go outside to talk.",
-"clip": [
-"audio-5/002.webm",
-155.15,
-161.86
-],
-"srcl": "神秘的电话 · 002"
-},
-{
 "c": "xiang_yiyang",
 "s": "不要 {像} 我 {一样} ， 一买 就 买 最贵 的 。",
 "tp": [
@@ -10203,6 +10033,56 @@
 74.52
 ],
 "srcl": "播客 · 058"
+},
+{
+"c": "zaishuo",
+"s": "{再说} 第四个 感触 ， 就是 人工智能 的 发展 。",
+"tp": [
+"zàishuō",
+"dìsìgè",
+"gǎnchù",
+"",
+"jiùshì",
+"réngōngzhìnéng",
+"de",
+"fāzhǎn",
+""
+],
+"py": "Zàishuō dìsìgè gǎnchù, jiùshì réngōngzhìnéng de fāzhǎn.",
+"tr": "Now the fourth: the development of AI.",
+"clip": [
+"audio-6/062.webm",
+564.55,
+567.23
+],
+"srcl": "播客 · 062"
+},
+{
+"c": "zaishuo",
+"s": "{再说} ， 天天 在 外面 吃 ， 花 的 钱 也 不少 。",
+"tp": [
+"zàishuō",
+"",
+"tiāntiān",
+"zài",
+"wàimiàn",
+"chī",
+"",
+"huā",
+"de",
+"qián",
+"yě",
+"bùshǎo",
+""
+],
+"py": "Zàishuō, tiāntiān zài wàimiàn chī, huā de qián yě bùshǎo.",
+"tr": "Besides, eating out every day costs quite a lot.",
+"clip": [
+"audio-6/069.webm",
+398.01,
+401.47
+],
+"srcl": "播客 · 069"
 },
 {
 "c": "duile",

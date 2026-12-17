@@ -1180,16 +1180,6 @@
 "srcl": "Hören · Der mysteriöse Mord in Zimmer 1046"
 },
 {
-"c": "als",
-"s": "Okay, doch öfter, {als} man glauben würde.",
-"clip": [
-"audio-de/v24.webm",
-1023.88,
-1026.52
-],
-"srcl": "Hören · Wie verteidigen die Eurofighter-Piloten Österreich?"
-},
-{
 "c": "nicht_nur",
 "s": "Also {nicht} {nur} das Backen ist mein Leben, {sondern} {auch} den Betrieb zu führen, mache ich total gerne.",
 "clip": [
@@ -1331,16 +1321,6 @@
 },
 {
 "c": "das_heisst",
-"s": "{Das} {heißt}, Sie sitzen in der Philharmonie, neben Ihnen sitzt ein Terrorist, dann kann der erschossen werden.",
-"clip": [
-"audio-de/v12.webm",
-2344.91,
-2351.46
-],
-"srcl": "Hören · Ferdinand von Schirach: Darf man im Ausnahmefall foltern?"
-},
-{
-"c": "das_heisst",
 "s": "{Das} {heißt}, du bist ja so überzeugt davon, dass du 500 Jahre alt werden wirst?",
 "clip": [
 "audio-de/v15.webm",
@@ -1368,6 +1348,16 @@
 2523.46
 ],
 "srcl": "Hören · Wie verteidigen die Eurofighter-Piloten Österreich?"
+},
+{
+"c": "das_heisst",
+"s": "{Das} {heißt}, das Heldentum ist erfordert.",
+"clip": [
+"audio-de/v12.webm",
+2762.44,
+2765.09
+],
+"srcl": "Hören · Ferdinand von Schirach: Darf man im Ausnahmefall foltern?"
 },
 {
 "c": "stattdessen",
@@ -1720,116 +1710,6 @@
 "srcl": "Hören · Wie verteidigen die Eurofighter-Piloten Österreich?"
 },
 {
-"c": "daher",
-"s": "Von {daher} würden wir vielleicht einen moderaten Vorschlag machen, hinter dem wir alle stehen.",
-"clip": [
-"audio-de/u01.webm",
-1482.59,
-1486.53
-],
-"srcl": "Hören · Brauchen wir ein bedingungsloses Grundeinkommen?"
-},
-{
-"c": "daher",
-"s": "Also von {daher} da kann ich leider nicht ganz mitgehen bei dem Thema.",
-"clip": [
-"audio-de/u04.webm",
-1722.31,
-1727.63
-],
-"srcl": "Hören · Krieg in Europa: Muss die Wehrpflicht zurück?"
-},
-{
-"c": "daher",
-"s": "{Daher} gerät ihr Mann schnell in den Fokus der Ermittlungen.",
-"clip": [
-"audio-de/v01.webm",
-960.84,
-963.87
-],
-"srcl": "Hören · Kurt-Werner Wichmann: Wie viele Menschen hat er getötet?"
-},
-{
-"c": "daher",
-"s": "Uran ist eine endliche Ressource und {daher} langfristig nicht nachhaltig.",
-"clip": [
-"audio-de/v02.webm",
-1205.45,
-1214.69
-],
-"srcl": "Hören · Was wirklich für und gegen Atomkraft spricht"
-},
-{
-"c": "daher",
-"s": "{Daher} können die ökologischen Folgen schwerwiegend sein.",
-"clip": [
-"audio-de/v02.webm",
-1302.85,
-1311.1
-],
-"srcl": "Hören · Was wirklich für und gegen Atomkraft spricht"
-},
-{
-"c": "daher",
-"s": "Von {daher} freue ich mich jedes Mal, wenn ich in den OP gehen darf.",
-"clip": [
-"audio-de/v09.webm",
-58.25,
-61.94
-],
-"srcl": "Hören · Nach dem Medizinstudium: Einsatz für die Unfallchirurgin"
-},
-{
-"c": "daher",
-"s": "Von {daher} bin ich beruhigt.",
-"clip": [
-"audio-de/v09.webm",
-683.88,
-685.65
-],
-"srcl": "Hören · Nach dem Medizinstudium: Einsatz für die Unfallchirurgin"
-},
-{
-"c": "daher",
-"s": "{Daher} ist Toilettenpapier immer noch dran.",
-"clip": [
-"audio-de/v07.webm",
-860.07,
-863.76
-],
-"srcl": "Hören · Er putzt die öffentlichen Klos in Stuttgart"
-},
-{
-"c": "daher",
-"s": "Von {daher} rufen wir erst bei der Leitstelle an, dann füllen wir noch das Wasser auf.",
-"clip": [
-"audio-de/v08.webm",
-418.31,
-424.64
-],
-"srcl": "Hören · Einsatz mit dem Kriseninterventionsteam: Wie hilft man, wenn alles zerbricht?"
-},
-{
-"c": "daher",
-"s": "Und {daher} kommt der Begriff.",
-"clip": [
-"audio-de/v12.webm",
-170.71,
-172.08
-],
-"srcl": "Hören · Ferdinand von Schirach: Darf man im Ausnahmefall foltern?"
-},
-{
-"c": "daher",
-"s": "Von {daher} sehen wir einfach anhand dieser Zahl, dass das eine unglaubliche Zerstörung ausgelöst hat.",
-"clip": [
-"audio-de/v21.webm",
-153.19,
-158.95
-],
-"srcl": "Hören · Gewaltige Explosion in Serbien: Was wir wissen"
-},
-{
 "c": "jedenfalls",
 "s": "Naja, also {jedenfalls}, Sanktionen klingt ja so drakonisch.",
 "clip": [
@@ -1958,66 +1838,6 @@
 613.58
 ],
 "srcl": "Hören · Warum gerade jeder aus diesem EU-Land flieht"
-},
-{
-"c": "nachdem",
-"s": "Erst mal musst du dann ja, je {nachdem} wie alt du bist, sowieso die Schule machen.",
-"clip": [
-"audio-de/u03.webm",
-462.24,
-466.13
-],
-"srcl": "Hören · Kein Bock mehr auf Ausbildung und Handwerk?"
-},
-{
-"c": "nachdem",
-"s": "{Nachdem} das Kältemittel verdampft ist, geht es in den nächsten Schritt des Kreislaufs.",
-"clip": [
-"audio-de/v05.webm",
-209.09,
-213.99
-],
-"srcl": "Hören · Wie funktioniert eigentlich ein Kühlschrank?"
-},
-{
-"c": "nachdem",
-"s": "Je {nachdem}, wie viele Samstage und Feiertage dabei sind, netto.",
-"clip": [
-"audio-de/v07.webm",
-764.12,
-770.34
-],
-"srcl": "Hören · Er putzt die öffentlichen Klos in Stuttgart"
-},
-{
-"c": "nachdem",
-"s": "Kurz {nachdem} ich die Geschichte veröffentlicht habe, ist dasselbe nochmal passiert.",
-"clip": [
-"audio-de/v10.webm",
-262.75,
-266.84
-],
-"srcl": "Hören · Ferdinand von Schirach: Vom Fremdsein in der Welt"
-},
-{
-"c": "nachdem",
-"s": "Ein Jahr später kommt es zu einer neuen Protestwelle, {nachdem} vermummte Männer einen Oppositionspolitiker brutal attackiert haben.",
-"clip": [
-"audio-de/v22.webm",
-1326.41,
-1333.38
-],
-"srcl": "Hören · Das geheime Schlachthaus der serbischen Mafia"
-},
-{
-"c": "nachdem",
-"s": "Keine vier Wochen, {nachdem} Polizeichef Higgins erklärt hatte, Ogden sei für ihn der Täter, schreibt Ruby ihm erneut.",
-"clip": [
-"audio-de/v23.webm",
-1795.37,
-1801.31
-],
-"srcl": "Hören · Der mysteriöse Mord in Zimmer 1046"
 },
 {
 "c": "entweder",
@@ -2318,16 +2138,6 @@
 805.06
 ],
 "srcl": "Hören · Einsatz mit dem Kriseninterventionsteam: Wie hilft man, wenn alles zerbricht?"
-},
-{
-"c": "indem",
-"s": "Beim Widerstandsrecht haben wir eine Person, die den Rechtsstaat verteidigt, {indem} sie den Tyrannen umbringt.",
-"clip": [
-"audio-de/v12.webm",
-2825.35,
-2834.07
-],
-"srcl": "Hören · Ferdinand von Schirach: Darf man im Ausnahmefall foltern?"
 },
 {
 "c": "sobald",
@@ -2900,6 +2710,46 @@
 "srcl": "Hören · Wie verteidigen die Eurofighter-Piloten Österreich?"
 },
 {
+"c": "daher",
+"s": "{Daher} gerät ihr Mann schnell in den Fokus der Ermittlungen.",
+"clip": [
+"audio-de/v01.webm",
+960.84,
+963.87
+],
+"srcl": "Hören · Kurt-Werner Wichmann: Wie viele Menschen hat er getötet?"
+},
+{
+"c": "daher",
+"s": "Uran ist eine endliche Ressource und {daher} langfristig nicht nachhaltig.",
+"clip": [
+"audio-de/v02.webm",
+1205.45,
+1214.69
+],
+"srcl": "Hören · Was wirklich für und gegen Atomkraft spricht"
+},
+{
+"c": "daher",
+"s": "{Daher} können die ökologischen Folgen schwerwiegend sein.",
+"clip": [
+"audio-de/v02.webm",
+1302.85,
+1311.1
+],
+"srcl": "Hören · Was wirklich für und gegen Atomkraft spricht"
+},
+{
+"c": "daher",
+"s": "{Daher} ist Toilettenpapier immer noch dran.",
+"clip": [
+"audio-de/v07.webm",
+860.07,
+863.76
+],
+"srcl": "Hören · Er putzt die öffentlichen Klos in Stuttgart"
+},
+{
 "c": "sodass",
 "s": "Wärme macht Fett weich und flüssig, {sodass} es sich leichter vom Teller löst, und sie beschleunigt das Spülmittel.",
 "clip": [
@@ -3018,6 +2868,46 @@
 2018.34
 ],
 "srcl": "Hören · Wie verteidigen die Eurofighter-Piloten Österreich?"
+},
+{
+"c": "nachdem",
+"s": "{Nachdem} das Kältemittel verdampft ist, geht es in den nächsten Schritt des Kreislaufs.",
+"clip": [
+"audio-de/v05.webm",
+209.09,
+213.99
+],
+"srcl": "Hören · Wie funktioniert eigentlich ein Kühlschrank?"
+},
+{
+"c": "nachdem",
+"s": "Kurz {nachdem} ich die Geschichte veröffentlicht habe, ist dasselbe nochmal passiert.",
+"clip": [
+"audio-de/v10.webm",
+262.75,
+266.84
+],
+"srcl": "Hören · Ferdinand von Schirach: Vom Fremdsein in der Welt"
+},
+{
+"c": "nachdem",
+"s": "Ein Jahr später kommt es zu einer neuen Protestwelle, {nachdem} vermummte Männer einen Oppositionspolitiker brutal attackiert haben.",
+"clip": [
+"audio-de/v22.webm",
+1326.41,
+1333.38
+],
+"srcl": "Hören · Das geheime Schlachthaus der serbischen Mafia"
+},
+{
+"c": "nachdem",
+"s": "Keine vier Wochen, {nachdem} Polizeichef Higgins erklärt hatte, Ogden sei für ihn der Täter, schreibt Ruby ihm erneut.",
+"clip": [
+"audio-de/v23.webm",
+1795.37,
+1801.31
+],
+"srcl": "Hören · Der mysteriöse Mord in Zimmer 1046"
 },
 {
 "c": "immerhin",

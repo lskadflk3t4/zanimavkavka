@@ -29,7 +29,7 @@ def toks(l):
     return out
 
 
-OK = [i for i, l in enumerate(lines) if not SKIP.search(l['t']) and len(l['t']) < 170 and l['tr']]
+OK = [i for i, l in enumerate(lines) if not SKIP.search(l['t']) and len(l['t']) < 170 and l['tr'] and not re.search('[іїєґў]', l['t'], re.I)]
 TOK = {i: toks(lines[i]) for i in OK}
 
 
@@ -50,11 +50,19 @@ def parses(word, lem):
 
 def lexeme(p):
     """all forms without the bookish variants (водою, рожденье)"""
-    return [f for f in p.lexeme if not any(str(g).startswith('V-') for g in f.tag.grammemes) and not re.search('ьемь?$|ьени[ия]$', f.word)]
+    return [f for f in p.lexeme if not any(str(g).startswith('V-') for g in f.tag.grammemes) and not re.search('ьемь?$|ьени[ия]$|^(хоти|хочут|хочим|хочите|хотишь|хотит)$', f.word) and f.word != 'хоти']
 
 
 def cases(word, lem):
     return {nc(p.tag.case) for p in parses(word, lem) if p.tag.case}
+
+
+def counted(T, j):
+    """два десятилетия, полтора года: after a numeral the noun has the case the numeral asks for"""
+    k = j - 1
+    while k >= 0 and T[k]['p'] and T[k]['p'].tag.POS in ('ADJF', 'PRTF'):
+        k -= 1
+    return k >= 0 and (T[k]['p'] is None or T[k]['p'].tag.POS == 'NUMR' or E(T[k]['w']) in ('полтора', 'полторы', 'несколько', 'сколько', 'много', 'мало'))
 
 
 def head_prep(T, j):
@@ -68,6 +76,10 @@ def head_prep(T, j):
 def gap_clean(li, T, i, j):
     """no punctuation between the words i … j"""
     return not re.search(r'[,.:;!?()«»"—–]', lines[li]['t'][T[i]['b']:T[j]['a']])
+
+
+LEMMA = {'счастие': 'счастье', 'деньга': 'деньги'}
+show = lambda s: LEMMA.get(s, s)
 
 
 def gl(t):
@@ -85,6 +97,8 @@ def nouns():
             if not p or p.tag.POS != 'NOUN' or not t['w'].islower() or len(t['w']) < 4 or 'Fixd' in p.tag or 'Abbr' in p.tag or not free(li, t):
                 continue
             lem, cs = p.normal_form, cases(t['w'], p.normal_form)
+            if counted(T, j):
+                continue
             k = head_prep(T, j)
             why = ''
             if k is not None and gap_clean(li, T, k, j):
@@ -113,7 +127,7 @@ def nouns():
             o = opts(t['w'], [w for w in wrong][:5], 3, random)
             if len(o) < 4:
                 continue
-            out[c].append(item(li, t, o=o, h=lem + (' (pl.)' if num == 'plur' else '') + gl(t), x='%s — %s%s' % (t['w'], why, ', plural' if num == 'plur' else ''), ty=1, _k=lem))
+            out[c].append(item(li, t, o=o, h=show(lem) + (' (pl.)' if num == 'plur' else '') + gl(t), x='%s — %s%s' % (t['w'], why, ', plural' if num == 'plur' else ''), ty=1, _k=lem))
     return out
 
 
@@ -143,9 +157,20 @@ def adjectives():
             if len(o) < 4:
                 continue
             q = [x for x in parses(t['w'], p.normal_form) if x.tag.POS == 'ADJF' and key(x) in good]
-            q = next((x for x in q if nc(x.tag.case) == nc(p.tag.case)), q[0])
+            k = head_prep(T, j + 1)
+            if k is not None and gap_clean(li, T, k, j):
+                ok = PC[E(T[k]['w'])]
+                q = [x for x in q if nc(x.tag.case) in ok]
+                if not q or len({nc(x.tag.case) for x in q}) > 1:
+                    continue
+            elif len({nc(x.tag.case) for x in q}) > 1:
+                # nominative or accusative (or genitive) look the same: say only what is certain
+                if {nc(x.tag.case) for x in q} != {'nomn', 'accs'}:
+                    continue
+            both = {nc(x.tag.case) for x in q} == {'nomn', 'accs'}
+            q = q[0]
             g = {'masc': 'masculine', 'femn': 'feminine', 'neut': 'neuter'}.get(q.tag.gender, '')
-            lab = '%s, %s' % (CN[nc(q.tag.case)], 'plural' if q.tag.number == 'plur' else g)
+            lab = '%s, %s' % ('nominative / accusative (the same form)' if both else CN[nc(q.tag.case)], 'plural' if q.tag.number == 'plur' else g)
             out.append(item(li, t, o=o, h=p.normal_form + gl(t), x='%s %s — %s: the adjective agrees with «%s»' % (t['w'], T[j + 1]['w'], lab, T[j + 1]['w']), ty=1, _k=lab))
     return out
 
@@ -163,7 +188,7 @@ def pronouns():
                 continue
             lem = E(p.normal_form)
             w = E(t['w'])
-            if lem not in F or w == lem and lem != 'себя' or w in ('его', 'ее', 'их') or nc(p.tag.case) == 'nomn':
+            if lem not in F or w == lem and lem != 'себя' or w in ('его', 'ее', 'их') or w == 'им' and not (j and E(T[j - 1]['w']) in PC) or nc(p.tag.case) == 'nomn':
                 continue
             cs = cases(t['w'], p.normal_form)
             pr = E(T[j - 1]['w']) if j and E(T[j - 1]['w']) in PC and gap_clean(li, T, j - 1, j) else None
@@ -198,8 +223,10 @@ def subject(T, j):
         q = T[k]['p']
         if not q or q.tag.POS not in ('NOUN', 'NPRO') or nc(q.tag.case) != 'nomn' or q.tag.number != v.number:
             continue
-        if k and E(T[k - 1]['w']) in PC:
+        if k and (E(T[k - 1]['w']) in PC or E(T[k - 1]['w']) in ('и', 'или', 'ни')):
             continue
+        if q.tag.POS == 'NOUN' and (k > j or 'accs' in cases(T[k]['w'], q.normal_form) and (v.person or v.number == 'plur')):
+            continue            # «Выборы начнут …»: the noun may be the object; «вызывала и …»: there may be a second subject
         if q.tag.POS == 'NPRO' and E(T[k]['w']) not in ('я', 'ты', 'он', 'она', 'оно', 'мы', 'вы', 'они', 'кто', 'это'):
             continue
         if v.person and (q.tag.person or '3per') != v.person:
@@ -218,7 +245,7 @@ def verbs():
         T = TOK[li]
         for j, t in enumerate(T):
             p = t['p']
-            if not p or p.tag.POS != 'VERB' or 'impr' in p.tag or not t['w'].islower() or not free(li, t) or 'Impe' in p.tag or p.normal_form in ('быть', 'мочь'):
+            if not p or p.tag.POS != 'VERB' or 'impr' in p.tag or not t['w'].islower() or not free(li, t) or 'Impe' in p.tag or p.normal_form in ('быть', 'мочь', 'попасть'):
                 continue
             if t['a'] and re.search(r'не\s$', lines[li]['t'][:t['a']]) and False:
                 continue
@@ -253,6 +280,8 @@ def phrases():
                 j += 1
             if j >= len(T) or not T[j]['p'] or T[j]['p'].tag.POS != 'NOUN' or not gap_clean(li, T, i, j):
                 continue
+            if any(not {nc(q.tag.case) for q in parses(T[k]['w'], T[k]['p'].normal_form)} & cases(T[j]['w'], T[j]['p'].normal_form) for k in range(i + 1, j) if T[k]['p'].tag.POS in ('ADJF', 'PRTF')):
+                continue            # «двадцать с лишним лет»: лет does not belong to с
             yield li, i, j, cases(T[j]['w'], T[j]['p'].normal_form)
 
 
@@ -281,7 +310,7 @@ def prepositions():
             tot = cnt['из'] + cnt['с'] + cnt['от']
             same = [q for q in ('из', 'с', 'от') if q != b and not cnt[q]]
             if cnt[b] >= 2 and same:
-                x = {'из': 'из: out of — the opposite of в (в городе → из города)', 'с': 'с: from, off — the opposite of на (на работе → с работы)', 'от': 'от: from a person, a starting point or a cause (от врача, от дома, от страха)'}[b]
+                x = {'из': 'из: out of — the opposite of в (в городе → из города)', 'с': 'с: from, off — the opposite of на (на работе → с работы); with time: since (с утра)', 'от': 'от: from a person, a starting point or a cause (от врача, от дома, от страха)'}[b]
                 frm.append(item(li, t, o=opts(t['w'], same[:2] + other[:1], 3, random), h='', x='«%s» — %s' % (ph, x), _k=b))
         if b in ('в', 'на') and c == {'loct'} and w == b:
             cnt = by[(lem, 'loct')]
@@ -297,8 +326,8 @@ def prepositions():
             f3 = [f.word for f in lexeme(n['p']) if nc(f.tag.case) in ('gent', 'datv') and f.tag.number == n['p'].tag.number and not cases(f.word, lem) & PC[b]]
             # only a plain noun: an adjective in front would give the case away
             if V and f2 and j == i + 1 and not cases(f2[0], lem) & {c1} and abs(T.index(V[0]) - i) < 6:
-                q = 'куда? (motion towards, or a fixed phrase) → accusative' if c1 == 'accs' else 'где? (place, state, time) → ' + CN[c1]
-                wo.append(item(li, n, o=opts(n['w'], f2[:1] + f3[:2], 3, random), h=lem + gl(n), x='«%s» — %s' % (ph, q), ty=1, _k=b + c1))
+                q = 'куда? (motion towards a goal) or a fixed phrase → accusative' if c1 == 'accs' else 'где? (place, state, time) or a fixed phrase → ' + CN[c1]
+                wo.append(item(li, n, o=opts(n['w'], f2[:1] + f3[:2], 3, random), h=show(lem) + gl(n), x='«%s» — %s' % (ph, q), ty=1, _k=b + c1))
         if b not in ('в', 'на', 'из', 'от') and len(c) == 1:
             o = opts(t['w'], [q for q in ('в', 'на', 'из', 'к', 'о', 'для', 'через', 'над', 'без', 'перед', 'после', 'про', 'при') if q != b and not (PC[q] & cs)], 3, random)
             if len(o) == 4:
@@ -435,7 +464,7 @@ def connectors():
         if len(hits) != 1:
             continue
         cid, sp = hits[0]
-        if cid == 'ved' and sp[0][0] > 0 and t[sp[0][0] - 2] != ',' or cid in ('kogda', 'poka') and t.endswith('?') or cid == 'hotya' and 'хотя бы' in t.lower() or cid == 'poka' and not ',' in t or cid in ('inache', 'naoborot', 'kogda') and not (',' in t or sp[0][0] == 0):
+        if cid == 'inache' and re.search(r'иначе (дело|обстоит|говоря|как|чем)', t, re.I) or cid == 'poka' and (sp[0][0] > 0 and t[sp[0][0] - 2] != ',' or 'до тех пор' in t or re.match('.*,? пока (что|не)', t, re.I)) or cid == 'ved' and sp[0][0] > 0 and t[sp[0][0] - 2] != ',' or cid in ('kogda', 'poka') and t.endswith('?') or cid == 'hotya' and 'хотя бы' in t.lower() or cid == 'poka' and not ',' in t or cid in ('inache', 'naoborot', 'kogda') and not (',' in t or sp[0][0] == 0):
             continue
         s, p = '', 0
         for a, b in sp:
@@ -451,35 +480,35 @@ if __name__ == '__main__':
     N = nouns()
     pr, pa = verbs()
     write('ru', recs, [
-        ('gent', 'Родительный · Genitive', 'нет чего? после чего? — nouns in the genitive', pick(N['gent'], 130, 1, lambda i: i['o'][0][-2:])),
-        ('datv', 'Дательный · Dative', 'к чему? по чему? кому? — nouns in the dative', pick(N['datv'], 110, 2, lambda i: i['o'][0][-2:])),
-        ('accs', 'Винительный · Accusative', 'через что? про что? — nouns in the accusative after a preposition', pick(N['accs'], 60, 3)),
-        ('ablt', 'Творительный · Instrumental', 'с чем? кем? чем? — nouns in the instrumental', pick(N['ablt'], 130, 4, lambda i: i['o'][0][-2:])),
-        ('loct', 'Предложный · Prepositional', 'о чём? при чём? — nouns in the prepositional', pick(N['loct'], 70, 5)),
-        ('adj', 'Прилагательные · Adjective endings', 'The adjective agrees with its noun', pick(adjectives(), 150, 6, lambda i: i['_k'])),
-        ('pron', 'Местоимения · Pronouns', 'мне, тебе, ним, собой …', pick(pronouns(), 120, 7, lambda i: i['_k'])),
-        ('pres', 'Настоящее и будущее · Present & future', 'The verb agrees with its subject', pick(pr, 140, 8, lambda i: i['_k'])),
-        ('past', 'Прошедшее · Past tense', '-л, -ла, -ло, -ли', pick(pa, 120, 9, lambda i: i['_k']))])
+        ('gent', 'Родительный · Genitive', 'нет чего? после чего? — nouns in the genitive', pick(N['gent'], 130, 1, lambda i: i['o'][0][-2:], tid='gent')),
+        ('datv', 'Дательный · Dative', 'к чему? по чему? кому? — nouns in the dative', pick(N['datv'], 110, 2, lambda i: i['o'][0][-2:], tid='datv')),
+        ('accs', 'Винительный · Accusative', 'через что? про что? — nouns in the accusative after a preposition', pick(N['accs'], 60, 3, tid='accs')),
+        ('ablt', 'Творительный · Instrumental', 'с чем? кем? чем? — nouns in the instrumental', pick(N['ablt'], 130, 4, lambda i: i['o'][0][-2:], tid='ablt')),
+        ('loct', 'Предложный · Prepositional', 'о чём? при чём? — nouns in the prepositional', pick(N['loct'], 70, 5, tid='loct')),
+        ('adj', 'Прилагательные · Adjective endings', 'The adjective agrees with its noun', pick(adjectives(), 150, 6, lambda i: i['_k'], tid='adj')),
+        ('pron', 'Местоимения · Pronouns', 'мне, тебе, ним, собой …', pick(pronouns(), 120, 7, lambda i: i['_k'], tid='pron')),
+        ('pres', 'Настоящее и будущее · Present & future', 'The verb agrees with its subject', pick(pr, 140, 8, lambda i: i['_k'], tid='pres')),
+        ('past', 'Прошедшее · Past tense', '-л, -ла, -ло, -ли', pick(pa, 120, 9, lambda i: i['_k'], tid='past'))])
     frm, vn, wo, case = prepositions()
     write('rudeprep', recs, [
-        ('vn', 'В или на? · В or на', 'Где? — which of the two goes with this noun', pick(vn, 120, 11, lambda i: i['_k'])),
-        ('wo', 'Где или куда? · Where or where to', 'в школе or в школу — choose the form of the noun', pick(wo, 130, 12, lambda i: i['_k'])),
-        ('from', 'Из, с, от · From', 'Out of, off, from a person or a cause', pick(frm, 100, 13, lambda i: i['_k'])),
-        ('gov', 'Глагол + предлог · Verb + preposition', 'зависеть от, влиять на, бороться с …', pick(government(), 150, 14, lambda i: i['_k'])),
-        ('case', 'Предлог по падежу · Preposition by case', 'The case of the noun tells you which preposition is possible', pick(case, 150, 15, lambda i: i['_k']))])
+        ('vn', 'В или на? · В or на', 'Где? — which of the two goes with this noun', pick(vn, 120, 11, lambda i: i['_k'], tid='vn')),
+        ('wo', 'Где или куда? · Where or where to', 'в школе or в школу — choose the form of the noun', pick(wo, 130, 12, lambda i: i['_k'], tid='wo')),
+        ('from', 'Из, с, от · From', 'Out of, off, from a person or a cause', pick(frm, 100, 13, lambda i: i['_k'], tid='from')),
+        ('gov', 'Глагол + предлог · Verb + preposition', 'зависеть от, влиять на, бороться с …', pick(government(), 150, 14, lambda i: i['_k'], tid='gov')),
+        ('case', 'Предлог по падежу · Preposition by case', 'The case of the noun tells you which preposition is possible', pick(case, 150, 15, lambda i: i['_k'], tid='case'))])
     B = build()
     write('rusatz', recs, [
-        ('short', 'Короткие фразы · Short sentences', '4–6 words', pick(B['short'], 120, 21)),
-        ('q', 'Вопросы · Questions', 'Questions from the recordings', pick(B['q'], 80, 22)),
-        ('neg', 'Не и нет · Negation', 'Where не goes', pick(B['neg'], 100, 23)),
-        ('mod', 'Можно, нужно, хочу … · Modal words', 'можно, надо, нельзя, должен, хотеть, мочь', pick(B['mod'], 80, 24)),
-        ('sub', 'Что, чтобы, если, когда … · Two clauses', 'A main clause and a subordinate clause', pick(B['sub'], 100, 25)),
-        ('kot', 'Который · Relative clauses', 'A clause with который', pick(B['kot'], 60, 26)),
-        ('long', 'Длинные фразы · Longer sentences', '7–10 words', pick(B['long'], 140, 27))])
+        ('short', 'Короткие фразы · Short sentences', '4–6 words', pick(B['short'], 120, 21, tid='short')),
+        ('q', 'Вопросы · Questions', 'Questions from the recordings', pick(B['q'], 80, 22, tid='q')),
+        ('neg', 'Не и нет · Negation', 'Where не goes', pick(B['neg'], 100, 23, tid='neg')),
+        ('mod', 'Можно, нужно, хочу … · Modal words', 'можно, надо, нельзя, должен, хотеть, мочь', pick(B['mod'], 80, 24, tid='mod')),
+        ('sub', 'Что, чтобы, если, когда … · Two clauses', 'A main clause and a subordinate clause', pick(B['sub'], 100, 25, tid='sub')),
+        ('kot', 'Который · Relative clauses', 'A clause with который', pick(B['kot'], 60, 26, tid='kot')),
+        ('long', 'Длинные фразы · Longer sentences', '7–10 words', pick(B['long'], 140, 27, tid='long'))])
     C = connectors()
     out = []
     for cid, I in C.items():
-        I = pick(I, 12, 31, maxlen=140)
+        I = pick(I, 12, 31, maxlen=140, tid='c:' + cid)
         out += I
     print('connectors', len(out), {k: min(12, len(v)) for k, v in C.items()})
     json.dump([dict(c=i['c'], s=i['m'], tr=i['tr'], clip=[recs[i['r']]['au'], round(i['s'], 2), round(i['e'], 2)], srcl='Аудирование · ' + recs[i['r']]['title']) for i in out],

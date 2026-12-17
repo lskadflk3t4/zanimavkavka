@@ -309,17 +309,6 @@
 },
 {
 "c": "chtoby_ne",
-"s": "Семеро покончили с собой, {чтобы} {не} сдаваться в плен.",
-"tr": "Sept hommes se sont donné la mort pour ne pas être faits prisonniers.",
-"clip": [
-"audio-ru/afgan-17.mp3",
-3000.48,
-3003.2
-],
-"srcl": "Аудирование · Афган: война СССР в Афганистане"
-},
-{
-"c": "chtoby_ne",
 "s": "Всё больше молодых людей пытаются любой ценой избежать призыва в армию, {чтобы} {не} оказаться в Афганистане.",
 "tr": "De plus en plus de jeunes gens cherchent à tout prix à éviter le service militaire pour ne pas se retrouver en Afghanistan.",
 "clip": [
@@ -1365,28 +1354,6 @@
 },
 {
 "c": "poka",
-"s": "К нему мы вернёмся в самом конце, а {пока} идём дальше.",
-"tr": "Nous y reviendrons tout à la fin ; pour l'instant, continuons.",
-"clip": [
-"audio-ru/hunger-05.mp3",
-500.92,
-504.22
-],
-"srcl": "Аудирование · «Голодные игры»: вся история"
-},
-{
-"c": "poka",
-"s": "И так будет до тех пор, {пока} последний Ельцинский премьер Владимир Путин остаётся президентом.",
-"tr": "Et il en sera ainsi tant que le dernier Premier ministre d'Eltsine, Vladimir Poutine, restera président.",
-"clip": [
-"audio-ru/premiery-rossii-15.mp3",
-2551.84,
-2557.1
-],
-"srcl": "Аудирование · Премьер-министры России"
-},
-{
-"c": "poka",
 "s": "{Пока} бойцы сороковой армии сражаются с моджахедами, Бабрак Кармаль занимается внутрипартийными разборками и укреплением собственной власти.",
 "tr": "Pendant que les soldats de la 40e armée combattent les moudjahidines, Babrak Karmal s'occupe de régler ses comptes au sein du parti et de renforcer son propre pouvoir.",
 "clip": [
@@ -1409,34 +1376,12 @@
 },
 {
 "c": "poka",
-"s": "Да, какие-то республики {пока} отказывались подписать договор.",
-"tr": "Certes, quelques républiques refusaient encore de signer le traité.",
-"clip": [
-"audio-ru/putch-19.mp3",
-267.17,
-270.57
-],
-"srcl": "Аудирование · Путч в августе 1991: как ГКЧП пытался воскресить СССР"
-},
-{
-"c": "poka",
 "s": "{Пока} Горбачёв отдыхает в Крыму, Крючков в столице плетёт сеть заговора.",
 "tr": "Pendant que Gorbatchev se repose en Crimée, Krioutchkov, dans la capitale, tisse la toile du complot.",
 "clip": [
 "audio-ru/putch-19.mp3",
 404.6,
 409.8
-],
-"srcl": "Аудирование · Путч в августе 1991: как ГКЧП пытался воскресить СССР"
-},
-{
-"c": "poka",
-"s": "Не буду я стрелять, {пока} нет у меня патронов.",
-"tr": "« Non, je ne tirerai pas, tant que je n'ai pas de cartouches. »",
-"clip": [
-"audio-ru/putch-19.mp3",
-1546.37,
-1548.97
 ],
 "srcl": "Аудирование · Путч в августе 1991: как ГКЧП пытался воскресить СССР"
 },
@@ -3087,17 +3032,6 @@
 "audio-ru/pervyi-den-voiny-16.mp3",
 590.13,
 597.25
-],
-"srcl": "Аудирование · Минута в минуту: первый день войны"
-},
-{
-"c": "inache",
-"s": "{Иначе} дело обстоит в Угледаре.",
-"tr": "Il en va autrement à Vouhledar.",
-"clip": [
-"audio-ru/pervyi-den-voiny-16.mp3",
-1534.82,
-1536.7
 ],
 "srcl": "Аудирование · Минута в минуту: первый день войны"
 },
