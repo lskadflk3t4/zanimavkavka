@@ -29,15 +29,24 @@ send each request to the right site. Saved copies keep the short address, so not
 
 **Adding new audio or video:** put the file in zanimavkavka-audio2 (same folder name as the drill expects) and push it there.
 Here, add its path to `MEDIA2_FILES` in `sw.js`, run `python3 tools/build_shell.py` (it copies the list into `shell/app.js`)
-and raise `VERSION`. If you host your own copy under another account, change `MEDIA_BASE` / `MEDIA2_BASE` in `sw.js` and `BASE` in `shell/src/media.js`.
+refresh the sizes with `python3 tools/media_sizes.py <clone of audio> <clone of audio2>` and raise `VERSION`. If you host your own copy under another account, change `MEDIA_BASE` / `MEDIA2_BASE` in `sw.js` and `BASE` in `shell/src/media.js`.
 
 ## Install on your phone
 
 1. Open that address in Chrome on Android while you're online.
-2. Leave it open on Wi-Fi for a while. All audio and video (about 940 MB) downloads in the background.
-3. Use the menu **⋮ → Add to Home screen / Install app**.
+2. Use the menu **⋮ → Add to Home screen / Install app**.
 
-From then on it opens from the home screen and works with no connection.
+From then on it opens from the home screen, and every drill works with no connection. Recordings are the exception: save the ones you need (below).
+
+### Save this recording
+
+Nothing is downloaded by itself: a recording plays over the internet unless you save it, so it costs no storage and only the data you listen to.
+
+- **On a recording's page** (all listening drills): the button *⤓ Save this recording*, with its size. When it is saved it says so; tap twice to remove it.
+- **In the Listening library:** ⤓ in every row does the same. The line at the top shows how many recordings are saved and how much space they take, with *Remove all*.
+- A saved recording works offline everywhere it is used: the 🎧 exercises, connectors, dictation, cards.
+- Recordings that earlier versions downloaded by themselves stay saved until you remove them.
+- Code: `shell/src/save.js`, `sw.js`; sizes in `media-size.json`.
 
 ## Good to know
 
