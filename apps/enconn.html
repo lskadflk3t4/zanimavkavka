@@ -418,6 +418,11 @@ const PCATS=Object.keys(C.cats);
 const inF=c=>S.opt.lv.includes(c.lv)&&S.opt.reg.includes(c.reg);
 const BYCAT={};PCATS.forEach(k=>BYCAT[k]=C.conns.map((c,n)=>[c,n]).filter(a=>a[0].cat===k).sort((a,b)=>(PLV[a[0].lv]-PLV[b[0].lv])||(a[1]-b[1])).map(a=>a[0]));
 const catConns=k=>BYCAT[k].filter(inF);
+/* Chinese: the list by group (as always) or, with the switch on, by HSK level. A level is one more section, with the key "lv:HSK2" */
+const LVSW=C.lang==='zh',byLv=()=>LVSW&&!!S.opt.byLv,LCATS=C.levels.map(l=>'lv:'+l);
+if(LVSW)C.levels.forEach(l=>BYCAT['lv:'+l]=PCATS.reduce((a,k)=>a.concat(BYCAT[k].filter(c=>c.lv===l)),[]));
+const secs=()=>byLv()?LCATS:PCATS,secOf=c=>byLv()?'lv:'+c.lv:c.cat,isLv=k=>/^lv:/.test(k||''),secT=k=>isLv(k)?k.slice(3):C.cats[k];
+const openK=()=>byLv()?'openLv':'openCat';
 let VC=null;  /* the connector page that is open (null: the list) */
 
 /* ---------- 🔁 what comes back when ---------- */
@@ -437,7 +442,7 @@ function startSolo(cid){const P=choose(soloTasks(cid),8,null);P.sort((a,b)=>SOLO
 function mixOf(cat){const all=(cat?catConns(cat):PCATS.reduce((a,k)=>a.concat(catConns(k)),[])).map(c=>c.id),sn=all.filter(seen);
   return S.opt.mixAll||sn.length<2?{ids:all,all:true,n:all.length}:{ids:sn,all:sn.length===all.length,n:all.length}}
 function startMix(cat,dueOnly){VC=null;const due=dueList();let ids=dueOnly?due.slice(0,10):mixOf(cat).ids;if(!ids.length)return;
-  const kinds=cat?MIXC:MIXE,D=new Set(due);const P=ids.reduce((a,c)=>a.concat(tasksOf(c,kinds)),[]);
+  const kinds=cat&&!isLv(cat)?MIXC:MIXE,D=new Set(due);const P=ids.reduce((a,c)=>a.concat(tasksOf(c,kinds)),[]);
   startP(shuffle(choose(P,dueOnly?Math.min(10,ids.length*2):10,D)),{kind:'mix',cat:cat||null,due:!!dueOnly})}
 function mixLine(cat){const m=mixOf(cat),d=m.ids.filter(c=>dueList().includes(c)).length;
   return (m.all?`all ${m.n} connectors`:`the ${m.ids.length} you've practised`)+(d?` · ${d} due today`:'')}
@@ -449,25 +454,25 @@ summary=function(){const r=R,x=r.f&&r.f.p;if(!x)return pSum0();pSum0();const L=r
   const aw=$('aw'),more=$('more'),big=document.querySelector('.done .big');
   if(aw)aw.onclick=()=>startP(wrong,Object.assign({},x,{again:1}));
   const say=t=>big.insertAdjacentHTML('beforebegin',`<div class="small">${t}</div>`);
-  if(x.kind==='solo'){const c=CONN[x.c],n=rightN(x.c),cs=catConns(c.cat),i=cs.findIndex(y=>y.id===c.id);
+  if(x.kind==='solo'){const c=CONN[x.c],n=rightN(x.c),cs=catConns(secOf(c)),i=cs.findIndex(y=>y.id===c.id);
     say(`<b>${esc(c.f)}</b> · ${n>=NEED?'✓ you know it':`${n} of ${NEED} right first time to know it`}`);
     const nx=cs.slice(i+1).concat(cs.slice(0,Math.max(i,0))).find(y=>!seen(y.id));
     more.textContent='↻ '+c.f+' again';more.onclick=()=>startSolo(x.c);
-    more.insertAdjacentHTML('beforebegin',nx?`<button class="btn pri" id="go" type="button">Next: ${esc(nx.f)} →</button>`:`<button class="btn pri" id="go" type="button">🔀 Mix ${esc(C.cats[c.cat])}</button>`);
+    more.insertAdjacentHTML('beforebegin',nx?`<button class="btn pri" id="go" type="button">Next: ${esc(nx.f)} →</button>`:`<button class="btn pri" id="go" type="button">🔀 Mix ${esc(secT(secOf(c)))}</button>`);
     if(aw)aw.classList.remove('pri');
-    $('go').onclick=()=>{if(nx){VC=nx.id;home()}else{VC=null;startMix(c.cat)}}}
-  else{const left=dueList().length;say(x.due?'🔁 Review':'🔀 '+esc(x.cat?C.cats[x.cat]:'Everything'));
+    $('go').onclick=()=>{if(nx){VC=nx.id;home()}else{VC=null;startMix(secOf(c))}}}
+  else{const left=dueList().length;say(x.due?'🔁 Review':'🔀 '+esc(x.cat?secT(x.cat):'Everything'));
     if(x.due){more.textContent=left?`🔁 ${left} more due`:'All connectors';more.onclick=()=>{if(left)startMix(null,true);else{VC=null;home()}}}
     else{more.textContent='🔀 Another mix';more.onclick=()=>startMix(x.cat)}
     if(!aw)more.classList.add('pri')}
   $('bk').onclick=home};
 
 /* ---------- ① the page of one connector ---------- */
-function connHTML(c){const cs=catConns(c.cat),list=cs.some(y=>y.id===c.id)?cs:BYCAT[c.cat],i=list.findIndex(y=>y.id===c.id),n=rightN(c.id);
+function connHTML(c){const cs=catConns(secOf(c)),list=cs.some(y=>y.id===c.id)?cs:BYCAT[secOf(c)],i=list.findIndex(y=>y.id===c.id),n=rightN(c.id);
   const own=ITEMS.filter(it=>it.c===c.id&&it.src!=='l').slice(0,3),real=ITEMS.filter(it=>it.c===c.id&&it.src==='l'&&it.clip).slice(0,2);
   const pairs=PX&&XD.pairs?XD.pairs.filter(p=>p.ids.includes(c.id)).slice(0,2):[];
   const mark=it=>it.T.map(t=>t.k?`<b>${esc(t.t)}</b>`:esc(t.t)).join(HAN?'':' ').replace(/(['’])(<\/b>)? (?=\S)/g,'$1$2').replace(/\s+([,.;:!?»)])/g,C.lang==='fr'?(m,p)=>/[,.)]/.test(p)?p:m:'$1');
-  return `<button class="back" type="button" id="bk">← ${esc(C.cats[c.cat])}</button><div class="card cpage"><div class="cf">${esc(c.f)}</div><div>${tags(c)}<span class="tag">${level(c.id)===2?'✓ ':''}${MARKT[level(c.id)]}${level(c.id)===1?` · ${n}/${NEED}`:''}</span></div>
+  return `<button class="back" type="button" id="bk">← ${esc(secT(secOf(c)))}</button><div class="card cpage"><div class="cf">${esc(c.f)}</div><div>${tags(c)}<span class="tag">${level(c.id)===2?'✓ ':''}${MARKT[level(c.id)]}${level(c.id)===1?` · ${n}/${NEED}`:''}</span></div>
     <div class="m">${esc(c.m)}</div>${c.nt?`<div class="nt">${esc(c.nt)}</div>`:''}${clsChips(c)}
     <div class="exs">${own.map(it=>`<div class="ex">${mark(it)}${it.py&&S.opt.show?`<div class="pyhint">${esc(it.py)}</div>`:''}${it.tr&&S.opt.show?`<div class="small">${esc(it.tr)}</div>`:''}</div>`).join('')}
     ${real.map((it,j)=>`<div class="ex rl"><button class="pb" type="button" data-rl="${j}" aria-label="Play"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></button><div>${mark(it)}${it.tr&&S.opt.show?`<div class="small">${esc(it.tr)}</div>`:''}</div></div>`).join('')}</div>
@@ -475,25 +480,26 @@ function connHTML(c){const cs=catConns(c.cat),list=cs.some(y=>y.id===c.id)?cs:BY
     <div class="row"><button class="btn pri" type="button" id="go">▶ Practise ${esc(c.f)}</button></div></div>
     <div class="row cnav">${i>0?`<button class="btn" type="button" data-c="${esc(list[i-1].id)}">← ${esc(list[i-1].f)}</button>`:''}<span class="sp"></span>${i<list.length-1?`<button class="btn" type="button" data-c="${esc(list[i+1].id)}">${esc(list[i+1].f)} →</button>`:''}</div>`}
 function connPage(cid){const c=CONN[cid];$('app').innerHTML=connHTML(c);const real=ITEMS.filter(it=>it.c===cid&&it.src==='l'&&it.clip);
-  $('bk').onclick=()=>{VC=null;S.openCat=c.cat;save();home.from=cid;home()};$('go').onclick=()=>startSolo(cid);
+  $('bk').onclick=()=>{VC=null;S[openK()]=secOf(c);save();home.from=cid;home()};$('go').onclick=()=>startSolo(cid);
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{VC=b.dataset.c;home()});
   document.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>playClip(real[+b.dataset.rl],b));scrollTo(0,0)}
 
 /* ---------- the list: categories, their connectors, the mixes ---------- */
-function listHTML(){const cats=PCATS.filter(k=>catConns(k).length);if(S.openCat===undefined||(S.openCat&&!cats.includes(S.openCat)))S.openCat=cats[0];
+function listHTML(){const cats=secs().filter(k=>catConns(k).length),ok0=openK();if(S[ok0]===undefined||(S[ok0]&&!cats.includes(S[ok0])))S[ok0]=cats[0];
   let h=`<button class="set mixall" type="button" id="mixall"><span class="t">🔀 Mix everything<small>${esc(mixLine(null))}</small></span><span class="sc">▶</span></button>
-    <label class="sw"><input type="checkbox" id="onlyp"${S.opt.mixAll?'':' checked'}> Mix only the connectors I've practised</label><div class="sets cats">`;
-  cats.forEach(k=>{const cs=catConns(k),ok=cs.filter(c=>level(c.id)===2).length,open=S.openCat===k;
-    h+=`<section class="ccat${open?' open':''}"><button class="chead" type="button" data-cat="${k}" aria-expanded="${open}"><span class="ar" aria-hidden="true">${open?'▾':'▸'}</span><span class="t">${esc(C.cats[k])}</span><span class="sc">${ok===cs.length?'✓ ':''}${ok}/${cs.length}</span></button>`;
-    if(open){h+=`<div class="crows">${cs.map(c=>{const l=level(c.id);return `<button class="crow" type="button" data-c="${esc(c.id)}"><span class="mk mk${l}" role="img" title="${MARKT[l]}" aria-label="${MARKT[l]}"></span><span class="t">${esc(c.f)}<small>${esc(c.m)}</small></span><span class="sc">${esc(c.lv)}</span></button>`}).join('')}</div>`;
-      if(cs.length>1)h+=`<button class="btn cmix" type="button" data-mix="${k}">🔀 Mix ${esc(C.cats[k])}<small>${esc(mixLine(k))}</small></button>`}
+    <label class="sw"><input type="checkbox" id="onlyp"${S.opt.mixAll?'':' checked'}> Mix only the connectors I've practised</label>${LVSW?`<label class="sw"><input type="checkbox" id="bylv" role="switch"${byLv()?' checked':''}> Order by HSK level (off: by group)</label>`:''}<div class="sets cats">`;
+  cats.forEach(k=>{const cs=catConns(k),ok=cs.filter(c=>level(c.id)===2).length,open=S[ok0]===k;
+    h+=`<section class="ccat${open?' open':''}"><button class="chead" type="button" data-cat="${k}" aria-expanded="${open}"><span class="ar" aria-hidden="true">${open?'▾':'▸'}</span><span class="t">${esc(secT(k))}</span><span class="sc">${ok===cs.length?'✓ ':''}${ok}/${cs.length}</span></button>`;
+    if(open){h+=`<div class="crows">${cs.map(c=>{const l=level(c.id);return `<button class="crow" type="button" data-c="${esc(c.id)}"><span class="mk mk${l}" role="img" title="${MARKT[l]}" aria-label="${MARKT[l]}"></span><span class="t">${esc(c.f)}<small>${esc(c.m)}</small></span><span class="sc"${byLv()?` title="${esc(C.cats[c.cat])}"`:''}>${esc(byLv()?C.cats[c.cat].split(' · ')[0]:c.lv)}</span></button>`}).join('')}</div>`;
+      if(cs.length>1)h+=`<button class="btn cmix" type="button" data-mix="${k}">🔀 Mix ${esc(secT(k))}<small>${esc(mixLine(k))}</small></button>`}
     h+='</section>'});
   h+='</div>';const i=optsHTML();return h+i.slice(i.indexOf('<details class="cfg"'))}
 home=function(){R=null;au.pause();document.body.classList.remove('inround');document.body.classList.toggle('incpage',!!VC);
   if(VC&&CONN[VC])connPage(VC);
   else{$('app').innerHTML=listHTML();bindOpts();
     $('mixall').onclick=()=>startMix(null);$('onlyp').onchange=e=>{S.opt.mixAll=!e.target.checked;save();const y=scrollY;home();scrollTo(0,y)};
-    document.querySelectorAll('.chead').forEach(b=>b.onclick=()=>{const k=b.dataset.cat;S.openCat=S.openCat===k?'':k;save();const top=b.getBoundingClientRect().top;home();
+    if($('bylv'))$('bylv').onchange=e=>{S.opt.byLv=e.target.checked;save();const y=scrollY;home();scrollTo(0,y);$('bylv').focus({preventScroll:true})};
+    document.querySelectorAll('.chead').forEach(b=>b.onclick=()=>{const k=b.dataset.cat;S[openK()]=S[openK()]===k?'':k;save();const top=b.getBoundingClientRect().top;home();
       const n=document.querySelector(`.chead[data-cat="${k}"]`);if(n)scrollTo(0,Math.max(0,scrollY+n.getBoundingClientRect().top-Math.max(0,Math.min(top,120))))});
     document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{VC=b.dataset.c;home()});
     document.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>startMix(b.dataset.mix));
