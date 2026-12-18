@@ -488,7 +488,7 @@ function libRender(){if(!window.__dpLibOn){window.__dpLibOn=1;setTimeout(functio
   var g=G.by[LIB.lang],st=libState();g.items.forEach(function(it){var o=st(it);it._s=o.s;it._t=o.t||0;it._c=libCat(it)});
   var cats=[],ci={};g.items.forEach(function(it){if(!(it._c in ci)){ci[it._c]={n:it._c,items:[]};cats.push(ci[it._c])}ci[it._c].items.push(it)});
   cats.sort(function(a,b){var A=CATORD.indexOf(a.n),B=CATORD.indexOf(b.n);return (A<0?99:A)-(B<0?99:B)});
-  var h='<div class="td lib lib2"><div class="td-top"><div><p class="td-date">Listening library</p><h1>Listen</h1></div></div>';
+  var h='<div class="td lib lib2"><div class="td-top"><div><p class="td-date">Listening library</p><h1>Listen</h1></div></div>'+(window.__dpSave?window.__dpSave.sum():'');
   if(G.list.length>1)h+='<div class="lib-langs" role="tablist" aria-label="Language">'+G.list.map(function(x){return '<button type="button" role="tab" data-lib-lang="'+esc(x.id)+'" aria-selected="'+(x.id===g.id)+'"><span class="ic" aria-hidden="true">'+flagOf(x)+'</span>'+esc(x.label)+'</button>'}).join('')+'</div>';
   /* 1. the category tabs */
   h+='<h2 class="sec">Categories</h2><div class="lib-cats">'+cats.map(function(c){var done=c.items.filter(function(it){return it._s===2}).length,tot=c.items.reduce(function(a,it){return a+it.d},0),pc=Math.round(done*100/c.items.length);
@@ -507,6 +507,7 @@ function libRow(it,showCat,canAdd){var pinned=libPins().indexOf(it.f+'|'+it.p)>=
   return '<li class="s'+it._s+'"><button type="button" class="lib-row" data-lp="'+esc(it.f+'|'+it.p)+'"><span class="st" aria-label="'+['New','Started','Done'][it._s]+'">'+S+'</span><span class="nm"><b>'+esc(it.t||it.e)+'</b>'+(it.e&&it.t?'<small>'+esc(it.e)+'</small>':'')+
     '<small class="mt">'+esc(it.p)+(showCat?' · '+esc(it._c):'')+'</small></span><span class="dur">'+fmtD(it.d)+'</span></button>'+
     (canAdd?'<button type="button" class="lib-add" data-pladd="'+esc(it.f+'|'+it.p)+'" title="Add to a playlist" aria-label="Add '+esc(it.t||it.e)+' to a playlist">＋</button>':'')+
+    (window.__dpSave?window.__dpSave.row(it.f+'|'+it.p):'')+
     '<button type="button" class="lib-pin" data-lpin="'+esc(it.f+'|'+it.p)+'" aria-pressed="'+pinned+'" title="'+(pinned?'Unpin':'Pin')+'" aria-label="'+(pinned?'Unpin ':'Pin ')+esc(it.t||it.e)+'">'+(pinned?'★':'☆')+'</button></li>'}
 /* the drawer: one category's recordings */
 var ldr=null;
