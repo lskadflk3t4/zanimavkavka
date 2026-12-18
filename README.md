@@ -255,6 +255,7 @@ Russian, German and Chinese also have meaning-first exercises:
 **How the drills are organised now (December 2026): one screen, three steps**, in all five languages. The tabs (Path, Review, Free practice, Learn, One by one), the units and the Check are gone; nothing is locked.
 
 - **The list:** the categories (cause, concession, time …), each opening to its connectors, easiest first. ○ not practised yet · ◐ practised · ✓ you know it (at least 6 of its exercises right first time). Level, register and translation are in the settings (⚙).
+- **中文 · Order by HSK level:** a switch above the list. Off (the default): by group. On: one section per level (HSK2–HSK5), inside it group by group, with the group named at the right; the mixes, *Next* and ← → then follow the level. The choice is remembered; results are the same either way.
 - **① Get to know it:** tap a connector for its meaning, where the words go, examples, 🎧 lines from the recordings (Deutsch, 中文) and the connectors it is easily confused with.
 - **② Practise it:** 8 exercises on that connector only, from easy to hard: 🤔 *Does it fit?* (new), what comes next, word order, confusable pairs, build, rewrite, find the mistake, combine. Exercises not yet right come first. Then the next connector is offered.
 - **③ Mix:** 10 exercises from one category or from everything. Mixes use the connectors you've practised (untick the box for all of them); mistakes and due connectors come first.
