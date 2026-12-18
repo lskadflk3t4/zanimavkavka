@@ -44,6 +44,7 @@ Nothing is downloaded by itself: a recording plays over the internet unless you 
 
 - **On a recording's page** (all listening drills): the button *⤓ Save this recording*, with its size. When it is saved it says so; tap twice to remove it.
 - **In the Listening library:** ⤓ in every row does the same. The line at the top shows how many recordings are saved and how much space they take, with *Remove all*.
+- **A whole category:** open it in the Listening library and tap *⤓ Save all … recordings* (total size at the right). They are saved one after another; *Stop* keeps what is already there, and the button then offers only the missing ones. When all are saved, tap twice to remove them.
 - A saved recording works offline everywhere it is used: the 🎧 exercises, connectors, dictation, cards.
 - Recordings that earlier versions downloaded by themselves stay saved until you remove them.
 - Code: `shell/src/save.js`, `sw.js`; sizes in `media-size.json`.
