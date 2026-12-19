@@ -307,7 +307,7 @@ table.endg-info td,table.endg-info th{white-space:normal}
   <header>
     <div class="brand">
       <h1 lang="be">Склоны і спражэнні</h1>
-      <p>Belarusian drill — nouns, adjectives, verbs and prepositions</p>
+      <p>Belarusian drill — nouns, adjectives, numerals, pronouns, verbs and prepositions</p>
     </div>
     <div class="score" aria-live="polite">
       <div><b id="sc-ok">0</b><span>correct</span></div>
@@ -355,7 +355,7 @@ const NOUNS_RAW=`чалавек|m|1|person|чалавек,чалавека,ча�
 лес|m|0|forest|лес,лесу,лесу,лес,лесам,лесе|лясы,лясоў,лясам,лясы,лясамі,лясах|Genitive in -у (з лесу). Yakanne: е → я before the stressed plural ending (лясы).
 край|m|0|land, edge|край,краю,краю,край,краем,краі|краі,краёў,краям,краі,краямі,краях|й-stem: soft endings (краю, краем); locative -і (у краі).
 урок|m|0|lesson|урок,урока,уроку,урок,урокам,уроку|урокі,урокаў,урокам,урокі,урокамі,уроках|Stem in к: locative -у (на ўроку), plural -і.
-конь|m|1|horse|конь,каня,каню,каня,канём,кані|коні,коней,коням,коней,конямі/коньмі,конях|Ending stress in the singular: о → а (каня, канём). Soft stem: locative -і.
+конь|m|1|horse|конь,каня,каню,каня,канём,кані|коні,коней,коням,коней,коньмі/конямі,конях|Ending stress in the singular: о → а (каня, канём). Soft stem: locative -і.
 нож|m|0|knife|нож,нажа,нажу,нож,нажом,нажы|нажы,нажоў,нажам,нажы,нажамі,нажах|Hardened ж: -ы, never -і (нажы). Ending stress: о → а.
 сшытак|m|0|exercise book|сшытак,сшытка,сшытку,сшытак,сшыткам,сшытку|сшыткі,сшыткаў,сшыткам,сшыткі,сшыткамі,сшытках|Fleeting vowel -ак- (сшытка); stem in к → locative -у.
 сад|m|0|garden|сад,саду,саду,сад,садам,садзе|сады,садоў,садам,сады,садамі,садах|Genitive in -у (з саду); locative д → дз (у садзе).
@@ -503,6 +503,8 @@ V.forEach(([i,p,tr,ipr,ipa,pre,ppr,ppa])=>{
   const pr=pre!=null?pfx(pre,ipr):ppr, pa=pre!=null?pfx(pre,ipa):ppa;
   VERBS.push({w:p,asp:'p',tr,partner:i,np:pr.split(','),past:pa.split(','),note:VNOTE[p]||(pre?`Prefixed perfective: ${pre}- + ${i}, conjugated exactly like ${i}.`:'')});});
 const PAIRS=V.map(v=>[v[0],v[1]]);
+/* imperative [ты, вы], verbal adverb (дзеепрыслоўе), passive participle (дзеепрыметнік), with the Russian forms (added) */
+const BYX={"рабіць":{"imp":["рабі","рабіце"],"ger":"робячы","ru":{"imp":["делай","делайте"],"ger":"делая"}},"зрабіць":{"imp":["зрабі","зрабіце"],"ger":"зрабіўшы","ppp":"зроблены","ru":{"imp":["сделай","сделайте"],"ger":"сделав/сделавши","ppp":"сделанный"}},"гаварыць":{"imp":["гавары","гаварыце"],"ger":"гаворачы","ru":{"imp":["говори","говорите"],"ger":"говоря"}},"сказаць":{"imp":["скажы","скажыце"],"ger":"сказаўшы","ppp":"сказаны","ru":{"imp":["скажи","скажите"],"ger":"сказав/сказавши","ppp":"сказанный"}},"чытаць":{"imp":["чытай","чытайце"],"ger":"чытаючы","ru":{"imp":["читай","читайте"],"ger":"читая"}},"прачытаць":{"imp":["прачытай","прачытайце"],"ger":"прачытаўшы","ppp":"прачытаны","ru":{"imp":["прочитай","прочитайте"],"ger":"прочитав/прочитавши","ppp":"прочитанный"}},"пісаць":{"imp":["пішы","пішыце"],"ger":"пішучы","ru":{"imp":["пиши","пишите"]}},"напісаць":{"imp":["напішы","напішыце"],"ger":"напісаўшы","ppp":"напісаны","ru":{"imp":["напиши","напишите"],"ger":"написав/написавши","ppp":"написанный"}},"бачыць":{"ger":"бачачы","ru":{"ger":"видя"}},"убачыць":{"imp":["убач","убачце"],"ger":"убачыўшы","ppp":"убачаны","ru":{"ger":"увидев/увидевши","ppp":"увиденный"}},"чуць":{"ger":"чуючы"},"пачуць":{"imp":["пачуй","пачуйце"],"ger":"пачуўшы","ppp":"пачуты"},"думаць":{"imp":["думай","думайце"],"ger":"думаючы"},"падумаць":{"imp":["падумай","падумайце"],"ger":"падумаўшы"},"ісці":{"imp":["ідзі","ідзіце"],"ger":"ідучы","ru":{"imp":["иди","идите"],"ger":"идя"}},"пайсці":{"imp":["пайдзі","пайдзіце"],"ger":"пайшоўшы"},"ехаць":{"imp":["едзь","едзьце"],"ger":"едучы","ru":{"imp":["поезжай","поезжайте"]}},"паехаць":{"imp":["паедзь","паедзьце"],"ger":"паехаўшы"},"браць":{"imp":["бяры","бярыце"],"ger":"беручы","ru":{"imp":["бери","берите"],"ger":"беря"}},"узяць":{"imp":["вазьмі","вазьміце"],"ger":"узяўшы","ppp":"узяты","ru":{"imp":["возьми","возьмите"],"ger":"взяв/взявши","ppp":"взятый"}},"даваць":{"imp":["давай","давайце"],"ger":"даючы","ru":{"imp":["давай","давайте"],"ger":"давая"}},"даць":{"imp":["дай","дайце"],"ger":"даўшы","ppp":"дадзены","ru":{"imp":["дай","дайте"],"ger":"дав/давши","ppp":"данный"}},"купляць":{"imp":["купляй","купляйце"],"ger":"купляючы","ru":{"imp":["покупай","покупайте"],"ger":"покупая"}},"купіць":{"imp":["купі","купіце"],"ger":"купіўшы","ppp":"куплены","ru":{"imp":["купи","купите"],"ger":"купив/купивши","ppp":"купленный"}},"пачынаць":{"imp":["пачынай","пачынайце"],"ger":"пачынаючы"},"пачаць":{"imp":["пачні","пачніце"],"ger":"пачаўшы","ppp":"пачаты","ru":{"imp":["начни","начните"],"ger":"начав/начавши","ppp":"начатый"}},"разумець":{"imp":["разумей","разумейце"],"ger":"разумеючы","ru":{"imp":["понимай","понимайте"],"ger":"понимая"}},"зразумець":{"imp":["зразумей","зразумейце"],"ger":"зразумеўшы","ppp":"зразуметы","ru":{"imp":["пойми","поймите"],"ger":"поняв/понявши","ppp":"понятый"}},"пытацца":{"imp":["пытайся","пытайцеся"],"ger":"пытаючыся"},"спытацца":{"imp":["спытайся","спытайцеся"],"ger":"спытаўшыся"},"адказваць":{"imp":["адказвай","адказвайце"],"ger":"адказваючы"},"адказаць":{"imp":["адкажы","адкажыце"],"ger":"адказаўшы"},"есці":{"imp":["еш/еж","ешце/ежце"],"ru":{"imp":["ешь","ешьте"]}},"з'есці":{"imp":["з'еш","з'ешце"],"ger":"з'еўшы","ppp":"з'едзены","ru":{"imp":["съешь","съешьте"],"ger":"съев/съевши","ppp":"съеденный"}},"піць":{"imp":["пі","піце"],"ger":"п'ючы","ru":{"imp":["пей","пейте"]}},"выпіць":{"imp":["выпі","выпіце"],"ger":"выпіўшы","ppp":"выпіты"},"вучыць":{"imp":["вучы","вучыце"],"ger":"вучачы"},"вывучыць":{"imp":["вывучы","вывучыце"],"ger":"вывучыўшы","ppp":"вывучаны"},"рыхтаваць":{"imp":["рыхтуй","рыхтуйце"],"ger":"рыхтуючы"},"падрыхтаваць":{"imp":["падрыхтуй","падрыхтуйце"],"ger":"падрыхтаваўшы","ppp":"падрыхтаваны"},"хацець":{"ger":"хочучы"},"захацець":{"imp":["захаці","захаціце"],"ger":"захацеўшы"},"магчы":{"ger":"могучы"},"змагчы":{"imp":["змажы","змажыце"],"ger":"змогшы"},"сустракаць":{"imp":["сустракай","сустракайце"],"ger":"сустракаючы"},"сустрэць":{"imp":["сустрэнь","сустрэньце"],"ger":"сустрэўшы","ppp":"сустрэты"},"забываць":{"imp":["забывай","забывайце"],"ger":"забываючы"},"забыць":{"imp":["забудзь","забудзьце"],"ger":"забыўшы","ppp":"забыты"},"дапамагаць":{"imp":["дапамагай","дапамагайце"],"ger":"дапамагаючы"},"дапамагчы":{"imp":["дапамажы","дапамажыце"],"ger":"дапамогшы"},"званіць":{"imp":["звані","званіце"],"ger":"звонячы"},"пазваніць":{"imp":["пазвані","пазваніце"],"ger":"пазваніўшы"},"чакаць":{"imp":["чакай","чакайце"],"ger":"чакаючы","ru":{"imp":["жди","ждите"]}},"пачакаць":{"imp":["пачакай","пачакайце"],"ger":"пачакаўшы"},"вяртацца":{"imp":["вяртайся","вяртайцеся"],"ger":"вяртаючыся"},"вярнуцца":{"imp":["вярніся","вярніцеся"],"ru":{"imp":["вернись","вернитесь"]},"ger":"вярнуўшыся"},"прыходзіць":{"imp":["прыходзь","прыходзьце"],"ger":"прыходзячы"},"прыйсці":{"imp":["прыйдзі","прыйдзіце"],"ger":"прыйшоўшы","ru":{"imp":["приди","придите"],"ger":"придя"}},"вырашаць":{"imp":["вырашай","вырашайце"],"ger":"вырашаючы"},"вырашыць":{"imp":["вырашы","вырашыце"],"ger":"вырашыўшы","ppp":"вырашаны"}};
 
 /* prepositions: [w, main cases, extra (also accepted), meaning, example] */
 const PREPS=[
@@ -763,7 +765,9 @@ function casePrompts(forms,cases,suffix){const out=[];
   cases.forEach(c=>{const f=forms[c];
     if(f&&typeof f==='object'){out.push({t:CASES[c].en,s:'inanimate · што?'+(suffix?' · '+suffix:''),a:f.in,c});out.push({t:CASES[c].en,s:'animate · каго?'+(suffix?' · '+suffix:''),a:f.an,c});}
     else out.push({t:CASES[c].en,s:CASES[c].q+(suffix?' · '+suffix:''),a:f,c});});return out;}
-const show=a=>a.split('/').join(' / ');
+/* long phrases have many equal variants (-ай / -аю in every word): show the first and the last one, or the first three */
+const show=a=>{const v=a.split('/');if(v.length<4||!v[0].includes(' '))return v.join(' / ');const k=s=>s.replace(/([аоеёяэ])ю(?= |$)/g,'$1й');
+  return v.every(x=>k(x)===k(v[0]))?v[0]+' / '+v[v.length-1]:v.slice(0,3).join(' / ')+' …';};
 const accCell=f=>typeof f==='object'?`${esc(show(f.in))} / ${esc(show(f.an))}`:esc(show(f));
 function caseRef(cols,arrs){return {cols:['',...cols],rows:CASES.map((c,i)=>({h:c.ab+' '+c.be,cells:arrs.map(a=>a?accCell(a[i]):'—')}))};}
 
@@ -812,6 +816,10 @@ function genVerb(){
     if(F.includes('pres')&&impf)v.np.forEach((f,i)=>P.push({t:'Present',s:PERS[i],a:f,k:'pres',i}));
     if(F.includes('fut'))v.np.forEach((f,i)=>P.push({t:'Future',s:PERS[i]+(impf?' · compound':''),a:impf?BUDU[i]+' '+v.w+(sy?'/'+sy[i]:''):f,k:'fut',i}));
     if(F.includes('past'))['ён (m)','яна (f)','яно (n)','яны (pl)'].forEach((s,i)=>P.push({t:'Past',s,a:v.past[i],k:'past',i}));
+    const X=BYX[v.w]||{},rx=X.ru||{};
+    if(F.includes('imp')&&X.imp)X.imp.forEach((a,i)=>P.push({t:'Imperative',s:i?'вы · polite or plural':'ты',a,k:'imp',i,ruF:rx.imp&&rx.imp[i]}));
+    if(F.includes('ger')&&X.ger)P.push({t:'Verbal adverb',s:impf?'дзеепрыслоўе · while doing':'дзеепрыслоўе · having done',a:X.ger,k:'ger',ruF:rx.ger});
+    if(F.includes('ppp')&&X.ppp)P.push({t:'Passive participle',s:'дзеепрыметнік · masculine nominative',a:X.ppp,k:'ppp',ruF:rx.ppp});
     return P;};
   const pool=VERBS.filter(v=>A.includes(v.asp)).map(v=>({v,P:build(v)})).filter(o=>o.P.length);
   if(!pool.length)return null;
@@ -820,8 +828,10 @@ function genVerb(){
   const ref={cols:['','present','future'],rows};
   const ref2=[['Past m / f / n / pl',v.past.map(show).join(', '),'past']];
   const sy=impf?synth(v):null;if(sy)ref2.push(['Synthetic future (also accepted)',sy.join(', '),'syn']);
+  const X=BYX[v.w]||{};if(X.imp)ref2.push(['Imperative ты, вы',X.imp.map(show).join(', '),'imp']);if(X.ger)ref2.push(['Verbal adverb',show(X.ger),'ger']);if(X.ppp)ref2.push(['Passive participle',show(X.ppp),'ppp']);
   let note=v.note;
   if(impf&&F.includes('fut'))note=(note?note+' ':'')+'Imperfective future: буду, будзеш… + infinitive'+(sy?` (the synthetic ${sy[0]}, ${sy[1]}… is accepted too)`:'')+'.';
+  if(F.includes('ger')||F.includes('ppp'))note=(note?note+' ':'')+(impf?'Verbal adverb of the imperfective: -ючы / -учы, -ячы / -ачы, where Russian has -я (чытаючы, читая). Active present participles (Russian читающий) are not used in standard Belarusian: say які чытае.':'Verbal adverb of the perfective: -ўшы after a vowel, -шы after a consonant (прачытаўшы, змогшы).'+(BYX[v.w]&&BYX[v.w].ppp?' Passive participle in -ны / -ты with a single н, no short form: кніга прачытана / прачытаная.':''));
   if(!impf&&F.includes('pres'))note=(note?note+' ':'')+'Perfective verbs have no present tense: their conjugated form is the future.';
   return {word:v.w,tags:[impf?'imperfective':'perfective',/(ся|цца)$/.test(v.w)?'reflexive':''].filter(Boolean),note,
     gloss:`${v.tr} · pair: ${v.partner}`,prompts:P,isVerb:true,verbRef:{ref,ref2},hl:p=>p};
@@ -872,8 +882,8 @@ function renderSettings(){
   if(S.mode==='noun')h+=setGrp('noun',`All (${NOUNS.length})`)+chipGroup('Cases','noun.cases',caseOpts)+chipGroup('Number','noun.num',[['sg','Singular'],['pl','Plural']])+chipGroup('Gender','noun.gen',genOpts);
   if(S.mode==='adj')h+=chipGroup(`Stem type (${ADJS.length} adjectives)`,'adj.types',ADJ_TYPES.map(([k,l])=>[k,`${l} · ${ADJS.filter(a=>a.ty===k).length}`]))+chipGroup('Cases','adj.cases',caseOpts)+chipGroup('Gender & number','adj.gn',[['m','Masc. sg.'],['f','Fem. sg.'],['n','Neut. sg.'],['pl','Plural']]);
   if(S.mode==='combo')h+=setGrp('combo',`All (${NOUNS.length} nouns × ${ADJS.length} adj.)`)+chipGroup('Cases','combo.cases',caseOpts)+chipGroup('Number','combo.num',[['sg','Singular'],['pl','Plural']])+chipGroup('Noun gender','combo.gen',genOpts);
-  if(S.mode==='verb')h+=chipGroup(`Tenses (${VERBS.length} verbs = ${PAIRS.length} pairs)`,'verb.forms',[['pres','Present'],['fut','Future'],['past','Past']])+chipGroup('Aspect','verb.asp',[['i','Imperfective'],['p','Perfective']]);
-  if(S.mode==='pair')h+=chipGroup(`Direction (${PAIRS.length} pairs)`,'pair.dir',[['ip','Imperfective → perfective'],['pi','Perfective → imperfective']]);
+  if(S.mode==='verb')h+=chipGroup(`Forms (${VERBS.length} verbs = ${PAIRS.length} pairs)`,'verb.forms',[['pres','Present'],['fut','Future'],['past','Past'],['imp','Imperative'],['ger','Verbal adverb'],['ppp','Passive participle']])+chipGroup('Aspect','verb.asp',[['i','Imperfective'],['p','Perfective']]);
+  if(S.mode==='pair')h+=chipGroup(`Direction (${PAIRS.length} pairs)`,'pair.dir',[['ip','Imperfective → perfective'],['pi','Perfective → imperfective'],['motion',`Verbs of motion · ${BMOTION.length} pairs`]]);
   if(S.mode==='prep')h+=chipGroup(`Prepositions (${PREPS.length})`,'prep.types',[['one',`One case (${PREPS.filter(p=>p[1].length+p[2].length===1).length})`],['multi',`Several cases (${PREPS.filter(p=>p[1].length+p[2].length>1).length})`]]);
   if(S.mode==='endg')h+=chipGroup('Write the ending of','endg.what',[['noun','Noun'],['adj','Adjective'],['both','Adjective + noun']])
     +`<div class="grp"><h3>Words</h3><div class="chips"><button class="chip" data-set="endg|all" aria-pressed="${S.endg.set==='all'}">All words</button><button class="chip" data-set="endg|regular" aria-pressed="${S.endg.set==='regular'}">Regular only</button><button class="chip" data-set="endg|tricky" aria-pressed="${S.endg.set==='tricky'}">Irregular / tricky only</button></div></div>`
@@ -1587,6 +1597,546 @@ const _checkMK2=check;check=function(){const was=cur&&cur.checked,rv=cur&&cur.re
   try{if(p.choice){const box=document.getElementById('ch-0');m.you=[...box.querySelectorAll('[aria-pressed="true"]')].map(b=>CASES[+b.dataset.ci].en).join(' + ');}
     else m.you=document.getElementById('ans-0').value.trim().slice(0,80);m.t=Date.now();mkSave();}catch(e){}};
 
+
+/* ================================================================================================
+   The drill types of the Russian section, for Belarusian (Dec 2026): Numerals (ten kinds), Pronouns,
+   Verb government, Pronoun + adjective + noun, motion pairs, imperative / verbal adverb / participle,
+   and an optional pronoun in Prep. + Adj. + Noun. Every form was checked against the Belarusian
+   Grammar Database (github.com/Belarus/GrammarDB, CC BY-SA 4.0, official orthography of 2008).
+   ================================================================================================ */
+
+/* ---- accepted spellings: у / ў / ва and з / са are one word; correct variants of words in the bank ---- */
+const ALT_OK={'бацькаў':'бацькоў','акон':'вокнаў','дрэваў':'дрэў','дзіцём':'дзіцем','дзяцьмі':'дзецьмі','сямей':'сем\'яў','дочак':'дачок','сёстраў':'сясцёр','дзвярмі':'дзвярамі'};
+const nbWords=s=>norm(s).replace(/(^| )(ў|ва)(?= |$)/g,'$1у').replace(/(^| )са(?= |$)/g,'$1з').split(' ').map(w=>{for(const k in ALT_OK)if(norm(k)===w)return '~'+norm(ALT_OK[k]);return w;});
+/* numerals: "дзве цэлых / дзясятых" is heard beside "дзве цэлыя / дзясятыя"; an "і" after the whole part is optional */
+const nbNum=s=>s.replace(/(дзве|тры|чатыры) ([а-яіў']+?)([ыі])х(?= |$)/g,(m,a,b,c)=>a+' '+b+c+'я').replace(/(цэл\S+) і /g,'$1 ').replace(/ чым /g,' чым ');
+const _isRightN=isRight;isRight=function(input,ans,isVerb){
+  if(S.mode==='gov')return govPrepMatch(input,ans.split(' … '));
+  if(_isRightN(input,ans,isVerb))return true;
+  if(S.mode==='num'){const u=nbNum(nbWords(input).join(' '));return ans.split('/').some(a=>nbNum(nbWords(a).join(' '))===u);}
+  if(!['noun','combo','trio','pphr'].includes(S.mode))return false;
+  const u=nbWords(input);if(!u.some(w=>w[0]==='~'))return S.mode==='trio'&&ans.split('/').some(a=>nbWords(a).join(' ')===u.join(' '));
+  const same=(x,y)=>x===y||x==='~'+y||y==='~'+x;
+  return ans.split('/').some(a=>{const w=nbWords(a);return w.length===u.length&&w.every((x,i)=>same(x,u[i]));});};
+
+/* ---- helpers shared by the new tabs ---- */
+const nbIn=x=>typeof x==='object'?x.in:x,nbAn=x=>typeof x==='object'?x.an:x;
+const nbTbl=(rows,be)=>`<div class="tbl-wrap"><table class="dref"><tbody>${rows.map(([a,b])=>`<tr><th${be===2?' lang="be"':''}>${esc(a)}</th><td lang="be" style="white-space:normal">${esc(b)}</td></tr>`).join('')}</tbody></table></div>`;
+const BLANK=RegExp('\\[[^\\]]+\\]','g');
+
+/* ============ NUMERALS ============ */
+const nbA=(nom,gen,dat,ins,loc)=>[nom,gen,dat,{in:nom,an:gen},ins,loc];
+const nbS=(nom,obl,ins)=>[nom,obl,obl,nom,ins,obl];
+const BCARD=[
+ {w:'нуль',v:0,f:['нуль','нуля','нулю','нуль','нулём','нулі']},
+ {w:'адзін',v:1,g:{m:['адзін','аднаго','аднаму',{in:'адзін',an:'аднаго'},'адным','адным'],f:['адна','адной','адной','адну','адной/адною','адной'],n:['адно','аднаго','аднаму','адно','адным','адным'],pl:['адны','адных','адным',{in:'адны',an:'адных'},'аднымі','адных']}},
+ {w:'два',v:2,g:{mn:nbA('два','двух','двум','двума','двух'),f:nbA('дзве','дзвюх','дзвюм','дзвюма','дзвюх')},note:'Two keeps its gender in every case: masculine and neuter двух, двум, двума, feminine дзвюх, дзвюм, дзвюма. Russian has only двух, двум, двумя for all genders.'},
+ {w:'тры',v:3,f:nbA('тры','трох','тром','трыма','трох')},{w:'чатыры',v:4,f:nbA('чатыры','чатырох','чатыром','чатырма','чатырох')},
+ {w:'пяць',v:5,f:nbS('пяць','пяці','пяццю')},{w:'шэсць',v:6,f:nbS('шэсць','шасці','шасцю')},{w:'сем',v:7,f:nbS('сем','сямі','сямю')},{w:'восем',v:8,f:nbS('восем','васьмі','васьмю')},
+ {w:'дзевяць',v:9,f:nbS('дзевяць','дзевяці','дзевяццю')},{w:'дзесяць',v:10,f:nbS('дзесяць','дзесяці','дзесяццю')},
+ ...[['адзінаццац',11],['дванаццац',12],['трынаццац',13],['чатырнаццац',14],['пятнаццац',15],['шаснаццац',16],['семнаццац',17],['васемнаццац',18],['дзевятнаццац',19],['дваццац',20],['трыццац',30]].map(([s,v])=>({w:s+'ь',v,f:nbS(s+'ь',s+'і',s+'цю')})),
+ {w:'сорак',v:40,f:nbS('сорак','сарака','сарака')},
+ {w:'пяцьдзясят',v:50,f:nbS('пяцьдзясят','пяцідзесяці','пяццюдзесяццю')},{w:'шэсцьдзясят',v:60,f:nbS('шэсцьдзясят','шасцідзесяці','шасцюдзесяццю')},
+ {w:'семдзесят',v:70,f:nbS('семдзесят','сямідзесяці','сямюдзесяццю')},{w:'восемдзесят',v:80,f:nbS('восемдзесят','васьмідзесяці','васьмюдзесяццю')},
+ {w:'дзевяноста',v:90,f:nbS('дзевяноста','дзевяноста','дзевяноста'),note:'дзевяноста does not change at all: каля дзевяноста, з дзевяноста.'},{w:'сто',v:100,f:nbS('сто','ста','ста')},
+ {w:'дзвесце',v:200,f:['дзвесце','двухсот','двумстам','дзвесце','двумастамі','двухстах']},{w:'трыста',v:300,f:['трыста','трохсот','тромстам','трыста','трымастамі','трохстах']},
+ {w:'чатырыста',v:400,f:['чатырыста','чатырохсот','чатыромстам','чатырыста','чатырмастамі','чатырохстах']},
+ ...[['пяцьсот','пяці','пяццю',500],['шэсцьсот','шасці','шасцю',600],['семсот','сямі','сямю',700],['восемсот','васьмі','васьмю',800],['дзевяцьсот','дзевяці','дзевяццю',900]].map(([w,o,i,v])=>({w,v,f:[w,o+'сот',o+'стам',w,i+'стамі'+(v===900?'/дзевяцістамі':''),o+'стах']})),
+ {w:'тысяча',v:1000,f:['тысяча','тысячы','тысячы','тысячу','тысячай/тысячаю/тысяччу','тысячы']},
+ {w:'мільён',v:1000000,f:['мільён','мільёна','мільёну','мільён','мільёнам','мільёне']},{w:'мільярд',v:1000000000,f:['мільярд','мільярда','мільярду','мільярд','мільярдам','мільярдзе']},
+ {w:'паўтара / паўтары',v:'1½',g:{mn:Array(6).fill('паўтара'),f:Array(6).fill('паўтары')},note:'паўтара (masc., neut.) and паўтары (fem.) never change: каля паўтара месяца, каля паўтары гадзіны. Russian switches to полутора.'},
+ {w:'абодва / абедзве',v:'both',g:{mn:nbA('абодва','абодвух','абодвум','абодвума','абодвух'),f:nbA('абедзве','абедзвюх','абедзвюм','абедзвюма','абедзвюх')},note:'абодва (masc., neut.), абедзве (fem.) keep the gender in every case, like два / дзве.'}];
+const BCOLL=[['двое',2,'дваі'],['трое',3,'траі'],['чацвёра',4,'чацвяры'],['пяцёра',5,'пяцяры'],['шасцёра',6,'шасцяры'],['сямёра',7,'семяры'],['васьмёра',8,'васьмяры'],['дзевяцёра',9,'дзевяцяры'],['дзесяцёра',10,'дзесяцяры']]
+ .map(([w,v,s])=>({w,v,f:nbA(w,s+'х',s+'м',s+'мі',s+'х')}));
+const NB_ORDST={1:['перш','hard'],2:['друг','velarS'],3:['трэц','soft'],4:['чацвёрт','hard'],5:['пят','hard'],6:['шост','hard'],7:['сём','hard'],8:['восьм','hard'],9:['дзявят','hard'],10:['дзясят','hard'],
+ 11:['адзінаццат','hard'],12:['дванаццат','hard'],13:['трынаццат','hard'],14:['чатырнаццат','hard'],15:['пятнаццат','hard'],16:['шаснаццат','hard'],17:['семнаццат','hard'],18:['васемнаццат','hard'],19:['дзевятнаццат','hard'],
+ 20:['дваццат','hard'],30:['трыццат','hard'],40:['саракав','hardS'],50:['пяцідзясят','hard'],60:['шасцідзясят','hard'],70:['сямідзясят','hard'],80:['васьмідзясят','hard'],90:['дзевяност','hard'],
+ 100:['сот','hard'],200:['двухсот','hard'],300:['трохсот','hard'],400:['чатырохсот','hard'],500:['пяцісот','hard'],600:['шасцісот','hard'],700:['сямісот','hard'],800:['васьмісот','hard'],900:['дзевяцісот','hard'],
+ 1000:['тысячн','hard'],2000:['двухтысячн','hard'],3000:['трохтысячн','hard']};
+const NB_ORDC={};
+function nbOrdF(p){if(!NB_ORDC[p]){const [s,t]=NB_ORDST[p];NB_ORDC[p]=adjForms(s,t);}return NB_ORDC[p];}
+const BORD=[1,2,3,4,5,6,7,8,9,10,12,20,40,50,90,100,1000].map(v=>{const f=nbOrdF(v);return {w:f.m[0],v,forms:f,tr:'ordinal of '+v,
+  note:v===3?'трэці is a soft stem: трэцяга, трэцяй, трэція. Unlike Russian третий there is no extra ь (третьего).':v===2||v===40?'Stressed ending: о stays (другога, саракавога).':'Declines like a hard adjective with unstressed endings: -ы, -ага, -аму.'};});
+function nbParts(v){if(v===0)return [0];const p=[];if(v>=1000)p.push(Math.floor(v/1000)*1000);
+  const r=v%1000;if(r>=100)p.push(Math.floor(r/100)*100);const t=r%100;if(t>=10&&t<20)p.push(t);else{if(t>=20)p.push(Math.floor(t/10)*10);if(t%10)p.push(t%10);}return p;}
+function nbPart(p,g){const gg=g==='f'?'f':g==='n'?'n':'m';
+  if(p===1)return BCARD[1].g[gg].map(nbIn);if(p===2)return BCARD[2].g[gg==='f'?'f':'mn'].map(nbIn);
+  if(p>1000){const k=p/1000,kf=nbPart(k,'f'),T=k<5?'тысячы':'тысяч';
+    return [kf[0]+' '+T,cross(kf[1],'тысяч'),cross(kf[2],'тысячам'),kf[3]+' '+T,cross(kf[4],'тысячамі'),cross(kf[5],'тысячах')];}
+  return BCARD.find(x=>x.v===p).f.map(nbIn);}
+const nbJ=(...xs)=>xs.filter(x=>x!=='').reduce((a,b)=>cross(a,b));
+const nbCard=(v,c,g)=>nbJ(...nbParts(v).map(p=>nbPart(p,g)[c]));
+const nbLast=v=>{const p=nbParts(v);return p[p.length-1];};
+const nbCount=v=>{const L=nbLast(v);return L===1?'one':(L>=2&&L<=4)?'few':'many';};
+/* compound ordinal: only the last element is ordinal and declines */
+function nbOrd(v,gn,c){const P=nbParts(v),L=P.pop();return nbJ(...P.map(p=>nbPart(p,'m')[0]),nbIn(nbOrdF(L)[gn][c]));}
+const nbNoun=(v,one,few,many)=>({one,few,many})[nbCount(v)];
+const nbEn=v=>{const t=v%100,u=v%10;return v+((t>10&&t<14)?'th':u===1?'st':u===2?'nd':u===3?'rd':'th');};
+
+/* nouns that can be counted without a second form: after 2–4 a few feminine and neuter nouns with moving stress
+   (дзве сястры beside сёстры, два акны beside вокны) have two usual forms, so they are left out here */
+const NB_NOUNS=NOUNS.filter(n=>n.sg&&n.pl&&['m','f','n'].includes(n.g)&&!['чалавек','дзіця','бацька','час','вада','радасць','праца','лес','край','імя','зямля','поле','вока'].includes(n.w)
+  &&(n.g==='m'||(n.g==='f'?first(n.pl[0])===first(n.sg[1]):first(n.pl[0]).slice(0,-1)===first(n.sg[0]).slice(0,-1))));
+function nbPhrase(v,a,n){const g=n.g,an=n.anim,cnt=nbCount(v),out=[];
+  const A=(gn,c)=>{if(!a)return '';const f=a.forms[gn][c];return an?nbAn(f):nbIn(f);};
+  for(let c=0;c<6;c++){let num,adj,noun;
+    if(c===0||c===3){
+      if(cnt==='one'){const P=nbParts(v);P.pop();const f=BCARD[1].g[g][c];num=nbJ(...P.map(p=>nbPart(p,'m')[0]),an?nbAn(f):nbIn(f));if(c===0)num=nbCard(v,0,g);adj=A(g,c);noun=n.sg[c];}
+      else if(c===3&&an&&v<5){out.push(out[1]);continue;}
+      else{num=nbCard(v,0,g);if(cnt==='few'){adj=A('pl',0);if(typeof adj==='string'&&a)adj=nbIn(a.forms.pl[0]);noun=n.pl[0];}else{adj=A('pl',1);noun=n.pl[1];}}
+    }else{num=nbCard(v,c,g);if(cnt==='one'){adj=A(g,c);noun=n.sg[c];}else{adj=A('pl',c);noun=n.pl[c];}}
+    out.push(nbJ(num,adj,noun));}
+  return out;}
+const NB_FRAME=['Тут …','Ён стаіць каля …','Я рады …','Я бачу …','Я цікаўлюся …','Я думаю аб …'];
+function nbPhrNote(v,n,adj){const cnt=nbCount(v),L=nbLast(v),cp=v>=20&&L!==v;
+  let s=cp?`A compound number takes the construction of its last element (${nbPart(L,n.g)[0]}). `:'';
+  if(cnt==='one')s+='With 1 everything is singular and agrees with the noun: адзін вялікі стол, адна вялікая хата.';
+  else if(cnt==='few')s+=`With 2, 3, 4 ${adj?'adjective and noun stand':'the noun stands'} in the nominative plural: два ${adj?'вялікія ':''}сталы, тры ${adj?'новыя ':''}хаты. This is the big difference from Russian, which uses the genitive (два ${adj?'больших ':''}стола).`;
+  else s+=`With 5 and up (and 11–14) ${adj?'adjective and noun stand':'the noun stands'} in the genitive plural: пяць ${adj?'вялікіх ':''}сталоў.`;
+  if(n.g==='f'&&L===2)s+=' Feminine: дзве, дзвюх, дзвюм, дзвюма.';
+  if(n.anim){if(cnt==='one')s+=` Animate accusative: ${n.g==='m'?'аднаго':'адну'}.`;else if(v<5)s+=' Animate accusative with 2, 3, 4 = genitive.';else s+=' From 5 up and in compounds the animate accusative looks like the nominative.';}
+  return s+' In the other cases the numeral and the noun take the same case, in the plural.';}
+function nbPhraseItem(withAdj){
+  const n=rnd(NB_NOUNS),a=withAdj?rnd(ADJS):null,v=rnd(withAdj?[1,2,3,4,5,6,7,8,11,12,20,21,22,23,25,31,32,41,42,100,101,102,121,200,245]:[1,2,3,4,5,6,7,8,10,11,20,40,100]);
+  const forms=nbPhrase(v,a,n);
+  return {word:`${v} + ${a?a.w+' + ':''}${n.w}`,tags:[withAdj?'numeral + adjective + noun':'numeral + noun',GN[n.g],n.anim?'animate':'inanimate'],gloss:(a?a.tr+' ':'')+n.tr,note:nbPhrNote(v,n,withAdj),
+    lead:'Decline the whole phrase (write the number in words)',prompts:S.num.cases.map(c=>({t:CASES[c].en,s:NB_FRAME[c],a:forms[c],c})),ref:caseRef(['phrase'],[forms]),hl:p=>({col:0,row:p.c})};}
+function nbCloze(pool,title,tag,lead){
+  const n=S.style==='single'?1:6,prompts=[],seen=new Set();let guard=0;
+  while(prompts.length<n&&guard++<300){const p=pool();if(!p||seen.has(p.w))continue;seen.add(p.w);p.tags=[tag];prompts.push(p);}
+  if(!prompts.length)return null;
+  return {word:n===1?prompts[0].w:title,tags:[tag],gloss:'',isPair:true,nbKind:tag,lead,note:n===1?prompts[0].info:'Each answer with its rule is in the table below.',prompts,
+    ref:{cols:['task','answer','rule'],rows:prompts.map(p=>({h:esc(p.w),cells:[esc(show(p.a)),esc(p.info)]}))},hl:p=>({row:prompts.indexOf(p),col:0})};}
+
+const NB_USE=`У пакоі ___ дзвярэй. (2)|двое|There are two doors in the room.|Plural-only nouns (дзверы, суткі, нажніцы, вароты) take a collective + genitive plural: двое дзвярэй.
+Мы ехалі ___ сутак. (3)|трое|We travelled for three days.|суткі has no singular: трое сутак.
+На стале ляжаць ___ нажніц. (2)|двое|Two pairs of scissors are on the table.|нажніцы has no singular: двое нажніц.
+У іх ___ дзяцей. (3)|трое|They have three children.|дзеці goes with collectives: трое дзяцей.
+Нас было ___. (3)|трое|There were three of us.|With personal pronouns use a collective: нас было трое.
+Іх было ___. (4)|чацвёра|There were four of them.|With personal pronouns use a collective: іх было чацвёра.
+Ты працуеш за ___. (3)|траіх|You work for three.|The noun is understood: collective, animate accusative = genitive: за траіх.
+Я замовіў столік на ___. (4)|чацвярых|I booked a table for four.|Understood noun (people): на + animate accusative: чацвярых.
+У пакой увайшлі ___ студэнтаў. (4)|чацвёра|Four students came into the room.|Here the noun is in the genitive plural (студэнтаў), so the numeral is the collective: чацвёра студэнтаў. The cardinal would be чатыры студэнты.
+Да мяне прыйшлі ___ сяброў. (5)|пяцёра/пяць|Five friends came to see me.|Masculine people: пяцёра сяброў; the cardinal пяць сяброў is right too.
+Я сустрэў ___ хлопчыкаў. (2)|дваіх/двух|I met two boys.|Animate accusative = genitive: дваіх (collective) or двух.
+Яна маці ___ дзяцей. (7)|семярых|She is the mother of seven children.|Genitive of сямёра: семярых.
+У групе ___ студэнткі. (2)|дзве|There are two (female) students in the group.|Collectives are not used with feminine nouns: дзве студэнткі.
+___ браты ўжо жанатыя. (both)|абодва|Both brothers are already married.|абодва (masc., neut.) + nominative plural: абодва браты. Russian: оба брата (genitive singular).
+___ сяброўкі жывуць у Мінску. (both)|абедзве|Both (female) friends live in Minsk.|Feminine: абедзве сяброўкі.
+Па ___ баках вуліцы растуць дрэвы. (both)|абодвух|Trees grow on both sides of the street.|бок is masculine, and па takes the locative: па абодвух баках. Russian: по обеим сторонам.
+Ён трымаў руль ___ рукамі. (both)|абедзвюма|He held the wheel with both hands.|Instrumental feminine: абедзвюма рукамі.
+Я ведаю ___ сясцёр. (both)|абедзвюх|I know both sisters.|Animate accusative = genitive: абедзвюх сясцёр.
+Я размаўляў з ___ братамі. (both)|абодвума|I spoke with both brothers.|Instrumental masculine: абодвума братамі.
+У ___ сябровак ёсць машына. (both)|абедзвюх|Both (female) friends have a car.|у + genitive feminine: у абедзвюх сябровак.
+Купі ___ літра малака. (1½)|паўтара|Buy one and a half litres of milk.|паўтара (masc., neut.) + genitive singular: паўтара літра.
+Гэта каштуе ___ тысячы рублёў. (1½)|паўтары|It costs one and a half thousand roubles.|Feminine noun: паўтары тысячы.
+Прайшло ___ тыдня. (1½)|паўтара|A week and a half went by.|тыдзень is masculine: паўтара тыдня. Russian неделя is feminine: полторы недели.
+Дзіцяці ___ года. (1½)|паўтара|The child is one and a half.|год is masculine: паўтара года.
+Мы чакалі каля ___ гадзіны. (1½)|паўтары|We waited about an hour and a half.|паўтара / паўтары never change: каля паўтары гадзіны. Russian: около полутора часов.
+Настаўнік падышоў да ___ вучняў. (3)|трох|The teacher went up to three pupils.|да + genitive: да трох вучняў.
+Сустрэча будзе паміж ___ і сямю гадзінамі. (4)|чатырма|The meeting will be between four and seven.|паміж + instrumental: чатырма.
+Мы праехалі каля ___ кіламетраў. (245)|двухсот сарака пяці|We drove about 245 km.|каля + genitive, and every part declines: двухсот сарака пяці.
+Вёска знаходзіцца за ___ кіламетраў ад горада. (40)|сорак|The village is 40 km from the town.|за + accusative = nominative: за сорак кіламетраў.
+Я бачу ___ студэнтаў. (2)|двух|I see two students.|Animate accusative with 2, 3, 4 = genitive: двух студэнтаў.
+Я бачу ___ студэнтак. (2)|дзвюх|I see two (female) students.|Feminine genitive-accusative: дзвюх студэнтак. Russian uses двух for both genders.
+Я бачу ___ студэнтаў. (5)|пяць|I see five students.|From 5 up the numeral looks like the nominative: пяць студэнтаў.
+Я бачу дваццаць ___ студэнта. (1)|аднаго|I see 21 students.|адзін always behaves like an adjective: дваццаць аднаго студэнта.
+Я бачу сорак ___ студэнтку. (1)|адну|I see 41 (female) students.|With a feminine noun адзін becomes адну: сорак адну студэнтку.
+Тысяча і ___ ноч. (1)|адна|A thousand and one nights.|The last element decides: … адна ноч.
+Ён валодае ___ працэнтамі фірмы. (15)|пятнаццаццю|He owns 15% of the firm.|валодаць + instrumental: пятнаццаццю працэнтамі.
+Кошты выраслі на ___ працэнты. (4)|чатыры|Prices rose by 4%.|на + accusative = nominative; after 4 the noun is nominative plural: чатыры працэнты.
+На стале ляжаць ___ яблыкі. (3)|тры|There are three apples on the table.|After 2, 3, 4 the noun is nominative plural: тры яблыкі. Russian: три яблока.
+У доме ___ паверхаў. (5)|пяць|The house has five floors.|5 + genitive plural: пяць паверхаў.
+Тэмпература ўпала да ___ градусаў. (0)|нуля|The temperature fell to zero.|нуль is a masculine noun: да нуля.
+Мы жылі ў ___ пакоях. (2)|двух|We lived in two rooms.|Locative masculine: у двух пакоях.
+Я знайшоў адказ у ___ кнігах. (2)|дзвюх|I found the answer in two books.|Locative feminine: у дзвюх кнігах.
+Яна размаўляла з ___ сяброўкамі. (2)|дзвюма|She was talking with two (female) friends.|Instrumental feminine: дзвюма сяброўкамі. Russian: двумя.
+Трэба дапамагчы ___ сяброўкам. (2)|дзвюм|Two (female) friends need help.|Dative feminine: дзвюм сяброўкам. Russian: двум.`.split('\n').map(l=>l.split('|'));
+
+const NB_MON=['студзеня','лютага','сакавіка','красавіка','мая','чэрвеня','ліпеня','жніўня','верасня','кастрычніка','лістапада','снежня'],NB_MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const NB_YCTX=[[0,'Ішоў (Y) год.','It was Y.','год'],[1,'Гэта было летам (Y) года.','It was in the summer of Y.','года'],[1,'Ён жыве тут з (Y) года.','He has lived here since Y.','года'],[1,'да (Y) года','until Y','года'],
+ [3,'план на (Y) год','the plan for Y','год'],[4,'перад (Y) годам','just before Y','годам'],[5,'у (Y) годзе','in Y','годзе'],[5,'Кніга аб (Y) годзе.','A book about the year Y.','годзе']];
+const NB_DCTX=[[0,'Сёння (D).','Today is D.'],[1,'Ён нарадзіўся (D).','He was born on D.'],[1,'да (D)','until D'],[3,'па (D) уключна','up to and including D'],[4,'перад (D)','just before D'],[5,'аб (D)','about D']];
+function genNbYear(){const cs=S.num.cases,ok=C=>{const x=C.filter(x=>cs.includes(x[0]));return x.length?x:C;};
+  return nbCloze(()=>{
+    if(Math.random()<.5){const ctx=rnd(ok(NB_YCTX)),y=Math.random()<.2?rnd([1517,1812,1863,1900,1918,1945,1961,1991,2000,2006,2010]):1900+Math.floor(Math.random()*131),a=nbOrd(y,'m',ctx[0]);
+      return {w:ctx[1].replace('Y',y),t:'Write the year in words ('+CASES[ctx[0]].en.toLowerCase()+')',s:ctx[2].replace('Y',y),a,info:`Only the last element is an ordinal and it declines; everything before it stays a nominative cardinal: ${first(a)} ${ctx[3]}.`};}
+    const ctx=rnd(ok(NB_DCTX)),m=Math.floor(Math.random()*12),dd=1+Math.floor(Math.random()*[31,28,31,30,31,30,31,31,30,31,30,31][m]);
+    let a=nbJ(nbOrd(dd,'n',ctx[0]),NB_MON[m]),lab=`${dd} ${NB_MON[m]}`,en=`${nbEn(dd)} ${NB_MEN[m]}`,info=`The day is a neuter ordinal (чысло is understood) in the ${CASES[ctx[0]].en.toLowerCase()}; the month stays in the genitive: ${first(a)}.`;
+    if(/^Ён/.test(ctx[1])&&Math.random()<.5){const y=1940+Math.floor(Math.random()*86);a=nbJ(a,nbOrd(y,'m',1),'года');lab+=` ${y} года`;en+=` ${y}`;info+=' The year follows in the genitive: … года.';}
+    return {w:ctx[1].replace('D',lab),t:'Write the date in words',s:ctx[2].replace('D',en),a,info};},
+   'Гады і даты','years & dates','Write the bracketed year or date in words, in the right case');}
+
+function nbFracW(den,v){const f=nbOrdF(den),k=nbCount(v);return k==='one'?f.f[0]:nbIn(f.pl[k==='few'?0:1]);}
+function nbDec(W,F,dg){const den=dg===1?10:100;return nbJ(nbCard(W,0,'f'),W===0?'цэлых':nbNoun(W,'цэлая','цэлыя','цэлых'),nbCard(F,0,'f'),nbFracW(den,F));}
+const nbDecS=(W,F,dg)=>W+','+String(F).padStart(dg,'0');
+const NB_UNITS=[['літр','m','літра','літры','літраў','л','litres'],['тона','f','тоны','тоны','тон','т','tonnes'],['кіламетр','m','кіламетра','кіламетры','кіламетраў','км','km'],['метр','m','метра','метры','метраў','м','metres'],['кілаграм','m','кілаграма','кілаграмы','кілаграмаў','кг','kg']];
+const NB_STAT=[['чалавек','m','чалавек','чалавекі','чалавек','person','people'],['жанчына','f','жанчына','жанчыны','жанчын','woman','women'],['студэнт','m','студэнт','студэнты','студэнтаў','student','students'],['кніга','f','кніга','кнігі','кніг','book','books'],['месца','n','месца','месцы','месцаў/месц','seat','seats'],['дом','m','дом','дамы','дамоў','house','houses']];
+const NB_PCT=v=>nbNoun(v,'працэнт','працэнты','працэнтаў');
+function genNbFrac(){return nbCloze(()=>{
+  const k=rnd(['dec','dec','unit','half','frac','frac','pct','pct','pctc','stat','stat2']);
+  if(k==='dec'){const dg=Math.random()<.5?1:2,W=Math.random()<.25?0:rnd([1,2,3,5,12,21,35]),F=1+Math.floor(Math.random()*(dg===1?9:99));if(dg===2&&F%10===0)return null;
+    return {w:nbDecS(W,F,dg),t:'Read the decimal number',s:'цэлая = whole, дзясятая = tenth, сотая = hundredth',a:nbDec(W,F,dg),info:'Feminine numerals (частка is understood): 1 → адна цэлая / дзясятая; 2–4 → дзве цэлыя / дзясятыя (nominative plural); 5 and up → пяць цэлых / дзясятых. Russian has целых, десятых after 2–4 as well.'};}
+  if(k==='half'){const u=rnd(NB_UNITS),W=rnd([1,2,3,4,5,8,10]);
+    const a=W===1?(u[1]==='f'?'паўтары ':'паўтара ')+u[2]:nbCard(W,0,u[1])+' з паловай '+nbNoun(W,u[0],u[3],u[4]);
+    return {w:`${W},5 ${u[5]}`,t:'Read it with the unit',s:`${W}.5 ${u[6]}`,a:a+'/'+nbJ(nbDec(W,5,1),u[2]),info:W===1?'1,5 = паўтара (masc., neut.) / паўтары (fem.) + genitive singular.':'With з паловай the noun follows the whole number: два з паловай літры, пяць з паловай літраў.'};}
+  if(k==='unit'){const u=rnd(NB_UNITS),W=rnd([1,2,3,5,7,12]),F=1+Math.floor(Math.random()*9);
+    return {w:`${W},${F} ${u[5]}`,t:'Read it with the unit',s:`${W}.${F} ${u[6]}`,a:nbJ(nbDec(W,F,1),u[2])+(F===5?'/'+(W===1?(u[1]==='f'?'паўтары ':'паўтара ')+u[2]:nbCard(W,0,u[1])+' з паловай '+nbNoun(W,u[0],u[3],u[4])):''),info:`After a decimal the unit is always genitive singular: … ${u[2]}.`};}
+  if(k==='frac'){const [nu,de]=rnd([[1,2],[1,3],[1,4],[1,5],[1,8],[1,10],[2,3],[3,4],[3,5],[2,7],[4,9],[7,20],[9,40],[6,10],[7,100],[5,8],[5,6],[21,100]]);
+    let a=nbJ(nbCard(nu,0,'f'),nbFracW(de,nu));
+    if(nu===1&&de===2)a='палова/'+a;if(nu===1&&de===3)a='трэць/адна трэць/'+a;if(nu===1&&de===4)a='чвэрць/адна чвэрць/'+a;if(nu===2&&de===3)a+='/дзве трэці';if(nu===3&&de===4)a+='/тры чвэрці';
+    const pop=Math.random()<.35;if(pop)a=cross(a,'насельніцтва');
+    return {w:`${nu}/${de}${pop?' насельніцтва':''}`,t:'Read the fraction',s:pop?`${nu}/${de} of the population`:'fraction (дроб)',a,info:'Numerator = feminine cardinal; denominator = ordinal: адна пятая, after 2–4 nominative plural (дзве пятыя, тры чацвёртыя), after 5 and up genitive plural (пяць шостых). ½ палова, ⅓ трэць, ¼ чвэрць. The noun after it is in the genitive.'};}
+  if(k==='pct'){const noun=rnd([['студэнтаў','students'],['жыхароў','inhabitants'],['галасоў','votes'],['насельніцтва','population']]);
+    if(Math.random()<.6){const p=rnd([1,2,3,4,5,11,15,21,22,25,33,40,51,64,99,100]);
+      return {w:`${p} % ${noun[0]}`,t:'Read the percentage',s:`${p}% of ${noun[1]}`,a:nbJ(nbCard(p,0,'m'),NB_PCT(p),noun[0]),info:'працэнт counts like any masculine noun: 1 працэнт, 2–4 працэнты (nominative plural), 5+ працэнтаў. Russian: 2 процента.'};}
+    const dg=Math.random()<.6?1:2,W=rnd([0,1,3,26,52]),F=1+Math.floor(Math.random()*(dg===1?9:99));if(dg===2&&F%10===0)return null;
+    return {w:`${nbDecS(W,F,dg)} % ${noun[0]}`,t:'Read the percentage',s:`${nbDecS(W,F,dg).replace(',','.')}% of ${noun[1]}`,a:nbJ(nbDec(W,F,dg),'працэнта',noun[0]),info:'With a decimal, працэнт is genitive singular: … працэнта.'};}
+  if(k==='pctc'){const C=rnd([[1,'Рост пачаўся з (P %).','Growth started from P%.','з + genitive','працэнтаў'],[2,'Гэта раўняецца (P %).','It equals P%.','раўняцца + dative','працэнтам'],[4,'Ён валодае (P %) фірмы.','He owns P% of the firm.','валодаць + instrumental','працэнтамі'],[5,'Гаворка ідзе аб (P %).','We are talking about P%.','аб + locative','працэнтах']]);
+    const p=rnd([2,3,4,5,8,15,20,25,40,50]),a=nbJ(nbCard(p,C[0],'m'),C[4]);
+    return {w:C[1].replace('P',p),t:'Write the bracketed part in words',s:C[2].replace('P',p),a,info:`${C[3]}: the numeral and працэнт both decline (${first(a)}).`};}
+  const u=rnd(NB_STAT);
+  if(k==='stat'){const de=rnd([2,3,5,10]),kz={m:'кожны',f:'кожная',n:'кожнае'}[u[1]];
+    return {w:`1 з ${de} (${u[0]})`,t:'Say it as a statistic',s:`one ${u[5]} in ${de}`,a:`${kz} ${nbIn(nbOrdF(de)[u[1]][0])} ${u[2]}`,info:'"1 in N" = кожны + ordinal: кожны другі чалавек, кожная пятая жанчына, кожнае дзясятае месца.'};}
+  const de=rnd([3,4,5,10,20]),nu=2+Math.floor(Math.random()*(de-2));
+  return {w:`${nu} з ${de} (${u[0]})`,t:'Say it as a statistic',s:`${nu} ${u[6]} out of ${de}`,a:nbJ(nbCard(nu,0,u[1]),nbNoun(nu,u[2],u[3],u[4]),'з',nbCard(de,1,'m')),info:'"N out of M" = cardinal + counted noun + з + genitive of the second number: два чалавекі з трох, сем дамоў з дзесяці.'};},
+ 'Дробы, працэнты, статыстыка','decimals, fractions, %','Read each number aloud — write it out in words');}
+
+function genNbMath(){const N=(v,c)=>nbCard(v,c||0,'m'),eq=(L,v)=>[nbJ(L,'будзе',N(v)),nbJ(L,'роўна',N(v,2)),nbJ(L,'раўняецца',N(v,2))].join('/'),R=n=>Math.floor(Math.random()*n);
+ return nbCloze(()=>{const k=rnd(['add','sub','mul','mul','div','pow','rel','rel']);
+  if(k==='add'){const a=2+R(18),b=2+R(18);return {w:`${a} + ${b} = ${a+b}`,t:'Read it aloud',s:'складанне · addition',a:eq(nbJ(N(a),'плюс',N(b)),a+b)+'/'+eq(nbJ('да',N(a,1),'дадаць',N(b)),a+b),info:'плюс … будзе + nominative, or роўна / раўняецца + dative (пяці). Also: да двух дадаць тры (да + genitive).'};}
+  if(k==='sub'){const a=5+R(25),b=1+R(a-2);return {w:`${a} − ${b} = ${a-b}`,t:'Read it aloud',s:'адніманне · subtraction',a:eq(nbJ(N(a),'мінус',N(b)),a-b)+'/'+eq(nbJ('ад',N(a,1),'адняць',N(b)),a-b),info:'мінус … будзе + nominative, роўна + dative. Also: ад пяці адняць два (ад + genitive).'};}
+  if(k==='mul'){let a=2+R(8),b=2+R(8);const adv=a===2?'двойчы':a===3?'тройчы':a>4?N(a,4):null,main=eq(nbJ(N(a),'памножыць на',N(b)),a*b);
+    return {w:`${a} × ${b} = ${a*b}`,t:'Read it aloud',s:'множанне · multiplication',a:main+(adv?'/'+nbJ(adv,N(b),N(a*b))+'/'+nbJ(adv,N(b),'будзе',N(a*b)):''),info:'памножыць на + accusative … будзе … In times tables also двойчы два, тройчы тры, then the instrumental: пяццю пяць — дваццаць пяць.'};}
+  if(k==='div'){const b=2+R(8),c=2+R(8),a=b*c;return {w:`${a} : ${b} = ${c}`,t:'Read it aloud',s:'дзяленне · division',a:eq(nbJ(N(a),'падзяліць на',N(b)),c)+'/'+eq(nbJ(N(a),'раздзяліць на',N(b)),c),info:'падзяліць на + accusative … будзе + nominative, роўна + dative.'};}
+  if(k==='pow'){const b=rnd([2,3,5,10]),e=rnd([2,2,3,3,4,5,8]);const V=/[аеёіоуыэюя]$/.test(N(b))?'ў':'у',a=e===2?`${N(b)} ${V} квадраце/${N(b)} ${V} другой ступені`:e===3?`${N(b)} ${V} кубе/${N(b)} ${V} трэцяй ступені`:`${N(b)} ${V} ${nbOrdF(e).f[5]} ступені`;
+    return {w:`${b}${'⁰¹²³⁴⁵⁶⁷⁸⁹'[e]}`,t:'Read it aloud',s:'ступень · power',a,info:'у квадраце (²), у кубе (³), otherwise у + locative of the feminine ordinal + ступені: у пятай ступені. After a vowel у is written ў: два ў квадраце.'};}
+  const r=rnd(['eq','gt','lt','ge','le']),x=rnd([['x','ікс'],['y','ігрэк'],['z','зэт/зет']]);
+  if(r==='eq'){const v=rnd([0,1,2,3,5,7,10,12]);return {w:`${x[0]} = ${v}`,t:'Read it aloud',s:'equation',a:[nbJ(x[1],'роўны',N(v,2)),nbJ(x[1],'роўна',N(v,2)),nbJ(x[1],'раўняецца',N(v,2))].join('/'),info:'роўны / роўна (or раўняецца) + dative: ікс роўны нулю, пяці.'};}
+  if(r==='gt'||r==='lt'){const a=rnd([3,5,7,9,12,20]),b=r==='gt'?Math.max(1,a-1-R(a/2)):a+1+R(5),w=r==='gt'?'больш':'менш',w2=r==='gt'?'большы':'меншы';
+    return {w:`${a} ${r==='gt'?'>':'<'} ${b}`,t:'Read it aloud',s:r==='gt'?'greater than':'less than',a:[nbJ(N(a),w,'за',N(b)),nbJ(N(a),w+',','чым',N(b)),nbJ(N(a),w2,'за',N(b))].join('/'),info:`${w} за + accusative, or ${w}, чым + nominative. Russian has ${r==='gt'?'больше':'меньше'} + genitive without a preposition.`};}
+  const v=rnd([2,3,4,5,10]),w=r==='ge'?['большы','больш']:['меншы','менш'];
+  return {w:`${x[0]} ${r==='ge'?'≥':'≤'} ${v}`,t:'Read it aloud',s:r==='ge'?'greater than or equal to':'less than or equal to',a:w.flatMap(q=>['або','ці'].map(o=>nbJ(x[1],q,o,'роўны',N(v,2)))).join('/'),info:`${w[0]} або роўны + dative: the last word decides the case (${N(v,2)}).`};},
+ 'Арыфметыка ўголас','arithmetic aloud','Read each expression aloud — write it out in words');}
+
+function genNbCpd(){const r=Math.random(),v=r<.15?rnd([245,1974,2006,999,1001,348,512]):r<.35?2000+Math.floor(Math.random()*8000):21+Math.floor(Math.random()*979);
+  const P=nbParts(v),parts=P.map(p=>nbPart(p,'m')),whole=[0,1,2,3,4,5].map(c=>nbJ(...parts.map(x=>x[c])));
+  return {word:String(v),tags:['compound cardinal'],gloss:whole[0],note:'Every part of a compound cardinal goes into the case: каля двухсот сарака пяці кіламетраў, паміж чатырма і сямю гадзінамі. In the accusative (counting things) it stays like the nominative.',
+    prompts:casePrompts(whole,S.num.cases),ref:caseRef([...P.map(String),'whole number'],[...parts,whole]),hl:p=>({col:P.length,row:p.c})};}
+const NB_TYPES=[['card','Cardinal 0–10⁹'],['ord','Ordinal'],['coll','Collective (двое…)'],['phrase','Numeral + noun'],['adjphr','Number + adj. + noun'],['cpd','Compound cardinals'],['use','In context: двое, абодва, паўтара'],['year','Years & dates'],['frac','Decimals, fractions, %'],['math','Arithmetic aloud']];
+function genNum(){const t=S.num.types;if(!t.length||!S.num.cases.length)return null;const type=rnd(t);
+  const X={phrase:()=>nbPhraseItem(false),adjphr:()=>nbPhraseItem(true),cpd:genNbCpd,year:genNbYear,frac:genNbFrac,math:genNbMath,
+    use:()=>nbCloze(()=>{const [w,a,s,info]=rnd(NB_USE);return {w,t:'Fill the gap',s,a,info};},'Лічэбнікі ў кантэксце','numerals in context','Fill each gap with the right form of the number in brackets')}[type];if(X)return X();
+  const adjLike=(o,tag,keys)=>{const k=rnd(keys),g=o.forms||o.g;
+    return {word:o.forms?o.w:nbIn(g[k][0]),tags:[tag,k==='mn'?'masculine / neuter':GN[k]],gloss:o.forms?o.tr:String(o.v),note:o.note||'',lead:`Put it in the ${k==='mn'?'masculine / neuter':GN[k]} form`,
+      prompts:casePrompts(g[k],S.num.cases,k==='mn'?'masc. / neut.':GN[k]).map(p=>({...p,gn:k})),ref:caseRef(keys.map(x=>x==='mn'?'masc. / neut.':GN[x]),keys.map(x=>g[x])),hl:p=>({col:keys.indexOf(p.gn),row:p.c})};};
+  if(type==='ord')return adjLike(rnd(BORD),'ordinal',['m','f','n','pl']);
+  const c=rnd(type==='coll'?BCOLL:BCARD);if(c.g)return adjLike(c,'cardinal',Object.keys(c.g));
+  return {word:c.w,tags:[type==='coll'?'collective numeral':'cardinal'],gloss:type==='coll'?`a group of ${c.v}`:String(c.v),note:c.note||(type==='coll'?'In the other cases collectives take the endings of a plural adjective: -ых / -іх, -ым / -ім, -ымі / -імі.':c.v>=5&&c.v<=30?'Declines like a soft feminine noun: -і in the genitive, dative and locative, -ю in the instrumental.':c.v>=50&&c.v<=80?'Both halves decline: пяцідзесяці, пяццюдзесяццю.':c.v>=200&&c.v<=900?'Both halves decline: двухсот, двумстам, двумастамі, двухстах.':''),
+    prompts:casePrompts(c.f,S.num.cases),ref:caseRef(['form'],[c.f]),hl:p=>({col:0,row:p.c})};}
+const NB_RULES={
+ 'numerals in context':['Collectives · both · one and a half',[['двое / трое / чацвёра','дваіх, дваім, дваімі · чацвярых, чацвярым, чацвярымі'],['абодва / абедзве','абодвух, абодвум, абодвума · абедзвюх, абедзвюм, абедзвюма (+ nominative plural: абодва браты)'],['паўтара / паўтары','never change; + genitive singular: паўтара года, паўтары гадзіны'],['2, 3, 4','+ nominative plural: два сталы, тры хаты, чатыры акны']]],
+ 'years & dates':['Years and dates',[['у … годзе','у тысяча дзевяцьсот семдзесят чацвёртым годзе'],['у 2006 годзе','у дзве тысячы шостым годзе'],['2000','двухтысячны год · у двухтысячным годзе'],['Сёння 5 мая','пятае мая'],['нарадзіўся 8 сакавіка 1961 года','восьмага сакавіка тысяча дзевяцьсот шэсцьдзясят першага года']]],
+ 'decimals, fractions, %':['Decimals · fractions · %',[['0,3','нуль цэлых тры дзясятыя'],['1,1','адна цэлая адна дзясятая'],['2,25','дзве цэлыя дваццаць пяць сотых'],['1/5 · 3/5 · 5/6','адна пятая · тры пятыя · пяць шостых'],['½ ⅓ ¼','палова · трэць · чвэрць'],['8,5 м','восем з паловай метраў'],['3,24 %','тры цэлыя дваццаць чатыры сотыя працэнта'],['1 з 2 · 2 з 3','кожны другі чалавек · два чалавекі з трох']]],
+ 'arithmetic aloud':['Arithmetic',[['+','плюс · да … дадаць'],['−','мінус · ад … адняць'],['×','памножыць на · двойчы два чатыры · пяццю пяць'],[':','падзяліць на'],['x²  x³  xⁿ','у квадраце · у кубе · у пятай ступені'],['=  >  <  ≥','роўна (+ dative) · больш за (+ accusative) · менш за · большы або роўны']]]};
+
+/* ============ PRONOUNS ============ */
+const BPR={"гэты":{"m":["гэты","гэтага","гэтаму",{"in":"гэты","an":"гэтага"},"гэтым","гэтым"],"n":["гэта/гэтае","гэтага","гэтаму","гэта/гэтае","гэтым","гэтым"],"f":["гэта/гэтая","гэтай","гэтай","гэту/гэтую","гэтай/гэтаю","гэтай"],"pl":["гэтыя","гэтых","гэтым",{"in":"гэтыя","an":"гэтых"},"гэтымі","гэтых"]},"той":{"m":["той","таго","таму",{"in":"той","an":"таго"},"тым","тым"],"n":["тое","таго","таму","тое","тым","тым"],"f":["тая","той","той","тую","той/тою","той"],"pl":["тыя","тых","тым",{"in":"тыя","an":"тых"},"тымі","тых"]},"такі":{"m":["такі","такога","такому",{"in":"такі","an":"такога"},"такім","такім"],"n":["такое","такога","такому","такое","такім","такім"],"f":["такая","такой","такой","такую","такой/такою","такой"],"pl":["такія","такіх","такім",{"in":"такія","an":"такіх"},"такімі","такіх"]},"які":{"m":["які","якога","якому",{"in":"які","an":"якога"},"якім","якім"],"n":["якое","якога","якому","якое","якім","якім"],"f":["якая","якой","якой","якую","якой/якою","якой"],"pl":["якія","якіх","якім",{"in":"якія","an":"якіх"},"якімі","якіх"]},"каторы":{"m":["каторы","каторага","катораму",{"in":"каторы","an":"каторага"},"каторым","каторым"],"n":["каторае","каторага","катораму","каторае","каторым","каторым"],"f":["каторая","каторай","каторай","каторую","каторай/катораю","каторай"],"pl":["каторыя","каторых","каторым",{"in":"каторыя","an":"каторых"},"каторымі","каторых"]},"чый":{"m":["чый","чыйго","чыйму",{"in":"чый","an":"чыйго"},"чыім","чыім"],"n":["чыё","чыйго","чыйму","чыё","чыім","чыім"],"f":["чыя","чыёй","чыёй","чыю","чыёй/чыёю","чыёй"],"pl":["чые","чыіх","чыім",{"in":"чые","an":"чыіх"},"чыімі","чыіх"]},"мой":{"m":["мой","майго","майму",{"in":"мой","an":"майго"},"маім","маім"],"n":["маё","майго","майму","маё","маім","маім"],"f":["мая","маёй","маёй","маю","маёй/маёю","маёй"],"pl":["мае","маіх","маім",{"in":"мае","an":"маіх"},"маімі","маіх"]},"твой":{"m":["твой","твайго","твайму",{"in":"твой","an":"твайго"},"тваім","тваім"],"n":["тваё","твайго","твайму","тваё","тваім","тваім"],"f":["твая","тваёй","тваёй","тваю","тваёй/тваёю","тваёй"],"pl":["твае","тваіх","тваім",{"in":"твае","an":"тваіх"},"тваімі","тваіх"]},"свой":{"m":["свой","свайго","свайму",{"in":"свой","an":"свайго"},"сваім","сваім"],"n":["сваё","свайго","свайму","сваё","сваім","сваім"],"f":["свая","сваёй","сваёй","сваю","сваёй/сваёю","сваёй"],"pl":["свае","сваіх","сваім",{"in":"свае","an":"сваіх"},"сваімі","сваіх"]},"наш":{"m":["наш","нашага","нашаму",{"in":"наш","an":"нашага"},"нашым","нашым"],"n":["наша/нашае","нашага","нашаму","наша/нашае","нашым","нашым"],"f":["наша/нашая","нашай","нашай","нашу/нашую","нашай/нашаю","нашай"],"pl":["нашы/нашыя","нашых","нашым",{"in":"нашы/нашыя","an":"нашых"},"нашымі","нашых"]},"ваш":{"m":["ваш","вашага","вашаму",{"in":"ваш","an":"вашага"},"вашым","вашым"],"n":["ваша/вашае","вашага","вашаму","ваша/вашае","вашым","вашым"],"f":["ваша/вашая","вашай","вашай","вашу/вашую","вашай/вашаю","вашай"],"pl":["вашы/вашыя","вашых","вашым",{"in":"вашы/вашыя","an":"вашых"},"вашымі","вашых"]},"ягоны":{"m":["ягоны","ягонага","ягонаму",{"in":"ягоны","an":"ягонага"},"ягоным","ягоным"],"n":["ягонае","ягонага","ягонаму","ягонае","ягоным","ягоным"],"f":["ягоная","ягонай","ягонай","ягоную","ягонай/ягонаю","ягонай"],"pl":["ягоныя","ягоных","ягоным",{"in":"ягоныя","an":"ягоных"},"ягонымі","ягоных"]}},RPR={"этот":{"m":["этот","этого","этому",{"in":"этот","an":"этого"},"этим","этом"],"n":["это","этого","этому","это","этим","этом"],"f":["эта","этой","этой","эту","этой/этою","этой"],"pl":["эти","этих","этим",{"in":"эти","an":"этих"},"этими","этих"]},"тот":{"m":["тот","того","тому",{"in":"тот","an":"того"},"тем","том"],"n":["то","того","тому","то","тем","том"],"f":["та","той","той","ту","той/тою","той"],"pl":["те","тех","тем",{"in":"те","an":"тех"},"теми","тех"]},"такой":{"m":["такой","такого","такому",{"in":"такой","an":"такого"},"таким","таком"],"n":["такое","такого","такому","такое","таким","таком"],"f":["такая","такой","такой","такую","такой/такою","такой"],"pl":["такие","таких","таким",{"in":"такие","an":"таких"},"такими","таких"]},"который":{"m":["который","которого","которому",{"in":"который","an":"которого"},"которым","котором"],"n":["которое","которого","которому","которое","которым","котором"],"f":["которая","которой","которой","которую","которой/которою","которой"],"pl":["которые","которых","которым",{"in":"которые","an":"которых"},"которыми","которых"]},"какой":{"m":["какой","какого","какому",{"in":"какой","an":"какого"},"каким","каком"],"n":["какое","какого","какому","какое","каким","каком"],"f":["какая","какой","какой","какую","какой/какою","какой"],"pl":["какие","каких","каким",{"in":"какие","an":"каких"},"какими","каких"]},"чей":{"m":["чей","чьего","чьему",{"in":"чей","an":"чьего"},"чьим","чьём"],"n":["чьё","чьего","чьему","чьё","чьим","чьём"],"f":["чья","чьей","чьей","чью","чьей/чьею","чьей"],"pl":["чьи","чьих","чьим",{"in":"чьи","an":"чьих"},"чьими","чьих"]},"кто":["кто","кого","кому","кого","кем","ком"],"что":["что","чего","чему","что","чем","чём"],"мой":{"m":["мой","моего","моему",{"in":"мой","an":"моего"},"моим","моём"],"n":["моё","моего","моему","моё","моим","моём"],"f":["моя","моей","моей","мою","моей/моею","моей"],"pl":["мои","моих","моим",{"in":"мои","an":"моих"},"моими","моих"]},"твой":{"m":["твой","твоего","твоему",{"in":"твой","an":"твоего"},"твоим","твоём"],"n":["твоё","твоего","твоему","твоё","твоим","твоём"],"f":["твоя","твоей","твоей","твою","твоей/твоею","твоей"],"pl":["твои","твоих","твоим",{"in":"твои","an":"твоих"},"твоими","твоих"]},"свой":{"m":["свой","своего","своему",{"in":"свой","an":"своего"},"своим","своём"],"n":["своё","своего","своему","своё","своим","своём"],"f":["своя","своей","своей","свою","своей/своею","своей"],"pl":["свои","своих","своим",{"in":"свои","an":"своих"},"своими","своих"]},"наш":{"m":["наш","нашего","нашему",{"in":"наш","an":"нашего"},"нашим","нашем"],"n":["наше","нашего","нашему","наше","нашим","нашем"],"f":["наша","нашей","нашей","нашу","нашей/нашею","нашей"],"pl":["наши","наших","нашим",{"in":"наши","an":"наших"},"нашими","наших"]},"ваш":{"m":["ваш","вашего","вашему",{"in":"ваш","an":"вашего"},"вашим","вашем"],"n":["ваше","вашего","вашему","ваше","вашим","вашем"],"f":["ваша","вашей","вашей","вашу","вашей/вашею","вашей"],"pl":["ваши","ваших","вашим",{"in":"ваши","an":"ваших"},"вашими","ваших"]},"его":{"m":["его","его","его","его","его","его"],"n":["его","его","его","его","его","его"],"f":["его","его","его","его","его","его"],"pl":["его","его","его","его","его","его"]},"её":{"m":["её","её","её","её","её","её"],"n":["её","её","её","её","её","её"],"f":["её","её","её","её","её","её"],"pl":["её","её","её","её","её","её"]},"их":{"m":["их","их","их","их","их","их"],"n":["их","их","их","их","их","их"],"f":["их","их","их","их","их","их"],"pl":["их","их","их","их","их","их"]}};
+const nbIndecl=w=>{const a=Array(6).fill(w);return {m:a,n:a,f:a,pl:a};};
+const BPRONS=[
+ {w:'гэты',ty:'dem',tr:'this',ru:'этот',note:'Feminine and neuter have a short and a long form: гэта / гэтая, гэта / гэтае. The rest like an unstressed adjective: гэтага, гэтай, гэтыя.'},
+ {w:'той',ty:'dem',tr:'that',ru:'тот',note:'ты- in the instrumental, locative and plural: тым, тыя, тых, тымі. Russian has те-: тем, те, тех.'},
+ {w:'такі',ty:'dem',tr:'such',ru:'такой',note:'Declines like an adjective with a stressed ending after к: такога, такой, такія.'},
+ {w:'які',ty:'rel',tr:'which, what kind; who (relative)',ru:'какой',note:'які covers both Russian какой and который: чалавек, які прыйшоў.'},
+ {w:'каторы',ty:'rel',tr:'which (one of several)',ru:'который',note:'каторы asks which one in a row (каторая гадзіна?); the usual relative pronoun is які.'},
+ {w:'чый',ty:'rel',tr:'whose',ru:'чей',note:'чыйго, чыйму with й; plural чые, чыіх; feminine чыя, чыёй.'},
+ {w:'хто',ty:'rel',tr:'who',ru:'кто',fixed:['хто','каго','каму','каго','кім','кім'],note:'хто has no gender or number; accusative = genitive (каго). Instrumental and locative are the same: кім.'},
+ {w:'што',ty:'rel',tr:'what',ru:'что',fixed:['што','чаго','чаму','што','чым','чым'],note:'што has no gender or number; accusative = nominative. Instrumental and locative are the same: чым.'},
+ {w:'мой',ty:'pos',tr:'my',ru:'мой',note:'майго, майму with й, маім, маёй; plural мае, маіх. Russian: моего, моему.'},
+ {w:'твой',ty:'pos',tr:'your (ты)',ru:'твой',note:'Like мой: твайго, твайму, тваім, тваёй; plural твае.'},
+ {w:'свой',ty:'pos',tr:"one's own (reflexive)",ru:'свой',note:'Refers back to the subject (Ён любіць сваю маці). Declines like мой: свайго, свайму, сваім.'},
+ {w:'наш',ty:'pos',tr:'our',ru:'наш',note:'нашага, нашаму, нашым; the feminine is наша, нашай, нашу, the plural нашы, нашых.'},
+ {w:'ваш',ty:'pos',tr:'your (вы)',ru:'ваш',note:'Like наш: вашага, вашаму, вашым; вашай, вашы.'},
+ {w:'яго',ty:'pos',tr:'his, its',ru:'его',ind:1,note:'яго, яе, іх never change: яго кніга, аб яго брату, з яго сябрамі. Beside яго there is the declining ягоны.'},
+ {w:'яе',ty:'pos',tr:'her',ru:'её',ind:1,note:'яго, яе, іх never change: яе дом, да яе сястры.'},
+ {w:'іх',ty:'pos',tr:'their',ru:'их',ind:1,note:'яго, яе, іх never change: іх дзеці, ад іх бацькоў.'},
+ {w:'ягоны',ty:'pos',tr:'his (declines)',ru:'его',note:'ягоны is a full adjective-like word for "his": ягонага, ягонай, ягоныя. Russian его never declines.'}]
+ .map(p=>({...p,forms:p.fixed?null:p.ind?nbIndecl(p.w):BPR[p.w],rf:RPR[p.ru]}));
+const BPRON_TY={dem:'demonstrative',rel:'relative / interrogative',pos:'possessive'};
+const nbRu=(f,s)=>typeof f==='object'?(/^animate/.test(s||'')?f.an:f.in):f;
+function genPron(){const P=S.pron;if(!P.types.length||!P.cases.length)return null;
+  const pool=BPRONS.filter(p=>P.types.includes(p.ty)&&(p.fixed||P.gn.length));if(!pool.length)return null;const p=rnd(pool);
+  if(p.fixed)return {word:p.w,tags:[BPRON_TY[p.ty],'no gender'],gloss:p.tr,note:p.note,ruW:p.ru,prompts:casePrompts(p.fixed,P.cases).map(x=>({...x,ruF:p.rf[x.c]})),ref:caseRef(['form'],[p.fixed]),hl:x=>({col:0,row:x.c})};
+  const gn=rnd(P.gn);
+  return {word:p.w,tags:[BPRON_TY[p.ty],GN[gn]],gloss:p.tr,note:p.note,ruW:p.ru,lead:`Put it in the ${GN[gn]} form`,
+    prompts:casePrompts(p.forms[gn],P.cases,GN[gn]).map(x=>({...x,gn,ruF:nbRu(p.rf[gn][x.c],x.s)})),
+    ref:caseRef(['masc.','neut.','fem.','plural'],[p.forms.m,p.forms.n,p.forms.f,p.forms.pl]),hl:x=>({col:['m','n','f','pl'].indexOf(x.gn),row:x.c})};}
+
+/* ============ PRONOUN + ADJECTIVE + NOUN ============ */
+const BTRIO={dem:['гэты','той','такі'],pos:['мой','твой','свой','наш','ваш','яго','яе','іх'],int:['які','чый']};
+function trioForms(pro,adj,n,num){const k=num==='pl'?'pl':n.g,pf=pro.forms[k],cf=comboForms(adj,n,num);return [0,1,2,3,4,5].map(c=>cross(n.anim?nbAn(pf[c]):nbIn(pf[c]),cf[c]));}
+function trioRu(pro,adj,n,num){const rn=RU_N[n.w],ra=RU_A[adj.w];if(!rn||!ra)return null;const g=RU_G[rn.w]||'m',cf=ruComboForms(ra,rn,g,n.anim,num);if(!cf)return null;
+  const pf=pro.rf[num==='pl'?'pl':g];if(!pf)return null;return [0,1,2,3,4,5].map(c=>first(n.anim?nbAn(pf[c]):nbIn(pf[c]))+' '+first(cf[c]));}
+const nbPick=(set,pool)=>set==='tricky'?pool.filter(n=>n.t):set==='regular'?pool.filter(n=>!n.t):pool;
+function genTrio(){const T=S.trio;if(!T.types.length||!T.cases.length||!T.num.length)return null;
+  const pool=nbPick(T.set,NOUNS.filter(n=>T.gen.includes(n.g)&&T.num.some(x=>n[x])));if(!pool.length)return null;
+  const pw=rnd(rnd(T.types.map(t=>BTRIO[t]))),pro=BPRONS.find(p=>p.w===pw),n=rnd(pool),adj=rnd(ADJS),F={},R={},prompts=[];
+  ['sg','pl'].forEach(k=>{if(n[k]){F[k]=trioForms(pro,adj,n,k);R[k]=trioRu(pro,adj,n,k);}});
+  T.num.forEach(num=>{if(F[num])T.cases.forEach(c=>prompts.push({t:CASES[c].en,s:(num==='sg'?'singular':'plural')+' · '+CASES[c].q,a:F[num][c],c,num,ruF:R[num]?R[num][c]:''}));});
+  if(!prompts.length)return null;const tags=[BPRON_TY[pro.ty],GN[n.g],n.anim?'animate':'inanimate'];if(n.t)tags.push('watch out');
+  const notes=['Pronoun: '+pro.note];if(n.note)notes.push('Noun: '+n.note);notes.push('Adjective: '+adj.note);
+  if(n.anim&&(n.g==='m'||T.num.includes('pl')))notes.push('Animate noun: masculine singular and all plural accusatives equal the genitive, for the pronoun and the adjective too.');
+  return {word:first((F.sg||F.pl)[0]),tags,gloss:`${pro.tr} + ${adj.tr} + ${n.tr}`,note:notes.join(' '),ruW:(R.sg||R.pl)?(R.sg||R.pl)[0]:'',lead:'Decline the whole phrase — pronoun, adjective and noun agree',prompts,
+    trio:{a:adj.w,n:n.w,p:pro.w},ref:caseRef(['singular','plural'],[F.sg||null,F.pl||null]),hl:p=>({col:p.num==='sg'?0:1,row:p.c})};}
+
+/* ============ VERB GOVERNMENT ============ */
+/* verb|prepositions|cases (N G D A I L; ~ = the second case is also right)|example with [prep]|meaning|Russian, where it differs */
+/* true when Russian uses another case or another preposition, not just another verb */
+const GOV_RUP={з:['с','из'],у:['в','у'],на:['на'],ад:['от'],за:['за'],над:['над'],па:['по'],да:['до']};
+function govDiffers(P,c,ru){if(!ru)return false;if(/differs|takes/.test(ru))return true;if(P.length>1)return false;
+  const m=ru.match(/(?:^|\s)(?:(с|из|в|у|на|от|за|над|по|о|к|до) )?\+ ([РДВТП])/);if(!m)return false;
+  return 'GDAIL'['РДВТП'.indexOf(m[2])]!==c||(P[0]?!(GOV_RUP[P[0]]||[]).includes(m[1]):!!m[1]);}
+const BGOV=`баяцца||G|баяцца цемры|to be afraid of|
+пазбягаць||G|пазбягаць сустрэчы|to avoid|
+дасягаць||G|дасягаць мэты|to reach, achieve|
+дачакацца||G|дачакацца адказу|to wait until something comes|
+трымацца||G|трымацца правіл|to keep to, stick to|придерживаться + Р.
+патрабаваць||G~A|патрабаваць адказу|to demand|
+жадаць||DG|жадаць сябру поспеху|to wish (someone something)|
+саромецца||G|саромецца памылкі|to be ashamed of|стесняться + Р.
+слухацца||G|слухацца бацькоў|to obey|
+прагнуць||G|прагнуць славы|to crave|жаждать + Р.
+чакаць||G~A|чакаць аўтобуса|to wait for|ждать + Р. or В.
+дзякаваць||D|дзякаваць настаўніку|to thank|благодарить + В. (учителя): the case differs
+дараваць||D|дараваць сябру|to forgive|прощать + В. (друга): the case differs
+прабачыць||D|прабачыць брату|to excuse, forgive|извинить + В. (брата): the case differs
+дапамагаць||D|дапамагаць маме|to help|
+перашкаджаць||D|перашкаджаць суседзям|to disturb, hinder|
+званіць||D|званіць сябру|to phone|
+раіць||D|раіць студэнту|to advise|советовать + Д.
+верыць||D|верыць сястры|to believe (a person)|
+давяраць||D|давяраць урачу|to trust|
+зайздросціць||D|зайздросціць суседу|to envy|
+радавацца||D|радавацца падарунку|to be glad about|
+усміхацца||D|усміхацца дзіцяці|to smile at|
+спачуваць||D|спачуваць сяброўцы|to sympathise with|
+вучыцца||D|вучыцца музыцы|to learn (a subject)|
+падабацца||D|падабацца гледачам|to please, be liked by|
+служыць||D|служыць народу|to serve|
+пярэчыць||D|пярэчыць дырэктару|to object to|возражать + Д.
+супярэчыць||D|супярэчыць закону|to contradict|противоречить + Д.
+адпавядаць||D|адпавядаць патрабаванням|to correspond to, meet|
+спрыяць||D|спрыяць развіццю|to favour, further|способствовать + Д.
+здрадзіць||D|здрадзіць сябру|to betray|изменить / предать: предать takes В.
+аддаваць||DA|аддаваць сястры кнігу|to give back (someone something)|
+паказваць||DA|паказваць гасцям горад|to show (someone something)|
+вучыць||AD|вучыць дзяцей музыцы|to teach (someone something)|
+наведваць||A|наведваць бабулю|to visit|
+кахаць||A|кахаць жонку|to love (a person)|любить + В.
+шукаць||A~G|шукаць кнігу|to look for|
+даглядаць||A|даглядаць бабулю|to look after|ухаживать за + Т. (за бабушкой): the construction differs
+перамагчы||A|перамагчы каманду|to defeat|
+успамінаць||A|успамінаць паездку|to remember, recall|
+слухаць||A|слухаць музыку|to listen to|
+сустрэць||A|сустрэць сяброўку|to meet|
+абмяркоўваць||A|абмяркоўваць навіну|to discuss|
+кіраваць||I|кіраваць машынай|to drive, manage|управлять + Т.
+карыстацца||I|карыстацца слоўнікам|to use|пользоваться + Т.
+валодаць||I|валодаць мовай|to master, own|
+займацца||I|займацца спортам|to do, be engaged in|
+захапляцца||I|захапляцца музыкай|to be keen on|
+цікавіцца||I|цікавіцца гісторыяй|to be interested in|
+ганарыцца||I|ганарыцца сынам|to be proud of|
+хваліцца||I|хваліцца поспехамі|to boast of|
+працаваць||I|працаваць урачом|to work as|
+стаць||I|стаць настаўнікам|to become|
+рызыкаваць||I|рызыкаваць жыццём|to risk|
+пахнуць||I|пахнуць хлебам|to smell of|
+дыхаць||I|дыхаць паветрам|to breathe|
+дзяліцца||I|дзяліцца вопытам|to share|
+ахвяраваць||I|ахвяраваць часам|to sacrifice|жертвовать + Т.
+лічыцца||I|лічыцца спецыялістам|to be considered|
+абмяжоўвацца||I|абмяжоўвацца адказам|to limit oneself to|ограничиваться + Т.
+смяяцца|з|G|смяяцца [з] суседа|to laugh at|смеяться над + Т. (над соседом)
+жартаваць|з|G|жартаваць [з] сябра|to joke about, tease|шутить над + Т. (над другом)
+здзекавацца|з|G|здзекавацца [з] чалавека|to mock, abuse|издеваться над + Т.
+насміхацца|з|G|насміхацца [з] брата|to sneer at|насмехаться над + Т.
+дзівіцца|з|G|дзівіцца [з] навіны|to marvel at|удивляться + Д. (новости)
+складацца|з|G|складацца [з] частак|to consist of|состоять из + Р.
+хварэць|на|A|хварэць [на] грып|to be ill with|болеть + Т. (гриппом)
+захварэць|на|A|захварэць [на] ангіну|to fall ill with|заболеть + Т. (ангиной)
+спадзявацца|на|A|спадзявацца [на] перамогу|to hope for|
+адказваць|на|A|адказваць [на] просьбу|to answer (a question, a request)|
+глядзець|на|A|глядзець [на] карціну|to look at|
+уплываць|на|A|уплываць [на] культуру|to influence|влиять на + В.
+скардзіцца|на|A|скардзіцца [на] суседку|to complain about|жаловаться на + В.
+крыўдзіцца|на|A|крыўдзіцца [на] сястру|to be offended with|обижаться на + В.
+злавацца|на|A|злавацца [на] дачку|to be angry with|
+крычаць|на|A|крычаць [на] дзяцей|to shout at|
+спазняцца|на|A|спазняцца [на] сустрэчу|to be late for|
+запрашаць|на|A|запрашаць [на] вячэру|to invite to|
+разлічваць|на|A|разлічваць [на] дапамогу|to count on|
+забыцца|на|A|забыцца [на] сустрэчу|to forget about|забыть о + П. (о встрече)
+думаць|пра|A|думаць [пра] будучыню|to think about|думать о + П. (о будущем)
+гаварыць|пра|A|гаварыць [пра] паездку|to speak about|говорить о + П.
+марыць|пра|A|марыць [пра] славу|to dream of|мечтать о + П.
+расказваць|пра|A|расказваць [пра] сям'ю|to tell about|рассказывать о + П.
+клапаціцца|пра|A|клапаціцца [пра] матулю|to take care of|заботиться о + П.
+турбавацца|пра|A|турбавацца [пра] дачку|to worry about|беспокоиться о + П.
+нагадаць|пра|A|нагадаць [пра] сустрэчу|to remind about|напомнить о + П.
+паведаміць|пра|A|паведаміць [пра] перамогу|to report|сообщить о + П.
+здагадацца|пра|A|здагадацца [пра] прычыну|to guess|догадаться о + П.
+даведацца|пра|A|даведацца [пра] навіну|to find out about|узнать о + П.
+пайсці|па|A|пайсці [па] ваду|to go to fetch|пойти за + Т. (за водой)
+паслаць|па|A|паслаць [па] доктара|to send for|послать за + Т. (за врачом)
+хадзіць|па|A|хадзіць [па] малако|to go (regularly) to fetch|ходить за + Т. (за молоком)
+сумаваць|па|L|сумаваць [па] радзіме|to miss, long for|скучать по + Д. (по родине)
+тужыць|па|L|тужыць [па] доме|to pine for|тосковать по + Д. (по дому)
+ажаніцца|з|I|ажаніцца [з] настаўніцай|to marry (of a man)|жениться на + П. (на учительнице)
+размаўляць|з|I|размаўляць [з] суседкай|to talk with|
+сустракацца|з|I|сустракацца [з] сябрамі|to meet up with|
+вітацца|з|I|вітацца [з] настаўнікам|to greet|здороваться с + Т.
+развітвацца|з|I|развітвацца [з] сям'ёй|to say goodbye to|прощаться с + Т.
+знаёміцца|з|I|знаёміцца [з] горадам|to get to know|
+згаджацца|з|I|згаджацца [з] думкай|to agree with|
+спрачацца|з|I|спрачацца [з] братам|to argue with|
+сварыцца|з|I|сварыцца [з] суседзямі|to quarrel with|ссориться с + Т.
+змагацца|з|I|змагацца [з] ворагам|to fight (against)|бороться с + Т.
+параўноўваць|з|I|параўноўваць [з] арыгіналам|to compare with|
+рыхтавацца|да|G|рыхтавацца [да] экзамену|to prepare for|готовиться к + Д. (к экзамену)
+прывыкнуць|да|G|прывыкнуць [да] горада|to get used to|привыкнуть к + Д. (к городу)
+звяртацца|да|G|звяртацца [да] ўрача|to turn to|обращаться к + Д. (к врачу)
+ставіцца|да|G|ставіцца [да] людзей|to treat, have an attitude to|относиться к + Д. (к людям)
+імкнуцца|да|G|імкнуцца [да] мэты|to strive for|стремиться к + Д. (к цели)
+набліжацца|да|G|набліжацца [да] горада|to approach|приближаться к + Д. (к городу)
+падысці|да|G|падысці [да] акна|to come up to|подойти к + Д. (к окну)
+далучыцца|да|G|далучыцца [да] групы|to join|присоединиться к + Д. (к группе)
+прыслухоўвацца|да|G|прыслухоўвацца [да] парады|to listen to, heed|прислушиваться к + Д. (к совету)
+дакранацца|да|G|дакранацца [да] сцяны|to touch|прикасаться к + Д. (к стене)
+належаць|да|G|належаць [да] партыі|to belong to (a group)|принадлежать к + Д. (к партии)
+заклікаць|да|G|заклікаць [да] міру|to call for|призывать к + Д. (к миру)
+залежаць|ад|G|залежаць [ад] надвор'я|to depend on|зависеть от + Р.
+адрознівацца|ад|G|адрознівацца [ад] брата|to differ from|отличаться от + Р.
+адмовіцца|ад|G|адмовіцца [ад] прапановы|to refuse, turn down|отказаться от + Р.
+пазбавіцца|ад|G|пазбавіцца [ад] праблемы|to get rid of|избавиться от + Р.
+абараняцца|ад|G|абараняцца [ад] ворага|to defend oneself against|
+пытацца|у|G|пытацца [ў] настаўніцы|to ask (a person)|спрашивать у + Р.
+пазычыць|у|G|пазычыць [у] сяброўкі|to borrow from|занять у + Р.
+верыць|у|A|верыць [у] перамогу|to believe in|
+гуляць|у|A|гуляць [у] шахматы|to play (a game)|играть в + В.
+закахацца|у|A|закахацца [ў] настаўніцу|to fall in love with|влюбиться в + В.
+ператварыцца|у|A|ператварыцца [ў] жабу|to turn into|превратиться в + В.
+паступіць|у|A|паступіць [у] школу|to enter, enrol in|
+удзельнічаць|у|L|удзельнічаць [у] канферэнцыі|to take part in|участвовать в + П.
+сумнявацца|у|L|сумнявацца [ў] перамозе|to doubt|сомневаться в + П.
+пераканацца|у|L|пераканацца [ў] праўдзе|to make sure of|убедиться в + П.
+прызнацца|у|L|прызнацца [ў] памылцы|to admit, confess|признаться в + П.
+граць|на|L|граць [на] скрыпцы|to play (an instrument)|играть на + П.
+эканоміць|на|L|эканоміць [на] ежы|to save on|экономить на + П.
+змагацца|за|A|змагацца [за] свабоду|to fight for|бороться за + В.
+плаціць|за|A|плаціць [за] кватэру|to pay for|
+дзякаваць|за|A|дзякаваць [за] дапамогу|to thank for|благодарить за + В.
+галасаваць|за|A|галасаваць [за] праграму|to vote for|
+хвалявацца|за|A|хвалявацца [за] дачку|to be anxious about|волноваться за + В.
+сачыць|за|I|сачыць [за] здароўем|to keep an eye on|следить за + Т.
+назіраць|за|I|назіраць [за] птушкамі|to watch, observe|наблюдать за + Т.
+працаваць|над|I|працаваць [над] праектам|to work on|
+задумацца|над|I|задумацца [над] пытаннем|to think hard about|
+перакладаць|з,на|GA|перакладаць [з] рускай мовы [на] беларускую|to translate from … into …|переводить с + Р. на + В.
+пераехаць|з,у|GA|пераехаць [з] вёскі [ў] сталіцу|to move from … to …|переехать из + Р. в + В.`.split('\n').map(l=>{const [v,p,c,ex,tr,ru]=l.split('|'),[m,x]=c.split('~');
+  const ix=s=>[...(s||'')].map(ch=>'NGDAIL'.indexOf(ch));const P=p?p.split(','):[];return {v,p:P,c:ix(m),x:ix(x),ex,tr,ru,df:govDiffers(P,m,ru)};});
+const GOV_NORM={са:'з',ва:'у','ў':'у',аба:'аб',ка:'к'};
+function govPrepMatch(input,preps){const t=norm(input).split(/[\s,;.…+\/–—-]+/).filter(Boolean).map(x=>GOV_NORM[x]||x);return t.length===preps.length&&t.every((x,i)=>x===preps[i]);}
+function genGov(){const G=S.gov;if(!G.tasks.length||!G.kinds.length||!G.cases.length)return null;
+  const okE=e=>G.kinds.includes(e.p.length?'prep':'plain')&&e.c.some(c=>G.cases.includes(c))&&(!G.diff||e.df),list=a=>a.map(c=>CASES[c].en).join(' + ');
+  const mk=(task,e)=>{const plain=e.ex.replace(/\[|\]/g,''),pc=e.p.map((p,i)=>p+' + '+CASES[e.c[i]].en).join(', ');
+    const com={s:e.tr,ru:e.ru,refE:plain};
+    if(task==='prep')return {...com,w:e.ex.replace(BLANK,'___'),t:'Write the preposition'+(e.p.length>1?'s':''),a:e.p.join(' … '),tags:['verb + preposition',e.p.length>1?'two prepositions':'one preposition'],info:`${plain} — ${pc}`,refH:e.v+' '+e.p.join(' … '),refC:pc};
+    const w=e.v+(e.p.length?' '+e.p.join(' … '):'');
+    return {...com,w,t:'Which case(s)?',choice:{main:e.c,extra:e.x},a:list(e.c)+(e.x.length?` (also ${list(e.x)})`:''),tags:['government',e.p.length?'with preposition':'no preposition'],info:`${plain} — ${w} + ${list(e.c)}`,refH:w,refC:pc||list(e.c)};};
+  const n=S.style==='single'?1:8,prompts=[],seen=new Set();let guard=0;
+  while(prompts.length<n&&guard++<400){const task=rnd(G.tasks),pool=BGOV.filter(e=>okE(e)&&(task==='case'||e.p.length));if(!pool.length)continue;const p=mk(task,rnd(pool));if(seen.has(p.w))continue;seen.add(p.w);prompts.push(p);}
+  if(!prompts.length)return null;
+  return {word:n===1?prompts[0].w:'Кіраванне дзеясловаў',tags:n===1?prompts[0].tags:['verb government'],gloss:'',isPair:true,lead:'Fill in the preposition(s), or mark the case(s) the verb governs',
+    note:n===1?prompts[0].info+'.':'Every collocation with its example is in the table below.',prompts,
+    ref:{cols:['verb','preposition + case','example','Russian'],rows:prompts.map(p=>({h:esc(p.refH),cells:[esc(p.refC),esc(p.refE),p.ru?`<span lang="ru">${esc(p.ru)}</span>`:'—']}))},hl:p=>({row:prompts.indexOf(p),col:0})};}
+
+/* ============ MOTION PAIRS (in Aspect pairs) ============ */
+const BMOTION=[['ісці','хадзіць'],['ехаць','ездзіць'],['бегчы','бегаць'],['ляцець','лятаць'],['плыць','плаваць'],['несці','насіць'],['весці','вадзіць'],['везці','вазіць'],['каціць','катаць'],['цягнуць','цягаць'],['гнаць','ганяць'],['лезці','лазіць'],['паўзці','поўзаць'],['брысці','брадзіць']];
+const BMOTION_RU={'ісці':'идти → ходить','ехаць':'ехать → ездить','бегчы':'бежать → бегать','ляцець':'лететь → летать','плыць':'плыть → плавать','несці':'нести → носить','весці':'вести → водить','везці':'везти → возить','каціць':'катить → катать','цягнуць':'тащить → таскать','гнаць':'гнать → гонять','лезці':'лезть → лазить','паўзці':'ползти → ползать','брысці':'брести → бродить'};
+const _genPairB=GEN.pair;GEN.pair=function(){const D0=S.pair.dir,asp=D0.filter(x=>x!=='motion'),mo=D0.includes('motion');if(!mo)return _genPairB();
+  const mk=()=>{const [u,m]=rnd(BMOTION);return Math.random()<.5?{w:u,t:'Multidirectional partner',s:'у адзін бок → туды і назад',a:m,tags:['motion','unidirectional'],ruF:BMOTION_RU[u]}:{w:m,t:'Unidirectional partner',s:'туды і назад → у адзін бок',a:u,tags:['motion','multidirectional'],ruF:BMOTION_RU[u].split(' → ').reverse().join(' → ')};};
+  const note='Motion pairs: the first verb is one trip in one direction (я іду ў школу), the second a habit, a return trip or movement about (я хаджу ў школу кожны дзень). Both are imperfective.';
+  if(S.style==='single'){if(asp.length&&Math.random()>.3){S.pair.dir=asp;try{return _genPairB();}finally{S.pair.dir=D0;}}
+    const p=mk();return {word:p.w,tags:p.tags,gloss:'',isPair:true,note,lead:'Write the partner of each verb',prompts:[p],ref:{cols:['verb','partner'],rows:BMOTION.map(x=>({h:x[0],cells:[x[1]]}))},hl:x=>({row:BMOTION.findIndex(y=>y.includes(x.w)),col:0})};}
+  let it=null;if(asp.length){S.pair.dir=asp;try{it=_genPairB();}finally{S.pair.dir=D0;}}
+  const P=it?it.prompts.slice(0,5):[],seen=new Set(P.map(p=>p.w));let g=0;while(P.length<8&&g++<100){const p=mk();if(seen.has(p.w)||seen.has(p.a))continue;seen.add(p.w);P.push(p);}
+  return {word:'Знайдзі пару',tags:['aspect & motion pairs'],gloss:'',isPair:true,note:(it?it.note+' ':'')+note,lead:'Write the partner of each verb',prompts:P,ref:{cols:['verb','partner'],rows:P.map(p=>({h:p.w,cells:[esc(show(p.a))]}))},hl:p=>({row:P.indexOf(p),col:0})};};
+
+/* ============ PREPOSITION + FULL PHRASE (with a pronoun) ============ */
+/* з → са before с, з, ш, ж + consonant (са старым, са школай); both spellings are accepted */
+const bePrep=s=>s.split('/').map(x=>x.replace(/^з (?=([сзшж][^аеёіоуыэюя\s]|мной))/,'са ')).join('/');
+const _genPphrN=GEN.pphr;GEN.pphr=function(){const it=_genPphrN();if(it){it.prompts.forEach(p=>{p.a=bePrep(p.a);});it.ref.rows.forEach((r,i)=>{r.cells[0]=esc(show(it.prompts[i].a));});}return it;};
+function genPfull(){const P=S.pfull;if(!P.types.length)return null;const keep=S.pphr;S.pphr=P;let it;try{it=_genPphrN();}finally{S.pphr=keep;}if(!it)return null;
+  it.prompts.forEach(p=>{const pw=rnd(rnd(P.types.map(t=>BTRIO[t]))),pro=BPRONS.find(x=>x.w===pw),F=trioForms(pro,p.adj,p.n,p.num),key=p.num==='pl'?'pl':p.n.g;
+    p.w=p.w.replace(' + ',` + ${first(nbIn(pro.forms[key][0]))} + `);p.a=bePrep(F[p.c].split('/').map(x=>p.u[0]+' '+x).join('/'));p.pro={w:pro.w,note:pro.note};
+    if(p.ru){const R=trioRu(pro,p.adj,p.n,p.num);if(R){const ph=R[p.ru.c];p.ru.phrase=(p.ru.prep==='о'&&/^мо|^вс/.test(ph)?'о':ruPrepForm(p.ru.prep,ph))+' '+ph;}}});
+  if(S.style==='single')it.note=it.note.replace(/(Noun:|Adjective:)/,'Pronoun: '+it.prompts[0].pro.note+' $1');
+  it.word=S.style==='single'?it.prompts[0].w:'Прыназоўнік + поўнае словазлучэнне';it.tags=['preposition + full phrase'];
+  it.ref.rows=it.prompts.map(p=>({h:p.w,cells:[esc(show(p.a)),esc(CASES[p.c].ab+' '+CASES[p.c].be),p.ru?`<span lang="ru">${esc(p.ru.phrase)}</span> (${esc(RU_CASES[p.ru.c][0])})`:'—']}));
+  return it;}
+
+/* ============ REGISTER THE NEW TABS ============ */
+Object.assign(GEN,{num:genNum,pron:genPron,gov:genGov,trio:genTrio,pfull:genPfull});
+MODES.push(['num','Numerals','лічэбнікі'],['pron','Pronouns','займеннікі'],['gov','Verb government','кіраванне дзеясловаў'],['trio','Pron. + Adj. + Noun','поўныя словазлучэнні'],['pfull','Prep. + full phrase','прыназоўнік + поўнае словазлучэнне']);
+{const k=MODES.find(m=>m[0]==='pair');k[1]='Pairs';k[2]='трывалыя пары · рух';
+ /* the same order as in the Russian drill */
+ const O=['noun','adj','num','verb','pair','prep','combo','pron','gov','trio','endg','pphr','pfull','miss'];MODES.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]));}
+Object.assign(MK_LBL,{pair:'Pairs',num:'Numerals',pron:'Pronouns',gov:'Verb government',trio:'Pron. + Adj. + Noun',pfull:'Prep. + full phrase'});
+const NB_DEF={num:{cases:[0,1,2,3,4,5],types:NB_TYPES.map(t=>t[0])},pron:{types:['dem','rel','pos'],cases:[0,1,2,3,4,5],gn:['m','f','n','pl']},
+ gov:{tasks:['prep','case'],kinds:['plain','prep'],cases:[1,2,3,4,5],diff:false},
+ trio:{types:['dem','pos','int'],cases:[0,1,2,3,4,5],num:['sg','pl'],gen:['m','f','n','pt'],set:'all'},
+ pfull:{types:['dem','pos','int'],cases:[1,2,3,4,5],num:['sg','pl'],set:'all'}};
+for(const k in NB_DEF){DEF[k]=NB_DEF[k];if(!S[k])S[k]=JSON.parse(JSON.stringify(NB_DEF[k]));}
+DEF.verb.forms=['pres','fut','past','imp','ger','ppp'];DEF.pair.dir=['ip','pi','motion'];
+if(!S.nb2){['imp','ger','ppp'].forEach(f=>{if(!S.verb.forms.includes(f))S.verb.forms.push(f);});if(!S.pair.dir.includes('motion'))S.pair.dir.push('motion');S.nb2=1;}
+
+/* ============ SETTINGS ============ */
+const _renderSettingsN=renderSettings;renderSettings=function(){_renderSettingsN();const m=S.mode;if(m==='miss'||RV.on)return;
+  const body=document.getElementById('settings-body'),style=body.querySelector('.grp');if(!style)return;
+  const nums=[['sg','Singular'],['pl','Plural']],gns=[['m','Masc. sg.'],['f','Fem. sg.'],['n','Neut. sg.'],['pl','Plural']],pros=[['dem','Demonstrative (гэты, той, такі)'],['pos','Possessive (мой, наш, яго…)'],['int','Interrogative (які, чый)']];
+  const words=(k,n)=>`<div class="grp"><h3>Nouns</h3><div class="chips">${[['all',`All (${NOUNS.length})`],['regular',`Regular only (${NOUNS.filter(x=>!x.t).length})`],['tricky',`Irregular / tricky only (${NOUNS.filter(x=>x.t).length})`]].map(([v,l])=>`<button class="chip" data-set="${k}|${v}" aria-pressed="${S[k].set===v}">${l}</button>`).join('')}</div></div>`;
+  const obl=caseOpts.filter(([i])=>i>0);let h='',nt='';
+  if(m==='num'){h=chipGroup('Kind of numeral','num.types',NB_TYPES)+chipGroup('Cases','num.cases',caseOpts);nt=' Write every number in words. In fractions дзве цэлыя and дзве цэлых are both accepted.';}
+  if(m==='pron')h=chipGroup(`Type (${BPRONS.length} pronouns)`,'pron.types',['dem','rel','pos'].map(t=>[t,`${BPRON_TY[t][0].toUpperCase()+BPRON_TY[t].slice(1)} · ${BPRONS.filter(p=>p.ty===t).length}`]))+chipGroup('Cases','pron.cases',caseOpts)+chipGroup('Gender & number','pron.gn',gns);
+  if(m==='trio')h=chipGroup('Pronoun','trio.types',pros)+words('trio')+chipGroup('Cases','trio.cases',caseOpts)+chipGroup('Number','trio.num',nums)+chipGroup('Noun gender','trio.gen',genOpts);
+  if(m==='pfull'){h=chipGroup('Pronoun','pfull.types',pros)+words('pfull')+chipGroup('Case required','pfull.cases',obl)+chipGroup('Number','pfull.num',nums);nt=' The preposition may be written з or са, у, ў or ва, аб or аба.';}
+  if(m==='gov')h=chipGroup(`Task (${BGOV.length} verbs and constructions)`,'gov.tasks',[['prep','Write the preposition'],['case','Choose the case']])+chipGroup('Verbs','gov.kinds',[['plain',`Without preposition · ${BGOV.filter(e=>!e.p.length).length}`],['prep',`With preposition · ${BGOV.filter(e=>e.p.length).length}`]])+chipGroup('Case governed','gov.cases',obl)
+    +`<div class="grp"><h3>Compared with Russian</h3><div class="chips"><button class="chip" data-set="gov|" data-gd="0" aria-pressed="${!S.gov.diff}">All verbs</button><button class="chip" data-gd="1" aria-pressed="${!!S.gov.diff}">Only where Russian differs · ${BGOV.filter(e=>e.df).length}</button></div></div>`;
+  if(h)style.insertAdjacentHTML('afterend',h.replace(' data-set="gov|"',''));
+  if(nt){const n=body.querySelector('.note');if(n)n.insertAdjacentHTML('beforeend',nt);}};
+document.getElementById('settings-body').addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(!b)return;e.stopImmediatePropagation();S.gov.diff=b.dataset.gd==='1';save();renderSettings();newItem();},true);
+
+/* ============ AFTER AN ANSWER ============ */
+function nbAfter(){const it=cur.item,m=S.mode,fb=document.getElementById('fb');if(!fb)return;const one=cur.prompts.length===1;
+  if(m==='num'&&it.nbKind&&NB_RULES[it.nbKind]){const R=NB_RULES[it.nbKind];fb.insertAdjacentHTML('beforeend',`<div class="rule"><b>${esc(R[0])}</b>${nbTbl(R[1])}</div>`);}
+  if(m==='gov'){const L=cur.prompts.filter(p=>p.ru);if(L.length)fb.insertAdjacentHTML('beforeend',`<div class="rule ru-eq"><b>Russian:</b><ul>${L.map(p=>`<li><span lang="be">${esc(p.refE)}</span> → <span lang="ru">${esc(p.ru)}</span></li>`).join('')}</ul></div>`);
+    else if(one)fb.insertAdjacentHTML('beforeend','<p class="rule rux-box"><b>Russian:</b> the same construction.</p>');}
+  if(m==='pfull'){if(one){const p=cur.prompts[0];fb.insertAdjacentHTML('beforeend',`<p class="rule"><b>Case:</b> ${esc(CASES[p.c].en)} (${esc(CASES[p.c].ab+' '+CASES[p.c].be)}) · ${esc(CASES[p.c].q)}</p>`);}pphrRu(it);}
+  const R=cur.prompts.filter(p=>p.ruF);
+  if(R.length&&m!=='gov'){const p=cur.prompts[0];
+    if(S.style==='single'||one)fb.insertAdjacentHTML('beforeend',`<p class="rule rux-box"><b>Russian:</b> ${it.ruW?`<span lang="ru">${esc(it.ruW)}</span> → `:''}<span lang="ru" class="rux-f">${esc(show(p.ruF))}</span></p>`);
+    else cur.prompts.forEach((q,i)=>{if(!q.ruF)return;const a=document.getElementById('ans-'+i);if(a)a.closest('.trow').insertAdjacentHTML('beforeend',`<div class="rux"><span class="rux-l">RU</span> <span lang="ru">${esc(show(q.ruF))}</span></div>`);});}
+  /* the whole table stays visible for the words that only exist here as a table */
+  if((m==='num'&&!it.isPair)||m==='pron'||m==='trio'){const r=document.getElementById('ref');if(r)r.open=true;}}
+const _checkN=check;check=function(){const was=cur&&cur.checked;_checkN();if(cur&&cur.checked&&!was){try{nbAfter();}catch(e){console.error(e);}}};
+const _ftPartsN=ftParts;ftParts=function(it){if(S.mode==='trio')return null;
+  if(S.mode==='pfull'){const p=cur.prompts[0];return cur.prompts.length===1&&p.n&&p.adj?{a:p.adj,n:p.n,prep:p.u&&p.u[0]}:null;}return _ftPartsN(it);};
+const _declRefN=declRefHtml;declRefHtml=function(){const m=S.mode;
+  if(m==='gov'||m==='pfull')return `<details class="ref ru-tend"><summary>Belarusian vs Russian: case government tendencies</summary><ul>${RU_TENDENCIES.map(([t,d])=>`<li><b>${esc(t)}.</b> <span lang="be">${esc(d)}</span></li>`).join('')}</ul></details>`;
+  if(m==='num'||m==='trio'||m==='pron')return `<details class="ref decl-ref"><summary>Reference: adjective declension endings</summary><div class="dref-body">${DREF_ADJ}</div></details>`;
+  return _declRefN();};
+
 /* ============ INIT ============ */
 if(window.matchMedia('(min-width:821px)').matches)document.getElementById('settings').open=true;
 renderTabs();renderSettings();newItem();updScore();
@@ -1647,7 +2197,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script>
 /* ===== phone layer (as in Инглишко на шиш) ===== */
 (function(){
-  const C={"bp": 820, "items": [["📦", "Nouns"], ["🎨", "Adjectives"], ["🧷", "Adj+Noun"], ["🏃", "Verbs"], ["👫", "Aspect"], ["📍", "Preps"], ["🔚", "Endings"], ["🔗", "Prep+Phr"], ["❌", "Mistakes"]], "dot": ".cnt,.tcount:not(.list)", "dotRe": null, "root": "#sheet", "heads": "#sheet h2.xh,#sheet h2.ph", "helpTexts": "#sheet .xsub,#sheet .howto,#sheet .mp>p.muted:first-of-type", "hap": {"ok": ".mark.ok", "bad": ".mark.bad"}, "fb": "#fb"};
+  const C={"bp": 820, "items": [["📦", "Nouns"], ["🎨", "Adjectives"], ["🔢", "Numerals"], ["🏃", "Verbs"], ["👫", "Pairs"], ["📍", "Preps"], ["🧷", "Adj+Noun"], ["👉", "Pronouns"], ["🎯", "Government"], ["🧩", "Pron+A+N"], ["🔚", "Endings"], ["🔗", "Prep+Phr"], ["🧭", "Prep+Full"], ["❌", "Mistakes"]], "dot": ".cnt,.tcount:not(.list)", "dotRe": null, "root": "#sheet", "heads": "#sheet h2.xh,#sheet h2.ph", "helpTexts": "#sheet .xsub,#sheet .howto,#sheet .mp>p.muted:first-of-type", "hap": {"ok": ".mark.ok", "bad": ".mark.bad"}, "fb": "#fb"};
   const MQ=window.matchMedia('(max-width:'+C.bp+'px)');
   const tabsEl=document.getElementById('tabs');if(!tabsEl)return;
   const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

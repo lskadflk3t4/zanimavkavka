@@ -465,6 +465,17 @@ Three drills for sounding natural rather than correct-but-translated, built by `
 
 The write-and-compare task texts of the shared engine are now configurable (`meta.ui`: taPh, copy, model, tick …); Теория and Движение keep their wording.
 
+## Беларуская: the same drill types as Russian
+
+The Belarusian drill (`apps/by.html`) has every exercise type of the Russian grammar drill, in the same order. Added in December 2026:
+
+- **Numerals:** ten kinds (cardinals, ordinals, collectives, numeral + noun, number + adjective + noun, compound cardinals, двое / абодва / паўтара in context, years and dates, decimals and percentages, arithmetic aloud).
+- **Pronouns** (17), **Pron. + Adj. + Noun**, **Prep. + full phrase**, **Verb government** (148 verbs; write the preposition or choose the case; a switch leaves only the verbs where Russian differs).
+- **Verbs:** imperative, verbal adverb, passive participle. **Pairs:** 14 pairs of motion verbs.
+- **Word formation:** 141 items in the ten categories of `apps/wf.html` (`D.by`).
+
+The forms follow the official orthography of 2008 and were checked against the [Belarusian Grammar Database](https://github.com/Belarus/GrammarDB) (CC BY-SA 4.0). Wrong answers go to the Mistakes tab like in the older tabs.
+
 ## Словѣньскъ · Old Church Slavonic: declension tables
 
 A **Tables · склонение и спряжение** tab, also opened by the **📜** button under every exercise (it jumps to the part the exercise needs: the noun's stem class, the preposition's case, pronouns, adjectives, numerals or participles). One colour per case everywhere (N, G, D, A, I, L, V; Russian in grey):
