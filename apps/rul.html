@@ -28,7 +28,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 nav{display:flex;gap:2px;margin-top:6px;overflow-x:auto;scrollbar-width:none}
 nav button{border:0;background:none;padding:8px 10px 10px;border-bottom:3px solid transparent;color:var(--muted);font-weight:600;white-space:nowrap}
 nav button.on{color:var(--ink);border-color:var(--accent)}
-.badge{display:inline-block;min-width:1.4em;padding:0 .4em;border-radius:1em;background:var(--accent);color:#fff;font-size:.72rem;line-height:1.4em;text-align:center;margin-left:3px}
+.badge{display:inline-block;min-width:1.4em;padding:0 .4em;border-radius:1em;background:var(--accent);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))));font-size:.72rem;line-height:1.4em;text-align:center;margin-left:3px}
 main{max-width:860px;margin:0 auto;padding:12px 16px 170px}
 .tab{display:none}.tab.on{display:block}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;align-items:center}
@@ -69,7 +69,7 @@ body.hidefr .reveal.rfr, body.hideru .reveal.rru{display:inline}
 #seek{flex:1;accent-color:var(--accent);height:24px;min-width:0}
 .time{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted);min-width:44px}
 .pbtn{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-width:42px;height:40px;padding:0 9px;font-weight:600}
-#play{background:var(--accent);color:#fff;border-color:var(--accent);min-width:56px;font-size:1.1rem}
+#play{background:var(--accent);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))));border-color:var(--accent);min-width:56px;font-size:1.1rem}
 .pbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #astat{font-size:.72rem;color:var(--muted);text-align:center;margin-top:4px;min-height:1em}
 #astat.warn{color:var(--accent)}
@@ -92,7 +92,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 .cfr{color:var(--muted);margin-top:4px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-weight:600}
-.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}
 .btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .note{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px;font-size:.9rem}
 /* lists / cards */
@@ -183,7 +183,7 @@ body.typing #player{display:none}
 @media (hover:none){.w:hover{background:none}}
 
 /* the shared title line sits directly in <body> here: give it the same side margin as the cards */
-body>#dp-head{margin-left:12px!important;margin-right:12px!important}
+
 </style>
 </head>
 <body>

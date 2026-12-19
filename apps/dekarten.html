@@ -102,7 +102,7 @@ var ANKI=(function(){
     setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
   var css='.anki-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 6px}'+
     '.anki-btn{border:1px solid var(--jade,#2B7A5E);background:var(--surface,#fff);color:var(--jade,#2B7A5E);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}'+
-    '.anki-btn:hover{background:var(--jade,#2B7A5E);color:#fff}'+
+    '.anki-btn:hover{background:var(--jade,#2B7A5E);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}'+
     '.anki-note{font-size:12.5px;color:var(--muted,#667);line-height:1.45;flex:1 1 260px}';
   function style(){if(document.getElementById('anki-css'))return;var s=document.createElement('style');s.id='anki-css';s.textContent=css;document.head.appendChild(s)}
   /* attrs: the data attribute the page's own click handler listens to, e.g. 'data-w="anki"' */
@@ -127,7 +127,7 @@ var FCS=(function(){
   var css='.fcn{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;font-size:13.5px;color:var(--muted,#667)}'+
     '.fcn b{font-weight:600;color:var(--ink,#222);margin-right:2px}'+
     '.fcn button{border:1px solid var(--line,#ccd);background:var(--surface,#fff);color:var(--ink,#222);border-radius:999px;padding:5px 12px;min-height:34px;min-width:42px;cursor:pointer;font:inherit;font-size:13.5px}'+
-    '.fcn button[aria-pressed="true"]{background:var(--jade,#2B7A5E);border-color:var(--jade,#2B7A5E);color:#fff}'+
+    '.fcn button[aria-pressed="true"]{background:var(--jade,#2B7A5E);border-color:var(--jade,#2B7A5E);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}'+
     '.fcn input{width:78px;min-height:34px;border:1px solid var(--line,#ccd);background:var(--surface,#fff);color:var(--ink,#222);border-radius:999px;padding:4px 10px;font:inherit;font-size:13.5px;text-align:center}'+
     '.fcn input.on{border-color:var(--jade,#2B7A5E);box-shadow:0 0 0 1px var(--jade,#2B7A5E)}'+
     '.fcn-note{font-size:12.5px;color:var(--muted,#667);margin:2px 0 8px;line-height:1.45}'+
@@ -377,12 +377,12 @@ const css=`.tgp{background:var(--surface);border:1px solid var(--line);border-ra
 .tgp-h{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .tgc{display:flex;flex-wrap:wrap;gap:6px}
 .tgc button,.tgb{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;min-height:34px;cursor:pointer;font:inherit;font-size:13px}
-.tgc button[aria-pressed="true"],.tgb[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#fff}
+.tgc button[aria-pressed="true"],.tgb[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}
 .tgq{width:100%;box-sizing:border-box;min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;font-size:14px}
 .tgact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tgf{display:inline-flex;align-items:center;gap:6px;background:var(--jade-soft);color:var(--ink);border:1px solid var(--jade);border-radius:999px;padding:3px 4px 3px 11px;font-size:13px}
 .tgf button{border:0;background:transparent;color:var(--jade);font-size:15px;cursor:pointer;min-height:28px;min-width:28px;border-radius:999px}
-.tglearn{border:0;background:var(--jade);color:#fff;border-radius:999px;padding:7px 14px;min-height:38px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tglearn{border:0;background:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))));border-radius:999px;padding:7px 14px;min-height:38px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .tgh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
 .tgh b{font-size:15px;flex:1 1 auto;min-width:0}.tgh .zh{font-family:var(--f-han)}
 .tgh span{font-size:12px;color:var(--muted)}

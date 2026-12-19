@@ -115,7 +115,7 @@ var ANKI=(function(){
     setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
   var css='.anki-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 6px}'+
     '.anki-btn{border:1px solid var(--jade,#2B7A5E);background:var(--surface,#fff);color:var(--jade,#2B7A5E);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}'+
-    '.anki-btn:hover{background:var(--jade,#2B7A5E);color:#fff}'+
+    '.anki-btn:hover{background:var(--jade,#2B7A5E);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}'+
     '.anki-note{font-size:12.5px;color:var(--muted,#667);line-height:1.45;flex:1 1 260px}';
   function style(){if(document.getElementById('anki-css'))return;var s=document.createElement('style');s.id='anki-css';s.textContent=css;document.head.appendChild(s)}
   /* attrs: the data attribute the page's own click handler listens to, e.g. 'data-w="anki"' */
@@ -140,7 +140,7 @@ var FCS=(function(){
   var css='.fcn{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;font-size:13.5px;color:var(--muted,#667)}'+
     '.fcn b{font-weight:600;color:var(--ink,#222);margin-right:2px}'+
     '.fcn button{border:1px solid var(--line,#ccd);background:var(--surface,#fff);color:var(--ink,#222);border-radius:999px;padding:5px 12px;min-height:34px;min-width:42px;cursor:pointer;font:inherit;font-size:13.5px}'+
-    '.fcn button[aria-pressed="true"]{background:var(--jade,#2B7A5E);border-color:var(--jade,#2B7A5E);color:#fff}'+
+    '.fcn button[aria-pressed="true"]{background:var(--jade,#2B7A5E);border-color:var(--jade,#2B7A5E);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}'+
     '.fcn input{width:78px;min-height:34px;border:1px solid var(--line,#ccd);background:var(--surface,#fff);color:var(--ink,#222);border-radius:999px;padding:4px 10px;font:inherit;font-size:13.5px;text-align:center}'+
     '.fcn input.on{border-color:var(--jade,#2B7A5E);box-shadow:0 0 0 1px var(--jade,#2B7A5E)}'+
     '.fcn-note{font-size:12.5px;color:var(--muted,#667);margin:2px 0 8px;line-height:1.45}'+
@@ -168,7 +168,7 @@ var FCS=(function(){
   return {get:get,set:set,cut:cut,grade:grade,requeue:requeue,learning:learning,steps:steps,STEPS:STEPS,picker:picker,bind:bind,dots:dots}
 })();
 const FCS_T={lab:'Cards per round',all:'All',custom:'own',note:'New cards need “knew it” 3 times (they come back in the same round); then tomorrow, in 3 days, 7, 14, 30… A miss starts the card over.'};
-const CFG={lang:'zh',src:[{id:'zhl',key:'zhl-words',audio:'audio-{1|2|68}/{id}.webm'},{id:'zhl2',key:'zhl-words',audio:'audio-{3|4|87}/{id}.webm'},{id:'zhmy',key:'zhl-words',audio:'audio-5/{id}.webm'},{id:'zhpod',key:'zhl-words',audio:'audio-6/{id}.webm'},{id:'zhfog',key:'zhl-words',audio:'audio-7/{id}.webm'},{id:'zhalien',key:'zhl-words',audio:'audio-8/{id}.webm'}],ui:{"title": "生词卡 Word cards", "eyebrow": "中文 · from 听力, 听力 2, 神秘的电话, 播客, 雾中的第十三封信 and 外星人在上海", "dueS": "due", "allS": "words", "learnTab": "Learn", "listTab": "List", "enLab": "English", "tgtLab": "中文", "tap": "Tap to flip", "show": "Show 中文", "hint": "Sentence as a hint", "heard": "heard as", "no": "再来 Again", "yes": "会了 Got it", "dueL": "due cards", "allL": "all cards", "noEn": "(no English – see the sentence)", "empty": "No words yet. In <b>听力</b>, <b>听力 2</b>, <b>神秘的电话</b> or <b>播客</b>, tap a word and then ★ to mark it as unknown. It shows up here as a card: English on the front, characters and pinyin on the back.", "sessDone": "Round finished.", "nothingDue": "Nothing else is due today.", "allArch": "All words are filed as learned.", "again": "Review due cards", "all": "Practise all cards", "dueNow": "due", "restore": "Restore", "known": "I know it", "archH": "Learned (filed away)", "optHint": "Always show the sentence as a hint", "optAuto": "Play the sentence when flipping", "srcNote": "Words come from ★ in 听力, 听力 2, 神秘的电话 and 播客. “I know it” files a card away without unmarking the word there.",inDays:function(d){return 'in '+d+(d===1?' day':' days')}}};
+const CFG={lang:'zh',src:[{id:'zhl',key:'zhl-words',audio:'audio-{1|2|68}/{id}.webm'},{id:'zhl2',key:'zhl-words',audio:'audio-{3|4|87}/{id}.webm'},{id:'zhmy',key:'zhl-words',audio:'audio-5/{id}.webm'},{id:'zhpod',key:'zhl-words',audio:'audio-6/{id}.webm'},{id:'zhfog',key:'zhl-words',audio:'audio-7/{id}.webm'},{id:'zhalien',key:'zhl-words',audio:'audio-8/{id}.webm'}],ui:{"title": "生词卡 Word cards", "eyebrow": "中文 · from 听力, 听力 2, 神秘的电话, 播客, 雾中的第十三封信 and 外星人在上海", "dueS": "due", "allS": "words", "learnTab": "Learn", "listTab": "List", "enLab": "English", "tgtLab": "中文", "tap": "Tap to flip", "show": "Show 中文", "hint": "Sentence as a hint", "heard": "heard as", "no": "再来 Again", "yes": "会了 Got it", "dueL": "due cards", "allL": "all cards", "noEn": "(no English – see the sentence)", "empty": "No words yet. In <b>听力</b>, <b>听力 2</b>, <b>神秘的电话</b>, <b>播客</b>, <b>雾中信</b> or <b>外星人</b>, tap a word and then ★ to mark it as unknown. It shows up here as a card: English on the front, characters and pinyin on the back.", "sessDone": "Round finished.", "nothingDue": "Nothing else is due today.", "allArch": "All words are filed as learned.", "again": "Review due cards", "all": "Practise all cards", "dueNow": "due", "restore": "Restore", "known": "I know it", "archH": "Learned (filed away)", "optHint": "Always show the sentence as a hint", "optAuto": "Play the sentence when flipping", "srcNote": "Words come from ★ in 听力, 听力 2, 神秘的电话 and 播客. “I know it” files a card away without unmarking the word there.",inDays:function(d){return 'in '+d+(d===1?' day':' days')}}};
 const T=CFG.ui;
 /* ---------- storage: words come from the listening tabs; card progress stays here ---------- */
 const REAL=(()=>{try{for(let w=window;;w=w.parent){if(w.__dpShell)return w.localStorage;if(w===w.parent)break}}catch(e){}try{return window.top.localStorage}catch(e){}return window.localStorage})();
@@ -390,12 +390,12 @@ const css=`.tgp{background:var(--surface);border:1px solid var(--line);border-ra
 .tgp-h{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .tgc{display:flex;flex-wrap:wrap;gap:6px}
 .tgc button,.tgb{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;min-height:34px;cursor:pointer;font:inherit;font-size:13px}
-.tgc button[aria-pressed="true"],.tgb[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#fff}
+.tgc button[aria-pressed="true"],.tgb[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}
 .tgq{width:100%;box-sizing:border-box;min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;font-size:14px}
 .tgact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tgf{display:inline-flex;align-items:center;gap:6px;background:var(--jade-soft);color:var(--ink);border:1px solid var(--jade);border-radius:999px;padding:3px 4px 3px 11px;font-size:13px}
 .tgf button{border:0;background:transparent;color:var(--jade);font-size:15px;cursor:pointer;min-height:28px;min-width:28px;border-radius:999px}
-.tglearn{border:0;background:var(--jade);color:#fff;border-radius:999px;padding:7px 14px;min-height:38px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tglearn{border:0;background:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))));border-radius:999px;padding:7px 14px;min-height:38px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .tgh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
 .tgh b{font-size:15px;flex:1 1 auto;min-width:0}.tgh .zh{font-family:var(--f-han)}
 .tgh span{font-size:12px;color:var(--muted)}

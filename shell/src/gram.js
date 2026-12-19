@@ -44,7 +44,7 @@ var css=''+
 '.zg-fab:hover{transform:scale(1.06);opacity:1}.zg-fab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}'+
 '.zg-fab[hidden]{display:none}.zg-fab.drag{transform:scale(1.12);opacity:1;cursor:grabbing}'+
 '.zg-fab .zg-new{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--bar)}'+
-'body.kb .zg-fab{display:none}'+
+'body.kb .zg-fab,body.dpg-on .zg-fab,body:has(#bkBack:not([hidden])) .zg-fab,body:has(#lpkBack:not([hidden])) .zg-fab{display:none}'+
 '.zg-back{position:fixed;inset:0;z-index:2147483150;background:rgba(10,16,14,.45);display:flex;align-items:flex-end;justify-content:center}'+
 '.zg-back[hidden]{display:none}'+
 '.zg{background:var(--bar);color:var(--fg);width:min(780px,100vw);height:min(90vh,100%);border-radius:20px 20px 0 0;display:flex;flex-direction:column;'+
@@ -116,9 +116,12 @@ var fab=D.createElement('button');fab.type='button';fab.className='zg-fab';fab.h
 fab.setAttribute('aria-expanded','false');fab.innerHTML='<span aria-hidden="true">💡</span>'+(lg(K_SEEN,'')==='2'?'':'<i class="zg-new" aria-hidden="true"></i>');
 body.appendChild(fab);
 function barGap(){var r=bar&&bar.getBoundingClientRect();if(r&&r.height&&r.top>innerHeight/2&&getComputedStyle(bar).display!=='none')return innerHeight-r.top;return 0}
+/* computer: the drill's main button sits higher when there is a player under it */
+function dockGap(){if(innerWidth<=640)return 0;try{var f=D.querySelector('#stage iframe:not([hidden])'),b=f&&f.contentDocument.querySelector('.dp-dock:not([hidden]) button');if(!b)return 0;
+  var r=b.getBoundingClientRect();return r.height?innerHeight-(f.getBoundingClientRect().top+r.top)+14:0}catch(e){return 0}}
 function place(){
   var y=parseFloat(lg(K_Y,''));var min=8+(innerWidth>640?(bar?bar.getBoundingClientRect().bottom:0):0),max=innerHeight-barGap()-46-12;
-  if(isNaN(y)){var g=barGap();fab.style.top='';fab.style.bottom=(g?g+14:96)+'px';return}   /* computer: above the drills' own bottom-right buttons (Check) */
+  if(isNaN(y)){var g=barGap();fab.style.top='';fab.style.bottom=Math.max(g?g+14:96,dockGap())+'px';return}   /* computer: above the drills' own bottom-right buttons (Check) */
   var top=Math.max(min,Math.min(max,y*innerHeight));fab.style.bottom='auto';fab.style.top=top+'px'}
 var shownLang=null;
 function paintFab(){var lang=curLang();fab.hidden=!lang;
@@ -128,6 +131,7 @@ addEventListener('drillpack:switch',function(){setTimeout(paintFab,30)});
 addEventListener('resize',function(){if(!fab.hidden)place()});
 new MutationObserver(function(){paintFab()}).observe(body,{attributes:true,attributeFilter:['class']});
 setTimeout(paintFab,400);
+setInterval(function(){if(!fab.hidden&&!drag&&D.visibilityState==='visible'&&innerWidth>640)place()},1200);   /* the main button comes and goes */
 /* drag up / down (tap = open) */
 var drag=null;
 fab.addEventListener('pointerdown',function(e){if(e.button)return;drag={y0:e.clientY,t0:fab.getBoundingClientRect().top,moved:false,id:e.pointerId}});

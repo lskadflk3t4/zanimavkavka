@@ -85,7 +85,7 @@
    "name": "Français French",
    "short_name": "Français",
    "description": "Grammaire",
-   "url": "./index.html?open=fr",
+   "url": "./index.html?open=g-fr",
    "icons": [
     {
      "src": "icons/sc/fr-96.png",
@@ -103,7 +103,7 @@
    "name": "English C2",
    "short_name": "English",
    "description": "Grammar drill",
-   "url": "./index.html?open=en",
+   "url": "./index.html?open=g-en",
    "icons": [
     {
      "src": "icons/sc/en-96.png",

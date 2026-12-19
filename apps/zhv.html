@@ -15,7 +15,7 @@ header.top h1{margin:0;font-size:1.25rem;flex:1;min-width:200px}header.top h1 sm
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:4px 0 14px;overflow-x:auto;scrollbar-width:none}
 .tabs button{appearance:none;border:0;background:none;color:var(--muted);font:600 .95rem system-ui,sans-serif;padding:10px 14px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px;display:flex;gap:6px;align-items:center}
 .tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
-.tabs .n{background:var(--red);color:#fff;border-radius:999px;font-size:.7rem;padding:1px 6px}
+.tabs .n{background:var(--red);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))));border-radius:999px;font-size:.7rem;padding:1px 6px}
 .hz{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
 .py{display:block;font-size:.72em;color:var(--muted);font-weight:500;line-height:1.2}
 .pyl{color:var(--muted)}
@@ -152,7 +152,7 @@ var ANKI=(function(){
     setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
   var css='.anki-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 6px}'+
     '.anki-btn{border:1px solid var(--jade,#2B7A5E);background:var(--surface,#fff);color:var(--jade,#2B7A5E);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}'+
-    '.anki-btn:hover{background:var(--jade,#2B7A5E);color:#fff}'+
+    '.anki-btn:hover{background:var(--jade,#2B7A5E);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}'+
     '.anki-note{font-size:12.5px;color:var(--muted,#667);line-height:1.45;flex:1 1 260px}';
   function style(){if(document.getElementById('anki-css'))return;var s=document.createElement('style');s.id='anki-css';s.textContent=css;document.head.appendChild(s)}
   /* attrs: the data attribute the page's own click handler listens to, e.g. 'data-w="anki"' */
@@ -3899,10 +3899,12 @@ bodyFront=function(){var cx=300,sk='#f3cba8',skd='#e2b48e',skl='#f8dcc0',s='';
 
 /* ===== Dec 2026: word partners, words from your listening, jump from a listening popup ===== */
 TYPES.coll='动宾 · Was macht man damit?';
-/* words you marked "I don't know this" in 播客 · 听力 · audiobooks (shared key zhl-words) come first */
-function listenMarked(){try{var o=JSON.parse(localStorage.getItem('zhl-words')||'{}');return Object.keys(o).filter(function(h){return WORDS[h]&&W(h).deck})}catch(e){return []}}
+/* words you marked "I don't know this" in 播客 · 听力 · audiobooks (each listening has its own list) come first */
+function listenMarked(){try{var L=null,all={};for(var w=window;;w=w.parent){if(w.__dpShell){L=w.localStorage;break}if(w===w.parent)break}if(!L)return [];
+  ['zhl','zhl2','zhmy','zhpod','zhfog','zhalien'].forEach(function(f){Object.keys(JSON.parse(L.getItem('drillpack:'+f+':zhl-words')||'{}')||{}).forEach(function(h){all[h]=1})});
+  return Object.keys(all).filter(function(h){return WORDS[h]&&W(h).deck})}catch(e){return []}}
 var LMARK={};function refreshLM(){LMARK={};listenMarked().forEach(function(h){LMARK[h]=1})}refreshLM();
-window.addEventListener('storage',function(e){if(e.key==='zhl-words')refreshLM()});
+window.addEventListener('dp-marks',refreshLM);
 var _prio=priority;priority=function(h,t){return _prio(h,t)+(LMARK[h]?3:0)};
 var _pickNew=pickNew;pickNew=function(k){refreshLM();var m=Object.keys(LMARK).filter(function(h){return !S.cards[h]&&!W(h).s}).sort(function(a,b){return (PICT[b]?1:0)-(PICT[a]?1:0)}).slice(0,k);
   var rest=_pickNew(k).filter(function(h){return m.indexOf(h)<0});return m.concat(rest).slice(0,k)};
