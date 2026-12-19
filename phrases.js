@@ -632,6 +632,7 @@ function markSaved(){clearTimeout(mkT);mkT=setTimeout(()=>{
 const root=$('#main')||$('#text')||document.body;
 new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length&&!(m.target.closest&&m.target.closest('.phr-ov,#phrTray,#phrFab')))){markSaved();if(SEL&&!document.contains(SEL.ln))clearSel()}}).observe(document.body,{childList:true,subtree:true});
 addEventListener('storage',()=>{refreshBadge();markSaved()});
+addEventListener('dp-marks',()=>{refreshBadge();markSaved()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshBadge()});
 refreshBadge();markSaved();
 window.__phr={open:openDeck,mode:setMode,search,all,load,exp:exportCSV};

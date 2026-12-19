@@ -115,6 +115,8 @@
     });
     tabs.appendChild(b);
   });
+  /* marked words changed (another drill, window or device): open drills redraw their underlines and counts, nothing is reloaded */
+  addEventListener('dp-marks',function(e){[].forEach.call(stage.querySelectorAll('iframe'),function(f){try{var w=f.contentWindow;w.dispatchEvent(new w.CustomEvent('dp-marks',{detail:e.detail}))}catch(x){}})});
   window.__dpRefresh=function(ids){ids.forEach(function(fid){var f=frames[fid],app=APPS.filter(function(a){return a.id===fid})[0];if(f&&app)makeHTML(app,fid).then(function(h){f.srcdoc=h},function(){})})};
   var start=VIS[0].id;try{var s=localStorage.getItem(LAST);if(s&&VIS.some(function(a){return a.id===s}))start=s}catch(e){}
   /* drills open only once saved progress has been loaded */
@@ -228,7 +230,10 @@
     if(!ks.length){say('The backup is empty.',true);return}
     say('Restoring '+ks.length+' entries…');
     var st=document.getElementById('stage');st.innerHTML='';
-    setTimeout(function(){try{keys().forEach(function(k){localStorage.removeItem(k)});ks.forEach(function(k){localStorage.setItem(k,o.data[k])})}
+    setTimeout(function(){try{
+      /* marked words: written over the present list, so that words missing from the backup count as removed (and stay removed after a sync) */
+      var MK=window.__dpStore&&window.__dpStore.marks,isLog=function(k){return !!MK&&MK.is(k)&&MK.list(k)!==k};ks=ks.filter(function(k){return !isLog(k)});
+      keys().forEach(function(k){if(isLog(k)||(MK&&MK.is(k)&&ks.indexOf(k)>=0))return;localStorage.removeItem(k)});ks.forEach(function(k){localStorage.setItem(k,o.data[k])})}
       catch(e){say('Could not write the backup on this device (storage blocked or full).',true);return}
       say('Restored. Reloading…');setTimeout(function(){location.reload()},500)},150)}
   var file=document.getElementById('bkFile'),loadB=document.getElementById('bkLoad'),pending=null;
@@ -273,6 +278,22 @@
   MERGERS[PFX+'shell:use']=function(a,b){var A=jp(a,{}),B=jp(b,{}),o={};[A,B].forEach(function(S){if(S&&typeof S==='object')Object.keys(S).forEach(function(k){var x=S[k]||{},r=o[k]||(o[k]={n:0,t:0});r.n=Math.max(r.n,+x.n||0);r.t=Math.max(r.t,+x.t||0)})});var out={};Object.keys(o).sort().forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
   MERGERS[PFX+'shell:libdone']=function(a,b){var A=jp(a,{}),B=jp(b,{}),o={};[A,B].forEach(function(S){if(S&&typeof S==='object')Object.keys(S).forEach(function(k){o[k]=Math.max(+o[k]||0,+S[k]||0)})});var out={};Object.keys(o).sort().forEach(function(k){out[k]=o[k]});return JSON.stringify(out)};
 
+  /* marked words and saved phrases: combined word by word (store.js), so no device can wipe another one's marks */
+  var MK=window.__dpStore&&window.__dpStore.marks||null;
+  function docV(d){return d&&d.v!==undefined?d.v:null}
+  /* sending: add this device's words to what the gist holds right now. true = the gist knew something this device does not */
+  function marksOut(o,x){var k=MK.list(x.k),lk=MK.log(k),a=enc(k),b=enc(lk),D=o.docs,v=lsg(k),log=lsg(lk),r=MK.merge(k,v,log,docV(D[a]),docV(D[b]));
+    [[a,k,r.v],[b,lk,r.log]].forEach(function(p){var cur=D[p[0]];if(p[2]==null||(cur&&docV(cur)===p[2]))return;
+      D[p[0]]={k:p[1],v:p[2],t:Math.max(x.b.t,(cur&&+cur.t||0)+1),d:dev}});
+    return r.changed||r.v!==v||r.log!==log}
+  /* receiving */
+  function marksIn(list){var by={};list.forEach(function(r){if(MK.is(r.k))(by[MK.list(r.k)]=by[MK.list(r.k)]||{})[r.k]=r});
+    Object.keys(by).forEach(function(k){var lk=MK.log(k),rv=by[k][k],rl=by[k][lk],v=lsg(k),log=lsg(lk),
+        r=MK.merge(k,v,log,rv?rv.v:null,rl?rl.v:null);
+      MK.save(k,r);
+      [[k,r.v,rv],[lk,r.log,rl]].forEach(function(p){if(p[1]==null)return;
+        if(p[2]&&p[2].v===p[1])meta[p[0]]={t:p[2].t,h:hash(p[1])};
+        else{meta[p[0]]={t:Math.max(Date.now(),(p[2]?p[2].t:0)+1),h:hash(p[1]),p:1};queue[p[0]]=1}})})}
   function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!shSync(k))||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
   function localKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0&&!skip(k))a.push(k)}}catch(e){}return a}
   function enc(k){var b=new TextEncoder().encode(k),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -312,6 +333,7 @@
       get:async function(){var o=await read();last=JSON.stringify(o.docs);return snap(o)},
       /* write many entries at once; never overwrite something newer from another device */
       batch:async function(items){var o=await read(),newer=false;
+        items=items.filter(function(x){return !MK||!MK.is(x.k)||(marksOut(o,x)&&(newer=true),false)});
         items.forEach(function(x){var cur=o.docs[x.id];if(cur&&(+cur.t||0)>x.b.t){newer=true;return}o.docs[x.id]=x.b;
           Object.keys(o.docs).forEach(function(id){if(o.docs[id]&&o.docs[id].of===x.id)delete o.docs[id]})});
         o.v=1;o.saved=new Date().toISOString();
@@ -373,6 +395,7 @@
     if(v!==r.v){meta[r.k]={t:now,h:hash(v),p:1};queue[r.k]=1}else meta[r.k]={t:r.t,h:hash(v)}}
   function merge(list,initial){var changed={},conflicts=[],remote={};
     list.forEach(function(r){remote[r.k]=r.t});
+    if(MK){marksIn(list);list=list.filter(function(r){return !MK.is(r.k)})}
     /* entries this device believes are synced but the gist lost (two devices saved at the same moment): send them again */
     Object.keys(meta).forEach(function(k){var m=meta[k];if(m.p||skip(k)||k.indexOf(PFX)!==0)return;
       if(remote[k]===undefined?m.h!==NULLH:remote[k]<m.t){if(hash(lsg(k))===m.h){m.p=1;queue[k]=1}}});

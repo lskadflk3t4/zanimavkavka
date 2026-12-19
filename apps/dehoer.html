@@ -516,6 +516,7 @@ function stepWord(d){if(!selEl||!part)return;const L=navList(),el=L[L.indexOf(se
 document.addEventListener('keydown',e=>{if(!sheet||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
   const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();e.stopPropagation();stepWord(e.key==='ArrowRight'?1:-1)});
 function paintUnk(){const W=wLoad();document.querySelectorAll('#main .w').forEach(x=>x.classList.toggle('unk',!!W[lemmaOf(x.textContent)]))}
+addEventListener('dp-marks',()=>{if(!DATA)return;paintUnk();badge()});   /* the list changed in another drill or on another device */
 /* ---------- mistakes view ---------- */
 function setTab(id,remember=true){const panes=[...document.querySelectorAll('#main .tabpane')];if(!panes.length)return;
   if(!panes.some(x=>x.dataset.tab===id))id=panes[0].dataset.tab;panes.forEach(x=>{x.hidden=x.dataset.tab!==id});
