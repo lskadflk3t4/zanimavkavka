@@ -2359,7 +2359,7 @@ var css=''+
 '.zg-dot[data-v="1"]{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.zg-dot[data-v="2"]{background:currentColor}'+
 '.zg-st .zg-dot{width:13px;height:13px;margin-right:4px;vertical-align:-2px}'+
 '.zg-t{font-size:1.12em;font-weight:700;line-height:1.3}.zg-nm{font-size:.88em;color:var(--muted);line-height:1.3}.zg-no{font-size:.72em;color:var(--muted);font-weight:600;margin-right:6px}'+
-'.zg-ct{flex:1;min-width:0}.zg-lv{flex:none;font-size:.72em;font-weight:700;border-radius:8px;padding:2px 7px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}'+
+'body.dp-ov .zg-fab{display:none!important}.zg-ct{flex:1;min-width:0}.zg-lv{flex:none;font-size:.72em;font-weight:700;border-radius:8px;padding:2px 7px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}'+
 '.zg-hd{flex:none;font-size:.8em}'+
 '.zg-ar{flex:none;color:var(--muted);transition:transform .15s}.zg-c.open .zg-ar{transform:rotate(90deg)}'+
 '.zg-d{padding:0 12px 12px;display:none;flex:1 1 100%;min-width:0}.zg-c.open .zg-d{display:block}'+
@@ -2630,15 +2630,21 @@ function note(){tm=0;var h=home(),f=fid(),s=st(),a=h?null:alt();
   if(!f)return;
   if(s.dpTab!==f){push({dpTab:f});s=st()}
   if(a&&s.dpAlt!==a)(s.dpAlt?swap:push)(Object.assign({},s,{dpAlt:a}))}
+/* while a game fills the drill, the 💡 lamp steps aside (it would lie on the picture) */
+function lamp(){var on=false;try{on=!home()&&!!frame().contentWindow.__dpOvClose}catch(e){}D.body.classList.toggle('dp-ov',on)}
 function soon(){if(!tm)tm=setTimeout(note,0)}
-addEventListener('drillpack:switch',soon);addEventListener('drillpack:page',soon);
+addEventListener('drillpack:switch',soon);addEventListener('drillpack:page',soon);['drillpack:switch','drillpack:page'].forEach(function(n){addEventListener(n,function(){setTimeout(lamp,0)})});
 addEventListener('message',function(e){var m=e.data;if(!m||m.dp!=='alt'||home()||m.fid!==fid())return;
   if(m.kind)soon();else if(st().dpAlt&&st().dpTab===m.fid)history.back()});   /* left by its button or the menu: take its step away */
+/* a game or another full-screen layer inside a drill: Back closes it first */
+addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='overlay')lamp();if(!m||m.dp!=='overlay'||home()||m.fid!==fid())return;
+  if(m.on){if(!st().dpOv)push(Object.assign({},st(),{dpOv:1}))}else if(st().dpOv)history.back()});
 /* Back or Forward: show the screen of that step */
 addEventListener('popstate',function(e){var s=e.state;if(!s||!ready)return;
   if(s.dpHome){if(home()!==s.dpHome){var go=s.dpHome==='mlog'?window.__dpMlog:s.dpHome==='lib'?window.__dpLib:window.__dpToday;if(go)go()}return}
   if(!s.dpTab||!D.getElementById('t-'+s.dpTab))return;
   if((home()||fid()!==s.dpTab)&&window.__dpOpenSec)window.__dpOpenSec(s.dpTab);
+  try{var o=frame().contentWindow;if(!s.dpOv&&o.__dpOvClose)o.__dpOvClose()}catch(x){}
   try{var w=frame().contentWindow;if(s.dpAlt){if(w.__dpAltOn)w.__dpAltOn(s.dpAlt)}else if(alt()&&w.__dpAltOff)w.__dpAltOff()}catch(x){}});
 setTimeout(note,0);
 })();
