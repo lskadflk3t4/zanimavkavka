@@ -72,11 +72,12 @@ var srch=D.createElement('button');srch.type='button';srch.id='srch';srch.classN
 srch.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Search</span><kbd>Ctrl K</kbd>';
 srch.addEventListener('click',function(){try{window.postMessage({dp:'palette'},'*')}catch(e){}});
 (function(){var m=D.getElementById('menu');bar.insertBefore(srch,m&&m.nextSibling);bar.insertBefore(crumb,srch)})();
-var lastCr=null;
+var lastCr=null,PAGEN={today:'Today',mlog:'Mistakes log',lib:'Listening library'};
+function page(){return MLV?'mlog':LIB?'lib':'today'}window.__dpPage=page;
 function partOf(f){try{var d=f.contentDocument,ps=d&&d.getElementById('psel'),o=ps&&ps.selectedOptions&&ps.selectedOptions[0];return o?o.text.replace(/\s+/g,' ').trim():''}catch(e){return ''}}
 function crumbs(){if(PHONE.matches){crumb.hidden=srch.hidden=true;return}srch.hidden=false;crumb.hidden=false;
   var f=curFrame(),bits=[];
-  if(todayOn||!f)bits.push(['Today',1]);
+  if(todayOn||!f)bits.push([PAGEN[page()],1]);
   else{var fid=f.dataset.id,L=langOf(fid);if(L){var cm=L.ms.filter(function(m){return m[0]===baseOf(fid)})[0]||L.ms[0];
       bits.push([L.label]);if(L.ms.length>1)bits.push([cm[1]]);
       var pt=partOf(f);if(pt)bits.push([pt]);else{var on=sections(f).filter(function(x){return x.on})[0];if(on)bits.push([on.l])}}
@@ -118,7 +119,8 @@ var ADAPT={ru:GRAM,de:GRAM,by:GRAM,
   zhv:{h:'header.top',hide:'header.top>h1,header.top>.stats',st:[['#hDue','Due'],['#hMiss','Mistakes'],['#hNew','New']]},
   deirr:{h:'header.top',hide:'header.top',st:DMP},derek:{h:'header.top',hide:'header.top',st:DMP},
   zhprep:TOP,zhpat:TOP,zhkou:TOP,ruth:TOP,motion:TOP,denat:TOP,frnat:TOP,ennat:TOP,deff:TOP,ruff:TOP,zhff:TOP,rudeprep:TOP,derupre:TOP,
-  bridge:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},
+  bridge:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},deredem:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},enpv:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},encol:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},
+  rul:{h:'body>header',css:'body>.dp-head{max-width:860px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px}@media (max-width:640px){body>.dp-head{padding-left:12px;padding-right:12px}}'},
   deakad:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},frakad:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},ruan:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},dean:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},fran:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},zhan:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Learned'],['#sMiss','Mistakes']]},ruwr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},dewr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},zhwr:{h:'header#hd',hide:'header#hd',st:[['#sDue','Due'],['#sKnown','Solid'],['#sMiss','Errors']]},desatz:HD,zhsent:HD,zhtone:HD,ruconn:HD,rusatz:{h:'header#hd',hide:'header#hd'},deconn:HD,frconn:HD,enconn:HD,zhconn:HD,zhpart:{h:'header#hd',hide:'header#hd>.eyebrow,header#hd>h1,.stats',pairs:'.stats>div'},zhhom:{h:'header#hd',hide:'header#hd',st:[['#sDue','Practised'],['#sKnown','Mastered'],['#sMiss','Mistakes']]},ruend:{h:'header#hd',hide:'header#hd',st:[['#sDue','Gaps done'],['#sKnown','Correct'],['#sMiss','Mistakes']]},deend:{h:'header#hd',hide:'header#hd',st:[['#sDue','Gaps done'],['#sKnown','Correct'],['#sMiss','Mistakes']]},zhreal:{h:'header#hd',hide:'header#hd',st:[['#sDue','Done'],['#sKnown','Right'],['#sMiss','Mistakes']]},dereal:{h:'header#hd',hide:'header#hd',st:[['#sDue','Done'],['#sKnown','Right'],['#sMiss','Mistakes']]},rureal:{h:'header#hd',hide:'header#hd',st:[['#sDue','Done'],['#sKnown','Right'],['#sMiss','Mistakes']]},
   dekarten:{h:'header.top',hide:'header.top',st:CARDS},zhkarten:{h:'header.top',hide:'header.top',st:CARDS}};
 var FCSS='[data-dp-lifted]{display:none!important}nav.bnav{display:none!important}html{--bnav-h:0px!important}'+
@@ -156,8 +158,8 @@ var GCSS='.dp-head{display:flex!important;align-items:center!important;gap:10px;
   '.dps-tabs button[aria-pressed="true"]{background:color-mix(in srgb,currentColor 9%,transparent);border-color:currentColor}'+
   '.dph-secs{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px;box-sizing:border-box}.dph-secs[hidden]{display:none}'+
   '.dph-secs button{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,currentColor 16%,transparent);background:none;color:inherit;border-radius:999px;min-height:36px;padding:5px 14px;font:600 .85rem system-ui,sans-serif;cursor:pointer}'+
-  '.dph-secs button:hover{background:color-mix(in srgb,currentColor 6%,transparent)}.dph-secs button[aria-pressed="true"]{background:var(--jade,var(--accent,#2f7a5f));border-color:var(--jade,var(--accent,#2f7a5f));color:#fff}'+
-  '.dph-secs b{font-size:.75rem;font-weight:700;opacity:.8}.dph-secs b.bad{color:#b5442f;opacity:1}.dph-secs button[aria-pressed="true"] b.bad{color:#fff}'+
+  '.dph-secs button:hover{background:color-mix(in srgb,currentColor 6%,transparent)}.dph-secs button[aria-pressed="true"]{background:var(--jade,var(--accent,#2f7a5f));border-color:var(--jade,var(--accent,#2f7a5f));color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}'+
+  '.dph-secs b{font-size:.75rem;font-weight:700;opacity:.8}.dph-secs b.bad{color:#b5442f;opacity:1}.dph-secs button[aria-pressed="true"] b.bad{color:inherit}'+
   '@media (max-width:640px){.dph-secs{display:none!important}}'+
   '.dph-g svg{width:20px;height:20px}.dph-g:hover{background:color-mix(in srgb,currentColor 7%,transparent)}'+
   '.dpg-back{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.32);display:flex;align-items:flex-end;justify-content:center}.dpg-back[hidden]{display:none!important}'+
@@ -187,7 +189,7 @@ function drawSecs(doc,head){var bx=doc.getElementById('dp-secs');
   if(bx._h!==h){bx.innerHTML=h;bx._h=h}bx.hidden=!h}
 function decorate(f,o){o=o||{};var doc=null;try{doc=f.contentDocument}catch(e){}if(!doc||!doc.body)return;f._dpO=o;
   var fid=o.fid||f.dataset.id,A=o.A||ADAPT[fid]||{h:null};
-  if(!doc.getElementById('dp-u-css')){var s=doc.createElement('style');s.id='dp-u-css';s.textContent=FCSS+GCSS+(A.hide?A.hide+'{display:none!important}':'');(doc.head||doc.documentElement).appendChild(s)}
+  if(!doc.getElementById('dp-u-css')){var s=doc.createElement('style');s.id='dp-u-css';s.textContent=FCSS+GCSS+(A.hide?A.hide+'{display:none!important}':'')+(A.css||'');(doc.head||doc.documentElement).appendChild(s)}
   if(!o.inner)liftList(doc);
   var anchor=A.h?doc.querySelector(A.h):null,head=doc.getElementById('dp-head');
   if(!head){head=doc.createElement('div');head.id='dp-head';head.className='dp-head';
@@ -216,7 +218,7 @@ function openGear(f,o){var doc=f.contentDocument,A=o.A||ADAPT[o.fid||f.dataset.i
   back.querySelector('.dpg-h b').textContent=o.title||nameOf(o.fid||f.dataset.id);
   back.querySelector('.dpg-st').innerHTML=readStats(f,A).map(function(x){return '<div><b>'+esc(x.v)+'</b><span>'+esc(x.l)+'</span></div>'}).join('');
   [].forEach.call(back.querySelectorAll('.dpg-body>details'),function(d){if(d.matches(GEARID+',[data-dpg]')&&back.querySelectorAll('.dpg-body>details').length<3)d.open=true});
-  back.hidden=false;try{back.querySelector('.dpg-x').focus()}catch(e){}}
+  back.hidden=false;D.body.classList.add('dpg-on');try{back.querySelector('.dpg-x').focus()}catch(e){}}
 /* which drill frame owns the settings now: a page opened inside the drill (word formation, prepositions) or the drill */
 function gearFrame(){var f=curFrame();if(todayOn||!f)return null;try{var d=f.contentDocument,fi=d&&d.querySelector('#dpHost iframe:not([hidden])');
   if(fi&&fi._dpO&&d.body.classList.contains('dp-alt'))f=fi}catch(e){}
@@ -233,7 +235,7 @@ if(menuBtn){menuBtn.title='Settings';menuBtn.setAttribute('aria-label','Settings
   if(bk)bk.insertBefore(bt,bk.firstChild);
   menuBtn.addEventListener('click',function(){var f=gearFrame();bt.hidden=!f;if(f)bt.firstChild.textContent='This drill · '+nameOf(f._dpO&&f._dpO.fid||f.dataset.id)});
   bt.addEventListener('click',function(e){var b=e.target.closest('[data-w="drill"]');if(!b)return;var c=D.getElementById('bkClose');if(c)c.click();setTimeout(openDrillSet,0)})}
-function closeGear(doc){var b=doc.getElementById('dpg-back');if(b)b.hidden=true;try{var m=D.getElementById('menu');if(m&&m.offsetWidth)m.focus({preventScroll:true})}catch(e){}}
+function closeGear(doc){D.body.classList.remove('dpg-on');var b=doc.getElementById('dpg-back');if(b)b.hidden=true;try{var m=D.getElementById('menu');if(m&&m.offsetWidth)m.focus({preventScroll:true})}catch(e){}}
 
 /* ---------- keep every drill frame decorated and the strip in step ---------- */
 function setup(f){var doc=null;try{doc=f.contentDocument}catch(e){}if(!doc||!doc.body)return;
@@ -320,7 +322,7 @@ function startedItem(fid,id){var W=jget(WK,null);if(W&&W.f===fid&&W.r&&(W.r.h===
   if(fid==='dehoer'){var S=jget('drillpack:dehoer:dh-state',{});return !!(S.ans&&S.ans[id]&&Object.keys(S.ans[id]).length)||S.last===id}
   var P=jget('drillpack:'+fid+':dp-parts',{});return !!(P&&P[id])}
 function itemGo(it){if(it.f==='rul')goTo('rul',{h:'#l/'+it.id});else if(it.f==='dehoer')goTo('dehoer',{dh:it.id,ex:it.g});else goTo(it.f,{h:'#p'+it.id})}
-function renderToday(){if(!LIB&&window.__dpLibOn){window.__dpLibOn=0;setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}if(MLV){if(!MLV.rv)mlRender();return}if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
+function renderToday(){if(todayOn)pageTick();if(!LIB&&window.__dpLibOn){window.__dpLibOn=0;setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}if(MLV){if(!MLV.rv)mlRender();return}if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
   var due=data.filter(function(x){return x.o.d>0}).sort(function(a,b){return b.o.d-a.o.d}),
       mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td td7">';
@@ -435,8 +437,8 @@ function libState(){var mk=jget('drillpack:shell:libdone',{})||{},PS={};
     if(it.f==='rul'){var p=parseFloat(lg('drillpack:rul:ruLearn.pos.'+it.p));if(!(p>3))return {s:0};return {s:it.d&&p>=it.d*0.85?2:1,t:0,pos:p}}
     if(!PS[it.f])PS[it.f]=jget('drillpack:'+it.f+':dp-parts',{})||{};var r=PS[it.f][it.p];return r?{s:r.s===2?2:(r.s||r.c?1:0),t:r.t||0}:{s:0}}}
 /* the category tabs: level for 播客, the coursebooks and audiobooks by name, the exam or series for Hören, audio / video for Аудирование */
-var CATORD=['HSK 3','HSK 4','HSK 5+','Native · intermediate','Native · hard','听力 1 · coursebook','听力 2 · coursebook','Audiobooks','Your story'];
-var CATNOTE={'HSK 3':'播客 · short recordings, slow','HSK 4':'播客 · dramas, announcements, talks','HSK 5+':'播客 · longer and more formal','Native · intermediate':'播客 · real podcasts, natural speed','Native · hard':'播客 · fast, news, interviews',
+var CATORD=['HSK 1–3','HSK 3','HSK 4','HSK 5+','Native · intermediate','Native · hard','听力 1 · coursebook','听力 2 · coursebook','Audiobooks','Your story'];
+var CATNOTE={'HSK 1–3':'播客 · slow scripted dialogues','HSK 3':'播客 · short recordings, slow','HSK 4':'播客 · dramas, announcements, talks','HSK 5+':'播客 · longer and more formal','Native · intermediate':'播客 · real podcasts, natural speed','Native · hard':'播客 · fast, news, interviews',
   '听力 1 · coursebook':'136 parts in 14 lessons','听力 2 · coursebook':'174 parts in 12 lessons','Audiobooks':'神秘的电话 · 外星人在上海','Your story':'雾中的第十三封信 · read by you'};
 function libCat(it){if(it.f==='zhpod')return it.lv||'播客';if(it.f==='zhl')return '听力 1 · coursebook';if(it.f==='zhl2')return '听力 2 · coursebook';if(it.f==='zhmy'||it.f==='zhalien')return 'Audiobooks';if(it.f==='zhfog')return 'Your story';
   if(it.f==='dehoer')return it.lv||'Hören';if(it.f==='rul')return it.g==='Video'?'Videos':'Audio lessons';return nameOf(it.f)}
@@ -599,8 +601,11 @@ function openFid(fid,redo){var b=baseOf(fid),k=fid!==b?String(fid).split('-')[0]
 pg.addEventListener('click',function(e){var g=e.target.closest('[data-go]'),nw=e.target.closest('[data-new]');if(g&&pg._w){goTo(pg._w.f,pg._w.r);return}if(nw&&pg._new){var it=pg._new[+nw.dataset.new];if(it)itemGo(it);return}
   var o=e.target.closest('[data-open]'),r=e.target.closest('[data-redo]'),l=e.target.closest('[data-lang]');
   if(o)openFid(o.dataset.open,false);else if(r)openFid(r.dataset.redo,true);else if(l){var b=T(l.dataset.lang);if(b){if(b.getAttribute('aria-selected')==='true')setToday(false);else b.click()}}});
-function setToday(on){todayOn=!!on;pg.hidden=!on;D.body.classList.toggle('dp-today',todayOn);tb.setAttribute('aria-pressed',String(todayOn));
-  if(on){renderToday();pg.scrollTop=0;D.title='Today · Language Drills';try{pg.focus({preventScroll:true})}catch(e){}}
+/* which page of the home screen is open: the bar at the top, the side menu and the window title all say the same */
+var lastPage='';
+function pageTick(){var p=page();if(p===lastPage)return;lastPage=p;D.title=PAGEN[p]+' · Language Drills';crumbs();setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}
+function setToday(on){lastPage='';todayOn=!!on;pg.hidden=!on;D.body.classList.toggle('dp-today',todayOn);tb.setAttribute('aria-pressed',String(todayOn));
+  if(on){renderToday();pg.scrollTop=0;try{pg.focus({preventScroll:true})}catch(e){}}
   else{var f=curFrame();if(f)D.title=f.title}
   render()}
 /* ===== interface upgrade (Nov 2026), in the bundle: Today reads every drill, today's session, pinned drills ===== */

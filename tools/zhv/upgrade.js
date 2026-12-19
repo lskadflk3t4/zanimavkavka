@@ -155,10 +155,12 @@ bodyFront=function(){var cx=300,sk='#f3cba8',skd='#e2b48e',skl='#f8dcc0',s='';
 
 /* ===== Dec 2026: word partners, words from your listening, jump from a listening popup ===== */
 TYPES.coll='动宾 · Was macht man damit?';
-/* words you marked "I don't know this" in 播客 · 听力 · audiobooks (shared key zhl-words) come first */
-function listenMarked(){try{var o=JSON.parse(localStorage.getItem('zhl-words')||'{}');return Object.keys(o).filter(function(h){return WORDS[h]&&W(h).deck})}catch(e){return []}}
+/* words you marked "I don't know this" in 播客 · 听力 · audiobooks (each listening has its own list) come first */
+function listenMarked(){try{var L=null,all={};for(var w=window;;w=w.parent){if(w.__dpShell){L=w.localStorage;break}if(w===w.parent)break}if(!L)return [];
+  ['zhl','zhl2','zhmy','zhpod','zhfog','zhalien'].forEach(function(f){Object.keys(JSON.parse(L.getItem('drillpack:'+f+':zhl-words')||'{}')||{}).forEach(function(h){all[h]=1})});
+  return Object.keys(all).filter(function(h){return WORDS[h]&&W(h).deck})}catch(e){return []}}
 var LMARK={};function refreshLM(){LMARK={};listenMarked().forEach(function(h){LMARK[h]=1})}refreshLM();
-window.addEventListener('storage',function(e){if(e.key==='zhl-words')refreshLM()});
+window.addEventListener('dp-marks',refreshLM);
 var _prio=priority;priority=function(h,t){return _prio(h,t)+(LMARK[h]?3:0)};
 var _pickNew=pickNew;pickNew=function(k){refreshLM();var m=Object.keys(LMARK).filter(function(h){return !S.cards[h]&&!W(h).s}).sort(function(a,b){return (PICT[b]?1:0)-(PICT[a]?1:0)}).slice(0,k);
   var rest=_pickNew(k).filter(function(h){return m.indexOf(h)<0});return m.concat(rest).slice(0,k)};

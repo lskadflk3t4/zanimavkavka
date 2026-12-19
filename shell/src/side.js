@@ -82,8 +82,8 @@ function listHTML(c,cl){var h='';
   return h}
 var TICON={grammar:'📐',preps:'🔗',conn:'🧩',words:'🗂',listen:'🎧',real:'🎙',write:'✍',natural:'🗣',findfix:'🔍',cross:'🌉',other:'•'};
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
-  var tb=T('today');h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button>'+
-    '<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&!!window.__dpLibOn)+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button><div class="v3sep"></div>';
+  var tb=T('today'),pg=window.__dpPage?window.__dpPage():'today';h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&pg==='today')+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog" aria-current="'+(!c&&pg==='mlog')+'"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button>'+
+    '<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&pg==='lib')+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button><div class="v3sep"></div>';
   var P=pinsNow(),R=recentIds(),by={};allDrills().forEach(function(d){by[d.id]=d});
   if(P.length)h+='<p class="v3h v3ph">Pinned</p>'+P.map(function(id){var d=by[id]||{id:id,name:nameOf(id),lang:''};return rowD(d,c,false)}).join('');
   if(R.length)h+='<p class="v3h">Recent</p>'+R.map(function(id){return rowD(by[id],c,false)}).join('');
@@ -98,7 +98,8 @@ side.addEventListener('click',function(e){var vw=e.target.closest('[data-view]')
   var st=e.target.closest('[data-star]');if(st){e.preventDefault();starClick(st);return}
   var g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();var id=g.dataset.go;
   if(id==='today'){if(window.__dpToday)window.__dpToday();setTimeout(paintSide,60);return}go(id);setTimeout(paintSide,60)});
-side.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('v3l')){if(d.dataset.t)openT[d.dataset.t]=d.open;else openL[d.dataset.l]=d.open;lastSide=''}},true);
+/* only what you open or close yourself is remembered; the open drill's language opens by itself and closes again when you leave it */
+side.addEventListener('click',function(e){var s=e.target.closest('summary'),d=s&&s.parentNode;if(!d||!d.classList.contains('v3l'))return;if(d.dataset.t)openT[d.dataset.t]=!d.open;else openL[d.dataset.l]=!d.open;lastSide=''});
 side.addEventListener('input',function(e){if(!e.target.classList.contains('v3q'))return;QS=e.target.value;var r=side.querySelector('.v3res');if(r){var c=cur();r.innerHTML=listHTML(c,curLang(c))}lastSide=''});
 side.addEventListener('keydown',function(e){if(e.target.classList&&e.target.classList.contains('v3q')&&e.key==='Enter'){var b=side.querySelector('.v3res [data-go]');if(b){e.preventDefault();b.click()}}});
 addEventListener('drillpack:switch',function(){setTimeout(paintSide,40)});

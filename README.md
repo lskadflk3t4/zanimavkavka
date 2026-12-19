@@ -233,13 +233,13 @@ With a physical keyboard every tab works without the mouse; press **?** in any d
 Enter checks then goes on, Esc goes back, Alt+→ skips, H / S hint and show, Space or R replays the audio (Shift+Space the whole section), Alt+↑/↓ changes the speed.
 Answers: 1–4 or A–D, R / F / N for true · false · not mentioned; blocks by number or by typing the start of the word (pinyin for Chinese), Backspace takes one back.
 Listening: Space play/pause, ← → line by line (while a word card is open: previous / next word), Shift+← → 5 seconds, T / E / P transcript · English · pinyin, M my words. Word cards: Space flips, 1 / 2 (or ← →) again / got it.
-Alt+0 Today, Alt+1…9 language, Alt+[ ] previous / next drill of the language, [ ] previous / next section of the drill, Ctrl+K jump anywhere.
+Alt+0 Today, Alt+1…7 language (in the order of the menu), Alt+[ ] previous / next drill of the language, [ ] previous / next section of the drill, Ctrl+K jump anywhere.
 On a computer, a small bar at the bottom left always shows the keys that work right now (Enter Check · H Hint · S Answer …); Alt+K or its × hides it, and buttons carry their key from the start.
 Typing: tone numbers become tone marks in pinyin boxes (ni3 → nǐ), a: o: u: s: give ä ö ü ß in German, and Alt+L lets Latin keys type Cyrillic in the Russian, Belarusian and Church Slavonic drills.
 
 ## Tags and filters for your words (生词卡 and Deutsch → Karten)
 
-The List tab of 生词卡 (words from 听力, 听力 2, 神秘的电话 and 播客) and of Deutsch → Karten (words from Hören) can group and filter your words:
+The List tab of 生词卡 (words from 听力, 听力 2, 神秘的电话, 播客, 雾中信 and 外星人) and of Deutsch → Karten (words from Hören) can group and filter your words:
 
 - **Automatic:** lesson or unit (听力 1 units, 听力 2 lessons, exam and part for German), the recording where you marked the word, word type (Chinese: verb, noun, adjective, measure word, time & place, grammar word, connector, chunk, name; German: noun der/die/das, verb, separable, reflexive, verb + preposition, connector, function word, phrase), character family (电话 · 电视) or word family (Arbeit · Arbeitsplatz), topic, and confusion sets (same sound with different tones, like 买 · 卖; or German prefix verbs, like bestehen · verstehen).
 - **Your own:** ear or meaning (👂 missed by ear / 📖 new meaning), stage (new → know it in text → catch it by ear → can use it), your own confusion sets and own tags. Set them with 🏷 on a word or under a flipped card. Any automatic tag can be corrected. Getting a word's tones right in 🎧 By ear moves it up to “catch it by ear”.

@@ -40,12 +40,12 @@ BLOCK = r'''<!-- dp-pui -->
 .dpv .tg[hidden]{display:none!important}
 .dpv .tg .lg{display:inline!important}.dpv .tg .sh{display:none!important}
 .dpv .tg::after{content:"Off";flex:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
-.dpv .tg[aria-pressed="true"]::after{content:"On";background:var(--jade);border-color:var(--jade);color:#fff}
+.dpv .tg[aria-pressed="true"]::after{content:"On";background:var(--jade);border-color:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}
 .dpv[data-de] .tg::after{content:"Aus"}.dpv[data-de] .tg[aria-pressed="true"]::after{content:"An"}
 .dpv .gapbox{display:grid!important;grid-template-columns:1fr 1fr;align-items:center;gap:8px;padding:10px 12px 12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .dpv .gapbox .gl{grid-column:1/-1}
 .dpv .gapbox select{width:100%;min-height:42px;font-size:15px}
-.dpv-ok{display:block;width:100%;margin-top:14px;min-height:48px;border-radius:12px;border:0;background:var(--jade);color:#fff;font:600 16px var(--f-ui,system-ui);cursor:pointer}
+.dpv-ok{display:block;width:100%;margin-top:14px;min-height:48px;border-radius:12px;border:0;background:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))));font:600 16px var(--f-ui,system-ui);cursor:pointer}
 /* computer, wide screen: transcript left, exercises right, player at the bottom */
 html.dp-split .wrap{max-width:min(1400px,calc(100vw - 120px))!important}
 html.dp-split #main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-items:start;padding-bottom:calc(var(--dps-bot,72px) + 24px)}

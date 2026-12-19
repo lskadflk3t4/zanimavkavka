@@ -179,7 +179,8 @@
 
 /* App shortcuts (manifest "shortcuts", long-press the app icon): index.html?open=<group or drill id> opens that language section */
 (function(){var id=null;try{id=new URLSearchParams(location.search).get('open')}catch(e){}if(!id)return;
-  var b=document.getElementById('t-'+id);if(b)b.click();
+  /* after the saved progress has loaded and the last drill was restored, otherwise that one would win */
+  (window.__dpStore?window.__dpStore.ready:Promise.resolve()).then(function(){var b=document.getElementById('t-'+id);if(b)b.click()});
   try{history.replaceState(history.state,'',location.pathname)}catch(e){}})();
 
 ;

@@ -217,7 +217,7 @@ nav.jump.ztabs:empty{display:none}
 .vbox{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin:1.1rem 0 1.4rem}
 .vslot video{display:block;max-width:100%;max-height:min(62vh,560px);aspect-ratio:9/16;border-radius:14px;background:#000;cursor:pointer}
 .vbtns{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
-.vbtns .mini.on{background:var(--jade);color:#fff;border-color:var(--jade)}
+.vbtns .mini.on{background:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))));border-color:var(--jade)}
 .vhint{font-size:.86rem;color:var(--muted);text-align:center;max-width:34rem;margin:0}
 </style>
 
@@ -596,7 +596,7 @@ var ANKI=(function(){
     setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
   var css='.anki-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 6px}'+
     '.anki-btn{border:1px solid var(--jade,#2B7A5E);background:var(--surface,#fff);color:var(--jade,#2B7A5E);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}'+
-    '.anki-btn:hover{background:var(--jade,#2B7A5E);color:#fff}'+
+    '.anki-btn:hover{background:var(--jade,#2B7A5E);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}'+
     '.anki-note{font-size:12.5px;color:var(--muted,#667);line-height:1.45;flex:1 1 260px}';
   function style(){if(document.getElementById('anki-css'))return;var s=document.createElement('style');s.id='anki-css';s.textContent=css;document.head.appendChild(s)}
   /* attrs: the data attribute the page's own click handler listens to, e.g. 'data-w="anki"' */
@@ -621,7 +621,7 @@ var FCS=(function(){
   var css='.fcn{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;font-size:13.5px;color:var(--muted,#667)}'+
     '.fcn b{font-weight:600;color:var(--ink,#222);margin-right:2px}'+
     '.fcn button{border:1px solid var(--line,#ccd);background:var(--surface,#fff);color:var(--ink,#222);border-radius:999px;padding:5px 12px;min-height:34px;min-width:42px;cursor:pointer;font:inherit;font-size:13.5px}'+
-    '.fcn button[aria-pressed="true"]{background:var(--jade,#2B7A5E);border-color:var(--jade,#2B7A5E);color:#fff}'+
+    '.fcn button[aria-pressed="true"]{background:var(--jade,#2B7A5E);border-color:var(--jade,#2B7A5E);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}'+
     '.fcn input{width:78px;min-height:34px;border:1px solid var(--line,#ccd);background:var(--surface,#fff);color:var(--ink,#222);border-radius:999px;padding:4px 10px;font:inherit;font-size:13.5px;text-align:center}'+
     '.fcn input.on{border-color:var(--jade,#2B7A5E);box-shadow:0 0 0 1px var(--jade,#2B7A5E)}'+
     '.fcn-note{font-size:12.5px;color:var(--muted,#667);margin:2px 0 8px;line-height:1.45}'+
@@ -713,12 +713,12 @@ init();
 .dpv .tg[hidden]{display:none!important}
 .dpv .tg .lg{display:inline!important}.dpv .tg .sh{display:none!important}
 .dpv .tg::after{content:"Off";flex:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
-.dpv .tg[aria-pressed="true"]::after{content:"On";background:var(--jade);border-color:var(--jade);color:#fff}
+.dpv .tg[aria-pressed="true"]::after{content:"On";background:var(--jade);border-color:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))))}
 .dpv[data-de] .tg::after{content:"Aus"}.dpv[data-de] .tg[aria-pressed="true"]::after{content:"An"}
 .dpv .gapbox{display:grid!important;grid-template-columns:1fr 1fr;align-items:center;gap:8px;padding:10px 12px 12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .dpv .gapbox .gl{grid-column:1/-1}
 .dpv .gapbox select{width:100%;min-height:42px;font-size:15px}
-.dpv-ok{display:block;width:100%;margin-top:14px;min-height:48px;border-radius:12px;border:0;background:var(--jade);color:#fff;font:600 16px var(--f-ui,system-ui);cursor:pointer}
+.dpv-ok{display:block;width:100%;margin-top:14px;min-height:48px;border-radius:12px;border:0;background:var(--jade);color:var(--on-accent,var(--accent-ink,var(--surface,var(--sheet,var(--paper,#fff)))));font:600 16px var(--f-ui,system-ui);cursor:pointer}
 /* computer, wide screen: transcript left, exercises right, player at the bottom */
 html.dp-split .wrap{max-width:min(1400px,calc(100vw - 120px))!important}
 html.dp-split #main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-items:start;padding-bottom:calc(var(--dps-bot,72px) + 24px)}
