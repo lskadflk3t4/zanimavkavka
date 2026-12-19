@@ -1,0 +1,246 @@
+# Clues for the 59-second game. One per line: words that may be tapped, then the clue, then the German (separated by bars).
+# List EVERY thing in the pictures that fits the clue, so a right tap is never counted as wrong. Groups: {FRUIT} …
+{FRUIT}=苹果,香蕉,橙子,葡萄,西瓜,草莓,柠檬,梨,水果
+{VEG}=洋葱,白菜,土豆,蘑菇,黄瓜,辣椒,茄子,西红柿,胡萝卜
+{ANIMAL}=猫,狗,鸟,兔子,鸭,鹅,马,牛,猪,鸡,羊,驴,鱼
+{PLANT}=植物,花,树,松树,苹果树,草
+{DRINK}=茶,咖啡,牛奶,果汁,啤酒,葡萄酒,水
+{SEAT}=椅子,沙发,长椅,轮椅
+{TABLE}=桌子,餐桌,书桌,办公桌
+{RIDE}=自行车,摩托车,汽车,出租车,巴士,货车,火车,飞机,船
+{SHOES}=拖鞋,皮鞋,运动鞋
+{TROUSERS}=裤子,短裤,牛仔裤
+{CASH}=纸币,人民币,美元,欧元
+# kitchen, table
+冰箱|里面很冷，可以放牛奶和肉|Innen ist es kalt, Milch und Fleisch kommen hinein
+微波炉,炉子|用它可以把饭菜热一下|Damit kann man Essen warm machen
+炉子|做饭的时候，锅放在它上面|Beim Kochen steht der Topf darauf
+水槽,洗手池|在这儿洗碗、洗水果|Hier wäscht man Geschirr und Obst
+橱柜|可以把碗和盘子放在里面|Schüsseln und Teller kommen hinein
+餐桌,桌子|一家人坐在它旁边吃饭|Die Familie isst daran
+{SEAT},床,病床|累了可以坐在上面|Wenn man müde ist, kann man sich darauf setzen
+{TABLE},{SEAT},床,病床|它有腿，但是不会走路|Es hat Beine, kann aber nicht gehen
+锅,平底锅|用它做菜|Damit kocht man
+水壶|用它烧水|Damit kocht man Wasser
+碗,盘子|米饭可以放在里面|Da kommt der Reis hinein
+筷子|中国人用它吃饭，要用两根|Chinesen essen damit, man braucht zwei
+叉子|吃西餐的时候用它，不是刀子，也不是勺子|Für westliches Essen – kein Messer, kein Löffel
+勺子|用它喝汤|Damit isst man Suppe
+刀子|用它切菜，小心！|Damit schneidet man Gemüse – Vorsicht!
+盘子|圆圆的，平平的，上面可以放菜|Rund und flach, Essen kommt darauf
+杯子,瓶子|用它喝水|Daraus trinkt man Wasser
+茶|中国人很喜欢喝，是用叶子做的|Chinesen trinken es gern, aus Blättern gemacht
+咖啡,茶|早上喝了它就不困了|Morgens getrunken macht es wach
+牛奶|是牛给我们的，可以喝|Kommt von der Kuh, man kann es trinken
+果汁,葡萄酒|是用水果做的，可以喝|Aus Früchten gemacht, zum Trinken
+啤酒,葡萄酒|孩子不能喝|Kinder dürfen es nicht trinken
+{DRINK}|这个可以喝|Das kann man trinken
+水|没有颜色，没有味道，每天都要喝|Ohne Farbe, ohne Geschmack, man trinkt es jeden Tag
+鸡蛋|是鸡给我们的，可以吃|Kommt vom Huhn, man kann es essen
+面包,蛋糕,面条|是用面粉做的|Aus Mehl gemacht
+面包|早上很多德国人吃它|Viele Deutsche essen es morgens
+面条|长长的，用筷子吃|Lang, man isst sie mit Stäbchen
+蛋糕|过生日的时候吃，很甜|Isst man am Geburtstag, sehr süß
+# fruit and vegetables
+{FRUIT}|这是一种水果|Das ist eine Obstsorte
+{VEG}|这是一种蔬菜|Das ist eine Gemüsesorte
+苹果|每天吃一个，就不用去看医生|Täglich eins – und man braucht keinen Arzt
+香蕉|长长的水果，猴子最爱吃|Lange Frucht, Affen lieben sie
+橙子|它的名字也是一种颜色|Ihr Name ist auch eine Farbe
+葡萄|一个一个很小的水果，可以做酒|Viele kleine Früchte, daraus macht man Wein
+西瓜|夏天吃的水果，非常大|Sommerobst, sehr groß
+草莓|很小的水果，常常放在蛋糕上面|Kleine Frucht, oft auf Kuchen
+柠檬|这种水果特别酸|Diese Frucht ist besonders sauer
+梨|这种水果上面小，下面大|Diese Frucht ist oben schmal und unten dick
+洋葱|切它的时候你会哭|Beim Schneiden weint man
+白菜|这种菜的名字里有“白”字|Im Namen dieses Gemüses steckt „weiß“
+土豆|可以用它做薯条|Daraus macht man Pommes
+蘑菇|下雨以后长出来，样子像小伞|Wächst nach dem Regen, sieht aus wie ein kleiner Schirm
+黄瓜|长长的蔬菜，可以直接吃，不用做熟|Langes Gemüse, isst man roh
+辣椒|四川人每天都吃，很辣|Isst man in Sichuan täglich, sehr scharf
+茄子|中国人拍照的时候说这个词|Dieses Wort sagen Chinesen beim Fotografieren
+西红柿,鸡蛋|可以做“西红柿炒鸡蛋”|Daraus macht man „Tomaten mit Rührei“
+胡萝卜|兔子很喜欢吃它|Kaninchen mögen sie sehr
+# home
+窗户,门|打开它，外面的空气就进来了|Öffnet man es, kommt frische Luft herein
+窗帘|晚上睡觉以前拉上它|Zieht man vor dem Schlafen zu
+钟,闹钟|看看它，就知道现在几点|Darauf sieht man, wie spät es ist
+闹钟|早上它叫你起床|Weckt dich morgens
+画,照片|常常挂在墙上，很好看|Hängt oft an der Wand, schön anzusehen
+地毯|放在地上，走在上面很软|Liegt auf dem Boden, weich zum Darüberlaufen
+帽子|戴在头上的东西|Trägt man auf dem Kopf
+电脑|用它上网、写邮件|Damit surft man und schreibt E-Mails
+灯,台灯|天黑了，要打开它|Wenn es dunkel wird, macht man sie an
+书架|上面放着很多书|Darauf stehen viele Bücher
+书桌,桌子,办公桌|坐在它前面写作业|Daran macht man Hausaufgaben
+衣柜,衣架|衣服可以挂在这儿|Hier kann man Kleidung aufhängen
+床头柜|它在床旁边，上面常常放台灯|Steht neben dem Bett, oft mit einer Lampe
+床,病床|晚上在上面睡觉|Darauf schläft man nachts
+枕头|睡觉的时候放在头下面|Liegt beim Schlafen unter dem Kopf
+毯子|睡觉的时候盖在身上，就不冷了|Damit deckt man sich beim Schlafen zu
+行李箱|去旅行的时候，衣服放在里面|Auf Reisen kommt die Kleidung hinein
+书,词典|可以从图书馆借回家看|Kann man in der Bibliothek ausleihen
+词典|有不认识的字，就查它|Darin schlägt man unbekannte Zeichen nach
+镜子|在它里面能看到自己|Darin sieht man sich selbst
+篮球|用手打的球|Ein Ball, den man mit der Hand spielt
+足球|用脚踢的球|Ein Ball, den man mit dem Fuß spielt
+照片|用手机可以拍很多|Davon macht man mit dem Handy viele
+书包|学生每天背着它去学校|Damit gehen Schüler jeden Tag zur Schule
+地球|我们都住在它上面|Darauf wohnen wir alle
+地图|不知道怎么走，就看它|Schaut man an, wenn man den Weg nicht kennt
+吉他|这个东西可以弹，很好听|Darauf kann man spielen, klingt schön
+电视|晚上坐在沙发上看它|Abends schaut man es vom Sofa aus
+沙发|很软，几个人可以一起坐|Weich, mehrere können zusammen sitzen
+花|很漂亮，很香，可以送给妈妈|Schön und duftend, ein Geschenk für die Mama
+{PLANT}|需要水和太阳，才能长大|Braucht Wasser und Sonne zum Wachsen
+猫|它说“喵喵”|Es sagt „miau“
+狗|它说“汪汪”|Es sagt „wau wau“
+猫,狗|很多人家里都有这种动物|Dieses Tier haben viele Leute zu Hause
+{ANIMAL}|这是一种动物|Das ist ein Tier
+购物袋,购物车,包|买的东西可以放在里面|Einkäufe kommen hinein
+包,书包,行李箱,购物袋|出门的时候可以带着它|Nimmt man mit, wenn man ausgeht
+拖鞋|在家里穿的鞋|Schuhe für zu Hause
+# bathroom
+毛巾|洗完脸，用它擦干|Damit trocknet man sich das Gesicht ab
+淋浴|站在它下面洗澡|Darunter stehend wäscht man sich
+浴缸|可以躺在里面洗澡|Darin liegend wäscht man sich
+梳子|用它梳头发|Damit kämmt man sich
+牙刷,牙膏|早上和晚上刷牙的时候要用它|Braucht man morgens und abends zum Zähneputzen
+马桶|上厕所的时候坐在上面|Darauf sitzt man auf der Toilette
+洗手池,水槽|在这儿洗手|Hier wäscht man sich die Hände
+厕纸|它是纸，但是不能写字|Es ist Papier, aber nicht zum Schreiben
+香皂|洗手的时候用它，手就干净了|Damit werden die Hände sauber
+洗发水|用它洗头发|Damit wäscht man sich die Haare
+吹风机|洗完头，用它吹干头发|Damit föhnt man sich die Haare
+# street
+鸟,飞机|它会飞|Es kann fliegen
+鸟|早上在树上唱歌|Singt morgens im Baum
+飞机|坐它去很远的国家|Damit kommt man in ferne Länder
+月亮|晚上出来，有时候圆，有时候弯|Kommt nachts, mal rund, mal krumm
+太阳|白天出来，又亮又热|Scheint am Tag, hell und heiß
+云|在天上，有时候会下雨|Am Himmel, manchmal regnet es daraus
+高楼|非常高，有很多层|Sehr hoch, mit vielen Stockwerken
+房子,高楼|人可以住在里面|Darin können Menschen wohnen
+银行,取款机|没有钱了，就去这儿取钱|Hier holt man Geld
+树,松树,苹果树|很高，鸟喜欢住在上面|Hoch, Vögel wohnen gern darauf
+红绿灯|红的时候停，绿的时候走|Bei Rot stehen, bei Grün gehen
+公交车站|在这儿等公共汽车|Hier wartet man auf den Bus
+自行车,摩托车|只有两个轮子|Hat nur zwei Räder
+自行车|骑着它去上学，不用加油|Damit fährt man zur Schule, ohne zu tanken
+摩托车|有两个轮子，比自行车快|Zwei Räder, schneller als ein Fahrrad
+汽车,出租车,货车,巴士|有四个轮子，在路上开|Vier Räder, fährt auf der Straße
+出租车|告诉司机去哪儿，到了就付钱|Man sagt dem Fahrer das Ziel und zahlt am Ende
+巴士,火车|很多人可以一起坐，要买票|Viele fahren zusammen, man braucht ein Ticket
+货车|用它送很多很重的东西|Damit liefert man viele schwere Sachen
+{RIDE}|这是一种交通工具|Das ist ein Verkehrsmittel
+商店,超市|想买东西，就去这儿|Hierhin geht man zum Einkaufen
+医院|生病了，要去这儿看医生|Krank geht man hier zum Arzt
+饭店|不想做饭，就去这儿吃|Wer nicht kochen will, isst hier
+学校|学生和老师每天去这儿|Schüler und Lehrer gehen täglich hin
+图书馆|可以在这儿看书、借书|Hier kann man lesen und Bücher leihen
+# market, restaurant, park, farm
+货架|超市里的东西放在它上面|Darauf stehen die Waren im Supermarkt
+收银台,柜台|买完东西，在这儿付钱|Hier bezahlt man
+购物车|在超市里推着它走|Schiebt man durch den Supermarkt
+价格|告诉你要花多少钱|Sagt dir, wie viel es kostet
+鱼|住在水里的动物|Ein Tier, das im Wasser lebt
+菜单|想吃什么？先看看它|Was möchtest du essen? Schau zuerst hinein
+山|又高又大，周末可以去爬|Hoch und groß, am Wochenende kann man hinaufsteigen
+湖|里面有很多水，可以在上面划船|Viel Wasser, man kann darauf rudern
+风筝|有风的时候，孩子们在公园里放它|Bei Wind lassen Kinder ihn im Park steigen
+兔子,驴|这种动物的耳朵很长|Dieses Tier hat lange Ohren
+鸭,鹅|这种鸟会游泳|Dieser Vogel kann schwimmen
+长椅|在公园里走累了，可以坐在上面|Im Park ruht man sich darauf aus
+船|坐着它可以到湖的那边去|Damit kommt man ans andere Ufer
+草,草堆|牛和羊吃它|Kühe und Schafe fressen es
+苹果树|秋天，上面有很多水果|Im Herbst hängt viel Obst daran
+马,驴|人可以骑的动物|Ein Tier, auf dem man reiten kann
+牛|这种动物给我们牛奶|Dieses Tier gibt uns Milch
+猪|胖胖的，很喜欢睡觉|Dick, schläft sehr gern
+鸡|早上大声叫，大家都醒了|Kräht morgens, alle wachen auf
+羊|它的毛可以做毛衣|Aus seiner Wolle macht man Pullover
+# classroom, clothes
+黑板,白板|老师在上面写字|Darauf schreibt der Lehrer
+门|进房间以前，先敲一敲它|Vor dem Eintreten klopft man an
+伞|下雨的时候要带着它|Nimmt man bei Regen mit
+试衣间|买衣服以前，在里面试穿|Hier probiert man Kleidung an
+外套,毛衣|天气冷的时候穿|Trägt man bei kaltem Wetter
+T恤衫,短裤|夏天很热的时候穿|Trägt man im heißen Sommer
+围巾|冬天围在脖子上|Trägt man im Winter um den Hals
+{SHOES}|穿在脚上|Trägt man an den Füßen
+皮鞋|上班穿的鞋，走路有声音|Schuhe fürs Büro, man hört sie beim Gehen
+运动鞋|跑步的时候穿的鞋|Schuhe zum Laufen
+衬衫|上班的时候，常常和领带一起穿|Trägt man im Büro oft mit Krawatte
+领带|爸爸上班的时候，它在脖子下面|Im Büro trägt Papa sie unter dem Hals
+裙子,连衣裙|女孩子常常穿，不是裤子|Tragen Mädchen oft, ist keine Hose
+墨镜|太阳太亮的时候，戴在眼睛前面|Trägt man bei greller Sonne vor den Augen
+手套|冬天戴在手上|Trägt man im Winter an den Händen
+{TROUSERS}|穿在腿上，不是裙子|Trägt man an den Beinen, ist kein Rock
+# hospital, bank, office
+口罩|戴在嘴和鼻子前面|Trägt man vor Mund und Nase
+轮椅|不能走路的人坐着它出去|Damit kommt raus, wer nicht gehen kann
+体温计|用它看看有没有发烧|Damit prüft man, ob man Fieber hat
+药|生病的时候要吃|Nimmt man, wenn man krank ist
+硬币|圆圆的钱，很小|Rundes Geld, klein
+{CASH}|用纸做的钱|Geld aus Papier
+钱包|放钱的小包|Kleine Tasche für Geld
+取款机|用银行卡在它那儿取钱|Dort hebt man mit der Karte Geld ab
+人民币|在中国买东西用的钱|Das Geld in China
+美元|在美国买东西用的钱|Das Geld in den USA
+欧元|在德国买东西用的钱|Das Geld in Deutschland
+信用卡|没带现金，可以刷它|Ohne Bargeld zahlt man damit
+账单|吃完饭，服务员给你看它|Zeigt dir der Kellner nach dem Essen
+日历|看看它，就知道今天几号|Darauf sieht man das Datum
+打印机|电脑里的文件，它可以放到纸上|Bringt Dateien vom Computer aufs Papier
+文件|办公室里的纸，上面有很多字|Papier im Büro mit viel Text
+办公桌|上班的时候坐在它前面|Davor sitzt man bei der Arbeit
+电话|用它和很远的人说话|Damit spricht man mit Leuten, die weit weg sind
+# station, airport
+火车|很长，有很多车厢|Sehr lang, mit vielen Wagen
+站台,候车室|在这儿等火车|Hier wartet man auf den Zug
+售票处|在这儿买票|Hier kauft man Fahrkarten
+火车票|坐火车以前要买它|Kauft man vor der Zugfahrt
+出站口|下了火车，从这儿出去|Nach der Zugfahrt geht man hier hinaus
+检票口|在这儿给工作人员看车票|Hier zeigt man die Fahrkarte
+登机口|从这儿上飞机|Von hier steigt man ins Flugzeug
+候机室,登机口|在这儿等飞机|Hier wartet man auf das Flugzeug
+身份证,护照|上面有你的照片、名字和生日|Darauf stehen Foto, Name und Geburtstag
+护照|去别的国家一定要带它|Braucht man für Reisen ins Ausland
+机票,登机牌|坐飞机的时候要有它|Braucht man zum Fliegen
+安检|在这儿检查你的包和行李|Hier werden Tasche und Gepäck kontrolliert
+# body
+头发|太长了，就要去剪|Wenn sie zu lang sind, lässt man sie schneiden
+眼睛|用它看东西|Damit sieht man
+耳朵|用它听音乐|Damit hört man Musik
+鼻子|用它闻花香|Damit riecht man Blumen
+嘴巴|用它吃饭、说话|Damit isst und spricht man
+牙齿|白白的，每天要刷两次|Weiß, putzt man zweimal am Tag
+舌头|在嘴巴里，看病的时候医生要看|Im Mund, der Arzt will sie sehen
+手,手指|用它写字|Damit schreibt man
+手指|一只手上有五个|Fünf davon an jeder Hand
+脚趾|一只脚上有五个|Fünf davon an jedem Fuß
+脚|鞋穿在这儿|Hier trägt man Schuhe
+脖子|围巾围在这儿|Hier trägt man den Schal
+腿,脚,小腿|用它走路、跑步|Damit geht und läuft man
+膝盖|腿的中间，可以弯|Mitten am Bein, lässt sich beugen
+肘|手臂的中间，可以弯|Mitten am Arm, lässt sich beugen
+肩膀|书包背在这儿|Hier trägt man den Schulranzen
+额头|在眼睛上面，头发下面|Über den Augen, unter den Haaren
+眉毛|眼睛上面的两条线|Zwei Striche über den Augen
+睫毛|眼睛旁边很小的毛|Ganz kleine Haare am Auge
+脸颊|不好意思的时候，这儿会变红|Wird rot, wenn man verlegen ist
+下巴|在嘴巴下面|Unter dem Mund
+胸|心在这里面|Da drin ist das Herz
+腹部|吃得太多，这儿不舒服|Tut weh, wenn man zu viel isst
+脚踝|在脚和小腿的中间|Zwischen Fuß und Unterschenkel
+# weather
+雪人|冬天，孩子们用雪做的|Bauen Kinder im Winter aus Schnee
+# family tree
+爷爷|爸爸的爸爸|Der Vater vom Papa
+奶奶|爸爸的妈妈|Die Mutter vom Papa
+外公|妈妈的爸爸|Der Vater von der Mama
+外婆|妈妈的妈妈|Die Mutter von der Mama
+叔叔|爸爸的弟弟|Der jüngere Bruder vom Papa
+姑姑|爸爸的姐姐或者妹妹|Die Schwester vom Papa
+舅舅|妈妈的哥哥或者弟弟|Der Bruder von der Mama
+阿姨|妈妈的姐姐或者妹妹|Die Schwester von der Mama

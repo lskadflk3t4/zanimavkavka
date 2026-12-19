@@ -207,6 +207,12 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
   - **🗣 Scene talk:** ▶ Heute ends with three sentences about one picture with the day's words — first from tiles, then typed (汉字 or pinyin) or spoken (🎤 where the browser has speech recognition).
   - **Time per day** (Wiederholen, default 15 min): ▶ Heute stops at the limit and offers to continue; the end screen and Wiederholen show tomorrow's forecast. Tone questions and tone pairs skip words the device voice tends to read wrongly (一, 不 and single polyphonic characters).
 
+- **59-second game (December 2026)** — `tools/zhv/game.js` + `tools/zhv/game_hints.txt`, put in by `python3 tools/zhv/game.py` (needs `jieba` and `pypinyin`).
+  - Two tasks take turns: a word (characters, pinyin, voice) and a phrase (a place, *桌子上的东西*, or one of 221 clues, *用它喝汤*). You tap the thing in the picture. 59 seconds, best result saved.
+  - Everything in the picture that fits counts as right. In `game_hints.txt` each clue lists all words that fit it; places are read off the picture.
+  - Random pictures (16 rooms and places, and the body) from the card above the pictures, or one picture with ⏱ on its page.
+  - Wrong words go to the mistakes list; the review dates do not change. The clock stops when you leave the page.
+
 ## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
 
 `apps/motion.html`, built by `python3 tools/motion/build.py` from `tools/motion/data.py` with the shared engine in `tools/ruth/engine.js`.
