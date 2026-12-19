@@ -1135,6 +1135,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
 /* dotted underline on words already in the list */
 function paintUnk(){const W=wLoad();document.querySelectorAll('#main .w').forEach(x=>x.classList.toggle('zw-unk',!!W[hanOnly(x.textContent)]))}
 new MutationObserver(()=>{if(!paintUnk._q){paintUnk._q=1;requestAnimationFrame(()=>{paintUnk._q=0;paintUnk()})}}).observe($('main'),{childList:true});
+addEventListener('dp-marks',()=>{paintUnk();badge()});   /* the list changed in another drill or on another device */
 /* ---------- the "My words" button and view ---------- */
 const btn=document.createElement('button');btn.className='nbtn missbtn zwb';btn.id='wordsBtn';btn.type='button';btn.title='Words you marked as unknown';
 btn.innerHTML='<span aria-hidden="true">★</span><span class="ml">My words</span><span id="wordsN"></span>';$('missBtn').after(btn);

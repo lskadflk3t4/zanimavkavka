@@ -112,19 +112,70 @@ addEventListener('pagehide',function(){flush()});
 /* ---------- other open windows of the app stay in step ---------- */
 var bc=null;try{bc=new BroadcastChannel('language-drills-store')}catch(e){}
 if(bc)bc.onmessage=function(e){var m=e.data;if(!m||typeof m.k!=='string'||!isP(m.k))return;
-  if(m.v===null){if(mem.delete(m.k))keyCache=null}else{if(!mem.has(m.k))keyCache=null;mem.set(m.k,String(m.v))}};
+  if(m.v===null){if(mem.delete(m.k))keyCache=null}else{if(!mem.has(m.k))keyCache=null;mem.set(m.k,String(m.v))}
+  if(markKind(m.k))tell(m.k)};
+
+/* ---------- marked words: every word is kept on its own ----------
+   The lists of words marked in the listenings (Chinese, German, Russian) and the saved phrases are changed on several
+   devices and by several drills. Next to each list a small log ("drillpack:marklog:…") notes when each entry last
+   changed, or (as a negative time) when it was removed. Two copies of a list are then combined entry by entry:
+   a word only disappears when you removed it yourself, never because another copy of the list did not have it yet. */
+var LOGP=PFX+'marklog:';
+function markKind(k){return /^drillpack:[^:]+:(zhl|dh)-words$/.test(k)?'map':/^drillpack:phrases:[a-z]+$/.test(k)?'items':k==='drillpack:rul:ruLearn.vocab.v1'?'list':null}
+function logKey(k){return LOGP+k.slice(PFX.length)}
+function listKey(k){return isP(k)&&k.indexOf(LOGP)===0?PFX+k.slice(LOGP.length):k}
+function isMark(k){return isP(k)&&!!markKind(listKey(k))}
+function obj(s){try{var o=JSON.parse(s);return o&&typeof o==='object'?o:null}catch(e){return null}}
+function lemKey(l){return String(l).toLowerCase().replace(/ё/g,'е')}
+function toMap(kind,s){var o=s==null?null:obj(s),m=new Map();if(!o)return m;
+  if(kind==='list'){if(Array.isArray(o))o.forEach(function(r){if(r&&r.lemma!=null&&!m.has(lemKey(r.lemma)))m.set(lemKey(r.lemma),r)});return m}
+  if(kind==='items')o=o.items||{};if(Array.isArray(o))return m;
+  Object.keys(o).forEach(function(w){if(o[w]&&typeof o[w]==='object')m.set(w,o[w])});return m}
+function fromMap(kind,m){if(kind==='list'){var a=Array.from(m.values());a.sort(function(x,y){return (+y.added||0)-(+x.added||0)});return JSON.stringify(a)}
+  var o={};m.forEach(function(r,w){o[w]=r});return JSON.stringify(kind==='items'?{v:1,items:o}:o)}
+function sameMap(a,b){if(a.size!==b.size)return false;var ok=true;a.forEach(function(r,w){if(ok&&(!b.has(w)||(r!==b.get(w)&&JSON.stringify(r)!==JSON.stringify(b.get(w)))))ok=false});return ok}
+function born(r){return +r.t||+r.added||0}
+/* the state of one entry in one copy: {t: when, r: the entry, or null when removed}; null = this copy knows nothing about it */
+function entry(m,log,w){var r=m.get(w),l=+log[w]||0;
+  if(r){var b=born(r);return l<0&&b<=-l?{t:-l,r:null}:{t:Math.max(l,b),r:r}}
+  return l<0?{t:-l,r:null}:null}
+function better(x,y){if(!x||!y)return x||y;if(x.t!==y.t)return x.t>y.t?x:y;if(!x.r||!y.r)return x.r?x:y;
+  var p=function(r){var s=r.srs||r;return [+s.n||0,+s.b||+r.box||0,+s.k||0,+s.d||+s.due||0]},a=p(x.r),b=p(y.r);   /* same moment: the one practised more */
+  for(var i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]>b[i]?x:y;
+  return JSON.stringify(x.r)>=JSON.stringify(y.r)?x:y}
+/* combine this copy (v, log) with another one (v2, log2); gives back the other copy's own text when nothing differs from it */
+function mergeMarks(k,v,log,v2,log2){var kind=markKind(k),A=toMap(kind,v),B=toMap(kind,v2),la=obj(log)||{},lb=obj(log2)||{},M=new Map(),L={},seen={};
+  [Array.from(B.keys()),Array.from(A.keys()),Object.keys(lb),Object.keys(la)].forEach(function(ks){ks.forEach(function(w){if(seen['$'+w])return;seen['$'+w]=1;
+    var e=better(entry(B,lb,w),entry(A,la,w));if(!e)return;
+    if(!e.r)L[w]=-e.t;else{M.set(w,e.r);if(e.t>born(e.r))L[w]=e.t}})});
+  var pick=function(same,other,own,make){return same(other)?other:same(own)?own:make()};
+  var eqL=function(s){var o=obj(s)||{},x=Object.keys(o),y=Object.keys(L);return x.length===y.length&&y.every(function(w){return o[w]===L[w]})};
+  return {v:pick(function(s){return s==null?!M.size:sameMap(M,toMap(kind,s))},v2,v,function(){return fromMap(kind,M)}),
+    log:pick(eqL,log2,log,function(){return JSON.stringify(L)}),changed:!sameMap(M,A)}}
+/* a drill saved a list: note which entries it added, changed or removed */
+function noteMarks(k,old,v){var kind=markKind(k),A=toMap(kind,old),B=toMap(kind,v),lk=logKey(k),L=obj(mem.has(lk)?mem.get(lk):null)||{},now=Date.now(),ch=false;
+  function at(w){return Math.max(now,Math.abs(+L[w]||0)+1)}
+  B.forEach(function(r,w){var o=A.get(w);if(!o||JSON.stringify(o)!==JSON.stringify(r)){L[w]=at(w);ch=true}});
+  A.forEach(function(r,w){if(!B.has(w)){L[w]=-at(w);ch=true}});
+  if(ch)put(lk,JSON.stringify(L));return ch}
+/* tell the open drills, so the underlines and counts follow at once */
+var told={},tellT=0;function tell(k){told[k]=1;if(!tellT)tellT=setTimeout(function(){tellT=0;var ks=Object.keys(told);told={};try{window.dispatchEvent(new CustomEvent('dp-marks',{detail:ks}))}catch(e){}},40)}
 
 /* ---------- the Storage-like object the rest of the app uses ---------- */
 function getItem(k){k=String(k);if(isP(k))return mem.has(k)?mem.get(k):null;if(SECRET[k])return null;return rlGet(k)}
 function setItem(k,v){k=String(k);v=String(v);
   if(!isP(k)){if(SECRET[k])return;if(RL)RL.setItem(k,v);return}
   if(mode==='broken')return;
-  if(mem.get(k)===v)return;if(!mem.has(k))keyCache=null;mem.set(k,v);
+  if(mem.get(k)===v)return;
+  if(markKind(k)){noteMarks(k,mem.has(k)?mem.get(k):null,v);tell(k)}
+  put(k,v)}
+function put(k,v){if(mode==='broken'||mem.get(k)===v)return;if(!mem.has(k))keyCache=null;mem.set(k,v);
   if(mode==='idb'){queue.set(k,v);schedule();if(MIRROR.test(k))rlSet(k,v)}
   else if(!rlSet(k,v))warn(true,'quota');                       /* no database on this device: localStorage as before, but say so when it is full */
   if(bc)try{bc.postMessage({k:k,v:v})}catch(e){}}
 function removeItem(k){k=String(k);if(!isP(k)){if(!SECRET[k])rlDel(k);return}
   if(mode==='broken')return;
+  if(markKind(k)&&mem.has(k)){noteMarks(k,mem.get(k),null);tell(k)}
   if(mem.delete(k))keyCache=null;rlDel(k);if(mode==='idb'){queue.set(k,DEL);schedule()}
   if(bc)try{bc.postMessage({k:k,v:null})}catch(e){}}
 function pKeys(){if(!keyCache)keyCache=Array.from(mem.keys());return keyCache}
@@ -136,6 +187,8 @@ Object.defineProperty(store,'length',{get:function(){return allKeys().length}});
 /* for the drills: their saved keys, without scanning everything */
 store.keys=function(prefix){prefix=prefix||'';return pKeys().filter(function(k){return k.indexOf(prefix)===0})};
 store.ready=ready;store.flush=flush;
+/* for the sync: combine marked words instead of replacing them, and save the result without noting it as a change of yours */
+store.marks={is:isMark,list:listKey,log:logKey,merge:mergeMarks,save:function(k,r){if(r.v!=null)put(k,r.v);if(r.log!=null)put(logKey(k),r.log);if(r.changed)tell(k)}};
 store.getSecret=function(k){if(secrets[k]!=null)return secrets[k];return mode==='idb'?null:rlGet(k)};
 store.setSecret=function(k,v){if(v==null)delete secrets[k];else secrets[k]=String(v);rlDel(k);
   if(mode==='idb')return putSecret(k,v==null?null:String(v));if(v==null)return Promise.resolve(true);
