@@ -603,11 +603,12 @@ pg.addEventListener('click',function(e){var g=e.target.closest('[data-go]'),nw=e
   if(o)openFid(o.dataset.open,false);else if(r)openFid(r.dataset.redo,true);else if(l){var b=T(l.dataset.lang);if(b){if(b.getAttribute('aria-selected')==='true')setToday(false);else b.click()}}});
 /* which page of the home screen is open: the bar at the top, the side menu and the window title all say the same */
 var lastPage='';
-function pageTick(){var p=page();if(p===lastPage)return;lastPage=p;D.title=PAGEN[p]+' · Language Drills';crumbs();setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}
+function pageTick(){var p=page();if(p===lastPage)return;lastPage=p;D.title=PAGEN[p]+' · Language Drills';crumbs();pageEv();setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}
+function pageEv(){try{dispatchEvent(new Event('drillpack:page'))}catch(e){}}   /* back.js notes the step */
 function setToday(on){lastPage='';todayOn=!!on;pg.hidden=!on;D.body.classList.toggle('dp-today',todayOn);tb.setAttribute('aria-pressed',String(todayOn));
   if(on){renderToday();pg.scrollTop=0;try{pg.focus({preventScroll:true})}catch(e){}}
   else{var f=curFrame();if(f)D.title=f.title}
-  render()}
+  render();pageEv()}
 /* ===== interface upgrade (Nov 2026), in the bundle: Today reads every drill, today's session, pinned drills ===== */
 window.__dpNameOf=nameOf;window.__dpLangOf=langOf;
 /* ---------- 2a. Today knows every drill: drills with saved progress are opened quietly in the background
