@@ -2656,15 +2656,162 @@ D.de=D.de.concat([
 {"c": "adj2n", "b": "FEUCHT", "s": "Die ___ in der Wohnung führte zu Schimmel.", "a": ["Feuchtigkeit"], "d": ["Feuchtheit", "Feuchte", "Feuchtung"], "t": 1, "e": "feucht → Feuchtigkeit (-igkeit). Die Feuchte is technical."},
 {"c": "adj2n", "b": "DÜNN", "s": "Wegen der ___ des Eises war das Eislaufen verboten.", "a": ["Dünne"], "d": ["Dünnung", "Dünnigkeit", "Verdünnung"], "t": 1, "e": "dünn → die Dünne (thinness), like die Dicke. Verdünnung = dilution."}
 ]);
+/* Belarusian (Dec 2026). Every answer was checked against the Belarusian Grammar Database (github.com/Belarus/GrammarDB, CC BY-SA 4.0). */
+D.by=[
+{c:"n2adj",b:"ЗОЛАТА",s:"На руцэ ў яе быў ___ пярсцёнак.",a:["залаты"],d:["залацісты","залатны","золатавы"],t:1,e:"золата → залаты (made of gold; о becomes а when the stress moves). Trap: залацісты = golden in colour."},
+{c:"n2adj",b:"ДРЭВА",s:"У куце стаяў стары ___ стол.",a:["драўляны"],d:["дзеравянны","дрэвяны","драваны"],e:"дрэва → драўляны (wooden). Russian: деревянный."},
+{c:"n2adj",b:"ВЁСКА",s:"Ён вырас у звычайнай ___ хаце.",a:["вясковай"],d:["вёскавай","вёсачнай","вясчанай"],e:"вёска → вясковы (ё → я without stress); locative feminine after у."},
+{c:"n2adj",b:"ГОРАД",s:"Мы звычайна карыстаемся ___ транспартам.",a:["гарадскім"],d:["гарадавым","гарадзкім","гародным"],t:1,e:"горад → гарадскі (before -ск- the д is kept in writing); instrumental after карыстацца."},
+{c:"n2adj",b:"ЛЕС",s:"Вузкая ___ дарога вяла да возера.",a:["лясная"],d:["лясістая","лясечная","лесяная"],t:1,e:"лес → лясны (е → я right before the stress). Trap: лясісты = covered with forest."},
+{c:"n2adj",b:"СОНЦА",s:"Заўтра будзе цёплы ___ дзень.",a:["сонечны"],d:["сонцавы","сонны","сонешны"],t:1,e:"сонца → сонечны (ц alternates with ч, inserted е). Trap: сонны = sleepy."},
+{c:"n2adj",b:"ЗІМА",s:"Быў халодны ___ вечар.",a:["зімовы"],d:["зімні","зіменны","зімуючы"],e:"зіма → зімовы (suffix -ов-). Russian: зимний."},
+{c:"n2adj",b:"ЛЕТА",s:"У школьнікаў пачаліся ___ канікулы.",a:["летнія"],d:["лётныя","леценныя","летаўскія"],t:1,e:"лета → летні (soft ending). Trap: лётны = to do with flying."},
+{c:"n2adj",b:"ВОСЕНЬ",s:"Вецер гнаў па вуліцы ___ лісце.",a:["асенняе","восеньскае"],d:["асеннае","асенскае","асеняе"],e:"восень → асенні (the в disappears, double н, soft ending); neuter: асенняе лісце. Beside it there is восеньскі."},
+{c:"n2adj",b:"СНЕГ",s:"Дзеці пабудавалі ___ крэпасць.",a:["снежную"],d:["снегавічную","снежаную","снегную"],e:"снег → снежны (г → ж before -н-); accusative feminine."},
+{c:"n2adj",b:"МОРА",s:"Урач параіў яму ___ паветра.",a:["марское"],d:["марацкае","моркае","морнае"],t:1,e:"мора → марскі (stressed ending, so о → а). Trap: марацкі = of sailors."},
+{c:"n2adj",b:"РЫБА",s:"На абед быў смачны ___ суп.",a:["рыбны"],d:["рыбацкі","рыбавы","рыбін"],t:1,e:"рыба → рыбны (made of fish). Trap: рыбацкі = of fishermen."},
+{c:"n2adj",b:"СЯМ'Я",s:"У нядзелю ў нас ___ вячэра.",a:["сямейная"],d:["сям'ёвая","сям'яная","семіная"],e:"сям'я → сямейны. Russian: семейный."},
+{c:"n2adj",b:"БЕЛАРУСЬ",s:"Яна ўжо два гады вывучае ___ мову.",a:["беларускую"],d:["беларусьскую","беларусную","беларусавую"],e:"Беларусь → беларускі: с + ск is written with one с, without a soft sign."},
+{c:"n2adj",b:"СТУДЭНТ",s:"У суботу адбылася ___ вечарына.",a:["студэнцкая"],d:["студэнтская","студэнческая","студэнтавая"],e:"студэнт → студэнцкі: т + ск → цк. Russian: студенческий."},
+{c:"n2adj",b:"ШКЛО",s:"Ён асцярожна адчыніў ___ дзверы.",a:["шкляныя"],d:["шклянныя","шкловыя","сцеклянныя"],e:"шкло → шкляны (one н). Russian: стеклянный."},
+{c:"n2adj",b:"ГЛІНА",s:"На паліцы стаяў стары ___ гаршчок.",a:["гліняны"],d:["гліністы","глінны","глінянны"],t:1,e:"гліна → гліняны (made of clay, one н). Trap: гліністы = rich in clay (soil)."},
+{c:"n2adj",b:"КАМЕНЬ",s:"Праз раку пабудавалі ___ мост.",a:["каменны"],d:["камяністы","камяны","каменявы"],t:1,e:"камень → каменны (made of stone, double н). Trap: камяністы = stony (a stony field)."},
+{c:"n2adj",b:"БРАТ",s:"Гэта не мая кніга, а ___.",a:["братава"],d:["братняя","братная","братовая"],t:1,e:"Possessive adjective: брат → братаў, братава, братава (my brother's). Belarusian uses it where Russian has книга брата. Trap: братні = brotherly."},
+{c:"n2adj",b:"МАЦІ",s:"Я добра памятаю ___ голас.",a:["матчын"],d:["маткавы","мацін","мачын"],e:"маці → матчын (mother's), матчына, матчына. Compare сястрын, бабулін."},
+{c:"adj2n",b:"ЧЫСТЫ",s:"У пакоі была ідэальная ___.",a:["чысціня","чыстата","чыстасць"],d:["чысцізна","чысцеча","чысціна"],e:"чысты → чысціня (ст → сц before -іня). The form чыстата is also used."},
+{c:"adj2n",b:"БЕЛЫ",s:"Вочы сляпіла ___ снегу.",a:["белізна","беласць","белата"],d:["беліна","белізня","бялосць"],e:"белы → белізна (-ізн-), like навізна."},
+{c:"adj2n",b:"ГЛЫБОКІ",s:"Возера мае ___ каля сарака метраў.",a:["глыбіню"],d:["глыбіня","глыбізну","глыбату"],e:"глыбокі → глыбіня; мець takes the accusative: глыбіню. Russian: глубина."},
+{c:"adj2n",b:"ВЫСОКІ",s:"Самалёт ляціць на ___ дзесяці кіламетраў.",a:["вышыні"],d:["вышыня","высокасці","высіні"],e:"высокі → вышыня (height); locative after на: на вышыні."},
+{c:"adj2n",b:"ЦІХІ",s:"У хаце стаяла поўная ___.",a:["цішыня","ціхата"],d:["ціхіня","цішына","цішота"],e:"ціхі → цішыня (х → ш). Russian: тишина."},
+{c:"adj2n",b:"ДОБРЫ",s:"Яе ___ ведалі ўсе суседзі.",a:["дабрыню","дабрату"],d:["дабрыня","добрыню","дабрыну"],e:"добры → дабрыня (kindness; о → а without stress); accusative after ведалі."},
+{c:"adj2n",b:"ГОРДЫ",s:"Маці гаварыла пра сына з ___.",a:["гордасцю"],d:["гордасць","гардыняй","гордасццю"],t:1,e:"горды → гордасць (pride); instrumental after з: гордасцю. Trap: гардыня = arrogance."},
+{c:"adj2n",b:"МАЛАДЫ",s:"У ___ ён многа падарожнічаў.",a:["маладосці"],d:["моладзі","маладосць","маладасці"],t:1,e:"малады → маладосць (youth as a time of life); locative after у. Trap: моладзь = young people."},
+{c:"adj2n",b:"СТАРЫ",s:"Да глыбокай ___ ён захаваў ясны розум.",a:["старасці"],d:["старыны","старасць","старкі"],t:1,e:"стары → старасць (old age); genitive after да. Trap: старына = olden times."},
+{c:"adj2n",b:"ЦЁПЛЫ",s:"Кожнаму дзіцяці патрэбна мацярынская ___.",a:["цеплыня","цеплата"],d:["цяпло","цёпласць","цяплыня"],t:1,e:"цёплы → цеплыня (warmth). Trap: цяпло is neuter: мацярынскае цяпло."},
+{c:"adj2n",b:"НОВЫ",s:"У краме з'явіліся кніжныя ___.",a:["навінкі"],d:["навіны","новасці","навізны"],t:1,e:"новы → навінка (a new product). Trap: навіны = news."},
+{c:"v2n",b:"ВЫБІРАЦЬ",s:"У лютым адбыліся ___ ў парламент.",a:["выбары"],d:["выбар","выбіранні","выбаркі"],t:1,e:"выбіраць → выбары (plural only) = elections. Trap: выбар = a choice."},
+{c:"v2n",b:"ЧЫТАЦЬ",s:"Яму падабаецца ___ ўголас.",a:["чытанне"],d:["чытальня","чытаньне","чытач"],e:"чытаць → чытанне: the н is doubled between vowels, without a soft sign."},
+{c:"v2n",b:"ПЫТАЦЦА",s:"У мяне ёсць адно ___.",a:["пытанне"],d:["спытанне","пытальнік","пытка"],t:1,e:"пытацца → пытанне (question). Trap: пытальнік = question mark."},
+{c:"v2n",b:"АДКАЗВАЦЬ",s:"Я ўсё яшчэ чакаю твайго ___.",a:["адказу"],d:["адказа","адказвання","адказнасці"],t:1,e:"адказваць → адказ; abstract masculine nouns take -у in the genitive: адказу. Trap: адказнасць = responsibility."},
+{c:"v2n",b:"СПЯВАЦЬ",s:"З суседняга пакоя чулася ціхае ___.",a:["спяванне"],d:["спявак","спеў","спявання"],e:"спяваць → спяванне (neuter, with ціхае). Спеў is masculine."},
+{c:"v2n",b:"АДКРЫЦЬ",s:"Вучоны зрабіў важнае ___.",a:["адкрыццё"],d:["адкрытасць","адкрыцё","адкрытка"],t:1,e:"адкрыць → адкрыццё (discovery), with a double ц. Trap: адкрытасць = openness."},
+{c:"v2n",b:"ЖЫЦЬ",s:"Ён пражыў доўгае і шчаслівае ___.",a:["жыццё"],d:["жыццю","жыцё","жыхарства"],e:"жыць → жыццё (life), with a double ц."},
+{c:"v2n",b:"ЖЫЦЬ",s:"Маладой сям'і патрэбна ўласнае ___.",a:["жыллё","жытло"],d:["жыццё","жылё","жыльё"],t:1,e:"жыць → жыллё (housing), with a double л; жытло = a dwelling is right too. Trap: жыццё = life."},
+{c:"v2n",b:"ПАДПІСАЦЬ",s:"Дакумент без ___ несапраўдны.",a:["подпісу"],d:["падпіскі","подпіса","падпісання"],t:1,e:"падпісаць → подпіс (signature, masculine); genitive in -у. Trap: падпіска = subscription."},
+{c:"v2n",b:"ЛЯЧЫЦЬ",s:"Урач прызначыў яму працяглае ___.",a:["лячэнне"],d:["лячэбніца","лекі","лячэньне"],t:1,e:"лячыць → лячэнне (treatment). Traps: лекі = medicine; лячэбніца = clinic."},
+{c:"v2n",b:"ХВАРЭЦЬ",s:"Пасля цяжкай ___ ён доўга аднаўляўся.",a:["хваробы"],d:["хварэння","хвораць","хваравітасці"],e:"хварэць → хвароба (illness); genitive after пасля."},
+{c:"v2n",b:"ПАМЫЛІЦЦА",s:"Ты зрабіў толькі адну ___.",a:["памылку"],d:["памылка","памыленне","памылковасць"],e:"памыліцца → памылка (mistake); accusative."},
+{c:"v2n",b:"ПЕРАМАГЧЫ",s:"Уся каманда святкуе ___.",a:["перамогу"],d:["перамога","перамогласць","перамоць"],e:"перамагчы → перамога (victory); accusative. Russian: победа."},
+{c:"v2n",b:"ДАПАМАГАЦЬ",s:"Вялікі дзякуй за ___!",a:["дапамогу"],d:["дапамога","дапаможнік","дапамоцу"],t:1,e:"дапамагаць → дапамога (help); accusative after за. Trap: дапаможнік = a manual, a study aid."},
+{c:"v2n",b:"ГАНДЛЯВАЦЬ",s:"Перад святамі кніжны ___ ажывіўся.",a:["гандаль"],d:["гандляр","гандлярства","гандлёвы"],t:1,e:"гандляваць → гандаль (trade). Trap: гандляр = a trader."},
+{c:"v2n",b:"ПРЫЯЗДЖАЦЬ",s:"Мы вельмі рады вашаму ___.",a:["прыезду"],d:["прыездзе","прыяздзе","прыязду"],e:"прыязджаць → прыезд (arrival); рады + dative."},
+{c:"v2n",b:"РАСКАЗВАЦЬ",s:"Дзед пачаў свой ___ здалёк.",a:["расказ"],d:["расказчык","расказка","расказванне"],e:"расказваць → расказ (story, masculine)."},
+{c:"v2adj",b:"ЧЫТАЦЬ",s:"Гэта самы ___ часопіс у краіне.",a:["чытаны"],d:["чытацкі","чытальны","чытачны"],t:1,e:"чытаць → чытаны (widely read). Trap: чытацкі = of readers; чытальны = for reading (чытальная зала)."},
+{c:"v2adj",b:"ЛАМАЦЬ",s:"Старая папера такая ___, што рассыпаецца ў руках.",a:["ломкая"],d:["ламаная","ломная","ломаная"],t:1,e:"ламаць → ломкі (brittle; suffix -к- = breaks easily). Trap: ламаны = broken."},
+{c:"v2adj",b:"ПІЦЬ",s:"У вёсцы не было ___ вады.",a:["пітной"],d:["піцейнай","пітай","піцьевай"],e:"піць → пітны (пітная вада = drinking water); genitive after не было. Russian: питьевой."},
+{c:"v2adj",b:"ПАМЯТАЦЬ",s:"Гэта быў самы ___ дзень у маім жыцці.",a:["памятны"],d:["памятлівы","памятаны","памяцкі"],t:1,e:"памятаць → памятны (memorable). Trap: памятлівы = having a good memory."},
+{c:"v2adj",b:"МАЎЧАЦЬ",s:"Мой брат вельмі ___: за дзень слова не скажа.",a:["маўклівы"],d:["моўчкі","маўчальны","маўчаны"],e:"маўчаць → маўклівы (taciturn; ч alternates with к). Моўчкі is an adverb = silently."},
+{c:"v2adj",b:"ПРАЦАВАЦЬ",s:"Яна добрая і ___ жанчына.",a:["працавітая"],d:["працоўная","працаваная","працістая"],t:1,e:"працаваць → працавіты (hard-working). Trap: працоўны = of work (працоўны дзень)."},
+{c:"v2adj",b:"ДАВЯРАЦЬ",s:"Ён занадта ___: верыць кожнаму.",a:["даверлівы"],d:["давераны","даверыны","давярны"],t:1,e:"давяраць → даверлівы (trusting). Trap: давераны = entrusted, authorised."},
+{c:"v2adj",b:"СМЯЯЦЦА",s:"Ён расказаў нам вельмі ___ гісторыю.",a:["смешную"],d:["смяшлівую","смеханую","смяшную"],t:1,e:"смяяцца → смешны (funny); accusative feminine. Trap: смяшлівы = quick to laugh (a person)."},
+{c:"v2adj",b:"ХВАРЭЦЬ",s:"Хлопчык рос слабым і ___.",a:["хваравітым"],d:["хварэлым","хварынным","хварным"],e:"хварэць → хваравіты (sickly, often ill); instrumental after рос."},
+{c:"v2adj",b:"АБАВЯЗАЦЬ",s:"Прысутнасць на сходзе ___.",a:["абавязковая"],d:["абавязаная","абавязная","абавязлівая"],t:1,e:"абавязаць → абавязковы (compulsory). Trap: абавязаны = obliged (a person)."},
+{c:"v2adj",b:"АДКАЗВАЦЬ",s:"Ён вельмі ___ чалавек і заўсёды трымае слова.",a:["адказны"],d:["адказаны","адказлівы","адказвальны"],e:"адказваць → адказны (responsible)."},
+{c:"v2adj",b:"УСМІХАЦЦА",s:"На фота — шчаслівыя і ___ твары.",a:["усмешлівыя"],d:["усмехлыя","усміхлівыя","усмехавыя"],e:"усміхацца → усмешлівы (х → ш, suffix -лів- = inclined to). Plural with твары."},
+{c:"adv",b:"БЕЛАРУСКІ",s:"Дома мы размаўляем ___.",a:["па-беларуску"],d:["па-беларускаму","беларускі","беларуска"],e:"беларускі → па-беларуску: language adverbs end in -ску. Russian: по-белорусски."},
+{c:"adv",b:"НЯМЕЦКІ",s:"Яна добра чытае ___.",a:["па-нямецку"],d:["па-нямецкаму","нямецкі","нямецка"],e:"нямецкі → па-нямецку, like па-англійску, па-польску. Russian: по-немецки."},
+{c:"adv",b:"НОВЫ",s:"Пасля пераезду мы зажылі ___.",a:["па-новаму"],d:["наноў","па-новае","нова"],t:1,e:"новы → па-новаму (in a new way). Trap: наноў = once again, anew."},
+{c:"adv",b:"СВОЙ",s:"Кожны разумее гэта ___.",a:["па-свойму"],d:["па-сваёму","па-свайму","па-свой"],e:"свой → па-свойму, like па-мойму, па-твойму. The dative is свайму, the adverb has о under stress."},
+{c:"adv",b:"ДОБРЫ",s:"Наша бабуля вельмі ___ гатуе.",a:["добра"],d:["добрае","добро","дабром"],e:"добры → добра. Russian: хорошо."},
+{c:"adv",b:"РАННІ",s:"Заўтра нам трэба ўстаць вельмі ___.",a:["рана"],d:["ранне","ранна","раннё"],e:"ранні → рана (early), with one н."},
+{c:"adv",b:"ЛЕТА",s:"Мы паедзем да мора ___.",a:["летам","улетку","ўлетку"],d:["летаю","лету","у лета"],e:"лета → летам (the instrumental used as an adverb) or улетку. Compare зімой / узімку."},
+{c:"adv",b:"ВЕЧАР",s:"Я патэлефаную табе ___.",a:["увечары","ўвечары","вечарам"],d:["вечарна","у вечару","вечаром"],e:"вечар → увечары or вечарам (in the evening)."},
+{c:"adv",b:"ПРАВЫ",s:"На рагу павярніце ___.",a:["направа","управа","ўправа"],d:["справа","права","вправа"],t:1,e:"правы → направа (to the right, куды?). Trap: справа = on the right (дзе?)."},
+{c:"adv",b:"БЛІЗКІ",s:"Падыдзі ___, я цябе не чую.",a:["бліжэй","бліжай"],d:["блізчэй","бліжны","бліжы"],e:"блізкі → бліжэй (comparative, з + к → ж). Russian: ближе."},
+{c:"adv",b:"ВЫСОКІ",s:"Сёння птушкі лятаюць ___, чым учора.",a:["вышэй"],d:["высокай","вышы","вышына"],e:"высокі → вышэй (comparative, с → ш). Russian: выше."},
+{c:"adv",b:"МАЛЫ",s:"Цяпер ён працуе ___, чым раней.",a:["менш","меней"],d:["малей","меньш","мала"],e:"малы, мала → менш (less); after ч, ш there is no soft sign, and н stays hard."},
+{c:"adv",b:"ЧАСТЫ",s:"Мы сустракаемся ўсё ___.",a:["часцей"],d:["частай","частней","частэй"],e:"часты → часцей (ст → сц before -ей). Russian: чаще."},
+{c:"adv",b:"ДВА",s:"Учора я званіў табе ___.",a:["двойчы"],d:["удвух","двачы","двойцы"],t:1,e:"два → двойчы (twice), like тройчы. Trap: удвух = as a pair, together."},
+{c:"n2v",b:"ВЯЧЭРА",s:"Мы звычайна ___ а сёмай гадзіне.",a:["вячэраем"],d:["вячэруем","вечарэем","вячэрым"],t:1,e:"вячэра → вячэраць (to have dinner). Trap: вечарэць = to grow dark in the evening."},
+{c:"n2v",b:"СНЕДАННЕ",s:"У будні я ніколі не ___.",a:["снедаю"],d:["снеданню","снедую","снядаю"],e:"снеданне → снедаць (to have breakfast). Russian: завтракать."},
+{c:"n2v",b:"АБЕД",s:"Учора мы ___ ў кавярні.",a:["абедалі"],d:["абедавалі","абяднелі","абедзілі"],t:1,e:"абед → абедаць (to have lunch). Trap: абяднець = to become poor."},
+{c:"n2v",b:"ПЛАН",s:"Мы ўжо ___ паездку на лета.",a:["плануем"],d:["планаем","планім","плануюць"],e:"план → планаваць (-ава-, in the present -у-). Russian has -ирова-: планировать."},
+{c:"n2v",b:"РАМОНТ",s:"Рабочыя ўжо месяц ___ дарогу.",a:["рамантуюць"],d:["рамонтуюць","рэманціруюць","рамантаюць"],e:"рамонт → рамантаваць (о → а without stress). Russian: ремонтировать."},
+{c:"n2v",b:"ТАНЕЦ",s:"Гэтая дзяўчына прыгожа ___.",a:["танцуе"],d:["танцуець","танцавае","танцыць"],e:"танец → танцаваць; the third person ends in -е without -ць: танцуе."},
+{c:"n2v",b:"ЖАРТ",s:"Не ___ так, гэта сур'ёзна!",a:["жартуй","жартуйце"],d:["жарці","жартай","жартуеш"],e:"жарт → жартаваць (to joke); imperative жартуй. Russian: шутить."},
+{c:"n2v",b:"КРЫЎДА",s:"Не ___ на мяне, я не хацеў.",a:["крыўдуй","крыўдуйце","крыўдзіся","крыўдзіцеся"],d:["крыўдзь","крыўдай","крыўдзіш"],t:1,e:"крыўда → крыўдаваць or крыўдзіцца на + accusative (to take offence). Trap: крыўдзіць каго = to offend someone."},
+{c:"n2v",b:"ЧЫРВОНЫ",s:"Ад сораму яна ___.",a:["пачырванела","чырванела"],d:["пачырваніла","чырвонела","пачырвонела"],t:1,e:"чырвоны → (па)чырванець (to turn red; о → а). Trap: чырваніць = to paint something red."},
+{c:"n2v",b:"БЕЛЫ",s:"Маляры ___ столь.",a:["беляць"],d:["бялеюць","бяляюць","белуюць"],t:1,e:"белы → бяліць (to whitewash something). Trap: бялець = to look or turn white."},
+{c:"n2v",b:"СТАРЫ",s:"За апошні год ён прыкметна ___.",a:["пастарэў"],d:["устарэў","пастарыў","старыўся"],t:1,e:"стары → пастарэць (to grow old). Trap: устарэць = to become out of date."},
+{c:"n2v",b:"СЯБАР",s:"Мы ___ з самага дзяцінства.",a:["сябруем"],d:["сябрым","сябраем","сябруюць"],e:"сябар → сябраваць (to be friends); present with -у-: сябруем. Russian: дружить."},
+{c:"n2v",b:"ГАСПАДАР",s:"Бабуля сама ___ на кухні.",a:["гаспадарыць"],d:["гаспадарае","гаспадарвае","гаспадаруець"],e:"гаспадар → гаспадарыць (to run the house)."},
+{c:"n2v",b:"ДЗЯКУЙ",s:"Мы ___ вам за дапамогу.",a:["дзякуем"],d:["дзякаем","дзякім","дзякуюць"],e:"дзякуй → дзякаваць + dative (вам). Russian: благодарить + accusative."},
+{c:"n2v",b:"ЦАНА",s:"Я вельмі ___ вашу падтрымку.",a:["цаню"],d:["цаную","цэню","ацэньваю"],t:1,e:"цана → цаніць (to value highly). Trap: ацэньваць = to assess, to give a mark."},
+{c:"neg",b:"ПРАЎДА",s:"Не вер яму, гэта ___!",a:["няпраўда"],d:["непраўда","бяспраўда","неправда"],e:"не- is written ня- directly before the stressed syllable: няпра́ўда."},
+{c:"neg",b:"ШЧАСЛІВЫ",s:"Ён быў самотны і вельмі ___.",a:["нешчаслівы","няшчасны"],d:["няшчаслівы","бесшчаслівы","бяшчасны"],e:"нешчаслі́вы: the stress is two syllables away, so не- stays. Compare няшча́сны, directly before the stress."},
+{c:"neg",b:"СМАЧНЫ",s:"Суп быў халодны і ___.",a:["нясмачны"],d:["несмачны","бессмачны","бясмачны"],e:"не- → ня- directly before the stress: нясма́чны."},
+{c:"neg",b:"ПРОСТЫ",s:"Гэта вельмі ___ пытанне.",a:["няпростае"],d:["непростае","бяспростае","няпросты"],e:"не- → ня- directly before the stress: няпро́стае; neuter."},
+{c:"neg",b:"ВЯЛІКІ",s:"Яны жывуць у ___ вёсцы.",a:["невялікай"],d:["нявялікай","бязвялікай","невялікая"],e:"невялі́кі: the stress is not on the next syllable, so не- stays."},
+{c:"neg",b:"МЯЖА",s:"Перад намі ляжаў ___ акіян.",a:["бязмежны"],d:["безмежны","бясмежны","безмяжовы"],e:"без- is written бяз- directly before the stress: бязме́жны (boundless)."},
+{c:"neg",b:"ПЛАТА",s:"Уваход у музей сёння ___.",a:["бясплатны"],d:["бесплатны","бязплатны","няплатны"],e:"без- → бяс-: я directly before the stress, с before a voiceless consonant: бяспла́тны."},
+{c:"neg",b:"ПРАЦА",s:"Пасля закрыцця завода ў горадзе вырасла ___.",a:["беспрацоўе"],d:["бяспрацоўе","безпрацоўе","беспрацоўя"],e:"беспрацо́ўе (unemployment): the stress is further away, so бес- keeps its е; с before п."},
+{c:"neg",b:"КАРЫСЦЬ",s:"Спрачацца з ім зусім ___.",a:["бескарысна"],d:["бескарысліва","безкарысна","бяскарысна"],t:1,e:"бескары́сна (useless; с before к). Trap: бескарысліва = selflessly."},
+{c:"neg",b:"БЯСПЕКА",s:"Птушка адчула ___ і паляцела.",a:["небяспеку"],d:["нябяспеку","небяспека","небеспяку"],e:"небяспе́ка (danger): не- stays, because the stress is not on the next syllable; accusative."},
+{c:"neg",b:"ЗГОДА",s:"Дэпутат выказаў сваю ___ з рашэннем.",a:["нязгоду"],d:["незгоду","бязгоду","нязгода"],e:"не- → ня- directly before the stress: нязго́да (disagreement); accusative."},
+{c:"neg",b:"ЗДАРОВЫ",s:"Учора ён адчуваў сябе ___.",a:["нездаровым"],d:["няздаровым","бяздаровым","нездароўым"],e:"нездаро́вы: the stress is two syllables away, so не- stays; instrumental."},
+{c:"neg",b:"ВЕДАЦЬ",s:"___ закону не вызваляе ад адказнасці.",a:["няведанне"],d:["неведанне","невядомасць","бязведанне"],t:1,e:"не- → ня- directly before the stress: няве́данне (ignorance). Trap: невядомасць = uncertainty, the unknown."},
+{c:"neg",b:"СОН",s:"Хворы пакутаваў ад ___.",a:["бяссоння","бяссонніцы"],d:["бессоння","бязсоння","бяссонне"],e:"без- → бяс- before с and directly before the stress: бяссо́нне (insomnia); genitive after ад."},
+{c:"abs",b:"СВАБОДНЫ",s:"Народ змагаўся за сваю ___.",a:["свабоду"],d:["свабода","свабодасць","слабаду"],e:"свабодны → свабода (freedom); accusative after за."},
+{c:"abs",b:"НЕЗАЛЕЖНЫ",s:"Краіна святкуе Дзень ___.",a:["незалежнасці"],d:["незалежнасць","незалежаснасці","незалежысці"],e:"незалежны → незалежнасць (independence); genitive. Russian: независимость."},
+{c:"abs",b:"СЯБАР",s:"Іх ___ пачалося яшчэ ў школе.",a:["сяброўства"],d:["сяброўка","сябарства","сяброўстве"],t:1,e:"сябар → сяброўства (friendship, neuter). Trap: сяброўка = a female friend."},
+{c:"abs",b:"ДЗІЦЯ",s:"У ___ я кожнае лета жыў у вёсцы.",a:["дзяцінстве"],d:["дзіцінстве","дзяцінства","дзяцтве"],e:"дзіця → дзяцінства (childhood); locative after у. Russian: детство."},
+{c:"abs",b:"ЧАЛАВЕК",s:"Гэта адкрыццё важнае для ўсяго ___.",a:["чалавецтва"],d:["чалавечнасці","чалавечтва","чалавецства"],t:1,e:"чалавек → чалавецтва (mankind; к → ц). Trap: чалавечнасць = humaneness."},
+{c:"abs",b:"ГРАМАДЗЯНІН",s:"Летась ён атрымаў беларускае ___.",a:["грамадзянства"],d:["грамадства","грамадзянскасць","грамадзянінства"],t:1,e:"грамадзянін → грамадзянства (citizenship). Trap: грамадства = society."},
+{c:"abs",b:"МАГЧЫМЫ",s:"У мяне не было ___ пазваніць.",a:["магчымасці"],d:["магчымасць","магчымства","магчымосці"],e:"магчымы → магчымасць (possibility, chance); genitive after не было."},
+{c:"abs",b:"ПРЫГОЖЫ",s:"Усіх уразіла ___ гэтых мясцін.",a:["прыгажосць"],d:["прыгажня","прыгожства","прыгажосцю"],e:"прыгожы → прыгажосць (beauty): the stress moves, so о → а."},
+{c:"abs",b:"ВАЖНЫ",s:"Ён не разумее ўсёй ___ гэтай справы.",a:["важнасці"],d:["важкасці","важнасць","важніцы"],t:1,e:"важны → важнасць (importance); genitive. Trap: важкасць = weightiness."},
+{c:"abs",b:"БЕДНЫ",s:"Пасля вайны сям'я жыла ў страшнай ___.",a:["беднасці"],d:["беднаце","беднасць","бядняцтве"],t:1,e:"бедны → беднасць (poverty); locative. Trap: бедната = the poor (people)."},
+{c:"abs",b:"РОЎНЫ",s:"Закон гарантуе ___ ўсіх грамадзян.",a:["роўнасць"],d:["раўніну","раўнавагу","роўнасцю"],t:1,e:"роўны → роўнасць (equality). Traps: раўніна = a plain; раўнавага = balance."},
+{c:"abs",b:"АДЗІНОКІ",s:"Стары чалавек баяўся ___.",a:["адзіноты","адзіноцтва","адзінокасці"],d:["адзіноцце","адзінота","адзінства"],t:1,e:"адзінокі → адзінота (loneliness); genitive after баяцца. Trap: адзінства = unity."},
+{c:"agent",b:"ВУЧЫЦЬ",s:"У нашым класе дваццаць пяць ___.",a:["вучняў"],d:["вучоных","вучнёў","вучылішчаў"],t:1,e:"вучыць → вучань (pupil, the а drops in вучня); genitive plural. Trap: вучоны = a scientist."},
+{c:"agent",b:"ЧЫТАЦЬ",s:"Бібліятэка чакае сваіх ___.",a:["чытачоў"],d:["чытацеляў","чытнікаў","чытачэй"],e:"чытаць → чытач (suffix -ач where Russian has -атель)."},
+{c:"agent",b:"СЛУХАЦЬ",s:"У гэтага радыё многа ___.",a:["слухачоў"],d:["слухацеляў","слухнікаў","слухачэй"],e:"слухаць → слухач (listener); genitive plural after многа."},
+{c:"agent",b:"ГЛЯДЗЕЦЬ",s:"У зале не было ніводнага ___.",a:["гледача"],d:["глядача","глядзіцеля","глядальніка"],e:"глядзець → глядач, but гледача in the other cases: я stands only directly before the stress."},
+{c:"agent",b:"ПІСАЦЬ",s:"Якуб Колас — вядомы беларускі ___.",a:["пісьменнік"],d:["пісар","пісацель","пісальнік"],t:1,e:"пісаць → пісьменнік (writer). Trap: пісар = a clerk. Russian: писатель."},
+{c:"agent",b:"ПЕРАКЛАДАЦЬ",s:"Гэты раман — праца вопытнага ___.",a:["перакладчыка"],d:["пераклададчыка","перакладача","пераклада"],e:"перакладаць → перакладчык (translator); genitive."},
+{c:"agent",b:"КІРАВАЦЬ",s:"Новы ___ аддзела сабраў усіх на нараду.",a:["кіраўнік"],d:["кіроўца","кіравальнік","кіроўны"],t:1,e:"кіраваць → кіраўнік (head, leader). Trap: кіроўца = a driver."},
+{c:"agent",b:"КІРАВАЦЬ",s:"За рулём аўтобуса сядзеў малады ___.",a:["кіроўца"],d:["кіраўнік","кіравач","кіраванне"],t:1,e:"кіраваць → кіроўца (driver), masculine in spite of -а. Trap: кіраўнік = a leader."},
+{c:"agent",b:"ПРАДАВАЦЬ",s:"У гэтай краме працуе ветлівы ___.",a:["прадавец"],d:["прадаўнік","прадавач","прадаваннік"],e:"прадаваць → прадавец (shop assistant), genitive прадаўца."},
+{c:"agent",b:"СПЯВАЦЬ",s:"На сцэну выйшла вядомая ___.",a:["спявачка"],d:["спявак","спяваніца","спяўка"],e:"спяваць → спявак, feminine спявачка (к → ч). Russian: певица."},
+{c:"agent",b:"ЛЯЧЫЦЬ",s:"Дзіця захварэла, і мы выклікалі ___.",a:["лекара"],d:["лячыцеля","лячніцу","лекаў"],e:"лячыць → лекар (doctor; ч alternates with к); animate accusative."},
+{c:"agent",b:"МІНСК",s:"Карэнныя ___ любяць гэты парк.",a:["мінчане"],d:["мінскія","мінскаўцы","мінчанкі"],e:"Мінск → мінчанін, plural мінчане (the suffix -ін drops in the plural)."},
+{c:"agent",b:"ВЁСКА",s:"На свята сабраліся ўсе ___.",a:["вяскоўцы"],d:["вёсачнікі","вёскаўцы","вяскоўца"],e:"вёска → вясковец, plural вяскоўцы (villagers; в → ў before a consonant)."},
+{c:"agent",b:"РЫБА",s:"На беразе сядзеў стары ___.",a:["рыбак"],d:["рыбун","рыбач","рыбацкі"],e:"рыба → рыбак (fisherman)."},
+{c:"qual",b:"ЗДАРОВЫ",s:"Курэнне шкодзіць ___.",a:["здароўю"],d:["здароўе","здароўя","здароўству"],e:"здаровы → здароўе (health); шкодзіць takes the dative: здароўю."},
+{c:"qual",b:"МОЦНЫ",s:"Хлопец крычаў на ўсю ___.",a:["моц"],d:["моцы","моцнасць","моцай"],e:"моцны → моц (strength, feminine): на ўсю моц = at full strength, at the top of one's voice."},
+{c:"qual",b:"ХУТКІ",s:"Аўтамабіль едзе з ___ сто кіламетраў у гадзіну.",a:["хуткасцю"],d:["хуткасць","хуткасццю","хуткатой"],e:"хуткі → хуткасць (speed); instrumental -сцю without doubling after a consonant."},
+{c:"qual",b:"ЦЯЖКІ",s:"На новым месцы мы сутыкнуліся з ___.",a:["цяжкасцямі"],d:["цяжарамі","цяжкасцей","цяжкотамі"],t:1,e:"цяжкі → цяжкасць, plural цяжкасці (difficulties); instrumental after з. Trap: цяжар = a load, a weight."},
+{c:"qual",b:"АДКАЗНЫ",s:"Ён узяў усю ___ на сябе.",a:["адказнасць"],d:["адказ","адказнасцю","адказнісць"],t:1,e:"адказны → адказнасць (responsibility). Trap: адказ = an answer."},
+{c:"qual",b:"РАДЫ",s:"Яна заплакала ад ___.",a:["радасці"],d:["рады","радасць","радосці"],t:1,e:"рад, рады → радасць (joy); genitive after ад. Trap: рада = a council."},
+{c:"qual",b:"СУМНЫ",s:"У яе вачах быў глыбокі ___.",a:["сум"],d:["сумнасць","сумота","сумнеў"],t:1,e:"сумны → сум (sadness, masculine). Trap: сумнеў = doubt."},
+{c:"qual",b:"ЦЯРПЛІВЫ",s:"Настаўніку патрэбна вялікая ___.",a:["цярплівасць"],d:["цярпенне","цярплівасцю","цярплівісць"],e:"цярплівы → цярплівасць (patience, feminine). Цярпенне is neuter."},
+{c:"qual",b:"ХАЛОДНЫ",s:"Уначы стаяў моцны ___.",a:["холад"],d:["халоднасць","халады","халодніца"],e:"халодны → холад (cold): о is written only under stress, so хо́лад but хало́дны."},
+{c:"qual",b:"ГАЛОДНЫ",s:"Падарожнікі пакутавалі ад ___.",a:["голаду"],d:["голада","галадоўкі","галоднасці"],t:1,e:"галодны → голад (hunger); genitive in -у. Trap: галадоўка = a hunger strike."},
+{c:"qual",b:"НЕАБХОДНЫ",s:"Няма ніякай ___ спяшацца.",a:["неабходнасці"],d:["неабходнасць","неабходства","неабходнасцей"],e:"неабходны → неабходнасць (need); genitive after няма."},
+{c:"qual",b:"УПЭЎНЕНЫ",s:"Ён гаварыў з поўнай ___.",a:["упэўненасцю"],d:["упэўненасць","упэўнаццю","упэўненнем"],e:"упэўнены → упэўненасць (confidence); instrumental after з."}
+];
+
 const CATS=[["n2adj","Noun → Adjective"],["adj2n","Adjective → Noun"],["v2n","Verb → Noun"],["v2adj","Verb → Adjective"],["adv","Adverb formation"],["n2v","Noun → Verb"],["neg","Negative / opposite"],["abs","Abstract noun"],["agent","Agent noun"],["qual","Quality · state · result"]];
 const CATN=Object.fromEntries(CATS);
 const LANGS={
   en:{name:"English",level:"C1–C2",ins:"Use the word in capitals to form a word that fits the gap.",flag:'<rect width="24" height="16" fill="#012169"/><path d="M0,0L24,16M24,0L0,16" stroke="#fff" stroke-width="3.4"/><path d="M0,0L24,16M24,0L0,16" stroke="#C8102E" stroke-width="1.3"/><path d="M12,0V16M0,8H24" stroke="#fff" stroke-width="5"/><path d="M12,0V16M0,8H24" stroke="#C8102E" stroke-width="3"/>'},
   fr:{name:"Français",level:"B2–C2",ins:"Formez, à partir du mot en majuscules, un mot qui convient au contexte.",flag:'<rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#EF4135"/>'},
   ru:{name:"Русский",level:"B1–C1",ins:"Образуйте от данного слова однокоренное слово, подходящее по смыслу, и поставьте его в нужную форму.",flag:'<rect width="24" height="5.34" fill="#fff"/><rect width="24" height="5.34" y="5.33" fill="#0039A6"/><rect width="24" height="5.34" y="10.66" fill="#D52B1E"/>'},
-  de:{name:"Deutsch",level:"B1–C2",ins:"Bilden Sie aus dem Wort in Großbuchstaben ein passendes Wort in der richtigen Form.",flag:'<rect width="24" height="5.34" fill="#000"/><rect width="24" height="5.34" y="5.33" fill="#DD0000"/><rect width="24" height="5.34" y="10.66" fill="#FFCE00"/>'}
+  de:{name:"Deutsch",level:"B1–C2",ins:"Bilden Sie aus dem Wort in Großbuchstaben ein passendes Wort in der richtigen Form.",flag:'<rect width="24" height="5.34" fill="#000"/><rect width="24" height="5.34" y="5.33" fill="#DD0000"/><rect width="24" height="5.34" y="10.66" fill="#FFCE00"/>'},
+  by:{name:"Беларуская",level:"A2–B2",hl:"be",ins:"Утварыце ад дадзенага слова аднакаранёвае слова, якое падыходзіць па сэнсе, і пастаўце яго ў патрэбнай форме.",flag:'<rect width="24" height="10.67" fill="#C8313E"/><rect width="24" height="5.33" y="10.67" fill="#4AA657"/><rect width="4" height="16" fill="#fff"/><path d="M2 1l1.3 1.6L2 4.2.7 2.6zM2 5.4l1.3 1.6L2 8.6.7 7zM2 9.8l1.3 1.6L2 13 .7 11.4z" fill="#C8313E"/>'}
 };
-const LORDER=["en","fr","ru","de"];
+const HL=l=>LANGS[l]&&LANGS[l].hl||l;
+const LORDER=["en","fr","ru","de","by"];
 const LOCK=(window.WF_LANG&&LANGS[window.WF_LANG])?window.WF_LANG:null;
 const flag=l=>`<svg viewBox="0 0 24 16" aria-hidden="true">${LANGS[l].flag}</svg>`;
 const $=s=>document.querySelector(s);
@@ -2751,11 +2898,11 @@ function renderCard(){
   const m=S.miss[o.k];
   box.innerHTML=`
     <div class="meta"><span class="mf">${flag(o.l)} ${esc(L.name)} · ${esc(CATN[x.c])}</span><span>${pos+1} / ${deck.length}${m?` · <span style="color:var(--bad)">missed ×${m.n}</span>`:""}</span></div>
-    <p class="ins" lang="${o.l}">${esc(L.ins)}</p>
-    <p class="sent" id="sent" lang="${o.l}">${sentenceHTML(x)}</p>
-    <div class="base"><span class="bw" lang="${o.l}">${esc(x.b)}</span><span class="ar">${esc(CATN[x.c])}</span></div>
-    ${chooser?`<div class="opts" id="opts" lang="${o.l}">${opts.map((t,i)=>`<button type="button" class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(t)}</span></button>`).join("")}</div>`
-      :`<div class="row"><input class="ans" id="ans" lang="${o.l}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the derived form…" aria-label="Your answer"></div>`}
+    <p class="ins" lang="${HL(o.l)}">${esc(L.ins)}</p>
+    <p class="sent" id="sent" lang="${HL(o.l)}">${sentenceHTML(x)}</p>
+    <div class="base"><span class="bw" lang="${HL(o.l)}">${esc(x.b)}</span><span class="ar">${esc(CATN[x.c])}</span></div>
+    ${chooser?`<div class="opts" id="opts" lang="${HL(o.l)}">${opts.map((t,i)=>`<button type="button" class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(t)}</span></button>`).join("")}</div>`
+      :`<div class="row"><input class="ans" id="ans" lang="${HL(o.l)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the derived form…" aria-label="Your answer"></div>`}
     <p class="hint" id="hint" hidden></p>
     <div class="actions" id="acts">${chooser?"":'<button class="btn" type="button" id="check">Check</button>'}<button class="btn ghost" type="button" id="hintb">Hint</button><button class="btn ghost" type="button" id="show"><span class="lgl">Show answer</span><span class="sml">Answer</span></button><button class="btn ghost" type="button" id="skip">Skip</button></div>
     <div id="fb"></div>`;
@@ -2772,6 +2919,7 @@ function showHint(){
   h.hidden=false;
 }
 function judge(inp,x){
+  if(cur.l==="by")inp=String(inp).replace(/i/g,"і").replace(/I/g,"І"); /* Latin i typed for і */
   const n=norm(inp);if(!n)return null;
   const hit=x.a.find(a=>norm(a)===n);
   if(hit!==undefined){const t=String(inp).trim();const capNote=cur.l==="de"&&t[0]&&t[0]!==hit[0];return{ok:true,hit,capNote}}
@@ -2793,8 +2941,8 @@ function answer(inp,btn){
   const m=S.miss[cur.k];
   $("#fb").innerHTML=`<div class="fb ${r.ok?"ok":"bad"}">
     <div class="verdict">${verdict}${x.t?'<span class="trap">⚠ trap</span>':""}</div>
-    <div class="right" lang="${cur.l}">${esc(r.ok?r.hit:x.a[0])}${alts.length?` <span class="alt">· also accepted: ${alts.map(esc).join(", ")}</span>`:""}</div>
-    ${!r.ok&&gave?`<div class="yours">Your answer: <s lang="${cur.l}">${esc(inp)}</s></div>`:""}
+    <div class="right" lang="${HL(cur.l)}">${esc(r.ok?r.hit:x.a[0])}${alts.length?` <span class="alt">· also accepted: ${alts.map(esc).join(", ")}</span>`:""}</div>
+    ${!r.ok&&gave?`<div class="yours">Your answer: <s lang="${HL(cur.l)}">${esc(inp)}</s></div>`:""}
     ${r.capNote?`<p class="note">Mind the capital letter: German nouns are capitalised, adjectives and verbs are not.</p>`:""}
     <p class="exp" lang="${cur.l==="fr"?"fr":"en"}">${esc(x.e)}</p>
     ${r.ok&&m?`<p class="note">This was in your mistakes — ${m.ok}/2 correct answers to clear it.</p>`:""}
@@ -2826,13 +2974,13 @@ function renderMiss(){
   const p=$("#p-miss"),all=Object.keys(S.miss),ks=missKeys().sort((a,b)=>(S.miss[b].t||0)-(S.miss[a].t||0));
   const cnt=l=>all.filter(k=>k.startsWith(l+":")).length;
   const n=Math.min(20,ks.length);
-  p.innerHTML=`<div class="ph"><h2>Mistakes</h2><p>${LOCK?"Every word you got wrong collects here.":"Every word you got wrong, in all four languages, collects here."}</p></div>
+  p.innerHTML=`<div class="ph"><h2>Mistakes</h2><p>${LOCK?"Every word you got wrong collects here.":"Every word you got wrong, in all five languages, collects here."}</p></div>
   <p class="howto" style="margin-top:12px"><b>How it works:</b> a review round mixes up to 20 of your mistakes. An item leaves the list once you answer it correctly twice.</p>
   <div class="sect" style="margin-top:12px"><h3>${LOCK?"Review":"Filter"}</h3>
     <div class="chips" id="mf" ${LOCK?'style="display:none"':""}><button type="button" class="chip" data-f="all" aria-pressed="${S.mf==="all"}">All languages<small>${all.length}</small></button>${LORDER.map(l=>`<button type="button" class="chip" data-f="${l}" aria-pressed="${S.mf===l}">${LANGS[l].name}<small>${cnt(l)}</small></button>`).join("")}</div>
     ${ks.length?`<div class="actions"><button class="btn" type="button" id="startrv">Start review (${n})</button><button class="btn warn" type="button" id="clr">Clear ${S.mf==="all"?"the list":LANGS[S.mf].name+" mistakes"}</button></div>`:`<p class="empty">No mistakes here yet.</p>`}
   </div>
-  ${ks.length?`<div class="sect" style="margin-top:12px"><h3>${ks.length} item${ks.length>1?"s":""}</h3><div class="mlist">${ks.map(k=>{const o=ITEM(k),m=S.miss[k];return `<div class="mrow">${flag(o.l)}<div class="mm"><span class="mt">${esc(o.x.b)} · ${esc(CATN[o.x.c])}${o.x.t?" · trap":""}</span><span class="ms" lang="${o.l}">${sentenceHTML(o.x).replace('<span class="gap">&nbsp;</span>',"<b>"+esc(o.x.a[0])+"</b>")}</span><span class="my">You wrote: <s lang="${o.l}">${esc(m.a||"—")}</s>${m.ok?` · ${m.ok}/2 correct since`:""}</span></div><span class="mx">×${m.n}</span></div>`}).join("")}</div></div>`:""}`;
+  ${ks.length?`<div class="sect" style="margin-top:12px"><h3>${ks.length} item${ks.length>1?"s":""}</h3><div class="mlist">${ks.map(k=>{const o=ITEM(k),m=S.miss[k];return `<div class="mrow">${flag(o.l)}<div class="mm"><span class="mt">${esc(o.x.b)} · ${esc(CATN[o.x.c])}${o.x.t?" · trap":""}</span><span class="ms" lang="${HL(o.l)}">${sentenceHTML(o.x).replace('<span class="gap">&nbsp;</span>',"<b>"+esc(o.x.a[0])+"</b>")}</span><span class="my">You wrote: <s lang="${HL(o.l)}">${esc(m.a||"—")}</s>${m.ok?` · ${m.ok}/2 correct since`:""}</span></div><span class="mx">×${m.n}</span></div>`}).join("")}</div></div>`:""}`;
   p.querySelector("#mf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.mf=b.dataset.f;save();renderMiss()});
   const s=p.querySelector("#startrv");if(s)s.onclick=startReview;
   const c=p.querySelector("#clr");if(c)c.onclick=()=>{if(!c.dataset.armed){c.dataset.armed="1";c.textContent="Sure? Press again";setTimeout(()=>{if(c.isConnected){delete c.dataset.armed;renderMiss()}},3000);return}
@@ -2851,7 +2999,7 @@ function renderOver(){
 window.addEventListener("storage",e=>{if(!e.key||!e.key.endsWith(KEY))return;try{const v=JSON.parse(e.newValue||"null");if(v&&typeof v==="object"){S=Object.assign(DEF(),v);for(const k of Object.keys(S.miss))if(!ITEM(k))delete S.miss[k];renderTabs();renderStats();if(S.tab==="miss")renderMiss();if(S.tab==="over")renderOver()}}catch(err){}});
 function renderHead(){
   if(!LOCK)return;const L=LANGS[LOCK];
-  const sub={en:"Word formation · derivation & part-of-speech transformation",fr:"Formation des mots · dérivation et changement de catégorie",ru:"Словообразование · производные слова и переход в другую часть речи",de:"Wortbildung · Ableitung und Wortartwechsel"}[LOCK];
+  const sub={en:"Word formation · derivation & part-of-speech transformation",fr:"Formation des mots · dérivation et changement de catégorie",ru:"Словообразование · производные слова и переход в другую часть речи",de:"Wortbildung · Ableitung und Wortartwechsel",by:"Словаўтварэнне · вытворныя словы і пераход у іншую часціну мовы"}[LOCK];
   $("h1").innerHTML='Word <span>formation</span>';
   $(".sub").textContent=sub+" · "+L.level+" · "+D[LOCK].length+" items";
   document.title="Word formation · "+L.name;

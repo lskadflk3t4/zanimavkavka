@@ -16,8 +16,8 @@
   };
   var tabs=document.getElementById('tabs'),stage=document.getElementById('stage'),frames={},LAST='drillpack:shell:tab';
   var VIS=APPS.filter(function(a){return !a.hidden}),WF=APPS.filter(function(a){return a.id==='wf'})[0];
-  var SUBL={ru:'ru',de:'de',fr:'fr',en:'en'};
-  var WFNAME={ru:'Словообразование',de:'Wortbildung',fr:'Formation des mots',en:'Word formation'};
+  var SUBL={ru:'ru',de:'de',fr:'fr',en:'en',by:'by'};
+  var WFNAME={ru:'Словообразование',de:'Wortbildung',fr:'Formation des mots',en:'Word formation',by:'Словаўтварэнне'};
   var CASEL={ru:'ru',de:'de'},CASEAPP=APPS.filter(function(a){return a.id==='case'})[0];
   var CASENAME={ru:'Предлоги + падеж',de:'Präpositionen + Kasus'},SHORTN={ru:['Грамматика','Словообраз.','Предлоги'],de:['Grammatik','Wortbildung','Präpositionen']};
   var subbar=document.getElementById('subbar'),curTab=null;
