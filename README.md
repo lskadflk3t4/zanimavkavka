@@ -465,6 +465,10 @@ Three drills for sounding natural rather than correct-but-translated, built by `
 
 The write-and-compare task texts of the shared engine are now configurable (`meta.ui`: taPh, copy, model, tick …); Теория and Движение keep their wording.
 
+## Back (Android button, browser arrow)
+
+`shell/src/back.js` writes one step per screen: Today, Listening library, Mistakes log → drill → its Word formation / Prep. + phrase page. Back returns to the screen before, and the app closes only from the first one. Word formation and Prep. + phrase also have a **‹ drill name** button at the top.
+
 ## Беларуская: the same drill types as Russian
 
 The Belarusian drill (`apps/by.html`) has every exercise type of the Russian grammar drill, in the same order. Added in December 2026:

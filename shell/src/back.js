@@ -1,0 +1,33 @@
+/* Back (Android button or gesture, browser arrow): one step per screen.
+   Home pages (Today, Listening library, Mistakes log) → drill → its Word formation / Prep. + phrase page.
+   Each step is written to the history when the screen opens, so Back returns to the screen before it and the app
+   closes only from the first one. On the phone the folded menu (phone-fold.js, v5f) is a step of its own. */
+(function(){
+if(!history.pushState)return;
+var D=document,stage=D.getElementById('stage'),ready=false,tm=0;if(!stage)return;
+function st(){try{return history.state||{}}catch(e){return {}}}
+function home(){return D.body.classList.contains('dp-today')?(window.__dpPage?window.__dpPage():'today'):null}
+function frame(){return stage.querySelector('iframe:not([hidden])')}
+function fid(){var f=frame();return f?String(f.dataset.id):null}
+function alt(){try{var d=frame().contentDocument;if(!d.body.classList.contains('dp-alt'))return null;var i=d.querySelector('#dpHost iframe:not([hidden])');return i?i.dataset.kind:null}catch(e){return null}}
+function push(o){try{history.pushState(o,'')}catch(e){}}
+function swap(o){try{history.replaceState(o,'')}catch(e){}}
+/* write the screen you see now as a step, unless it already is the current one */
+function note(){tm=0;var h=home(),f=fid(),s=st(),a=h?null:alt();
+  if(!ready){ready=true;swap(h?{dpHome:h}:{dpTab:f});if(!a)return;s=st()}
+  if(h){if(s.dpHome!==h)push({dpHome:h});return}
+  if(!f)return;
+  if(s.dpTab!==f){push({dpTab:f});s=st()}
+  if(a&&s.dpAlt!==a)(s.dpAlt?swap:push)(Object.assign({},s,{dpAlt:a}))}
+function soon(){if(!tm)tm=setTimeout(note,0)}
+addEventListener('drillpack:switch',soon);addEventListener('drillpack:page',soon);
+addEventListener('message',function(e){var m=e.data;if(!m||m.dp!=='alt'||home()||m.fid!==fid())return;
+  if(m.kind)soon();else if(st().dpAlt&&st().dpTab===m.fid)history.back()});   /* left by its button or the menu: take its step away */
+/* Back or Forward: show the screen of that step */
+addEventListener('popstate',function(e){var s=e.state;if(!s||!ready)return;
+  if(s.dpHome){if(home()!==s.dpHome){var go=s.dpHome==='mlog'?window.__dpMlog:s.dpHome==='lib'?window.__dpLib:window.__dpToday;if(go)go()}return}
+  if(!s.dpTab||!D.getElementById('t-'+s.dpTab))return;
+  if((home()||fid()!==s.dpTab)&&window.__dpOpenSec)window.__dpOpenSec(s.dpTab);
+  try{var w=frame().contentWindow;if(s.dpAlt){if(w.__dpAltOn)w.__dpAltOn(s.dpAlt)}else if(alt()&&w.__dpAltOff)w.__dpAltOff()}catch(x){}});
+setTimeout(note,0);
+})();

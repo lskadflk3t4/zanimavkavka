@@ -561,19 +561,13 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted(
   if(bn)bn.addEventListener('click',function(){var on=!getN();wr(KN,on?'1':'0');if(on)wr(KE,'0');apply()});
   new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='IFRAME'&&window.__dpEink)n.addEventListener('load',function(){try{n.contentWindow.postMessage({dp:'eink',on:true},'*')}catch(e){}})})})}).observe(document.getElementById('stage'),{childList:true});
 })();
-/* 4. Android back button: step back through the drills you switched between */
+/* 4. Android back button: the steps themselves are in back.js; here only the ⋮ menu */
 (function(){
-  var tabs=document.getElementById('tabs');if(!tabs||!history.pushState)return;
-  var restoring=false,cur=null;
-  function sel(){var t=tabs.querySelector('.t[aria-selected="true"]');return t?t.id.slice(2):null}
-  cur=sel();try{history.replaceState(Object.assign({},history.state||{},{dpTab:cur}),'')}catch(e){}
-  addEventListener('drillpack:switch',function(){var id=sel();if(!id||id===cur)return;cur=id;if(restoring){restoring=false;return}try{history.pushState({dpTab:id},'')}catch(e){}});
-  addEventListener('popstate',function(e){var st=e.state;
-    var bk=document.getElementById('bkBack');if(bk&&!bk.hidden){bk.hidden=true}
-    if(st&&st.dpTab&&st.dpTab!==cur){var t=document.getElementById('t-'+st.dpTab);if(t){restoring=true;t.click()}}});
+  if(!history.pushState)return;
+  addEventListener('popstate',function(){var bk=document.getElementById('bkBack');if(bk&&!bk.hidden)bk.hidden=true});
   /* the ⋮ menu also closes with back */
   var menu=document.getElementById('menu'),bk=document.getElementById('bkBack');
-  if(menu&&bk)menu.addEventListener('click',function(){setTimeout(function(){if(!bk.hidden)try{history.pushState({dpMenu:1,dpTab:cur},'')}catch(e){}},0)});
+  if(menu&&bk)menu.addEventListener('click',function(){setTimeout(function(){if(!bk.hidden)try{history.pushState(Object.assign({},history.state||{},{dpMenu:1}),'')}catch(e){}},0)});
   var cl=document.getElementById('bkClose');if(cl)cl.addEventListener('click',function(){try{if(history.state&&history.state.dpMenu)history.back()}catch(e){}});
 })();
 

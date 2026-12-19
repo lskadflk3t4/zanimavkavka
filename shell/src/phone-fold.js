@@ -19,7 +19,8 @@ var n2=D.getElementById('nav2');if(n2)new MutationObserver(sync).observe(n2,{chi
 
 /* ---------- fold / unfold ---------- */
 function fold(){if(!PHONE.matches||!curF()||folded())return;body.classList.add('v5fold');body.classList.remove('v5open');sync();
-  try{if(!(history.state&&history.state.v5f))history.pushState(Object.assign({},history.state||{},{v5f:1}),'')}catch(e){}}
+  /* on the Word formation page Back goes straight to the drill, so the fold is no step of its own there */
+  try{var s=history.state||{};if(!s.v5f)history[s.dpAlt?'replaceState':'pushState'](Object.assign({},s,{v5f:1}),'')}catch(e){}}
 function unfold(){if(!folded())return;body.classList.remove('v5fold');body.classList.add('v5open');setTimeout(function(){body.classList.remove('v5open')},300)}
 window.__dpFold=fold;window.__dpUnfold=unfold;
 up.addEventListener('click',unfold);
@@ -28,7 +29,7 @@ var y0=null;row.addEventListener('touchstart',function(e){y0=e.touches[0].client
 row.addEventListener('touchmove',function(e){if(y0!=null&&y0-e.touches[0].clientY>18){y0=null;unfold()}},{passive:true});
 row.addEventListener('touchend',function(){y0=null},{passive:true});
 /* Android back: first the folded menu comes up, then back steps as before */
-addEventListener('popstate',function(){if(folded())unfold()});
+addEventListener('popstate',function(e){if(folded()&&!(e.state&&e.state.v5f))unfold()});
 /* fold again after choosing: another drill, another section, or a tap in the exercise */
 addEventListener('drillpack:switch',function(){setTimeout(function(){if(curF()&&!body.classList.contains('dp-today'))fold()},120)});
 D.addEventListener('click',function(e){if(folded())return;if(e.target.closest&&e.target.closest('#nav2 .n2x,.n2m button[data-s],.n2m button[data-m]'))setTimeout(fold,250)},true);
