@@ -213,6 +213,12 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
   - Random pictures (16 rooms and places, and the body) from the card above the pictures, or one picture with ⏱ on its page.
   - Wrong words go to the mistakes list; the review dates do not change. The clock stops when you leave the page.
 
+- **Phone layout (December 2026)** — `tools/zhv/phone.js` + `tools/zhv/phone.css`, put in by `python3 tools/zhv/phone.py` (run it last, after the game). Reference screen: Galaxy S25, 360 × 780 CSS px, upright and sideways. Screens wider than 640 px are unchanged.
+  - One screen per picture: slim bar, picture, question, answers; **Prüfen / Weiter** is always the big button at the bottom (`__dpDockNext` in `shell/src/drill-code.js`). Modes, 59-second game, 💡 and the pinyin / sound switches are in the sheet behind the mode button.
+  - The picture takes the room the question leaves; the camera goes to what is marked or asked (`pic.want`, two small hooks in the quiz and 听). Drag, pinch and 🔍 work in the picture itself.
+  - A tap takes the thing nearest to the finger; several small things side by side → it zooms in first. Labels keep their size and more of them show as you zoom in.
+  - Picture list: groups (Orte, Themen, HSK 1–3, 4–5, 6–9, Verwechselbar), two columns. Android Back goes from a picture to the list, at the same place.
+
 ## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
 
 `apps/motion.html`, built by `python3 tools/motion/build.py` from `tools/motion/data.py` with the shared engine in `tools/ruth/engine.js`.

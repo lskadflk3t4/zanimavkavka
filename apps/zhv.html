@@ -3314,7 +3314,7 @@ function explore(){var c=CUR,panel=$('#panel'),pic,sel=null,lab=!!S.set.labels,e
 function quiz(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[],cur=null,curH=null,AL=opt.allow||function(){return true};
   pic=Pic($('#picHost'),c.inst,{onTap:function(e,p){if(cur&&cur.tap)cur.tap(e,p)}});c.pic=pic;
   var allW=c.inst.els.filter(function(e){return e.t==='sp'&&e.word&&WORDS[e.word]}).map(function(e){return e.word});
-  function next(){pic.clear();pic.labels(false);if(i>=q.length)return finish();cur=mk(q[i]);cur.render();if(pic.isFS())pic.exit()}
+  function next(){pic.clear();pic.labels(false);if(i>=q.length)return finish();cur=mk(q[i]);if(pic.want)pic.want(q[i]);cur.render();if(pic.isFS())pic.exit()}
   function finish(){var tot=log.length,ok=log.filter(function(x){return x.ok}).length;
     panel.innerHTML='<div class="done"><h3>'+(ok===tot?'完美！Perfekt!':ok>=tot*.7?'很好！Gut gemacht!':'加油！Weiter so!')+'</h3><p>'+ok+' / '+tot+' richtig</p><ul class="rev">'+log.map(function(x){return '<li class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'✓':'✗')+' <span class="hz">'+esc(x.h)+'</span> '+py(x.h)+' <small>'+esc(mean(x.h))+'</small></li>'}).join('')+'</ul>'+
       '<div class="row"><button class="pri" id="again">'+(opt.nextLabel||'Nächstes Bild →')+'</button>'+(done?'':'<button class="ghost" id="ex">Dieses Bild erkunden</button>')+'</div></div>';
@@ -3548,7 +3548,7 @@ function hearRound(){var c=CUR,panel=$('#panel'),pic,i=0,log=[],cur=null,voice=c
   pic=Pic($('#picHost'),c.inst,{onTap:function(x,p){if(cur&&cur.tap)cur.tap(x,p)}});pic.labels(false);
   function next(){pic.clear();if(pic.isFS())pic.exit();cur=null;if(i>=q.length){pic.labels(true);return roundDone(panel,log,function(){openScene(c.inst.scene.id,'hear',c.targets,newSeed())},'Nächstes Bild →',function(){c.mode='explore';renderSceneView()},'Dieses Bild erkunden')}show(q[i])}
   if(!q.length){panel.innerHTML='<p class="hint">Zu diesem Bild gibt es keine Höraufgaben. Probier 🔄 Neues Bild.</p>';return}
-  function show(t){var text=sentOf(t.parts),pyt=pyOf(t.parts),k=0,peek=false,lock=false;
+  function show(t){if(pic.want)pic.want({type:'hear',t:t});var text=sentOf(t.parts),pyt=pyOf(t.parts),k=0,peek=false,lock=false;
     panel.innerHTML='<div class="qh"><span class="qn">'+(i+1)+' / '+q.length+'</span><span class="qt">听一听 · Hören</span></div>'+
       '<div class="qp">'+(voice?spkB(text,true)+' <button class="ghost" id="slow">🐢 langsam</button>':'<span class="pybig">'+esc(pyt)+'</span>')+'</div>'+
       '<div class="qs">'+(voice?'':'Auf diesem Gerät gibt es keine chinesische Stimme, deshalb hier das Pinyin. ')+(t.ops?'Hör zu und wähle die Antwort.':t.seq.length>1?'Hör zu und tippe im Bild an – zwei Dinge, in der richtigen Reihenfolge.':'Hör zu und tippe im Bild an.')+'</div>'+
@@ -4339,6 +4339,207 @@ var renderSceneView1=renderSceneView;renderSceneView=function(){renderSceneView1
  '.grev{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:6px}.grev li{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 10px}.grev .hz{font-size:1.08rem;font-weight:600}.grev .spk{flex:none}.gover .gq{display:none}.gover .gskip{display:none}'+
  '@media (max-width:640px) and (min-height:521px){.gqm{min-height:96px}}@media (max-height:520px){.gq{padding:4px 10px 6px;margin-bottom:4px}.gqm{min-height:0}.gqt{display:none}.ghud{padding:4px 10px}.gov[data-kind=word] .gz{font-size:1.4rem}.gz{font-size:1.1rem}}@media (min-width:900px){.gq{width:min(760px,96%);margin:2px auto 10px}.ghud{width:min(1100px,100%);margin:0 auto}}';document.head.appendChild(s)})();
 /*</zhv-game>*/
+/*<zhv-phone>*/
+/* ===== 看图 · Dec 2026: phone layout (reference: Galaxy S25, 360 × 780 CSS px) =====
+   One screen per picture: a slim bar, the picture, the question and the answers, nothing to scroll for.
+   - the picture is as big as the question leaves room for; the camera goes to what is asked or marked;
+   - drag, pinch and ⤢ work right in the picture (no separate full screen);
+   - a tap takes the thing closest to the finger; where several small things sit together it zooms in first;
+   - labels keep a readable size and show up as you zoom in;
+   - modes, new picture, game and pinyin / sound switches are in one sheet (button on the right of the bar);
+   - the picture list has two columns and groups.
+   Wider screens are unchanged: every wrapper below falls through to the original there. */
+var PHQ=matchMedia('(max-width:640px),(pointer:coarse) and (max-height:500px)'),PHL=matchMedia('(min-width:560px) and (max-height:500px)');
+function PH(){return PHQ.matches}
+var PHMODES=[['explore','探索','Erkunden','Antippen und Wörter ansehen'],['quiz','练习','Üben','10 gemischte Aufgaben'],['match','配对','Zuordnen','Wort und Bild verbinden'],['say','说','Sprechen','Markiertes Wort sagen'],['desc','描述','Beschreiben','Sätze zum Bild bauen'],['hear','听','Hören','Hören und antippen']];
+var ICZ='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/><path class="pl" d="M10.5 7.5v6"/></svg>',
+    ICN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.5M4 13a8 8 0 0 0 14.3 4l2.2-2.5M3.5 4.5v5h5M20.5 19.5v-5h-5"/></svg>',
+    ICB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',ICD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
+/* ---------- the picture on the phone ---------- */
+var PHV=null;   /* the picture now on screen */
+function phDist(b,p){var dx=Math.max(b[0]-p.x,0,p.x-b[0]-b[2]),dy=Math.max(b[1]-p.y,0,p.y-b[1]-b[3]);return Math.hypot(dx,dy)}
+var PicWide=Pic;
+Pic=function(host,inst,opt){if(!PH())return PicWide(host,inst,opt);opt=opt||{};
+  var vb=inst.scene.vb||[0,0,1200,760],dragged=false,tapAt=0,api,F=null,anim=0,tm=0,curH=0,
+    Q={marks:[],want:null,tap:false,user:false,big:null,rnd:Math.random(),fresh:true,ans:false,at:0},hidden=0,LB=null;
+  api=PicWide(host,inst,{onTap:function(e,p,ev){tapAt=Date.now();var r=aimTap(p);if(r.zoom)return;if(opt.onTap)opt.onTap(r.e,p,ev)}});
+  var wrap=$('.picw',host),svg=api.svg,lab=$('.lab',svg),fsb=$('.fsb',wrap),spots=api.spots;if(fsb)fsb.remove();
+  wrap.classList.add('phs');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  wrap.insertAdjacentHTML('beforeend','<div class="phmsg" hidden></div>');var msg=$('.phmsg',wrap);
+  function mode(){return CUR&&CUR.mode}
+  function free(){return mode()==='explore'||mode()==='match'}                 /* you look around yourself: the camera stays where you put it */
+  /* the bundle zooms the page (text size): k and the sizes below are px on the glass */
+  function zo(){return wrap.offsetWidth?wrap.getBoundingClientRect().width/wrap.offsetWidth:1}
+  function k(){return F?wrap.clientWidth*zo()/F[2]:.3}                         /* px per picture unit */
+  function ratio(){return Math.max(.2,wrap.clientWidth/Math.max(1,wrap.clientHeight))}
+  function clampF(f){var w=f[2],h=f[3];
+    return [w>=vb[2]?vb[0]-(w-vb[2])/2:Math.max(vb[0],Math.min(vb[0]+vb[2]-w,f[0])),h>=vb[3]?vb[1]-(h-vb[3])/2:Math.max(vb[1],Math.min(vb[1]+vb[3]-h,f[1])),w,h]}
+  function whole(){var r=ratio(),w=Math.max(vb[2],vb[3]*r);return clampF([vb[0],vb[1],w,w/r])}
+  function coverW(){return Math.min(vb[2],vb[3]*ratio())}
+  function around(cx,cy,w){var h=w/ratio();return clampF([cx-w/2,cy-h/2,w,h])}
+  function isWhole(){return !F||(F[2]>=vb[2]-2&&F[3]>=vb[3]-2)}
+  function put(f){F=f;svg.setAttribute('viewBox',f.map(function(x){return Math.round(x*10)/10}).join(' '))}
+  function settle(){fixLabels();var z=$('#phZoom');if(z){var w=isWhole();z.classList.toggle('out',!w);z.setAttribute('aria-label',w?'Bild vergrößern':'Ganzes Bild zeigen');z.title=z.getAttribute('aria-label')}
+    wrap.style.touchAction=F[3]>=vb[3]-2?'pan-y':'none';wrap.classList.toggle('morel',F[0]>vb[0]+3);wrap.classList.toggle('morer',F[0]+F[2]<vb[0]+vb[2]-3)}
+  function moveTo(to,quick){cancelAnimationFrame(anim);if(!F||quick||matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(F[2]/F[3]-to[2]/to[3])>.02){put(to);settle();return}
+    var a=F.slice(),t0=performance.now();(function step(t){var f=Math.max(0,Math.min(1,(t-t0)/260));f=f*(2-f);put(a.map(function(v,i){return v+(to[i]-v)*f}));if(f<1)anim=requestAnimationFrame(step);else settle()})(t0)}
+  /* ---- where the camera goes ---- */
+  function union(L){var a=1e9,b=1e9,c=-1e9,d=-1e9;L.forEach(function(e){var x=e.box;a=Math.min(a,x[0]);b=Math.min(b,x[1]);c=Math.max(c,x[0]+x[2]);d=Math.max(d,x[1]+x[3])});return [a,b,c-a,d-b]}
+  function seen(L){var u=union(L),m=Math.min.apply(null,L.map(function(e){return Math.min(e.box[2],e.box[3])}));
+    return !!F&&u[0]>=F[0]-4&&u[1]>=F[1]-4&&u[0]+u[2]<=F[0]+F[2]+4&&u[1]+u[3]<=F[1]+F[3]+4&&(m*k()>=24||F[2]<vb[2]/2.4)}
+  function focus(L){var r=ratio(),u=union(L),m=Math.min.apply(null,L.map(function(e){return Math.min(e.box[2],e.box[3])})),w0=coverW();
+    var w=Math.max(Math.min(w0,m/46*wrap.clientWidth*zo()),vb[2]/2.1,u[2]*1.3+50,(u[3]*1.3+50)*r);w=Math.min(w,Math.max(w0,Math.min(vb[2],Math.max(u[2]+30,(u[3]+30)*r))));
+    return around(u[0]+u[2]/2,u[1]+u[3]/2,w)}
+  /* a thing to find: in view, but not always in the middle */
+  function hide1(L){var w=coverW(),u=union(L),lo=u[0]+u[2]+16-w,hi=u[0]-16;if(lo>hi+1)return around(u[0]+u[2]/2,u[1]+u[3]/2,Math.max(w,Math.min(vb[2],u[2]+32)));var r=ratio();lo=Math.max(lo,vb[0]);hi=Math.min(hi,vb[0]+vb[2]-w);if(hi<lo)hi=lo;
+    return clampF([lo+(hi-lo)*Q.rnd,u[1]+u[3]/2-w/r/2,w,w/r])}
+  /* ---- how high the picture is: what the question and the answers leave free ---- */
+  function height(){var z=zo(),W=wrap.clientWidth,all=Math.round(W*vb[3]/vb[2]),vh=window.innerHeight/z,top=(wrap.getBoundingClientRect().top+(PHL.matches?0:window.scrollY))/z;
+    if(wrap._stuck!=null)top=wrap._stuck;else wrap._stuck=top;
+    if(PHL.matches)return Math.max(120,vh-top);
+    var panel=$('#panel'),P=panel?panel.offsetHeight:0,fb=panel&&$('#fb',panel),done=panel&&$('.done',panel),left=vh-top-P-6,small=window.innerHeight<470;
+    if(small)return Math.max(110,Math.min(all,vh*.42));                       /* keyboard open */
+    if(Q.big===false||done)return all;
+    if(Q.big===true)return Math.max(all,Math.min(Math.round(vh*.56),Math.round(all*2)));
+    if(mode()==='explore')return all;
+    if(Q.ans)return Math.round(Math.max(all,Math.min(left,curH||left)));
+    var room=fb?left-104:left;                                                 /* keep room for the answer text */
+    if(mode()==='match')return all;
+    if(Q.tap){var u=Q.want||Q.marks.length?union(Q.want||Q.marks):null,fit=u?W*vb[3]/Math.min(vb[2],u[2]+40):all;   /* two things far apart: lower, so that both are in view */
+      return Math.round(Math.max(all,Math.min(room,vh*.62,fit)))}
+    if(Q.marks.length)return Math.round(Math.max(all,Math.min(room,vh*.46)));
+    return all}
+  function layout(){clearTimeout(tm);tm=0;if(!wrap.isConnected||!wrap.clientWidth)return;document.documentElement.style.setProperty('--phvh',Math.floor(window.innerHeight/zo())+'px');
+    var panel=$('#panel'),fb=panel&&$('#fb',panel),ht=panel&&$('.hint',panel);if(ht&&ht.textContent.indexOf('⛶')>=0)ht.textContent='Tippe auf etwas im Bild: Du siehst das Wort, einen Satz dazu und ein Beispiel. Zum Vergrößern zwei Finger oder die Lupe oben.';
+    Q.ans=!!(fb&&fb.textContent);
+    var H=height(),re=H!==curH;if(re)wrap.style.height=H+'px';curH=H;
+    var mk=Q.marks.filter(function(e){return e&&e.box}),to;
+    if(Q.user&&F){var cx=F[0]+F[2]/2,cy=F[1]+F[3]/2;to=isWhole()&&Q.big!==true?whole():around(cx,cy,Math.min(F[2],coverW()));if(Q.ans&&mk.length&&!seen(mk))to=focus(mk)}
+    else if(Q.big===false)to=whole();
+    else if(Q.ans&&F&&mk.length){to=around(F[0]+F[2]/2,F[1]+F[3]/2,Math.min(F[2],coverW()));var old=F;F=to;if(!seen(mk))to=focus(mk);F=old}
+    else if(Q.ans&&F)to=isWhole()?whole():around(F[0]+F[2]/2,F[1]+F[3]/2,Math.min(F[2],coverW()));
+    else if(mode()==='match')to=whole();
+    else if(mode()==='explore')to=mk.length&&F&&!Q.chip?around(F[0]+F[2]/2,F[1]+F[3]/2,Math.min(F[2],coverW())):mk.length&&!(F&&seen(mk))?focus(mk):Q.big?around(vb[0]+vb[2]/2,vb[1]+vb[3]/2,coverW()):F&&mk.length?F:whole();
+    else if(Q.tap&&Q.want&&Q.want.length)to=hide1(Q.want);
+    else if(mk.length)to=focus(mk);
+    else if(Q.want&&Q.want.length)to=focus(Q.want);
+    else to=whole();
+    Q.chip=false;moveTo(to,re||Q.fresh);Q.fresh=false;
+    if(Q.ans&&PHL.matches&&fb&&!Q.shown){Q.shown=true;panel.scrollTo({top:Math.max(0,fb.offsetTop-panel.offsetTop-6),behavior:'smooth'})}
+    if(Q.ans&&!PHL.matches&&fb){var r=fb.getBoundingClientRect();if(r.bottom>window.innerHeight+2)window.scrollBy({top:Math.min(r.bottom-window.innerHeight+8,Math.max(0,r.top-wrap.getBoundingClientRect().bottom-4)),behavior:'smooth'})}}
+  function soon(){if(!tm)tm=setTimeout(layout,0)}
+  /* ---- taps ---- */
+  function near1(p){var K=k(),c=spots.filter(function(e){return phDist(e.box,p)===0}).sort(function(a,b){return gArea(a)-gArea(b)})[0],
+      n=spots.filter(function(e){var d=phDist(e.box,p);return d>0&&d<=20/K}).sort(function(a,b){return phDist(a.box,p)-phDist(b.box,p)})[0];
+    if(c&&n&&phDist(n.box,p)<=9/K&&gArea(c)>6*gArea(n))return n;return c||n||null}
+  function aimTap(p){var K=k(),tiny=spots.filter(function(e){return phDist(e.box,p)<=11/K&&Math.min(e.box[2],e.box[3])*K<23});
+    if((Q.tap||mode()==='match')&&!Q.ans&&tiny.length>1&&F[2]>vb[2]/2.6){Q.user=true;moveTo(around(p.x,p.y,Math.max(vb[2]/3.6,F[2]/2.2)));note('Jetzt genau antippen');return {zoom:true}}
+    return {e:near1(p)}}
+  function note(t){msg.textContent=t;msg.hidden=false;clearTimeout(note.t);note.t=setTimeout(function(){msg.hidden=true},1700)}
+  /* right if the finger is on it or beside it, unless another small thing is closer */
+  api.inside=function(e,p,pad){var d=phDist(e.box,p),K=k(),b=e.box;if(d===0)return true;
+    if(d>Math.max(pad||8,14/K,(44/K-Math.min(b[2],b[3]))/2))return false;
+    return !spots.some(function(s){return s!==e&&s.word!==e.word&&phDist(s.box,p)<d&&gArea(s)<=2.5*gArea(e)})};
+  /* ---- the exercises talk to the picture through these ---- */
+  var mark0=api.mark,add0=api.add,clear0=api.clear,labels0=api.labels,tag0=api.tag;
+  function marked(e){var n=Date.now();if(n-Q.at>40&&!Q.ans)Q.marks=[];Q.at=n;if(Q.marks.indexOf(e)<0)Q.marks.push(e);soon()}
+  api.reveal=function(){};api.enter=api.exit=function(){};api.isFS=function(){return false};
+  api.mark=function(e,cls){mark0(e,cls);if(!e)return;if(mode()==='explore'&&Date.now()-tapAt>60){Q.chip=true;Q.user=false;window.scrollTo({top:0,behavior:'smooth'})}marked(e)};
+  api.add=function(e,cls){add0(e,cls);if(cls==='good')Q.user=false;if(cls!=='badr'&&!free())marked(e)};
+  api.clear=function(){clear0();if(free())return;Q={marks:[],want:null,tap:false,user:false,big:null,rnd:Math.random(),fresh:!F,ans:false,at:0};soon()};
+  /* called by the exercises before a question: which things it is about (tap = to be found by tapping) */
+  api.want=function(it){var t=it.type,L=[];if(t==='hear'){var h=it.t;(h.seq||[]).forEach(function(s){L=L.concat(s)});
+      (h.words||[]).forEach(function(w){var e=inst.els.filter(function(x){return x.box&&x.uniq&&(x.word===w||x.role===w)})[0];if(e&&L.indexOf(e)<0)L.push(e)});Q.tap=!h.ops}
+    else if(it.e){L=[it.e];Q.tap=t==='find'||t==='listen'||t==='who';if(!Q.tap)L=null}else if(t==='mid')Q.tap=true;
+    Q.want=L&&L.length?L:null;soon()};
+  /* ---- labels: same size on the glass at every zoom; where there is no room they wait until you zoom in ---- */
+  api.tag=function(e,txt,cls,p){tag0(e,txt,cls,p);if(!LB)fixLabels()};
+  api.labels=function(on,wpy){LB=1;labels0(on,wpy);LB=null;lab.dataset.all=on?'1':'';fixLabels()};
+  function fixLabels(){if(!F)return;var K=k(),f=Math.max(1,13/(21*K)),placed=[];hidden=0;
+    $$('.tag',lab).forEach(function(g){var r=$('rect',g),x=+r.getAttribute('x'),y=+r.getAttribute('y'),w=+r.getAttribute('width'),h=+r.getAttribute('height'),cx=x+w/2,by=y+h;
+      var W=w*f,H=h*f,nx=cx,ny=by;if(W<F[2]&&cx>F[0]&&cx<F[0]+F[2])nx=Math.max(F[0]+W/2+3/K,Math.min(F[0]+F[2]-W/2-3/K,cx));if(by>F[1]&&by-H<F[1])ny=F[1]+H+2/K;
+      g.setAttribute('transform','translate('+nx.toFixed(1)+' '+ny.toFixed(1)+') scale('+f.toFixed(3)+') translate('+(-cx).toFixed(1)+' '+(-by).toFixed(1)+')');
+      var bx=[nx-W/2,ny-H,W,H],clash=!g.classList.contains('ok')&&placed.some(function(q){return bx[0]<q[0]+q[2]&&q[0]<bx[0]+bx[2]&&bx[1]<q[1]+q[3]&&q[1]<bx[1]+bx[3]});
+      g.style.display=clash?'none':'';if(clash)hidden++;else placed.push(bx)});
+    if(hidden&&lab.dataset.all&&isWhole())note('+'+hidden+' Wörter beim Vergrößern')}
+  /* ---- fingers: drag, pinch ---- */
+  var pts={},start=null,raf=0;
+  function ids(){return Object.keys(pts)}
+  function begin(){var i=ids(),r=wrap.getBoundingClientRect();cancelAnimationFrame(anim);if(!F)return;
+    var a=pts[i[0]],b=pts[i[1]]||a,mx=(a[0]+b[0])/2-r.left,my=(a[1]+b[1])/2-r.top;start={f:F.slice(),mx:mx,my:my,d:i.length>1?Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])):0}}
+  wrap.addEventListener('pointerdown',function(e){if(ids().length>1)return;if(!ids().length)dragged=false;pts[e.pointerId]=[e.clientX,e.clientY];begin();if(ids().length>1)dragged=true});
+  wrap.addEventListener('pointermove',function(e){if(!pts[e.pointerId]||!start||!F)return;pts[e.pointerId]=[e.clientX,e.clientY];var i=ids(),r=wrap.getBoundingClientRect(),a=pts[i[0]],b=pts[i[1]]||a,mx=(a[0]+b[0])/2-r.left,my=(a[1]+b[1])/2-r.top;
+    if(i.length<2&&!dragged){if(Math.hypot(mx-start.mx,my-start.my)<9)return;if(isWhole())return;dragged=true;start.mx=mx;start.my=my;start.f=F.slice();try{wrap.setPointerCapture(e.pointerId)}catch(x){}}
+    var f=start.f,W=r.width,H=r.height,w=f[2];if(i.length>1&&start.d){w=f[2]*start.d/Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]));w=Math.max(vb[2]/6,Math.min(whole()[2],w))}
+    var h=w*H/W,ux=f[0]+start.mx/W*f[2],uy=f[1]+start.my/H*f[3],to=clampF([ux-mx/W*w,uy-my/H*h,w,h]);Q.user=true;
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){put(to)})});
+  function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];if(ids().length)begin();else{start=null;if(dragged){setTimeout(function(){if(F)settle()},30);setTimeout(function(){dragged=false},350)}}}
+  ['pointerup','pointercancel'].forEach(function(t){wrap.addEventListener(t,up);});
+  wrap.addEventListener('click',function(e){if(dragged){e.stopPropagation();e.preventDefault();dragged=false}},true);
+  wrap.addEventListener('touchmove',function(e){if(e.touches.length>1||(dragged&&e.cancelable))e.preventDefault()},{passive:false});
+  /* a swipe on the picture moves the picture; it must not count as "next question" */
+  ['touchstart','touchend'].forEach(function(t){wrap.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+  api.toggle=function(){Q.user=false;var w=isWhole();Q.big=w;if(mode()==='explore'){S.set.phBig=w?1:0;save()}
+    var c=Q.marks.filter(function(e){return e.box}),u=c.length?union(c):null;var H=height();wrap.style.height=H+'px';curH=H;
+    if(w){var cw=coverW();if(cw>vb[2]*.86)cw=vb[2]*.6;moveTo(u?around(u[0]+u[2]/2,u[1]+u[3]/2,cw):Q.tap&&Q.want&&union(Q.want)[2]+32<=cw?hide1(Q.want):around(vb[0]+vb[2]/2,vb[1]+vb[3]/2,cw),true);Q.user=true}else{moveTo(whole(),true);Q.user=true}};
+  api.relayout=function(){wrap._stuck=null;soon()};api.view=function(){return F&&F.slice()};api.scale=k;
+  if(CUR&&CUR.mode==='explore'&&S.set.phBig)Q.big=true;
+  if(PHV&&PHV.off)PHV.off();PHV=api;phSync();
+  var pn=$('#panel'),mo=new MutationObserver(function(){soon()});if(pn)mo.observe(pn,{childList:true,subtree:true});
+  function rs(){if(!wrap.isConnected){api.off();return}api.relayout()}addEventListener('resize',rs);api.off=function(){mo.disconnect();removeEventListener('resize',rs)};
+  put(whole());soon();return api};
+/* ---------- the slim bar above the picture ---------- */
+function phIc(id,ic,lb,cls){return '<button type="button" class="phi '+(cls||'')+'" id="'+id+'" aria-label="'+lb+'" title="'+lb+'">'+ic+'</button>'}
+function phBar(){if(!PH()||!CUR||CUR.view!=='scene')return;var v=$('#v-scenes'),sh=$('.shead',v),td=$('.todaybar',v);
+  if(sh&&!$('.phb',v)){var sc=CUR.inst.scene,m=PHMODES.filter(function(x){return x[0]===CUR.mode})[0]||PHMODES[0];
+    sh.insertAdjacentHTML('beforebegin','<div class="phb">'+phIc('phBack',ICB,'Zurück zu den Bildern')+'<div class="pht"><b class="hz">'+esc(sc.place)+'</b><small>'+(S.set.py&&WORDS[sc.place]&&W(sc.place).p?toneHTML(W(sc.place).p)+' · ':'')+esc(sc.en)+'</small></div>'+phIc('phZoom',ICZ,'Bild vergrößern')+phIc('phNew',ICN,'Neues Bild')+
+      '<button type="button" class="phm" id="phMode" aria-haspopup="dialog"><span class="hz">'+m[1]+'</span> '+m[2]+ICD+'</button></div>');
+    $('#phBack').onclick=function(){$('#back').click()};$('#phNew').onclick=function(){$('#newpic').click()};$('#phMode').onclick=phSheet}
+  else if(td&&!$('.phi',td)&&!td.closest('#panel')){td.classList.add('phd');$('#tstop',td).insertAdjacentHTML('beforebegin',($('#picHost',v)?phIc('phZoom',ICZ,'Bild vergrößern'):'')+phIc('phMore','⋯','Einstellungen'));$('#phMore').onclick=phSheet}
+  var z=$('#phZoom');if(z)z.onclick=function(){if(PHV)PHV.toggle()}}
+function phShell(){try{for(var w=window;;w=w.parent){if(w.__dpShell)return w;if(w===w.parent)break}}catch(e){}return null}
+/* ---------- the sheet: modes, new picture, game, switches ---------- */
+var PHS=null;
+function phSheetClose(){if(PHS){PHS.remove();PHS=null}}
+function phSheet(){phSheetClose();var c=CUR,modes=!!$('#v-scenes .shead'),sh=phShell(),fab=null;try{fab=sh&&sh.document.querySelector('.zg-fab')}catch(e){}
+  function sw(id,on,t){return '<button type="button" class="phsw" data-sw="'+id+'" aria-pressed="'+on+'"><span>'+t+'</span><i></i></button>'}
+  PHS=document.createElement('div');PHS.className='sheetb phsheet';
+  PHS.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+(modes?'Modus wählen':'Einstellungen')+'"><div class="phg" aria-hidden="true"></div>'+
+    (modes?'<div class="phmodes">'+PHMODES.map(function(m){return '<button type="button" data-m="'+m[0]+'" aria-pressed="'+(m[0]===c.mode)+'"><b><span class="hz">'+m[1]+'</span> '+m[2]+'</b><small>'+m[3]+'</small></button>'}).join('')+'</div>':'')+
+    '<div class="phacts">'+(modes&&$('#gone')?'<button type="button" class="ghost" data-a="game">⏱ 59-Sekunden-Spiel</button>':'')+(fab?'<button type="button" class="ghost" data-a="gram">💡 Grammatik</button>':'')+'</div>'+
+    sw('py',!!S.set.py,'拼音 Pinyin zeigen')+sw('tc',!!S.set.tc,'声调 Pinyin nach Ton färben')+sw('speak',!!S.set.speak,'🔊 Automatisch vorlesen')+'</div>';
+  document.body.appendChild(PHS);
+  PHS.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===PHS)return phSheetClose();if(!b)return;
+    if(b.dataset.m){phSheetClose();if(c.mode!==b.dataset.m){c.mode=b.dataset.m;renderSceneView();window.scrollTo(0,0)}return}
+    if(b.dataset.a==='game'){phSheetClose();$('#gone').click();return}
+    if(b.dataset.a==='gram'){phSheetClose();if(fab)fab.click();return}
+    if(b.dataset.sw){$({py:'#setPy',tc:'#setTc',speak:'#setSp'}[b.dataset.sw]).click();b.setAttribute('aria-pressed',String(!!S.set[b.dataset.sw]))}});
+  addEventListener('keydown',function esc1(e){if(!PHS){removeEventListener('keydown',esc1,true);return}if(e.key==='Escape'){e.stopPropagation();phSheetClose()}},true)}
+/* ---------- one screen: what is hidden around it, and Back (Android) returns to the picture list ---------- */
+var PHO=false,phListY=0,phRet=false;
+function phPost(on){try{var w=phShell();if(w)w.postMessage({dp:'overlay',fid:window.__dpFID||'zhv',on:on},'*')}catch(e){}}
+function phLeave(){PHO=false;window.__dpOvClose=null;if(PHS){phSheetClose();setTimeout(phSync,60);return}phPost(false);TODAY=null;CUR=null;go('scenes')}
+function phSync(){var on=PH()&&S.tab==='scenes'&&!!CUR&&CUR.view==='scene';document.body.classList.toggle('zvs',on);window.__dpDockNext=on;
+  if(on){phBar();if(!PHO&&!GAME){PHO=true;window.__dpOvClose=phLeave;phPost(true)}}
+  else{phSheetClose();if(PHO){PHO=false;if(window.__dpOvClose===phLeave)window.__dpOvClose=null;phPost(false)}}}
+/* the rounds without a picture (sentences in ▶ Heute) write the page themselves: give their bar the same form */
+new MutationObserver(function(){if(document.body.classList.contains('zvs'))phBar()}).observe($('#v-scenes'),{childList:true});
+var goW=go;go=function(tab){goW(tab);phSync()};
+var renderSceneViewW=renderSceneView;renderSceneView=function(){renderSceneViewW();phSync();if(PHV&&PH())PHV.relayout()};
+var openSceneW=openScene;openScene=function(a,b,c,d){if(!(CUR&&CUR.view==='scene'))phListY=window.scrollY;phRet=true;openSceneW(a,b,c,d)};
+var startGameW=startGame;startGame=function(id){PHO=false;startGameW(id);if(!PH())return;var iv=setInterval(function(){if(!GAME){clearInterval(iv);setTimeout(phSync,350)}},200)};
+PHQ.addEventListener&&PHQ.addEventListener('change',function(){if(PH()&&CUR&&CUR.view==='scene'&&$('#v-scenes .shead')&&!TODAY)renderSceneView();phSync()});
+/* ---------- the picture list: groups, two columns ---------- */
+var PHG=[['place','Orte'],['theme','Themen'],['a','HSK 1–3'],['b','HSK 4–5'],['c','HSK 6–9'],['pair','Verwechselbar']];
+function phGroup(id){if(/^w_/.test(id))return id.slice(-1);if(/^(look_|sound|familytree)/.test(id))return 'pair';return id==='weather'||(GROOMS.indexOf(id)>=0&&id!=='body')?'place':'theme'}
+var drawScenesW=drawScenes;drawScenes=function(){if(!PH()||(CUR&&CUR.view==='scene')){drawScenesW();return}
+  var all=SCENES,g=S.set.phGrp||'place';SCENES=all.filter(function(s){return phGroup(s.id)===g});try{drawScenesW()}finally{SCENES=all}
+  var v=$('#v-scenes'),grid=$('.grid',v),lead=$('.lead',v);if(!grid)return;if(lead)lead.innerHTML='<b>▶ Heute</b> mischt Wiederholungen, neue Wörter (bis '+lvlName(maxL())+') und Fehler. Oder wähle ein Bild:';
+  grid.insertAdjacentHTML('beforebegin','<div class="phgr" role="group" aria-label="Bilder nach Gruppe">'+PHG.map(function(x){return '<button type="button" data-g="'+x[0]+'" aria-pressed="'+(x[0]===g)+'">'+x[1]+'</button>'}).join('')+'</div>');
+  $$('.phgr button',v).forEach(function(b){b.onclick=function(){var r=$('.phgr',v),x=r.scrollLeft,y=window.scrollY,top=r.offsetTop;S.set.phGrp=b.dataset.g;save();drawScenes();$('.phgr',v).scrollLeft=x;window.scrollTo(0,Math.min(y,top))}});
+  if(phRet){phRet=false;var y=phListY;window.scrollTo(0,y);setTimeout(function(){if(!CUR)window.scrollTo(0,y)},30)}phSync()};
+(function(){var s=document.createElement('style');s.id='zhv-phone';s.textContent=".phb,.phgr{display:none}\n@media (max-width:640px),(pointer:coarse) and (max-height:500px){\n#v-scenes>.lead{font-size:.88rem;line-height:1.4;margin:0 0 10px}\n.gcard{padding:8px 12px;margin:0 0 10px;gap:10px}.gcard small{display:none}.gcard b{font-size:.98rem}.gci{font-size:1.4rem}.gcp{width:36px;height:36px}\n.phgr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -10px 6px;padding:6px 10px}\n.phgr::-webkit-scrollbar{display:none}\n.phgr button{appearance:none;flex:none;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 14px;font:600 .88rem system-ui,sans-serif}\n.phgr button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}\n#v-scenes>.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}\n#v-scenes .scard{border-radius:14px;padding-bottom:9px;gap:5px}\n#v-scenes .scard svg{aspect-ratio:1200/680}\n.scard .sn{padding:0 9px;font-size:1rem;line-height:1.25}.scard .sn small{display:block;font-size:.78rem}.scard .sn .py{font-size:.78rem}\n.scard .bar{margin:auto 9px 0;height:6px}.scard .pc{padding:0 9px;font-size:.74rem}\nbody.zvs header.top,body.zvs nav.tabs,body.zvs .dp-head,body.zvs .dph-secs,body.zvs .shead,body.zvs #panel .todaybar{display:none!important}\nbody.zvs .wrap{padding:0 10px 12px}\n.phb,body.zvs .todaybar{display:flex;align-items:center;gap:4px;height:48px;margin:0 -10px;padding:0 6px;box-sizing:border-box;background:none;border:0;border-radius:0;flex-wrap:nowrap}\n.pht{flex:1;min-width:0;line-height:1.15;padding:0 2px}.pht b{display:block;font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pht small{display:block;font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.phi{appearance:none;flex:none;width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--ink);display:grid;place-items:center;padding:0;font-size:1.3rem;line-height:1}\n.phi svg,.phm svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.phi.out .pl{display:none}.phi.out{color:var(--accent);background:var(--accent-soft)}\n.phm{appearance:none;flex:none;display:flex;align-items:center;gap:4px;height:40px;border:1.5px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 .86rem system-ui,sans-serif;padding:0 5px 0 11px}.phm svg{width:18px;height:18px}\nbody.zvs .todaybar b{display:none}body.zvs .todaybar span{font-weight:700;font-size:.92rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}body.zvs .todaybar span.muted{display:none}body.zvs .todaybar .ghost{margin:0 4px 0 0;min-height:38px;padding:4px 12px}\n.picw.phs{overflow:hidden;border-radius:0;border:0;box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line);margin:0 -10px;background:var(--sheet);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}\nbody.zvs #picHost{position:sticky;top:0;z-index:4}\n.phs svg.pic{width:100%;height:100%;min-width:0}\n.phs svg.pic .ring,.phs svg.pic .good,.phs svg.pic .badr,.phs svg.pic .refr{vector-effect:non-scaling-stroke;stroke-width:3px}\n.phs svg.pic .ring{stroke:#e8930a;stroke-dasharray:9 5}.phs svg.pic .refr{stroke-dasharray:6 5}.phs svg.pic .badr{stroke-dasharray:5 4}\n.phs:before,.phs:after{content:\"\";position:absolute;top:0;bottom:0;width:16px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}\n.phs:before{left:0;background:linear-gradient(90deg,rgba(20,26,24,.28),transparent)}.phs:after{right:0;background:linear-gradient(270deg,rgba(20,26,24,.28),transparent)}\n.phs.morel:before,.phs.morer:after{opacity:1}\n.phmsg{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;background:rgba(28,36,33,.88);color:#fff;border-radius:999px;padding:5px 12px;font:600 .8rem system-ui,sans-serif;white-space:nowrap;pointer-events:none}.phmsg[hidden]{display:none}\nbody.zvs .sbody .panel{border:0;border-radius:0;background:none;padding:8px 0 4px;margin:0}\nbody.zvs .panel:not(#panel),body.zvs #v-scenes>.panel{margin-top:6px}\nbody.zvs .qh{font-size:.72rem;line-height:1.3}\nbody.zvs .qp{font-size:1.4rem;line-height:1.25;margin:1px 0}body.zvs .qp.ctx{font-size:1.25rem}\nbody.zvs .qs{font-size:.86rem;line-height:1.35;margin-bottom:7px}\nbody.zvs .opts{grid-template-columns:1fr 1fr;gap:7px}\nbody.zvs .opt{min-height:52px;padding:6px 10px;font-size:1.15rem;overflow-wrap:anywhere}\nbody.zvs .fb{margin-top:8px;font-size:.98rem;line-height:1.4}body.zvs .fb.ok,body.zvs .fb.bad{padding:8px 11px}\nbody.zvs .tiles{gap:7px;margin-top:8px}body.zvs .tile{font-size:1.2rem;padding:4px 12px;min-height:46px}\nbody.zvs .build{min-height:46px;padding:5px 9px;font-size:1.25rem}\nbody.zvs .row{margin-top:8px}body.zvs .dsel{margin:3px 0}body.zvs .dsel>span{display:none}body.zvs .dsel button{min-height:36px}\nbody.zvs .chips.mt{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px}body.zvs .chip.big{font-size:1.1rem;padding:5px 6px;min-height:50px}\nbody.zvs .chip{min-height:42px}\nbody.zvs .sbody .wcard .big{font-size:1.75rem;gap:8px}body.zvs .wcard .pyl{font-size:1.05rem}body.zvs .wcard .mn{font-size:1rem;margin:0 0 6px}body.zvs .sent{font-size:1.12rem;padding:6px 10px}body.zvs .sub{margin:6px 0 0}body.zvs .wcard .spk{flex:none;width:40px;height:40px}\nbody.zvs .hint{font-size:.88rem;margin:0 0 4px}\nbody.zvs .tog{width:calc(50% - 3px);min-height:40px;margin:0;font-size:.82rem;line-height:1.2}\nbody.zvs .rev{grid-template-columns:1fr}\nbody.zvs [data-lock] .tiles,body.zvs [data-lock] .tiles+.row,body.zvs [data-lock] .tin .pri,body.zvs [data-lock] #chk{display:none}\n.phsheet .sheet{padding:6px 14px calc(16px + env(safe-area-inset-bottom,0px))}\n.phg{width:38px;height:4px;border-radius:9px;background:var(--line);margin:2px auto 10px}\n.phmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.phmodes button{appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 11px;min-height:62px;font:inherit}.phmodes b{display:block;font-size:.98rem}.phmodes small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3;margin-top:1px}\n.phmodes button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}\n.phacts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.phacts .ghost{flex:1;min-height:46px;white-space:nowrap}\n.phsw{appearance:none;display:flex;align-items:center;width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;padding:4px 2px}.phsw:first-of-type{border-top:0}.phsw span{flex:1}\n.phsw i{flex:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}.phsw i:after{content:\"\";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--sheet);transition:transform .15s}.phsw[aria-pressed=true] i{background:var(--accent)}.phsw[aria-pressed=true] i:after{transform:translateX(18px)}\n}\n@media (min-width:560px) and (max-height:500px) and (pointer:coarse){\nbody.zvs .wrap{padding:0 10px 0;max-width:none}\nbody.zvs .phb,body.zvs .todaybar{height:42px}\nbody.zvs .sbody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px;align-items:start}\nbody.zvs .picw.phs{margin:0 0 0 -10px}\nbody.zvs .sbody .panel{height:calc(var(--phvh,100vh) - 42px);overflow:auto;position:static;max-height:none;padding:4px 0 70px;overscroll-behavior:contain}\nbody.zvs .dp-dock{left:auto;right:10px;bottom:8px;width:calc((100% - 30px)*.408)}body.zvs .dp-dock button{flex:1;min-height:46px}\n}";document.head.appendChild(s)})();
+/*</zhv-phone>*/
 upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');
 
 
