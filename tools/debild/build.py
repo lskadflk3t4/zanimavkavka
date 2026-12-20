@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deutsch · Bilder: makes apps/debild.html from apps/zhv.html (run after every change to 看图, i.e. after tools/zhv/phone.py).
 Same pictures, German words: de1.js renames every word to its German form, de2.js brings the German questions.
-English meanings are in english.txt (word, tab, meaning; from CC-CEDICT, corrected by hand); plurals in plural.txt."""
+The whole interface is German; only the word meanings are English. They are in english.txt (word, tab, meaning; from CC-CEDICT, corrected by hand); plurals in plural.txt."""
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 A1 = 'var SCENEWORDS={},PICT={};'
@@ -23,14 +23,16 @@ def main():
     pl = dict(l.split() for l in open(os.path.join(HERE, 'plural.txt'), encoding='utf-8') if len(l.split()) == 2)
     rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    d1 = rd('de1.js').replace('/*@@EN@@*/{}', j(en)).replace('/*@@PL@@*/{}', j(pl)).replace('/*@@V3@@*/{}', j(V3))
-    REP = [('<html lang="de">', '<html lang="de">', 1), ('<title>中文 · 看图学词 Bildwörter</title>', '<title>Deutsch · Bilder · Picture words</title>', 1),
-           ("var KEY='zhv-v1'", "var KEY='debild-v1'", 1), ('看图学词 <small>Bildwörter · CHINESE101</small>', 'Bildwörter <small>Deutsch in Bildern · German picture words</small>', 1),
+    px = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(os.path.join(ROOT, 'tools', 'zhv', 'pictext.txt'), encoding='utf-8') if l.count('\t') == 2 and not l.startswith('#')}
+    px = {k: v for k, v in px.items() if k != v}
+    d1 = rd('de1.js').replace('/*@@EN@@*/{}', j(en)).replace('/*@@PX@@*/{}', j(px)).replace('/*@@PL@@*/{}', j(pl)).replace('/*@@V3@@*/{}', j(V3))
+    REP = [('<html lang="de">', '<html lang="de">', 1), ('<title>中文 · 看图学词 Bildwörter</title>', '<title>Deutsch · Bilder</title>', 1),
+           ("var KEY='zhv-v1'", "var KEY='debild-v1'", 1), ('看图学词 <small>Bildwörter · CHINESE101</small>', 'Bildwörter <small>Deutsch in Bildern</small>', 1),
            ("Math.max(46,txt.length*24+18,", "Math.max(46,txt.length*11.5+24,", 1), ("w=Math.max(46,n.length*24+18)", "w=Math.max(46,n.length*11.5+24)", 1),
            ("lock=false;speak(q.t,q.kind==='word'?.85:.95)", "lock=false;if(!q.mute)speak(q.t,.9)", 1), ("speak('三，二，一！',1)", "speak('Drei, zwei, eins!',1)", 1),
            ("word:'狗',rel:'在'+role+'旁边'", "word:SP.dog.w,rel:''", 1), ("word:'画',rel:'在'+role+'前面'", "word:SP.easel.w,rel:''", 1),
            ('>探索 Erkunden<', '>Erkunden<', 1), ('>练习 Üben<', '>Üben<', 1), ('>配对 Zuordnen<', '>Zuordnen<', 1), ('<div class="qp">配对</div>', '<div class="qp">Zuordnen</div>', 1), ('全对！Alles', 'Alles', 1),
-           ("'词 Wort'", "'Wort'", 1), ("'提示 Hinweis'", "'Bedeutung · meaning'", 1), ('59 秒 · Das', 'Das', 1), ('不限时 · Spiel', 'Spiel', 1), ('时间到！ Zeit', 'Zeit', 1), ('新纪录！ Neuer', 'Neuer', 1), ('很好！ Runde', 'Runde', 1), ('<p>完美！ Alles', '<p>Alles', 1)]
+           ("'词 Wort'", "'Wort'", 1), ("'提示 Hinweis'", "'Bedeutung'", 1), ('59 秒 · Das', 'Das', 1), ('不限时 · Spiel', 'Spiel', 1), ('时间到！ Zeit', 'Zeit', 1), ('新纪录！ Neuer', 'Neuer', 1), ('很好！ Runde', 'Runde', 1), ('<p>完美！ Alles', '<p>Alles', 1)]
     for a, b, n in REP:
         assert s.count(a) >= n, 'missing: ' + a
         s = s.replace(a, b)

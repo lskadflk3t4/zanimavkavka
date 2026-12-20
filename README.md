@@ -183,6 +183,17 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
 ## Picture words (中文 → 看图 · Picture words)
 
 `apps/zhv.html` has no generator of its own; `python3 tools/zhv/apply.py` patches it and can be re-run safely.
+- `tools/zhv/vis.js` (put in by `tools/zhv/vis.py`, between `/*<zhv-vis>*/` markers): **what a picture really shows.** A card for 喂狗 also
+  shows a dog, a card for 开车 a car. While a picture is drawn, every sprite and drawing helper reports itself; added to that are the
+  words inside the word (喂狗 → 狗) and the general words (苹果 → 水果). Nothing that can be seen in a picture is offered as a wrong
+  answer for it ("你看到了什么？", "这是什么？", true/false, meanings), two cards where one shows the other's word do not land in the same
+  picture, and a thing that is also drawn inside another thing of the picture is not asked for. `conf()` asks it, so Deutsch · Bilder and
+  Русский · Картинки get the same check. New drawing helpers that show a nameable thing go into `VFN` in `vis.js`.
+- `tools/zhv/pictext.txt`: the writing inside the pictures (signs, boards, labels) in German and Russian; 看图 keeps the Chinese.
+- Languages: 看图 is Chinese + German. Deutsch · Bilder is German throughout, Русский · Картинки Russian throughout (`tools/rubild/ui.txt`,
+  `ui2.txt`, `ui3.txt`); in both only the word meanings are English.
+- Order after a change to 看图: `apply.py`, `skills.py`, `game.py`, `world.py`, `vis.py`, `phone.py`, then `tools/debild/build.py` and
+  `tools/rubild/build.py`. `build_cards.py` needs `pip install jieba pypinyin`.
 - `tools/zhv/upgrade.js` + `tools/zhv/fixes.js` are injected between `/*<zhv-upgrade>*/` markers: about 90 redrawn pictures
   (same keys, words, sizes and colour options, so scenes, quizzes and progress are unchanged), a detailed body figure for 身体
   (fingers, elbows, knees, ankles, toes), every card clipped to its frame, redrawn cards 打折 / 豆角 / 胖 / 软, and an evening sky

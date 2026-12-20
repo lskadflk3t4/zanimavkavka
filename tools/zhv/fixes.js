@@ -24,3 +24,7 @@ Object.keys(SP).forEach(function(k){var sp0=SP[k];if(!sp0.card||sp0._clip)return
   sc.bg=function(inst){var s=ob(inst);if(inst&&inst.els&&inst.els.some(function(e){return e.key==='moon'})){
     s+='<defs><linearGradient id="dusk_'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243159"/><stop offset=".7" stop-color="#6a5f8f"/><stop offset="1" stop-color="#e59a74"/></linearGradient></defs>'+NR(0,0,1200,gy,'url(#dusk_'+id+')');
     [[90,60],[240,140],[420,50],[560,170],[700,70],[880,130],[980,40],[1160,90],[330,230],[800,240]].forEach(function(p){s+=NE(p[0],p[1],1.8,1.8,'#fff',.85)})}return s}});
+/* 尝: a real pot of soup and a spoon at the mouth (was a grey box and a spatula) · 站: he stands at an open door (was a bare line) */
+act('v_x_taste','尝',function(){return cardBg('#fdf3e2')+floor(-30)+tableI(62,-30,104)+R(16,-118,12,8,'#6f7478',3,1.8)+R(96,-118,12,8,'#6f7478',3,1.8)+P('M24 -126l76 0l-7 40l-62 0z','#9aa0a4')+E(62,-126,38,8,'#e8963c')+NE(50,-127,7,2.4,'#f6c98a')+PL('M46 -142q-7-12 0-24M64 -146q-7-12 0-24M82 -142q-7-12 0-24',2.4,'#b9bec2')
+  +pf(-40,-30,lk(LOOKB,{af:[28,138],face:'open'}),1.15)+G('translate(-9 -168) rotate(-58)',R(-2,-2,34,4,'#c6ccd0',2,1.4)+E(-7,0,9,6,'#dfe3e6',1.6)+NE(-7,0,5.5,3.2,'#e8963c'))},'她在尝汤。','Sie probiert die Suppe.');
+act('v_x_stand','站',function(){return cardBg('#eef3f7')+floor(-30)+G('translate(66 7) scale(1.55)',doorI(0,true))+pf(-22,-30,lk(LOOKA,{}),1.2)},'他站在门口。','Er steht an der Tür.','pose');

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Русский · Картинки: makes apps/rubild.html from apps/zhv.html (run after every change to 看图, i.e. after tools/zhv/phone.py).
-Same pictures, Russian words (with stress marks), English meanings.
+Same pictures, Russian words (with stress marks). The whole interface is Russian; only the word meanings are English.
   words.txt      German word of the deck <TAB> Russian word (' after the stressed vowel; |м |ж |с |мн = gender where the ending does not show it; - = left out)
   override.txt   Chinese word <TAB> Russian word, where two Chinese words share one German word
   sentences.txt  German sentence <TAB> Russian sentence (picture cards and examples)
   ui.txt         German interface text <TAB> English (replaced where it stands alone between > and <); ui2.txt the same for texts between '…'
+  ui3.txt        German pieces inside longer interface texts <TAB> Russian (replaced in the program's lines only, not in the word data)
   plural.txt     noun, plural   ·   loc.txt  place word, prepositional, instrumental
 English meanings come from tools/debild/english.txt."""
 import json, os, re
@@ -55,22 +56,23 @@ def main():
     rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     d1 = rd('ru1.js')
-    for k, o in (('RU', ru), ('EN', en), ('RUS', sent), ('RUN', gen), ('PL', pl), ('LOC', loc), ('V3', V3)):
+    px = {l.split('\t')[0]: l.rstrip('\n').split('\t')[2] for l in open(os.path.join(ROOT, 'tools', 'zhv', 'pictext.txt'), encoding='utf-8') if l.count('\t') == 2 and not l.startswith('#')}
+    for k, o in (('PX', px), ('RU', ru), ('EN', en), ('RUS', sent), ('RUN', gen), ('PL', pl), ('LOC', loc), ('V3', V3)):
         assert '/*@@' + k + '@@*/{}' in d1, k
         d1 = d1.replace('/*@@' + k + '@@*/{}', j(o))
     W = "replace(/\\u0301/g,'').length"
-    REP = [('<html lang="de">', '<html lang="en">'), ('<title>中文 · 看图学词 Bildwörter</title>', '<title>Русский · Картинки · Picture words</title>'),
-           ("var KEY='zhv-v1'", "var KEY='rubild-v1'"), ('看图学词 <small>Bildwörter · CHINESE101</small>', 'Картинки <small>Russian picture words</small>'),
+    REP = [('<html lang="de">', '<html lang="ru">'), ('<title>中文 · 看图学词 Bildwörter</title>', '<title>Русский · Картинки</title>'),
+           ("var KEY='zhv-v1'", "var KEY='rubild-v1'"), ('看图学词 <small>Bildwörter · CHINESE101</small>', 'Картинки <small>русский язык в картинках</small>'),
            ("Math.max(46,txt.length*24+18,", "Math.max(46,txt." + W + "*11.5+24,"), ("w=Math.max(46,n.length*24+18)", "w=Math.max(46,n." + W + "*11.5+24)"),
            ("lock=false;speak(q.t,q.kind==='word'?.85:.95)", "lock=false;if(!q.mute)speak(q.t,.9)"), ("speak('三，二，一！',1)", "speak('Три, два, один!',1)"),
            ("word:'狗',rel:'在'+role+'旁边'", "word:SP.dog.w,rel:''"), ("word:'画',rel:'在'+role+'前面'", "word:SP.easel.w,rel:''"),
-           ('> Alle Wörter anzeigen<', '> Show all words<'), ('⏱ Auf Zeit spielen <small>', '⏱ Play against the clock <small>'), ('🔁 Wiederholen <span', '🔁 Review <span'),
-           ('>探索 Erkunden<', '>Explore<'), ('>练习 Üben<', '>Practise<'), ('>配对 Zuordnen<', '>Match<'), ('<div class="qp">配对</div>', '<div class="qp">Match</div>'), ('全对！Alles', 'Alles'),
-           ("'词 Wort'", "'Слово'"), ("'提示 Hinweis'", "'Meaning'"), ('59 秒 · Das', 'Das'), ('不限时 · Spiel', 'Spiel'), ('时间到！ Zeit', 'Zeit'), ('新纪录！ Neuer', 'Neuer'), ('很好！ Runde', 'Runde'), ('<p>完美！ Alles', '<p>Alles')]
+           ('> Alle Wörter anzeigen<', '> Показать все слова<'), ('⏱ Auf Zeit spielen <small>', '⏱ Игра на время <small>'), ('🔁 Wiederholen <span', '🔁 Повторение <span'),
+           ('>探索 Erkunden<', '>Смотреть<'), ('>练习 Üben<', '>Упражнения<'), ('>配对 Zuordnen<', '>Пары<'), ('<div class="qp">配对</div>', '<div class="qp">Пары</div>'), ('全对！Alles', 'Alles'),
+           ("'词 Wort'", "'Слово'"), ("'提示 Hinweis'", "'Значение'"), ('59 秒 · Das', 'Das'), ('不限时 · Spiel', 'Spiel'), ('时间到！ Zeit', 'Zeit'), ('新纪录！ Neuer', 'Neuer'), ('很好！ Runde', 'Runde'), ('<p>完美！ Alles', '<p>Alles')]
     for a, b in REP:
         assert a in s, 'missing: ' + a
         s = s.replace(a, b)
-    s = s.replace('HSK ', 'Level ')
+    s = s.replace('HSK ', 'Уровень ')
     n_ui = 0
     assert "'" not in rd('ui.txt') + rd('ui2.txt'), 'no apostrophes in ui.txt / ui2.txt: the texts sit inside JS strings'
     for a, b in tsv('ui.txt'):
@@ -79,6 +81,17 @@ def main():
     for l in open(os.path.join(HERE, 'ui2.txt'), encoding='utf-8'):
         a, _, b = l.rstrip('\n').partition('\t')
         if "'" + a + "'" in s: s = s.replace("'" + a + "'", "'" + b + "'"); n_ui += 1
+    # ui3.txt: German pieces that stand inside longer texts (German<TAB>Russian). Only in the program's own lines, never in the word data.
+    n3, lines = 0, s.split('\n')
+    u3 = [l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, 'ui3.txt'), encoding='utf-8') if '\t' in l and not l.startswith('#')]
+    code = [i for i, l in enumerate(lines) if not re.match(r'(var (DB|EXTRA|EXTRAEX|TILEPY|TILEMAP)=|kc\(|zc\(|z[a-z]{1,4}\(\'|[a-z]?card\(|act\(|acard\(|shp\()', l)]
+    for a, b in u3:
+        hit = 0
+        for i in code:
+            if a in lines[i]: lines[i] = lines[i].replace(a, b); hit = 1
+        n3 += hit
+        if not hit: print('ui3.txt: not found:', a)
+    s = '\n'.join(lines)
     assert s.count(A1) == 1 and s.count(A2) == 1
     s = s.replace(A1, '/*<rubild>*/\n' + d1 + '\n/*</rubild>*/\n' + A1).replace(A2, '/*<rubild2>*/\n' + rd('ru2.js') + '\n/*</rubild2>*/\n' + A2)
     open(os.path.join(ROOT, 'apps', 'rubild.html'), 'w', encoding='utf-8').write(s)

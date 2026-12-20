@@ -1,0 +1,64 @@
+# German pieces of interface text inside longer strings<TAB>Russian. No apostrophes in the Russian text unless the German has them.
+Tippe auf etwas im Bild. Jeder Tipp zeigt das Wort, einen Satz dazu und ein Beispiel. ⛶ öffnet das Bild im Vollbild mit Zoom.	Нажми на что-нибудь на картинке. Каждое нажатие показывает слово, предложение с ним и пример. ⛶ открывает картинку на весь экран с увеличением.
+Tippe auf etwas im Bild: Du siehst das Wort, einen Satz dazu und ein Beispiel. Zum Vergrößern zwei Finger oder die Lupe oben.	Нажми на что-нибудь на картинке: ты увидишь слово, предложение с ним и пример. Чтобы увеличить – два пальца или лупа сверху.
+ Wörter beim Vergrößern	 слов при увеличении
++' Fehler</span>	+' ошибок</span>
+ Fehler warten: Sie kommen ein paar Minuten nach einer falschen Antwort wieder, drück also später nochmal ▶ Heute. 	 ошибок ждут: они вернутся через несколько минут после неверного ответа, так что нажми ▶ Сегодня ещё раз попозже. 
+ Fehler warten: Sie kommen ein paar Minuten nach einer falschen Antwort wieder. 	 ошибок ждут: они вернутся через несколько минут после неверного ответа. 
+Morgen: ~	Завтра: ~
+ Min.':''	 мин.':''
+' Min.) ist erreicht. '	' мин.) достигнут. '
+Dein Tageslimit (	Твой дневной лимит (
+' · ca. '+fc.min+' Min.</p>'	' · около '+fc.min+' мин.</p>'
+n+' Min.'	n+' мин.'
+</b> neue Wörter'	</b> новых слов'
+ und bis zu <b>	 и до <b>
+<label>Neue Wörter pro Tag <select	<label>Новых слов в день <select
+<label>Neue Wörter bis <select	<label>Новые слова до <select
+<label>Zeit pro Tag <select	<label>Время в день <select
+ Wörter)</option>	 слов)</option>
+ davon in Bildern, der Rest als Wortübung.</small>	 из них в картинках, остальное – упражнения со словами.</small>
+<small>Zuerst im Bild gezeigt, dann geübt.</small>	<small>Сначала показываются на картинке, потом упражнения.</small>
+<small>Ein Wort verlässt die Liste, wenn du es richtig hast.</small>	<small>Слово уходит из списка, когда ты ответишь правильно.</small>
+<h3>Erkennen ● und Abrufen ●●</h3>	<h3>Узнавать ● и вспоминать ●●</h3>
+<b>Erkennen und Abrufen</b>	<b>Узнавать и вспоминать</b>
+●● selbst abrufen: <b>	●● вспоминаю сам(а): <b>
+</b> · ●○ nur erkennen: <b>	</b> · ●○ только узнаю: <b>
+</b> · Satzwörter (nur Symbolbild): 	</b> · фразы (только символическая картинка): 
+ gelernt</p></div>	 выучено</p></div>
+</b> Wörter kannst du selbst abrufen ●●, <b>	</b> слов ты можешь вспомнить сам(а) ●●, <b>
+</b> erkennst du bisher nur ●○.	</b> пока только узнаёшь ●○.
+' angezeigt'	' показано'
+' · schwer'	' · трудное'
+<span>schwere Wörter (4× falsch)</span>	<span>трудные слова (4× неверно)</span>
+' answers</small>	' ответов</small>
+</i> Antworten <i class="lg bc"></i> richtig</p>	</i> ответы <i class="lg bc"></i> правильно</p>
+Fortschritt in „Bildwörter“ zurücksetzen…	Сбросить прогресс в «Картинках»…
+Nochmal drücken, um den ganzen Fortschritt in diesem Tab zu löschen	Нажми ещё раз, чтобы удалить весь прогресс в этом разделе
+>🔊 Auto</button>	>🔊 Авто</button>
+) und Fehler. Oder wähle ein Bild:	) и ошибки. Или выбери картинку:
+<span>gekonnt (≥ 7 Tage)</span>	<span>знаю (≥ 7 дней)</span>
+<span>sicher (≥ 21 Tage)</span>	<span>знаю твёрдо (≥ 21 день)</span>
+<span>Deckwörter in Bildern</span>	<span>слов из колоды в картинках</span>
+Für Anki exportieren (CSV)	Экспорт для Anki (CSV)
+Zurück zu den Wörtern	Назад к словам
+ noch – du kannst weitermachen oder morgen weiter.</p>	 осталось – можно продолжить сейчас или завтра.</p>
+ Tage in Folge</p>	 дней подряд</p>
+Nächste Aufgabe (Leertaste)	Следующее задание (пробел)
+Weiß ich nicht (Leertaste)	Не знаю (пробел)
+ Du hast so viel Zeit, wie du willst.	 Времени сколько угодно.
+<p class="lead">Drück <b>	<p class="lead">Нажми <b>
+</b> für deine tägliche Mischung (Wiederholungen, neue Wörter, Fehler) oder wähle ein Bild zum <b>	</b> – ежедневная смесь (повторение, новые слова, ошибки); или выбери картинку для режимов <b>
+</b> und <b>Упражнения</b>. Jedes Bild wird neu erzeugt. Neue Wörter kommen bis <b>	</b> и <b>Упражнения</b>. Каждая картинка создаётся заново. Новые слова идут до уровня: <b>
+</b> (in „Wiederholen“ änderbar).</p>	</b> (меняется в разделе «Повторение»).</p>
+</b> mischt Wiederholungen, neue Wörter (bis '	</b> – это повторение, новые слова (до '
+Wörter, die du nur im Erkunden ansiehst, warten als <b>	Слова, которые ты только посмотрел(а) в режиме «Смотреть», ждут как <b>
+</b>; sie zählen nicht als fällig. Jeden Tag bringt <b>	</b>; повторять их пока не нужно. Каждый день <b>
+</b> deine Wiederholungen, dann bis zu deiner Tageszahl neue Wörter (niedrigstes HSK-Niveau zuerst), dann deine Fehler und zum Schluss 🗣 drei Sätze über ein Bild – bis zu deinem Zeitlimit. Eine richtige Antwort bringt ein neues Wort auf 1 Tag; weiter hinaus (3 Tage, dann × Leichtigkeit) geht es nur mit <b>selbst abgerufenen</b> Antworten (eintippen im Bild, in der Satzlücke oder aus der Bedeutung). Falsch → nach 10 Minuten wieder da, auf der Fehlerliste und zuerst wieder als Erkennen. Ein Wort, das 4-mal falsch war, wird ein <b>	</b> даёт сначала повторение, потом новые слова до твоей дневной нормы (сначала самый низкий уровень), потом твои ошибки – пока не кончится время на день. Правильный ответ переносит новое слово на 1 день; дальше (3 дня, потом всё реже) оно идёт только после ответов, которые ты <b>вспомнил(а) сам(а)</b> (напечатал(а) слово). Неверно → через 10 минут слово возвращается и попадает в список ошибок. Слово с четырьмя ошибками становится <b>
+</b> deine Wiederholungen, dann bis zu deiner Tageszahl neue Wörter (niedrigstes HSK-Niveau zuerst), dann deine Fehler. Richtige Antworten schieben ein Wort weiter hinaus (1 Tag, 3 Tage, dann × Leichtigkeit); getippte oder gebaute Antworten noch weiter. Falsch → nach 10 Minuten wieder da und auf der Fehlerliste. Ein Wort, das 4-mal falsch war, wird ein <b>	</b> даёт сначала повторение, потом новые слова до твоей дневной нормы (сначала самый низкий уровень), потом твои ошибки. Richtige Antworten schieben – правильные ответы отодвигают слово дальше (1 день, 3 дня, потом всё реже). Неверно → через 10 минут слово возвращается и попадает в список ошибок. Слово с четырьмя ошибками становится <b>
+</b>: Es bekommt eine Merkhilfe und bleibt höchstens 2 Tage weg, bis du es dreimal hintereinander richtig hast.	</b>: оно возвращается не позже чем через 2 дня, пока ты не ответишь правильно три раза подряд.
+ Eine richtige Antwort beim Antippen, Wählen oder Hören bringt ein Wort auf die erste Stufe (1 Tag). Weiter hinaus geht es nur, wenn du es <b>selbst</b> eintippst – im Bild markiert, in einer Satzlücke oder aus der Bedeutung. Fällige Wörter, die du schon erkennst, kommen in ▶ Heute deshalb als Abruf-Fragen. Mit Hilfe (Bild oder Anfang gezeigt) zählt eine Antwort nur als erkannt.</p>	 Правильный ответ, когда ты нажимаешь, выбираешь или слушаешь, ставит слово на первую ступень (1 день). Дальше оно идёт только тогда, когда ты <b>сам(а)</b> печатаешь его.</p>
+STN={'new':'neu',learning:'am Lernen',known:'gekonnt',mastered:'sicher'}	STN={'new':'новое',learning:'учу',known:'знаю',mastered:'знаю твёрдо'}
+ Wörter gesehen · '+p.known+' gekonnt</small>	 слов увидено · '+p.known+' знаю</small>
+<div><small>Es kommt bald wieder, bis du es dreimal hintereinander richtig hast.</small></div>	<div><small>Оно скоро вернётся – пока ты не ответишь правильно три раза подряд.</small></div>
++' neue':'')+' · ca. '+fc.min+' Min.</small>'	+' новых':'')+' · около '+fc.min+' мин.</small>'

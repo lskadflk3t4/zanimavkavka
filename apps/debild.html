@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Deutsch · Bilder · Picture words</title>
+<title>Deutsch · Bilder</title>
 <style>
 :root{--bg:#f2f4f0;--sheet:#fff;--ink:#1c2421;--muted:#5d6b65;--line:#d5ddd8;--accent:#2f7a5f;--accent-soft:#e2efe9;--on:#fff;--red:#b4442f;--red-soft:#f8e6e1;--green:#2f7a4a;--green-soft:#e3f2e7;--gold:#9a6a12;--gold-soft:#f6ecd6;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#141a18;--sheet:#1c2422;--ink:#e6ece8;--muted:#97a6a0;--line:#2f3b37;--accent:#6cc4a0;--accent-soft:#1d3029;--on:#0f1a15;--red:#f08f78;--red-soft:#3a221d;--green:#7fd49a;--green-soft:#1d3326;--gold:#e0b45e;--gold-soft:#2f2717;color-scheme:dark}}
@@ -128,7 +128,7 @@ h3{margin:22px 0 8px}
 .dsel{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:8px 0 2px}.dsel button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:.8rem;cursor:pointer;min-height:30px}.dsel button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
 .pairs{display:grid;gap:6px;margin:10px 0 6px}.pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:10px;background:var(--bg)}.pr.tg{box-shadow:inset 0 0 0 2px var(--green)}.pr .hz{font-size:1.45rem}
 </style></head><body><div class="wrap" id="app">
-<header class="top"><h1>Bildwörter <small>Deutsch in Bildern · German picture words</small></h1>
+<header class="top"><h1>Bildwörter <small>Deutsch in Bildern</small></h1>
 <div class="stats"><div class="stat"><b id="hDue">0</b><span>fällig</span></div><div class="stat"><b id="hMiss">0</b><span>Fehler</span></div><div class="stat"><b id="hNew">0</b><span>neu übrig</span></div></div>
 <button class="pri today" id="todayBtn">▶ Heute</button><button class="tog2" id="setPy" aria-pressed="true">拼音 Pinyin</button><button class="tog2" id="setTc" aria-pressed="true" title="Pinyin nach Ton einfärben">声调 Farben</button><button class="tog2" id="setSp" aria-pressed="true">🔊 Auto</button></header>
 <nav class="tabs" role="tablist"><button role="tab" data-tab="scenes" id="tab-scenes">🖼 Bilder</button><button role="tab" data-tab="review" id="tab-review">🔁 Wiederholen <span class="n" hidden></span></button><button role="tab" data-tab="words" id="tab-words">📚 Wörter</button><button role="tab" data-tab="stats" id="tab-stats">📊 Statistik</button></nav>
@@ -3358,6 +3358,64 @@ wInside('in_toolbox','工具箱','Im Werkzeugkasten','🧰','farm',function(){va
  [486,[250,360,470,580,690],'tl_screwdriver tl_hammer tl_drill tl_wrench tl_pliers tl_pump',1.5],
  [718,[250,360,470,580,690],'tl_paintcan tl_helmet tl_tyre tl_jerrycan kt_measure tl_ladder',1.3]],['#e9e4d8','#b9a88a'],110);
 /*</zhv-world>*/
+/*<zhv-vis>*/
+/* ===== 看图: what a picture really shows (tools/zhv/vis.py puts this file into apps/zhv.html) =====
+   A card for 喂狗 also shows a dog, a card for 开车 a car. Nothing that can be seen in a picture may be offered as a wrong
+   answer for it, and two cards where one shows the other's word do not go into the same picture.
+   How: every sprite and drawing helper reports itself while a picture is drawn (vOf, vInst); on top of that come the words
+   contained in the word itself (喂狗 → 狗) and the general words (苹果 → 水果). conf(a,b) – "could be mistaken" – now also
+   says yes when a picture of one word shows the other, so every question that already asked conf() is covered.
+   Works unchanged in Deutsch · Bilder and Русский · Картинки: words are looked up through the sprite keys. */
+var VSTK=null,VK={},VD={},VW={},VKW=null,VREADY=0,VZH={},VZK={},VZL=[];
+(function(){Object.keys(SP).forEach(function(k){var z=SP[k].w;if(!z)return;VZH[k]=z;if(!VZK[z]||(SP[VZK[z]].card&&!SP[k].card)){VZK[z]=k}});
+  Object.keys(VZK).forEach(function(z){if(z.length<=4&&!/[。？！…，,.?!\s]/.test(z))VZL.push(z)})})();
+/* general word → the things that count as one */
+var VHYP={'水果':['苹果','香蕉','橙子','葡萄','西瓜','草莓','柠檬','梨','桃子','樱桃','芒果','菠萝','橘子'],'蔬菜':['洋葱','白菜','土豆','蘑菇','黄瓜','辣椒','茄子','西红柿','胡萝卜','菠菜','南瓜','玉米','大蒜'],
+ '动物':['猫','狗','鸟','兔子','鸭','鹅','马','牛','猪','鸡','羊','驴','鱼','熊猫','老虎','大象','猴子','狮子','熊','蛇','狼','鹿'],'宠物':['猫','狗','兔子'],'饮料':['茶','咖啡','牛奶','果汁','啤酒','葡萄酒','水','可乐','汽水'],
+ '家具':['桌子','餐桌','书桌','办公桌','椅子','沙发','床','衣柜','书架','床头柜','橱柜'],'桌子':['餐桌','书桌','办公桌'],'床':['病床'],'树':['松树','苹果树'],'植物':['花','树','松树','苹果树','草'],
+ '车':['汽车','出租车','巴士','货车','公共汽车','卡车','自行车','摩托车','火车'],'汽车':['出租车'],'交通工具':['汽车','出租车','巴士','货车','自行车','摩托车','火车','飞机','船','地铁'],
+ '衣服':['T恤衫','衬衫','毛衣','外套','连衣裙','裙子','牛仔裤','裤子','短裤','大衣','西装'],'裤子':['牛仔裤','短裤'],'鞋':['拖鞋','皮鞋','运动鞋','靴子'],'鞋子':['拖鞋','皮鞋','运动鞋','靴子'],
+ '钱':['纸币','人民币','美元','欧元','硬币','现金'],'纸币':['人民币','美元','欧元'],'现金':['纸币','硬币','人民币'],'包':['书包','购物袋','行李箱','钱包'],'灯':['台灯','路灯'],'钟':['闹钟'],'书':['词典'],
+ '人':['男人','女人','男孩','女孩','孩子','老人','爸爸','妈妈','爷爷','奶奶','医生','老师','学生','警察','服务员'],'孩子':['男孩','女孩','弟弟','妹妹','儿子','女儿'],'大人':['男人','女人'],
+ '餐具':['碗','盘子','筷子','叉子','勺子','刀子'],'肉':['牛肉','猪肉','鸡肉','羊肉'],'食物':['面包','蛋糕','面条','米饭','鸡蛋'],'楼':['高楼']};
+/* drawing helpers and the things people hold: what they show */
+var VFN={bookI:['书'],kbook:['书'],cupI:['杯子'],tableI:['桌子'],stoolI:['凳子'],bedI:['床'],sunI:['太阳'],zsun:['太阳'],moonI:['月亮'],winI:['窗户'],doorI:['门'],clockI:['钟'],kclock:['钟'],kphone:['手机'],klap:['电脑'],
+ kgift:['礼物'],kmoney:['钱','纸币'],knote:['钱','纸币'],note:['钱','纸币'],kcoin:['硬币','钱'],coin:['硬币','钱'],kkey:['钥匙'],klock:['锁'],kmap:['地图'],kfire:['火'],kcal:['日历'],kdoc:['文件'],kbulb:['灯'],kflag:['旗子'],ktrophy:['奖杯'],
+ menuI:['菜单'],waterI:['水'],beerI:['啤酒'],billI:['账单'],cardI:['信用卡'],taxiI:['出租车','汽车'],zcat:['猫'],pig:['猪'],zmtn:['山'],zpine:['松树','树'],ztrunk:['树'],sink:['水槽','洗手池'],chiliI:['辣椒'],vegI:['蔬菜'],
+ zbox:['箱子','盒子'],zparcel:['包裹'],zvan:['货车'],flower:['花'],zhouse:['房子'],zroad:['马路','路'],zrain:['雨'],zgrass:['草'],zleaf:['叶子'],kstar:['星星'],bldg:['楼'],bld:['楼'],zbld:['楼'],kbld:['楼'],peanutI:['花生']};
+var VPROP={book:['书'],closedbook:['书'],cup:['杯子'],mug:['杯子'],phone:['手机','电话'],bowl:['碗'],pan:['平底锅'],umbrella:['伞'],umbrellaUp:['伞'],bag:['包'],guitar:['吉他'],camera:['照相机','相机'],ball:['足球','球'],kettle:['水壶'],
+ money:['钱','纸币'],kite:['风筝'],basket:['篮子'],paper:['报纸'],broom:['扫帚'],pen:['笔'],brush:['牙刷'],card:['信用卡'],chop:['筷子'],tray:['盘子'],rod:['鱼竿'],chalk:['粉笔'],food:['饭']};
+var VWHO={man:['男人'],woman:['女人'],lady:['女人'],girl:['女孩','孩子'],boy:['男孩','孩子'],old:['老人'],oldw:['老人'],doc:['医生'],police:['警察'],waiter:['服务员'],worker:['工人'],student:['学生'],boss:['老板']};
+function vNoteZ(a){if(VSTK&&a)for(var i=0;i<a.length;i++)VSTK['z:'+a[i]]=1}
+(function(){Object.keys(VFN).forEach(function(n){try{eval('if(typeof '+n+'==="function"){var f0='+n+';'+n+'=function(){vNoteZ(VFN.'+n+');return f0.apply(this,arguments)}}')}catch(e){}});
+  var person0=person;person=function(o){if(VSTK){VSTK['z:人']=1;if(o&&o.prop)vNoteZ(VPROP[o.prop])}return person0.apply(this,arguments)};
+  var kp0=kp;kp=function(who){if(VSTK)vNoteZ(VWHO[who]);return kp0.apply(this,arguments)}})();
+function vInit(){if(VREADY)return;VREADY=1;Object.keys(SP).forEach(function(k){var s=SP[k],d=s.d;if(typeof d!=='function')return;s.d=function(){if(VSTK)VSTK[k]=1;return d.apply(this,arguments)}})}
+function vTrace(f){vInit();var keep=VSTK,got;VSTK={};try{f()}catch(e){}got=VSTK;VSTK=keep;return got}
+/* notes → Chinese words (with the general words and the words inside the word) → the words of this drill */
+function vWords(got,zown,lex){var Z={},out={},n,z;for(n in got){z=n.indexOf('z:')===0?n.slice(2):VZH[n];if(z)Z[z]=1}
+  if(zown){Z[zown]=1;if(lex&&zown.length>1&&zown.length<=6&&!/[。？！…，,.?!]/.test(zown))VZL.forEach(function(x){if(x!==zown&&zown.indexOf(x)>=0)Z[x]=1})}
+  for(var pass=0;pass<2;pass++)Object.keys(VHYP).forEach(function(g){if(!Z[g]&&VHYP[g].some(function(m){return Z[m]}))Z[g]=1});
+  for(z in Z){var k=VZK[z],w=k&&SP[k]?SP[k].w:'';if(w)out[w]=1}return out}
+/* everything one sprite or card shows (its own word included) */
+function vOf(k){if(VK[k])return VK[k];var s=SP[k];if(!s)return VK[k]={};var got=vTrace(function(){s.d(s.c)}),o=vWords(got,VZH[k],1),d=vWords(got,VZH[k],0);if(s.w){o[s.w]=1;d[s.w]=1}VD[k]=d;return VK[k]=o}
+/* only what is really drawn (and what it is a kind of): used to decide whether a thing can be asked for at all */
+function vDrawn(e){if(e.t==='person'){if(!e._vd)e._vd=vWords(vTrace(function(){renderPerson(e)}),null,0);return e._vd}if(!SP[e.key])return {};vOf(e.key);return VD[e.key]}
+/* a thing that is also drawn inside another thing of the same picture (a book in someone's hand, the dog on the 喂狗 card) is not asked for:
+   tapping the other one would count as wrong. It stays in the picture and in Erkunden. */
+function vAmb(inst){var L=inst.els.filter(function(e){return e.box!==undefined||e.t==='person'||e.t==='sp'});L.forEach(function(e){if(e.t!=='sp'||!e.uniq||!e.word)return;
+    if(L.some(function(x){return x!==e&&x.word!==e.word&&vDrawn(x)[e.word]})){e.uniq=false;e.amb=1}});return inst}
+/* everything in the whole picture, drawn background and what people hold included */
+function vInst(inst){if(inst._vis)return inst._vis;var o=vWords(vTrace(function(){renderScene(inst)}),null);
+  inst.els.forEach(function(e){if(e.t==='sp'&&SP[e.key]){var m=vOf(e.key);for(var w in m)o[w]=1}if(e.word)o[e.word]=1;if(e.t==='person'&&e.actW){var za=ACTS[e.act]&&e.act.split('_')[0];if(za)VZL.forEach(function(x){if(x!==za&&za.indexOf(x)>=0&&VZK[x]&&SP[VZK[x]]&&SP[VZK[x]].w)o[SP[VZK[x]].w]=1})}});
+  return inst._vis=o}
+/* does a picture of word a show word b? */
+function vShows(a,b){var m=VW[a];if(m===undefined){if(!VKW){VKW={};Object.keys(SP).forEach(function(k){var w=SP[k].w;if(w)(VKW[w]=VKW[w]||[]).push(k)})}
+    var ks=VKW[a];if(!ks)m=null;else{m={};ks.forEach(function(k){var o=vOf(k);for(var w in o)m[w]=1});delete m[a]}VW[a]=m}
+  return !!(m&&m[b])}
+var conf0=conf;conf=function(a,b){return conf0(a,b)||(!!a&&!!b&&a!==b&&(vShows(a,b)||vShows(b,a)))};
+var generateV=generate;generate=function(a,b,c){return vAmb(generateV(a,b,c))};
+/*</zhv-vis>*/
 /*<debild>*/
 /* ===== Deutsch · Bilder: the same pictures, German words (tools/debild/build.py makes apps/debild.html from apps/zhv.html) =====
    Every word key becomes the German word ("der Kühlschrank"); meanings are English. Runs just before the app indexes the pictures. */
@@ -3384,6 +3442,8 @@ SCENES.forEach(function(sc){sc.place=dm(sc.place)||sc.en.split(' · ')[0];
 })();
 var spZ=sp;sp=function(key,w,bw,bh,d,c){spZ(key,DEMAP[w]||(/[一-鿿]/.test(w)?'':w),bw,bh,d,c)};
 isSent=function(h){return !!W(h).s||/[.?!…]$/.test(h)||h.split(' ').length>4};
+/* writing inside the pictures in this drill's language (tools/zhv/pictext.txt) */
+var PICTX={"词典":"Wörterbuch","奶":"Milch","菜单":"Karte","商店":"Laden","银行":"Bank","医院":"Klinik","学校":"Schule","超市":"Markt","饭店":"Restaurant","图书馆":"Bibliothek","车":"Bus","18路":"Linie 18","你好！":"Hallo!","学习汉语":"Deutsch lernen","试衣间":"Anprobe","汇率":"Kurse","美元":"Dollar","欧元":"Euro","日元":"Yen","11月":"November","9月":"September","1月":"Januar","计划":"Plan","售票处":"Fahrkarten","出站口":"Ausgang","进站口":"Eingang","候车室":"Wartesaal","1号站台":"Gleis 1","登机口 A12":"Gate A12","登机口 12":"Gate 12","出发大厅":"Abflug","到达大厅":"Ankunft","到达 ↓":"Ankunft ↓","安检":"Kontrolle","候机室":"Wartebereich","换乘 ⇄":"Umsteigen ⇄","北京 → 上海":"Berlin → Wien","护照":"Reisepass","航班号":"Flug","目的地":"Ziel","时间":"Zeit","北京":"Berlin","上海":"Wien","广州":"Zürich","西安":"Köln","公司":"Firma","嘘":"Pst!","欢迎光临":"Willkommen","酸奶":"Joghurt","汽水":"Limo","可乐":"Cola","矿泉":"Mineral-","水":"Wasser","沐浴露":"Duschgel","油漆":"Farbe","买一送一":"2 für 1","一":"Mo","二":"Di","三":"Mi","四":"Do","五":"Fr","六":"Sa","日":"So","六日":"Sa So","星期":"Woche","北":"N","南":"S","东":"O","西":"W","我":"ich","甜":"süß","我是学生。":"Ich bin Student.","词":"Wort","哈":"Ha","哈哈":"Haha","↻ 一遍":"↻ 1×","数学":"Mathe","历史":"Geschichte","50页":"S. 50","音乐":"Musik","画画":"Kunst","体育":"Sport","合同":"Vertrag","月":"Monat","太平洋":"Pazifik","大西洋":"Atlantik","印度洋":"Indik","+ 税 13%":"+ MwSt. 13%","买":"Kauf","买 9.9":"Kauf 9,9","卖 10":"Verkauf 10","房租":"Miete","吃饭":"Essen","试":"Test","国际":"International","国内":"Inland","CA1501 → 上海":"LH1501 → Wien","MU5101 → 广州":"LX5101 → Zürich","CZ3101 → 成都":"OS3101 → Graz","明天":"morgen","停!":"Halt!","门诊":"Ambulanz","长途汽车站":"Busbahnhof","¥ 2000 / 月":"€ 800 / Monat","发票":"Rechnung","新!":"Neu!","托运":"Gepäck","补票":"Nachlösen","税":"Steuer","入口 7:00":"Einlass 7:00","不是我!":"Ich nicht!","声明":"Erklärung","胃 ↓":"Magen ↓","证券":"Aktien","资产":"Aktiva","负债":"Passiva","炼乳":"Kondensmilch","清仓 -70%":"Räumung -70%","超市 · 欢迎光临":"Supermarkt · Willkommen","服装店":"Mode","银行 · BANK":"BANK"};var T0px=T;T=function(x,y,s,txt,fs){var t=PICTX[txt];if(t==null)return T0px.apply(this,arguments);var a=[].slice.call(arguments),z=String(txt),n=z.replace(/[\x00-\u02ff]/g,'').length+(z.length-z.replace(/[\x00-\u02ff]/g,'').length)*.55;a[3]=t;a[4]=Math.max(7,+(fs*Math.min(1,(n+1.5)/(t.length*.56))).toFixed(1));return T0px.apply(this,a)};
 /*</debild>*/
 var SCENEWORDS={},PICT={};
 SCENES.forEach(function(sc){var s={};function add(w){if(w&&WORDS[w]){s[w]=1;PICT[w]=PICT[w]||[];if(PICT[w].indexOf(sc.id)<0)PICT[w].push(sc.id)}}
@@ -3535,7 +3595,7 @@ function statements(inst){var T=[],els=inst.els.filter(function(e){return e.uniq
   objs.filter(function(e){return SP[e.key].zone&&!inst.v}).forEach(function(e){T.push({s:'这是'+e.word+'。',ok:1,e:e,h:e.word,mark:1});var o=pick(allWords.filter(function(w){return w!==e.word}),Math.random);if(o)T.push({s:'这是'+o+'。',ok:0,e:e,h:e.word,mark:1,fix:'这是'+e.word+'。'})});
   return T}
 var SMALLK=['apple','orange','banana','pear','lemon','tomato','potato','onion','eggs','cup','bowl','books','bottle','cat','dog','bag','hat','umbrella_s','suitcase','shoppingbag','schoolbag','ball','teapot','plate','phone','clock','vase','cake','bread','milk','coins','wallet','creditcard','dictionary','computer'];
-function absentPool(inst,avoid){return uniqWords(SMALLK.filter(function(k){return SP[k]&&WORDS[SP[k].w]}).map(function(k){return SP[k].w})).filter(function(h){return !inst.els.some(function(x){return x.word===h})&&!conf(h,avoid)})}
+function absentPool(inst,avoid){return uniqWords(SMALLK.filter(function(k){return SP[k]&&WORDS[SP[k].w]}).map(function(k){return SP[k].w})).filter(function(h){return !inst.els.some(function(x){return x.word===h})&&!conf(h,avoid)&&!vInst(inst)[h]})}
 function m1(h){return mean(h).split(/[;·]/)[0].trim()}
 function gl1(ws){return ws.filter(function(w){return WORDS[w]}).map(function(w){return w+' = '+m1(w)}).join(' · ')}
 function cardSent(e){var sp=SP[e.key];return sp.say?'她说：“'+e.word+'”':(sp.sent||'')}
@@ -3744,7 +3804,7 @@ function quiz(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
         $('#chk').addEventListener('click',function(){if(panel.dataset.lock||!bbuilt.length)return;panel.dataset.lock=1;var a=bbuilt.map(function(k){return btiles[k]}).join(''),ok=a===ans;rec(B.h,ok,2,t);say(ans);draw();
           fb(ok,hz(ans+'。')+' '+sayBtn(ans)+'<br><small>'+toneHTML(bpy)+'</small><br><small class="muted">'+esc(B.de)+'</small>'+(ok?'':'<br><small>Du hast gebaut: '+esc(a)+'。</small>'))})}}}
     if(t==='see'){var present=uniqWords(c.inst.els.filter(function(x){return x.t==='sp'&&x.word&&WORDS[x.word]&&!x.nohs&&okEl(x)}).map(function(x){return x.word}));present=shuffle(present).slice(0,4);
-      var absent=shuffle(poolAll().filter(function(h){return allW.indexOf(h)<0})).slice(0,4),cand=shuffle(present.concat(absent)),picked={};
+      var VI=vInst(c.inst),absent=shuffle(poolAll().filter(function(h){return allW.indexOf(h)<0&&!VI[h]})).slice(0,4),cand=shuffle(present.concat(absent)),picked={};
       return {render:function(){panel.innerHTML=head(t,'你看到了什么？','Wähle alle Wörter, die du im Bild siehst, dann prüfen.')+'<div class="opts multi">'+cand.map(function(o){return '<button class="opt" data-v="'+esc(o)+'" aria-pressed="false">'+wordChip(o)+'</button>'}).join('')+'</div><div class="row"><button class="pri" id="chk">Prüfen</button></div><div id="fb" class="fb"></div>';
         $$('.opt',panel).forEach(function(b){b.addEventListener('click',function(){if(panel.dataset.lock)return;var v=b.dataset.v;picked[v]=!picked[v];b.setAttribute('aria-pressed',String(!!picked[v]))})});
         $('#chk').addEventListener('click',function(){if(panel.dataset.lock)return;panel.dataset.lock=1;var allok=true;
@@ -4284,6 +4344,10 @@ Object.keys(SP).forEach(function(k){var sp0=SP[k];if(!sp0.card||sp0._clip)return
   sc.bg=function(inst){var s=ob(inst);if(inst&&inst.els&&inst.els.some(function(e){return e.key==='moon'})){
     s+='<defs><linearGradient id="dusk_'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243159"/><stop offset=".7" stop-color="#6a5f8f"/><stop offset="1" stop-color="#e59a74"/></linearGradient></defs>'+NR(0,0,1200,gy,'url(#dusk_'+id+')');
     [[90,60],[240,140],[420,50],[560,170],[700,70],[880,130],[980,40],[1160,90],[330,230],[800,240]].forEach(function(p){s+=NE(p[0],p[1],1.8,1.8,'#fff',.85)})}return s}});
+/* 尝: a real pot of soup and a spoon at the mouth (was a grey box and a spatula) · 站: he stands at an open door (was a bare line) */
+act('v_x_taste','尝',function(){return cardBg('#fdf3e2')+floor(-30)+tableI(62,-30,104)+R(16,-118,12,8,'#6f7478',3,1.8)+R(96,-118,12,8,'#6f7478',3,1.8)+P('M24 -126l76 0l-7 40l-62 0z','#9aa0a4')+E(62,-126,38,8,'#e8963c')+NE(50,-127,7,2.4,'#f6c98a')+PL('M46 -142q-7-12 0-24M64 -146q-7-12 0-24M82 -142q-7-12 0-24',2.4,'#b9bec2')
+  +pf(-40,-30,lk(LOOKB,{af:[28,138],face:'open'}),1.15)+G('translate(-9 -168) rotate(-58)',R(-2,-2,34,4,'#c6ccd0',2,1.4)+E(-7,0,9,6,'#dfe3e6',1.6)+NE(-7,0,5.5,3.2,'#e8963c'))},'她在尝汤。','Sie probiert die Suppe.');
+act('v_x_stand','站',function(){return cardBg('#eef3f7')+floor(-30)+G('translate(66 7) scale(1.55)',doorI(0,true))+pf(-22,-30,lk(LOOKA,{}),1.2)},'他站在门口。','Er steht an der Tür.','pose');
 /*</zhv-upgrade>*/
 /*<zhv-skills>*/
 /* ===== 看图 · Dec 2026: two skills per word, sentence track, sentences in reviews, scene talk, daily limit =====
@@ -4624,7 +4688,7 @@ function startGame(id){if(GAME)GAME.close();var one=id!=='all',app=$('#app'),sy=
     for(var tries=0;tries<6;tries++){q=k%2===0?askWord():askPhrase();if(q)break;newPic()}
     if(!q){q=askWord()||askPhrase();if(!q)return finish()}
     k++;inPic++;recent.push(q.t);if(recent.length>14)recent.shift();hl.innerHTML='';lab.innerHTML='';aim([q.main].concat(q.refs));
-    $('.gqt',ov).textContent=q.kind==='word'?'Wort':q.k==='loc'?'哪儿？ Wo ist es?':'Bedeutung · meaning';ov.dataset.kind=q.kind;
+    $('.gqt',ov).textContent=q.kind==='word'?'Wort':q.k==='loc'?'哪儿？ Wo ist es?':'Bedeutung';ov.dataset.kind=q.kind;
     $('.gz',ov).textContent=q.t;$('.gp',ov).innerHTML=S.set.py||!canSpeak()?toneHTML(q.p):'';lock=false;if(!q.mute)speak(q.t,.9)}
   function askWord(){var L=inst._n.filter(function(e){return !used['w'+e.word]&&recent.indexOf(e.word)<0});if(!L.length)return null;var e=gPick(L,function(x){return gWeight(x.word)});used['w'+e.word]=1;
     return {kind:'word',t:e.word,p:W(e.word).p,de:mean(e.word),main:e,ok:gByWord(inst,e.word),refs:[],h:e.word}}
@@ -4960,14 +5024,14 @@ function deNorm(s){return String(s||'').toLowerCase().replace(/^(der|die|das|ein
 function deSent(e,inst){if(!e)return '';if(e.t==='person')return deDoS(e);var sp=SP[e.key];if(sp.card&&sp.sent)return sp.sent;return deWhereS(e)||deIsS(e)}
 lvlTxt=function(h){var w=W(h);return w.L?'Stufe '+(w.L>=7?'7–9':w.L):''};
 wordCard=function(h,e,inst){var pl=dePl(h),s1=deSent(e,inst),ex=(examplesFor(h)||[]).filter(function(x){return x[0]!==s1})[0],ins=e&&e.t==='sp'&&WINSIDE[e.key];
-  return '<div class="wcard"><div class="big"><span class="hz">'+esc(h)+'</span><button class="spk" data-say="'+esc(h)+'" aria-label="Listen">🔊</button>'+(lvlTxt(h)?'<span class="lvl">'+lvlTxt(h)+'</span>':'')+'</div>'+
+  return '<div class="wcard"><div class="big"><span class="hz">'+esc(h)+'</span><button class="spk" data-say="'+esc(h)+'" aria-label="Anhören">🔊</button>'+(lvlTxt(h)?'<span class="lvl">'+lvlTxt(h)+'</span>':'')+'</div>'+
     (mean(h)?'<div class="mn">'+esc(mean(h))+'</div>':'')+(pl?'<p class="sub muted">Plural: <b>die '+esc(pl)+'</b></p>':'')+
-    (s1?'<div class="sent"><button class="spk" data-say="'+esc(s1)+'" aria-label="Listen">🔊</button> <span class="hz">'+esc(s1)+'</span></div>':'')+
+    (s1?'<div class="sent"><button class="spk" data-say="'+esc(s1)+'" aria-label="Anhören">🔊</button> <span class="hz">'+esc(s1)+'</span></div>':'')+
     (e&&e.t==='person'&&WORDS[e.actW]?'<p class="sub"><b>'+esc(e.actW)+'</b> — '+esc(mean(e.actW))+'</p>':'')+(e&&e.mood?'<p class="sub">'+esc(deMoodS(e))+' <span class="muted">'+esc(mean(e.mood))+'</span></p>':'')+
     (e&&e.cw&&WORDS[e.cw]?'<p class="sub"><b>'+esc(e.cw)+'</b> — '+esc(mean(e.cw))+'</p>':'')+
-    (ex?'<p class="sub"><button class="spk" data-say="'+esc(ex[0])+'" aria-label="Listen">🔊</button> '+esc(ex[0])+'</p>':'')+'</div>'+
-    (ins&&inst&&inst.scene.id!==ins?'<div class="row"><button class="pri wins" data-inside="'+ins+'">🔍 Hineinschauen · look inside</button></div>':'')};
-var DETY={find:'Find it',listen:'Listen and tap',name:'What is it?',mean:'Meaning',art:'der, die or das?',plural:'Plural',type:'Type the word',where:'Where is it?',doing:'What are they doing?',mood:'How do they feel?',tf:'True or false?',build:'Build the sentence',count:'How many?'};
+    (ex?'<p class="sub"><button class="spk" data-say="'+esc(ex[0])+'" aria-label="Anhören">🔊</button> '+esc(ex[0])+'</p>':'')+'</div>'+
+    (ins&&inst&&inst.scene.id!==ins?'<div class="row"><button class="pri wins" data-inside="'+ins+'">🔍 Hineinschauen</button></div>':'')};
+var DETY={find:'Finde es',listen:'Hören und tippen',name:'Was ist das?',mean:'Bedeutung',art:'der, die oder das?',plural:'Plural',type:'Wort eintippen',where:'Wo ist es?',doing:'Was macht die Person?',mood:'Wie fühlt sich die Person?',tf:'Richtig oder falsch?',build:'Satz bauen',count:'Wie viele?'};
 Object.keys(DETY).forEach(function(k){TYPES[k]=DETY[k]});
 buildQuiz=function(inst,targets,n,allow){n=n||10;var A=allow||function(){return true},q=[],used={};
   var objs=inst.els.filter(function(e){return e.t==='sp'&&e.uniq&&!e.nohs&&e.box&&WORDS[e.word]&&!(SP[e.key].zone&&inst.v)&&A(e.word)}),ppl=inst.els.filter(function(e){return e.t==='person'&&e.uniq&&e.box});
@@ -4990,41 +5054,41 @@ quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
       '<div class="row"><button class="pri" id="again">'+(opt.nextLabel||'Nächstes Bild →')+'</button>'+(done?'':'<button class="ghost" id="ex">Dieses Bild erkunden</button>')+'</div></div>';
     $('#again').addEventListener('click',function(){if(done)done();else openScene(c.inst.scene.id,'quiz',c.targets,newSeed())});var ex=$('#ex');if(ex)ex.addEventListener('click',function(){c.mode='explore';renderSceneView()});pic.labels(true)}
   function head(t,prompt,sub){return (opt.head||'')+'<div class="qh"><span class="qn">'+(i+1)+' / '+q.length+'</span><span class="qt">'+esc(DETY[t])+'</span></div><div class="qp">'+prompt+'</div>'+(sub?'<div class="qs">'+sub+'</div>':'')}
-  function fb(ok,html){var f=$('#fb',panel);f.className='fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✓ Richtig! ':'✗ Not quite. ')+html+' <button class="pri" id="nx">Weiter →</button>';bindSpk(f);$('#nx').addEventListener('click',function(){i++;next()});try{$('#nx').focus({preventScroll:true})}catch(e){}}
+  function fb(ok,html){var f=$('#fb',panel);f.className='fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✓ Richtig! ':'✗ Nicht ganz. ')+html+' <button class="pri" id="nx">Weiter →</button>';bindSpk(f);$('#nx').addEventListener('click',function(){i++;next()});try{$('#nx').focus({preventScroll:true})}catch(e){}}
   function rec(h,ok,qv,type){if(!AL(h))return;log.push({h:h,ok:ok});grade(h,ok,qv,type)}
   function opts(list,fmt){return '<div class="opts">'+list.map(function(o,k){return '<button class="opt" data-v="'+esc(o)+'"><kbd>'+(k+1)+'</kbd>'+(fmt?fmt(o):esc(o))+'</button>'}).join('')+'</div><div id="fb" class="fb"></div>'}
   function bind(correct,cb){$$('.opt',panel).forEach(function(b){b.addEventListener('click',function(){if(panel.dataset.lock)return;panel.dataset.lock=1;var ok=b.dataset.v===correct;$$('.opt',panel).forEach(function(x){if(x.dataset.v===correct)x.classList.add('right');else if(x===b)x.classList.add('wrong');x.disabled=true});cb(ok,b.dataset.v)})})}
   function full(h){return '<b class="hz">'+esc(h)+'</b>'+(mean(h)?' — '+esc(mean(h)):'')+(dePl(h)?' <small class="muted">· Pl. die '+esc(dePl(h))+'</small>':'')}
-  function spk(t){return canSpeak()?'<button class="spk big" data-say="'+esc(t)+'" aria-label="Listen again">🔊</button>':''}
+  function spk(t){return canSpeak()?'<button class="spk big" data-say="'+esc(t)+'" aria-label="Nochmal anhören">🔊</button>':''}
   function tapper(e,h,type){return function(x,p){if(panel.dataset.lock)return;panel.dataset.lock=1;var ok=pic.inside(e,p);pic.mark(e,ok?'good':'ring');if(!ok&&x&&x!==e)pic.add(x,'badr');rec(h,ok,1,type);say(h);fb(ok,full(h))}}
   function four(right,pool){var o=[];shuffle(pool).forEach(function(x){if(o.length<3&&x&&x!==right&&o.indexOf(x)<0)o.push(x)});return shuffle(o.concat([right]))}
   function mk(item){var t=item.type,e=item.e,h=e.word,P=deP(h);
-    if(t==='find')return {render:function(){panel.innerHTML=head(t,'Wo ist … <span class="hz tgt">'+esc(h)+'</span>?','Tap it in the picture.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(h)},tap:tapper(e,h,t)};
-    if(t==='listen'){var v=canSpeak();return {render:function(){panel.innerHTML=head(t,v?'Hör zu '+spk(h):'<span class="hz tgt">'+esc(mean(h)||h)+'</span>',v?'Listen and tap what you heard.':'No German voice on this device — tap what this means.')+'<div id="fb" class="fb"></div>';bindSpk(panel);if(v)say(h)},tap:tapper(e,h,t)}}
-    if(t==='name'){var os=shuffle(distract(h,allW,3).concat([h]));return {render:function(){panel.innerHTML=head(t,'Was ist das?','Choose the German word for the marked thing.')+opts(os);pic.mark(e);bind(h,function(ok){rec(h,ok,1,t);say(h);fb(ok,full(h))})}}}
-    if(t==='mean'){var m=mean(h),os2=four(m,distract(h,allW,6).map(mean));return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(h)+'</span> '+spk(h),'What does it mean?')+opts(os2);bindSpk(panel);pic.mark(e);if(S.set.speak)say(h);bind(m,function(ok){rec(h,ok,1,t);fb(ok,full(h))})}}}
-    if(t==='art')return {render:function(){panel.innerHTML=head(t,'<span class="gap">___</span> <span class="hz tgt">'+esc(P.n)+'</span>','der, die or das?')+opts(['der','die','das']);pic.mark(e);bind(P.a,function(ok){rec(h,ok,1,t);say(h);fb(ok,full(h))})}};
+    if(t==='find')return {render:function(){panel.innerHTML=head(t,'Wo ist … <span class="hz tgt">'+esc(h)+'</span>?','Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(h)},tap:tapper(e,h,t)};
+    if(t==='listen'){var v=canSpeak();return {render:function(){panel.innerHTML=head(t,v?'Hör zu '+spk(h):'<span class="hz tgt">'+esc(mean(h)||h)+'</span>',v?'Hör zu und tippe an, was du gehört hast.':'Auf diesem Gerät gibt es keine deutsche Stimme – tippe an, was das bedeutet.')+'<div id="fb" class="fb"></div>';bindSpk(panel);if(v)say(h)},tap:tapper(e,h,t)}}
+    if(t==='name'){var os=shuffle(distract(h,allW,3).concat([h]));return {render:function(){panel.innerHTML=head(t,'Was ist das?','Wähle das Wort für das markierte Ding.')+opts(os);pic.mark(e);bind(h,function(ok){rec(h,ok,1,t);say(h);fb(ok,full(h))})}}}
+    if(t==='mean'){var m=mean(h),os2=four(m,distract(h,allW,6).map(mean));return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(h)+'</span> '+spk(h),'Was bedeutet das? Wähle die englische Bedeutung.')+opts(os2);bindSpk(panel);pic.mark(e);if(S.set.speak)say(h);bind(m,function(ok){rec(h,ok,1,t);fb(ok,full(h))})}}}
+    if(t==='art')return {render:function(){panel.innerHTML=head(t,'<span class="gap">___</span> <span class="hz tgt">'+esc(P.n)+'</span>','der, die oder das?')+opts(['der','die','das']);pic.mark(e);bind(P.a,function(ok){rec(h,ok,1,t);say(h);fb(ok,full(h))})}};
     if(t==='plural'){var pl=dePl(h),n0=P.n,um=n0.replace(/a(?!.*[aou])/,'ä').replace(/o(?!.*[aou])/,'ö').replace(/u(?!.*[aou])/,'ü'),os3=four(pl,[n0+'e',n0+'en',n0+'er',n0+'s',n0+'n',um+'e',um+'er',um,n0]);
-      return {render:function(){panel.innerHTML=head(t,'ein'+(P.a==='die'?'e':'')+' '+esc(n0)+' → zwei <span class="gap">___</span>','Choose the plural.')+opts(os3);pic.mark(e);bind(pl,function(ok){rec(h,ok,1,t);say('zwei '+pl);fb(ok,full(h))})}}}
-    if(t==='type')return {render:function(){panel.innerHTML=head(t,'Was ist das?','Type the German word (the article is optional; ae, oe, ue, ss are fine).')+'<form class="tin"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deutsch"><button class="pri">Prüfen</button></form><div id="fb" class="fb"></div>';pic.mark(e);
-      $('.tin',panel).addEventListener('submit',function(ev){ev.preventDefault();if(panel.dataset.lock)return;var a=$('#ans').value.trim();if(!a)return;panel.dataset.lock=1;var ok=deNorm(a)===deNorm(h);rec(h,ok,2,t);say(h);fb(ok,full(h)+(ok?'':'<br><small>You wrote: '+esc(a)+'</small>'))});setTimeout(function(){try{$('#ans').focus({preventScroll:true})}catch(x){}},50)}};
+      return {render:function(){panel.innerHTML=head(t,'ein'+(P.a==='die'?'e':'')+' '+esc(n0)+' → zwei <span class="gap">___</span>','Wähle den Plural.')+opts(os3);pic.mark(e);bind(pl,function(ok){rec(h,ok,1,t);say('zwei '+pl);fb(ok,full(h))})}}}
+    if(t==='type')return {render:function(){panel.innerHTML=head(t,'Was ist das?','Tippe das Wort ein (Artikel freiwillig; ae, oe, ue, ss sind in Ordnung).')+'<form class="tin"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deutsch"><button class="pri">Prüfen</button></form><div id="fb" class="fb"></div>';pic.mark(e);
+      $('.tin',panel).addEventListener('submit',function(ev){ev.preventDefault();if(panel.dataset.lock)return;var a=$('#ans').value.trim();if(!a)return;panel.dataset.lock=1;var ok=deNorm(a)===deNorm(h);rec(h,ok,2,t);say(h);fb(ok,full(h)+(ok?'':'<br><small>Du hast geschrieben: '+esc(a)+'</small>'))});setTimeout(function(){try{$('#ans').focus({preventScroll:true})}catch(x){}},50)}};
     if(t==='where'){var w=deWhere(e),pool=[];['on','under','in','next','front'].forEach(function(k){var x=deWhere(e,k);if(x)pool.push(x)});c.inst.els.forEach(function(x){if(x.relOn&&x.relOn!==e.relOn){var y=deWhere(x);if(y)pool.push(y)}});var os4=four(w,pool);
-      return {render:function(){panel.innerHTML=head(t,'Wo ist <span class="hz tgt">'+esc(h)+'</span>?','Look at the picture. (auf, in, unter, neben, vor + Dativ)')+opts(os4);pic.mark(e);if(S.set.speak)say('Wo ist '+h+'?');bind(w,function(ok){rec(h,ok,1,t);var s=deWhereS(e);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span>')})}}}
+      return {render:function(){panel.innerHTML=head(t,'Wo ist <span class="hz tgt">'+esc(h)+'</span>?','Schau aufs Bild. (auf, in, unter, neben, vor + Dativ)')+opts(os4);pic.mark(e);if(S.set.speak)say('Wo ist '+h+'?');bind(w,function(ok){rec(h,ok,1,t);var s=deWhereS(e);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span>')})}}}
     if(t==='count'){var os5=[2,3,4,5,6].filter(function(x){return Math.abs(x-e.n)<=2}).slice(0,4).map(String);if(os5.indexOf(String(e.n))<0)os5[0]=String(e.n);
-      return {render:function(){panel.innerHTML=head(t,'Wie viele <span class="hz tgt">'+esc(dePl(h))+'</span> siehst du?','Count them.')+opts(os5);pic.mark(e);bind(String(e.n),function(ok){rec(h,ok,1,t);fb(ok,e.n+' '+esc(dePl(h))+' · '+full(h))})}}}
+      return {render:function(){panel.innerHTML=head(t,'Wie viele <span class="hz tgt">'+esc(dePl(h))+'</span> siehst du?','Zähle sie.')+opts(os5);pic.mark(e);bind(String(e.n),function(ok){rec(h,ok,1,t);fb(ok,e.n+' '+esc(dePl(h))+' · '+full(h))})}}}
     if(t==='doing'){var s6=DEACT[e.actW],os6=four(s6,Object.keys(DEACT).filter(function(a){return !conf(a,e.actW)}).map(function(a){return DEACT[a]}));
-      return {render:function(){panel.innerHTML=head(t,'Was macht <span class="hz tgt">'+esc(e.role)+'</span>?','What is the marked person doing?')+opts(os6);pic.mark(e);if(S.set.speak)say('Was macht '+e.role+'?');bind(s6,function(ok){rec(e.actW,ok,1,t);var s=deDoS(e);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span> <small>'+esc(e.actW)+' — '+esc(mean(e.actW))+'</small>')})}}}
+      return {render:function(){panel.innerHTML=head(t,'Was macht <span class="hz tgt">'+esc(e.role)+'</span>?','Was macht die markierte Person?')+opts(os6);pic.mark(e);if(S.set.speak)say('Was macht '+e.role+'?');bind(s6,function(ok){rec(e.actW,ok,1,t);var s=deDoS(e);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span> <small>'+esc(e.actW)+' — '+esc(mean(e.actW))+'</small>')})}}}
     if(t==='mood'){var g=WMOOD[e.mood][1],seen={},os7=[];seen[g]=1;shuffle(Object.keys(WMOOD)).forEach(function(w){var gg=WMOOD[w][1];if(os7.length<3&&!seen[gg]&&WORDS[w]){seen[gg]=1;os7.push(w)}});os7=shuffle(os7.concat([e.mood]));
-      return {render:function(){panel.innerHTML=head(t,'Wie fühlt sich <span class="hz tgt">'+esc(e.role)+'</span>?','Look at the face and the sign beside it.')+opts(os7);pic.mark(e);bind(e.mood,function(ok){rec(e.mood,ok,1,t);var s=deMoodS(e);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span> — '+esc(mean(e.mood)))})}}}
+      return {render:function(){panel.innerHTML=head(t,'Wie fühlt sich <span class="hz tgt">'+esc(e.role)+'</span>?','Schau auf das Gesicht und das Zeichen daneben.')+opts(os7);pic.mark(e);bind(e.mood,function(ok){rec(e.mood,ok,1,t);var s=deMoodS(e);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span> — '+esc(mean(e.mood)))})}}}
     if(t==='tf'){var tr=deSent(e,c.inst),okS=Math.random()<.5,st=tr;
       if(!okS){var sp=SP[e.key],o=pick(c.inst.els.filter(function(x){return x!==e&&x.t==='sp'&&WORDS[x.word]&&!conf(x.word,h)&&deP(x.word)}),Math.random);
-        if(sp.card&&sp.sent){var oc=pick(Object.keys(SP).filter(function(k){return SP[k].card&&SP[k].sent&&SP[k].w&&SP[k].w!==h&&k.split('_')[1]===e.key.split('_')[1]}),Math.random);st=oc?SP[oc].sent:tr}
+        if(sp.card&&sp.sent){var oc=pick(Object.keys(SP).filter(function(k){return SP[k].card&&SP[k].sent&&SP[k].w&&SP[k].w!==h&&!conf(SP[k].w,h)&&k.split('_')[1]===e.key.split('_')[1]}),Math.random);st=oc?SP[oc].sent:tr}
         else if(deWhereS(e)){var ks=['on','under','in','next'].filter(function(k){return k!==e.relKind});st=deCap(h)+' ist '+deWhere(e,pick(ks,Math.random))+'.'}
         else st=o?'Das ist '+deEin(o.word)+'.':tr;if(st===tr)okS=true}
-      return {render:function(){panel.innerHTML=head(t,'<span class="hz">'+esc(st)+'</span> '+spk(st),'Look at the marked thing. Is that right?')+opts(['richtig','falsch']);bindSpk(panel);pic.mark(e);if(S.set.speak)say(st);
+      return {render:function(){panel.innerHTML=head(t,'<span class="hz">'+esc(st)+'</span> '+spk(st),'Schau auf das Markierte. Stimmt das?')+opts(['richtig','falsch']);bindSpk(panel);pic.mark(e);if(S.set.speak)say(st);
         bind(okS?'richtig':'falsch',function(ok){rec(h,ok,1,t);fb(ok,(okS?'Das stimmt: ':'Richtig ist: ')+'<span class="hz">'+esc(tr)+'</span>')})}}}
     if(t==='build'){var sp2=SP[e.key],ti=sp2.tiles,bt=shuffle(ti.map(function(x,k){return k})),built=[];
-      return {render:function(){panel.innerHTML=head(t,'Bilde den Satz','Tap the words in the right order — the sentence for the marked picture.')+'<div class="build" id="bd"><span class="ph">…</span></div><div class="tiles">'+bt.map(function(k){return '<button class="tile" data-k="'+k+'">'+esc(ti[k])+'</button>'}).join('')+'</div><div class="row"><button class="ghost" id="undo">⌫ Zurück</button><button class="pri" id="chk">Prüfen</button></div><div id="fb" class="fb"></div>';pic.mark(e);
+      return {render:function(){panel.innerHTML=head(t,'Bilde den Satz','Tippe die Wörter in der richtigen Reihenfolge an – der Satz zum markierten Bild.')+'<div class="build" id="bd"><span class="ph">…</span></div><div class="tiles">'+bt.map(function(k){return '<button class="tile" data-k="'+k+'">'+esc(ti[k])+'</button>'}).join('')+'</div><div class="row"><button class="ghost" id="undo">⌫ Zurück</button><button class="pri" id="chk">Prüfen</button></div><div id="fb" class="fb"></div>';pic.mark(e);
         function draw(){$('#bd').innerHTML=built.length?built.map(function(k){return '<span class="bt">'+esc(ti[k])+'</span>'}).join(' '):'<span class="ph">…</span>';$$('.tile',panel).forEach(function(b){b.disabled=built.indexOf(+b.dataset.k)>=0||!!panel.dataset.lock})}
         $$('.tile',panel).forEach(function(b){b.addEventListener('click',function(){if(panel.dataset.lock)return;built.push(+b.dataset.k);draw()})});$('#undo').addEventListener('click',function(){if(panel.dataset.lock)return;built.pop();draw()});
         $('#chk').addEventListener('click',function(){if(panel.dataset.lock||!built.length)return;panel.dataset.lock=1;var ok=built.map(function(k){return ti[k]}).join(' ')===ti.join(' ');rec(h,ok,2,t);say(sp2.sent);draw();fb(ok,'<span class="hz">'+esc(sp2.sent)+'</span><br>'+full(h))})}}}
@@ -5043,7 +5107,7 @@ runToday=function(only){var stages=[],rounds={};TODAY={stage:'',left:0,t0:Date.n
     stages[si++](run)})()};
 /* the modes that need Chinese sentences are not offered here */
 var renderSceneViewD=renderSceneView;renderSceneView=function(){if(CUR&&/^(say|desc|hear)$/.test(CUR.mode))CUR.mode='quiz';renderSceneViewD();$$('#v-scenes .seg button').forEach(function(b){if(/^(say|desc|hear)$/.test(b.dataset.m))b.remove()})};
-if(typeof PHMODES!=='undefined')PHMODES=PHMODES.filter(function(m){return !/^(say|desc|hear)$/.test(m[0])}).map(function(m){return [m[0],m[2],{explore:'Explore',quiz:'Practise',match:'Match'}[m[0]],{explore:'Tap things, see the words',quiz:'10 mixed questions',match:'Join word and picture'}[m[0]]]});
+if(typeof PHMODES!=='undefined')PHMODES=PHMODES.filter(function(m){return !/^(say|desc|hear)$/.test(m[0])}).map(function(m){return [m[0],m[2],{explore:'Erkunden',quiz:'Üben',match:'Zuordnen'}[m[0]],{explore:'Antippen und Wörter ansehen',quiz:'10 gemischte Fragen',match:'Wort und Bild verbinden'}[m[0]]]});
 var drawReviewD=drawReview;drawReview=function(){drawReviewD();['rPair','rText','rLeech'].forEach(function(id){var b=$('#'+id);if(b){var c=b.closest('.rc')||b;c.remove()}})};
 /* 59 seconds: the word, or its English meaning */
 gPhrases=function(inst){return gNamed(inst).filter(function(e){return mean(e.word)}).map(function(e){return {k:'hint',t:mean(e.word),p:'',de:e.word,ok:gByWord(inst,e.word),refs:[],mute:1}})};

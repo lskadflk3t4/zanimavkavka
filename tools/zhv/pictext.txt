@@ -1,0 +1,126 @@
+# Writing inside the pictures (signs, boards, labels): Chinese <TAB> German <TAB> Russian.
+# Used by tools/debild/build.py and tools/rubild/build.py; 看图 keeps the Chinese. Keep the texts short: they must fit the sign.
+# Not listed = stays as it is (中文, 你好 on the "Chinese" cards, seals and single signs like 福).
+词典	Wörterbuch	Словарь
+奶	Milch	Молоко
+菜单	Karte	Меню
+商店	Laden	Магазин
+银行	Bank	Банк
+医院	Klinik	Больница
+学校	Schule	Школа
+超市	Markt	Маркет
+饭店	Restaurant	Ресторан
+图书馆	Bibliothek	Библиотека
+车	Bus	Авт.
+18路	Linie 18	№ 18
+你好！	Hallo!	Привет!
+学习汉语	Deutsch lernen	Учим русский
+试衣间	Anprobe	Примерочная
+汇率	Kurse	Курс
+美元	Dollar	Доллар
+欧元	Euro	Евро
+日元	Yen	Иена
+11月	November	Ноябрь
+9月	September	Сентябрь
+1月	Januar	Январь
+计划	Plan	План
+售票处	Fahrkarten	Касса
+出站口	Ausgang	Выход
+进站口	Eingang	Вход
+候车室	Wartesaal	Зал ожидания
+1号站台	Gleis 1	Путь 1
+登机口 A12	Gate A12	Выход A12
+登机口 12	Gate 12	Выход 12
+出发大厅	Abflug	Вылет
+到达大厅	Ankunft	Прилёт
+到达 ↓	Ankunft ↓	Прилёт ↓
+安检	Kontrolle	Досмотр
+候机室	Wartebereich	Зал ожидания
+换乘 ⇄	Umsteigen ⇄	Пересадка ⇄
+北京 → 上海	Berlin → Wien	Москва → Казань
+护照	Reisepass	Паспорт
+航班号	Flug	Рейс
+目的地	Ziel	Куда
+时间	Zeit	Время
+北京	Berlin	Москва
+上海	Wien	Казань
+广州	Zürich	Сочи
+西安	Köln	Омск
+公司	Firma	Фирма
+嘘	Pst!	Тсс!
+欢迎光临	Willkommen	Добро пожаловать
+酸奶	Joghurt	Йогурт
+汽水	Limo	Лимонад
+可乐	Cola	Кола
+矿泉	Mineral-	Минер.
+水	Wasser	Вода
+沐浴露	Duschgel	Гель
+油漆	Farbe	Краска
+买一送一	2 für 1	2 по цене 1
+一	Mo	пн
+二	Di	вт
+三	Mi	ср
+四	Do	чт
+五	Fr	пт
+六	Sa	сб
+日	So	вс
+六日	Sa So	сб вс
+星期	Woche	Неделя
+北	N	С
+南	S	Ю
+东	O	В
+西	W	З
+我	ich	я
+甜	süß	сладко
+我是学生。	Ich bin Student.	Я студент.
+词	Wort	слово
+哈	Ha	Ха
+哈哈	Haha	Ха-ха
+↻ 一遍	↻ 1×	↻ 1 раз
+数学	Mathe	Математика
+历史	Geschichte	История
+50页	S. 50	стр. 50
+音乐	Musik	Музыка
+画画	Kunst	Рисование
+体育	Sport	Спорт
+合同	Vertrag	Договор
+月	Monat	Месяц
+太平洋	Pazifik	Тихий океан
+大西洋	Atlantik	Атлантика
+印度洋	Indik	Индийский океан
++ 税 13%	+ MwSt. 13%	+ НДС 13%
+买	Kauf	Покупка
+买 9.9	Kauf 9,9	Покупка 9,9
+卖 10	Verkauf 10	Продажа 10
+房租	Miete	Аренда
+吃饭	Essen	Еда
+试	Test	Тест
+国际	International	Междунар.
+国内	Inland	Внутр.
+CA1501 → 上海	LH1501 → Wien	SU1501 → Казань
+MU5101 → 广州	LX5101 → Zürich	S75101 → Сочи
+CZ3101 → 成都	OS3101 → Graz	UT3101 → Уфа
+明天	morgen	завтра
+停!	Halt!	Стоп!
+门诊	Ambulanz	Приём
+长途汽车站	Busbahnhof	Автовокзал
+¥ 2000 / 月	€ 800 / Monat	₽ 40000 / мес.
+发票	Rechnung	Счёт
+新!	Neu!	Новинка!
+托运	Gepäck	Багаж
+补票	Nachlösen	Доплата
+税	Steuer	Налог
+入口 7:00	Einlass 7:00	Вход 7:00
+不是我!	Ich nicht!	Не я!
+声明	Erklärung	Заявление
+胃 ↓	Magen ↓	Желудок ↓
+证券	Aktien	Акции
+资产	Aktiva	Активы
+负债	Passiva	Пассивы
+炼乳	Kondensmilch	Сгущёнка
+清仓 -70%	Räumung -70%	Распродажа -70%
+超市 · 欢迎光临	Supermarkt · Willkommen	Супермаркет · Добро пожаловать
+服装店	Mode	Одежда
+银行 · BANK	BANK	БАНК
+Vaterseite	Vaterseite	со стороны отца
+Mutterseite	Mutterseite	со стороны матери
