@@ -220,6 +220,13 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
   - A tap takes the thing nearest to the finger; several small things side by side → it zooms in first. Labels keep their size and more of them show as you zoom in.
   - Picture list: groups (Orte, Themen, HSK 1–3, 4–5, 6–9, Verwechselbar), two columns. Android Back goes from a picture to the list, at the same place.
 
+- **Richer pictures (December 2026)** — `tools/zhv/world/*.js`, put in by `python3 tools/zhv/world.py` (after apply / skills / game, before `phone.py`).
+  - **Card drawings live in the rooms:** every word card without its background is a sprite `q_<family>_<name>` (things, and small scenes with people such as 切, 头痛, 退货), with the card's own sentence, tiles and German. `world.boxes.json` holds their outlines; rebuild it with `python3 tools/zhv/world_boxes.py` (needs playwright) when cards change. Deck words shown in the 16 places: 304 → 623.
+  - **Look inside:** 冰箱, 橱柜, 衣柜, 行李箱 and 工具箱 open as pictures of their own (🔍 in Erkunden; phone list: group *Innen*).
+  - **People:** new figure (two eyes, brows, more hair styles, patterns, shorts for boys, beards), more roles (叔叔, 阿姨, 客人, 顾客, 同学 …) and **moods** read off the face with a sign beside the head (26 words: 高兴, 紧张, 害羞, 困, 饿 …; question type *怎么了？*, also in true/false and sentence building).
+  - **Level switch:** *Wörter in den Bildern* — Alle / HSK 1–3 / 4–5 / 6–9 (`S.set.band`); furniture stays, the things, small scenes, actions and moods follow the level.
+  - **Look:** wall and floor shading, window light, skirting, skyline and hills; street with houses bigger than people; fixes (no clock in the air while waiting, no bread on the fridge, clocks inside the frame); redrawn supermarket shelf and wheelchair.
+
 ## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
 
 `apps/motion.html`, built by `python3 tools/motion/build.py` from `tools/motion/data.py` with the shared engine in `tools/ruth/engine.js`.
