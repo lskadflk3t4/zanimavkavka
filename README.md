@@ -246,6 +246,15 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
 - The marked thing: strong ring, dimmed surroundings, an enlarged view in a corner for people, picture cards and very small things (not in the phone layout, which zooms by itself), name tags for people the question calls by name.
 - Left / right / middle questions do not use abstract picture cards.
 
+## 看图: a fixed set of checked pictures
+
+The living pictures are no longer made up on the spot: only the versions listed in `tools/zhv/freeze/frozen.txt` are shown (890: 6 per place at "all words", 5 / 3 / 3 at the three levels, enough versions of every card page that each word is in one; every word that could be in a picture before still is). Review words still decide which version of a place you get; "Neues Bild" goes through all versions before repeating.
+- `pick.py` chooses the versions (60 candidates per place and level, the problem-free ones that show most words) and keeps lines with hand corrections.
+- `check.py` checks every version as shown: things hidden behind others (on pixels), cut off, too small, the same person twice, untrue place hints; `--sheets DIR` draws numbered review sheets; `zhv debild rubild` checks the German and Russian drills too (they pick another item at a few places).
+- Corrections in `frozen.txt` name a drawing by its place (`soap@583,552:size=1.8`, `apple@860,580:nohs`, `…:drop`, `…:move=dx,dy`, `…:ok`), so they work in all three drills. `FZNO` in `frozen.js` keeps absurd picture cards out of a place (a window lying on the bedroom floor, a mountain on the park lawn).
+- Also fixed for all pictures: a thing lying on something is drawn in front of it (the cat on the sofa was hidden behind it); a thing mostly outside the picture (the ceiling lamp) is never asked for.
+- Order after any change to 看图: `phone.py`, `precise.py`, `freeze/freeze.py`, `freeze/check.py`, then `tools/debild/build.py` and `tools/rubild/build.py`. If check.py says a picture "changed since checked", the generator changed: run `pick.py` again and look at the sheets.
+
 ## Deutsch · Bilder (German picture words)
 
 `apps/debild.html` is made from `apps/zhv.html` by `python3 tools/debild/build.py` — run it after every change to 看图 (after `tools/zhv/phone.py`). Same pictures, rooms, look-inside pictures, phone layout, 59-second game and daily plan; own progress (`debild-v1`).
