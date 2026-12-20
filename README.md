@@ -238,6 +238,14 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
   - **Level switch:** *Wörter in den Bildern* — Alle / HSK 1–3 / 4–5 / 6–9 (`S.set.band`); furniture stays, the things, small scenes, actions and moods follow the level.
   - **Look:** wall and floor shading, window light, skirting, skyline and hills; street with houses bigger than people; fixes (no clock in the air while waiting, no bread on the fridge, clocks inside the frame); redrawn supermarket shelf and wheelchair.
 
+## 看图: fair taps, true place hints, a clear marker
+
+`tools/zhv/precise.js` (put into `apps/zhv.html` by `python3 tools/zhv/precise.py`, run last, after `phone.py`; then both `build.py` for German and Russian).
+- A tap counts on every thing that shows the word asked for (a second chair, the dog on the 喂狗 card, a book in a hand, a second person doing the same). `PXW` lists things a drawing shows that the tracer in `vis.js` cannot see.
+- `pxFix` checks every 在…旁边 / 上 / 下 / 前面 against the real positions in the generated picture; an untrue hint is pointed at the nearest thing or dropped. Wrong answers of "Wo ist es?" that are true as well are not offered (`pxAlso`).
+- The marked thing: strong ring, dimmed surroundings, an enlarged view in a corner for people, picture cards and very small things (not in the phone layout, which zooms by itself), name tags for people the question calls by name.
+- Left / right / middle questions do not use abstract picture cards.
+
 ## Deutsch · Bilder (German picture words)
 
 `apps/debild.html` is made from `apps/zhv.html` by `python3 tools/debild/build.py` — run it after every change to 看图 (after `tools/zhv/phone.py`). Same pictures, rooms, look-inside pictures, phone layout, 59-second game and daily plan; own progress (`debild-v1`).
