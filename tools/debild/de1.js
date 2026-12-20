@@ -23,3 +23,5 @@ SCENES.forEach(function(sc){sc.place=dm(sc.place)||sc.en.split(' · ')[0];
 })();
 var spZ=sp;sp=function(key,w,bw,bh,d,c){spZ(key,DEMAP[w]||(/[一-鿿]/.test(w)?'':w),bw,bh,d,c)};
 isSent=function(h){return !!W(h).s||/[.?!…]$/.test(h)||h.split(' ').length>4};
+/* writing inside the pictures in this drill's language (tools/zhv/pictext.txt) */
+var PICTX=/*@@PX@@*/{};var T0px=T;T=function(x,y,s,txt,fs){var t=PICTX[txt];if(t==null)return T0px.apply(this,arguments);var a=[].slice.call(arguments),z=String(txt),n=z.replace(/[\x00-\u02ff]/g,'').length+(z.length-z.replace(/[\x00-\u02ff]/g,'').length)*.55;a[3]=t;a[4]=Math.max(7,+(fs*Math.min(1,(n+1.5)/(t.length*.56))).toFixed(1));return T0px.apply(this,a)};
