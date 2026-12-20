@@ -164,14 +164,14 @@ function phSheet(){phSheetClose();var c=CUR,modes=!!$('#v-scenes .shead'),sh=phS
   PHS=document.createElement('div');PHS.className='sheetb phsheet';
   PHS.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+(modes?'Modus wählen':'Einstellungen')+'"><div class="phg" aria-hidden="true"></div>'+
     (modes?'<div class="phmodes">'+PHMODES.map(function(m){return '<button type="button" data-m="'+m[0]+'" aria-pressed="'+(m[0]===c.mode)+'"><b><span class="hz">'+m[1]+'</span> '+m[2]+'</b><small>'+m[3]+'</small></button>'}).join('')+'</div>':'')+
-    '<div class="phacts">'+(modes&&$('#gone')?'<button type="button" class="ghost" data-a="game">⏱ 59-Sekunden-Spiel</button>':'')+(fab?'<button type="button" class="ghost" data-a="gram">💡 Grammatik</button>':'')+'</div>'+
-    sw('py',!!S.set.py,'拼音 Pinyin zeigen')+sw('tc',!!S.set.tc,'声调 Pinyin nach Ton färben')+sw('speak',!!S.set.speak,'🔊 Automatisch vorlesen')+'</div>';
+    '<div class="phacts">'+(modes&&$('#gone')?'<button type="button" class="ghost" data-a="game">'+$('#gone').textContent+'</button>':'')+(fab?'<button type="button" class="ghost" data-a="gram">💡 Grammatik</button>':'')+'</div>'+
+    (modes&&$('#gone')?sw('gt',gTimed(),'⏱ Spiel auf Zeit (59 Sekunden)'):'')+sw('py',!!S.set.py,'拼音 Pinyin zeigen')+sw('tc',!!S.set.tc,'声调 Pinyin nach Ton färben')+sw('speak',!!S.set.speak,'🔊 Automatisch vorlesen')+'</div>';
   document.body.appendChild(PHS);
   PHS.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===PHS)return phSheetClose();if(!b)return;
     if(b.dataset.m){phSheetClose();if(c.mode!==b.dataset.m){c.mode=b.dataset.m;renderSceneView();window.scrollTo(0,0)}return}
     if(b.dataset.a==='game'){phSheetClose();$('#gone').click();return}
     if(b.dataset.a==='gram'){phSheetClose();if(fab)fab.click();return}
-    if(b.dataset.sw){$({py:'#setPy',tc:'#setTc',speak:'#setSp'}[b.dataset.sw]).click();b.setAttribute('aria-pressed',String(!!S.set[b.dataset.sw]))}});
+    if(b.dataset.sw){$({py:'#setPy',tc:'#setTc',speak:'#setSp',gt:'#gtog'}[b.dataset.sw]).click();b.setAttribute('aria-pressed',String(!!S.set[b.dataset.sw]));if(b.dataset.sw==='gt')$('[data-a=game]',PHS).textContent=$('#gone').textContent}});
   addEventListener('keydown',function esc1(e){if(!PHS){removeEventListener('keydown',esc1,true);return}if(e.key==='Escape'){e.stopPropagation();phSheetClose()}},true)}
 /* ---------- one screen: what is hidden around it, and Back (Android) returns to the picture list ---------- */
 var PHO=false,phListY=0,phRet=false;

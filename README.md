@@ -212,6 +212,7 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
   - Everything in the picture that fits counts as right. In `game_hints.txt` each clue lists all words that fit it; places are read off the picture.
   - Random pictures (16 rooms and places, and the body) from the card above the pictures, or one picture with ⏱ on its page.
   - Wrong words go to the mistakes list; the review dates do not change. The clock stops when you leave the page.
+  - **⏱ on / off** (`S.set.gt`; switch under the game card, beside the game button of a picture, in the phone sheet and in the game itself): off = no countdown and no pause; after a mistake the answer and its meaning stay until you tap on; **Fertig** ends the round. The best result only counts rounds with the clock.
 
 - **Phone layout (December 2026)** — `tools/zhv/phone.js` + `tools/zhv/phone.css`, put in by `python3 tools/zhv/phone.py` (run it last, after the game). Reference screen: Galaxy S25, 360 × 780 CSS px, upright and sideways. Screens wider than 640 px are unchanged.
   - One screen per picture: slim bar, picture, question, answers; **Prüfen / Weiter** is always the big button at the bottom (`__dpDockNext` in `shell/src/drill-code.js`). Modes, 59-second game, 💡 and the pinyin / sound switches are in the sheet behind the mode button.
