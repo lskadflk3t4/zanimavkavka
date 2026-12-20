@@ -3532,7 +3532,7 @@ function Pic(host,inst,opt){opt=opt||{};var vb=inst.scene.vb||[0,0,1200,760];
 function where(e){var r=e.relKind;if(r==='on'||r==='in'||r==='hang')return e.rel.replace(/^在/,'');if(r==='sky')return '天上';if(r==='grass')return '草地上';if(r==='road')return '路上';return '这儿'}
 function okEl(e){return e.t==='person'||(e.t==='sp'&&!SP[e.key].zone&&!SP[e.key].face&&e.box[2]<520&&e.box[3]<330)}
 function nameOf(e){return e.t==='person'?e.role:e.word}
-function positions(inst){var L=inst.els.filter(function(e){return e.uniq&&!e.nohs&&WORDS[nameOf(e)]&&okEl(e)}),out=[];
+function positions(inst){var L=inst.els.filter(function(e){return e.uniq&&!e.nohs&&WORDS[nameOf(e)]&&okEl(e)&&pxOKref(e)}),out=[];
   function vov(a,b){var t=Math.max(a.box[1],b.box[1]),bt=Math.min(a.box[1]+a.box[3],b.box[1]+b.box[3]);return (bt-t)/Math.min(a.box[3],b.box[3])}
   function hov(a,b){var l=Math.max(a.box[0],b.box[0]),r=Math.min(a.box[0]+a.box[2],b.box[0]+b.box[2]);return (r-l)/Math.min(a.box[2],b.box[2])}
   for(var i=0;i<L.length;i++)for(var j=0;j<L.length;j++){if(i===j)continue;var a=L[i],b=L[j];
@@ -3541,7 +3541,7 @@ function positions(inst){var L=inst.els.filter(function(e){return e.uniq&&!e.noh
     if(hov(a,b)>.4&&a.box[1]+a.box[3]<=b.box[1]+14&&(a.relKind!=='on'||a.relOn!==nameOf(b)))out.push({a:a,b:b,r:'上面'});
     if(hov(a,b)>.4&&b.box[1]+b.box[3]<=a.box[1]+14&&a.relKind!=='under')out.push({a:a,b:b,r:'下面'})}
   return out}
-function middles(inst){var L=inst.els.filter(function(e){return e.uniq&&!e.nohs&&WORDS[nameOf(e)]&&okEl(e)}),out=[];
+function middles(inst){var L=inst.els.filter(function(e){return e.uniq&&!e.nohs&&WORDS[nameOf(e)]&&okEl(e)&&pxOKref(e)}),out=[];
   function row(a,b){var t=Math.max(a.box[1],b.box[1]),bt=Math.min(a.box[1]+a.box[3],b.box[1]+b.box[3]);return (bt-t)/Math.min(a.box[3],b.box[3])>.4}
   L.forEach(function(x){var lefts=L.filter(function(a){return a!==x&&row(a,x)&&a.box[0]+a.box[2]<x.box[0]+4}),rights=L.filter(function(b){return b!==x&&row(b,x)&&b.box[0]>x.box[0]+x.box[2]-4});
     if(lefts.length&&rights.length){var a=lefts.sort(function(p,q){return (q.box[0]+q.box[2])-(p.box[0]+p.box[2])})[0],b=rights.sort(function(p,q){return p.box[0]-q.box[0]})[0];out.push({x:x,a:a,b:b})}});return out}
@@ -3717,7 +3717,7 @@ function quiz(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
     if(t==='type')return {render:function(){panel.innerHTML=head(t,'这是什么？','Gib das Pinyin (Töne freiwillig) oder die Schriftzeichen ein.')+'<form class="tin"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pinyin / 汉字"><button class="pri">Prüfen</button></form><div id="fb" class="fb"></div>';pic.mark(e);
       $('.tin',panel).addEventListener('submit',function(ev){ev.preventDefault();if(panel.dataset.lock)return;var a=$('#ans').value.trim();if(!a)return;panel.dataset.lock=1;var ok=a===e.word||(normPy(a)&&normPy(a)===normPy(W(e.word).p));
         rec(e.word,ok,2,t);say(e.word);fb(ok,wordChip(e.word)+' — '+esc(mean(e.word))+(ok?'':'<br><small>Du hast geschrieben: '+esc(a)+'</small>'))});setTimeout(function(){try{$('#ans').focus({preventScroll:true})}catch(x){}},50)}};
-    if(t==='where'){var rels=[];c.inst.els.forEach(function(x){if(x.rel&&x.rel!==e.rel&&rels.indexOf(x.rel)<0&&x.relKind!=='b')rels.push(x.rel)});
+    if(t==='where'){var rels=[];c.inst.els.forEach(function(x){if(x.rel&&x.rel!==e.rel&&rels.indexOf(x.rel)<0&&x.relKind!=='b'&&!pxAlso(c.inst,e,x))rels.push(x.rel)});
       ['在桌子上','在椅子下面','在床旁边','在冰箱里','在墙上','在书架上'].forEach(function(r){if(r!==e.rel&&rels.indexOf(r)<0)rels.push(r)});var os2=shuffle(shuffle(rels).slice(0,3).concat([e.rel]));
       return {render:function(){panel.innerHTML=head(t,wordChip(e.word,'tgt')+'在哪儿？','Wo ist es? Schau aufs Bild.')+opts(os2,function(o){return hz(o)})+'<div id="fb" class="fb"></div>';if(S.set.speak)say(e.word+'在哪儿？');
         bindOpts(e.rel,function(ok){rec(e.word,ok,1,t);if(e.relOn&&WORDS[e.relOn]&&ok&&AL(e.relOn))grade(e.relOn,true,1,t);pic.mark(e,'good');say(relSentence(e));fb(ok,hz(relSentence(e))+(e.relOn&&WORDS[e.relOn]?' · '+wordChip(e.relOn)+' '+esc(mean(e.relOn)):''))})}}}
@@ -4974,6 +4974,73 @@ var drawScenesW=drawScenes;drawScenes=function(){if(!PH()||(CUR&&CUR.view==='sce
   if(phRet){phRet=false;var y=phListY;window.scrollTo(0,y);setTimeout(function(){if(!CUR)window.scrollTo(0,y)},30)}phSync()};
 (function(){var s=document.createElement('style');s.id='zhv-phone';s.textContent=".phb,.phgr{display:none}\n@media (max-width:640px),(pointer:coarse) and (max-height:500px){\n#v-scenes>.lead{font-size:.88rem;line-height:1.4;margin:0 0 10px}\n.gcard{padding:8px 12px;margin:0 0 10px;gap:10px}.gcard small{display:none}.gcard b{font-size:.98rem}.gci{font-size:1.4rem}.gcp{width:36px;height:36px}.gtime{margin:0 0 10px;padding:4px 12px;font-size:.9rem}\n.phgr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -10px 6px;padding:6px 10px}\n.phgr::-webkit-scrollbar{display:none}\n.phgr button{appearance:none;flex:none;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 14px;font:600 .88rem system-ui,sans-serif}\n.phgr button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}\n#v-scenes>.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}\n#v-scenes .scard{border-radius:14px;padding-bottom:9px;gap:5px}\n#v-scenes .scard svg{aspect-ratio:1200/680}\n.scard .sn{padding:0 9px;font-size:1rem;line-height:1.25}.scard .sn small{display:block;font-size:.78rem}.scard .sn .py{font-size:.78rem}\n.scard .bar{margin:auto 9px 0;height:6px}.scard .pc{padding:0 9px;font-size:.74rem}\nbody.zvs header.top,body.zvs nav.tabs,body.zvs .dp-head,body.zvs .dph-secs,body.zvs .shead,body.zvs #panel .todaybar{display:none!important}\nbody.zvs .wrap{padding:0 10px 12px}\n.phb,body.zvs .todaybar{display:flex;align-items:center;gap:4px;height:48px;margin:0 -10px;padding:0 6px;box-sizing:border-box;background:none;border:0;border-radius:0;flex-wrap:nowrap}\n.pht{flex:1;min-width:0;line-height:1.15;padding:0 2px}.pht b{display:block;font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pht small{display:block;font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.phi{appearance:none;flex:none;width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--ink);display:grid;place-items:center;padding:0;font-size:1.3rem;line-height:1}\n.phi svg,.phm svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.phi.out .pl{display:none}.phi.out{color:var(--accent);background:var(--accent-soft)}\n.phm{appearance:none;flex:none;display:flex;align-items:center;gap:4px;height:40px;border:1.5px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 .86rem system-ui,sans-serif;padding:0 5px 0 11px}.phm svg{width:18px;height:18px}\nbody.zvs .todaybar b{display:none}body.zvs .todaybar span{font-weight:700;font-size:.92rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}body.zvs .todaybar span.muted{display:none}body.zvs .todaybar .ghost{margin:0 4px 0 0;min-height:38px;padding:4px 12px}\n.picw.phs{overflow:hidden;border-radius:0;border:0;box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line);margin:0 -10px;background:var(--sheet);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}\nbody.zvs #picHost{position:sticky;top:0;z-index:4}\n.phs svg.pic{width:100%;height:100%;min-width:0}\n.phs svg.pic .ring,.phs svg.pic .good,.phs svg.pic .badr,.phs svg.pic .refr{vector-effect:non-scaling-stroke;stroke-width:3px}\n.phs svg.pic .ring{stroke:#e8930a;stroke-dasharray:9 5}.phs svg.pic .refr{stroke-dasharray:6 5}.phs svg.pic .badr{stroke-dasharray:5 4}\n.phs:before,.phs:after{content:\"\";position:absolute;top:0;bottom:0;width:16px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}\n.phs:before{left:0;background:linear-gradient(90deg,rgba(20,26,24,.28),transparent)}.phs:after{right:0;background:linear-gradient(270deg,rgba(20,26,24,.28),transparent)}\n.phs.morel:before,.phs.morer:after{opacity:1}\n.phmsg{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;background:rgba(28,36,33,.88);color:#fff;border-radius:999px;padding:5px 12px;font:600 .8rem system-ui,sans-serif;white-space:nowrap;pointer-events:none}.phmsg[hidden]{display:none}\nbody.zvs .sbody .panel{border:0;border-radius:0;background:none;padding:8px 0 4px;margin:0}\nbody.zvs .panel:not(#panel),body.zvs #v-scenes>.panel{margin-top:6px}\nbody.zvs .qh{font-size:.72rem;line-height:1.3}\nbody.zvs .qp{font-size:1.4rem;line-height:1.25;margin:1px 0}body.zvs .qp.ctx{font-size:1.25rem}\nbody.zvs .qs{font-size:.86rem;line-height:1.35;margin-bottom:7px}\nbody.zvs .opts{grid-template-columns:1fr 1fr;gap:7px}\nbody.zvs .opt{min-height:52px;padding:6px 10px;font-size:1.15rem;overflow-wrap:anywhere}\nbody.zvs .fb{margin-top:8px;font-size:.98rem;line-height:1.4}body.zvs .fb.ok,body.zvs .fb.bad{padding:8px 11px}\nbody.zvs .tiles{gap:7px;margin-top:8px}body.zvs .tile{font-size:1.2rem;padding:4px 12px;min-height:46px}\nbody.zvs .build{min-height:46px;padding:5px 9px;font-size:1.25rem}\nbody.zvs .row{margin-top:8px}body.zvs .dsel{margin:3px 0}body.zvs .dsel>span{display:none}body.zvs .dsel button{min-height:36px}\nbody.zvs .chips.mt{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px}body.zvs .chip.big{font-size:1.1rem;padding:5px 6px;min-height:50px}\nbody.zvs .chip{min-height:42px}\nbody.zvs .sbody .wcard .big{font-size:1.75rem;gap:8px}body.zvs .wcard .pyl{font-size:1.05rem}body.zvs .wcard .mn{font-size:1rem;margin:0 0 6px}body.zvs .sent{font-size:1.12rem;padding:6px 10px}body.zvs .sub{margin:6px 0 0}body.zvs .wcard .spk{flex:none;width:40px;height:40px}\nbody.zvs .hint{font-size:.88rem;margin:0 0 4px}\nbody.zvs .tog{width:calc(50% - 3px);min-height:40px;margin:0;font-size:.82rem;line-height:1.2}\nbody.zvs .rev{grid-template-columns:1fr}\nbody.zvs [data-lock] .tiles,body.zvs [data-lock] .tiles+.row,body.zvs [data-lock] .tin .pri,body.zvs [data-lock] #chk{display:none}\n.phsheet .sheet{padding:6px 14px calc(16px + env(safe-area-inset-bottom,0px))}\n.phg{width:38px;height:4px;border-radius:9px;background:var(--line);margin:2px auto 10px}\n.phmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.phmodes button{appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 11px;min-height:62px;font:inherit}.phmodes b{display:block;font-size:.98rem}.phmodes small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3;margin-top:1px}\n.phmodes button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}\n.phsheet .wband{margin:10px 0 0}.phsheet .wband button{min-height:40px}#v-scenes>.wband{margin:0 0 8px;font-size:.82rem}#v-scenes>.wband span{flex-basis:100%;margin:0}\n.phacts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.phacts .ghost{flex:1;min-height:46px;white-space:nowrap}\n.phsw{appearance:none;display:flex;align-items:center;width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;padding:4px 2px}.phsw:first-of-type{border-top:0}.phsw span{flex:1}\n.phsw i{flex:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}.phsw i:after{content:\"\";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--sheet);transition:transform .15s}.phsw[aria-pressed=true] i{background:var(--accent)}.phsw[aria-pressed=true] i:after{transform:translateX(18px)}\n}\n@media (min-width:560px) and (max-height:500px) and (pointer:coarse){\nbody.zvs .wrap{padding:0 10px 0;max-width:none}\nbody.zvs .phb,body.zvs .todaybar{height:42px}\nbody.zvs .sbody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px;align-items:start}\nbody.zvs .picw.phs{margin:0 0 0 -10px}\nbody.zvs .sbody .panel{height:calc(var(--phvh,100vh) - 42px);overflow:auto;position:static;max-height:none;padding:4px 0 70px;overscroll-behavior:contain}\nbody.zvs .dp-dock{left:auto;right:10px;bottom:8px;width:calc((100% - 30px)*.408)}body.zvs .dp-dock button{flex:1;min-height:46px}\n}";document.head.appendChild(s)})();
 /*</zhv-phone>*/
+/*<zhv-precise>*/
+/* ===== 看图: fair taps, true place hints, a clear marker (tools/zhv/precise.py puts this file into apps/zhv.html, last) =====
+   1. A tap counts when it lands on ANY thing that shows the word asked for: the second chair, the dog on the 喂狗 card,
+      the book in someone's hand, a second person doing the same thing. The one tapped turns green as well.
+   2. "在…旁边 / 上 / 下 / 前面" is checked against where the things really are in this picture. A hint that is not true here is
+      replaced by the nearest thing or dropped; wrong answers that happen to be true as well are not offered.
+   3. The marked thing gets a strong ring, the rest of the picture is dimmed a little, small things are shown enlarged in a
+      corner, and a person the question calls by name (弟弟, 爸爸) wears a name tag.
+   4. Left / right / middle questions use things you can recognise: no abstract picture cards.
+   Works unchanged in Deutsch · Bilder and Русский · Картинки. */
+var PXW={'踢':['足球']};
+function pxShows(x,h){if(!x||!h)return false;if(x.word===h)return true;var d=null;try{d=vDrawn(x)}catch(_){}if(d&&d[h])return true;var w=x.word||x.actW;return !!(PXW[w]&&PXW[w].indexOf(h)>=0)}
+function pxAlts(inst,e){if(e.t==='person')return inst.els.filter(function(x){return x!==e&&x.t==='person'&&x.box&&e.actW&&x.actW===e.actW});
+  return inst.els.filter(function(x){return x!==e&&x.box&&pxShows(x,e.word)})}
+function pxNoun(h){var w=WORDS[h],m=w&&w.m&&w.m[0]||'';return /^(der|die|das)\s/.test(m)||/^(der|die|das)\s/.test(h)||(typeof RUN!=='undefined'&&!!RUN[h])}
+function pxOKref(e){return e.t==='person'||!SP[e.key]||!SP[e.key].card||pxNoun(e.word)}
+function pxGap(b,q){return [Math.max(0,q[0]-(b[0]+b[2]),b[0]-(q[0]+q[2])),Math.max(0,q[1]-(b[1]+b[3]),b[1]-(q[1]+q[3]))]}
+function pxHolds(b,q,kd,tol){tol=tol||1;var cx=b[0]+b[2]/2,by=b[1]+b[3],g=pxGap(b,q),m=Math.max(12,b[2]*.3)*tol;
+  if(kd==='on'||kd==='hang')return cx>=q[0]-m&&cx<=q[0]+q[2]+m&&by<=q[1]+q[3]*.75+(tol-1)*40&&by>=q[1]-45*tol;
+  if(kd==='next'||kd==='nextb')return g[0]<=80*tol&&g[1]<=90*tol;
+  if(kd==='under')return cx>=q[0]-m&&cx<=q[0]+q[2]+m&&by>=q[1]+q[3]*.5;
+  if(kd==='in')return cx>=q[0]-30*tol&&cx<=q[0]+q[2]+30*tol&&b[1]>=q[1]-30*tol&&by<=q[1]+q[3]+30*tol;
+  if(kd==='front')return g[0]<=80*tol&&by>=q[1]+q[3]-40*tol;
+  return true}
+function pxFix(inst){var els=inst.els,roles=els.filter(function(x){return x.t==='person'&&x.role}).map(function(x){return x.role});
+  function drop(e){e.rel='';e.relKind=null;delete e.relOn}
+  function near(e){var best=null,bd=1e9;els.forEach(function(c){if(c===e||c.t!=='sp'||!c.uniq||c.nohs||!c.box||!WORDS[c.word]||!SP[c.key]||SP[c.key].zone||SP[c.key].face||SP[c.key].card||!pxNoun(c.word))return;
+      if(c.box[2]*c.box[3]<e.box[2]*e.box[3]*.6||c.box[2]>520||!pxHolds(e.box,c.box,'next',.6))return;var d=pxGap(e.box,c.box);d=d[0]+d[1];if(d<bd){bd=d;best=c}});
+    if(best&&/^在/.test(e.rel||'在')){e.rel='在'+best.word+'旁边';e.relKind='next';e.relOn=best.word}else drop(e)}
+  els.forEach(function(e){var kd=e.relKind;if(e.t!=='sp'||!e.box||!/^(on|next|nextb|under|in|front|hang)$/.test(kd||'')||(!e.rel&&!e.relOn))return;
+    if(!e.relOn){if(roles.some(function(r){return (e.rel||'').indexOf(r)>=0}))return;if(/^在(上|下|里|旁边|前面|后面)$/.test(e.rel||'')){if(kd==='next'||kd==='front')near(e);else drop(e)}return}
+    var R=els.filter(function(x){return x!==e&&x.box&&x.word===e.relOn});
+    if(!R.length){if(kd==='next'||kd==='nextb'||kd==='front')near(e);return}
+    if(R.some(function(r){return pxHolds(e.box,r.box,kd)}))return;
+    if(kd==='next'||kd==='nextb'||kd==='front')near(e);else drop(e)});
+  return inst}
+/* could the place of x be said about e as well? then it is no wrong answer */
+function pxAlso(inst,e,x){if(!e.box)return false;if(!x.relOn)return !!x.relKind&&x.relKind===e.relKind;
+  return inst.els.some(function(r){return r!==e&&r.box&&r.word===x.relOn&&pxHolds(e.box,r.box,x.relKind,1.6)})}
+var generatePx=generate;generate=function(a,b,c){return pxFix(generatePx(a,b,c))};
+if(typeof gByWord==='function'){gByWord=function(inst,w){var A=[w].concat(GALSO[w]||[]);return inst.els.filter(function(e){return e.box&&(e.word||e.t==='person')&&A.some(function(a){return pxShows(e,a)})&&(e.t==='person'||WORDS[e.word])})}}
+var PicPx=Pic;
+Pic=function(host,inst,opt){var api=PicPx(host,inst,opt),in0=api.inside,mark0=api.mark,add0=api.add,clear0=api.clear,alt=null,svg=api.svg,vb=inst.scene.vb||[0,0,1200,760];
+  function hl(){return svg.querySelector('.hl')}
+  function lOff(){var w=host.querySelector('.pxl');if(w)w.remove()}
+  function tOff(){[].slice.call(svg.querySelectorAll('.tag.pxt')).forEach(function(t){t.remove()})}
+  function spot(e){var b=e.box,h=hl();if(!h)return;var x=b[0]-6,y=b[1]-6,w=b[2]+12,ht=b[3]+12,s='';
+    if(b[2]*b[3]<vb[2]*vb[3]*.3)s+='<path class="pxdim" fill-rule="evenodd" d="M'+(vb[0]-2000)+' '+(vb[1]-2000)+'h'+(vb[2]+4000)+'v'+(vb[3]+4000)+'h'+(-(vb[2]+4000))+'z M'+x+' '+y+'h'+w+'v'+ht+'h'+(-w)+'z"/>';
+    s+='<rect class="pxhalo" x="'+x+'" y="'+y+'" width="'+w+'" height="'+ht+'" rx="12"/>';h.insertAdjacentHTML('afterbegin',s)}
+  function loupe(e){lOff();if(typeof PH==='function'&&PH())return;if(api.isFS&&api.isFS())return;var wrap=host.querySelector('.picw');if(!wrap)return;
+    var r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal,k=r.width/(v&&v.width||vb[2]),b=e.box,bw=b[2]+28,bh=b[3]+28;
+    var rich=e.t==='person'||(SP[e.key]&&(SP[e.key].card||SP[e.key].face));if(rich?(b[3]*k>=120&&b[2]*k>=80):Math.max(b[2],b[3])*k>=46)return;var z=Math.min(3.4,Math.min(210/(bw*k),190/(bh*k)));if(z<1.5)return;
+    var W=Math.round(bw*k*z),H=Math.round(bh*k*z),left=(b[0]+b[2]/2-(v&&v.x||vb[0]))*k>r.width/2,d=document.createElement('div');
+    d.className='pxl';d.style.cssText=(left?'left:8px;':'right:8px;')+((b[1]+b[3]/2-(v&&v.y||vb[1]))*k<H+30?'bottom:8px;':'top:8px;')+'width:'+W+'px;height:'+H+'px';
+    d.innerHTML='<svg viewBox="'+(b[0]-14)+' '+(b[1]-14)+' '+bw+' '+bh+'" width="'+W+'" height="'+H+'" aria-hidden="true">'+renderScene(inst)+'</svg>';wrap.appendChild(d)}
+  function tags(e){setTimeout(function(){var qp=document.querySelector('#panel .qp');if(!qp||!api.tag)return;var t=qp.textContent||'';tOff();
+      inst.els.forEach(function(p){if(p.t==='person'&&p.box&&p.role&&(t.indexOf(p.role)>=0||(e&&e.rel&&e.rel.indexOf(p.role)>=0)))api.tag(p,p.role,'pxt')})},0)}
+  api.inside=function(e,p,pad){alt=null;if(in0(e,p,pad))return true;var A=pxAlts(inst,e);for(var i=0;i<A.length;i++)if(in0(A[i],p,pad)){alt=A[i];return true}return false};
+  api.mark=function(e,cls){mark0(e,cls);lOff();if(!e){tOff();return}if(cls==='good'){if(alt){add0(alt,'good');alt=null}return}if(!cls||cls==='ring'){spot(e);loupe(e);tags(e)}};
+  api.add=function(e,cls){add0(e,cls);if(cls!=='badr'&&cls!=='good'){lOff();tags(e)}};
+  api.clear=function(){clear0();lOff();tOff()};
+  return api};
+(function(){var s=document.createElement('style');s.id='zhv-precise';
+  s.textContent='svg.pic .ring{stroke:#ff9500;stroke-width:7}svg.pic .pxhalo{fill:none;stroke:#fff;stroke-width:13;opacity:.9;pointer-events:none}svg.pic .pxdim{fill:rgba(22,30,44,.26);pointer-events:none}'+
+    '.picw{position:relative}.pxl{position:absolute;z-index:3;border:3px solid #ff9500;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;line-height:0}'+
+    'svg.pic .tag.pxt rect{fill:#1f4f8a;stroke:#fff;stroke-width:2}svg.pic .tag.pxt text{fill:#fff}';document.head.appendChild(s)})();
+/*</zhv-precise>*/
 upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');
 
 
