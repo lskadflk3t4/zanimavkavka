@@ -58,6 +58,7 @@ body.zvs [data-lock] .tiles,body.zvs [data-lock] .tiles+.row,body.zvs [data-lock
 .phmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .phmodes button{appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 11px;min-height:62px;font:inherit}.phmodes b{display:block;font-size:.98rem}.phmodes small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3;margin-top:1px}
 .phmodes button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.phsheet .wband{margin:10px 0 0}.phsheet .wband button{min-height:40px}#v-scenes>.wband{margin:0 0 8px;font-size:.82rem}#v-scenes>.wband span{flex-basis:100%;margin:0}
 .phacts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.phacts .ghost{flex:1;min-height:46px;white-space:nowrap}
 .phsw{appearance:none;display:flex;align-items:center;width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;padding:4px 2px}.phsw:first-of-type{border-top:0}.phsw span{flex:1}
 .phsw i{flex:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}.phsw i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--sheet);transition:transform .15s}.phsw[aria-pressed=true] i{background:var(--accent)}.phsw[aria-pressed=true] i:after{transform:translateX(18px)}

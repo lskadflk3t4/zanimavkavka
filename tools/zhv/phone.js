@@ -164,11 +164,13 @@ function phSheet(){phSheetClose();var c=CUR,modes=!!$('#v-scenes .shead'),sh=phS
   PHS=document.createElement('div');PHS.className='sheetb phsheet';
   PHS.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+(modes?'Modus wählen':'Einstellungen')+'"><div class="phg" aria-hidden="true"></div>'+
     (modes?'<div class="phmodes">'+PHMODES.map(function(m){return '<button type="button" data-m="'+m[0]+'" aria-pressed="'+(m[0]===c.mode)+'"><b><span class="hz">'+m[1]+'</span> '+m[2]+'</b><small>'+m[3]+'</small></button>'}).join('')+'</div>':'')+
+    (modes&&!c.inst.scene.static||modes&&c.inst.scene.inside?'<div class="wband"><span>Wörter im Bild</span>'+WBANDS.map(function(x,i){return '<button type="button" data-b="'+i+'" aria-pressed="'+(i===wBand())+'">'+(i?x:'Alle')+'</button>'}).join('')+'</div>':'')+
     '<div class="phacts">'+(modes&&$('#gone')?'<button type="button" class="ghost" data-a="game">'+$('#gone').textContent+'</button>':'')+(fab?'<button type="button" class="ghost" data-a="gram">💡 Grammatik</button>':'')+'</div>'+
     (modes&&$('#gone')?sw('gt',gTimed(),'⏱ Spiel auf Zeit (59 Sekunden)'):'')+sw('py',!!S.set.py,'拼音 Pinyin zeigen')+sw('tc',!!S.set.tc,'声调 Pinyin nach Ton färben')+sw('speak',!!S.set.speak,'🔊 Automatisch vorlesen')+'</div>';
   document.body.appendChild(PHS);
   PHS.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===PHS)return phSheetClose();if(!b)return;
     if(b.dataset.m){phSheetClose();if(c.mode!==b.dataset.m){c.mode=b.dataset.m;renderSceneView();window.scrollTo(0,0)}return}
+    if(b.dataset.b){phSheetClose();wSetBand(+b.dataset.b);return}
     if(b.dataset.a==='game'){phSheetClose();$('#gone').click();return}
     if(b.dataset.a==='gram'){phSheetClose();if(fab)fab.click();return}
     if(b.dataset.sw){$({py:'#setPy',tc:'#setTc',speak:'#setSp',gt:'#gtog'}[b.dataset.sw]).click();b.setAttribute('aria-pressed',String(!!S.set[b.dataset.sw]));if(b.dataset.sw==='gt')$('[data-a=game]',PHS).textContent=$('#gone').textContent}});
@@ -188,8 +190,8 @@ var openSceneW=openScene;openScene=function(a,b,c,d){if(!(CUR&&CUR.view==='scene
 var startGameW=startGame;startGame=function(id){PHO=false;startGameW(id);if(!PH())return;var iv=setInterval(function(){if(!GAME){clearInterval(iv);setTimeout(phSync,350)}},200)};
 PHQ.addEventListener&&PHQ.addEventListener('change',function(){if(PH()&&CUR&&CUR.view==='scene'&&$('#v-scenes .shead')&&!TODAY)renderSceneView();phSync()});
 /* ---------- the picture list: groups, two columns ---------- */
-var PHG=[['place','Orte'],['theme','Themen'],['a','HSK 1–3'],['b','HSK 4–5'],['c','HSK 6–9'],['pair','Verwechselbar']];
-function phGroup(id){if(/^w_/.test(id))return id.slice(-1);if(/^(look_|sound|familytree)/.test(id))return 'pair';return id==='weather'||(GROOMS.indexOf(id)>=0&&id!=='body')?'place':'theme'}
+var PHG=[['place','Orte'],['theme','Themen'],['a','HSK 1–3'],['b','HSK 4–5'],['c','HSK 6–9'],['pair','Verwechselbar'],['in','Innen']];
+function phGroup(id){if(/^in_/.test(id))return 'in';if(/^w_/.test(id))return id.slice(-1);if(/^(look_|sound|familytree)/.test(id))return 'pair';return id==='weather'||(GROOMS.indexOf(id)>=0&&id!=='body')?'place':'theme'}
 var drawScenesW=drawScenes;drawScenes=function(){if(!PH()||(CUR&&CUR.view==='scene')){drawScenesW();return}
   var all=SCENES,g=S.set.phGrp||'place';SCENES=all.filter(function(s){return phGroup(s.id)===g});try{drawScenesW()}finally{SCENES=all}
   var v=$('#v-scenes'),grid=$('.grid',v),lead=$('.lead',v);if(!grid)return;if(lead)lead.innerHTML='<b>▶ Heute</b> mischt Wiederholungen, neue Wörter (bis '+lvlName(maxL())+') und Fehler. Oder wähle ein Bild:';
