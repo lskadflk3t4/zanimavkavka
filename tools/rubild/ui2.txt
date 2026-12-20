@@ -1,0 +1,75 @@
+ Antworten heute · 	 answers today · 
+ Fehler	 mistakes
+ Sekunden · Bestwert 	 seconds · best 
+ Wiederholung	 review
+ Wiederholungen	 reviews
+ Wiederholungen warten	 reviews waiting
+ Wiederholungen · 	 reviews · 
+ Wörter	 words
+ falsch · nächste Wiederholung 	 wrong · next review 
+ fällig · 	 due · 
+ heute gelernt · 	 learned today · 
+ im Erkunden angesehen, warten als neu · 	 seen in Explore, waiting as new · 
+ neu	 new
+ neu übrig · 	 new left · 
+ neue Wörter gelernt · 	 new words learned · 
+ neue Wörter · 	 new words · 
+ noch nicht eingeführt bis 	 not introduced yet up to 
+ richtig · 	 correct · 
+ richtig · ohne Zeit	 correct · no clock
+ · noch 	 · left 
+% richtig · 	% correct · 
+1 Wiederholung wartet	1 review waiting
+59 Sekunden: abwechselnd	59 seconds: in turn
+59-Sekunden-Spiel	59-second game
+Alle	All
+Alle Wörter	All words
+Alle Wörter bis 	All words up to 
+Alles zugeordnet	All matched
+Antippen und Wörter ansehen	Tap things, see the words
+Automatisch	Automatic
+Bild vergrößern	Enlarge picture
+Das Spiel mit oder ohne Countdown spielen	Play the game with or without the countdown
+Fehler	Mistakes
+Fertig	Done
+Fertig →	Done →
+Ganzes Bild zeigen	Show whole picture
+Gerade ist nichts fällig. 	Nothing is due right now. 
+Hör zu und tippe im Bild an.	Listen and tap it in the picture.
+Jetzt üben →	Practise now →
+Neue Wörter · 	New words · 
+Neuer Rekord!	New record!
+Neues Wort	New word
+Noch eine Runde	One more round
+Nächstes Bild →	Next picture →
+Ohne Zeit – antippen: neue Runde auf Zeit	No clock – tap: new timed round
+Ohne Zeit: abwechselnd	No clock: in turn
+Runde beendet	Round over
+Schwere Wörter · 	Hard words · 
+Spiel ohne Zeit	Game without clock
+Tippe es im Bild an.	Tap it in the picture.
+Wiederholung	Review
+Wiederholungen	Reviews
+Wort und Bild verbinden	Join word and picture
+Zeit läuft – antippen: ohne Zeit weiterspielen	Clock running – tap: go on without clock
+Zeit um!	Time is up!
+Zeit: 	Clock: 
+Zurück zu Wiederholen	Back to Review
+Zurück zu den Bildern	Back to the pictures
+aus · ohne Countdown	off · no countdown
+das Bild 	the picture 
+noch nicht gelernt	not learned yet
+ohne Limit	no limit
+richtig	correct
+richtig in 	correct in 
+Üben	Practise
+← Zurück zu Wiederholen	← Back to Review
+⏱ Zeit um – gut gemacht!	⏱ Time is up – well done!
+▶ Heute	▶ Today
+中文::看图 Bildwörter	Русский::Картинки
+Das 59-Sekunden-Spiel	The 59-second game
+an · 59 Sekunden	on · 59 seconds
+an	on
+aus	off
+⏱ Spiel auf Zeit (59 Sekunden)	⏱ Play against the clock (59 seconds)
+🔊 Automatisch vorlesen	🔊 Read aloud automatically

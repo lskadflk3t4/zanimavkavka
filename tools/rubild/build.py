@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Русский · Картинки: makes apps/rubild.html from apps/zhv.html (run after every change to 看图, i.e. after tools/zhv/phone.py).
+Same pictures, Russian words (with stress marks), English meanings.
+  words.txt      German word of the deck <TAB> Russian word (' after the stressed vowel; |м |ж |с |мн = gender where the ending does not show it; - = left out)
+  override.txt   Chinese word <TAB> Russian word, where two Chinese words share one German word
+  sentences.txt  German sentence <TAB> Russian sentence (picture cards and examples)
+  ui.txt         German interface text <TAB> English (replaced where it stands alone between > and <); ui2.txt the same for texts between '…'
+  plural.txt     noun, plural   ·   loc.txt  place word, prepositional, instrumental
+English meanings come from tools/debild/english.txt."""
+import json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+A1 = 'var SCENEWORDS={},PICT={};'
+A2 = "upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');"
+V3 = {'做饭':'готовит','吃':'ест','喝':'пьёт','洗碗':'моет посуду','看书':'читает книгу','写':'пишет','学习':'учится','睡觉':'спит','打电话':'звонит по телефону','看电视':'смотрит телевизор','看报纸':'читает газету',
+ '弹吉他':'играет на гитаре','唱歌':'поёт','跳舞':'танцует','画画':'рисует','拍照':'фотографирует','钓鱼':'ловит рыбу','散步':'гуляет','走路':'идёт пешком','跑步':'бегает','遛狗':'гуляет с собакой','骑自行车':'едет на велосипеде',
+ '等':'ждёт','过马路':'переходит улицу','购物':'делает покупки','付款':'платит','浇花':'поливает цветы','打扫':'убирает','叠衣服':'складывает одежду','刷牙':'чистит зубы','洗脸':'умывается',
+ '梳头发':'причёсывается','洗澡':'принимает душ','上课':'ведёт урок','聊天':'болтает','休息':'отдыхает','玩':'играет','哭':'плачет','笑':'смеётся','工作':'работает','试穿':'примеряет одежду','打针':'делает укол',
+ '跳':'прыгает','取钱':'снимает деньги','存钱':'кладёт деньги на счёт','检票':'показывает билет','发邮件':'пишет электронное письмо','签字':'подписывает','打印':'печатает','复印':'копирует','开会':'сидит на совещании','讨论':'обсуждает','放风筝':'запускает воздушного змея'}
+ACC = '\u0301'
+def tsv(f):
+    return [l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, f), encoding='utf-8') if '\t' in l]
+def gloss(m):
+    x = re.sub(r'\s+', ' ', re.sub(r'\s*\([^)]*\)', '', re.split(r'[;|]', m)[0])).strip()
+    return '' if re.search('[一-鿿]', x) else x
+def gender(word, flag):
+    if flag: return {'м': 'm', 'ж': 'f', 'с': 'n', 'мн': 'p'}[flag]
+    ws = word.replace(ACC, '').split(' '); w = ws[0]
+    if len(ws) > 1:
+        for e, g in (('ая', 'f'), ('яя', 'f'), ('ый', 'm'), ('ий', 'm'), ('ой', 'm'), ('ое', 'n'), ('ее', 'n'), ('ые', 'p'), ('ие', 'p')):
+            if w.endswith(e): return g
+    if w.endswith('мя'): return 'n'
+    if w[-1] in 'ая': return 'f'
+    if w[-1] in 'оеё': return 'n'
+    assert w[-1] not in 'ьиыую', 'gender flag missing: ' + word
+    return 'm'
+def main():
+    s = open(os.path.join(ROOT, 'apps', 'zhv.html'), encoding='utf-8').read()
+    db, _ = json.JSONDecoder().raw_decode(s[s.index('var DB=') + 7:])
+    ex, _ = json.JSONDecoder().raw_decode(s[s.index('var EXTRA=') + 10:])
+    de = {}
+    for e in db['v']: de.setdefault(e['h'], gloss(e['m']))
+    for k, v in ex.items(): de.setdefault(k, gloss(v[1]))
+    raw = dict(tsv('words.txt')); raw_zh = dict(tsv('override.txt'))
+    ru, gen, miss = {}, {}, []
+    for h, g in de.items():
+        r = raw_zh.get(h) or raw.get(g)
+        if not g or r == '-': continue
+        if not r: miss.append(h + ' ' + g); continue
+        w, _, flag = r.partition('|'); w = re.sub(r"'", ACC, w); ru[h] = w
+        if re.match(r'(der|die|das|der/die) ', g) and not re.search(r'[.?!]$', w) and (flag or not re.search(r'(ть|ться|ти|чь)$', w.split(' ')[0])): gen[w] = gender(w, flag)
+    en = {k: v for k, v in tsv(os.path.join('..', 'debild', 'english.txt')) if k in ru}
+    sent = dict(tsv('sentences.txt'))
+    pl = {a: b.replace("'", ACC) for a, b in (l.split() for l in open(os.path.join(HERE, 'plural.txt'), encoding='utf-8') if len(l.split()) == 2)}
+    loc = {a: [b, c] for a, b, c in tsv('loc.txt')}
+    rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
+    j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    d1 = rd('ru1.js')
+    for k, o in (('RU', ru), ('EN', en), ('RUS', sent), ('RUN', gen), ('PL', pl), ('LOC', loc), ('V3', V3)):
+        assert '/*@@' + k + '@@*/{}' in d1, k
+        d1 = d1.replace('/*@@' + k + '@@*/{}', j(o))
+    W = "replace(/\\u0301/g,'').length"
+    REP = [('<html lang="de">', '<html lang="en">'), ('<title>中文 · 看图学词 Bildwörter</title>', '<title>Русский · Картинки · Picture words</title>'),
+           ("var KEY='zhv-v1'", "var KEY='rubild-v1'"), ('看图学词 <small>Bildwörter · CHINESE101</small>', 'Картинки <small>Russian picture words</small>'),
+           ("Math.max(46,txt.length*24+18,", "Math.max(46,txt." + W + "*11.5+24,"), ("w=Math.max(46,n.length*24+18)", "w=Math.max(46,n." + W + "*11.5+24)"),
+           ("lock=false;speak(q.t,q.kind==='word'?.85:.95)", "lock=false;if(!q.mute)speak(q.t,.9)"), ("speak('三，二，一！',1)", "speak('Три, два, один!',1)"),
+           ("word:'狗',rel:'在'+role+'旁边'", "word:SP.dog.w,rel:''"), ("word:'画',rel:'在'+role+'前面'", "word:SP.easel.w,rel:''"),
+           ('> Alle Wörter anzeigen<', '> Show all words<'), ('⏱ Auf Zeit spielen <small>', '⏱ Play against the clock <small>'), ('🔁 Wiederholen <span', '🔁 Review <span'),
+           ('>探索 Erkunden<', '>Explore<'), ('>练习 Üben<', '>Practise<'), ('>配对 Zuordnen<', '>Match<'), ('<div class="qp">配对</div>', '<div class="qp">Match</div>'), ('全对！Alles', 'Alles'),
+           ("'词 Wort'", "'Слово'"), ("'提示 Hinweis'", "'Meaning'"), ('59 秒 · Das', 'Das'), ('不限时 · Spiel', 'Spiel'), ('时间到！ Zeit', 'Zeit'), ('新纪录！ Neuer', 'Neuer'), ('很好！ Runde', 'Runde'), ('<p>完美！ Alles', '<p>Alles')]
+    for a, b in REP:
+        assert a in s, 'missing: ' + a
+        s = s.replace(a, b)
+    s = s.replace('HSK ', 'Level ')
+    n_ui = 0
+    assert "'" not in rd('ui.txt') + rd('ui2.txt'), 'no apostrophes in ui.txt / ui2.txt: the texts sit inside JS strings'
+    for a, b in tsv('ui.txt'):
+        if '>' + a + '<' in s: s = s.replace('>' + a + '<', '>' + b + '<'); n_ui += 1
+        else: print('ui.txt: not found:', a)
+    for l in open(os.path.join(HERE, 'ui2.txt'), encoding='utf-8'):
+        a, _, b = l.rstrip('\n').partition('\t')
+        if "'" + a + "'" in s: s = s.replace("'" + a + "'", "'" + b + "'"); n_ui += 1
+    assert s.count(A1) == 1 and s.count(A2) == 1
+    s = s.replace(A1, '/*<rubild>*/\n' + d1 + '\n/*</rubild>*/\n' + A1).replace(A2, '/*<rubild2>*/\n' + rd('ru2.js') + '\n/*</rubild2>*/\n' + A2)
+    open(os.path.join(ROOT, 'apps', 'rubild.html'), 'w', encoding='utf-8').write(s)
+    print('apps/rubild.html:', len(s) // 1024, 'KB ·', len(ru), 'words ·', len(gen), 'nouns ·', len(sent), 'sentences ·', len(pl), 'plurals ·', n_ui, 'interface texts', '· MISSING ' + ', '.join(miss) if miss else '')
+if __name__ == '__main__':
+    main()

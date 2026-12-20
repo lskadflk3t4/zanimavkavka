@@ -234,6 +234,13 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
 - `de2.js` has the German questions: find, listen, name, meaning, **der / die / das**, **plural**, type the word, where (auf / in / unter / neben + Dativ), what are they doing, how do they feel, true or false, build the card's sentence. German voice (de-DE).
 - Left out: the modes that need Chinese sentences (Sprechen, Beschreiben, Hören), tone pairs, the Chinese-only pictures (同音, 把, function words). Signs drawn inside the pictures are still Chinese.
 
+## Русский · Картинки (Russian picture words)
+
+`apps/rubild.html` is made from `apps/zhv.html` by `python3 tools/rubild/build.py` — run it after every change to 看图, like `tools/debild/build.py`. Same pictures, rooms, look-inside pictures, phone layout, 59-second game and daily plan; own progress (`rubild-v1`); interface in English.
+- Words: `words.txt` (German deck word → Russian with the stress marked, gender where the ending does not show it), `override.txt`, sentences in `sentences.txt`, plurals in `plural.txt`, case forms of the places in `loc.txt`. All written by hand, not checked by a native speaker.
+- Questions: find, listen, name, meaning, **он / она / оно** (gender), **plural**, type the word, where (на, в + prepositional · под, рядом с, перед + instrumental), what are they doing, how do they feel, true or false, build the sentence. Russian voice (ru-RU); stress marks are never needed when typing.
+- Left out: measure words, the modes that need Chinese sentences, tone pairs, the Chinese-only pictures. Signs inside the pictures are still Chinese; some longer help texts are still German (`ui.txt`, `ui2.txt` hold the translated interface texts).
+
 ## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
 
 `apps/motion.html`, built by `python3 tools/motion/build.py` from `tools/motion/data.py` with the shared engine in `tools/ruth/engine.js`.

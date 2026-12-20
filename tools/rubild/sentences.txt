@@ -1,0 +1,1926 @@
+Er hat Kopfschmerzen.	У него болит голова.
+Sie hustet.	Она кашляет.
+Er hat Fieber.	У него температура.
+Sie hat Zahnschmerzen.	У неё болит зуб.
+Er hat Magenschmerzen.	У него болит живот.
+Sie hat Halsschmerzen.	У неё болит горло.
+Er ist erkältet.	Он простужен.
+Er kann nachts nicht schlafen.	Он не может спать по ночам.
+Sie ist ohnmächtig geworden.	Она упала в обморок.
+Er ist allergisch gegen Blumen.	У него аллергия на цветы.
+Er hat sich den Arm gebrochen.	Он сломал руку.
+Sie hat sich den Fuß verstaucht.	Она подвернула ногу.
+Es ist zu heiß, er hat einen Hitzschlag.	Слишком жарко, у него тепловой удар.
+Die Pflegerin gibt ihm eine Spritze.	Медсестра делает ему укол.
+Wir haben Mathe.	У нас математика.
+Wir haben Englisch.	У нас английский.
+Wir haben Chinesisch.	У нас китайский.
+Wir haben Deutsch.	У нас немецкий.
+Wir haben Französisch.	У нас французский.
+Wir haben Physik.	У нас физика.
+Wir haben Chemie.	У нас химия.
+Wir haben Biologie.	У нас биология.
+Wir haben Erdkunde.	У нас география.
+Wir haben Geschichte.	У нас история.
+Wir haben Kunst.	У нас рисование.
+Wir haben Musik.	У нас музыка.
+Wir haben Sport.	У нас физкультура.
+Wir haben Informatik.	У нас информатика.
+Er steht um 7 Uhr auf.	Он встаёт в семь часов.
+Er putzt sich um 7:10 Uhr die Zähne.	Он чистит зубы в 7:10.
+Er wäscht sich um 7:10 Uhr das Gesicht.	Он умывается в 7:10.
+Er kämmt sich um 7:15 Uhr die Haare.	Он причёсывается в 7:15.
+Er zieht sich um 7:20 Uhr an.	Он одевается в 7:20.
+Er frühstückt um 7:30 Uhr.	Он завтракает в 7:30.
+Er geht um 8 Uhr zur Arbeit.	Он идёт на работу в восемь часов.
+Er geht um 8 Uhr zur Schule.	Он идёт в школу в восемь часов.
+Er isst um 12 Uhr zu Mittag.	Он обедает в двенадцать часов.
+Er hat um 18 Uhr Feierabend.	Он заканчивает работу в шесть вечера.
+Er geht um 18:30 Uhr nach Hause.	Он идёт домой в 18:30.
+Er kocht um 19 Uhr.	Он готовит в семь вечера.
+Er macht um 19:30 Uhr Hausarbeit.	Он делает домашние дела в 19:30.
+Er isst um 19:30 Uhr zu Abend.	Он ужинает в 19:30.
+Er sieht um 20 Uhr fern.	Он смотрит телевизор в восемь вечера.
+Er macht um 20 Uhr Hausaufgaben.	Он делает уроки в восемь вечера.
+Er duscht um 21:30 Uhr.	Он принимает душ в 21:30.
+Er geht um 22:30 Uhr schlafen.	Он ложится спать в 22:30.
+Die Speisekarte, bitte.	Меню, пожалуйста.
+Ich möchte bestellen.	Я хочу сделать заказ.
+Ein Glas Wasser, bitte.	Стакан воды, пожалуйста.
+Nicht scharf, bitte.	Не острое, пожалуйста.
+Die Rechnung, bitte.	Счёт, пожалуйста.
+Kann ich das einpacken lassen?	Можно завернуть это с собой?
+Ich bin allergisch gegen Erdnüsse.	У меня аллергия на арахис.
+Wo ist die Toilette?	Где туалет?
+Ein Bier, bitte.	Одно пиво, пожалуйста.
+Kann ich mit Karte bezahlen?	Можно заплатить картой?
+Gibt es WLAN?	Есть вай-фай?
+Gibt es vegetarische Gerichte?	Есть вегетарианские блюда?
+Wann schließen Sie?	Когда вы закрываетесь?
+Rufen Sie mir bitte ein Taxi.	Вызовите мне, пожалуйста, такси.
+Sie spart Geld.	Она копит деньги.
+Er hat viel Geld ausgegeben.	Он потратил много денег.
+Sie leiht sich Geld von ihm.	Она занимает у него деньги.
+Ich habe etwas Kleingeld.	У меня есть немного мелочи.
+Der Preis für diesen Apfel ist 25 Yuan.	Это яблоко стоит двадцать пять юаней.
+Bitte geben Sie mir die Quittung.	Дайте мне, пожалуйста, чек.
+Bitte zahlen Sie an der Kasse.	Оплатите, пожалуйста, на кассе.
+Im Einkaufswagen sind viele Sachen.	В тележке много вещей.
+Ich habe einen Gutschein.	У меня есть купон.
+Das ist ein Kreis.	Это круг.
+Das ist ein Quadrat.	Это квадрат.
+Das ist ein Dreieck.	Это треугольник.
+Das ist ein Rechteck.	Это прямоугольник.
+Das ist ein Oval.	Это овал.
+Das ist eine Raute.	Это ромб.
+Das ist ein Stern.	Это звезда.
+Das ist ein Herz.	Это сердце.
+Das ist ein Ring.	Это кольцо.
+Das ist ein Würfel.	Это куб.
+Das ist eine Kugel.	Это шар.
+Das ist ein Kegel.	Это конус.
+Das ist ein Zylinder.	Это цилиндр.
+Heute ist es heiß.	Сегодня жарко.
+Eis ist kalt.	Лёд холодный.
+Ich bin satt.	Я сыт.
+Der Becher ist leer.	Стакан пустой.
+Dieses Kleidungsstück ist schmutzig.	Эта одежда грязная.
+Der Teller ist sauber.	Тарелка чистая.
+Diese Kiste ist schwer.	Этот ящик тяжёлый.
+Die Feder ist leicht.	Перо лёгкое.
+Dieses Auto ist schnell.	Эта машина быстрая.
+Die Schnecke ist langsam.	Улитка медленная.
+Er ist groß.	Он высокий.
+Er ist klein.	Он невысокий.
+Dieser Ring ist teuer.	Это кольцо дорогое.
+Dieser Apfel ist billig.	Это яблоко дешёвое.
+Diese Schuhe sind neu.	Эти туфли новые.
+Diese Schuhe sind alt.	Эти туфли старые.
+Dieser Bleistift ist lang.	Этот карандаш длинный.
+Dieser Bleistift ist kurz.	Этот карандаш короткий.
+Dieser Ball ist groß.	Этот мяч большой.
+Dieser Ball ist klein.	Этот мяч маленький.
+Die Schule ist weit weg.	Школа далеко.
+Der Supermarkt ist nah.	Супермаркет близко.
+Der Stein ist hart.	Камень твёрдый.
+Hier ist es zu laut.	Здесь слишком шумно.
+In der Bibliothek ist es ruhig.	В библиотеке тихо.
+Er ist heute sehr beschäftigt.	Сегодня он очень занят.
+Seine Kleidung ist nass.	Его одежда мокрая.
+Hier ist es gefährlich.	Здесь опасно.
+Er schiebt die Kiste.	Он толкает ящик.
+Sie zieht den Wagen.	Она тянет тележку.
+Er wirft den Ball.	Он бросает мяч.
+Er hebt die Kiste hoch.	Он поднимает ящик.
+Sie winkt.	Она машет рукой.
+Er ist hingefallen.	Он упал.
+Das Kind krabbelt auf dem Boden.	Ребёнок ползает по полу.
+Er schwimmt.	Он плавает.
+Er fährt Ski.	Он катается на лыжах.
+Sie läuft Schlittschuh.	Она катается на коньках.
+Er fährt Auto.	Он ведёт машину.
+Er rudert.	Он гребёт.
+Sie hört Musik.	Она слушает музыку.
+Er riecht an der Blume.	Он нюхает цветок.
+Sie probiert die Suppe.	Она пробует суп.
+Er streichelt die Katze.	Он гладит кошку.
+Er schreit.	Он кричит.
+Sie wäscht Wäsche.	Она стирает бельё.
+Er füttert den Hund.	Он кормит собаку.
+Sie schneidet Gemüse.	Она режет овощи.
+Er sitzt auf dem Stuhl.	Он сидит на стуле.
+Sie liegt auf der Wiese.	Она лежит на траве.
+Er steht an der Tür.	Он стоит у двери.
+Der Vogel fliegt am Himmel.	Птица летит в небе.
+Er spielt Fußball.	Он играет в футбол.
+Er wandert auf den Berg.	Он идёт в гору.
+Er hat die Tür geöffnet.	Он открыл дверь.
+Sie hat das Licht ausgemacht.	Она выключила свет.
+Er hat das Buch auf den Tisch gelegt.	Он положил книгу на стол.
+Er hat den Müll weggeworfen.	Он выбросил мусор.
+Sie hat das Wasser ausgetrunken.	Она выпила всю воду.
+Er hat den Apfel gegessen.	Он съел яблоко.
+Sie hat den Teller gespült.	Она вымыла тарелку.
+Er hat das Fenster zugemacht.	Он закрыл окно.
+Wir ziehen nächste Woche um.	На следующей неделе мы переезжаем.
+Sie hat einen Becher genommen.	Она взяла стакан.
+Ich schenke ihr ein Geschenk.	Я дарю ей подарок.
+Ich schicke einen Brief ab.	Я отправляю письмо.
+Er hängt das Bild an die Wand.	Он вешает картину на стену.
+Draußen ist es kalt, zieh dir mehr an.	На улице холодно, оденься теплее.
+Er kommt zu spät zur Schule.	Он опаздывает в школу.
+Ich gehe mal kurz auf die Toilette.	Я схожу на минутку в туалет.
+Mama kocht Wasser.	Мама кипятит воду.
+Sie füttert die Katze.	Она кормит кошку.
+Sie kümmert sich zu Hause um das Kind.	Она сидит дома с ребёнком.
+Am Wochenende räume ich mein Zimmer auf.	В выходные я убираю свою комнату.
+Jeden Morgen Sport treiben.	Каждое утро заниматься спортом.
+Ich leihe in der Bibliothek ein Buch aus.	Я беру книгу в библиотеке.
+Sie kann reiten.	Она умеет ездить верхом.
+Er liest den Text laut vor.	Он читает текст вслух.
+Der Schüler stellt dem Lehrer eine Frage.	Ученик задаёт учителю вопрос.
+Der Lehrer hat meine Frage beantwortet.	Учитель ответил на мой вопрос.
+Der Ball ist hinuntergerollt.	Мяч скатился вниз.
+Er misst den Tisch aus.	Он измеряет стол.
+Kinder, prügelt euch nicht!	Дети, не деритесь!
+Sie hat den Ball gefangen.	Она поймала мяч.
+Er versteckt sich hinter dem Baum.	Он прячется за деревом.
+Bitte drück diesen Knopf.	Нажми, пожалуйста, эту кнопку.
+Sie hat den Wettkampf gewonnen.	Она выиграла соревнование.
+Wir haben das Spiel verloren.	Мы проиграли игру.
+Willkommen bei mir zu Hause!	Добро пожаловать ко мне домой!
+Danke für deine Hilfe.	Спасибо за твою помощь.
+Ich suche meinen Schlüssel.	Я ищу свой ключ.
+Bitte komm herein.	Заходи, пожалуйста.
+Lass uns rausgehen und spielen.	Пойдём на улицу играть.
+Bitte hör auf zu reden.	Перестань, пожалуйста, разговаривать.
+Das Schiff sinkt langsam.	Корабль медленно тонет.
+Die Sonne ist aufgegangen.	Солнце взошло.
+Alle stimmen gemeinsam ab.	Все вместе голосуют.
+Vor dem Trinken muss man die Flasche schütteln.	Перед тем как пить, бутылку надо встряхнуть.
+Diese Süßigkeit ist sehr süß.	Эта конфета очень сладкая.
+Dieses Kaninchen ist sehr süß.	Этот кролик очень милый.
+Diese Äpfel sind sehr frisch.	Эти яблоки очень свежие.
+Er ist körperlich sehr stark.	Он физически очень сильный.
+Nach der Krankheit ist er sehr schwach.	После болезни он очень слабый.
+Die Wäsche ist schon trocken.	Бельё уже сухое.
+Dieses Zimmer ist sehr hell.	Эта комната очень светлая.
+Im Zimmer ist es düster.	В комнате темно.
+In der U-Bahn ist es voll.	В метро тесно.
+Dieser Tisch ist sehr niedrig.	Этот стол очень низкий.
+Sie ist sehr jung.	Она очень молодая.
+Er ist krank und liegt im Bett.	Он болен и лежит в кровати.
+Diese Linie ist gebogen.	Эта линия изогнутая.
+Der Bleistift ist spitz.	Карандаш острый.
+Dieser Holzstamm ist dick.	Это бревно толстое.
+Dieser Zweig ist dünn.	Эта ветка тонкая.
+Dieser Fladen ist sehr flach.	Эта лепёшка очень плоская.
+Dieser Stein ist sehr glatt.	Этот камень очень гладкий.
+Dieser Stein ist sehr rau.	Этот камень очень шершавый.
+Ich gehe zur Post, um einen Brief zu schicken.	Я иду на почту отправить письмо.
+Wir gehen ins Kino, einen Film sehen.	Мы идём в кинотеатр смотреть фильм.
+Das Museum ist montags geschlossen.	По понедельникам музей закрыт.
+Wir spielen in der Sporthalle Basketball.	Мы играем в баскетбол в спортзале.
+Dieses Hotel ist sehr teuer.	Эта гостиница очень дорогая.
+Die Polizeiwache ist neben der Bank.	Полицейский участок рядом с банком.
+Das Auto hat kein Benzin mehr, ab zur Tankstelle.	В машине кончился бензин, едем на заправку.
+Mein Vater arbeitet in der Fabrik.	Мой отец работает на фабрике.
+Am Sonntag gehen sie in die Kirche.	В воскресенье они ходят в церковь.
+Dieser Tempel ist sehr alt.	Этот храм очень старый.
+Im Stadion ist ein Fußballspiel.	На стадионе футбольный матч.
+Am Wochenende gehen wir ins Einkaufszentrum.	В выходные мы идём в торговый центр.
+Ich gehe zum Friseur, mir die Haare schneiden lassen.	Я иду в парикмахерскую стричься.
+Mein kleiner Bruder ist im Kindergarten.	Мой младший брат в детском саду.
+Die U-Bahn-Station ist da vorne.	Станция метро вон там, впереди.
+Das Schiff liegt am Hafen.	Корабль стоит в порту.
+Ich wohne in dieser Wohnung.	Я живу в этой квартире.
+Peking ist eine große Stadt.	Пекин — большой город.
+Am Morgen gehe ich auf den Markt, Gemüse kaufen.	Утром я иду на рынок за овощами.
+Das Dach ist rot.	Крыша красная.
+An der Wand ist ein Fenster.	В стене есть окно.
+Der Fußboden oben ist aus Holz.	Пол наверху деревянный.
+Die Zimmerdecke ist hoch.	Потолок высокий.
+Ich gehe die Treppe hinauf.	Я поднимаюсь по лестнице.
+Auf dem Balkon sind Blumen.	На балконе цветы.
+Das Auto ist in der Garage.	Машина в гараже.
+Der Keller ist dunkel.	В подвале темно.
+Auf dem Dachboden sind viele alte Sachen.	На чердаке много старых вещей.
+Im Garten sind Blumen und Bäume.	В саду цветы и деревья.
+Im Sommer trage ich ein Top.	Летом я ношу топ.
+Diese Sandalen sind sehr bequem.	Эти сандалии очень удобные.
+Sie trägt einen Badeanzug.	Она в купальнике.
+Dieser Minirock ist sehr kurz.	Эта мини-юбка очень короткая.
+Der Bauer trägt einen Strohhut.	Фермер носит соломенную шляпу.
+Ich setze eine Sonnenkappe auf und gehe ans Meer.	Я надеваю панаму и иду на море.
+Sie trägt einen langen Rock.	Она в длинной юбке.
+Wenn es regnet, trägt man einen Regenmantel.	В дождь носят дождевик.
+Am Strand trägt man Flip-Flops.	На пляже носят шлёпанцы.
+An Regentagen muss man Gummistiefel tragen.	В дождливые дни надо носить резиновые сапоги.
+Im Winter trage ich eine Daunenjacke.	Зимой я ношу пуховик.
+Er geht im Anzug zur Arbeit.	Он ходит на работу в костюме.
+Seine Weste ist braun.	Его жилет коричневый.
+Er trägt eine Fliege.	Он носит галстук-бабочку.
+Ich ziehe eine Jogginghose an und gehe laufen.	Я надеваю спортивные штаны и иду бегать.
+Diese Stoffschuhe sind sehr billig.	Эти тканевые туфли очень дешёвые.
+Im Herbst trage ich einen Trenchcoat.	Осенью я ношу плащ.
+Er trägt ein graues Sweatshirt.	Он в серой толстовке.
+Diese Jeansjacke ist neu.	Эта джинсовая куртка новая.
+Im Winter muss man eine lange Hose tragen.	Зимой надо носить длинные брюки.
+Viel Gemüse zu essen ist gesund.	Есть много овощей полезно.
+Spinat ist grün.	Шпинат зелёный.
+Das ist ein Kopfsalat.	Это салат.
+Ich esse gern Brokkoli.	Я люблю брокколи.
+Blumenkohl ist weiß.	Цветная капуста белая.
+Dieser Kürbis ist sehr groß.	Эта тыква очень большая.
+Sellerie hat lange Stängel.	У сельдерея длинные стебли.
+Zum Kochen braucht man etwas Knoblauch.	Для готовки нужно немного чеснока.
+Dieser Pfirsich ist sehr süß.	Этот персик очень сладкий.
+Ananas ist sehr lecker.	Ананас очень вкусный.
+Kirschen sind rot.	Вишни красные.
+Die Honigmelone ist sehr süß.	Дыня очень сладкая.
+Zum Mondfest isst man Pomelos.	На Праздник середины осени едят помело.
+Pflaumen sind lila.	Сливы фиолетовые.
+Die Kiwi ist innen grün.	Киви внутри зелёный.
+In der Schüssel sind viele Heidelbeeren.	В миске много черники.
+Ich habe ein Pfund Schweinefleisch gekauft.	Я купил полкило свинины.
+Rindfleisch ist teuer.	Говядина дорогая.
+Ich esse gern Hähnchenfleisch.	Я люблю курятину.
+Fischfleisch ist sehr zart.	Рыбное мясо очень нежное.
+Diese Garnelen sind sehr frisch.	Эти креветки очень свежие.
+Am Strand ist eine Krabbe.	На пляже краб.
+Am Meer gibt es viele Muscheln.	У моря много мидий.
+Zum Frühstück gibt es Brot und Schinken.	На завтрак хлеб и ветчина.
+Deutsche Würste sind berühmt.	Немецкие колбасы знамениты.
+Dieser Käse ist aus Frankreich.	Этот сыр из Франции.
+Auf dem Brot ist Butter.	На хлебе сливочное масло.
+Ich esse jeden Morgen Joghurt.	Каждое утро я ем йогурт.
+Am Nachmittag essen wir Gebäck.	После обеда мы едим печенье.
+Ich trinke gern grünen Tee.	Я люблю пить зелёный чай.
+Engländer trinken gern schwarzen Tee.	Англичане любят пить чёрный чай.
+Im Sommer trinke ich gern Limonade.	Летом я люблю пить лимонад.
+Cola ist zu süß.	Кола слишком сладкая.
+Im Winter ist heiße Schokolade schön.	Зимой хорошо выпить горячего шоколада.
+Bitte geben Sie mir eine Flasche Mineralwasser.	Дайте мне, пожалуйста, бутылку минеральной воды.
+Wenn es heiß ist, trinkt man Eistee.	Когда жарко, пьют холодный чай.
+Ich frühstücke um sieben Uhr.	Я завтракаю в семь часов.
+Wir essen um zwölf Uhr zu Mittag.	Мы обедаем в двенадцать часов.
+Zum Abendessen essen wir Fisch.	На ужин мы едим рыбу.
+Der Kuchen ist im Backofen.	Торт в духовке.
+Man spült das Geschirr mit der Spülmaschine.	Посуду моют в посудомоечной машине.
+Beim Kochen schaltet man die Dunstabzugshaube an.	Когда готовят, включают вытяжку.
+Dieses Küchenmesser ist sehr scharf.	Этот кухонный нож очень острый.
+Mit dem Mixer macht man Saft.	Блендером делают сок.
+Man isst die Suppe mit dem Esslöffel.	Суп едят столовой ложкой.
+Man schält Kartoffeln mit dem Sparschäler.	Картошку чистят овощечисткой.
+Das Gemüse liegt auf dem Schneidebrett.	Овощи лежат на разделочной доске.
+Wo ist der Flaschenöffner?	Где открывалка?
+Man brät mit dem Pfannenwender.	Жарят с помощью лопатки.
+Man wäscht das Gemüse im Sieb.	Овощи моют в сите.
+Mit dem Schneebesen schlägt man Eier.	Венчиком взбивают яйца.
+Im Messbecher sind 300 ml Wasser.	В мерном стакане триста миллилитров воды.
+Mit der Schaumkelle holt man die Teigtaschen heraus.	Шумовкой достают пельмени.
+Nach dem Duschen benutzt man ein Badetuch.	После душа пользуются банным полотенцем.
+Das Duschgel ist leer.	Гель для душа закончился.
+Zieh den Duschvorhang zu.	Задёрни занавеску для душа.
+Die Klobürste steht neben der Toilette.	Ёршик стоит рядом с унитазом.
+Vor der Badewanne liegt eine Badematte.	Перед ванной лежит коврик.
+Sie trägt eine Duschhaube.	Она в шапочке для душа.
+Das Bettlaken ist blau.	Простыня синяя.
+Der Mantel hängt am Garderobenständer.	Пальто висит на вешалке-стойке.
+Im Briefkasten ist ein Brief.	В почтовом ящике письмо.
+Im Schuhschrank sind viele Schuhe.	В шкафу для обуви много обуви.
+Die Tasche hängt am Haken.	Сумка висит на крючке.
+Die Sachen sind in der Aufbewahrungsbox.	Вещи лежат в ящике для хранения.
+Die Schlüssel hängen am Schlüsselbrett.	Ключи висят на ключнице.
+Die Regenschirme sind im Schirmständer.	Зонты стоят в подставке для зонтов.
+Auf ihrem Schminktisch steht ein Spiegel.	На её туалетном столике стоит зеркало.
+Wenn es heiß ist, schaltet man die Klimaanlage an.	Когда жарко, включают кондиционер.
+Wir fahren mit dem Aufzug nach oben.	Мы поднимаемся на лифте.
+Im Werkzeugkasten ist viel Werkzeug.	В ящике с инструментами много инструментов.
+Dieser Reifen ist platt.	Эта шина спущена.
+Gib mir den Schraubenzieher.	Дай мне отвёртку.
+Er schlägt mit dem Hammer einen Nagel ein.	Он забивает гвоздь молотком.
+Mit der Bohrmaschine bohrt man ein Loch in die Wand.	Дрелью сверлят дыру в стене.
+Mit dem Schraubenschlüssel repariert man das Fahrrad.	Гаечным ключом чинят велосипед.
+Die Zange ist im Werkzeugkasten.	Плоскогубцы в ящике с инструментами.
+Er steht auf der Leiter.	Он стоит на стремянке.
+Mit der Luftpumpe pumpt man den Reifen auf.	Насосом накачивают шину.
+Im Farbeimer ist blaue Farbe.	В ведре синяя краска.
+Papa mäht den Rasen mit dem Rasenmäher.	Папа косит газон газонокосилкой.
+Beim Radfahren muss man einen Helm tragen.	На велосипеде надо ездить в шлеме.
+Im Kanister ist Benzin.	В канистре бензин.
+Feuerwehrleute sind sehr mutig.	Пожарные очень смелые.
+Der Friseur schneidet ihm die Haare.	Парикмахер стрижёт ему волосы.
+Der Briefträger bringt die Post.	Почтальон приносит почту.
+Der Paketbote liefert ein Paket.	Курьер доставляет посылку.
+Der Maler malt ein Bild.	Художник пишет картину.
+Sie ist eine berühmte Sängerin.	Она знаменитая певица.
+Der Fotograf macht Fotos.	Фотограф делает снимки.
+Die Tierärztin untersucht den Hund.	Ветеринар осматривает собаку.
+Der Elektriker repariert die Lampe.	Электрик чинит лампу.
+Der Tischler baut einen Tisch.	Столяр делает стол.
+Der Klempner kommt, das Rohr zu reparieren.	Сантехник пришёл чинить трубу.
+Der Schneider näht Kleidung.	Портной шьёт одежду.
+Der Wachmann steht am Eingang.	Охранник стоит у входа.
+Der Wissenschaftler macht ein Experiment.	Учёный проводит опыт.
+Der Taxifahrer fährt sehr schnell.	Таксист едет очень быстро.
+Ich habe Zahnschmerzen und muss zum Zahnarzt.	У меня болит зуб, надо идти к зубному врачу.
+Die Journalistin interviewt ihn.	Журналистка берёт у него интервью.
+Er ist Ingenieur.	Он инженер.
+Der Reiseleiter führt uns herum.	Экскурсовод водит нас по городу.
+Er hat etwas Schlechtes gegessen und erbricht sich ständig.	Он съел что-то плохое, и его всё время тошнит.
+Ich bin erkältet und habe eine verstopfte Nase.	Я простужен, у меня заложен нос.
+Er hat einen Hautausschlag.	У него сыпь.
+Die Krankenschwester nimmt mir Blut ab.	Медсестра берёт у меня кровь.
+Er bekommt im Krankenhaus eine Infusion.	В больнице ему ставят капельницу.
+Der Zahnarzt zieht mir einen Zahn.	Зубной врач удаляет мне зуб.
+Nach dem Zähneputzen spült man den Mund aus.	После чистки зубов полощут рот.
+Die Ärzte operieren.	Врачи делают операцию.
+Das Kind muss geimpft werden.	Ребёнку надо сделать прививку.
+Ich mache jedes Jahr einen Gesundheitscheck.	Каждый год я прохожу медосмотр.
+Wenn man nervös ist, atmet man tief durch.	Когда нервничаешь, надо глубоко дышать.
+Er wurde in die Notaufnahme gebracht.	Его привезли в приёмный покой.
+Opa hat einen langen Bart.	У дедушки длинная борода.
+Ihre Fingernägel sind rosa.	Её ногти розовые.
+Mir tut der Rücken weh.	У меня болит спина.
+Seine Ferse tut weh.	У него болит пятка.
+Mach den Mund auf.	Открой рот.
+Ihr Gesicht ist rot.	Её лицо красное.
+Sie ist sehr dünn.	Она очень худая.
+Ich habe viel Gepäck.	У меня много багажа.
+Wie viel kostet die Eintrittskarte?	Сколько стоит входной билет?
+Ich habe ein paar Souvenirs gekauft.	Я купил несколько сувениров.
+Der Notausgang ist hier.	Аварийный выход здесь.
+Man kauft das Ticket am Fahrkartenautomaten.	Билет покупают в автомате.
+Schau mal auf den Fahrplan.	Посмотри на расписание.
+Für China braucht man ein Visum.	Для поездки в Китай нужна виза.
+Das Portemonnaie ist weg – ab zum Fundbüro.	Кошелёк пропал — идём в бюро находок.
+Nach der Landung geht man zur Gepäckausgabe.	После посадки идут к выдаче багажа.
+In der Kabine ist es ruhig.	В салоне самолёта тихо.
+Das Flugzeug hat zwei Stunden Verspätung.	Самолёт опаздывает на два часа.
+Der harte Sitz ist billig.	Жёсткое сиденье стоит дёшево.
+Ich habe eine Kundenkarte dieses Ladens.	У меня есть карта покупателя этого магазина.
+Mein Paket ist angekommen.	Моя посылка пришла.
+Bitte packen Sie es mir ein.	Упакуйте мне это, пожалуйста.
+Der Laden liefert bis an die Haustür.	Магазин доставляет прямо до двери.
+Ich kaufe gern online ein.	Я люблю покупать в интернете.
+Diese Kundin möchte Kleidung kaufen.	Эта покупательница хочет купить одежду.
+Das Kleid ist zu klein, ich gebe es zurück.	Платье слишком маленькое, я его верну.
+Das ist ein Geschenk für dich.	Это подарок для тебя.
+Ich gehe bezahlen.	Я иду платить.
+Im Supermarkt gibt es eine Sonderaktion.	В супермаркете акция со скидками.
+Der Frühling ist da, die Blumen blühen.	Пришла весна, цветы распускаются.
+Der Sommer ist sehr heiß.	Летом очень жарко.
+Im Herbst werden die Blätter gelb.	Осенью листья желтеют.
+Im Winter schneit es.	Зимой идёт снег.
+Am Wochenende arbeite ich nicht.	В выходные я не работаю.
+Das Frühlingsfest ist Chinas größtes Fest.	Праздник весны — самый большой праздник Китая.
+Sie heiraten nächsten Monat.	Они женятся в следующем месяце.
+Papa sieht jeden Tag die Nachrichten.	Папа каждый день смотрит новости.
+Ich habe dir eine E-Mail geschickt.	Я отправил тебе электронное письмо.
+Ich schreibe neue Wörter ins Notizbuch.	Я записываю новые слова в блокнот.
+Ich habe eine neue Kamera.	У меня новый фотоаппарат.
+Die Welt ist groß.	Мир большой.
+Dieses Schiff ist sehr groß.	Этот корабль очень большой.
+Ich fahre mit dem E-Roller zur Arbeit.	Я езжу на работу на электровелосипеде.
+Die Straßenbahn fährt auf der Straße.	Трамвай едет по улице.
+Schnell, ruf einen Krankenwagen!	Скорее вызови скорую помощь!
+Das Feuerwehrauto ist rot.	Пожарная машина красная.
+Die Schüler fahren mit dem Schulbus zur Schule.	Ученики едут в школу на школьном автобусе.
+Am Himmel ist ein Hubschrauber.	В небе вертолёт.
+Opa fährt Dreirad.	Дедушка едет на трёхколёсном велосипеде.
+Wir fahren mit der Seilbahn auf den Berg.	Мы поднимаемся на гору по канатной дороге.
+Mit der U-Bahn geht es schnell.	На метро быстро.
+Morgens gibt es oft Stau.	По утрам часто бывают пробки.
+Hier ist ein Verkehrsunfall passiert.	Здесь произошла авария.
+Die Katze ist auf der Kiste.	Кошка на ящике.
+Die Katze ist unter dem Tisch.	Кошка под столом.
+Die Katze ist vor der Kiste.	Кошка перед ящиком.
+Die Katze ist hinter der Kiste.	Кошка за ящиком.
+Die Katze ist links von der Kiste.	Кошка слева от ящика.
+Die Katze ist rechts von der Kiste.	Кошка справа от ящика.
+Die Katze ist in der Kiste.	Кошка в ящике.
+Der Hund ist draußen vor dem Haus.	Собака снаружи, перед домом.
+Die Katze ist neben dem Stuhl.	Кошка рядом со стулом.
+Die Bank ist gegenüber dem Geschäft.	Банк напротив магазина.
+Die Katze ist zwischen zwei Hunden.	Кошка между двумя собаками.
+Rund um den Tisch sind viele Katzen.	Вокруг стола много кошек.
+An der Kreuzung links abbiegen.	На перекрёстке повернуть налево.
+An der Bank rechts abbiegen.	У банка повернуть направо.
+Immer geradeaus gehen.	Идти всё время прямо.
+Hier darf man nicht wenden.	Здесь нельзя разворачиваться.
+Die Sonne geht im Osten auf.	Солнце встаёт на востоке.
+Die Sonne geht im Westen unter.	Солнце садится на западе.
+Guangzhou liegt im Süden Chinas.	Гуанчжоу находится на юге Китая.
+Im Norden ist der Winter sehr kalt.	На севере зима очень холодная.
+Ich habe mich in der Stadt verlaufen.	Я заблудился в городе.
+Ich gehe durch den Park zur Schule.	Я иду в школу через парк.
+In der Wüste ist es heiß.	В пустыне жарко.
+Im Wald gibt es viele Bäume.	В лесу много деревьев.
+Auf der Steppe gibt es Pferde und Schafe.	В степи есть лошади и овцы.
+Im Meer ist eine kleine Insel.	В море есть маленький остров.
+Der Vulkan ist ausgebrochen.	Вулкан начал извергаться.
+Dieser Wasserfall ist sehr hoch.	Этот водопад очень высокий.
+Der Gletscher wird langsam kleiner.	Ледник медленно уменьшается.
+Die Schlucht ist sehr tief.	Ущелье очень глубокое.
+Der Ozean ist riesig.	Океан огромный.
+In den Bergen fließt ein kleiner Bach.	В горах течёт маленький ручей.
+Die Klippe ist gefährlich.	Утёс опасен.
+Wir gehen die Küste entlang.	Мы идём вдоль побережья.
+Dieser Fluss ist sehr lang.	Эта река очень длинная.
+Diese Berge bilden ein Gebirge.	Эти горы образуют горный хребет.
+Heute hat es gehagelt.	Сегодня шёл град.
+Bei einem Erdbeben muss man vorsichtig sein.	При землетрясении надо быть осторожным.
+Ein Tornado ist furchtbar.	Торнадо — это страшно.
+Nach dem starken Regen gab es Hochwasser.	После сильного дождя было наводнение.
+Im Gebäude ist ein Feuer ausgebrochen.	В здании начался пожар.
+Am Berg ist eine Lawine abgegangen.	В горах сошла лавина.
+Dieses Jahr ist es sehr trocken.	В этом году очень сухо.
+In der Nacht gibt es Frost.	Ночью бывает мороз.
+Der Mars ist rot.	Марс красный.
+Der Saturn hat Ringe.	У Сатурна есть кольца.
+Jupiter ist der größte Planet.	Юпитер — самая большая планета.
+Am Himmel ist ein Komet.	В небе комета.
+Ich habe eine Sternschnuppe gesehen.	Я видел падающую звезду.
+Der Satellit fliegt über der Erde.	Спутник летит над Землёй.
+Astronauten wohnen in der Raumstation.	Космонавты живут на космической станции.
+Die Milchstraße ist eine Galaxie.	Млечный Путь — это галактика.
+Am Nordpol ist es sehr kalt.	На Северном полюсе очень холодно.
+In der Antarktis gibt es viele Pinguine.	В Антарктиде много пингвинов.
+Hier gibt es viel Bambus.	Здесь много бамбука.
+Am Fluss steht eine Weide.	У реки стоит ива.
+Ich schenke ihr eine Rose.	Я дарю ей розу.
+Im See blühen Lotusblumen.	На озере цветут лотосы.
+Die Chrysanthemen im Herbst sind schön.	Осенние хризантемы красивые.
+Diese Eiche ist sehr alt.	Этот дуб очень старый.
+Im Herbst ist der Ahorn rot.	Осенью клён красный.
+In der Wüste wachsen Kakteen.	В пустыне растут кактусы.
+Auf dem Stein wächst Moos.	На камне растёт мох.
+Im Wald wachsen viele Farne.	В лесу растёт много папоротников.
+Sie spielen Volleyball.	Они играют в волейбол.
+Ich spiele gern Badminton.	Я люблю играть в бадминтон.
+Lass uns Tischtennis spielen.	Давай сыграем в настольный теннис.
+Sie spielt jede Woche Tennis.	Она играет в теннис каждую неделю.
+Er trainiert Boxen.	Он занимается боксом.
+Sie macht Turnübungen.	Она делает гимнастические упражнения.
+Papa spielt gern Golf.	Папа любит играть в гольф.
+Er spielt Football.	Он играет в регби.
+Er kann Baseball spielen.	Он умеет играть в бейсбол.
+Sie lernt Bogenschießen.	Она учится стрелять из лука.
+Er trainiert Gewichtheben.	Он занимается тяжёлой атлетикой.
+Im Sommer gehe ich ans Meer zum Surfen.	Летом я езжу на море заниматься сёрфингом.
+Er taucht im Meer.	Он ныряет в море.
+Klettern ist gefährlich.	Скалолазание опасно.
+Er fährt im Park Skateboard.	Он катается в парке на скейтборде.
+Er ist einen Marathon gelaufen.	Он пробежал марафон.
+Opa spielt gern Schach.	Дедушка любит играть в шахматы.
+Am Abend gehen wir ins Kino.	Вечером мы идём в кино.
+Sie kann Geige spielen.	Она умеет играть на скрипке.
+Er spielt jeden Tag Klavier.	Он каждый день играет на пианино.
+Mein Hobby ist Briefmarkensammeln.	Моё хобби — собирать марки.
+Kannst du den Zauberwürfel lösen?	Ты умеешь собирать кубик Рубика?
+Zum Frühlingsfest klebt man Scherenschnitte auf.	На Праздник весны наклеивают вырезанные из бумаги узоры.
+Mama lernt Blumenstecken.	Мама учится составлять букеты.
+Opa schreibt jeden Tag Kalligrafie.	Дедушка каждый день занимается каллиграфией.
+Lass uns zusammen Karten spielen.	Давай вместе поиграем в карты.
+Oma pflanzt im Garten Blumen.	Бабушка сажает в саду цветы.
+Opa hält gern Vögel.	Дедушка любит держать птиц.
+Er spielt gern Videospiele.	Он любит играть в видеоигры.
+Sein Hobby ist Fotografie.	Его хобби — фотография.
+Das ist ein Tiger.	Это тигр.
+Der Löwe ist der König der Tiere.	Лев — царь зверей.
+Im Wald ist ein Bär.	В лесу медведь.
+Affen essen gern Bananen.	Обезьяны любят бананы.
+Im Gras ist eine Schlange.	В траве змея.
+Der Rüssel des Elefanten ist lang.	Хобот слона длинный.
+Der Wolf heult in der Nacht.	Волк воет ночью.
+Dieser Fuchs ist sehr schlau.	Эта лиса очень хитрая.
+Unter der Wand ist eine Maus.	Под стеной мышь.
+Die Ziege frisst Gras auf dem Berg.	Коза ест траву на горе.
+Zum Fest isst man Truthahn.	На праздник едят индейку.
+Der Strauß läuft sehr schnell.	Страус бегает очень быстро.
+Das Kamel geht durch die Wüste.	Верблюд идёт по пустыне.
+Die Biene ist auf der Blume.	Пчела сидит на цветке.
+Pandas fressen gern Bambus.	Панды любят есть бамбук.
+Heute ist das Wetter wirklich schön!	Сегодня погода просто прекрасная!
+Ich habe dir das Buch zurückgegeben.	Я вернул тебе книгу.
+Ich war schon einmal in Peking.	Я уже был в Пекине.
+Das ist nur ein Vogel.	Это всего лишь птица.
+Ich gehe mit ihm zum Bahnhof.	Я иду с ним на вокзал.
+Ich gehe allein zum Bahnhof.	Я иду на вокзал один.
+Steh schnell auf und iss Wassermelone!	Вставай скорее и ешь арбуз!
+Auf dem Boden liegt ein Buch.	На полу лежит книга.
+Möchtest du heute Kaffee oder Tee?	Ты хочешь сегодня кофе или чай?
+Ist das dein Lehrer?	Это твой учитель?
+Erinnerst du dich, dass wir schon einmal in dieser Stadt waren?	Ты помнишь, что мы уже были в этом городе?
+Lass uns nicht über Vergangenes reden.	Давай не будем говорить о прошлом.
+Weißt du, wie lang diese Straße ist?	Ты знаешь, какой длины эта улица?
+Mein Handy ist kaputt.	Мой телефон сломался.
+Meine Mutter gibt mir zehntausend Yuan.	Мама даёт мне десять тысяч юаней.
+Sie haben gestern die Wassermelone geteilt und gegessen.	Вчера они разделили и съели арбуз.
+Es ist jetzt halb neun.	Сейчас половина девятого.
+Der Kuchen ist groß, ich gebe dir die Hälfte ab.	Торт большой, я отдам тебе половину.
+Ich möchte ihn bitten, mir Singen beizubringen.	Я хочу попросить его научить меня петь.
+Wie viele Leute gehören zu deiner Familie?	Сколько человек в твоей семье?
+In welchem Stock bist du?	На каком ты этаже?
+Ich gehe oft schwimmen.	Я часто хожу плавать.
+Gleich gehen wir schwimmen.	Сейчас мы пойдём плавать.
+Ich bin 1,80 m groß, mein Bruder 1,75 m.	Мой рост — метр восемьдесят, а у брата — метр семьдесят пять.
+Dieses Sofa ist sehr bequem.	Этот диван очень удобный.
+Mein Kopf tut weh.	У меня болит голова.
+Wie viele Klassen gibt es in deiner Stufe?	Сколько классов в твоей параллели?
+Ich mag Vögel sehr.	Я очень люблю птиц.
+Dieses Buch kostet zwanzig Yuan.	Эта книга стоит двадцать юаней.
+Hier ist ein Yuan, kauf dir einen Apfel.	Вот один юань, купи себе яблоко.
+Wo ist die Toilette in diesem Restaurant?	Где в этом ресторане туалет?
+Dieses Kleidungsstück ist grün.	Эта одежда зелёная.
+Was sind deine Hobbys?	Какие у тебя хобби?
+Sei nicht ständig im Internet.	Не сиди всё время в интернете.
+Du bist nicht klein.	Ты не маленького роста.
+Wie ist dein Chinesisch inzwischen?	Как теперь твой китайский?
+Manchmal fahre ich mit dem Bus.	Иногда я езжу на автобусе.
+Er wird selten krank.	Он редко болеет.
+Schau, das ist ein Flugzeug!	Смотри, это самолёт!
+Sie liest gern.	Она любит читать.
+Bis morgen!	До завтра!
+Was sagst du?	Что ты говоришь?
+Was machst du gerade?	Что ты сейчас делаешь?
+Ich gebe dir ein Buch.	Я даю тебе книгу.
+Wie heißt du?	Как тебя зовут?
+Ich möchte ein Kleidungsstück kaufen.	Я хочу купить одежду.
+Dieser Laden verkauft Obst.	В этом магазине продают фрукты.
+Lass uns gehen.	Пойдём.
+Mama lässt mich früh schlafen gehen.	Мама велит мне рано ложиться спать.
+Ich trinke gern Tee.	Я люблю пить чай.
+Sag mir bitte deine Telefonnummer.	Скажи мне, пожалуйста, свой номер телефона.
+Morgen fahre ich zurück nach Peking.	Завтра я возвращаюсь в Пекин.
+Der Unterricht ist aus, lass uns essen gehen.	Урок окончен, пойдём поедим.
+Ich liebe meine Familie.	Я люблю свою семью.
+Lass uns Basketball spielen gehen.	Пойдём играть в баскетбол.
+Lass uns zusammen singen.	Давай споём вместе.
+Bitte mach die Tür auf.	Открой, пожалуйста, дверь.
+Ich habe meinen Schlüssel gefunden.	Я нашёл свой ключ.
+Wo wohnst du?	Где ты живёшь?
+Ich bin Schüler.	Я ученик.
+Ich habe einen älteren Bruder.	У меня есть старший брат.
+Ich weiß es nicht.	Я не знаю.
+Wann kommst du?	Когда ты придёшь?
+Ich möchte ein Glas Wasser.	Я хочу стакан воды.
+Der Film hat angefangen.	Фильм начался.
+Ich hoffe, dass es morgen nicht regnet.	Я надеюсь, что завтра не будет дождя.
+Darf ich vorstellen: Das ist mein Freund.	Позвольте представить: это мой друг.
+Ich bereite mich auf die Prüfung vor.	Я готовлюсь к экзамену.
+Ich habe ihn sofort erkannt.	Я сразу его узнал.
+Dieses Lied klingt sehr gut.	Эта песня звучит очень красиво.
+Ich würde gern deinen Namen wissen.	Я хотел бы узнать твоё имя.
+Ihre Zähne sind schneeweiß.	Её зубы белоснежные.
+Noch ein Glas, bitte.	Ещё один бокал, пожалуйста.
+Meine Zimmernummer ist …	Мой номер комнаты — …
+In meinem Zimmer gibt es kein warmes Wasser.	В моём номере нет горячей воды.
+Mein älterer Bruder studiert.	Мой старший брат учится в университете.
+Morgen ist die Chinesischprüfung.	Завтра экзамен по китайскому.
+Mein Zimmer ist nicht groß.	Моя комната небольшая.
+Am Taxistand stehen viele Taxis.	На стоянке такси стоит много машин.
+Ich miete in Peking eine Wohnung.	Я снимаю квартиру в Пекине.
+Der neue Mieter zieht nächsten Monat ein.	Новый жилец въезжает в следующем месяце.
+Die Mietdauer beträgt ein Jahr.	Срок аренды — один год.
+Merkur ist der Sonne am nächsten.	Меркурий ближе всех к Солнцу.
+Ihr Mann ist Lehrer.	Её муж — учитель.
+Seine Frau ist sehr hübsch.	Его жена очень красивая.
+Sie haben einen Sohn.	У них есть сын.
+Meine Tochter geht in die Grundschule.	Моя дочь ходит в начальную школу.
+Sie hat jetzt einen festen Freund.	У неё теперь есть парень.
+Seine Freundin ist Deutsche.	Его девушка — немка.
+Wir sind Studienkollegen.	Мы однокурсники.
+Ich möchte Größe S.	Мне нужен размер S.
+Haben Sie Größe L?	У вас есть размер L?
+Ich habe kein Geld mehr.	У меня больше нет денег.
+Er hat die Aktien verkauft.	Он продал акции.
+Heute ist das Wetter sehr gut.	Сегодня очень хорошая погода.
+Er ist krank und nicht zum Unterricht gekommen.	Он заболел и не пришёл на урок.
+Alles Gute zum Geburtstag!	С днём рождения!
+Bei Fragen wenden Sie sich an den Kundenservice.	Если есть вопросы, обратитесь в службу поддержки.
+Der Käufer ist sehr zufrieden.	Покупатель очень доволен.
+Der Verkäufer hat schnell versendet.	Продавец быстро отправил товар.
+Nach links ist die Bank.	Налево — банк.
+Iss doch die Wassermelone auf.	Доешь же арбуз.
+Wenn es regnet, gehe ich nicht.	Если пойдёт дождь, я не пойду.
+Die Wassermelone wurde von mir gegessen.	Арбуз был съеден мной.
+Ich schreibe gern mit dem Bleistift.	Я люблю писать карандашом.
+Er sieht seinem älteren Bruder sehr ähnlich.	Он очень похож на своего старшего брата.
+Ich freue mich für dich.	Я рад за тебя.
+Du musst dich morgen gut ausruhen.	Завтра тебе надо хорошо отдохнуть.
+Du solltest mehr Wasser trinken.	Тебе следует пить больше воды.
+Ich bin gerade erst aufgestanden.	Я только что встал.
+Er ist schon wieder zu spät.	Он опять опоздал.
+Dieser Apfel ist noch größer.	Это яблоко ещё больше.
+Nimmst du mich mit auf die Reise?	Ты возьмёшь меня с собой в поездку?
+Ich wasche mir zuerst die Hände, dann esse ich.	Сначала я мою руки, потом ем.
+Unsere Kleidung ist gleich.	У нас одинаковая одежда.
+Natürlich!	Конечно!
+Ich glaube dir.	Я тебе верю.
+Ich glaube, du schaffst das bestimmt!	Я думаю, у тебя обязательно получится!
+Ich hab's verstanden!	Я понял!
+Geh immer geradeaus.	Иди всё время прямо.
+Was ist das für ein Ort?	Что это за место?
+Alle fahren morgen zusammen ab.	Завтра все вместе уезжают.
+Ich komme morgen bestimmt.	Завтра я обязательно приду.
+Ich habe dir eine SMS geschickt.	Я отправил тебе сообщение.
+Ich habe ein kleines Kätzchen entdeckt.	Я обнаружил маленького котёнка.
+Dieser Apfel ist groß und außerdem süß.	Это яблоко большое и к тому же сладкое.
+Er muss morgen abreisen.	Завтра он должен уехать.
+Für dich würde ich alles tun.	Ради тебя я сделал бы всё.
+Er kommt auf mich zu.	Он идёт ко мне.
+Mein Opa ist schon sehr alt.	Мой дедушка уже очень старый.
+Geh du zuerst.	Иди ты первым.
+Was pflanzt deine Schwester da?	Что там сажает твоя сестра?
+Er ist der Letzte.	Он последний.
+Die anderen sind alle gegangen.	Все остальные ушли.
+Ich möchte nach Peking oder nach Shanghai.	Я хочу поехать в Пекин или в Шанхай.
+Früher war ich dick.	Раньше я был толстым.
+Das ist sehr wichtig!	Это очень важно!
+Nimm nicht die Sachen anderer.	Не бери чужие вещи.
+Diese Firma hat mir die Chance auf eine Arbeit gegeben.	Эта фирма дала мне возможность работать.
+Das ist doch nur ein Blatt Papier!	Это же всего лишь лист бумаги!
+Hast du die Person abgeholt?	Ты встретил этого человека?
+Dieses Spiel ist mir sehr wichtig.	Эта игра для меня очень важна.
+Mach die Tür nicht zu!	Не закрывай дверь!
+Er versteht sich sehr gut mit dem Lehrer.	Он очень хорошо ладит с учителем.
+Wir gehen sofort.	Мы идём сейчас же.
+Ich habe beschlossen, ihn zu heiraten.	Я решила выйти за него замуж.
+Das ist ein Buch über China.	Это книга о Китае.
+Diese Frage ist schwierig.	Этот вопрос трудный.
+Du kennst deine Freundin nicht wirklich.	Ты на самом деле не знаешь свою подругу.
+Ist euer Spiel vorbei?	Ваша игра закончилась?
+Der Lehrer erklärt es sehr deutlich.	Учитель объясняет очень понятно.
+Das weiß ich nicht genau.	Я точно не знаю.
+Willst du meine Frau werden?	Ты выйдешь за меня замуж?
+Ich habe kein Foto.	У меня нет фотографии.
+Warum schaust du immer auf die Uhr?	Почему ты всё время смотришь на часы?
+Gehst du morgen zur Besprechung?	Ты пойдёшь завтра на совещание?
+Weißt du, was man tun kann?	Ты знаешь, что можно сделать?
+Welches wählst du?	Какой ты выберешь?
+Ich habe vor, zu verreisen.	Я собираюсь поехать в путешествие.
+Lass es mich mal versuchen.	Дай я попробую.
+Diese Katze ist besonders groß.	Эта кошка особенно большая.
+Achte beim Überqueren der Straße auf Autos.	Переходя улицу, следи за машинами.
+Er sieht streng aus, ist aber eigentlich sehr nett.	Он выглядит строгим, но на самом деле очень добрый.
+Vorsicht! Der Boden ist rutschig.	Осторожно! Пол скользкий.
+Ich habe lange gewartet.	Я долго ждал.
+Im Kühlschrank ist nur ein Apfel.	В холодильнике только одно яблоко.
+Papa erzählt mir eine Geschichte.	Папа рассказывает мне историю.
+Erzähl mir eine Geschichte.	Расскажи мне историю.
+Ich will es gegen ein neues tauschen.	Я хочу обменять это на новое.
+Wir sind eine ganze Weile gegangen.	Мы шли довольно долго.
+Sie strengen sich die ganze Zeit an.	Они всё время стараются.
+Er war gerade eben noch hier.	Он только что был здесь.
+Die Sendung eben war richtig unheimlich.	Передача только что была по-настоящему жуткой.
+Dieses Auto gehört meinem Vater.	Эта машина принадлежит моему отцу.
+Ich habe ein Problem gelöst.	Я решил одну проблему.
+Dieser Mensch ist ein bisschen seltsam.	Этот человек немного странный.
+Du bist so seltsam.	Ты такой странный.
+Mama ist einverstanden, dass ich gehe.	Мама согласна, чтобы я пошёл.
+Ich bin nicht einverstanden.	Я не согласен.
+Spielst du gern?	Ты любишь играть?
+Aus welchem Land kommst du?	Из какой ты страны?
+Was machst du in letzter Zeit?	Чем ты занимаешься в последнее время?
+Du hast eine schöne Stimme.	У тебя красивый голос.
+Deine kleine Schwester ist wirklich süß.	Твоя младшая сестра очень милая.
+Seid ihr fertig?	Вы закончили?
+Was für Wünsche hast du?	Какие у тебя пожелания?
+Außer Wassermelone esse ich alles gern.	Кроме арбуза, я ем всё.
+Findest du Chinesisch lernen leicht?	Тебе кажется, что учить китайский легко?
+Das ist ganz einfach zu machen.	Это сделать совсем просто.
+Sobald er nach Hause kommt, kontrolliert er die Hausaufgaben seines Sohnes.	Как только он приходит домой, он проверяет уроки сына.
+Je wütender er ist, desto schneller spricht er.	Чем больше он злится, тем быстрее говорит.
+Kümmere dich gut um deine Mutter.	Хорошо заботься о своей маме.
+Dieser Hund ist sehr klug.	Эта собака очень умная.
+Du bist klug.	Ты умный.
+Dieser Kuchen ist sehr süß.	Этот торт очень сладкий.
+Plötzlich hat es angefangen zu regnen.	Вдруг пошёл дождь.
+Morgen ist endlich Freitag!	Завтра наконец пятница!
+Mama kümmert sich sehr um mich.	Мама очень заботится обо мне.
+Ich weine nicht gern.	Я не люблю плакать.
+Deine Mutter ist wirklich jung.	Твоя мама очень молодая.
+Meine Mutter hat meinen Geburtstag vergessen.	Мама забыла про мой день рождения.
+Morgen helfe ich ihr beim Umzug.	Завтра я помогаю ей переезжать.
+Gestern bin ich einem bösen Menschen begegnet.	Вчера я встретил плохого человека.
+Welche Sorte isst du lieber?	Какой сорт ты любишь больше?
+Für wie viel hast du diese Lederschuhe verkauft?	За сколько ты продал эти кожаные туфли?
+Wen hast du gestern getroffen?	Кого ты вчера встретил?
+Gibt es hier in der Nähe ein Restaurant?	Здесь поблизости есть ресторан?
+Habe ich dich gestört?	Я тебе помешал?
+Beim Schwimmen bist du besonders konzentriert.	Когда ты плаваешь, ты особенно сосредоточен.
+Ich esse gern Reis.	Я люблю рис.
+Seine Noten sind schlecht.	У него плохие оценки.
+Ich habe solchen Hunger!	Я так хочу есть!
+Worauf stützt du dich?	На что ты опираешься?
+Im Glas ist fast kein Wasser mehr.	В стакане почти не осталось воды.
+Danach sind wir nach Hause gegangen.	Потом мы пошли домой.
+Mein Lieblingstier ist der Hund.	Моё любимое животное — собака.
+Er singt und tanzt gleichzeitig.	Он поёт и танцует одновременно.
+Normalerweise stehe ich um sieben auf.	Обычно я встаю в семь.
+Bist du gestern an der Schule vorbeigekommen?	Ты вчера проходил мимо школы?
+Jeden Tag Sport zu machen ist eine gute Gewohnheit.	Заниматься спортом каждый день — хорошая привычка.
+Viel Obst essen ist gut für die Gesundheit.	Есть много фруктов полезно для здоровья.
+Gesundheit ist das Wichtigste.	Здоровье важнее всего.
+Ich bin zurück! Oh? Haben wir Gäste?	Я вернулся! О? У нас гости?
+Wie war die Besprechung gestern?	Как прошло вчерашнее совещание?
+Mein Nachbar ist sehr freundlich.	Мой сосед очень приветливый.
+In welchem Stock wohnst du?	На каком этаже ты живёшь?
+Sie übt jeden Tag Klavier.	Она каждый день тренируется играть на пианино.
+Der Himmel ist sehr blau.	Небо очень синее.
+Sei nicht traurig.	Не грусти.
+Morgen regnet es sehr wahrscheinlich.	Завтра, скорее всего, будет дождь.
+Was machst du hauptsächlich bei deiner Arbeit?	Чем ты в основном занимаешься на работе?
+Hier sind dreißig Fen Wechselgeld.	Вот тридцать фэней сдачи.
+Deine Schwester hat sich sehr verändert.	Твоя сестра очень изменилась.
+In welche Klasse geht dein Sohn dieses Jahr?	В каком классе твой сын в этом году?
+Wie ist die Umgebung an der Schule?	Какая обстановка в школе?
+Ist diese Wassermelone frisch?	Этот арбуз свежий?
+Mach dir keine Sorgen.	Не беспокойся.
+Gestern waren alle sehr herzlich.	Вчера все были очень радушны.
+Passt es dir, morgen mit mir hinzugehen?	Тебе удобно пойти со мной завтра?
+Was trinkst du gern?	Что ты любишь пить?
+Ist der Schulleiter da?	Директор школы на месте?
+Wie gut ist dein Lehrer?	Насколько хорош твой учитель?
+Hast du deine Hausaufgaben fertig?	Ты сделал домашнее задание?
+Wie sind die Noten deines Sohnes?	Какие оценки у твоего сына?
+Du bist wirklich ungebildet.	Ты и правда некультурный.
+Keine Eile, reg dich nicht auf.	Не спеши, не волнуйся.
+Ich muss mein Niveau unbedingt verbessern.	Мне обязательно надо повысить свой уровень.
+Das Flugzeug ist gestartet.	Самолёт взлетел.
+Es ist Viertel nach drei.	Сейчас четверть четвёртого.
+Wie viel hast du für diese Reise insgesamt ausgegeben?	Сколько всего ты потратил на эту поездку?
+Du solltest mehr Sport treiben.	Тебе надо больше заниматься спортом.
+Ist deine Tante berühmt?	Твоя тётя знаменита?
+In dieser Jahreszeit sind die Wassermelonen sehr süß.	В это время года арбузы очень сладкие.
+Du bist nicht nur groß, sondern auch hübsch.	Ты не только высокая, но и красивая.
+Wie viele Kilo wiegt das?	Сколько это килограммов?
+Denk daran, oft zu wiederholen.	Не забывай часто повторять.
+Wenn du keine Zeit hast, musst du bei mir frei beantragen.	Если у тебя нет времени, ты должен отпроситься у меня.
+Sag mal ein paar Sätze, ich höre zu.	Скажи несколько предложений, я послушаю.
+Interessierst du dich für Basketball?	Ты интересуешься баскетболом?
+Seine Tochter studiert jetzt in China.	Его дочь сейчас учится в Китае.
+Wir essen oft zusammen.	Мы часто едим вместе.
+Ich sehe fast nie fern.	Я почти никогда не смотрю телевизор.
+Ich lerne jeden Tag Chinesisch.	Я каждый день учу китайский.
+Er isst und sieht dabei fern.	Он ест и при этом смотрит телевизор.
+Nach dem Unterricht gehe ich in die Bibliothek.	После уроков я иду в библиотеку.
+Ich warte bis zehn Uhr auf dich.	Я жду тебя до десяти часов.
+Sie pflegt im Krankenhaus alte Menschen.	Она ухаживает в больнице за пожилыми людьми.
+Wir brechen um acht Uhr auf.	Мы отправляемся в восемь часов.
+Im Supermarkt bin ich dem Lehrer begegnet.	В супермаркете я встретил учителя.
+Diese Stadt entwickelt sich sehr schnell.	Этот город развивается очень быстро.
+Er hat eine gute Arbeit bekommen.	Он получил хорошую работу.
+Was ist passiert?	Что случилось?
+Merk dir bitte dieses Wort.	Запомни, пожалуйста, это слово.
+Der Service in diesem Restaurant ist sehr gut.	В этом ресторане очень хорошее обслуживание.
+Trenne die roten von den blauen.	Отдели красные от синих.
+Wer durchhält, gewinnt.	Кто держится до конца, тот побеждает.
+Die Kinder führen ein Programm auf.	Дети исполняют номер.
+Haben Sie eine Karte?	У вас есть карта?
+Kann das Zimmer geputzt werden?	Можно убрать в номере?
+Abends lerne ich selbstständig in der Bibliothek.	По вечерам я занимаюсь самостоятельно в библиотеке.
+Dieses Semester ist sehr stressig.	Этот семестр очень напряжённый.
+Das Arbeitsumfeld hier ist sehr gut.	Рабочая среда здесь очень хорошая.
+Sein Wohnsitz liegt nah an der Firma.	Его место жительства близко к фирме.
+Die Straßenbahnhaltestelle ist nicht weit von mir.	Трамвайная остановка недалеко от меня.
+Die Waschmaschine steht in der Waschküche.	Стиральная машина стоит в прачечной.
+An windigen Tagen lass lieber keinen Drachen steigen.	В ветреные дни лучше не запускать воздушного змея.
+Mein Mitbewohner ist sehr ruhig.	Мой сосед по квартире очень тихий.
+Größe M ist zu groß.	Размер M слишком большой.
+Wie groß bist du?	Какой у тебя рост?
+Er joggt in einer kurzen Sporthose.	Он бегает в спортивных шортах.
+Er trägt eine schwarze Anzughose.	Он в чёрных костюмных брюках.
+Sie unterrichtet an einer Grundschule.	Она преподаёт в начальной школе.
+Nach dem Laufen trinkt man ein Sportgetränk.	После бега пьют спортивный напиток.
+Hier ist es sehr sicher.	Здесь очень безопасно.
+Die Kleidung ist trocken.	Одежда сухая.
+Können Sie eine Rechnung ausstellen?	Вы можете выписать счёт?
+Mein Gepäck ist verloren gegangen.	Мой багаж потерялся.
+Am Eingang sind viele Leute.	У входа много людей.
+Bitte halten Sie Ihre Wartekarte bereit.	Приготовьте, пожалуйста, талон ожидания.
+Das Büro des Bahnhofsvorstehers ist im ersten Stock.	Кабинет начальника вокзала на втором этаже.
+Das Auto ist kaputt.	Машина сломалась.
+Meine Fahrkarte ist weg.	Мой билет пропал.
+Geh hundert Meter nach vorn.	Пройди сто метров вперёд.
+Gehen Sie bitte etwas zurück.	Отойдите, пожалуйста, немного назад.
+Nach rechts ist der Park.	Направо — парк.
+Lass uns diesen Weg nehmen.	Давай пойдём этой дорогой.
+Ich habe es nicht verstanden, erklär es bitte noch einmal.	Я не понял, объясни, пожалуйста, ещё раз.
+Wie sehr hast du Heimweh?	Как сильно ты скучаешь по дому?
+Diese Straße führt zu mir nach Hause.	Эта улица ведёт к моему дому.
+Heute scheint die Sonne schön.	Сегодня красиво светит солнце.
+Er hat eine Herzkrankheit und darf nicht laufen.	У него болезнь сердца, ему нельзя бегать.
+Heute lasse ich mir die Zähne reinigen.	Сегодня мне делают чистку зубов.
+Öffentliche Gesundheit ist für alle wichtig.	Общественное здоровье важно для всех.
+Die Schule hat Gesundheitsunterricht.	В школе есть уроки здоровья.
+Was hast du vor?	Что ты собираешься делать?
+Ich organisiere das für morgen.	Я организую это на завтра.
+Die Sekretärin ordnet die Unterlagen.	Секретарь разбирает документы.
+Heute Abend muss ich Überstunden machen.	Сегодня вечером мне надо работать сверхурочно.
+Erinnere mich bitte daran, morgen den Pass mitzunehmen.	Напомни мне, пожалуйста, взять завтра паспорт.
+Ab und zu trinke ich Kaffee.	Время от времени я пью кофе.
+Zuerst müssen wir uns die Hände waschen.	Сначала нам надо вымыть руки.
+Er isst zuerst und liest danach.	Сначала он ест, а потом читает.
+Als ich nach Hause kam, kochte Mama.	Когда я пришёл домой, мама готовила.
+Sie sind gleichzeitig angekommen.	Они пришли одновременно.
+Ich bin sehr müde, muss aber trotzdem arbeiten.	Я очень устал, но всё равно должен работать.
+Es fing an zu regnen, also gingen wir nach Hause.	Пошёл дождь, и мы пошли домой.
+Von da an joggte er jeden Tag.	С тех пор он бегал каждый день.
+Er schaut gern Pferderennen.	Он любит смотреть скачки.
+Ich habe die Herzlichkeit aller gespürt.	Я почувствовал общую сердечность.
+Ich habe lange keine Post bekommen.	Я давно не получал почту.
+Was hast du mitgebracht?	Что ты принёс?
+Er hat einen Witz erzählt.	Он рассказал шутку.
+Übersetz mir bitte diesen Satz.	Переведи мне, пожалуйста, это предложение.
+Nächstes Jahr reisen wir nach China.	В следующем году мы едем в Китай.
+Kannst du diesen Computer benutzen?	Ты умеешь пользоваться этим компьютером?
+Ich überlege es mir.	Я подумаю.
+Ich mache ein Foto von dir.	Я тебя сфотографирую.
+Ich bezahle.	Я заплачу.
+Ich begleite dich ins Krankenhaus.	Я провожу тебя в больницу.
+Biege vorne links ab.	Впереди поверни налево.
+Das Restaurant bietet Frühstück an.	Ресторан предлагает завтрак.
+Lass uns weiterlernen.	Давай продолжим учиться.
+Er hat seine Meinung geändert.	Он изменил своё мнение.
+Ich verstehe, was du meinst.	Я понимаю, что ты имеешь в виду.
+Viele Leute schauen sich das Spiel an.	Многие смотрят игру.
+Am Himmel ist ein Regenbogen erschienen.	На небе появилась радуга.
+Ich schlage vor, dass du dich früh ausruhst.	Я советую тебе пораньше лечь отдыхать.
+Sie hat die Prüfung bestanden.	Она сдала экзамен.
+Die Zahl der Schüler hat zugenommen.	Число учеников увеличилось.
+Kannst du das beweisen?	Ты можешь это доказать?
+Ich möchte eurem Team beitreten.	Я хочу вступить в вашу команду.
+Bitte treten Sie durch diese Tür ein.	Входите, пожалуйста, через эту дверь.
+Ich unterstütze dich.	Я тебя поддерживаю.
+Erklär das bitte mal.	Объясни это, пожалуйста.
+Er leitet eine kleine Firma.	Он руководит маленькой фирмой.
+Ich habe den Bus verpasst.	Я опоздал на автобус.
+Er ist Professor an der Universität.	Он профессор в университете.
+Ich nehme deine Entschuldigung an.	Я принимаю твои извинения.
+Ich habe mich auf eine neue Stelle beworben.	Я подал заявление на новую работу.
+Dieses Buch basiert auf einer wahren Geschichte.	Эта книга основана на реальной истории.
+Wir haben den Gegner besiegt.	Мы победили соперника.
+Die Besprechung läuft gerade.	Совещание сейчас идёт.
+Neue Technik ermöglicht uns, zu Hause zu arbeiten.	Новая техника позволяет нам работать дома.
+Der Lehrer ermutigt mich, mehr Chinesisch zu sprechen.	Учитель поощряет меня больше говорить по-китайски.
+Das war eine unvergessliche Erfahrung.	Это был незабываемый опыт.
+Wir müssen uns dem Problem stellen.	Мы должны посмотреть проблеме в лицо.
+Sei nicht traurig, wenn es nicht klappt.	Не грусти, если не получится.
+Dieses Kleidungsstück steht dir sehr gut.	Эта одежда тебе очень идёт.
+Sie hat den ersten Platz gewonnen.	Она заняла первое место.
+Ich mag Regentage nicht.	Я не люблю дождливые дни.
+Er hat deinen Namen erwähnt.	Он упомянул твоё имя.
+Wir müssen die Tiere schützen.	Мы должны охранять животных.
+Das Essen ist weniger geworden.	Еды стало меньше.
+Er hat meine Einladung abgelehnt.	Он отказался от моего приглашения.
+Erklären Sie bitte den Grund.	Объясните, пожалуйста, причину.
+Viel Erfolg!	Желаю успеха!
+Wir besichtigen das Museum.	Мы осматриваем музей.
+Dieser Baum ist sehr dick.	Это дерево очень толстое.
+Diese Nudel ist dünn.	Эта лапша тонкая.
+Bitte geben Sie mir etwas Eis.	Дайте, пожалуйста, немного льда.
+Bitte geben Sie mir eine Zimmerkarte.	Дайте, пожалуйста, карту от номера.
+Wann beginnt das Frühstück?	Когда начинается завтрак?
+Ich mag Naturwissenschaften.	Я люблю естественные науки.
+Diese Technik ist ganz neu.	Эта техника совсем новая.
+Sie hat ein Stipendium bekommen.	Она получила стипендию.
+Dieser Kurs ist sehr interessant.	Этот курс очень интересный.
+Er macht nächstes Jahr seinen Abschluss.	Он оканчивает учёбу в следующем году.
+Wir unterhalten uns auf Chinesisch.	Мы беседуем по-китайски.
+Er ist der neue Praktikant.	Он новый практикант.
+Ich habe keine Berufserfahrung.	У меня нет опыта работы.
+Morgen habe ich ein Vorstellungsgespräch.	Завтра у меня собеседование.
+Heute gibt es viele Arbeitsaufgaben.	Сегодня много рабочих заданий.
+Ich arbeite in diesem Bürogebäude.	Я работаю в этом офисном здании.
+Abends gehen wir ins Theater.	Вечером мы идём в театр.
+Ich warte in der Hotelhalle auf dich.	Я жду тебя в зале гостиницы.
+Oma wohnt in einem einstöckigen Haus.	Бабушка живёт в одноэтажном доме.
+Wir essen im Esszimmer.	Мы едим в столовой.
+Der Eingang ist dort drüben.	Вход вон там.
+Die Miete hier ist sehr teuer.	Арендная плата здесь очень высокая.
+Der Vermieter ist sehr freundlich.	Арендодатель очень приветливый.
+In der Wohnung gibt es keine Möbel.	В квартире нет мебели.
+Ich teile mir mit einem Freund eine Wohnung.	Я снимаю квартиру вместе с другом.
+Ich möchte ein Einzelzimmer.	Мне нужен одноместный номер.
+Wie viel kostet ein Doppelzimmer?	Сколько стоит двухместный номер?
+In welchem Stockwerk wohnst du?	На каком ты живёшь этаже?
+Ich sitze zwischen Papa und Mama.	Я сижу между папой и мамой.
+Die Schuhe sind unter dem Bett.	Туфли под кроватью.
+Der Jangtse ist der längste Strom Chinas.	Янцзы — самая длинная река Китая.
+Das Quellwasser ist sehr sauber.	Родниковая вода очень чистая.
+Die Erde ist ein Planet.	Земля — это планета.
+Asteroiden fliegen durch den Weltraum.	Астероиды летят в космосе.
+Oma liebt ihren Enkel sehr.	Бабушка очень любит внука.
+Opas Enkelin ist drei Jahre alt.	Дедушкиной внучке три года.
+Wir sind Internetfreunde und haben uns nie getroffen.	Мы друзья по интернету и никогда не встречались.
+Ich zweifle an dem, was er sagt.	Я сомневаюсь в том, что он говорит.
+Ich beneide dich sehr.	Я тебе очень завидую.
+Dieser Film hat mich sehr gerührt.	Этот фильм меня очень растрогал.
+Was bedrückt dich?	Что тебя тревожит?
+Das hier ist Größe XL.	Вот это размер XL.
+Ich wiege sechzig Kilo.	Я вешу шестьдесят килограммов.
+Dieses Kleidungsstück sitzt sehr gut.	Эта одежда сидит очень хорошо.
+Im Winter muss man eine dicke Jacke tragen.	Зимой надо носить тёплую куртку.
+Im Winter trägt man dicke Socken.	Зимой носят толстые носки.
+Dieser Pullover ist aus Wolle.	Этот свитер из шерсти.
+Dieser Mantel ist aus Wollstoff.	Это пальто из шерстяной ткани.
+Mama hat mir eine Wolljacke gekauft.	Мама купила мне шерстяную кофту.
+Er will Anwalt werden.	Он хочет стать адвокатом.
+Sie ist eine berühmte Schriftstellerin.	Она знаменитая писательница.
+Dieser Schauspieler ist sehr berühmt.	Этот актёр очень знаменит.
+Die Stationsleitung ist sehr beschäftigt.	Старшая медсестра очень занята.
+Er erforscht die chinesische Geschichte.	Он исследует историю Китая.
+Er trägt jeden Tag mit dem Fahrrad Briefe aus.	Он каждый день разносит письма на велосипеде.
+Sein Einkommen ist nicht hoch.	Его доход невысокий.
+Zum Jahresende gibt es einen Bonus.	В конце года дают премию.
+Mama gibt mir jede Woche Taschengeld.	Мама каждую неделю даёт мне карманные деньги.
+Kann man mit dem Handy bezahlen?	Можно заплатить телефоном?
+Zum Frühstück esse ich Brot.	На завтрак я ем хлеб.
+Was gibt es zu Mittag?	Что на обед?
+Das Abendessen ist fertig.	Ужин готов.
+Im Winter isst man Lammfleisch.	Зимой едят баранину.
+Hast du schon einmal Ziegenmilch getrunken?	Ты когда-нибудь пил козье молоко?
+Die Landschaft hier ist sehr schön.	Природа здесь очень красивая.
+Er ist ein mutiges Kind.	Он смелый ребёнок.
+Der Becher ist voll.	Стакан полный.
+Chinesisch lernen ist nicht so schwierig.	Учить китайский не так уж трудно.
+Diese Frage ist sehr kompliziert.	Этот вопрос очень сложный.
+Die Waren in diesem Laden sind gut.	Товары в этом магазине хорошие.
+Ich habe online ein Buch gekauft.	Я купил книгу в интернете.
+Ich verspreche, morgen zu kommen.	Я обещаю прийти завтра.
+Für die Arbeit braucht man ein Gesundheitszeugnis.	Для работы нужна медицинская справка.
+Ich habe einen Anschlussflug.	У меня стыковочный рейс.
+Wo hole ich mein Gepäck ab?	Где мне получить багаж?
+Ein Erdrutsch hat die Straße blockiert.	Оползень перекрыл дорогу.
+Ich habe kein Kleingeld.	У меня нет мелочи.
+Es gibt keinen Parkplatz.	Негде припарковаться.
+Im Winter bekommen viele Leute die Grippe.	Зимой многие болеют гриппом.
+Eier sind sehr nahrhaft.	Яйца очень питательны.
+Dieses Zimmer ist sehr gemütlich.	Эта комната очень уютная.
+Wandern braucht viel Körperkraft.	Поход требует много физической силы.
+Kinder haben viel Energie.	У детей много энергии.
+Sie ist ein sehr optimistischer Mensch.	Она очень оптимистичный человек.
+Ausgewogene Ernährung ist gut für den Körper.	Сбалансированное питание полезно для тела.
+Schlaf ist sehr wichtig für die Gesundheit.	Сон очень важен для здоровья.
+Er ist sehr diszipliniert und joggt jeden Morgen.	Он очень дисциплинированный и бегает каждое утро.
+Sie hat niedrigen Blutdruck und ihr ist oft schwindlig.	У неё низкое давление, и у неё часто кружится голова.
+Ich habe den Bericht fertig geschrieben.	Я дописал отчёт.
+Heute Nachmittag empfange ich Kunden.	Сегодня после обеда я принимаю клиентов.
+Morgen muss die Hausaufgabe abgegeben werden.	Завтра надо сдать домашнее задание.
+Ich habe ein Zimmer reserviert.	Я забронировал номер.
+Der Chef hat meinen Urlaub genehmigt.	Начальник утвердил мой отпуск.
+Normalerweise gehe ich zu Fuß zur Schule.	Обычно я хожу в школу пешком.
+Er kommt nie zu spät.	Он никогда не опаздывает.
+Sobald es regnet, wird das Spiel unterbrochen.	Как только пойдёт дождь, игру прервут.
+Seit ich in China bin, spreche ich jeden Tag Chinesisch.	С тех пор как я в Китае, я каждый день говорю по-китайски.
+Das Kind beobachtet den kleinen Vogel.	Ребёнок наблюдает за маленькой птицей.
+Ich möchte das Leben in China erleben.	Я хочу узнать жизнь в Китае на собственном опыте.
+Er ist Klassensprecher.	Он староста класса.
+Die Firma entwickelt ein neues Handy.	Фирма разрабатывает новый телефон.
+Er scheint nicht sehr froh zu sein.	Кажется, он не очень рад.
+Ich möchte chinesisches Essen ausprobieren.	Я хочу попробовать китайскую еду.
+Rotes Licht bedeutet „Halt“.	Красный свет значит «стой».
+Bitte bleiben Sie ruhig.	Сохраняйте, пожалуйста, спокойствие.
+Der Lehrer möchte mit dir sprechen.	Учитель хочет с тобой поговорить.
+Er hat uns seine Bilder gezeigt.	Он показал нам свои картины.
+Bitte bewege diesen Tisch nicht.	Не двигай, пожалуйста, этот стол.
+Der Preis schließt das Frühstück ein.	В цену входит завтрак.
+Er hat ein neues Spiel erfunden.	Он придумал новую игру.
+Diese Reise hat viel Geld gekostet.	Эта поездка стоила много денег.
+Kinder wachsen sehr schnell.	Дети растут очень быстро.
+Ich freue mich sehr aufs Wochenende.	Я очень жду выходных.
+Sie bauen eine neue Schule.	Они строят новую школу.
+Wir bleiben drei Tage in Peking.	Мы пробудем в Пекине три дня.
+Das Flugzeug kommt um zehn Uhr an.	Самолёт прибывает в десять часов.
+Du kannst dir ein Geschenk aussuchen.	Ты можешь выбрать себе подарок.
+Wir genießen die Sonne.	Мы наслаждаемся солнцем.
+Bitte speichere diese Datei.	Сохрани, пожалуйста, этот файл.
+Sie waren zehn Jahre getrennt.	Они были в разлуке десять лет.
+Die Nachricht verbreitet sich schnell.	Новость распространяется быстро.
+Der Arzt behandelt den Patienten.	Врач лечит пациента.
+Wir müssen vermeiden, denselben Fehler zu machen.	Нам надо избегать той же ошибки.
+Diese Brücke verbindet zwei Städte.	Этот мост соединяет два города.
+Dieser Preis enthält das Frühstück.	Эта цена включает завтрак.
+Er hat viel für die Firma geleistet.	Он много сделал для фирмы.
+Er kann sein Temperament nicht kontrollieren.	Он не может контролировать свой характер.
+Der Paketbote stellt Pakete zu.	Курьер доставляет посылки.
+Er leugnet, das Geld genommen zu haben.	Он отрицает, что взял деньги.
+Kinder sind auf ihre Eltern angewiesen.	Дети зависят от своих родителей.
+Beschreiben Sie bitte diese Person.	Опишите, пожалуйста, этого человека.
+Dieses Kleidungsstück hat sie entworfen.	Эту одежду спроектировала она.
+Er fliegt ein Flugzeug.	Он управляет самолётом.
+Dieses Problem gibt es schon lange.	Эта проблема существует уже давно.
+Die Firma ist größer geworden.	Фирма стала больше.
+Er kann seine Gefühle nicht ausdrücken.	Он не умеет выражать свои чувства.
+Füll bitte den Becher auf.	Наполни, пожалуйста, стакан.
+Hier hat sich ein kleiner See gebildet.	Здесь образовалось маленькое озеро.
+Er sammelt gern Briefmarken.	Он любит собирать марки.
+Ich kümmere mich um diese Sache.	Я займусь этим делом.
+Ich hätte mir nicht vorgestellt, dass es so schwer ist.	Я не представлял себе, что это так трудно.
+Ihr Lied hat mich sehr beeindruckt.	Её песня произвела на меня сильное впечатление.
+Unser Leben hat sich verbessert.	Наша жизнь стала лучше.
+Er besitzt zwei Autos.	Он владеет двумя машинами.
+Die Bauern bauen Reis an.	Крестьяне выращивают рис.
+Er will mich davon abhalten zu gehen.	Он хочет помешать мне уйти.
+Diese Fabrik stellt Autos her.	Эта фабрика производит машины.
+Mir wurde klar, dass ich mich geirrt hatte.	Я осознал, что ошибся.
+Schreib es bitte auf.	Запиши это, пожалуйста.
+Seine Bilder spiegeln sein Leben wider.	Его картины отражают его жизнь.
+Bitte wiederhole das noch einmal.	Повтори это, пожалуйста, ещё раз.
+Ich muss die Batterie austauschen.	Мне надо заменить батарейку.
+Er spricht im Namen unserer Klasse.	Он говорит от имени нашего класса.
+Ich habe eine Bitte.	У меня есть просьба.
+Der Regen führte zu einem Stau.	Дождь привёл к пробке.
+Ich teile den Kuchen mit meinem Freund.	Я делю торт с другом.
+Sie lächelt mich an.	Она улыбается мне.
+Trenne bitte den Müll.	Сортируй, пожалуйста, мусор.
+Das Auto beschleunigt.	Машина ускоряется.
+Ohne Wasser kann der Mensch nicht überleben.	Без воды человек не может выжить.
+Morgen gibt es einen Test.	Завтра будет тест.
+Er behandelt seine Freunde gut.	Он хорошо относится к своим друзьям.
+Ich vertraue dir.	Я тебе доверяю.
+Die beiden Firmen haben sich zusammengeschlossen.	Две фирмы объединились.
+Was empfehlen Sie?	Что вы посоветуете?
+Kann ich die Getränkekarte sehen?	Можно посмотреть карту напитков?
+Darf man hier rauchen?	Здесь можно курить?
+Ich habe reserviert.	У меня бронь.
+Kann ich mein Gepäck hier lassen?	Можно оставить здесь багаж?
+Können Sie mich wecken?	Вы можете меня разбудить?
+Bitte buchen Sie mir einen Flughafentransfer.	Закажите мне, пожалуйста, трансфер в аэропорт.
+Haben Sie einen Föhn?	У вас есть фен?
+Er interessiert sich nicht für Politik.	Он не интересуется политикой.
+Er studiert Wirtschaft an der Uni.	Он изучает экономику в университете.
+Sie mag chinesische Literatur.	Она любит китайскую литературу.
+Lass uns ins Theater gehen.	Пойдём в театр.
+Ich wohne im Studentenwohnheim.	Я живу в студенческом общежитии.
+Am Nachmittag gibt es einen Vortrag.	После обеда будет лекция.
+Dieser Kurs bringt zwei Leistungspunkte.	Этот курс даёт две зачётные единицы.
+Ich schreibe an meiner Abschlussarbeit.	Я пишу дипломную работу.
+Mathe ist ein Pflichtfach.	Математика — обязательный предмет.
+Ich habe ein Wahlfach gewählt.	Я выбрал предмет по выбору.
+Ich mache ein Praktikum in einer Firma.	Я прохожу практику в фирме.
+Schick mir bitte deinen Lebenslauf.	Пришли мне, пожалуйста, своё резюме.
+Füllen Sie bitte das Bewerbungsformular aus.	Заполните, пожалуйста, анкету.
+In welcher Branche arbeitest du?	В какой отрасли ты работаешь?
+Sie arbeitet jetzt in Vollzeit.	Сейчас она работает на полную ставку.
+Die Firma bietet Schulungen an.	Фирма предлагает обучение.
+Ich schreibe ein Bewerbungsschreiben.	Я пишу сопроводительное письмо.
+Neue Mitarbeiter nehmen an der Einarbeitung teil.	Новые сотрудники проходят ввод в должность.
+Ich muss zur Botschaft, um ein Visum zu beantragen.	Мне надо в посольство подать заявление на визу.
+Die Häuser hier sind alle alt.	Дома здесь все старые.
+Das Industriegebiet liegt außerhalb der Stadt.	Промзона находится за городом.
+Das Kraftwerk versorgt die Stadt mit Strom.	Электростанция снабжает город электричеством.
+Im Stahlwerk ist es sehr heiß.	На сталелитейном заводе очень жарко.
+Die Chemiefabrik liegt nah am Fluss.	Химический завод стоит у реки.
+Die Raffinerie liegt am Meer.	Нефтеперерабатывающий завод стоит у моря.
+Diese Lebensmittelfabrik backt Brot.	Эта пищевая фабрика печёт хлеб.
+Die Elektronikfabrik stellt Handys her.	Завод электроники производит телефоны.
+Die Mäntel hängen in der Garderobe.	Пальто висят в гардеробной.
+Im Kinderzimmer gibt es viele Spielsachen.	В детской много игрушек.
+Er repariert das Auto mit dem Werkzeug.	Он чинит машину инструментами.
+Er hat sich die Hand verbrannt.	Он обжёг руку.
+Er ist gegen die Tür gestoßen.	Он наткнулся на дверь.
+Beim Laufen hat er sich das Bein gezerrt.	Во время бега он растянул мышцу ноги.
+Sein Zimmer ist sehr schmutzig und unordentlich.	Его комната очень грязная и неубранная.
+Die Kaution ist eine Monatsmiete.	Залог — арендная плата за месяц.
+Wir suchen über einen Makler eine Wohnung.	Мы ищем квартиру через маклера.
+Schau dir bitte den Vertrag an.	Посмотри, пожалуйста, договор.
+Die Nebenkosten sind nicht in der Miete enthalten.	Коммунальные расходы не входят в арендную плату.
+Wir unterschreiben morgen den Vertrag.	Завтра мы подписываем договор.
+Die Hausverwaltungsgebühr beträgt hundert Yuan im Monat.	Плата за обслуживание дома — сто юаней в месяц.
+Der Pazifik ist der größte Ozean.	Тихий океан — самый большой океан.
+Das Flugzeug fliegt über den Atlantik.	Самолёт летит над Атлантическим океаном.
+Der Indische Ozean ist sehr warm.	Индийский океан очень тёплый.
+Das Nordpolarmeer ist sehr kalt.	Северный Ледовитый океан очень холодный.
+Das Südpolarmeer liegt um die Antarktis.	Южный океан окружает Антарктиду.
+Abends kann man die Venus sehen.	Вечером можно увидеть Венеру.
+Auf diesem Foto ist ein Nebel zu sehen.	На этой фотографии видна туманность.
+Heute kommt ein wichtiger Kunde.	Сегодня приходит важный клиент.
+Mein Teamkollege läuft sehr schnell.	Мой товарищ по команде бегает очень быстро.
+Mein Magen fühlt sich nicht gut an.	У меня нехорошо в желудке.
+Die Milz liegt links im Körper.	Селезёнка находится в теле слева.
+Das Essen gelangt durch die Speiseröhre in den Magen.	Еда попадает в желудок через пищевод.
+Er fühlt sich sehr hilflos.	Он чувствует себя очень беспомощным.
+Ich bin mit meinem jetzigen Leben zufrieden.	Я доволен своей нынешней жизнью.
+Ich vermisse dich sehr.	Я очень скучаю по тебе.
+Im Frühling trägt man eine leichte Jacke.	Весной носят лёгкую куртку.
+Im Sommer trage ich eine leichte Hose.	Летом я ношу лёгкие брюки.
+Am Wochenende trägt sie ein Freizeitkleid.	В выходные она носит повседневное платье.
+Im Sommer trägt man dünne Socken.	Летом носят тонкие носки.
+Diese Tischdecke ist aus Leinen.	Эта скатерть изо льна.
+Sie schreibt gern.	Она любит писать.
+Hast du ein Haustier?	У тебя есть домашнее животное?
+Die Kinder basteln.	Дети мастерят.
+Er ist Geschäftsmann.	Он бизнесмен.
+Der Computer wird repariert.	Компьютер чинят.
+Er führt ein Restaurant.	Он руководит рестораном.
+Der Glaser tauscht das Fenster aus.	Стекольщик меняет окно.
+Sein Vater ist Stahlarbeiter.	Его отец — сталевар.
+Der Arbeiter installiert die Klimaanlage.	Рабочий устанавливает кондиционер.
+Er hat etwas Guthaben auf der Bank.	У него есть небольшой вклад в банке.
+Dieser Preis enthält die Steuer.	Эта цена включает налог.
+Fabriken müssen Umweltsteuer zahlen.	Фабрики должны платить экологический налог.
+Bauern zahlen beim Tabakverkauf Tabaksteuer.	Крестьяне при продаже табака платят табачный акциз.
+Termingeschäfte sind sehr riskant.	Фьючерсы очень рискованны.
+Investitionen sind mit Risiken verbunden.	Инвестиции связаны с рисками.
+Er hat heute einige Aktien gekauft.	Сегодня он купил несколько акций.
+Gold erhält seinen Wert.	Золото сохраняет стоимость.
+Die Geld-Brief-Spanne ist sehr klein.	Спред очень маленький.
+Junge Leute konsumieren gern.	Молодые люди любят потреблять.
+Der Cashflow der Firma ist gut.	Денежный поток фирмы хороший.
+Mit der U-Bahn spart man Zeit.	На метро экономишь время.
+Ich mache jeden Monat einen Haushaltsplan.	Каждый месяц я составляю план бюджета.
+Der Lehrer hat uns Aufgaben zugeteilt.	Учитель распределил между нами задания.
+Auf dem Kuchen ist viel Sahne.	На торте много сливок.
+Bitte keinen Kaffeeweißer in meinen Kaffee.	Пожалуйста, без сухих сливок в мой кофе.
+Sie ist körperlich sehr schwach.	Она физически очень слабая.
+Am Wochenende habe ich viel Zeit.	В выходные у меня много свободного времени.
+Du kannst es erst einmal ausprobieren.	Ты можешь сначала это испытать.
+Die Schuhe sind zu klein, ich möchte sie umtauschen.	Туфли слишком маленькие, я хочу их обменять.
+Dieses Restaurant hat sehr gute Bewertungen.	У этого ресторана очень хорошие оценки.
+Kannst du ein Buch empfehlen?	Ты можешь порекомендовать книгу?
+Wir müssen Ware bestellen.	Нам надо заказать товар.
+Das ist ein Fachgeschäft für Turnschuhe.	Это фирменный магазин кроссовок.
+Pass auf, dass du keine Fälschung kaufst.	Смотри не купи подделку.
+Der Laden kauft einmal pro Woche Ware ein.	Магазин закупает товар раз в неделю.
+Wir versenden heute.	Мы отправляем посылку сегодня.
+Nennen Sie mir bitte Ihre Bestellnummer.	Назовите, пожалуйста, номер заказа.
+Ich habe das Passwort für mein Konto vergessen.	Я забыл пароль от своего счёта.
+Bitte registrieren Sie sich zuerst.	Сначала, пожалуйста, зарегистрируйтесь.
+Ich kann mich nicht einloggen.	Я не могу войти в систему.
+Bitte melden Sie sich ab.	Выйдите, пожалуйста, из системы.
+Schreib bitte deine Lieferadresse auf.	Напиши, пожалуйста, свой адрес доставки.
+Diese Plattform verkauft viele Sachen.	На этой платформе продают много вещей.
+Wie sieht dein Reiseplan aus?	Какой у тебя маршрут поездки?
+Die Große Mauer ist eine berühmte Sehenswürdigkeit.	Великая стена — знаменитая достопримечательность.
+Hast du eine Reiseversicherung abgeschlossen?	Ты оформил туристическую страховку?
+Ich reise gern individuell.	Я люблю самостоятельные поездки.
+Füllen Sie bitte den Visumantrag aus.	Заполните, пожалуйста, заявление на визу.
+Für Tibet braucht man eine Reisegenehmigung.	Для поездки в Тибет нужно разрешение.
+Drucken Sie bitte den Reiseplan aus.	Распечатайте, пожалуйста, маршрут поездки.
+Ich warte in der Ankunftshalle auf dich.	Я жду тебя в зале прилёта.
+Internationale Flüge sind in Terminal 2.	Международные рейсы — в терминале 2.
+Inlandsflüge sind in Terminal 1.	Внутренние рейсы — в терминале 1.
+Bringen Sie mich zum Gate.	Проводите меня к выходу на посадку.
+Wo ist die Gepäckaufbewahrung?	Где камера хранения?
+Er schiebt einen Handwagen.	Он толкает тележку.
+Das Benzin ist alle.	Бензин кончился.
+Umsteigen ist umständlich.	Пересадка — это неудобно.
+Oma hat Nervenschmerzen.	У бабушки невралгия.
+Opa ist sehr alt geworden, dieses Jahr wird er neunzig.	Дедушка стал очень старым, в этом году ему девяносто.
+Man sollte maßvoll Sport treiben.	Заниматься спортом надо умеренно.
+Musik hören hilft, Stress abzubauen.	Музыка помогает снимать стресс.
+Die Wunde hat sich entzündet.	В рану попала инфекция.
+Der Zahnarzt füllt meinen Zahn.	Зубной врач пломбирует мой зуб.
+Grippe ist eine Infektionskrankheit.	Грипп — инфекционная болезнь.
+Die Schule hat viele Schutzmaßnahmen.	В школе много мер защиты.
+Die Ärzte erforschen den Übertragungsweg des Virus.	Врачи исследуют путь передачи вируса.
+Er koordiniert die Arbeit aller.	Он координирует работу всех.
+Das Auto fährt langsam rückwärts.	Машина медленно едет назад.
+Das Auto ist angesprungen.	Машина завелась.
+Der Lehrer führt die Schüler durch das Museum.	Учитель ведёт учеников по музею.
+Der kleine Hund folgt seinem Besitzer.	Маленькая собака следует за хозяином.
+Füge bitte noch etwas Wasser hinzu.	Добавь, пожалуйста, ещё немного воды.
+Der Verkehrsunfall hat Todesopfer gefordert.	В аварии погибли люди.
+Im Flugzeug darf man kein Wasser mitnehmen.	В самолёт нельзя брать воду.
+Das Handy kann mein Gesicht erkennen.	Телефон может узнавать моё лицо.
+Sie streiten über diese Frage.	Они спорят об этом вопросе.
+Er hat versprochen, morgen zu kommen.	Он обещал прийти завтра.
+Diese Frage betrifft viele Menschen.	Этот вопрос касается многих людей.
+Diese Straße führt bis ans Meer.	Эта дорога простирается до самого моря.
+Beim Lernen ist er sehr konzentriert.	Во время учёбы он очень сосредоточен.
+Zwing das Kind nicht zum Essen.	Не заставляй ребёнка есть.
+Wir müssen die Umwelt schützen.	Мы должны охранять окружающую среду.
+Das ist ein Befehl!	Это приказ!
+Dieses Bild zeigt die Schönheit des Frühlings.	Эта картина раскрывает красоту весны.
+Die Polizei hat ihn freigelassen.	Полиция освободила его.
+Bitte entferne diese Datei.	Убери, пожалуйста, этот файл.
+Das Telefon klingelt.	Телефон звенит.
+Bitte scannen Sie diesen QR-Code.	Отсканируйте, пожалуйста, этот QR-код.
+Er sucht nach Hilfe.	Он разыскивает помощь.
+Der Lehrer hat meinen Charakter geprägt.	Учитель сформировал мой характер.
+Er übt Schießen.	Он тренируется стрелять.
+Dieser Ort wurde von einer Überschwemmung getroffen.	Это место пострадало от наводнения.
+Hier gibt es warmes Wasser.	Здесь есть горячая вода.
+Angenommen, es regnet morgen – was machen wir dann?	Предположим, завтра пойдёт дождь — что мы тогда будем делать?
+Ich würde eher mit dem Zug fahren.	Я скорее поехал бы на поезде.
+Der Arzt warnt ihn vor dem Rauchen.	Врач предупреждает его о вреде курения.
+Diese Straße ist sehr kurvig.	Эта дорога очень извилистая.
+Welche Cocktails haben Sie?	Какие у вас коктейли?
+Welche alkoholfreien Getränke gibt es?	Какие есть безалкогольные напитки?
+Können Sie mir ein Getränk empfehlen?	Вы можете посоветовать напиток?
+Kann ich später auschecken?	Можно выехать попозже?
+Der Lehrer hat mir ein Empfehlungsschreiben geschrieben.	Учитель написал мне рекомендательное письмо.
+Die Firma hat sie eingestellt.	Фирма наняла её.
+Mein Betreuer ist sehr geduldig.	Мой наставник очень терпеливый.
+Ein Praktikum bringt Praxiserfahrung.	Практика даёт практический опыт.
+Am Wochenende jobbe ich nebenbei.	В выходные я подрабатываю.
+Die Ambulanz des Krankenhauses ist im Erdgeschoss.	Поликлиника больницы на первом этаже.
+Das Rathaus ist im Stadtzentrum.	Ратуша в центре города.
+In der Ausstellungshalle gibt es viele Bilder.	В выставочном зале много картин.
+Im Flur ist es sehr ruhig.	В коридоре очень тихо.
+Das ist das höchste Gebäude der Stadt.	Это самое высокое здание города.
+Das ist ein altes Wohnhaus.	Это старый жилой дом.
+Die Sachen sind im Lager.	Вещи на складе.
+Die Papierfabrik macht Papier aus Holz.	Бумажная фабрика делает бумагу из дерева.
+Die Pharmafabrik stellt Medikamente her.	Фармацевтическая фабрика производит лекарства.
+Die Glasfabrik stellt Gläser her.	Стекольный завод производит стаканы.
+Die Werft baut ein großes Schiff.	Верфь строит большой корабль.
+Wir treffen uns am Fernbusbahnhof.	Мы встречаемся на автовокзале.
+Der Boden ist glatt, pass auf, dass du nicht ausrutschst.	Пол скользкий, смотри не поскользнись.
+Nicht anfassen, du bekommst einen Stromschlag!	Не трогай, получишь удар током!
+Er hat giftige Pilze gegessen und eine Vergiftung.	Он съел ядовитые грибы, у него отравление.
+Ich habe mir die Hand in der Tür eingeklemmt.	Я прищемил руку дверью.
+Beim Aufstehen hat er sich den Kopf gestoßen.	Вставая, он ударился головой.
+In der U-Bahn ist es sehr voll.	В метро очень тесно.
+Das Klassenzimmer ist sehr hell.	Классная комната очень светлая.
+Der Keller ist sehr feucht.	В подвале очень влажно.
+Im Norden ist der Winter sehr trocken.	На севере зима очень сухая.
+Draußen ist es sehr laut.	На улице очень шумно.
+Dieses Zimmer ist schlecht belüftet.	Эта комната плохо проветривается.
+Wir checken vor zwölf Uhr aus.	Мы выезжаем из номера до двенадцати часов.
+Tibet ist eine Hochebene.	Тибет — это плоскогорье.
+Das Wasser der Stadt kommt aus dem Stausee.	Вода в город поступает из водохранилища.
+Menschen waren schon auf dem Mond.	Люди уже были на Луне.
+Schwarze Löcher sind sehr geheimnisvoll.	Чёрные дыры очень загадочны.
+Sie sind ein Liebespaar.	Они влюблённая пара.
+Das ist mein Verlobter.	Это мой жених.
+Seine Verlobte ist Ärztin.	Его невеста — врач.
+Das Herz schlägt.	Сердце бьётся.
+Rauchen ist schlecht für die Lunge.	Курение вредно для лёгких.
+Der Darm ist im Bauch.	Кишечник находится в животе.
+Ich habe seinen Namen vergessen, das ist peinlich.	Я забыл его имя, это неловко.
+Mama ist stolz auf mich.	Мама гордится мной.
+Ich bin dir für deine Hilfe sehr dankbar.	Я очень благодарен тебе за помощь.
+Er hat Angst vor der Dunkelheit.	Он боится темноты.
+Allein zu wohnen ist manchmal einsam.	Жить одному иногда одиноко.
+Sie spricht sehr sanft.	Она говорит очень нежно.
+Mamas Worte haben mich getröstet.	Мамины слова меня утешили.
+Ich sehne mich sehr nach meiner Heimat.	Я очень тоскую по родине.
+Ich denke gern an meine Kindheit zurück.	Я с теплотой вспоминаю своё детство.
+Er bewundert seinen Vater sehr.	Он очень восхищается своим отцом.
+Welche Größe trägst du?	Какой размер ты носишь?
+Wie ist deine Taillenweite?	Какой у тебя обхват талии?
+Diese Hose ist zu weit.	Эти брюки слишком широкие.
+Im Sommer trägt man beim Radfahren eine UV-Schutzjacke.	Летом на велосипеде ездят в солнцезащитной куртке.
+Beim Bergsteigen trägt man eine Windhose.	В горы надевают ветрозащитные брюки.
+Im Winter trage ich Thermounterwäsche.	Зимой я ношу термобельё.
+Bei Regen trägt man beim Radfahren eine Regenhose.	В дождь на велосипеде ездят в непромокаемых брюках.
+Dieses Kleidungsstück ist aus Baumwolle.	Эта одежда из хлопка.
+Diese Tasche ist aus Jeansstoff.	Эта сумка из джинсовой ткани.
+Dieses Kleidungsstück fühlt sich weich an, es ist aus Samt.	Эта одежда мягкая на ощупь, она из бархата.
+Oma strickt mit Wollgarn einen Pullover.	Бабушка вяжет свитер из шерстяной пряжи.
+Er ist Modedesigner.	Он дизайнер одежды.
+Der Architekt hat dieses Gebäude entworfen.	Архитектор спроектировал это здание.
+Ich möchte mir die Haare schneiden lassen.	Я хочу постричь волосы.
+Der Werkzeugmacher stellt eine Form her.	Инструментальщик изготавливает форму.
+Der Glasbläser hat eine Vase gemacht.	Стеклодув сделал вазу.
+Der Uhrmacher repariert eine Armbanduhr.	Часовщик чинит наручные часы.
+Die Arbeiter montieren Autos.	Рабочие монтируют машины.
+Die Arbeiter gießen Beton.	Рабочие отливают бетон.
+Der Schmied schmiedet ein Messer.	Кузнец куёт нож.
+Gesundheit ist der größte Reichtum.	Здоровье — самое большое богатство.
+Das ist sein Privateigentum.	Это его частная собственность.
+Die Firma hat viel Vermögen.	У фирмы много имущества.
+Diesen Monat gab es viele Ausgaben.	В этом месяце было много расходов.
+Geld ist nicht alles.	Деньги — это не всё.
+Sie haben mit einem Kredit ein Haus gekauft.	Они купили дом в кредит.
+Auf das Guthaben gibt es Zinsen.	На вклад начисляют проценты.
+Er hat in eine Firma investiert.	Он инвестировал в одну фирму.
+Er nimmt bei der Bank einen Kredit auf.	Он берёт кредит в банке.
+Er spart jeden Monat etwas Geld.	Каждый месяц он копит немного денег.
+Sie kann gut mit Geld umgehen.	Она умеет вкладывать деньги.
+Er hat einige Fondsanteile gekauft.	Он купил несколько паёв фонда.
+Er kauft Aktien.	Он покупает акции.
+Heute ist der Aktienmarkt gestiegen.	Сегодня фондовый рынок вырос.
+Können wir in Raten zahlen?	Мы можем платить в рассрочку?
+Sie ist Fondsmanagerin.	Она управляющий фондом.
+Der Ertrag in diesem Jahr ist gut.	Прибыль в этом году хорошая.
+Die Rendite dieser Investition ist hoch.	Доходность этой инвестиции высокая.
+Sie arbeitet in der Vermögensverwaltung.	Она работает в управлении активами.
+Sein Portfolio ist sehr vielfältig.	Его портфель очень разнообразный.
+Diesen Monat bleibt etwas übrig.	В этом месяце есть небольшой излишек.
+Ich habe einen Finanzplan gemacht.	Я составил финансовый план.
+Ich habe ein Sparkonto eröffnet.	Я открыл сберегательный счёт.
+Die Miete ist ein Fixkostenposten.	Арендная плата — это постоянные расходы.
+Mein verfügbares Einkommen ist nicht hoch.	Мой располагаемый доход невысокий.
+Jede Familie braucht eine Notreserve.	Каждой семье нужен резервный фонд.
+Pekingente wird aus Entenfleisch gemacht.	Утку по-пекински готовят из утятины.
+Stellen Sie mir bitte eine Rechnung aus.	Выпишите мне, пожалуйста, счёт.
+Er preist ein neues Produkt an.	Он рекламирует новый товар.
+Die Öffnungszeiten sind von neun bis sechs Uhr.	Часы работы — с девяти до шести.
+Meine Bestellung ist noch nicht da.	Мой заказ ещё не пришёл.
+Dieser Artikel ist nicht mehr auf Lager.	Этого товара больше нет в запасе на складе.
+Der Kundendienst dieses Ladens ist sehr gut.	Сервисная служба этого магазина очень хорошая.
+Dieses Buch kostet laut Preis dreißig Yuan.	Цена этой книги — тридцать юаней.
+Ich möchte etwas nachschlagen.	Я хочу кое-что посмотреть в словаре.
+Ein Buch fehlte, sie liefern es nach.	Одной книги не хватало, её допоставят.
+Meine Eltern machen gern Gruppenreisen.	Мои родители любят групповые туры.
+Im Flugzeug füllt man die Einreisekarte aus.	В самолёте заполняют миграционную карту.
+Die Gepäckaufgabe ist dort drüben.	Сдача багажа вон там.
+Ohne Fahrkarte gehen Sie bitte zum Nachlöseschalter.	Без билета пройдите, пожалуйста, к кассе доплаты.
+Weiche Sitze sind bequemer.	Мягкие сиденья удобнее.
+Bei Regen ist die Straße glatt.	В дождь дорога скользкая.
+Der Bus ist zu voll.	В автобусе слишком тесно.
+An der Kreuzung abbiegen.	На перекрёстке свернуть.
+Bitte rechts gehen.	Идите, пожалуйста, по правой стороне.
+In England fährt man links.	В Англии ездят по левой стороне.
+Gehen Sie immer am Fluss entlang.	Идите всё время вдоль реки.
+Jeder muss Einkommensteuer zahlen.	Каждый должен платить подоходный налог.
+Im Preis ist die Mehrwertsteuer enthalten.	В цену включён налог на добавленную стоимость.
+Läden müssen Umsatzsteuer zahlen.	Магазины должны платить налог с оборота.
+Auf Tabak und Alkohol gibt es Verbrauchsteuer.	На табак и алкоголь есть акциз.
+Sie müssen Erbschaftsteuer zahlen.	Им надо платить налог на наследство.
+Für sehr teure Geschenke zahlt man Schenkungsteuer.	За очень дорогие подарки платят налог на дарение.
+Hausbesitzer zahlen Grundsteuer.	Владельцы домов платят земельный налог.
+Für den Bergbau zahlt man Ressourcensteuer.	За добычу в шахтах платят налог на ресурсы.
+Beim Aktienkauf zahlt man Stempelsteuer.	При покупке акций платят гербовый сбор.
+Beim Grundstücksverkauf zahlt man Bodenwertzuwachssteuer.	При продаже участка платят налог на прирост стоимости земли.
+Auf meinen Lohn zahle ich Lohnsteuer.	Со своей зарплаты я плачу налог на зарплату.
+Firmen zahlen Körperschaftsteuer.	Фирмы платят налог на прибыль.
+Beim Neuwagenkauf zahlt man Kfz-Erwerbsteuer.	При покупке новой машины платят налог на покупку автомобиля.
+Er hat etwas Schlechtes gegessen und hat Durchfall.	Он съел что-то плохое, и у него понос.
+Das Kind hat Bauchschmerzen, die Mutter ist besorgt.	У ребёнка болит живот, мама беспокоится.
+Nach dem Laufen keucht er die ganze Zeit.	После бега он всё время задыхается.
+Er hat verdorbenen Fisch gegessen und eine Lebensmittelvergiftung.	Он съел испорченную рыбу, у него пищевое отравление.
+Ich habe zu viel gegessen, mein Bauch ist aufgebläht.	Я слишком много съел, у меня вздутие живота.
+Viel Bewegung stärkt die Abwehrkräfte.	Много движения укрепляет иммунитет.
+Yoga verbessert die Beweglichkeit.	Йога улучшает гибкость.
+Er hat eine Magenschleimhautentzündung und darf nichts Scharfes essen.	У него гастрит, ему нельзя острое.
+Opa hat Bluthochdruck.	У дедушки высокое давление.
+Menschen mit Diabetes dürfen nicht zu viel Zucker essen.	Людям с диабетом нельзя есть слишком много сахара.
+Hepatitis ist eine Krankheit.	Гепатит — это болезнь.
+Sie hat ein bisschen Blutarmut.	У неё небольшая анемия.
+Der Lehrer hat eine Rachenentzündung und spricht leise.	У учителя фарингит, и он говорит тихо.
+Der Arzt hat mir ein Rezept ausgestellt.	Врач выписал мне рецепт.
+Mein Zahnfleisch tut ein bisschen weh.	У меня немного болит десна.
+Er ist krank und muss ein paar Tage in Quarantäne.	Он болен и должен несколько дней быть на карантине.
+Während der Epidemie haben wir zu Hause gearbeitet.	Во время эпидемии мы работали дома.
+Das Krankenhaus macht Kontaktverfolgung.	Больница занимается отслеживанием контактов.
+Der Manager prüft meinen Bericht.	Менеджер проверяет мой отчёт.
+Der kleine Hund springt auf der Wiese herum.	Маленькая собака прыгает по лугу.
+Er macht einen Schritt nach vorn.	Он делает шаг вперёд.
+Das Kaninchen hüpft hin und her.	Кролик подпрыгивает туда-сюда.
+Wir fahren mit dem Ausflugsboot und schauen uns die Landschaft an.	Мы плывём на прогулочном катере и смотрим на природу.
+Lass uns um die Wette laufen!	Давай бегать наперегонки!
+Im Winter gehen wir Schlittschuh laufen.	Зимой мы ходим кататься на коньках.
+Der Einlass beginnt um sieben Uhr.	Вход начинается в семь часов.
+Der Vogel gleitet durch die Luft.	Птица скользит по воздуху.
+Er hat das Problem nicht bemerkt.	Он не заметил проблему.
+Ich habe den Wecker auf sieben Uhr gestellt.	Я поставил будильник на семь часов.
+Vorsicht, fall nicht hin!	Осторожно, не упади!
+Die Katze hat eine Maus getötet.	Кошка убила мышь.
+Bitte legen Sie Ihre Meinung dar.	Изложите, пожалуйста, своё мнение.
+Ich habe von diesem Buch viel profitiert.	Я получил от этой книги много пользы.
+Er behauptet, er habe keinen Fehler gemacht.	Он заявляет, что не сделал ошибки.
+Die Firma hat eine Erklärung veröffentlicht.	Фирма опубликовала заявление.
+Die Verteidigung dieser Mannschaft ist sehr gut.	Защита этой команды очень хорошая.
+Das Feuer hat das Haus zerstört.	Огонь разрушил дом.
+Sie hält drei Katzen.	Она держит трёх кошек.
+Stört es dich, wenn ich das Fenster öffne?	Ты не возражаешь, если я открою окно?
+Stellen Sie die Kiste bitte hier ab.	Поставьте, пожалуйста, ящик сюда.
+Dieses Buch deckt ein Geheimnis auf.	Эта книга раскрывает тайну.
+Der König herrschte viele Jahre über dieses Land.	Король правил этой страной много лет.
+Die Zelle teilt sich.	Клетка раскалывается надвое.
+Das Papier klebt fest.	Бумага приклеилась.
+Der Handybildschirm ist gesperrt.	Экран телефона заблокирован.
+Dieser Stein ist sehr flach.	Этот камень очень плоский.
+Dieser Tisch ist sehr glatt.	Этот стол очень гладкий.
+Dieses Holz ist sehr rau.	Это дерево очень шершавое.
+Das ist ein bezahltes Praktikum.	Это оплачиваемая стажировка.
+Ich will kein unbezahltes Praktikum machen.	Я не хочу неоплачиваемую стажировку.
+Der Vogel baut sein Nest unter der Dachtraufe.	Птица вьёт гнездо под карнизом.
+Sie wohnen in einer großen Villa.	Они живут в большой вилле.
+Sein Vater arbeitet in einer Maschinenfabrik.	Его отец работает на машиностроительном заводе.
+Sie arbeitet in einer Textilfabrik.	Она работает на текстильной фабрике.
+Die Gummifabrik stellt Reifen her.	Резиновый завод производит шины.
+Wir gehen zum Fähranleger und nehmen die Fähre.	Мы идём на паромную пристань и садимся на паром.
+Die Kisten sind im Abstellraum.	Ящики в кладовке.
+Der Gast wohnt im Gästezimmer.	Гость живёт в комнате для гостей.
+Der Dosenöffner ist in der Schublade.	Консервный нож в ящике стола.
+Drück den Knoblauch mit der Knoblauchpresse.	Раздави чеснок чеснокодавкой.
+Die Seife liegt in der Seifenschale.	Мыло лежит в мыльнице.
+Auf dem Badezimmerspiegel ist Wasser.	На зеркале в ванной вода.
+Er wäscht das Auto mit dem Hochdruckreiniger.	Он моет машину мойкой высокого давления.
+Die Kisten stehen im Lagerregal.	Ящики стоят на стеллаже.
+Die Nagelschachtel liegt auf dem Tisch.	Коробка гвоздей лежит на столе.
+Beim Gemüseschneiden habe ich mir in den Finger geschnitten.	Когда я резал овощи, я порезал палец.
+Kinder stoßen sich beim Spielen oft.	Дети во время игры часто ударяются.
+Vorsicht, stolpere nicht.	Осторожно, не споткнись.
+Vorsicht, verbrüh dich nicht mit dem Wasser.	Осторожно, не обварись водой.
+Das Kind hat versehentlich etwas Kleines verschluckt.	Ребёнок случайно проглотил что-то маленькое.
+Dieses Zimmer ist sehr geräumig.	Эта комната очень просторная.
+Im Zimmer ist es sehr düster.	В комнате очень темно.
+Heute ist es sehr schwül.	Сегодня очень душно.
+Ihre Wohnung ist sehr gemütlich.	Её квартира очень уютная.
+Dieses Zimmer ist sehr einfach eingerichtet.	Эта комната обставлена очень просто.
+Das ist ein altes, heruntergekommenes Haus.	Это старый и сломанный дом.
+Hier zahlt man eine Monatsmiete Kaution und drei Monate im Voraus.	Здесь платят залог за месяц и за три месяца вперёд.
+Ganz oben auf dem Berg steht ein Tempel.	На самом верху горы стоит храм.
+Hier ist eine weite Ebene.	Здесь широкая равнина.
+Das hier ist ein Hügelland.	Здесь холмистая местность.
+Geh nicht in den Sumpf.	Не ходи в болото.
+Hier gibt es viele Seen.	Здесь много озёр.
+Diese Stadt liegt auf einer Halbinsel.	Этот город расположен на полуострове.
+Nach dem Erdbeben kam ein Tsunami.	После землетрясения пришло цунами.
+Der Hurrikan kommt, alle bleiben zu Hause.	Идёт ураган, все сидят дома.
+Nach dem starken Regen kam eine Schlammlawine.	После сильного дождя сошёл сель.
+Das Schiff fährt durch die Meerenge.	Корабль идёт через пролив.
+Die Gezeiten wechseln zweimal am Tag.	Прилив и отлив сменяются два раза в день.
+Im Moor gibt es viele Vögel.	На торфянике много птиц.
+Hier ist ein großes Fischfanggebiet.	Здесь большой рыбный промысел.
+Uranus ist sehr weit von uns entfernt.	Уран очень далеко от нас.
+Neptun ist blau.	Нептун синий.
+Pluto ist sehr klein.	Плутон очень маленький.
+Die Sonne ist ein Stern.	Солнце — это звезда.
+Das Universum ist riesig.	Вселенная огромна.
+Mein Vorgesetzter ist sehr streng.	Мой начальник очень строгий.
+Sie sucht einen Lebenspartner.	Она ищет партнёра на всю жизнь.
+Papas Koteletten sind grau geworden.	Папины бакенбарды поседели.
+Meine Schläfen tun weh.	У меня болят виски.
+Er hat große Nasenlöcher.	У него большие ноздри.
+Mein Hals ist sehr trocken.	У меня очень сухо в горле.
+Fische atmen mit Kiemen.	Рыбы дышат жабрами.
+Ihre Hüfte tut sehr weh.	У неё очень болит бедро.
+Alkohol ist schlecht für die Leber.	Алкоголь вреден для печени.
+Der Mensch hat zwei Nieren.	У человека две почки.
+Die Bauchspeicheldrüse liegt hinter dem Magen.	Поджелудочная железа находится за желудком.
+In der Blase ist Flüssigkeit.	В мочевом пузыре жидкость.
+Die Schilddrüse sitzt im Hals.	Щитовидная железа находится в шее.
+Luft gelangt durch die Luftröhre in die Lunge.	Воздух попадает в лёгкие через трахею.
+Der Arzt hat seine Hoden untersucht.	Врач осмотрел его яички.
+Die Eierstöcke sind weibliche Organe.	Яичники — женские органы.
+Das Kind wächst in der Gebärmutter der Mutter.	Ребёнок растёт в матке матери.
+Der Arzt hat den Mastdarm untersucht.	Врач обследовал прямую кишку.
+Der After ist das Ende des Verdauungstrakts.	Задний проход — конец пищеварительного тракта.
+Das Zwerchfell hilft uns beim Atmen.	Диафрагма помогает нам дышать.
+Er hatte eine Gallenblasen-OP.	Ему сделали операцию на жёлчном пузыре.
+Sein Kehlkopf ist entzündet.	У него воспалена гортань.
+Sie ist eifersüchtig auf ihre Schwester.	Она ревнивая: завидует сестре.
+Er schämt sich sehr.	Он очень пристыжённый.
+Als ich die Nachricht hörte, war ich beruhigt.	Услышав эту новость, я стал спокойный.
+Der Lehrer ist mit den Schülern sehr nachsichtig.	Учитель очень терпимый к ученикам.
+Er bereut, nicht fleißig gelernt zu haben.	Он кающийся: жалеет, что не учился усердно.
+Er ist niedergeschlagen, weil er durchgefallen ist.	Он подавленный, потому что провалился.
+Er ärgert sich, dass er den Schlüssel vergessen hat.	Он раздражённый, потому что забыл ключ.
+Die Mutter ist froh, die Kinder groß werden zu sehen.	Мама облегчённая и рада видеть, как растут дети.
+Er hat die Stelle nicht bekommen und ist enttäuscht.	Он не получил эту работу и разочарован.
+Die Kinder warten sehnlich auf die Ferien.	Дети очень ждут каникул.
+Im Sommer trage ich ein Kurzarmhemd.	Летом я ношу рубашку с коротким рукавом.
+Sie trägt ein ärmelloses Oberteil.	Она в топе без рукавов.
+Er geht in Badeshorts an den Strand.	Он идёт на пляж в плавках.
+Messen Sie bitte die Oberweite.	Измерьте, пожалуйста, обхват груди.
+Der Schneider hat meine Hüftweite gemessen.	Портной измерил мой обхват бёдер.
+Der Schneider nimmt bei mir Maß.	Портной снимает с меня мерку.
+Er trägt ein Kurzarm-T-Shirt.	Он в футболке с коротким рукавом.
+Dieses weite Hemd ist sehr bequem.	Эта свободная рубашка очень удобная.
+Sie hat einen Boho-Rock gekauft.	Она купила юбку в стиле бохо.
+Bei Regen trägt man eine Regenjacke.	В дождь носят непромокаемую куртку.
+Leinenkleidung ist im Sommer schön kühl.	В одежде изо льна летом приятно прохладно.
+Dieser Schal ist aus Seide.	Этот шарф из шёлка.
+Sportkleidung ist oft aus Polyester.	Спортивная одежда часто бывает из полиэстера.
+Diese Tasche ist aus Nylon.	Эта сумка из нейлона.
+Diese Schuhe sind aus Leder.	Эти туфли из кожи.
+Am Fenster ist ein Stück Gaze.	На окне кусок марли.
+Ihr Rock ist aus Samt.	Её юбка из бархата.
+In der Daunenjacke sind Daunen.	В пуховике — пух.
+Diese Jacke ist aus Polyesterfaser.	Эта куртка из полиэфирного волокна.
+In der Sporthose ist Elasthan.	В спортивных штанах есть эластан.
+Er kann Judo.	Он владеет дзюдо.
+Sie kocht ausgezeichnet.	Она отлично готовит.
+Er sammelt gern Münzen.	Он любит собирать монеты.
+Der Hausverwalter putzt das Zimmer.	Управляющий домом убирает комнату.
+Opa hat sein ganzes Leben lang Felder bestellt.	Дедушка всю жизнь обрабатывал поля.
+Mama kann nähen.	Мама умеет шить.
+Die Polizei patrouilliert auf der Straße.	Полиция патрулирует улицу.
+Der Steinmetz bearbeitet einen Stein.	Каменотёс обрабатывает камень.
+Der Maurer mauert eine Wand.	Каменщик кладёт стену.
+Der Schweißer arbeitet.	Сварщик работает.
+Der Gießer arbeitet in der Fabrik.	Литейщик работает на заводе.
+Der Schlosser repariert eine Maschine.	Слесарь чинит станок.
+Der Maurer baut ein Haus.	Каменщик строит дом.
+Der Maler streicht die Wand.	Маляр красит стену.
+Ich habe den Schlüsseldienst gerufen, um die Tür zu öffnen.	Я вызвал мастера по замкам, чтобы открыть дверь.
+Der Elektroschweißer trägt eine Schutzmaske.	Электросварщик работает в защитной маске.
+Die Lagerarbeiter tragen Kisten.	Грузчики носят ящики.
+Der Monteur baut eine Maschine zusammen.	Монтажник собирает станок.
+Der Holzschnitzer hat einen Vogel geschnitzt.	Резчик по дереву вырезал птицу.
+Der Schuster repariert Schuhe.	Сапожник чинит обувь.
+Der Töpfer macht Schüsseln.	Гончар делает миски.
+Diese Wand wurde gerade gestrichen.	Эту стену только что покрасили.
+Er schweißt ein Eisentor.	Он сваривает железные ворота.
+Er poliert den Tisch.	Он полирует стол.
+Er sägt Holz mit der Säge.	Он пилит дерево пилой.
+Die Arbeiter mauern Ziegel.	Рабочие кладут кирпич.
+Die Arbeiter verlegen den Boden.	Рабочие укладывают пол.
+Das Holz muss zuerst geschliffen werden.	Дерево сначала надо шлифовать.
+Ein Loch in die Wand bohren.	Сверлить дыру в стене.
+Oma flickt Kleidung.	Бабушка латает одежду.
+Diese Fabrik gießt eiserne Töpfe.	Эта фабрика отливает железные кастрюли.
+Sie vermessen dieses Gebiet.	Они делают замеры этого участка.
+Er bessert das Dach aus.	Он чинит крышу.
+Er schnitzt Blumen ins Holz.	Он вырезает на дереве цветы.
+Er hat ein paar Kupfermünzen in der Tasche.	У него в кармане несколько медных монет.
+Er nimmt einen Geldschein heraus.	Он достаёт банкноту.
+Ich zahle das Geld nächsten Monat zurück.	Я верну деньги в следующем месяце.
+Er hat viele Schulden.	У него много долгов.
+Unser Budget ist nicht groß.	Наш бюджет небольшой.
+Die Firma schüttet zum Jahresende eine Dividende aus.	В конце года фирма выплачивает дивиденд.
+Die Steuereinnahmen des Staates sind gestiegen.	Налоговые поступления государства выросли.
+Die Inflation hat die Dinge teurer gemacht.	Из-за инфляции всё подорожало.
+Der Staat hat Anleihen ausgegeben.	Государство выпустило облигации.
+Die Firma hat viele Verbindlichkeiten.	У фирмы много обязательств.
+Die Bank bietet viele Finanzprodukte an.	Банк предлагает много финансовых продуктов.
+Für importierte Autos muss man Zoll zahlen.	За импортные машины надо платить пошлину.
+Er hat Vermögensteuer bezahlt.	Он заплатил налог на имущество.
+Beim Hauskauf zahlt man Grunderwerbsteuer.	При покупке дома платят налог на покупку недвижимости.
+Er arbeitet bei einer Wertpapierfirma.	Он работает в фирме по ценным бумагам.
+Die Vermögensaufteilung ist sehr wichtig.	Распределение активов очень важно.
+Er kauft nur Standardwerte.	Он покупает только голубые фишки.
+Er ist Aktionär dieser Firma.	Он акционер этой фирмы.
+Der Buchhalter erstellt die Bilanz.	Бухгалтер составляет баланс.
+Er hält zehn Prozent der Firmenanteile.	У него десять процентов доли участия в фирме.
+Das KGV dieser Aktie ist sehr hoch.	Соотношение цена/прибыль у этой акции очень высокое.
+Diese Wohnung hat an Wert gewonnen.	Эта квартира выросла в цене.
+Ich habe mir ein Ausgabenlimit gesetzt.	Я установил себе лимит расходов.
+Lass uns noch einen Mitternachtssnack essen.	Давай ещё устроим ночной перекус.
+Gänsefleisch ist teurer als Hähnchen.	Гусятина дороже курятины.
+Tu etwas Kondensmilch in den Kaffee.	Добавь в кофе немного сгущённого молока.
+Dieses Stück Käse riecht gut.	Этот кусок сыра хорошо пахнет.
+Ich trinke Magermilch.	Я пью обезжиренное молоко.
+Kinder trinken Vollmilch.	Дети пьют цельное молоко.
+Ich möchte ein Glas Sodawasser.	Я хочу стакан газированной воды.
+Der Laden macht Räumungsverkauf.	В магазине распродажа.
+Er handelt im Großhandel mit Obst.	Он занимается оптовой торговлей фруктами.
+Dieser Laden macht nur Einzelhandel.	Этот магазин занимается только розничной торговлей.
+Im Einkaufszentrum gibt es viele Markentheken.	В торговом центре много фирменных прилавков.
+Die Waren sind ordentlich ausgestellt.	Товары аккуратно выставлены.
+Ich habe diese Website zu den Favoriten hinzugefügt.	Я добавил этот сайт в список избранного.
+Du kannst die Sendungsverfolgung ansehen.	Ты можешь посмотреть отслеживание посылки.
+Ich fahre mit der Stadtbahn zur Arbeit.	Я езжу на работу на лёгком метро.
+Der Reifen ist platt.	Шина спустила.
+Mein Stiefvater ist sehr gut zu mir.	Мой отчим очень добр ко мне.
+Ihre Stiefmutter ist sehr sanft.	Её мачеха очень нежная.
+Er hat einen Stiefsohn.	У него есть пасынок.
+Ihre Stieftochter ist sehr klug.	Её падчерица очень умная.
+Mein Mann kocht gerade.	Мой муж сейчас готовит.
+Meine Frau macht heute Überstunden.	Моя жена сегодня работает сверхурочно.
+Heute ist die Kleidung reduziert.	Сегодня на одежду скидка.
+Das Kissen ist weich.	Подушка мягкая.
+Die Bohnen sind sehr frisch.	Фасоль очень свежая.
+Er ist ein bisschen dick.	Он немного толстый.
+Machst du dir gar keine Sorgen?	Ты совсем не беспокоишься?
+Was für ein schönes Pferd!	Какая красивая лошадь!
+Gestern habe ich kein Geld ausgegeben.	Вчера я не тратил денег.
+Das ist ein Foto meiner Familie.	Это фотография моей семьи.
+Ich hatte gerade große Angst.	Я только что очень боялся.
+Ist das nicht dein Büro?	Разве это не твой офис?
+Deine Haare sind so lang.	Твои волосы такие длинные.
+Deine Füße sind wirklich groß.	Твои ступни очень большие.
+Du ärgerst dich aber gern.	Ты любишь сердиться.
+Das Kind weint.	Ребёнок плачет.
+Ich male auch gern.	Я тоже люблю рисовать.
+Pack das ein.	Положи это в сумку.
+Was ist mit deinem Bein?	Что с твоей ногой?
+Morgen muss ich zur Bank.	Завтра мне надо в банк.
+Ich habe Hunger, lass uns essen.	Я голодный, пойдём есть.
+Ist der Mann dort ein böser Mensch?	Тот мужчина — плохой человек?
+Trinkt dein Vater nicht gern Bier?	Твой отец не любит пиво?
+Ich gehe besonders gern in den Park.	Я особенно люблю ходить в парк.
+Auf dem Baum sitzt ein Vogel.	На дереве сидит птица.
+Wir sollten mehr Bäume pflanzen.	Нам надо сажать больше деревьев.
+Meine kleine Schwester isst nicht gern Kuchen.	Моя младшая сестра не любит торт.
+Isst deine Oma gern Äpfel?	Твоя бабушка любит яблоки?
+Deine Hose ist schön, aber kaputt.	Твои брюки красивые, но порвались.
+Das Licht in der Schule ist kaputt.	Лампа в школе сломалась.
+Mein Opa ist sehr gesund.	Мой дедушка очень здоров.
+Als sie die Nachricht hörte, war sie sehr traurig.	Услышав эту новость, она стала очень грустной.
+Dein Hut ist kaputt.	Твоя шляпа порвалась.
+Kann die Sonne scheinen, wenn es regnet?	Может ли светить солнце, когда идёт дождь?
+Du hast eine hohe Nase.	У тебя высокий нос.
+Hast du die Karte gesehen?	Ты видел карту?
+Das Brot gestern war wirklich lecker.	Вчерашний хлеб был очень вкусный.
+Wir haben zwei Ohren.	У нас два уха.
+Magst du diesen Rock nicht?	Тебе не нравится эта юбка?
+Ich plaudere sehr gern mit dir.	Я очень люблю болтать с тобой.
+Deine Kreditkarte funktioniert nicht.	Твоя кредитная карта не работает.
+Dein Hemd ist kaputt.	Твоя рубашка порвалась.
+Willst du noch eine Schüssel Reis?	Хочешь ещё миску риса?
+Was macht deine Tante beruflich?	Кем работает твоя тётя?
+Gestern war ich nicht in der Bibliothek.	Вчера я не был в библиотеке.
+Du musst gründlich sauber machen.	Тебе надо убирать как следует.
+Warum ist das Gras nicht grün?	Почему трава не зелёная?
+Habt ihr einen Kühlschrank zu Hause?	У вас дома есть холодильник?
+Bist du gestern mit dem Fahrrad zur Schule gefahren?	Ты вчера ездил в школу на велосипеде?
+Gestern war mein Pass weg.	Вчера мой паспорт пропал.
+Kannst du Teller spülen?	Ты умеешь мыть тарелки?
+Was ist in der Flasche?	Что в бутылке?
+Ich will nicht in den Supermarkt.	Я не хочу в супермаркет.
+Ich esse nicht gern Bananen.	Я не люблю бананы.
+Schau mal in die Speisekarte.	Посмотри меню.
+Hast du Durst?	Тебе хочется пить?
+Gestern hatte ich keinen Schirm dabei.	Вчера у меня не было с собой зонта.
+Ich habe dir einen Koffer gekauft.	Я купил тебе чемодан.
+Kannst du mit Stäbchen essen?	Ты умеешь есть палочками?
+Deine Lederschuhe sind wirklich schön.	Твои кожаные туфли очень красивые.
+Schreib deinen Namen an die Tafel.	Напиши своё имя на доске.
+Du solltest öfter das Wörterbuch benutzen.	Тебе надо чаще пользоваться словарём.
+Wenn du müde bist, ruh dich kurz aus.	Если ты устал, немного отдохни.
+Miss mit dem Thermometer die Temperatur.	Измерь температуру градусником.
+Man muss jeden Tag die Zähne putzen.	Каждый день надо чистить зубы.
+Ich habe eine neue Zahnbürste gekauft.	Я купил новую зубную щётку.
+Die Zahnpasta ist leer.	Зубная паста закончилась.
+Wenn man erkältet ist, sollte man eine Maske tragen.	Когда простужен, надо носить маску.
+Ich lerne Chinesisch.	Я учу китайский.
+Der Manager ist in einer Besprechung.	Менеджер на совещании.
+Ich rufe Mama an.	Я звоню маме.
+Ich schicke dem Lehrer eine E-Mail.	Я отправляю учителю электронное письмо.
+Druck mir bitte dieses Dokument aus.	Распечатай мне, пожалуйста, этот документ.
+Ich muss meinen Pass kopieren.	Мне надо сделать копию паспорта.
+Bitte unterschreiben Sie hier.	Распишитесь, пожалуйста, здесь.
+Lass uns diese Frage besprechen.	Давай обсудим этот вопрос.
+Ich gehe zu Fuß zur Firma.	Я иду на фирму пешком.
+Er joggt jeden Morgen.	Он бегает каждое утро.
+Ich fahre mit dem Fahrrad zur Schule.	Я езжу в школу на велосипеде.
+Sie tanzt sehr gut.	Она очень хорошо танцует.
+Bitte warte einen Moment.	Подожди, пожалуйста, минутку.
+Am Wochenende gehen wir einkaufen.	В выходные мы идём за покупками.
+Er geht jeden Abend mit dem Hund Gassi.	Он каждый вечер гуляет с собакой.
+Opa liest Zeitung.	Дедушка читает газету.
+Nach dem Essen gehen wir spazieren.	После еды мы идём гулять.
+Ich gieße jeden Tag die Blumen.	Я каждый день поливаю цветы.
+Ich lege Kleidung zusammen.	Я складываю одежду.
+Nach dem Essen spüle ich ab.	После еды я мою посуду.
+Sie lacht fröhlich.	Она весело смеётся.
+Um neun Uhr beginnt der Unterricht.	В девять часов начинается урок.
+Er arbeitet im Krankenhaus.	Он работает в больнице.
+Ich mag Rot.	Мне нравится красный цвет.
+Bananen sind gelb.	Бананы жёлтые.
+Sie trägt ein lila Kleidungsstück.	Она в фиолетовой одежде.
+Diese Blume ist rosa.	Этот цветок розовый.
+Orangen sind orange.	Апельсины оранжевые.
+Meine Katze ist schwarz.	Моя кошка чёрная.
+Schnee ist weiß.	Снег белый.
+Dieser Bär ist braun.	Этот медведь коричневый.
+Heute ist der Himmel grau.	Сегодня небо серое.
+Er hat ein silbernes Auto gekauft.	Он купил серебряную машину.
+Sie hat goldenes Haar.	У неё золотые волосы.
+Mein Zimmer ist himmelblau.	Моя комната голубая.
+Er trägt eine dunkelblaue Hose.	Он в тёмно-синих брюках.
+Dieser Becher ist hellgrün.	Этот стакан светло-зелёный.
+Ich möchte eine beige Tasche kaufen.	Я хочу купить бежевую сумку.
+Ihr Rock ist weinrot.	Её юбка бордовая.
+Diese Jacke ist dunkelgrau.	Эта куртка тёмно-серая.
+Das Meer ist türkis.	Море бирюзовое.
+Die Schuluniform ist marineblau.	Школьная форма тёмно-синяя.
+Der Wald ist dunkelgrün.	Лес тёмно-зелёный.
+Sie trägt einen apricotfarbenen Pullover.	Она в абрикосовом свитере.
+Seine Augen sind graublau.	Его глаза серо-голубые.
+Ich habe ein Paar kaffeebraune Schuhe.	У меня есть пара кофейных туфель.
+Sie mag Hellviolett.	Ей нравится светло-фиолетовый цвет.
+Diese Katze ist rauchgrau.	Эта кошка дымчато-серая.
+In unserer Klasse sind dreißig Schüler.	В нашем классе тридцать учеников.
+Die Schüler sind im Klassenzimmer.	Ученики в классной комнате.
+Meine Schule ist sehr groß.	Моя школа очень большая.
+Das Essen in diesem Restaurant ist sehr lecker.	Еда в этом ресторане очень вкусная.
+Wann schließt dieser Laden?	Когда закрывается этот магазин?
+Der Bahnhof ist weit von hier.	Вокзал далеко отсюда.
+Bitte mach die Tür zu.	Закрой, пожалуйста, дверь.
+Das Fenster ist offen.	Окно открыто.
+Die Schüsseln sind im Schrank.	Миски в шкафу.
+Im Badezimmer hängt ein großer Spiegel.	В ванной комнате висит большое зеркало.
+Sie haben ein neues Haus gekauft.	Они купили новый дом.
+In dieser Stadt gibt es viele Hochhäuser.	В этом городе много высоток.
+Ich hole einen Freund am Flughafen ab.	Я встречаю друга в аэропорту.
+Die Bushaltestelle ist gleich da vorne.	Автобусная остановка совсем рядом, впереди.
+Mein Schlafzimmer ist sehr klein.	Моя спальня очень маленькая.
+Mama ist in der Küche.	Мама на кухне.
+Im Wohnzimmer steht ein Sofa.	В гостиной стоит диван.
+Die Katze schläft auf dem Bett.	Кошка спит на кровати.
+Die Kleidung ist im Kleiderschrank.	Одежда в шкафу для одежды.
+Dieses Kissen ist sehr weich.	Эта подушка очень мягкая.
+Wenn dir kalt ist, nimm eine Decke.	Если тебе холодно, возьми одеяло.
+Das Handy liegt auf dem Nachttisch.	Телефон лежит на тумбочке.
+Auf dem Schreibtisch steht eine Lampe.	На письменном столе стоит лампа.
+Ich lerne am Schreibtisch.	Я занимаюсь за письменным столом.
+Dieser Stuhl ist sehr bequem.	Этот стул очень удобный.
+Der Wecker klingelt.	Будильник звонит.
+Zieh bitte den Vorhang zu.	Задёрни, пожалуйста, занавеску.
+Auf dem Teppich liegt eine Katze.	На ковре лежит кошка.
+Sie schaut in den Spiegel.	Она смотрит в зеркало.
+Im Regal stehen viele Bücher.	На книжной полке стоит много книг.
+Der Topf steht auf dem Herd.	Кастрюля стоит на плите.
+Wärm das Essen in der Mikrowelle auf.	Разогрей еду в микроволновке.
+Die Schüsseln sind in der Spüle.	Миски в раковине.
+Wir sitzen am Esstisch und essen.	Мы сидим за обеденным столом и едим.
+Im Topf ist Suppe.	В кастрюле суп.
+Mach die Eier in der Pfanne.	Приготовь яйца на сковороде.
+Ich esse Nudeln mit der Gabel.	Я ем лапшу вилкой.
+Gib mir bitte einen Löffel.	Дай мне, пожалуйста, ложку.
+Auf dem Tisch steht ein Becher.	На столе стоит чашка.
+Das Wasser im Wasserkocher kocht.	Вода в чайнике кипит.
+Schneide das Brot mit dem Messer.	Нарежь хлеб ножом.
+Das Waschbecken ist neben der Tür.	Умывальник рядом с дверью.
+In der Badewanne ist warmes Wasser.	В ванне тёплая вода.
+Ich dusche morgens.	Я принимаю душ по утрам.
+Dieses Handtuch ist sauber.	Это полотенце чистое.
+Das Shampoo ist leer.	Шампунь закончился.
+Wasch dir die Hände mit Seife.	Вымой руки с мылом.
+Das Toilettenpapier ist alle.	Туалетная бумага кончилась.
+Wo ist mein Kamm?	Где моя расчёска?
+Föhn dir die Haare mit dem Föhn.	Высуши волосы феном.
+Opa sitzt im Rollstuhl.	Дедушка сидит в инвалидной коляске.
+Mama kocht.	Мама готовит.
+Papa liest Zeitung.	Папа читает газету.
+Mein älterer Bruder ist sehr groß.	Мой старший брат очень высокий.
+Meine ältere Schwester ist Lehrerin.	Моя старшая сестра — учительница.
+Mein jüngerer Bruder ist fünf Jahre alt.	Моему младшему брату пять лет.
+Meine jüngere Schwester malt gern.	Моя младшая сестра любит рисовать.
+Er ist mein guter Freund.	Он мой хороший друг.
+Mein Cousin arbeitet in Peking.	Мой двоюродный брат работает в Пекине.
+Meine Cousine heiratet bald.	Моя двоюродная сестра скоро выходит замуж.
+Wir haben einen Hund.	У нас есть собака.
+Die Katze schläft.	Кошка спит.
+Auf dem Bauernhof gibt es viele Kühe.	На ферме много коров.
+Auf der Wiese stehen drei Schafe.	На лугу стоят три овцы.
+Dieses Schwein ist sehr dick.	Эта свинья очень толстая.
+Die Hühner fressen Reis.	Курицы клюют рис.
+Im Fluss schwimmen ein paar Enten.	В реке плавают несколько уток.
+Ich esse gern Fisch.	Я люблю рыбу.
+Kaninchen fressen gern Karotten.	Кролики любят морковь.
+Der Esel zieht einen Wagen.	Осёл тянет телегу.
+Auf dem See schwimmt eine weiße Gans.	По озеру плывёт белый гусь.
+Auf dem Berg stehen viele Kiefern.	На горе стоит много сосен.
+Ich esse gern Weintrauben.	Я люблю виноград.
+Seine Stirn ist sehr heiß.	Его лоб очень горячий.
+Ihre Augenbrauen sind sehr dunkel.	Её брови очень тёмные.
+Ihre Augen sind sehr groß.	Её глаза очень большие.
+Ihre Wimpern sind sehr lang.	Её ресницы очень длинные.
+Der Arzt lässt mich die Zunge herausstrecken.	Врач просит меня показать язык.
+Er hat einen Bart am Kinn.	У него на подбородке борода.
+Ihre Wangen sind rot geworden.	Её щёки покраснели.
+Er hat breite Schultern.	У него широкие плечи.
+Mein Arm ist sehr müde.	Моя рука очень устала.
+Ich habe mir den Ellenbogen am Tisch gestoßen.	Я ударился локтем о стол.
+Vor dem Essen wäscht man sich die Hände.	Перед едой моют руки.
+Ich habe zehn Finger.	У меня десять пальцев.
+Er hat Schmerzen in der Brust.	У него боль в груди.
+Sein Bauch tut ein bisschen weh.	У него немного болит живот.
+Mir tut der Rücken unten weh.	У меня болит поясница.
+Ich habe mich am Knie verletzt.	Я ушиб колено.
+Seine Unterschenkel sind kräftig.	У него крепкие голени.
+Meine Zehen sind kalt.	У меня замёрзли пальцы ног.
+Sie hat sich den Knöchel verstaucht.	Она подвернула лодыжку.
+Schön, dich zu sehen.	Рад тебя видеть.
+Er ist sehr wütend.	Он очень злой.
+Vor der Prüfung bin ich sehr nervös.	Перед экзаменом я очень нервный.
+Die Kinder sind sehr aufgeregt.	Дети очень взволнованы.
+Ich bin überrascht, dass du Chinesisch kannst.	Я удивлён, что ты знаешь китайский.
+Dieses Kind ist sehr schüchtern.	Этот ребёнок очень застенчивый.
+Nach einem Arbeitstag bin ich erschöpft.	После рабочего дня я измучен.
+Er trägt eine kurze Hose.	Он в шортах.
+Sie trägt ein rotes Kleid.	Она в красном платье.
+Zu Hause trägt man Hausschuhe.	Дома носят тапочки.
+Dieses T-Shirt ist sehr billig.	Эта футболка очень дешёвая.
+Die Sonne ist stark, setz die Sonnenbrille auf.	Солнце яркое, надень солнечные очки.
+Draußen ist es kalt, zieh die Jacke an.	На улице холодно, надень куртку.
+Ich trage gern Jeans.	Я люблю носить джинсы.
+Sie trägt einen roten Schal.	Она в красном шарфе.
+Ich habe ein Paar Turnschuhe gekauft.	Я купил пару кроссовок.
+Kann ich das anprobieren?	Можно это примерить?
+Dieser Pullover ist sehr warm.	Этот свитер очень тёплый.
+Es ist kalt geworden, zieh die Handschuhe an.	Стало холодно, надень перчатки.
+Er trägt heute eine Krawatte.	Сегодня он в галстуке.
+Lass uns Basketball spielen.	Давай сыграем в баскетбол.
+Er spielt gern Fußball.	Он любит играть в футбол.
+Opa geht gern am Fluss angeln.	Дедушка любит ловить рыбу на реке.
+Er kann Gitarre spielen.	Он умеет играть на гитаре.
+Ich muss zum Arzt.	Мне надо к врачу.
+Unser Lehrer ist sehr nett.	Наш учитель очень добрый.
+Die Pflegerin gibt dem Patienten eine Spritze.	Медсестра делает пациенту укол.
+Der Polizist hilft einem alten Mann über die Straße.	Полицейский помогает старику перейти улицу.
+Entschuldigung, die Speisekarte bitte!	Извините, меню, пожалуйста!
+Der Bauer arbeitet auf dem Feld.	Фермер работает в поле.
+Dieser Koch kocht sehr lecker.	Этот повар готовит очень вкусно.
+Hundert Yuan.	Сто юаней.
+Wie viel Yuan ist ein Dollar?	Сколько юаней стоит один доллар?
+Dieses Buch kostet zehn Euro.	Эта книга стоит десять евро.
+Ich habe keine Münzen.	У меня нет монет.
+Wie ist der Wechselkurs heute?	Какой сегодня валютный курс?
+Das Kaninchen frisst eine Karotte.	Кролик ест морковь.
+Ich esse gern Kartoffeln.	Я люблю картофель.
+Tomaten sind rot.	Помидоры красные.
+Diese Gurke ist sehr lang.	Этот огурец очень длинный.
+Beim Zwiebelschneiden habe ich geweint.	Когда я резал лук, я плакал.
+Im Winter essen Nordchinesen oft Chinakohl.	Зимой на севере Китая часто едят китайскую капусту.
+Ich esse nicht gern Auberginen.	Я не люблю баклажаны.
+In der Suppe sind Pilze.	В супе грибы.
+Diese Chili ist sehr scharf.	Этот перец чили очень острый.
+Ich esse jeden Tag einen Apfel.	Я каждый день ем яблоко.
+Diese Orange ist sehr süß.	Этот апельсин очень сладкий.
+Im Sommer ist Wassermelone essen herrlich.	Летом так приятно есть арбуз.
+Birnen sind sehr lecker.	Груши очень вкусные.
+Ich esse gern Erdbeeren.	Я люблю клубнику.
+Zitronen sind sehr sauer.	Лимоны очень кислые.
+Ich trinke jeden Morgen Milch.	Каждое утро я пью молоко.
+Zum Frühstück esse ich zwei Eier.	На завтрак я ем два яйца.
+Ich möchte Wasser trinken.	Я хочу пить воду.
+Möchtest du Tee?	Хочешь чаю?
+Ich möchte ein Glas Saft.	Я хочу стакан сока.
+Morgens trinke ich eine Tasse Kaffee.	По утрам я пью чашку кофе.
+Sie haben eine Flasche Wein getrunken.	Они выпили бутылку вина.
+Heute bin ich sehr froh.	Сегодня я очень радостный.
+Ich bin sehr müde und will schlafen.	Я очень устал и хочу спать.
+Die Umkleidekabine ist dort drüben.	Примерочная вон там.
+Brauchen Sie eine Einkaufstasche?	Вам нужна сумка для покупок?
+Fragen Sie bitte an der Theke.	Спросите, пожалуйста, у прилавка.
+Die Milch steht im Regal.	Молоко стоит на полке.
+Ich habe ein Flugticket nach Peking gekauft.	Я купил авиабилет в Пекин.
+Lass uns ein Taxi nehmen.	Давай возьмём такси.
+Bitte zeigen Sie Ihren Ausweis.	Покажите, пожалуйста, удостоверение личности.
+Hier ist Ihre Bordkarte.	Вот ваш посадочный талон.
+Ich habe zwei Zugfahrkarten gekauft.	Я купил два билета на поезд.
+Wo ist das Gate?	Где выход на посадку?
+Bitte stellen Sie sich zur Sicherheitskontrolle an.	Встаньте, пожалуйста, в очередь на контроль безопасности.
+Wir treffen uns in der Abflughalle.	Мы встречаемся в зале вылета.
+Im Wartebereich sind viele Leute.	В зоне ожидания много людей.
+Wie ist deine Flugnummer?	Какой у тебя номер рейса?
+Der Fahrkartenschalter ist im Bahnhof.	Билетная касса находится в вокзале.
+Wir warten im Wartesaal auf den Zug.	Мы ждём поезд в зале ожидания.
+Der Zug steht an Gleis 3.	Поезд стоит у третьего перрона.
+Bitte gehen Sie zur Fahrkartenkontrolle.	Пройдите, пожалуйста, к турникету.
+Der Ausgang ist links.	Выход слева.
+Der Fahrkartenverkäufer ist sehr freundlich.	Кассир очень приветливый.
+Der Zugbegleiter kontrolliert die Fahrkarten.	Проводник проверяет билеты.
+Wir steigen hier in die U-Bahn um.	Здесь мы делаем пересадку на метро.
+Der Zug fährt bald, die Kontrolle beginnt.	Поезд скоро отправляется, начинают проверять билеты.
+Dieses Auto ist neu.	Эта машина новая.
+Ich fahre mit dem Zug nach Shanghai.	Я еду в Шанхай на поезде.
+Das Flugzeug fliegt am Himmel.	Самолёт летит в небе.
+Wir fahren mit dem Bus zum Flughafen.	Мы едем в аэропорт на автобусе.
+Er fährt mit dem Motorrad zur Arbeit.	Он ездит на работу на мотоцикле.
+Der Lastwagen ist auf der Straße.	Грузовик на дороге.
+Pass beim Überqueren der Straße auf.	Будь внимателен, когда переходишь улицу.
+Dieses Buch ist sehr interessant.	Эта книга очень интересная.
+An der Wand hängt eine Uhr.	На стене висят часы.
+Die Katze schläft auf dem Sofa.	Кошка спит на диване.
+Der Fernseher ist kaputt.	Телевизор сломался.
+Auf dem Tisch liegt ein Apfel.	На столе лежит яблоко.
+Diese Gitarre gehört mir.	Эта гитара моя.
+Neben dem Fenster steht eine Pflanze.	Рядом с окном стоит растение.
+Ich möchte Nudeln essen.	Я хочу лапшу.
+Die Ampel ist grün geworden.	Светофор стал зелёным.
+Am Himmel sind viele Wolken.	На небе много облаков.
+Am Himmel ist ein Drachen.	В небе воздушный змей.
+Dieser Berg ist sehr hoch.	Эта гора очень высокая.
+Ich esse gern Obst.	Я люблю фрукты.
+In der Schultasche sind drei Bücher.	В ранце три книги.
+Ich arbeite am Computer.	Я работаю за компьютером.
+Häng die Kleidung auf den Bügel.	Повесь одежду на вешалку.
+Der Patient liegt im Krankenbett.	Пациент лежит на больничной койке.
+Nimm das Medikament dreimal am Tag.	Принимай лекарство три раза в день.
+Auf dem Bauernhof gibt es viele Tiere.	На ферме много животных.
+Die Katze schläft auf dem Heuhaufen.	Кошка спит на стоге сена.
+Im Garten steht ein Apfelbaum.	В саду стоит яблоня.
+Der Arzt untersucht den Patienten.	Врач осматривает пациента.
+Auf der Straße sind viele Autos.	На улице много машин.
+Die Bankangestellten sind sehr beschäftigt.	Служащие банка очень заняты.
+Ich gehe zur Bank, um Geld abzuheben.	Я иду в банк снимать деньги.
+Mein Geldbeutel ist weg.	Мой кошелёк пропал.
+Der Geldautomat steht vor der Bank.	Банкомат стоит перед банком.
+Der Computer steht auf dem Bürotisch.	Компьютер стоит на офисном столе.
+Der Drucker hat kein Papier mehr.	В принтере кончилась бумага.
+Dieses Dokument ist sehr wichtig.	Этот документ очень важный.
+An der Wand hängt ein Kalender.	На стене висит календарь.
+Der Lehrer schreibt auf das Whiteboard.	Учитель пишет на маркерной доске.
+Es regnet stark.	Идёт сильный дождь.
+Es schneit!	Идёт снег!
+Heute ist es sehr windig.	Сегодня очень ветрено.
+Am Himmel blitzt es.	На небе сверкает молния.
+Die Kinder bauen einen Schneemann.	Дети лепят снеговика.
+Wir lassen im Park Drachen steigen.	Мы запускаем воздушного змея в парке.
+Sein Gesichtsausdruck ist seltsam.	У него странное выражение лица.
+Wie ist das Wetter heute?	Какая сегодня погода?

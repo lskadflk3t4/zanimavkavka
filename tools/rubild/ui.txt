@@ -1,0 +1,95 @@
+Alle Kategorien	All categories
+Alle Niveaus	All levels
+Alle Wörter	All words
+Alles richtig.	All correct.
+Am Lernen	Learning
+Antwort zeigen	Show answer
+Antwort:	Answer:
+Bilder	Pictures
+Das war schwierig	That was hard
+Dieses Bild erkunden	Explore this picture
+Dieses Bild üben →	Practise this picture →
+Dieses Wort üben	Practise this word
+Einstellungen	Settings
+Erkunden	Explore
+Fehler	Mistakes
+Fehler warten	mistakes waiting
+Fehler wiederholen	Repeat mistakes
+Fertig	Done
+Gekonnt	Known
+Heute	Today
+Im Bild zeigen	Show in the picture
+In Bildern	In pictures
+Jetzt fällig	Due now
+Kein Bild.	No picture.
+Lernen	Learn
+Letzte 14 Tage	Last 14 days
+Mehr zeigen	Show more
+Nach Bild	By picture
+Nach HSK-Niveau	By level
+Nach Kategorie	By category
+Nach Übungsart	By exercise
+Noch keine Antworten.	No answers yet.
+Noch nicht gelernt	Not learned yet
+Noch nicht gelernt.	Not learned yet.
+Noch nichts – Fehler erscheinen hier.	Nothing yet – mistakes appear here.
+Nochmal spielen	Play again
+Nur Wiederholungen	Reviews only
+Nur neue Wörter	New words only
+Nächstes Bild →	Next picture →
+Prüfen	Check
+Schließen	Close
+Schwere Wörter	Hard words
+Schwere Wörter üben	Practise hard words
+Schwierigste Wörter	Hardest words
+Sicher	Solid
+So funktioniert der Plan	How the plan works
+Sprachausgabe	Voice
+Stopp	Stop
+Tage in Folge	days in a row
+Tippe das Richtige im Bild an.	Tap the right thing in the picture.
+Tippe ein Wort an, dann die passende Stelle im Bild.	Tap a word, then its place in the picture.
+Verstanden →	Got it →
+Was bedeutet das?	What does it mean?
+Weiter →	Next →
+Weitere Beispiele	More examples
+Weitermachen	Continue
+Weiterspielen	Keep playing
+Welches Wort hast du gehört?	Which word did you hear?
+Welches Wort ist das?	Which word is it?
+Wortübung	Word practice
+Wörter gelernt	words learned
+Wörter im Bild	Words in the picture
+Wörter in den Bildern	Words in the pictures
+Zuordnen	Match
+alles erledigt ✓	all done ✓
+am Lernen	learning
+fällig	due
+heute fällig	due today
+jetzt fällig	due now
+neu	new
+neu übrig	new left
+neue Wörter heute	new words today
+neue Wörter heute übrig	new words left today
+richtig, letzte 7 Tage	correct, last 7 days
+schwere Wörter	hard words
+schweres Wort	hard word
+weiter	next
+Üben	Practise
+← Bilder	← Pictures
+← Zurück	← Back
+⌫ Zurück	⌫ Undo
+⏱ 59-Sekunden-Spiel	⏱ 59-second game
+▶ Heute	▶ Today
+▶ Heutige Runde starten	▶ Start the round for today
+✓ Gewusst	✓ Knew it
+✕ Runde beenden	✕ End round
+✗ Nicht gewusst	✗ Not known
+⤢ ganz	⤢ full
+🐢 langsam	🐢 slow
+💡 Grammatik	💡 Grammar
+📊 Statistik	📊 Stats
+📚 Wörter	📚 Words
+🔄 Neues Bild	🔄 New picture
+🖼 Bilder	🖼 Pictures
+今天完成了！Fertig für heute 🎉	Done for today 🎉

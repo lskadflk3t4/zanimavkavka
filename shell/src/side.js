@@ -22,7 +22,7 @@ var VK='drillpack:shell:menuview';function view(){return lg(VK)==='type'?'type':
 var TYPES=[['grammar','Grammar',['ru','ruth','rusatz','de','satz','deirr','zhpat','zhpart','hsk','fr','en','by','cu']],
   ['preps','Prepositions & endings',['zhprep','derek','ruend','deend']],
   ['conn','Connectors',['zhconn','ruconn','deconn','frconn','enconn']],
-  ['words','Words & phrases',['zhv','zhkarten','zhhom','zhkou','debild','dekarten','deredem','enpv','encol']],
+  ['words','Words & phrases',['zhv','zhkarten','zhhom','zhkou','debild','rubild','dekarten','deredem','enpv','encol']],
   ['listen','Listening',['zhl','zhl2','zhmy','zhpod','zhfog','zhalien','zhtone','rul','dehoer']],
   ['real','Real speech',['zhreal','dereal','rureal','zhsent','desatz']],
   ['write','Writing & analysis',['zhwr','ruwr','dewr','deakad','frakad','zhan','ruan','dean','fran']],
