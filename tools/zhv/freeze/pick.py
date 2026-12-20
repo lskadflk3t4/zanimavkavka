@@ -17,7 +17,7 @@ JS = """a=>{const [id,band,N]=a,sc=FZT.SCENES.find(s=>s.id===id);FZT.raw(true);c
  for(let k=1;k<=N;k++){const seed=k*104729+band*7919+3;const i=FZT.vis(FZT.gen(sc,seed,[]));const a=FZT.audit(i);
    out.push({s:seed,f:FZT.fp(i),w:a.words,n:a.n,bad:a.issues.filter(x=>x[1]>=1).length,minor:a.issues.filter(x=>x[1]<1).length,t:a.issues.map(x=>x[2])})}
  FZT.S.set.band=S0;FZT.raw(false);return out}"""
-INFO = """()=>FZT.SCENES.map(sc=>{FZT.raw(true);const S0=FZT.S.set.band,fp=b=>{FZT.S.set.band=b;const r=[1,2,3].map(k=>FZT.fp(FZT.gen(sc,k*7777,[]))).join();return r};
+INFO = """()=>FZT.SCENES.filter(sc=>!sc.ft).map(sc=>{FZT.raw(true);const S0=FZT.S.set.band,fp=b=>{FZT.S.set.band=b;const r=[1,2,3].map(k=>FZT.fp(FZT.gen(sc,k*7777,[]))).join();return r};
   const a=fp(0),lv=[1,2,3].some(b=>fp(b)!==a),one=[11,12,13,14].every(k=>{FZT.S.set.band=0;return FZT.fp(FZT.gen(sc,k*31337,[]))===FZT.fp(FZT.gen(sc,7,[]))});FZT.S.set.band=S0;FZT.raw(false);
   return {id:sc.id,lv:lv,one:one,card:!!sc.static}})"""
 def choose(C, want, cover):

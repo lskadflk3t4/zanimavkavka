@@ -49,7 +49,7 @@ Weiß ich nicht (Leertaste)	Не знаю (пробел)
  Du hast so viel Zeit, wie du willst.	 Времени сколько угодно.
 <p class="lead">Drück <b>	<p class="lead">Нажми <b>
 </b> für deine tägliche Mischung (Wiederholungen, neue Wörter, Fehler) oder wähle ein Bild zum <b>	</b> – ежедневная смесь (повторение, новые слова, ошибки); или выбери картинку для режимов <b>
-</b> und <b>Упражнения</b>. Jedes Bild wird neu erzeugt. Neue Wörter kommen bis <b>	</b> и <b>Упражнения</b>. Каждая картинка создаётся заново. Новые слова идут до уровня: <b>
+</b> und <b>Упражнения</b>. Mit 🔄 kommt ein anderes Bild. Neue Wörter kommen bis <b>	</b> и <b>Упражнения</b>. Кнопка 🔄 показывает другую картинку. Новые слова идут до уровня: <b>
 </b> (in „Wiederholen“ änderbar).</p>	</b> (меняется в разделе «Повторение»).</p>
 </b> mischt Wiederholungen, neue Wörter (bis '	</b> – это повторение, новые слова (до '
 Wörter, die du nur im Erkunden ansiehst, warten als <b>	Слова, которые ты только посмотрел(а) в режиме «Смотреть», ждут как <b>
@@ -62,3 +62,4 @@ STN={'new':'neu',learning:'am Lernen',known:'gekonnt',mastered:'sicher'}	STN={'n
  Wörter gesehen · '+p.known+' gekonnt</small>	 слов увидено · '+p.known+' знаю</small>
 <div><small>Es kommt bald wieder, bis du es dreimal hintereinander richtig hast.</small></div>	<div><small>Оно скоро вернётся – пока ты не ответишь правильно три раза подряд.</small></div>
 +' neue':'')+' · ca. '+fc.min+' Min.</small>'	+' новых':'')+' · около '+fc.min+' мин.</small>'
+⬇ Bilder offline speichern (	⬇ Сохранить картинки для работы без интернета (
