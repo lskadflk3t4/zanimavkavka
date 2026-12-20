@@ -127,6 +127,25 @@ h3{margin:22px 0 8px}
 .seg{flex-wrap:wrap;border-radius:18px}
 .dsel{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:8px 0 2px}.dsel button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:.8rem;cursor:pointer;min-height:30px}.dsel button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
 .pairs{display:grid;gap:6px;margin:10px 0 6px}.pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:10px;background:var(--bg)}.pr.tg{box-shadow:inset 0 0 0 2px var(--green)}.pr .hz{font-size:1.45rem}
+
+/* ===== editorial illustration redesign: warm paper, layered depth, quiet palette ===== */
+:root{--bg:#f3f0e8;--sheet:#fffdf8;--ink:#292c2a;--muted:#72766e;--line:#ded8cb;--accent:#477b69;--accent-soft:#e6eee8;--on:#fff;--red:#b65b49;--red-soft:#f5e8e2;--green:#4c8060;--green-soft:#e8f0e7;--gold:#a77b35;--gold-soft:#f4eddd;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1c211f;--sheet:#252c28;--ink:#ecebe4;--muted:#a5aaa1;--line:#3a433d;--accent:#8db6a0;--accent-soft:#2b3a32;--on:#17201b;--red:#e29a84;--red-soft:#422e28;--green:#91bd94;--green-soft:#2a3c2d;--gold:#d5b16b;--gold-soft:#3c3425;color-scheme:dark}}
+.picw{border:1px solid #d9d0c0;border-radius:18px;background:#f8f4eb;box-shadow:0 12px 30px rgba(63,52,37,.10),0 2px 6px rgba(63,52,37,.06);overflow:hidden}
+svg.pic{background:#f6f1e7;filter:saturate(.91) contrast(1.015)}
+svg.pic>g:not(.lab):not(.hl):not(.hs){filter:drop-shadow(0 4px 3px rgba(49,43,34,.16))}
+svg.pic .hs rect{cursor:pointer}
+svg.pic .tag rect{filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))}
+svg.pic .ring{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.scard{border-color:#e0d9cc;border-radius:18px;background:var(--sheet);box-shadow:0 5px 16px rgba(62,52,39,.055);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.scard:hover{border-color:#9bb6a5;box-shadow:0 10px 24px rgba(62,52,39,.10);transform:translateY(-2px)}
+.scard svg{background:#f5f0e6}
+.panel,.rc,.tot div{border-color:#e0d9cc;box-shadow:0 3px 12px rgba(62,52,39,.035)}
+.tabs{border-bottom-color:#ddd6c9}
+.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.pri{box-shadow:0 3px 8px rgba(50,85,68,.16)}
+button:focus-visible,.chip:focus-visible,svg.pic .hs rect:focus-visible{outline:3px solid #d39b4a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.scard{transition:none}.scard:hover{transform:none}}
 </style></head><body><div class="wrap" id="app">
 <header class="top"><h1>看图学词 <small>Bildwörter · CHINESE101</small></h1>
 <div class="stats"><div class="stat"><b id="hDue">0</b><span>fällig</span></div><div class="stat"><b id="hMiss">0</b><span>Fehler</span></div><div class="stat"><b id="hNew">0</b><span>neu übrig</span></div></div>
@@ -5041,6 +5060,21 @@ Pic=function(host,inst,opt){var api=PicPx(host,inst,opt),in0=api.inside,mark0=ap
     '.picw{position:relative}.pxl{position:absolute;z-index:3;border:3px solid #ff9500;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;line-height:0}'+
     'svg.pic .tag.pxt rect{fill:#1f4f8a;stroke:#fff;stroke-width:2}svg.pic .tag.pxt text{fill:#fff}';document.head.appendChild(s)})();
 /*</zhv-precise>*/
+/* ===== editorial scene finish: paper grain, ambient light and object depth ===== */
+var renderSceneEditorialBase=renderScene;
+renderScene=function(inst){
+  var vb=inst.scene.vb||[0,0,1200,760],x=vb[0],y=vb[1],w=vb[2],h=vb[3];
+  var defs='<defs>'+
+    '<linearGradient id="zhv-warm-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e9" stop-opacity=".17"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7c684f" stop-opacity=".055"/></linearGradient>'+
+    '<radialGradient id="zhv-vignette"><stop offset=".64" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6f5c45" stop-opacity=".10"/></radialGradient>'+
+    '<filter id="zhv-paper-grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="23"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .075"/></feComponentTransfer></filter>'+
+    '</defs>';
+  return defs+renderSceneEditorialBase(inst)+
+    '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#zhv-warm-light)" pointer-events="none"/>'+
+    '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#zhv-vignette)" pointer-events="none"/>'+
+    '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" filter="url(#zhv-paper-grain)" opacity=".34" pointer-events="none"/>'+
+    '<rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+(w-6)+'" height="'+(h-6)+'" rx="8" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="2" pointer-events="none"/>';
+};
 upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');
 
 
