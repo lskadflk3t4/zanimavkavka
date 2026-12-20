@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Deutsch · Bilder: makes apps/debild.html from apps/zhv.html (run after every change to 看图, i.e. after tools/zhv/phone.py).
+Same pictures, German words: de1.js renames every word to its German form, de2.js brings the German questions.
+English meanings are in english.txt (word, tab, meaning; from CC-CEDICT, corrected by hand); plurals in plural.txt."""
+import json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+A1 = 'var SCENEWORDS={},PICT={};'
+A2 = "upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');"
+V3 = {'做饭':'kocht','吃':'isst','喝':'trinkt','洗碗':'spült Geschirr','看书':'liest ein Buch','写':'schreibt','学习':'lernt','睡觉':'schläft','打电话':'telefoniert','看电视':'sieht fern','看报纸':'liest Zeitung',
+ '弹吉他':'spielt Gitarre','唱歌':'singt','跳舞':'tanzt','画画':'malt','拍照':'fotografiert','钓鱼':'angelt','散步':'geht spazieren','走路':'geht zu Fuß','跑步':'joggt','遛狗':'führt den Hund aus','骑自行车':'fährt Fahrrad',
+ '等':'wartet','过马路':'überquert die Straße','购物':'kauft ein','付款':'bezahlt','浇花':'gießt die Blumen','打扫':'putzt','叠衣服':'legt Wäsche zusammen','刷牙':'putzt sich die Zähne','洗脸':'wäscht sich das Gesicht',
+ '梳头发':'kämmt sich die Haare','洗澡':'duscht','上课':'unterrichtet','聊天':'plaudert','休息':'ruht sich aus','玩':'spielt','哭':'weint','笑':'lacht','工作':'arbeitet','试穿':'probiert etwas an','打针':'gibt eine Spritze',
+ '跳':'springt','取钱':'hebt Geld ab','存钱':'zahlt Geld ein','检票':'zeigt die Fahrkarte','发邮件':'schreibt eine E-Mail','签字':'unterschreibt','打印':'druckt','复印':'kopiert','开会':'hat eine Besprechung','讨论':'diskutiert','放风筝':'lässt einen Drachen steigen'}
+def english(keys):
+    en = dict(l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, 'english.txt'), encoding='utf-8') if '\t' in l)
+    return {k: en[k] for k in keys if k in en}
+def main():
+    s = open(os.path.join(ROOT, 'apps', 'zhv.html'), encoding='utf-8').read()
+    db, _ = json.JSONDecoder().raw_decode(s[s.index('var DB=') + 7:])
+    ex, _ = json.JSONDecoder().raw_decode(s[s.index('var EXTRA=') + 10:])
+    keys = list(dict.fromkeys([e['h'] for e in db['v']] + list(ex)))
+    en = english(keys)
+    pl = dict(l.split() for l in open(os.path.join(HERE, 'plural.txt'), encoding='utf-8') if len(l.split()) == 2)
+    rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
+    j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    d1 = rd('de1.js').replace('/*@@EN@@*/{}', j(en)).replace('/*@@PL@@*/{}', j(pl)).replace('/*@@V3@@*/{}', j(V3))
+    REP = [('<html lang="de">', '<html lang="de">', 1), ('<title>中文 · 看图学词 Bildwörter</title>', '<title>Deutsch · Bilder · Picture words</title>', 1),
+           ("var KEY='zhv-v1'", "var KEY='debild-v1'", 1), ('看图学词 <small>Bildwörter · CHINESE101</small>', 'Bildwörter <small>Deutsch in Bildern · German picture words</small>', 1),
+           ("Math.max(46,txt.length*24+18,", "Math.max(46,txt.length*11.5+24,", 1), ("w=Math.max(46,n.length*24+18)", "w=Math.max(46,n.length*11.5+24)", 1),
+           ("lock=false;speak(q.t,q.kind==='word'?.85:.95)", "lock=false;if(!q.mute)speak(q.t,.9)", 1), ("speak('三，二，一！',1)", "speak('Drei, zwei, eins!',1)", 1),
+           ("word:'狗',rel:'在'+role+'旁边'", "word:SP.dog.w,rel:''", 1), ("word:'画',rel:'在'+role+'前面'", "word:SP.easel.w,rel:''", 1),
+           ('>探索 Erkunden<', '>Erkunden<', 1), ('>练习 Üben<', '>Üben<', 1), ('>配对 Zuordnen<', '>Zuordnen<', 1), ('<div class="qp">配对</div>', '<div class="qp">Zuordnen</div>', 1), ('全对！Alles', 'Alles', 1),
+           ("'词 Wort'", "'Wort'", 1), ("'提示 Hinweis'", "'Bedeutung · meaning'", 1), ('59 秒 · Das', 'Das', 1), ('不限时 · Spiel', 'Spiel', 1), ('时间到！ Zeit', 'Zeit', 1), ('新纪录！ Neuer', 'Neuer', 1), ('很好！ Runde', 'Runde', 1), ('<p>完美！ Alles', '<p>Alles', 1)]
+    for a, b, n in REP:
+        assert s.count(a) >= n, 'missing: ' + a
+        s = s.replace(a, b)
+    s = s.replace('HSK ', 'Stufe ')
+    assert s.count(A1) == 1 and s.count(A2) == 1
+    s = s.replace(A1, '/*<debild>*/\n' + d1 + '\n/*</debild>*/\n' + A1).replace(A2, '/*<debild2>*/\n' + rd('de2.js') + '\n/*</debild2>*/\n' + A2)
+    open(os.path.join(ROOT, 'apps', 'debild.html'), 'w', encoding='utf-8').write(s)
+    print('apps/debild.html:', len(s) // 1024, 'KB ·', len(en), 'of', len(keys), 'words with an English meaning ·', len(pl), 'plurals')
+if __name__ == '__main__':
+    main()

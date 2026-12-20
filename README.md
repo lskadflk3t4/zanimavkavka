@@ -227,6 +227,13 @@ In **Грамматика** (Nouns, Adjectives, Pronouns, Verbs, Pairs, Preposit
   - **Level switch:** *Wörter in den Bildern* — Alle / HSK 1–3 / 4–5 / 6–9 (`S.set.band`); furniture stays, the things, small scenes, actions and moods follow the level.
   - **Look:** wall and floor shading, window light, skirting, skyline and hills; street with houses bigger than people; fixes (no clock in the air while waiting, no bread on the fridge, clocks inside the frame); redrawn supermarket shelf and wheelchair.
 
+## Deutsch · Bilder (German picture words)
+
+`apps/debild.html` is made from `apps/zhv.html` by `python3 tools/debild/build.py` — run it after every change to 看图 (after `tools/zhv/phone.py`). Same pictures, rooms, look-inside pictures, phone layout, 59-second game and daily plan; own progress (`debild-v1`).
+- `de1.js` renames every word to its German form taken from the deck's German meaning (*der Kühlschrank*); English meanings are in `english.txt` (word, tab, meaning; from CC-CEDICT, corrected by hand), plurals in `plural.txt`.
+- `de2.js` has the German questions: find, listen, name, meaning, **der / die / das**, **plural**, type the word, where (auf / in / unter / neben + Dativ), what are they doing, how do they feel, true or false, build the card's sentence. German voice (de-DE).
+- Left out: the modes that need Chinese sentences (Sprechen, Beschreiben, Hören), tone pairs, the Chinese-only pictures (同音, 把, function words). Signs drawn inside the pictures are still Chinese.
+
 ## Verbs of motion (Русский → Движение · 趋向 · Bewegung)
 
 `apps/motion.html`, built by `python3 tools/motion/build.py` from `tools/motion/data.py` with the shared engine in `tools/ruth/engine.js`.
