@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""看图: real pictures for the 16 places. Puts photo1.js / photo2.js and the picture list (photos.txt) into apps/zhv.html.
+Run it last (after freeze/freeze.py), then tools/debild/build.py and tools/rubild/build.py. Safe to run again.
+
+photos.txt – one block per picture, coordinates in a 1200 x 800 frame (left top right bottom):
+  @ kitchen-01                      picture pic/zhv/kitchen-01.webp (+ pic/zhv/t/kitchen-01.webp, small), place = kitchen
+  冰箱 0 195 230 745                 a thing: its Chinese word (must be a word of the deck) and its box
+  锅 480 365 605 435 on:炉子 c:灰色   on: in: under: next: front: + the word of another thing of this picture; wall sky road lake grass
+                                    c: its colour   n:3 three of them in the box   ! = can be seen, is never asked for
+  P 妈妈 做饭 595 180 775 710 绿色    a person: who, what they do (an action of the drill, or - for none), box, colour of the top
+  ~ 书 杯子                          also to be seen (never offered as a wrong answer)
+"""
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+A1 = 'var SCENEWORDS={},PICT={};'
+END = '/*</zhv-frozen>*/'
+RELS = ('on', 'in', 'under', 'next', 'front'); BARE = ('wall', 'sky', 'road', 'lake', 'grass')
+PLACES = 'kitchen bedroom bathroom living street park farm market restaurant clothes classroom hospital bank office station airport'.split()
+
+def parse(path):
+    out = {p: [] for p in PLACES}; cur = None; names = set()
+    for ln, raw in enumerate(open(path, encoding='utf-8'), 1):
+        l = raw.split('#')[0].strip()
+        if not l: continue
+        a = l.split()
+        try:
+            if a[0] == '@':
+                name = a[1]; place = name.rsplit('-', 1)[0]
+                assert place in out and name not in names, 'bad or repeated picture name'
+                names.add(name); cur = {'f': name, 't': [], 'p': [], 's': []}; out[place].append(cur)
+            elif a[0] == '~': cur['s'] += a[1:]
+            elif a[0] == 'P':
+                b = [int(x) for x in a[3:7]]; assert b[0] < b[2] <= 1200 and b[1] < b[3] <= 800 and min(b) >= 0
+                assert a[1] not in [p[0] for p in cur['p']], 'same person twice'
+                cur['p'].append([a[1], '' if a[2] == '-' else a[2]] + b + ([a[7]] if len(a) > 7 else []))
+            else:
+                b = [int(x) for x in a[1:5]]; assert b[0] < b[2] <= 1200 and b[1] < b[3] <= 800 and min(b) >= 0
+                o = {}
+                for x in a[5:]:
+                    if x == '!': o['x'] = 1
+                    elif x in BARE: o['r'] = x
+                    elif x.startswith('c:'): o['c'] = x[2:]
+                    elif x.startswith('n:'): o['n'] = int(x[2:]); assert 2 <= o['n'] <= 6
+                    else:
+                        k, w = x.split(':'); assert k in RELS; o['r'] = k; o['o'] = w
+                cur['t'].append([a[0]] + b + ([o] if o else []))
+        except Exception as e:
+            sys.exit('photos.txt line %d: %s  (%s)' % (ln, raw.strip(), e))
+    for p, L in out.items():
+        for ph in L:
+            ws = [t[0] for t in ph['t']]
+            for t in ph['t']:
+                o = t[5] if len(t) > 5 else {}
+                if 'o' in o and o['o'] not in ws: sys.exit('%s: %s refers to %s, which is not in the picture' % (ph['f'], t[0], o['o']))
+            for ext in ('', 't/'):
+                f = os.path.join(ROOT, 'pic', 'zhv', ext + ph['f'] + '.webp')
+                if not os.path.exists(f): sys.exit('missing picture file ' + f)
+    return {p: L for p, L in out.items() if L}
+
+def block(tag, body): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (tag, body, tag)
+def strip(s, tag): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (tag, tag), '', s, flags=re.S)
+
+def main():
+    data = parse(os.path.join(HERE, 'photos.txt'))
+    n = sum(len(v) for v in data.values()); things = sum(len(p['t']) for v in data.values() for p in v); ppl = sum(len(p['p']) for v in data.values() for p in v)
+    size = sum(os.path.getsize(os.path.join(ROOT, 'pic', 'zhv', sub, f)) for sub in ('', 't') for f in os.listdir(os.path.join(ROOT, 'pic', 'zhv', sub)) if f.endswith('.webp'))
+    j = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
+    path = os.path.join(ROOT, 'apps', 'zhv.html'); s = open(path, encoding='utf-8').read()
+    s = strip(strip(s, 'zhv-photo1'), 'zhv-photo2')
+    assert s.count(A1) == 1 and s.count(END) == 1
+    s = s.replace(A1, block('zhv-photo1', rd('photo1.js').replace('/*@@FTD@@*/{}', j)) + A1)
+    s = s.replace(END, END + '\n' + block('zhv-photo2', rd('photo2.js')).rstrip('\n'))
+    mb = str(round(size / 1048576))
+    PATCH = [  # (old, new) – small adjustments elsewhere in the app; each is applied once and recognised when already there
+        ("if(!sc.static&&sc.id!=='faces')COLORKEYS.forEach(add)", "if(!sc.static&&!sc.nocol&&sc.id!=='faces')COLORKEYS.forEach(add)"),
+        ('aria-hidden="true">\'+renderScene(inst)+\'</svg><span class="sn">', 'aria-hidden="true">\'+ftThumb(inst)+\'</svg><span class="sn">'),
+        ("if(np&&!$('#wbandS',v)&&!sc.static){np.insertAdjacentHTML", "if(np&&!$('#wbandS',v)&&!sc.static&&!sc.ft){np.insertAdjacentHTML"),
+        ("(modes&&!c.inst.scene.static||modes&&c.inst.scene.inside?'<div class=\"wband\">", "(modes&&!c.inst.scene.static&&!c.inst.scene.ft||modes&&c.inst.scene.inside?'<div class=\"wband\">"),
+        ('<b>Üben</b>. Jedes Bild wird neu erzeugt. Neue Wörter', '<b>Üben</b>. Mit 🔄 kommt ein anderes Bild. Neue Wörter'),
+        ("änderbar).</p><div class=\"grid\">'+SCENES.map(", "änderbar).</p><p class=\"ftoff\"><button type=\"button\" class=\"ghost\" id=\"ftsave\">⬇ Bilder offline speichern (@@MB@@ MB)</button></p><div class=\"grid\">'+SCENES.map("),
+    ]
+    for old, new in PATCH:
+        new = new.replace('@@MB@@', mb)
+        if old in s: assert s.count(old) == 1, old; s = s.replace(old, new)
+        else:
+            pat = re.escape(new).replace(re.escape(mb + ' MB'), r'\d+ MB')
+            m = re.search(pat, s); assert m, 'not found: ' + old
+            s = s[:m.start()] + new + s[m.end():]
+    open(path, 'w', encoding='utf-8').write(s)
+    print('apps/zhv.html: %d pictures in %d places · %d things · %d people · %d MB of pictures' % (n, len(data), things, ppl, round(size / 1048576)))
+if __name__ == '__main__':
+    main()

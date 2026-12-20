@@ -10,7 +10,7 @@ V3 = {'做饭':'kocht','吃':'isst','喝':'trinkt','洗碗':'spült Geschirr','�
  '弹吉他':'spielt Gitarre','唱歌':'singt','跳舞':'tanzt','画画':'malt','拍照':'fotografiert','钓鱼':'angelt','散步':'geht spazieren','走路':'geht zu Fuß','跑步':'joggt','遛狗':'führt den Hund aus','骑自行车':'fährt Fahrrad',
  '等':'wartet','过马路':'überquert die Straße','购物':'kauft ein','付款':'bezahlt','浇花':'gießt die Blumen','打扫':'putzt','叠衣服':'legt Wäsche zusammen','刷牙':'putzt sich die Zähne','洗脸':'wäscht sich das Gesicht',
  '梳头发':'kämmt sich die Haare','洗澡':'duscht','上课':'unterrichtet','聊天':'plaudert','休息':'ruht sich aus','玩':'spielt','哭':'weint','笑':'lacht','工作':'arbeitet','试穿':'probiert etwas an','打针':'gibt eine Spritze',
- '跳':'springt','取钱':'hebt Geld ab','存钱':'zahlt Geld ein','检票':'zeigt die Fahrkarte','发邮件':'schreibt eine E-Mail','签字':'unterschreibt','打印':'druckt','复印':'kopiert','开会':'hat eine Besprechung','讨论':'diskutiert','放风筝':'lässt einen Drachen steigen'}
+ '跳':'springt','取钱':'hebt Geld ab','存钱':'zahlt Geld ein','检票':'zeigt die Fahrkarte','发邮件':'schreibt eine E-Mail','签字':'unterschreibt','打印':'druckt','复印':'kopiert','开会':'hat eine Besprechung','讨论':'diskutiert','放风筝':'lässt einen Drachen steigen', '弹钢琴':'spielt Klavier', '下棋':'spielt Schach', '玩游戏':'spielt ein Videospiel', '上网':'surft im Internet', '种花':'pflanzt Blumen', '穿衣服':'zieht sich an', '检查':'untersucht', '帮忙':'hilft', '观察':'beobachtet', '送货':'liefert ein Paket'}
 def english(keys):
     en = dict(l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, 'english.txt'), encoding='utf-8') if '\t' in l)
     return {k: en[k] for k in keys if k in en}
