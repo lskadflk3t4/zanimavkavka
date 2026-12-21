@@ -8,7 +8,10 @@ function ruGen(h){return RUN[h]||''}
 var RUPRO={m:'он',f:'она',n:'оно',p:'они'},RUGN={m:'masculine',f:'feminine',n:'neuter',p:'plural only'};
 /* accusative of a thing (inanimate): only feminine words change – шапка → шапку, стиральная машина → стиральную машину;
    adjectives and the first noun are declined, what follows (для обуви) is not */
-function ruAcc(h){if(RUN[h]!=='f')return h;var ws=String(h).split(' '),go=1;
+/* animals and people (masculine, one word): accusative = genitive (показывает на жирафа) */
+function ruAnim(h){var w=WORDS[h];return !!ROLES[h]||!!(w&&w.c&&w.c.some(function(c){return c==='animal'||c==='fam'||c==='work'}))}
+function ruAcc(h){if(RUN[h]==='m'&&String(h).indexOf(' ')<0&&ruAnim(h)){if(/ь$/.test(h))return h.replace(/ь$/,'я');if(/й$/.test(h))return h.replace(/й$/,'я');if(/[бвгджзклмнпрстфхцчшщ]$/.test(h))return h+'а';return h}
+  if(RUN[h]!=='f')return h;var ws=String(h).split(' '),go=1;
   return ws.map(function(w){if(!go)return w;if(/(а\u0301?я|яя)$/.test(w))return w.replace(/а(\u0301?)я$/,'у$1ю').replace(/яя$/,'юю');go=0;return w.replace(/а(\u0301?)$/,'у$1').replace(/я(\u0301?)$/,'ю$1')}).join(' ')}
 function ruCap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function rulc(h){var s=ruS(h);return /^[А-ЯЁ][а-яё]/.test(s)&&/^(Тихий|Атлант|Индий|Север|Южный|Мерк|Венер|Марс|Юпит|Сатурн|Уран|Нептун|Плутон)/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1)}

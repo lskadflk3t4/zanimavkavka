@@ -2072,3 +2072,74 @@ Eine Woche hat sieben Tage.	В неделе семь дней.
 Mein Unterricht beginnt um acht.	У меня занятия в восемь.
 Jetzt ist es neun Uhr.	Сейчас девять часов.
 Ich habe zehn Yuan.	У меня десять юаней.
+Der kleine Hund jagt den Ball.	Щенок гонится за мячом.
+Er trägt eine große Kiste.	Он несёт большой ящик.
+Das Kind spielt auf dem Boden mit Spielzeug.	Ребёнок играет с игрушкой на полу.
+Opa gießt die Blumen mit der Gießkanne.	Дедушка поливает цветы из лейки.
+Im Korb sind viele Äpfel.	В корзине много яблок.
+Auf dem Berg steht eine alte Burg.	На горе стоит старый замок.
+Der Kellner trägt ein Tablett.	Официант держит поднос.
+Er schaufelt mit der Schaufel Schnee.	Он убирает снег лопатой.
+Im Sommer esse ich gern Eis.	Летом я люблю есть мороженое.
+Auf dem Platz sind viele Tauben.	На площади много голубей.
+Auf dem Tisch steht ein Globus.	На столе стоит глобус.
+Mama schiebt den Kinderwagen.	Мама везёт коляску.
+Er fährt mit dem Tretroller zur Schule.	Он едет в школу на самокате.
+Die Kaffeemaschine ist kaputt.	Кофемашина сломалась.
+Er liest eine Zeitschrift.	Он читает журнал.
+Er sitzt auf dem Hocker.	Он сидит на табуретке.
+Im Verbandskasten sind Medikamente und Verbände.	В аптечке есть лекарства и бинты.
+Sie putzt sich mit einem Taschentuch die Nase.	Она вытирает нос салфеткой.
+Der Fischer zieht das Netz ein.	Рыбак вытаскивает сеть.
+In der Teekanne ist heißer Tee.	В заварочном чайнике горячий чай.
+Der Toaster steht auf dem Tisch.	Тостер стоит на столе.
+Ich habe Oma einen Brief geschrieben.	Я написал бабушке письмо.
+Er wirft den Brief in den Postkasten.	Он опускает письмо в почтовый ящик.
+Beim Radfahren trägt man einen Helm.	На велосипеде нужно надевать шлем.
+In der Mitte des Platzes ist ein Brunnen.	В центре площади фонтан.
+Gib mir bitte ein Blatt Papier.	Дай мне, пожалуйста, лист бумаги.
+Vergiss am Meer die Sonnencreme nicht.	Не забудь на пляж солнцезащитный крем.
+Im Zoo gibt es vier Pinguine.	В зоопарке четыре пингвина.
+Sie schaut mit dem Fernglas aufs Meer.	Она смотрит на море в бинокль.
+Auf dem Kuchen sind fünf Kerzen.	На торте пять свечей.
+Papa fährt die Kürbisse mit der Schubkarre.	Папа везёт тыквы на тачке.
+Auf dem Fensterbrett stehen drei Blumentöpfe.	На подоконнике три цветочных горшка.
+Die Touristen fotografieren vor der Statue.	Туристы фотографируются у статуи.
+Hol bitte den Schlüssel an der Rezeption.	Возьмите ключ на ресепшене.
+In der Vase sind ein paar Blumen.	В вазе несколько цветов.
+Auf dem Bildschirm im Flughafen stehen die Flüge.	На экране в аэропорту — информация о рейсах.
+Sie tippt auf der Tastatur.	Она печатает на клавиатуре.
+Ein Polizeiauto hält am Straßenrand.	У дороги стоит полицейская машина.
+Bei Regen trägt sie rote Stiefel.	В дождь она надевает красные сапоги.
+Am Straßenrand steht ein roter Hydrant.	У дороги стоит красный гидрант.
+Die Kinder fahren mit dem Schlitten den Berg hinunter.	Дети катаются с горки на санках.
+Auf dem See sind ein paar Enten.	На озере несколько уток.
+Opa hört jeden Tag Radio.	Дедушка каждый день слушает радио.
+Diese Bahnstrecke ist sehr lang.	Эта железная дорога очень длинная.
+Oma hält einen Fächer.	Бабушка держит веер.
+Die Giraffe hat einen sehr langen Hals.	У жирафа очень длинная шея.
+Die Band spielt auf der Bühne.	Группа выступает на сцене.
+Opa spielt Schlagzeug.	Дедушка играет на барабане.
+Der Ball fliegt ins Tor.	Мяч летит в ворота.
+Sie laufen auf der Laufbahn.	Они бегают по беговой дорожке.
+Sie hat eine Medaille gewonnen.	Она выиграла медаль.
+Am Meer steht ein rot-weißer Leuchtturm.	На берегу стоит красно-белый маяк.
+Auf dem Schiff gibt es Rettungsringe.	На корабле есть спасательные круги.
+Die Möwen laufen auf dem Kai herum.	Чайки ходят по причалу.
+Am Baum hängen drei Lampions.	На дереве висят три бумажных фонарика.
+Wir bauen am See ein Zelt auf.	Мы ставим палатку у озера.
+Nachts schläft er im Schlafsack.	Ночью он спит в спальном мешке.
+Es ist dunkel, mach die Taschenlampe an.	Темно, включи фонарик.
+Abends machen wir draußen ein Feuer.	Вечером мы разводим огонь на улице.
+Das Baby lacht im Kinderwagen.	Младенец смеётся в коляске.
+Am Wochenende gehen wir in den Zoo.	На выходных мы идём в зоопарк.
+Der Pilot geht in den Flughafen.	Пилот идёт в аэропорт.
+Die Flugbegleiterin hat im Flugzeug viel zu tun.	Стюардесса в самолёте очень занята.
+Der Trainer pfeift.	Тренер свистит в свисток.
+Der Rettungsschwimmer beobachtet die Leute im Meer.	Спасатель следит за людьми в море.
+Die Braut trägt ein weißes Kleid.	Невеста в белом платье.
+Der Bräutigam klatscht.	Жених хлопает.
+Die Tochter umarmt die Oma.	Дочь обнимает бабушку.
+Sie bläst die Kerzen aus.	Она задувает свечи.
+Alle klatschen.	Все хлопают.
+Er kickt den Fußball.	Он пинает мяч.

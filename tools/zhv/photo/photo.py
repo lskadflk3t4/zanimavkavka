@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 A1 = 'var SCENEWORDS={},PICT={};'
 END = '/*</zhv-frozen>*/'
 RELS = ('on', 'in', 'under', 'next', 'front'); BARE = ('wall', 'sky', 'road', 'lake', 'grass')
-PLACES = 'kitchen bedroom bathroom living street park farm market restaurant clothes classroom hospital bank office station airport outdoors seasons room things'.split()
+PLACES = 'kitchen bedroom bathroom living street park farm market restaurant clothes classroom hospital bank office station airport outdoors seasons room things hotel post beach field zoopark garden library'.split()
 
 def parse(path):
     out = {p: [] for p in PLACES}; cur = None; names = set()
@@ -93,6 +93,9 @@ def block(tag, body): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (tag, body, tag)
 def strip(s, tag): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (tag, tag), '', s, flags=re.S)
 
 def main():
+    fz = os.path.join(HERE, '..', 'freeze', 'frozen.txt')
+    gen = {l.split()[0] for l in open(fz, encoding='utf-8') if l.strip() and not l.startswith('#')} if os.path.exists(fz) else set()
+    if gen & set(PLACES): sys.exit('photo.py: %s is the name of a generated place; give the picture place another id' % ', '.join(sorted(gen & set(PLACES))))
     data = parse(os.path.join(HERE, 'photos.txt'))
     n = sum(len(v) for v in data.values()); things = sum(len(p['t']) for v in data.values() for p in v); ppl = sum(len(p['p']) for v in data.values() for p in v)
     size = sum(os.path.getsize(os.path.join(ROOT, 'pic', 'zhv', sub, f)) for sub in ('', 't') for f in os.listdir(os.path.join(ROOT, 'pic', 'zhv', sub)) if f.endswith('.webp'))

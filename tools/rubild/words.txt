@@ -1993,3 +1993,75 @@ sieben	семь
 acht	во'семь
 neun	де'вять
 zehn	де'сять
+der Ball	мяч
+die Kiste	я'щик
+das Spielzeug	игру'шка
+die Gießkanne	ле'йка
+der Korb	корзи'на
+die Burg	за'мок|м
+das Tablett	подно'с
+das Paket	посы'лка
+die Schaufel	лопа'та
+die Eiscreme	моро'женое|с
+die Taube	го'лубь|м
+der Globus	гло'бус
+der Kinderwagen	коля'ска
+der Tretroller	самока'т
+die Kaffeemaschine	кофема'шина
+die Zeitschrift	журна'л
+der Hocker	табуре'тка
+der Verbandskasten	апте'чка
+das Taschentuch	салфе'тка
+das Netz	сеть|ж
+die Teekanne	зава'рочный ча'йник
+der Toaster	то'стер
+der Brief	письмо'
+der Postkasten	почто'вый я'щик
+der Helm	шлем
+der Brunnen	фонта'н
+das Papier	бума'га
+die Sonnencreme	солнцезащи'тный крем
+der Pinguin	пингви'н
+das Fernglas	бино'кль|м
+die Kerze	свеча'
+die Schubkarre	та'чка
+der Blumentopf	цвето'чный горшо'к
+die Statue	ста'туя
+die Rezeption	ресе'пшен|м
+die Vase	ва'за
+der Bildschirm	экра'н
+die Tastatur	клавиату'ра
+das Polizeiauto	полице'йская маши'на
+die Stiefel	сапоги'|мн
+der Hydrant	гидра'нт
+der Schlitten	са'нки|мн
+das Radio	ра'дио|с
+die Bahnstrecke	желе'зная доро'га
+der Fächer	ве'ер
+die Giraffe	жира'ф
+die Bühne	сце'на
+die Trommel	бараба'н
+das Tor	воро'та|мн
+die Laufbahn	бегова'я доро'жка
+die Medaille	меда'ль|ж
+der Leuchtturm	мая'к
+der Rettungsring	спаса'тельный круг
+die Möwe	ча'йка
+der Lampion	бума'жный фона'рик
+das Zelt	пала'тка
+der Schlafsack	спа'льный мешо'к
+die Taschenlampe	фона'рик|м
+das Feuer	ого'нь|м
+das Baby	младе'нец|м
+der Zoo	зоопа'рк
+der Pilot	пило'т
+die Flugbegleiterin	стюарде'сса
+der Trainer	тре'нер
+der Rettungsschwimmer	спаса'тель|м
+die Braut	неве'ста
+der Bräutigam	жени'х
+umarmen	обнима'ть
+blasen	дуть
+klatschen	хло'пать
+kicken	пина'ть
+das Bild	карти'на
