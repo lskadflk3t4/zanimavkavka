@@ -512,6 +512,19 @@ Writing practice that uses your own material. One page (`apps/write.html`, extra
 
 Keys: Ctrl+Enter in a text box checks / goes on, Enter does the same outside a text box, Alt+R plays the passage, [ ] change section. The bundle's Content-Security-Policy now also allows `https://api.languagetool.org` for the optional check; nothing is sent anywhere unless you press that button.
 
+## 课文复述 Retell the texts (中文 → Write)
+
+For an exam in which the textbook's texts must be told in your own words. Lessons 1–8 of the *Méthode de chinois, deuxième niveau*: 9 main texts and 7 *Lectures*, 105 parts, 445 key words. Four steps per text:
+
+- **读 Read**: the text in numbered parts with key words. Main texts: transcript and audio of 听力 1 (play all, one part or one line; pinyin and English on demand). *Lectures*: the page in the book, and our own short version in simple Chinese (the book's wording is not in the bundle).
+- **排 In order**: tap the events in the right order.
+- **帮 With help**: first part by part from the key words (parts marked *Not yet* come back), then the whole text from the outline.
+- **背 From memory**: no help. Record yourself (kept in memory only, deleted when you leave the text) or write; then tick the parts you told against the short model. In a written version, key words are found and ticked automatically, and *Copy for correction* makes a request whose `ERR:` lines go into 写作 → 批改.
+
+At least 80 % of the parts = passed. The text comes back after 1, 2, 4, 7, 14, 30 days, or the next day when parts were missing. *Can retell* = passed from memory on two different days.
+
+Page `apps/zhret.html`, data `zhret-data.json`, written in `tools/zhret/texts.txt` (format at the top of the file; needs `pip install pypinyin jieba`): run `python3 tools/zhret/build.py`, then raise `VERSION` in `sw.js`.
+
 ## Real speech · 语料 · Echt · Живая речь (中文 · Deutsch · Русский)
 
 Grammar and vocabulary drills made from **all** the listening material (about 76 hours: 中文 ≈ 40 h, Deutsch ≈ 20 h, Русский ≈ 16 h). Every task is a real line from a recording, with ▶ to hear it, the source, and (中文, Русский) the translation and pinyin — shown after answering, or before (⚙ Options). One page (`apps/real.html`) opens in three languages, each in its language's group: **中文 → 语料 · Real speech**, **Deutsch → Echt · Real speech**, **Русский → Живая речь · Real speech**.

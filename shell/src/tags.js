@@ -6,13 +6,13 @@
 (function(){
 var TAGS=[
   ['grammar','Grammar','skill'],['usage','Usage','skill'],['words','Words','skill'],
-  ['listening','Listening','skill'],['pron','Pronunciation','skill'],['writing','Writing','skill'],
+  ['listening','Listening','skill'],['pron','Pronunciation','skill'],['writing','Writing','skill'],['speaking','Speaking','skill'],
   ['connectors','Connectors','topic'],['preps','Prepositions','topic'],['endings','Endings & cases','topic'],
   ['wordorder','Word order','topic'],['particles','Particles','topic'],['verbs','Verbs','topic'],
   ['phrases','Phrases & chunks','topic'],['real','Real speech','topic'],['academic','Academic & analysis','topic'],
   ['quick','⏱ Quick','session'],['silent','🔇 No sound','session'],['audio','🎧 Audio','session'],['typing','⌨ Typing','session']];
 var HINT={grammar:'how sentences are built',usage:'what people actually say: phrases, connectors, register',words:'vocabulary and characters',
-  listening:'recordings and audiobooks',pron:'tones, sounds and homophones',writing:'texts you write yourself',
+  listening:'recordings and audiobooks',pron:'tones, sounds and homophones',writing:'texts you write yourself',speaking:'you tell it aloud',
   real:'sentences from your own recordings',quick:'rounds of about 10 tasks, a few minutes',silent:'works without sound (bus, library)',
   audio:'needs sound or headphones',typing:'you type answers: best with a keyboard'};
 var DRILL={
@@ -21,7 +21,7 @@ var DRILL={
   zhpart:'grammar usage particles quick', zhconn:'usage connectors quick typing', zhprep:'grammar preps quick',
   zhhom:'words pron quick', zhrad:'words writing quick', hsk:'words grammar usage quick', zhv:'words quick', zhkarten:'words quick',
   zhl:'listening audio', zhl2:'listening audio', zhmy:'listening audio', zhpod:'listening audio', zhfog:'listening audio', zhalien:'listening audio',
-  zhtone:'pron listening audio quick', zhsent:'listening grammar wordorder real audio quick', zhan:'writing usage academic phrases typing', zhwr:'writing typing',
+  zhtone:'pron listening audio quick', zhsent:'listening grammar wordorder real audio quick', zhan:'writing usage academic phrases typing', zhwr:'writing typing', zhret:'speaking writing audio',
   /* Русский */
   ru:'grammar endings quick typing', rudeprep:'grammar preps quick', ruconn:'usage connectors quick typing', rusatz:'grammar wordorder listening real audio quick', ruth:'grammar academic quick typing', ruff:'grammar typing quick', deff:'grammar typing quick', zhff:'grammar typing quick', motion:'grammar verbs preps quick typing',
   ruend:'grammar listening endings preps real typing', rureal:'grammar listening real quick typing', rul:'listening audio',

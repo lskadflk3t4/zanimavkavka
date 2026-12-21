@@ -1,0 +1,369 @@
+# T id | lesson | page | audio track ('-' = no audio) | title | English title | French subtitle
+#   ! the point of the text (English)
+#   > what happens (Chinese) | English | lines of the 听力 1 transcript, first-last ('-' = none)
+#     retelling of this part, in simple Chinese | English
+#     key word=meaning ; key word=meaning …      (every key word must stand in the retelling; "A…B" = both parts)
+# A reading can be fixed inline: 得{děi}
+
+T 1t | 1 | 50 | 010 | 美国老板的“北京口音” | The American boss's “Beijing accent” |
+! Xiao Xie takes Anda for a Chinese person, but not for a Beijinger: 外地人 means someone from another part of China.
+> 安达是谁 | Who Anda is | 1-4
+林大刚的老板叫安达，是美国人，在中国住了十几年。他的中文很好，还特别喜欢学北京口音。 | Lin Dagang's boss is called Anda. He's American and has lived in China for more than ten years. His Chinese is very good, and he especially likes copying the Beijing accent.
+老板=boss ; 十几年=more than ten years ; 口音=accent
+> 他去胡同里画画儿 | He goes drawing in the hutongs | 5-7
+周末，他常常去胡同里画画儿。有一次，他画了很久，天都快黑了。 | At weekends he often goes drawing in the hutongs. Once he drew for so long that it was almost dark.
+周末=weekend ; 胡同=hutong, old Beijing lane ; 画画儿=to draw ; 天…快黑了=it's getting dark
+> 他帮两个外地人找路 | He helps two people from out of town | 8-9
+他碰到两个迷路的外地人，就把他们带到了大街上。 | He met two people from out of town who were lost, so he took them to the main street.
+迷路=to get lost ; 外地人=person from another region ; 带到=to take somewhere ; 大街=main street
+> 他们说他像北京人 | They say he sounds like a Beijinger | 10-13
+那两个人很感谢他，说他说话跟北京人一样。安达很得意，星期一告诉了同事们，可是大家只是笑了笑。 | The two thanked him and said he talked just like a Beijinger. Anda was very proud and told his colleagues on Monday, but they just smiled.
+感谢=to thank ; 跟…一样=the same as ; 得意=proud, pleased with oneself ; 同事=colleague
+> 他从上海打电话来 | He calls from Shanghai | 14-17
+后来，安达去上海办事，给公司打电话。接电话的是新来的小谢，她不认识安达，就大声喊：“老林，有个外地人找您！” | Later Anda went to Shanghai on business and rang the office. Xiao Xie, who was new, answered. She didn't know Anda, so she shouted, “Lao Lin, someone from out of town wants you!”
+办事=to do business ; 接电话=to answer the phone ; 新来的=new (just arrived) ; 大声喊=to shout
+> 他再也不说自己的口音了 | He never mentions his accent again | 18-18
+从那以后，安达再也不说自己的北京口音了。 | After that, Anda never talked about his Beijing accent again.
+从那以后=from then on ; 再也不=never again
+
+T 1l | 1 | 56 | - | 囫囵吞枣 | Swallowing jujubes whole | Pourquoi faut-il avaler les jujubes sans les mâcher ?
+! Today the saying is about learning too fast without really understanding.
+> 他很注意身体 | He looks after his health | -
+从前有一个人，他特别注意自己的身体。 | Once upon a time there was a man who took great care of his health.
+从前=once upon a time ; 注意=to pay attention to ; 身体=body, health
+> 梨和枣，一个好，一个不好 | What pears and jujubes do | -
+有一天，他听说，梨对牙好，可是对脾不好；枣正好相反，对脾好，对牙不好。 | One day he heard that pears are good for the teeth but bad for the spleen, and jujubes are the opposite: good for the spleen, bad for the teeth.
+梨=pear ; 牙=tooth ; 脾=spleen ; 枣=jujube ; 相反=opposite
+> 他想出了一个办法 | He finds a solution | -
+他想了好几天，想出了一个办法：吃梨的时候，只嚼{jiáo}不咽；吃枣的时候，不嚼{jiáo}，直接吞下去。 | He thought for days and found a way: with pears he would only chew and not swallow; with jujubes he wouldn't chew, just swallow them straight down.
+办法=way, solution ; 嚼{jiáo}=to chew ; 咽=to swallow ; 吞下去=to swallow whole
+> 大家都笑他 | Everyone laughs at him | -
+他觉得自己非常聪明，就到处告诉别人。没想到，大家都笑他，说这是“囫囵吞枣”。 | He thought he was very clever and told everyone everywhere. To his surprise they all laughed at him and called it “swallowing jujubes whole”.
+聪明=clever ; 到处=everywhere ; 没想到=unexpectedly ; 笑他=to laugh at him
+> 这个成语现在的意思 | What the saying means now | -
+现在，如果一个人学习的时候只想快，没有真的懂，我们就说他“囫囵吞枣”。 | Now, if someone only wants to learn fast and hasn't really understood, we say he is “swallowing jujubes whole”.
+学习=to study ; 只想快=to want only speed ; 真的懂=to really understand
+
+T 2t | 2 | 85 | 022 | 那你怎么又来晚了呢？ | So why are you late again? |
+! Everything in the classroom is a dream until the bell rings: it's his alarm clock. In the book he says 我; you can retell it with 他. (In the dialogue he is late all the same: his bike broke down.)
+> 他起晚了，很着急 | He's late and worried | 1-6
+今天早上小孙有听力课，可是他起晚了。他很着急，因为他已经迟到过两次，老师说下次就不让他进教室了。 | This morning Xiao Sun has a listening class, but he got up late. He's worried because he has already been late twice, and the teacher said that next time he won't be let in.
+听力课=listening class ; 起晚了=got up late ; 着急=worried ; 迟到=to be late ; 进教室=to enter the classroom
+> 他没洗脸就去学校了 | He leaves without washing | 7-10
+洗澡间的灯不亮，他也没时间洗脸，穿上昨天的衣服，骑上自行车就去学校了。 | The bathroom light didn't work and he had no time to wash his face. He put on yesterday's clothes, got on his bike and went to school.
+灯=lamp, light ; 洗脸=to wash one's face ; 穿上=to put on ; 骑上自行车=to get on one's bike
+> 教室里很奇怪 | The classroom is strange | 11-17
+教室里非常安静，老师还没来。他发现旁边的人都是他的中学同学，桌子上放着数学课本。听力课变成了他最讨厌的数学课！ | The classroom was very quiet and the teacher wasn't there yet. He noticed that the people around him were his old schoolmates and there were maths books on the desks. The listening class had turned into maths, the class he hated most!
+安静=quiet ; 发现=to notice ; 中学同学=schoolmate ; 数学课本=maths book ; 变成=to turn into ; 讨厌=to hate
+> 大家都看着他笑 | Everyone looks at him and laughs | 18-20
+他跟同学们打招呼，可是没人回答，大家都看着他笑。是因为他没洗脸，还是因为他的两只{zhī}袜子颜色不一样？ | He said hello to his classmates, but nobody answered; they all looked at him and laughed. Was it because he hadn't washed his face, or because his socks were different colours?
+打招呼=to say hello ; 回答=to answer ; 看着他笑=to look at him and laugh ; 袜子=socks ; 颜色=colour
+> 铃响了，他醒了 | The bell rings and he wakes up | 21-23
+这时候铃响了，他醒了：原来是一个梦！他看了看闹钟，才六点半。 | Then the bell rang and he woke up: it was only a dream! He looked at the alarm clock: it was only half past six.
+铃响了=the bell rang ; 醒了=woke up ; 梦=dream ; 闹钟=alarm clock
+> 今天不会迟到了 | He won't be late today | 24-26
+外边天还没亮。他高兴地想：今天一定不会迟到了！ | It was still dark outside. He thought happily: today I definitely won't be late!
+天还没亮=it's not light yet ; 高兴地=happily ; 一定不会=definitely won't
+
+T 2l | 2 | 93 | - | 画蛇添足 | Drawing a snake and adding feet | A-t-on jamais vu un serpent avec des pattes ?
+! Doing something extra that isn't needed can spoil what was already good.
+> 主人送给他们一壶酒 | The host gives them a jug of wine | -
+从前，有个有钱人请几个人帮他干活儿。活儿干得很好，他就送给他们一壶酒。 | Once a rich man asked a few people to work for him. They did it well, so he gave them a jug of wine.
+有钱人=rich man ; 干活儿=to work ; 一壶酒=a jug of wine
+> 他们比赛画蛇 | They hold a snake-drawing contest | -
+可是人多酒少，不够喝。他们决定比赛画蛇，谁先画完，酒就给谁。 | But there were many people and little wine, not enough for all. They decided to compete at drawing a snake: whoever finished first would get the wine.
+人多酒少=many people, little wine ; 决定=to decide ; 比赛=to compete ; 画蛇=to draw a snake ; 谁…谁=whoever
+> 张三给蛇加上脚 | Zhang San adds feet to his snake | -
+张三第一个画完。他看别人还没画好，就想：我还有时间，给蛇加上几只脚吧！ | Zhang San finished first. Seeing that the others weren't done, he thought: I still have time, I'll add some feet to the snake!
+第一个=first ; 画完=to finish drawing ; 加上=to add ; 脚=foot
+> 李四也画完了，他们争起来 | Li Si finishes too, and they argue | -
+他还没画完脚，李四也画好了。李四说酒应该给他，张三不同意，说自己才是第一。 | Before he'd finished the feet, Li Si was done too. Li Si said the wine should be his; Zhang San disagreed and said that he himself was first.
+应该=should ; 不同意=to disagree ; 第一=first
+> 李四说：蛇没有脚 | Li Si says: snakes have no feet | -
+李四说：“蛇没有脚。你给它加上脚，它就不是蛇了，所以你不能喝酒。” | Li Si said, “Snakes have no feet. You added feet, so it isn't a snake any more, and you can't have the wine.”
+没有脚=to have no feet ; 不是蛇了=is no longer a snake ; 所以=so
+> 这个成语的意思 | What the saying means | -
+现在，如果一个人做了多余的、不应该做的事，我们就说他“画蛇添足”。 | Now, if someone does something unnecessary that they shouldn't have done, we say they are “drawing a snake and adding feet”.
+多余=unnecessary ; 不应该做=shouldn't be done
+
+T 3t | 3 | 126 | 034 | 哪一个合适？ | Which one is suitable? |
+! Six candidates, one after the other: use 第一个, 第二个 … 最后. Nobody has both skills the company wants, so be ready to say whom you would hire and why (the dialogue asks this at the end).
+> 海天公司找人 | The Haitian company is hiring | 1-2
+海天公司要找一个会外语、懂电脑的人，很多人来参加面试。 | The Haitian company is looking for someone who speaks a foreign language and knows computers. Many people come to the interview.
+公司=company ; 外语=foreign language ; 懂电脑=to know computers ; 参加面试=to go to an interview
+> 刘经理开始面试 | Manager Liu starts the interviews | 3-6
+上午十点，刘经理和安秘书坐在办公桌前，小周在外边一个一个地叫人进来。 | At ten in the morning Manager Liu and Secretary An sit at the desk, and Xiao Zhou, outside, calls people in one by one.
+经理=manager ; 秘书=secretary ; 办公桌=desk ; 一个一个地=one by one
+> 第一个：会唱歌的年轻人 | First: a young man who sings | 7-9
+第一个是个年轻人，个子不高，头发很长{cháng}。他会唱歌，也很有礼貌。 | The first is a young man, not very tall, with long hair. He can sing and is very polite.
+个子=height ; 头发=hair ; 唱歌=to sing ; 有礼貌=polite
+> 第二个：带着很多证书的姑娘 | Second: a young woman with many certificates | 10-12
+第二个是个圆脸的姑娘。她从大书包里拿出很多证书，一份一份地给经理看。 | The second is a round-faced young woman. She takes many certificates out of her big bag and shows them to the manager one by one.
+圆脸=round face ; 姑娘=young woman ; 拿出=to take out ; 证书=certificate ; 一份一份地=one by one (papers)
+> 第三个：像大学老师的人 | Third: a man who looks like a professor | 13-14
+第三个人四十多岁，戴着眼镜，看起来像大学老师，可是好像一句英语也不会说。 | The third is in his forties, wears glasses and looks like a university teacher, but apparently can't say a single sentence in English.
+四十多岁=in his forties ; 戴着眼镜=wearing glasses ; 像=to look like ; 一句…也不=not a single sentence
+> 第四个：慢慢的矮胖子 | Fourth: a slow, short, fat man | 15-17
+第四个又矮又胖，穿着西服。他做什么都很慢，真让人着急。 | The fourth is short and fat and wears a suit. He does everything so slowly that it makes you impatient.
+又矮又胖=short and fat ; 西服=suit ; 慢=slow ; 让人着急=to make people impatient
+> 第五个：会说土话的外国人 | Fifth: a foreigner who speaks the dialect | 18-20
+第五个是外国人，又高又瘦，穿着中式衣服。他的普通话很地道，连当地的土话也懂。 | The fifth is a foreigner, tall and thin, in Chinese-style clothes. His Mandarin is very authentic, and he even understands the local dialect.
+又高又瘦=tall and thin ; 中式衣服=Chinese-style clothes ; 普通话=Mandarin ; 地道=authentic ; 土话=local dialect
+> 最后一个：很时髦的女人 | Last: a very fashionable woman | 21-25
+最后是一个三十五岁左右的女人，打扮{ban}得很时髦。经理问她什么，她都只是笑。 | The last is a woman of about thirty-five, very fashionably dressed. Whatever the manager asks, she only smiles.
+左右=about ; 打扮{ban}=to dress up ; 时髦=fashionable ; 只是笑=only smiles
+
+T 3l | 3 | 133 | - | 下雨天留客 | Keeping a guest on a rainy day | Que faire de son invité par ce temps pluvieux ?
+! The joke is in the punctuation. The host means 下雨天留客，天留，我不留: “the sky keeps you, I don't”. The guest turns it into “Rainy days are days for keeping guests. Will you keep me? Yes!”
+> 客人来看朋友 | A guest visits his friend | -
+从前，有个人从很远的地方来看他的朋友。他们很久没见面了，都很高兴。 | Once a man came from far away to see his friend. They hadn't met for a long time and were both very happy.
+从前=once upon a time ; 很远的地方=a faraway place ; 见面=to meet
+> 下大雨，他走不了 | It pours and he can't leave | -
+客人住了几天，打算回家，可是忽然下起了大雨，他只好留下来。 | The guest stayed a few days and planned to go home, but suddenly it started to pour, so he had to stay.
+打算=to plan ; 忽然=suddenly ; 大雨=heavy rain ; 只好=to have no choice but ; 留下来=to stay
+> 主人不高兴了 | The host gets fed up | -
+过了两天，雨还没停。主人有点儿烦了，可是不好意思{si}让客人走。 | Two days later it was still raining. The host was a bit fed up but too embarrassed to ask the guest to leave.
+停=to stop ; 主人=host ; 烦=fed up ; 不好意思{si}=embarrassed
+> 主人写了一张纸条 | The host writes a note | -
+他在纸条上写了一句话，没有标点符号：“下雨天留客天留我不留”。他的意思是：天留你，我不留你。 | He wrote a sentence on a note, without punctuation: “xià yǔ tiān liú kè tiān liú wǒ bù liú”. He meant: the sky keeps you, I don't.
+纸条=note ; 标点符号=punctuation ; 意思=meaning ; 天留=the sky keeps (you)
+> 客人加了几个标点 | The guest adds punctuation | -
+客人看了觉得很好笑，就加上几个标点，变成：“下雨天，留客天，留我不？留！” | The guest found it funny and added some punctuation, turning it into: “A rainy day, a day for keeping guests. Will you keep me? Yes!”
+好笑=funny ; 加上=to add ; 变成=to turn into
+> 主人没办法 | The host has to accept it | -
+主人看到纸条，什么也没说。等雨停了，客人才走。 | The host saw the note and said nothing. The guest left only when the rain had stopped.
+什么也没说=said nothing ; 等=to wait until ; 才=only then
+
+T 4t | 4 | 162 | 044 | 蛋糕的故事 | The story of the cake |
+! The recipe looks easy, but one thing is missing: what to beat the egg whites with. (In the dialogue her cake has turned into a 大饼, a flat pancake, and a friend tells her about the 打蛋机, the electric mixer.)
+> 赵静在里昂学习 | Zhao Jing studies in Lyon | 1-4
+赵静是中国人，在里昂学法律，来了半年多了。她不喜欢奶酪，可是特别爱吃法国的甜点。 | Zhao Jing is Chinese. She studies law in Lyon and has been there for more than half a year. She doesn't like cheese, but she loves French desserts.
+里昂=Lyon ; 法律=law ; 奶酪=cheese ; 甜点=dessert
+> 她请同学来过{guò}生日 | She invites friends for a birthday | 5-7
+这天晚上，她请几个同学来，给马新平过{guò}生日。大家说好每人带一个菜，赵静要自己做一个巧克力蛋糕。 | That evening she invited some classmates to celebrate Ma Xinping's birthday. They agreed that everyone would bring a dish; Zhao Jing wanted to make a chocolate cake herself.
+过生日=to celebrate a birthday ; 说好=to agree ; 带一个菜=to bring a dish ; 巧克力蛋糕=chocolate cake
+> 她化开巧克力和黄油 | She melts chocolate and butter | 8-10
+她在网上找到一个食谱，看起来很简单。她先把巧克力切成小块儿，跟黄油一起用小火化开。 | She found a recipe online that looked easy. First she cut the chocolate into small pieces and melted it with butter over a low heat.
+食谱=recipe ; 简单=simple ; 切成=to cut into ; 黄油=butter ; 化开=to melt
+> 她加鸡蛋、糖和面粉 | She adds eggs, sugar and flour | 11-14
+然后她打了四个鸡蛋，把蛋黄和蛋清分开。她在蛋黄里放糖，再倒进巧克力和黄油，还加了一勺面粉。 | Then she broke four eggs and separated the yolks from the whites. She put sugar in the yolks, poured in the chocolate and butter, and added a spoonful of flour.
+鸡蛋=egg ; 蛋黄=egg yolk ; 蛋清=egg white ; 分开=to separate ; 倒进=to pour in ; 面粉=flour
+> 蛋清打不好 | The egg whites won't work | 15-18
+食谱上说，要把蛋清打得像雪一样，可是没说用什么打。她用了筷子，又用了叉子，胳膊都疼了，还是不行。 | The recipe said to beat the egg whites until they were like snow, but not what to use. She tried chopsticks, then a fork; her arm hurt and it still didn't work.
+像雪一样=like snow ; 筷子=chopsticks ; 叉子=fork ; 胳膊=arm ; 还是不行=it still doesn't work
+> 赵静很失望 | Zhao Jing is disappointed | 19-20
+赵静很失望。她想：是法国甜点太难做，还是我太笨？ | Zhao Jing was very disappointed. She thought: are French desserts too hard to make, or am I too stupid?
+失望=disappointed ; 太难做=too hard to make ; 笨=stupid
+
+T 4l | 4 | 169 | - | 揠苗助长 | Pulling up seedlings to help them grow | Une bonne solution pour que les plants poussent plus vite !
+! Some things need patience: forcing them does more harm than good.
+> 一个没有耐心的农民 | A farmer without patience | -
+从前，有一个农民，他做什么都没有耐心。 | Once there was a farmer who had no patience for anything.
+农民=farmer ; 耐心=patience
+> 他觉得自己的苗长得慢 | He thinks his seedlings grow slowly | -
+他天天去田里看，也去看别人的田。他总觉得自己的秧苗长{zhǎng}得太慢，没有别人的高。 | Every day he went to look at his field, and at other people's fields too. He always felt that his own seedlings grew too slowly and weren't as tall as the others'.
+天天=every day ; 田=field ; 秧苗=seedling ; 长{zhǎng}得太慢=to grow too slowly ; 没有别人的高=not as tall as the others'
+> 他想帮秧苗长高 | He wants to help them grow | -
+他很着急，想帮帮它们。第二天一早，他就去田里，把秧苗一棵一棵地往上拔，一直拔到天黑。 | He was worried and wanted to help them. Early next day he went to the field and pulled the seedlings up one by one, until dark.
+着急=worried ; 帮帮=to help a little ; 一棵一棵地=one by one (plants) ; 往上拔=to pull upwards ; 天黑=nightfall
+> 他很得意地告诉儿子 | He proudly tells his son | -
+回家以后，他很得意，对儿子说：“今天累坏了！可是我们的秧苗一定比别人的高。” | Back home he was very proud and told his son, “I'm worn out! But our seedlings must be taller than everyone else's.”
+得意=proud ; 儿子=son ; 累坏了=worn out ; 比别人的高=taller than the others'
+> 秧苗都死了 | The seedlings are all dead | -
+儿子觉得很奇怪，第二天去田里一看，糟糕，秧苗都死了！ | The son found that strange. The next day he went to look: disaster, all the seedlings were dead!
+奇怪=strange ; 糟糕=disaster! ; 死了=dead
+> 这个故事告诉我们什么 | What the story tells us | -
+这个故事告诉我们：做事要有耐心，只想快，会把事情办坏。 | The story tells us that you need patience: if you only want to be fast, you'll spoil things.
+告诉我们=tells us ; 有耐心=to have patience ; 只想快=to want only speed ; 办坏=to spoil
+
+T 5t | 5 | 187 | 053 | 法国人的请客方式 | How the French entertain guests |
+! There's no story here. Keep the order: how long, how the table is laid, the course of the meal, then why it takes so long (the talk).
+> 吃饭很重要，时间很长{cháng} | Meals matter and take a long time | 1-4
+法国人和中国人一样，觉得吃饭很重要。可是法国人吃饭的时间更长{cháng}，请客的时候，常常要吃四五个小时。 | Like the Chinese, the French find meals important. But French meals take longer: when they have guests, often four or five hours.
+重要=important ; 更长{cháng}=longer ; 请客=to have guests ; 四五个小时=four or five hours
+> 餐桌要摆好 | The table must be laid properly | 5-6
+菜要好吃，餐桌也要摆得好看。盘子、杯子、刀叉和餐巾都要放对地方。 | The food must taste good, and the table must look good too. Plates, glasses, cutlery and napkins must all be in the right place.
+餐桌=dining table ; 摆=to set out ; 盘子=plate ; 刀叉=knife and fork ; 餐巾=napkin ; 放对地方=to put in the right place
+> 先喝开胃酒 | First, an aperitif | 7-8
+客人来了，先在客厅喝开胃酒，过一会儿才坐到餐桌前吃饭。 | When the guests arrive, they first have an aperitif in the living room, and only later sit down to eat.
+客人=guest ; 客厅=living room ; 开胃酒=aperitif ; 过一会儿=after a while ; 才=only then
+> 菜是一道一道上的 | The dishes come one by one | 9-11
+菜是一道一道上的：先是凉菜或者汤，然后是主菜、奶酪，最后是甜点或者水果。吃完一道，就换干净的盘子。 | The dishes come one by one: first a cold dish or soup, then the main course and cheese, and finally dessert or fruit. After each course the plates are changed for clean ones.
+一道一道=course by course ; 凉菜=cold dish ; 主菜=main course ; 奶酪=cheese ; 甜点=dessert ; 换=to change
+> 饭后酒 | The digestif | 12-13
+吃完饭，大家回到客厅喝饭后酒。有人开玩笑说，这种酒能把吃的东西“推”进胃里。 | After the meal everyone goes back to the living room for a digestif. Some joke that it “pushes” the food into the stomach.
+饭后酒=digestif ; 开玩笑=to joke ; 推=to push ; 胃=stomach
+> 一边吃一边聊 | Eating and talking | 14-17
+吃得这么慢，主要是因为大家一边吃一边聊天儿，大事小事都聊。高兴的时候有说有笑，意见不同的时候也会吵起来。 | They eat so slowly mainly because everyone talks while eating, about big things and small. When they're happy they chat and laugh; when they disagree they may even argue.
+主要=mainly ; 一边…一边=while ; 聊天儿=to chat ; 有说有笑=chatting and laughing ; 意见=opinion ; 吵起来=to start arguing
+> 聊天儿也是一种艺术 | Talking is an art too | 18-20
+可是走的时候，大家又都忘了不高兴的事。所以很多人说，在餐桌上聊天儿是一种艺术。 | But when they leave, everyone has forgotten the unpleasant bits. That's why many people say that talking at the table is an art.
+忘了=forgot ; 不高兴的事=unpleasant things ; 一种艺术=a kind of art
+
+T 6t | 6 | 222 | 062 | 听完了演唱会以后 | After the concert |
+! The problems getting home are all said with potential complements: 挤不上去, 打不着, 坐不下 … 来得及. (In the dialogue they walk to the metro together and get there in time.)
+> 于飞等着听演唱会 | Yu Fei can't wait for the concert | 0-3
+于飞一整天都很兴奋，上课也听不进去，因为晚上他要和女朋友{you}小青去听演唱会。他们都是飞龙乐队的歌迷。 | Yu Fei was excited all day and couldn't concentrate in class, because in the evening he was going to a concert with his girlfriend Xiao Qing. They are both fans of the band Flying Dragon.
+兴奋=excited ; 听不进去=can't take anything in ; 演唱会=concert ; 乐队=band ; 歌迷=fan
+> 票很难买 | Tickets were hard to get | 4-5
+票很难买。一个月以前，于飞半夜就去排队，才买到两张最后一排的票，可是他还是很高兴。 | Tickets were hard to get. A month earlier Yu Fei had gone to queue in the middle of the night and got just two tickets in the last row, but he was still happy.
+半夜=middle of the night ; 排队=to queue ; 买到=to manage to buy ; 最后一排=last row
+> 他们去体育场 | They go to the stadium | 6-7
+演唱会在北边的郊区。他们先坐地铁，再换公交车，才到体育场。 | The concert was in the northern suburbs. They took the metro and then changed to a bus to get to the stadium.
+郊区=suburbs ; 地铁=metro ; 换=to change ; 公交车=bus ; 体育场=stadium
+> 演唱会很热闹 | The concert is lively | 8-10
+八点，演唱会开始了。他们坐得太远，看不清楚{chu}歌手，可是跟大家一起又叫又跳。 | At eight the concert began. They sat too far away to see the singers clearly, but they shouted and jumped with everyone else.
+坐得太远=to sit too far away ; 看不清楚{chu}=can't see clearly ; 歌手=singer ; 又叫又跳=to shout and jump
+> 末班车挤不上去 | They can't get on the last bus | 11-14
+听完以后，他们去坐公交车。车站的人太多了，只来了一辆末班车，他们怎么挤也挤不上去。 | Afterwards they went to take the bus. There were too many people at the stop and only one bus came, the last one. However hard they pushed, they couldn't get on.
+车站=stop, station ; 末班车=last bus ; 挤不上去=can't squeeze on
+> 出租车也打不着 | No taxi either | 15-17
+他们想打的{dī}，或者跟别人拼车，可是也不行：有的车方向不对，有的车已经坐不下了。 | They wanted to take a taxi or share one, but that didn't work either: some were going the wrong way, others were already full.
+打的{dī}=to take a taxi ; 拼车=to share a car ; 方向=direction ; 坐不下=no room to sit
+> 只好走路去坐地铁 | They have to walk to the metro | 18-20
+没办法，他们只好走路去地铁站。最后一班地铁是十二点零五分，于飞算了算时间，觉得可能还来得及。 | There was nothing for it: they had to walk to the metro station. The last metro was at 12:05. Yu Fei worked out the time and thought they might still make it.
+没办法=there's no other way ; 只好=to have no choice but ; 最后一班=the last (train) ; 算了算=worked out ; 来得及=to have enough time
+
+T 6l | 6 | 229 | - | 自相矛盾 | Contradicting yourself | Et si j'essayais de percer votre bouclier avec votre propre lance ?
+! 矛 is a spear and 盾 a shield; today 矛盾 means contradiction.
+> 一个人去卖矛和盾 | A man sells a spear and a shield | -
+古时候，有个人带着一支矛和一块盾，去市场上卖。 | In ancient times a man took a spear and a shield to sell at the market.
+古时候=in ancient times ; 矛=spear ; 盾=shield ; 市场=market ; 卖=to sell
+> 他大声喊 | He shouts | -
+他大声喊：“快来看！我的矛和盾都是最好的！”很快就来了几个人。 | He shouted, “Come and look! My spear and shield are the best!” Soon a few people came.
+大声喊=to shout ; 快来看=come and look! ; 最好的=the best
+> 他说他的盾最结实 | He praises the shield | -
+他先拿起盾，说：“我的盾特别结实，什么武器都穿不透。” | First he picked up the shield and said, “My shield is really strong. No weapon can pierce it.”
+拿起=to pick up ; 结实=strong, solid ; 武器=weapon ; 穿不透=can't pierce
+> 他说他的矛最尖 | He praises the spear | -
+然后他拿起矛，说：“我的矛又尖又快，什么东西都刺得透。” | Then he picked up the spear and said, “My spear is pointed and sharp. It can pierce anything.”
+然后=then ; 又尖又快=pointed and sharp ; 刺得透=can pierce
+> 一个年轻人问了一个问题 | A young man asks a question | -
+这时候，一个年轻人问：“用你的矛刺你的盾，会怎么样？” | Then a young man asked, “What happens if you strike your shield with your spear?”
+年轻人=young person ; 刺=to stab ; 会怎么样=what happens
+> 他回答不出来 | He has no answer | -
+那个人张着嘴，什么也回答不出来。 | The man stood there with his mouth open and couldn't answer.
+张着嘴=with his mouth open ; 回答不出来=can't answer
+> 这个成语的意思 | What the saying means | -
+现在，一个人说的话前后不一样，我们就说他“自相矛盾”。 | Now, when what someone says doesn't fit together, we say he “contradicts himself”.
+说的话=what one says ; 前后不一样=first one thing, then another
+
+T 7t | 7 | 253 | 071 | 登庐山 | Climbing Mount Lu |
+! A description more than a story: go from near to far (近处, 远处, 更远的地方), then the river, the boats and the rainbow. The narrator says 我; you can keep it or say 他. Adapted from François Cheng's novel Le Dit de Tianyi.
+> 全家搬到了乡下 | The family moves to the country | 1-4
+我小时候，爸爸身体不好，所以全家从城里搬到了乡下。我们的村子就在庐山下边，离长江也不远。 | When I was little my father was in poor health, so the family moved from the city to the country. Our village was just below Mount Lu, not far from the Yangtze.
+身体不好=in poor health ; 搬到=to move to ; 乡下=countryside ; 庐山=Mount Lu ; 长江=the Yangtze
+> 第一次上庐山 | First time up Mount Lu | 5-9
+七八岁的时候，我还没上过庐山。这一天终于来了！爸爸一路上采草药，所以快到傍晚，我们才到山顶。 | At seven or eight I had never been up Mount Lu. At last the day came! My father picked herbs along the way, so it was nearly evening when we reached the top.
+终于=at last ; 一路上=all along the way ; 采草药=to pick herbs ; 傍晚=evening, dusk ; 山顶=mountain top
+> 风景忽然出现了 | The view suddenly appears | 10-12
+开始，周围都是大树，什么也看不见。再往上走一步，忽然亮了，眼前的风景漂亮极了。 | At first there were tall trees all around and we couldn't see anything. One more step up and suddenly it was bright: the view before us was wonderful.
+周围=all around ; 大树=tall trees ; 往上走一步=to take a step up ; 忽然=suddenly ; 风景=scenery
+> 近处和远处的风景 | Near and far | 13-15
+近处是奇怪的石头和老树，远处的山像大海的波浪。更远的地方是平原，刚下过大雨，太阳又出来了。 | Nearby were strange rocks and old trees; in the distance the mountains were like waves of the sea. Farther away was the plain, where it had just rained hard and the sun was out again.
+近处=nearby ; 石头=stone ; 远处=in the distance ; 波浪=wave ; 平原=plain
+> 我看到了长江 | I see the Yangtze | 16-19
+这时候，我看到一条长长的“丝带”，在太阳下边闪闪发光。那是长江！我高兴得喊了三声。 | Then I saw a long “silk ribbon” glittering in the sun. It was the Yangtze! I was so happy that I shouted three times.
+丝带=silk ribbon ; 闪闪发光=to glitter ; 高兴得=so happy that ; 喊了三声=shouted three times
+> 江上有很多小船 | Boats on the river | 20-21
+大人们常常说起长江，现在我亲眼看到了。江水静静地流，把小船带到很远的地方。 | The grown-ups often talked about the Yangtze, and now I saw it with my own eyes. The water flowed quietly and carried the little boats far away.
+说起=to talk about ; 亲眼=with one's own eyes ; 静静地流=to flow quietly ; 小船=small boat
+> 天上出现了彩虹 | A rainbow appears | 22-23
+我正看着小船，天上出现了一条彩虹，好像有一只大手把它放在了长江上边。 | I was watching the boats when a rainbow appeared in the sky, as if a big hand had put it above the Yangtze.
+出现=to appear ; 彩虹=rainbow ; 好像=as if ; 一只大手=a big hand
+
+T 7l | 7 | 258 | - | 盲人摸象 | The blind men and the elephant | Comment les aveugles « voient »-ils un éléphant ?
+! Four people, four comparisons: 牙 → 棍子, 耳朵 → 扇子, 腿 → 柱子, 尾巴 → 绳子. Whoever knows only a part shouldn't think he knows it all.
+> 来了一头大象 | An elephant arrives | -
+从前，有人从很远的国家带来了一头大象，大家都跑来看。 | Once someone brought an elephant from a faraway country, and everyone ran to see it.
+国家=country ; 带来=to bring ; 大象=elephant ; 跑来看=to run and look
+> 四个盲人也想知道 | Four blind men want to know too | -
+有四个盲人也想知道大象是什么样子。他们看不见，只好用手摸。 | Four blind men also wanted to know what an elephant looks like. They couldn't see, so they had to feel it with their hands.
+盲人=blind person ; 样子=appearance ; 看不见=can't see ; 用手摸=to feel with one's hands
+> 胖盲人摸到了牙 | The fat one touches a tusk | -
+胖盲人摸到了大象的牙，说大象像一根长{cháng}棍子。 | The fat blind man touched the tusk and said that an elephant is like a long stick.
+胖=fat ; 牙=tooth, tusk ; 像=to be like ; 棍子=stick
+> 高个子摸到了耳朵 | The tall one touches an ear | -
+高个子摸到了耳朵，说：“不对，大象像一把软软的大扇子。” | The tall one touched an ear and said, “No, an elephant is like a big soft fan.”
+高个子=tall person ; 耳朵=ear ; 软=soft ; 扇子=fan
+> 矮个子摸到了腿 | The short one touches a leg | -
+矮个子摸着大象的腿，说大象像一根高高的柱子。 | The short one felt the elephant's leg and said that an elephant is like a tall pillar.
+矮个子=short person ; 腿=leg ; 柱子=pillar
+> 老盲人摸到了尾巴 | The old one touches the tail | -
+最后，一个老盲人摸着尾巴说：“大象没有你们说的那么大，它只是像一根细绳子。” | Finally an old blind man felt the tail and said, “An elephant isn't as big as you say. It's only like a thin rope.”
+尾巴=tail ; 没有…那么大=not as big as ; 细=thin ; 绳子=rope
+> 他们吵个不停 | They argue on and on | -
+他们吵个不停，每个人都觉得自己是对的。 | They argued on and on, and each of them thought he was right.
+吵个不停=to argue without stopping ; 每个人=everyone ; 自己是对的=that he himself is right
+> 这个故事告诉我们什么 | What the story tells us | -
+这个故事告诉我们：只知道一部分，不等于知道全部。 | The story tells us that knowing one part isn't the same as knowing the whole.
+告诉我们=tells us ; 一部分=a part ; 不等于=isn't the same as ; 全部=the whole
+
+T 8t1 | 8 | 294 | 081 | 中国人的新年 | Chinese New Year |
+! No story: go through the days in order (准备 → 大年三十 → 夜里十二点 → 正月初一), then compare 现在 / 大城市 with 农村.
+> 春节是最重要的节日 | The most important festival | 1-5
+春节是中国阴历的新年，是一年里最重要的节日，就像西方的圣诞节。全家人要在一起，所以在外边的人都赶回家，学校也放寒假。 | Spring Festival is the Chinese lunar New Year, the most important festival of the year, like Christmas in the West. The whole family must be together, so people who are away hurry home, and schools have their winter holidays.
+春节=Spring Festival ; 阴历=lunar calendar ; 节日=festival ; 圣诞节=Christmas ; 全家人=the whole family ; 放寒假=to have winter holidays
+> 打扫屋子，贴“福”字 | Cleaning and the 福 character | 6-8
+过年以前，要把屋子打扫干净，在门口贴上红色的对联，还要倒{dào}着贴一个“福”字，意思是“福到了”。 | Before New Year you must clean the house, put red couplets on the door and hang the character 福 upside down, which means “happiness has arrived”.
+过年=to celebrate New Year ; 打扫=to clean ; 贴=to stick up ; 对联=couplets ; 倒{dào}着=upside down ; 福=happiness, luck
+> 年夜饭 | The New Year's Eve dinner | 9-11
+大年三十晚上，全家人一起吃年夜饭。北方人吃饺子，因为饺子像元宝；南方人做年糕，希望一年比一年高。 | On New Year's Eve the whole family has dinner together. In the north people eat dumplings, because they look like gold ingots; in the south they make rice cake, hoping that each year will be “higher” than the last.
+大年三十=New Year's Eve ; 年夜饭=New Year's Eve dinner ; 饺子=dumplings ; 元宝=gold ingot ; 年糕=New Year rice cake ; 一年比一年高=higher every year
+> 夜里放鞭炮 | Firecrackers at midnight | 12-14
+夜里十二点，看完春晚，大家出去放鞭炮。听说，这是为了吓跑一个叫“夕”的怪物，所以这一天叫“除夕”。 | At midnight, after the New Year's Gala, everyone goes out to set off firecrackers. They say it's to scare away a monster called Xi, so the day is called Chuxi, “getting rid of Xi”.
+春晚=New Year's Gala on TV ; 放鞭炮=to set off firecrackers ; 吓跑=to scare away ; 怪物=monster ; 除夕=New Year's Eve
+> 拜年和红包 | New Year visits and red envelopes | 15-17
+正月初一，人们穿新衣服，去亲友家拜年，说“恭喜发财”“身体健康”。孩子们还能拿到红包。 | On the first day of the new year people wear new clothes and visit family and friends, wishing them wealth and good health. Children also get red envelopes.
+正月初一=first day of the lunar year ; 亲友=family and friends ; 拜年=to pay a New Year visit ; 恭喜发财=may you be prosperous ; 红包=red envelope
+> 现在，大城市不一样了 | It's different in the big cities now | 18-21
+现在，在大城市里，春节没有以前那么重要了。有的人去餐馆吃年夜饭，有的人去旅行，拜年也只发短信。 | Now, in the big cities, Spring Festival isn't as important as before. Some go to a restaurant for the dinner, some travel, and New Year wishes are just text messages.
+大城市=big city ; 没有以前那么重要=not as important as before ; 餐馆=restaurant ; 旅行=to travel ; 发短信=to send a text message
+> 农村没有变 | The countryside hasn't changed | 22-22
+可是在农村，老传统是不会变的。 | But in the countryside the old traditions won't change.
+农村=countryside ; 传统=tradition ; 不会变=won't change
+
+T 8t2 | 8 | 295 | 082 | 过年了，火车一定会开的 | It's New Year, the trains will run |
+! The one sentence to remember is 非回去不可: nothing will stop him from going home. 黄牛 are ticket touts.
+> 二〇〇八年的大雪 | The big snow of 2008 | 1-2
+二〇〇八年春节以前，中国南方忽然下大雪，飞机、火车和汽车都停了，电话也打不通。 | Before Spring Festival in 2008 it suddenly snowed heavily in southern China. Planes, trains and buses stopped, and the phones didn't work either.
+春节以前=before Spring Festival ; 南方=the south ; 下大雪=to snow heavily ; 停了=stopped ; 打不通=can't get through
+> 火车站里都是人 | The station is full of people | 3-6
+火车站里人多极了，有的人连坐的地方都没有。大家又冷又累，只想回家过年。 | The station was packed, and some people didn't even have a place to sit. Everyone was cold and tired and only wanted to go home for New Year.
+火车站=railway station ; 人多极了=extremely crowded ; 连…都=even ; 又冷又累=cold and tired ; 回家过年=to go home for New Year
+> 记者碰到了石宝亭 | A reporter meets Shi Baoting | 7-11
+记者碰到了石宝亭。他是湖北人，和妻子{zi}在广东的鞋厂打工，已经七八年了。他带着两大袋礼物，妻子{zi}半个月以前就回去了。 | A reporter met Shi Baoting. He's from Hubei and has worked with his wife in a shoe factory in Guangdong for seven or eight years. He was carrying two big bags of presents; his wife had gone home half a month earlier.
+记者=reporter ; 湖北人=person from Hubei ; 鞋厂=shoe factory ; 打工=to do (migrant) work ; 礼物=present ; 妻子{zi}=wife
+> 他怎么买到票的 | How he got his ticket | 12-15
+记者问他票是怎么买到的。他说，他白白排了几个小时的队，连站票也没买到，只好从黄牛那儿买了一张很贵的票。 | The reporter asked how he had got his ticket. He said he had queued for hours for nothing and couldn't even get a standing ticket, so he had to buy a very expensive one from a tout.
+白白=for nothing ; 排…队=to queue ; 站票=standing ticket ; 只好=to have no choice but ; 黄牛=ticket tout ; 很贵=very expensive
+> 他为什么不留下来 | Why he doesn't stay | 16-19
+记者问他为什么不留下来过年。他说，工厂有免费的年夜饭，还能免费逛公园，可是父母和孩子都在老家，他一定要回去看看。 | The reporter asked why he didn't stay for New Year. He said the factory offered a free dinner and free entry to parks, but his parents and children were back home and he had to go and see them.
+留下来=to stay ; 工厂=factory ; 免费=free of charge ; 父母=parents ; 老家=home town ; 回去看看=to go back and see (them)
+> 火车一定会开的 | The trains will run | 20-22
+记者又问：“要是火车开不了，怎么办？”他说：“我非回去不可！过年了，火车一定会开的！” | The reporter asked again, “What if the trains can't run?” He said, “I have to go home, whatever happens! It's New Year, the trains will run!”
+要是=if ; 开不了=can't run ; 非…不可=absolutely must ; 一定会=will certainly
+
+T 8l | 8 | 301 | - | 传统的新年 | New Year according to tradition | Le nouvel an selon la tradition
+! The book gives this text only a French title. It explains an old nursery rhyme: keep the dates as your thread (腊八 → 二十三号 → 大年三十).
+> 一首童谣 | A nursery rhyme | -
+以前，北方的孩子们常常唱一首童谣，说的是人们怎么准备过年。 | In the past, children in the north often sang a rhyme about how people got ready for New Year.
+北方=the north ; 唱=to sing ; 童谣=nursery rhyme ; 准备=to prepare ; 过年=to celebrate New Year
+> 腊八粥 | The Laba porridge | -
+阴历十二月八号叫“腊八”。这一天要煮腊八粥，里面有米，还有红枣、花生、核桃什么的。 | The eighth day of the twelfth lunar month is called Laba. That day people cook Laba porridge, with rice and also red jujubes, peanuts, walnuts and so on.
+阴历=lunar calendar ; 煮=to boil ; 粥=porridge ; 红枣=red jujube ; 花生=peanut ; 核桃=walnut
+> 送灶王爷上天 | Sending the Kitchen God to heaven | -
+十二月二十三号，家家送灶王爷上天：把贴了一年的画像拿下来，放在火里烧。 | On the 23rd every family sends the Kitchen God to heaven: they take down the picture that has been up all year and burn it in the fire.
+家家=every family ; 灶王爷=the Kitchen God ; 上天=to go up to heaven ; 画像=picture, portrait ; 烧=to burn
+> 为什么给他吃糖 | Why he gets something sweet | -
+灶王爷知道这家人做的好事和坏事，每年都要到天上去报告。所以人们给他喝酒，用糖粘住他的嘴，让他只说好话。 | The Kitchen God knows the good and bad things the family has done and reports to heaven every year. So people give him wine and stick his mouth with sugar, so that he says only good things.
+好事=good deed ; 坏事=bad deed ; 报告=to report ; 糖=sugar ; 粘住=to stick fast ; 好话=good words
+> 打扫屋子，做好吃的 | Cleaning and cooking | -
+然后，人们开始打扫屋子，做很多好吃的：豆腐、羊肉、鸡，还有馒头。 | Then people start cleaning the house and cooking lots of good things: tofu, mutton, chicken and steamed buns.
+打扫屋子=to clean the house ; 好吃的=good things to eat ; 豆腐=tofu ; 羊肉=mutton ; 馒头=steamed bun
+> 包饺子和守岁 | Dumplings and staying up | -
+大年三十晚上，家家包饺子。吃完年夜饭，全家人都不睡觉，这叫“守岁”。 | On New Year's Eve every family makes dumplings. After dinner nobody in the family goes to bed: this is called shousui.
+大年三十=New Year's Eve ; 包饺子=to make dumplings ; 年夜饭=New Year's Eve dinner ; 睡觉=to sleep ; 守岁=to stay up on New Year's Eve
+> 为了老人长寿 | For the old people's long life | -
+听说，年轻人守得越久，家里的老人就越长寿。 | They say that the longer the young people stay up, the longer the old people in the family will live.
+年轻人=young people ; 越…越=the more … the more ; 老人=old people ; 长寿=long life

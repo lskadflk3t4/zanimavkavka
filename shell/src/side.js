@@ -25,7 +25,7 @@ var TYPES=[['grammar','Grammar',['ru','ruth','rusatz','de','satz','deirr','zhpat
   ['words','Words & phrases',['zhv','zhkarten','zhhom','zhrad','zhkou','debild','rubild','dekarten','deredem','enpv','encol']],
   ['listen','Listening',['zhl','zhl2','zhmy','zhpod','zhfog','zhalien','zhtone','rul','dehoer']],
   ['real','Real speech',['zhreal','dereal','rureal','zhsent','desatz']],
-  ['write','Writing & analysis',['zhwr','ruwr','dewr','deakad','frakad','zhan','ruan','dean','fran']],
+  ['write','Writing, speaking & analysis',['zhret','zhwr','ruwr','dewr','deakad','frakad','zhan','ruan','dean','fran']],
   ['natural','Natural & idiomatic',['denat','frnat','ennat']],
   ['findfix','Find & fix',['deff','ruff','zhff']],
   ['cross','Cross-language',['bridge','motion','rudeprep']]];
