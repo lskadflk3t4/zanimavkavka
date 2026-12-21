@@ -267,6 +267,8 @@ The 16 places (kitchen, bedroom, bathroom, living room, street, park, farm, mark
 - Offline: pictures are fetched when first shown and kept by the service worker in their own store (`drills-pics-v1`, kept across updates). **⬇ Bilder offline speichern** above the picture list fetches all of them at once (about 44 MB).
 - Actions the generator never drew (弹钢琴, 下棋, 推, 拉, 爬山, 切, 打开, 起床 … – the list `FTACT`) are added in `photo1.js`; their German and Russian sentence forms are in `V3` of the two `build.py`.
 - `tools/zhv/freeze/frozen.txt` no longer lists the 16 places; `pick.py` skips them.
+- Words the pictures show that the deck did not have (耳机, 洗衣机, 指南针, 油, 盐, 彩虹, 药剂师, 听音乐, 倒, 修理 … 73 in all) are in `tools/zhv/photo/words.tsv`: pinyin, category, HSK 3.0 level (≈ = estimated, not in the HSK list), measure word, German, English, an example sentence, Russian, plurals. `photo.py` puts them into the deck (`var DB`, marked `src:'pic'`, so running it again replaces them). A word in `photos.txt` no longer needs a drawing of its own: any deck word can be a thing, a person (药剂师, 乘客) or a `~` word. Their English, Russian, plural and sentence lines are in the usual files of `tools/debild` and `tools/rubild`; actions also need a line in `FTACT` and in `V3` of both `build.py`.
+- Materials and patterns (玻璃, 金属, 木头, 布, 圆点, 条纹, 格子, 一半 – `FTQW` in `photo1.js`) are asked for by name only, like qualities.
 
 ## Deutsch · Bilder (German picture words)
 

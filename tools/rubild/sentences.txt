@@ -1924,3 +1924,73 @@ Die Kinder bauen einen Schneemann.	Дети лепят снеговика.
 Wir lassen im Park Drachen steigen.	Мы запускаем воздушного змея в парке.
 Sein Gesichtsausdruck ist seltsam.	У него странное выражение лица.
 Wie ist das Wetter heute?	Какая сегодня погода?
+Er hört mit Kopfhörern Musik.	Он слушает музыку в наушниках.
+Mein Handy ist leer.	Мой смартфон разрядился.
+Er liest das Rezept auf dem Tablet.	Он читает рецепт на планшете.
+Die Kleidung ist in der Waschmaschine.	Одежда в стиральной машине.
+Im Wäschekorb ist viel schmutzige Wäsche.	В корзине для белья много грязной одежды.
+Das Waschmittel steht im Regal.	Средство для стирки стоит на полке.
+Die Wäsche hängt auf dem Wäscheständer.	Бельё висит на сушилке.
+Der Kompass zeigt nach Norden.	Компас показывает на север.
+Um den Stein ist ein Seil.	Вокруг камня верёвка.
+Er wirft den Apfel in den Mülleimer.	Он бросает яблоко в мусорное ведро.
+Dieses Puzzle ist leicht.	Этот пазл лёгкий.
+Das Kind baut mit Bauklötzen ein Haus.	Ребёнок строит дом из кубиков.
+Dieser Stein ist sehr schwer.	Этот камень очень тяжёлый.
+Er trägt einen großen Rucksack.	У него большой рюкзак.
+Er wandert mit Wanderstöcken.	Он идёт в горы с трекинговыми палками.
+Dieser Pfad führt auf den Berg.	Эта тропинка ведёт в горы.
+Der Karton ist unter dem Tisch.	Коробка под столом.
+Im Glas sind Gurken.	В банке огурцы.
+Für einen Kuchen braucht man Mehl.	Для торта нужна мука.
+Das ist eine Flasche Olivenöl.	Это бутылка оливкового масла.
+In die Suppe kommt etwas Salz.	В суп нужно немного соли.
+Salz und Pfeffer stehen auf dem Tisch.	Соль и перец на столе.
+Er hat einen Bund Frühlingszwiebeln gekauft.	Он купил пучок зелёного лука.
+Diese Suppe ist sehr heiß.	Этот суп очень горячий.
+Auf dem Teller liegen ein paar Kekse.	На тарелке немного печенья.
+Die Hantel ist schwerer als eine Feder.	Гантель тяжелее пера.
+Er trainiert auf der Yogamatte.	Он тренируется на коврике для йоги.
+Er wiegt die Äpfel mit der Waage.	Он взвешивает яблоки на весах.
+Der Schwamm ist weich.	Губка мягкая.
+Dieses Stück Holz ist hart.	Эта древесина твёрдая.
+Diese Kugel ist aus Glas.	Этот шар из стекла.
+Dieser Becher ist aus Metall.	Эта кружка из металла.
+Dieser Stoff ist blau.	Эта ткань синяя.
+Die lila Form ist ein Oval.	Фиолетовая фигура — овал.
+Auf diesem Stoff sind rote Streifen.	На этой ткани красные полоски.
+Das Tuch hat ein blaues Karomuster.	На полотенце синяя клетка.
+Auf diesem Stoff sind viele Punkte.	На этой ткани горошек.
+Dieser Apfel ist verfault.	Это яблоко гнилое.
+Er hat einen halben Apfel gegessen.	Он съел половину яблока.
+Nach dem Regen steht ein Regenbogen am Himmel.	После дождя на небе радуга.
+Auf dem Weg ist eine Pfütze.	На дороге лужа.
+Im Frühling blühen die Kirschblüten.	Весной цветёт вишня.
+Im Sommer sind die Sonnenblumen hoch.	Летом подсолнухи высокие.
+Um sechs Uhr morgens geht die Sonne auf.	Восход в шесть утра.
+Beim Sonnenuntergang ist der Himmel rot.	На закате небо красное.
+Nachts sind viele Sterne am Himmel.	Ночью на небе много звёзд.
+Vor dem Café stehen Sonnenschirme.	Перед кафе стоят зонтики от солнца.
+Wir trinken Kaffee im Café.	Мы пьём кофе в кафе.
+Im Bus sind viele Fahrgäste.	В автобусе много пассажиров.
+Der Apotheker gibt ihm eine Packung Medikamente.	Фармацевт даёт ему упаковку лекарства.
+Die Apotheke ist neben der Bank.	Аптека рядом с банком.
+An der Wand kleben drei Haftzettel.	На стене три стикера.
+Kann ich kurz deinen Stift benutzen?	Можно взять твою ручку?
+Auf dem Tisch liegen ein paar Schrauben.	На столе несколько шурупов.
+Lies zuerst die Anleitung.	Сначала прочитай инструкцию.
+Opa liest jeden Tag Zeitung.	Дедушка каждый день читает газету.
+Er trägt eine Armbanduhr.	Он носит наручные часы.
+Oma geht mit einem Gehstock.	Бабушка ходит с тростью.
+Im Einkaufskorb sind Milch und Gemüse.	В корзине для покупок молоко и овощи.
+Auf dem Teller sind viele Äpfel.	На тарелке много яблок.
+Auf diesem Teller sind wenige Äpfel.	На этой тарелке мало яблок.
+Ich höre beim Kochen gern Musik.	Я люблю слушать музыку, когда готовлю.
+Er schaut im Bus auf sein Handy.	Он смотрит в телефон в автобусе.
+Er gießt die Milch in den Messbecher.	Он наливает молоко в мерный стакан.
+Er wiegt die Äpfel.	Он взвешивает яблоки.
+Er zeigt auf den Weg auf der Karte.	Он указывает на дорогу на карте.
+Er fragt einen Mann nach dem Weg.	Он спрашивает у мужчины дорогу.
+Er schaut auf die Karte, um den Weg zu finden.	Он смотрит на карту, чтобы найти дорогу.
+Er repariert die Kopfhörer.	Он чинит наушники.
+Er denkt über diese Frage nach.	Он думает над этим вопросом.

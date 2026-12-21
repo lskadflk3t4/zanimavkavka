@@ -8,9 +8,12 @@
    measure word and its look-inside picture. */
 /* actions the real pictures show that the generator never drew (the word must be in the deck) */
 var FTACT={'弹钢琴':'sit','下棋':'sit','玩游戏':'sit','上网':'sit','种花':'stand','穿衣服':'stand','检查':'stand','帮忙':'stand','观察':'stand','送货':'stand',
-  '推':'stand','拉':'stand','爬山':'stand','切':'stand','打开':'stand','关':'stand','拿':'stand','放':'stand','搬':'stand','给':'stand','接':'stand','扔':'stand','听':'stand','问':'stand','起床':'sit','锻炼':'stand','洗衣服':'stand','旅行':'stand','开车':'sit','挥手':'stand'};
+  '推':'stand','拉':'stand','爬山':'stand','切':'stand','打开':'stand','关':'stand','拿':'stand','放':'stand','搬':'stand','给':'stand','接':'stand','扔':'stand','听':'stand','问':'stand','起床':'sit','锻炼':'stand','洗衣服':'stand','旅行':'stand','开车':'sit','挥手':'stand',
+  '听音乐':'sit','看手机':'stand','倒':'stand','称':'stand','指':'stand','问路':'stand','看地图':'stand','想':'sit','修理':'sit'};
 Object.keys(FTACT).forEach(function(a){if(!ACTS[a])ACTS[a]={pose:FTACT[a]}});
-var FTD=/*@@FTD@@*/{},FTBASE=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/':'pic/zhv/',FTBAD=[];
+/* materials and patterns are asked for by name only (no "the triangle is left of the metal") */
+var FTQW=['玻璃','金属','木头','布','圆点','条纹','格子','一半'];
+var FTMW=/*@@FTMW@@*/{},FTD=/*@@FTD@@*/{},FTBASE=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/':'pic/zhv/',FTBAD=[];
 /* places that exist only as real pictures (no generated version): added after the airport. "at" is how the place stands in a
    sentence (哥哥在山上爬山) when its name alone would not do. */
 var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'⛰️'},{id:'seasons',place:'季节',at:'外面',en:'Jahreszeiten · Wetter',icon:'🍂'},
@@ -20,8 +23,10 @@ var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'�
     SCENES.splice(at++,0,{id:n.id,place:n.place,at:n.at,en:n.en,icon:n.icon,vb:[0,0,1200,800],items:[],slots:[],spots:[],bg:function(){return ''}})})})();
 (function(){
   var by={};Object.keys(SP).forEach(function(k){var s=SP[k],w=s.w;if(!w||s.zone||s.face||/^(ft_|z_|ph_|w_in_)/.test(k))return;var r=s.card?(k.indexOf('q_')===0?1:2):0;if(!by[w]||by[w][1]>r)by[w]=[k,r]});
-  function key(w){var b=by[w];if(!b){FTBAD.push(w);return null}var k='ph_'+b[0];
-    if(!SP[k]){SP[k]={k:k,w:w,bw:60,bh:60,c:null,ph:b[0],d:function(){return ''}};if(MW[b[0]])MW[k]=MW[b[0]];if(COUNTABLE.indexOf(b[0])>=0)COUNTABLE.push(k)}return k}
+  /* a word of the deck that has no drawing of its own (耳机, 油 …) gets an empty one; its measure word comes from words.tsv */
+  var nx=0;function key(w){var b=by[w];if(!b){if(!WORDS[w]){FTBAD.push(w);return null}b=by[w]=['x'+(++nx),9];SP['ph_'+b[0]]={k:'ph_'+b[0],w:w,bw:60,bh:60,c:null,d:function(){return ''}};
+      if(FTMW[w]){MW['ph_'+b[0]]=FTMW[w];COUNTABLE.push('ph_'+b[0])}}var k='ph_'+b[0];
+    if(!SP[k]){SP[k]={k:k,w:w,bw:60,bh:60,c:null,ph:b[0],d:function(){return ''}};if(MW[b[0]])MW[k]=MW[b[0]];if(COUNTABLE.indexOf(b[0])>=0)COUNTABLE.push(k)}if(FTQW.indexOf(w)>=0)SP[k].q=1;return k}
   function hex(c){return c?(COLORS[c]||EXTCOL[c]||null):null}
   SCENES.forEach(function(sc){var L=FTD[sc.id];if(!L)return;var items=[],spots=[],cols={};
     L.forEach(function(ph,i){
@@ -30,9 +35,9 @@ var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'�
         return {k:k,b:[t[1],t[2],t[3]-t[1],t[4]-t[2]],hex:hex(o.c),n:o.n||1,x:o.x?1:0,rk:o.r||'',ro:o.o==null?-1:o.o}}).filter(Boolean);
       /* a relation names the other thing by its word: keep the index of that thing in this picture */
       ph.t.forEach(function(t){if(typeof t.ro==='string'){var w=t.ro,r=-1;ph.t.forEach(function(u,n){if(r<0&&SP[u.k].w===w&&u!==t)r=n});if(r<0&&w)FTBAD.push('→'+w);t.ro=r}});
-      ph.p=ph.p.map(function(p){var act=ACTS[p[1]]?p[1]:'';if(p[1]&&!act)FTBAD.push(p[1]);if(!by[p[0]]&&!ROLES[p[0]])FTBAD.push(p[0]);if(p[6]&&!hex(p[6]))FTBAD.push(p[6]);
+      ph.p=ph.p.map(function(p){var act=ACTS[p[1]]?p[1]:'';if(p[1]&&!act)FTBAD.push(p[1]);if(!by[p[0]]&&!ROLES[p[0]]){if(WORDS[p[0]])ROLES[p[0]]={any:1};else FTBAD.push(p[0])}if(p[6]&&!hex(p[6]))FTBAD.push(p[6]);
         var sp={x:0,y:0,acts:act?[act]:[],roles:[p[0]]};spots.push(sp);return {sp:sp,act:act,b:[p[2],p[3],p[4]-p[2],p[5]-p[3]],top:hex(p[6])}});
-      ph.s=(ph.s||[]).map(function(w){return by[w]?by[w][0]:(FTBAD.push(w),null)}).filter(Boolean)});
+      ph.s=(ph.s||[]).map(function(w){return by[w]&&by[w][1]<9?by[w][0]:WORDS[w]?'z:'+w:(FTBAD.push(w),null)}).filter(Boolean)});
     Object.keys(cols).forEach(function(c,n){if(items.length)items.push({id:'fc'+n,s:items[0].s,x:0,y:0,w:c})});
     sc.ft=L;sc.items=items;sc.slots=[];sc.spots=spots;sc.vb=[0,0,1200,800];sc.nocol=1;delete sc.shuffle;delete sc.variants;
     sc.bg=function(inst){return ftImg(inst)}});

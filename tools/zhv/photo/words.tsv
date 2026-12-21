@@ -1,0 +1,80 @@
+# 看图: words the real pictures show that were not in the deck. tools/zhv/photo/photo.py adds them to the deck of apps/zhv.html
+# (marked src:'pic', so the build can run again); tools/debild and tools/rubild take them over from there.
+# Columns, tab-separated:
+#   Chinese · pinyin · category · HSK level (HSK 3.0, 7 = 7–9; ≈ = estimated, the word is not in the list) · measure word (- none) ·
+#   German meaning (with article) · English meaning · example Chinese · example pinyin · example German ·
+#   Russian (' after the stressed vowel; |м |ж |с |мн where the ending does not show the gender) · example Russian ·
+#   German plural (- none) · Russian plural (- none)
+耳机	ěr jī	home	4	副	die Kopfhörer (Pl.)	headphones	他戴着耳机听音乐。	Tā dàizhe ěrjī tīng yīnyuè.	Er hört mit Kopfhörern Musik.	нау'шники|мн	Он слушает музыку в наушниках.	-	-
+手机	shǒu jī	home	1	部	das Handy	mobile phone	我的手机没电了。	Wǒ de shǒujī méi diàn le.	Mein Handy ist leer.	смартфо'н	Мой смартфон разрядился.	Handys	смартфо'ны
+平板电脑	píng bǎn diàn nǎo	home	≈4	台	das Tablet	tablet computer	他在平板电脑上看菜谱。	Tā zài píngbǎn diànnǎo shàng kàn càipǔ.	Er liest das Rezept auf dem Tablet.	планше'т	Он читает рецепт на планшете.	Tablets	планше'ты
+洗衣机	xǐ yī jī	home	2	台	die Waschmaschine	washing machine	衣服在洗衣机里。	Yīfu zài xǐyījī lǐ.	Die Kleidung ist in der Waschmaschine.	стира'льная маши'на	Одежда в стиральной машине.	Waschmaschinen	-
+洗衣篮	xǐ yī lán	home	≈5	个	der Wäschekorb	laundry basket	洗衣篮里有很多脏衣服。	Xǐyīlán lǐ yǒu hěnduō zāng yīfu.	Im Wäschekorb ist viel schmutzige Wäsche.	корзи'на для белья'	В корзине для белья много грязной одежды.	Wäschekörbe	-
+洗衣液	xǐ yī yè	home	≈5	瓶	das Waschmittel	laundry detergent	洗衣液在架子上。	Xǐyīyè zài jiàzi shàng.	Das Waschmittel steht im Regal.	сре'дство для сти'рки	Средство для стирки стоит на полке.	-	-
+晾衣架	liàng yī jià	home	≈6	个	der Wäscheständer	clothes drying rack	衣服在晾衣架上。	Yīfu zài liàngyījià shàng.	Die Wäsche hängt auf dem Wäscheständer.	суши'лка для белья'	Бельё висит на сушилке.	-	-
+衣服	yī fu	cloth	1	件	die Kleidung	clothes	这件衣服很脏。	Zhè jiàn yīfu hěn zāng.	Dieses Kleidungsstück ist schmutzig.	оде'жда	Эта одежда грязная.	-	-
+指南针	zhǐ nán zhēn	travel	7	个	der Kompass	compass	指南针指向北方。	Zhǐnánzhēn zhǐxiàng běifāng.	Der Kompass zeigt nach Norden.	ко'мпас	Компас показывает на север.	Kompasse	ко'мпасы
+绳子	shéng zi	home	7	根	das Seil	rope	石头上有一根绳子。	Shítou shàng yǒu yì gēn shéngzi.	Um den Stein ist ein Seil.	верёвка	Вокруг камня верёвка.	Seile	верёвки
+垃圾桶	lā jī tǒng	city	≈4	个	der Mülleimer	rubbish bin	他把苹果扔进垃圾桶。	Tā bǎ píngguǒ rēngjìn lājītǒng.	Er wirft den Apfel in den Mülleimer.	му'сорное ведро'	Он бросает яблоко в мусорное ведро.	-	-
+拼图	pīn tú	hobby	≈5	个	das Puzzle	jigsaw puzzle	这个拼图很容易。	Zhège pīntú hěn róngyì.	Dieses Puzzle ist leicht.	пазл	Этот пазл лёгкий.	Puzzles	па'злы
+积木	jī mù	hobby	≈6	块	die Bauklötze (Pl.)	toy building blocks	孩子用积木搭房子。	Háizi yòng jīmù dā fángzi.	Das Kind baut mit Bauklötzen ein Haus.	ку'бики|мн	Ребёнок строит дом из кубиков.	-	-
+石头	shí tou	nature	3	块	der Stein	stone; rock	这块石头很重。	Zhè kuài shítou hěn zhòng.	Dieser Stein ist sehr schwer.	ка'мень|м	Этот камень очень тяжёлый.	Steine	ка'мни
+背包	bēi bāo	travel	5	个	der Rucksack	backpack	他背着一个大背包。	Tā bēizhe yí gè dà bēibāo.	Er trägt einen großen Rucksack.	рюкза'к	У него большой рюкзак.	Rucksäcke	рюкзаки'
+登山杖	dēng shān zhàng	hobby	≈7	根	der Wanderstock	trekking pole	他拿着登山杖爬山。	Tā názhe dēngshānzhàng páshān.	Er wandert mit Wanderstöcken.	тре'кинговая па'лка	Он идёт в горы с трекинговыми палками.	Wanderstöcke	-
+小路	xiǎo lù	nature	7	条	der Pfad	path	这条小路通向山上。	Zhè tiáo xiǎolù tōngxiàng shānshàng.	Dieser Pfad führt auf den Berg.	тропи'нка	Эта тропинка ведёт в горы.	Pfade	тропи'нки
+纸箱	zhǐ xiāng	home	≈4	个	der Karton	cardboard box	纸箱在桌子下面。	Zhǐxiāng zài zhuōzi xiàmian.	Der Karton ist unter dem Tisch.	коро'бка	Коробка под столом.	Kartons	коро'бки
+罐子	guàn zi	food	≈5	个	das Einmachglas	jar	罐子里有黄瓜。	Guànzi lǐ yǒu huángguā.	Im Glas sind Gurken.	ба'нка	В банке огурцы.	Einmachgläser	ба'нки
+面粉	miàn fěn	food	7	袋	das Mehl	flour	做蛋糕要用面粉。	Zuò dàngāo yào yòng miànfěn.	Für einen Kuchen braucht man Mehl.	мука'	Для торта нужна мука.	-	-
+油	yóu	food	2	瓶	das Öl	oil	这瓶油是橄榄油。	Zhè píng yóu shì gǎnlǎnyóu.	Das ist eine Flasche Olivenöl.	ма'сло	Это бутылка оливкового масла.	-	-
+盐	yán	food	4	袋	das Salz	salt	汤里要放一点儿盐。	Tāng lǐ yào fàng yìdiǎnr yán.	In die Suppe kommt etwas Salz.	соль|ж	В суп нужно немного соли.	-	-
+胡椒	hú jiāo	food	≈6	瓶	der Pfeffer	pepper	盐和胡椒在桌子上。	Yán hé hújiāo zài zhuōzi shàng.	Salz und Pfeffer stehen auf dem Tisch.	пе'рец	Соль и перец на столе.	-	-
+葱	cōng	food	7	根	die Frühlingszwiebel	spring onion	他买了一把葱。	Tā mǎi le yì bǎ cōng.	Er hat einen Bund Frühlingszwiebeln gekauft.	зелёный лук	Он купил пучок зелёного лука.	Frühlingszwiebeln	-
+汤	tāng	food	3	碗	die Suppe	soup	这碗汤很热。	Zhè wǎn tāng hěn rè.	Diese Suppe ist sehr heiß.	суп	Этот суп очень горячий.	Suppen	супы'
+饼干	bǐng gān	food	5	块	der Keks	biscuit; cookie	盘子里有几块饼干。	Pánzi lǐ yǒu jǐ kuài bǐnggān.	Auf dem Teller liegen ein paar Kekse.	пече'нье	На тарелке немного печенья.	Kekse	-
+哑铃	yǎ líng	hobby	≈7	个	die Hantel	dumbbell	哑铃比羽毛重。	Yǎlíng bǐ yǔmáo zhòng.	Die Hantel ist schwerer als eine Feder.	ганте'ль|ж	Гантель тяжелее пера.	Hanteln	ганте'ли
+瑜伽垫	yú jiā diàn	hobby	≈6	张	die Yogamatte	yoga mat	他在瑜伽垫上锻炼。	Tā zài yújiādiàn shàng duànliàn.	Er trainiert auf der Yogamatte.	ко'врик для йо'ги	Он тренируется на коврике для йоги.	Yogamatten	-
+秤	chèng	home	7	台	die Waage	scales	他用秤称苹果。	Tā yòng chèng chēng píngguǒ.	Er wiegt die Äpfel mit der Waage.	весы'|мн	Он взвешивает яблоки на весах.	Waagen	-
+海绵	hǎi mián	home	7	块	der Schwamm	sponge	海绵是软的。	Hǎimián shì ruǎn de.	Der Schwamm ist weich.	гу'бка	Губка мягкая.	Schwämme	гу'бки
+木头	mù tou	col	3	块	das Holz	wood	这块木头很硬。	Zhè kuài mùtou hěn yìng.	Dieses Stück Holz ist hart.	древеси'на	Эта древесина твёрдая.	-	-
+玻璃	bō li	col	5	块	das Glas (Material)	glass	这个球是玻璃的。	Zhège qiú shì bōli de.	Diese Kugel ist aus Glas.	стекло'	Этот шар из стекла.	-	-
+金属	jīn shǔ	col	7	种	das Metall	metal	这个杯子是金属的。	Zhège bēizi shì jīnshǔ de.	Dieser Becher ist aus Metall.	мета'лл	Эта кружка из металла.	Metalle	-
+布	bù	col	3	块	der Stoff	cloth; fabric	这块布是蓝色的。	Zhè kuài bù shì lánsè de.	Dieser Stoff ist blau.	ткань|ж	Эта ткань синяя.	Stoffe	тка'ни
+正方形	zhèng fāng xíng	col	≈5	个	das Quadrat	square	这是一个正方形。	Zhè shì yí gè zhèngfāngxíng.	Das ist ein Quadrat.	квадра'т	Это квадрат.	Quadrate	квадра'ты
+椭圆	tuǒ yuán	col	≈7	个	das Oval	oval	紫色的是一个椭圆。	Zǐsè de shì yí gè tuǒyuán.	Die lila Form ist ein Oval.	ова'л	Фиолетовая фигура — овал.	Ovale	ова'лы
+条纹	tiáo wén	col	≈6	条	die Streifen (Pl.)	stripes	这块布上有红色的条纹。	Zhè kuài bù shàng yǒu hóngsè de tiáowén.	Auf diesem Stoff sind rote Streifen.	поло'ски|мн	На этой ткани красные полоски.	-	-
+格子	gé zi	col	≈5	个	das Karomuster	checks; plaid	毛巾上是蓝色的格子。	Máojīn shàng shì lánsè de gézi.	Das Tuch hat ein blaues Karomuster.	кле'тка	На полотенце синяя клетка.	-	-
+圆点	yuán diǎn	col	≈5	个	die Punkte (Pl.)	dots; polka dots	这块布上有很多圆点。	Zhè kuài bù shàng yǒu hěnduō yuándiǎn.	Auf diesem Stoff sind viele Punkte.	горо'шек	На этой ткани горошек.	-	-
+烂	làn	adj	5	-	verfault	rotten	这个苹果烂了。	Zhège píngguǒ làn le.	Dieser Apfel ist verfault.	гнило'й	Это яблоко гнилое.	-	-
+一半	yí bàn	adj	1	-	die Hälfte	half	他吃了一半苹果。	Tā chī le yíbàn píngguǒ.	Er hat einen halben Apfel gegessen.	полови'на	Он съел половину яблока.	Hälften	полови'ны
+彩虹	cǎi hóng	nature	7	道	der Regenbogen	rainbow	雨后天上有一道彩虹。	Yǔ hòu tiānshàng yǒu yí dào cǎihóng.	Nach dem Regen steht ein Regenbogen am Himmel.	ра'дуга	После дождя на небе радуга.	Regenbögen	ра'дуги
+水坑	shuǐ kēng	nature	≈6	个	die Pfütze	puddle	路上有一个水坑。	Lù shàng yǒu yí gè shuǐkēng.	Auf dem Weg ist eine Pfütze.	лу'жа	На дороге лужа.	Pfützen	лу'жи
+樱花	yīng huā	nature	≈5	朵	die Kirschblüte	cherry blossom	春天樱花开了。	Chūntiān yīnghuā kāi le.	Im Frühling blühen die Kirschblüten.	цвету'щая ви'шня	Весной цветёт вишня.	Kirschblüten	-
+向日葵	xiàng rì kuí	nature	≈6	朵	die Sonnenblume	sunflower	夏天向日葵很高。	Xiàtiān xiàngrìkuí hěn gāo.	Im Sommer sind die Sonnenblumen hoch.	подсо'лнух	Летом подсолнухи высокие.	Sonnenblumen	подсо'лнухи
+树叶	shù yè	nature	4	片	das Blatt	leaf	秋天树叶黄了。	Qiūtiān shùyè huáng le.	Im Herbst werden die Blätter gelb.	лист	Осенью листья желтеют.	Blätter	ли'стья
+日出	rì chū	nature	≈4	次	der Sonnenaufgang	sunrise	早上六点日出。	Zǎoshang liù diǎn rìchū.	Um sechs Uhr morgens geht die Sonne auf.	восхо'д	Восход в шесть утра.	Sonnenaufgänge	-
+日落	rì luò	nature	≈4	次	der Sonnenuntergang	sunset	日落的时候天是红色的。	Rìluò de shíhou tiān shì hóngsè de.	Beim Sonnenuntergang ist der Himmel rot.	зака'т	На закате небо красное.	Sonnenuntergänge	зака'ты
+星星	xīng xing	nature	2	颗	der Stern	star	晚上天上有很多星星。	Wǎnshang tiānshàng yǒu hěnduō xīngxing.	Nachts sind viele Sterne am Himmel.	звезда'	Ночью на небе много звёзд.	Sterne	звёзды
+遮阳伞	zhē yáng sǎn	city	≈5	把	der Sonnenschirm	parasol	咖啡馆外面有遮阳伞。	Kāfēiguǎn wàimian yǒu zhēyángsǎn.	Vor dem Café stehen Sonnenschirme.	зо'нтик от со'лнца	Перед кафе стоят зонтики от солнца.	Sonnenschirme	-
+咖啡馆	kā fēi guǎn	city	≈3	家	das Café	café	我们在咖啡馆喝咖啡。	Wǒmen zài kāfēiguǎn hē kāfēi.	Wir trinken Kaffee im Café.	кафе'	Мы пьём кофе в кафе.	Cafés	-
+乘客	chéng kè	trans	5	位	der Fahrgast	passenger	车上有很多乘客。	Chē shàng yǒu hěnduō chéngkè.	Im Bus sind viele Fahrgäste.	пассажи'р	В автобусе много пассажиров.	Fahrgäste	пассажи'ры
+药剂师	yào jì shī	health	≈6	位	der Apotheker	pharmacist	药剂师给他一盒药。	Yàojìshī gěi tā yì hé yào.	Der Apotheker gibt ihm eine Packung Medikamente.	фармаце'вт	Фармацевт даёт ему упаковку лекарства.	-	фармаце'вты
+药店	yào diàn	health	2	家	die Apotheke	pharmacy	药店在银行旁边。	Yàodiàn zài yínháng pángbiān.	Die Apotheke ist neben der Bank.	апте'ка	Аптека рядом с банком.	Apotheken	апте'ки
+便利贴	biàn lì tiē	school	≈5	张	der Haftzettel	sticky note	墙上有三张便利贴。	Qiáng shàng yǒu sān zhāng biànlìtiē.	An der Wand kleben drei Haftzettel.	сти'кер	На стене три стикера.	-	сти'керы
+笔	bǐ	school	2	支	der Stift	pen	我可以用一下你的笔吗？	Wǒ kěyǐ yòng yíxià nǐ de bǐ ma?	Kann ich kurz deinen Stift benutzen?	ру'чка	Можно взять твою ручку?	Stifte	ру'чки
+螺丝	luó sī	home	7	颗	die Schraube	screw	桌子上有几颗螺丝。	Zhuōzi shàng yǒu jǐ kē luósī.	Auf dem Tisch liegen ein paar Schrauben.	шуру'п	На столе несколько шурупов.	Schrauben	шуру'пы
+说明书	shuō míng shū	home	6	本	die Anleitung	instructions	先看说明书。	Xiān kàn shuōmíngshū.	Lies zuerst die Anleitung.	инстру'кция	Сначала прочитай инструкцию.	Anleitungen	инстру'кции
+报纸	bào zhǐ	city	2	份	die Zeitung	newspaper	爷爷每天看报纸。	Yéye měitiān kàn bàozhǐ.	Opa liest jeden Tag Zeitung.	газе'та	Дедушка каждый день читает газету.	Zeitungen	газе'ты
+手表	shǒu biǎo	cloth	2	块	die Armbanduhr	wristwatch	他戴着一块手表。	Tā dàizhe yí kuài shǒubiǎo.	Er trägt eine Armbanduhr.	нару'чные часы'	Он носит наручные часы.	Armbanduhren	-
+拐杖	guǎi zhàng	health	7	根	der Gehstock	walking stick	奶奶走路用拐杖。	Nǎinai zǒulù yòng guǎizhàng.	Oma geht mit einem Gehstock.	трость|ж	Бабушка ходит с тростью.	Gehstöcke	-
+购物篮	gòu wù lán	shop	≈4	个	der Einkaufskorb	shopping basket	购物篮里有牛奶和菜。	Gòuwùlán lǐ yǒu niúnǎi hé cài.	Im Einkaufskorb sind Milch und Gemüse.	корзи'на для поку'пок	В корзине для покупок молоко и овощи.	Einkaufskörbe	-
+多	duō	adj	1	-	viel; viele	many; much	盘子里有很多苹果。	Pánzi lǐ yǒu hěnduō píngguǒ.	Auf dem Teller sind viele Äpfel.	мно'го	На тарелке много яблок.	-	-
+少	shǎo	adj	1	-	wenig; wenige	few; little	这个盘子里的苹果很少。	Zhège pánzi lǐ de píngguǒ hěn shǎo.	Auf diesem Teller sind wenige Äpfel.	ма'ло	На этой тарелке мало яблок.	-	-
+听音乐	tīng yīn yuè	verb	≈1	-	Musik hören	listen to music	我喜欢一边做饭一边听音乐。	Wǒ xǐhuan yìbiān zuòfàn yìbiān tīng yīnyuè.	Ich höre beim Kochen gern Musik.	слу'шать му'зыку	Я люблю слушать музыку, когда готовлю.	-	-
+看手机	kàn shǒu jī	verb	≈1	-	aufs Handy schauen	look at one's phone	他在公共汽车上看手机。	Tā zài gōnggòngqìchē shàng kàn shǒujī.	Er schaut im Bus auf sein Handy.	смотре'ть в телефо'н	Он смотрит в телефон в автобусе.	-	-
+倒	dào	verb	2	-	eingießen	pour	他把牛奶倒进量杯里。	Tā bǎ niúnǎi dào jìn liángbēi lǐ.	Er gießt die Milch in den Messbecher.	налива'ть	Он наливает молоко в мерный стакан.	-	-
+称	chēng	verb	2	-	wiegen	weigh	他在称苹果。	Tā zài chēng píngguǒ.	Er wiegt die Äpfel.	взве'шивать	Он взвешивает яблоки.	-	-
+指	zhǐ	verb	3	-	auf etwas zeigen	point at	他指着地图上的路。	Tā zhǐzhe dìtú shàng de lù.	Er zeigt auf den Weg auf der Karte.	ука'зывать	Он указывает на дорогу на карте.	-	-
+问路	wèn lù	verb	2	-	nach dem Weg fragen	ask the way	他向一个叔叔问路。	Tā xiàng yí gè shūshu wènlù.	Er fragt einen Mann nach dem Weg.	спра'шивать доро'гу	Он спрашивает у мужчины дорогу.	-	-
+看地图	kàn dì tú	verb	≈2	-	auf die Karte schauen	look at a map	他在看地图找路。	Tā zài kàn dìtú zhǎo lù.	Er schaut auf die Karte, um den Weg zu finden.	смотре'ть на ка'рту	Он смотрит на карту, чтобы найти дорогу.	-	-
+修理	xiū lǐ	verb	4	-	etwas reparieren	repair; fix	他在修理耳机。	Tā zài xiūlǐ ěrjī.	Er repariert die Kopfhörer.	чини'ть	Он чинит наушники.	-	-
+想	xiǎng	verb	1	-	nachdenken; denken	think	他在想这个问题。	Tā zài xiǎng zhège wèntí.	Er denkt über diese Frage nach.	ду'мать	Он думает над этим вопросом.	-	-

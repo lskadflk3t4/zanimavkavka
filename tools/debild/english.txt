@@ -1978,3 +1978,76 @@ T恤衫	T-shirt
 放风筝	to fly a kite
 头	head
 东西	thing
+耳机	headphones
+手机	mobile phone
+平板电脑	tablet computer
+洗衣机	washing machine
+洗衣篮	laundry basket
+洗衣液	laundry detergent
+晾衣架	clothes drying rack
+衣服	clothes
+指南针	compass
+绳子	rope
+垃圾桶	rubbish bin
+拼图	jigsaw puzzle
+积木	toy building blocks
+石头	stone; rock
+背包	backpack
+登山杖	trekking pole
+小路	path
+纸箱	cardboard box
+罐子	jar
+面粉	flour
+油	oil
+盐	salt
+胡椒	pepper
+葱	spring onion
+汤	soup
+饼干	biscuit; cookie
+哑铃	dumbbell
+瑜伽垫	yoga mat
+秤	scales
+海绵	sponge
+木头	wood
+玻璃	glass
+金属	metal
+布	cloth; fabric
+正方形	square
+椭圆	oval
+条纹	stripes
+格子	checks; plaid
+圆点	dots; polka dots
+烂	rotten
+一半	half
+彩虹	rainbow
+水坑	puddle
+樱花	cherry blossom
+向日葵	sunflower
+树叶	leaf
+日出	sunrise
+日落	sunset
+星星	star
+遮阳伞	parasol
+咖啡馆	café
+乘客	passenger
+药剂师	pharmacist
+药店	pharmacy
+便利贴	sticky note
+笔	pen
+螺丝	screw
+说明书	instructions
+报纸	newspaper
+手表	wristwatch
+拐杖	walking stick
+购物篮	shopping basket
+多	many; much
+少	few; little
+听音乐	listen to music
+看手机	look at one's phone
+倒	pour
+称	weigh
+指	point at
+问路	ask the way
+看地图	look at a map
+修理	repair; fix
+想	think
