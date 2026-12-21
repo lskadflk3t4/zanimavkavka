@@ -3826,7 +3826,7 @@ function quiz(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
   pic=Pic($('#picHost'),c.inst,{onTap:function(e,p){if(cur&&cur.tap)cur.tap(e,p)}});c.pic=pic;
   var allW=c.inst.els.filter(function(e){return e.t==='sp'&&e.word&&WORDS[e.word]}).map(function(e){return e.word});
   function next(){pic.clear();pic.labels(false);if(i>=q.length)return finish();cur=mk(q[i]);if(pic.want)pic.want(q[i]);cur.render();if(pic.isFS())pic.exit()}
-  function finish(){var tot=log.length,ok=log.filter(function(x){return x.ok}).length;
+  function finish(){if(opt.quick&&done){done(log);return}var tot=log.length,ok=log.filter(function(x){return x.ok}).length;
     panel.innerHTML='<div class="done"><h3>'+(ok===tot?'完美！Perfekt!':ok>=tot*.7?'很好！Gut gemacht!':'加油！Weiter so!')+'</h3><p>'+ok+' / '+tot+' richtig</p><ul class="rev">'+log.map(function(x){return '<li class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'✓':'✗')+' <span class="hz">'+esc(x.h)+'</span> '+py(x.h)+' <small>'+esc(mean(x.h))+'</small></li>'}).join('')+'</ul>'+
       '<div class="row"><button class="pri" id="again">'+(opt.nextLabel||'Nächstes Bild →')+'</button>'+(done?'':'<button class="ghost" id="ex">Dieses Bild erkunden</button>')+'</div></div>';
     $('#again').addEventListener('click',function(){if(done)done();else openScene(c.inst.scene.id,'quiz',c.targets,Math.floor(Math.random()*1e9))});
@@ -3843,7 +3843,7 @@ function quiz(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
   function sayBtn(t){return '<button class="spk big" data-say="'+esc(t.replace(/^她说：/,''))+'" aria-label="Nochmal anhören">🔊</button>'}
   function tapper(e,h,type,fbHtml,pad){return function(x,p){if(panel.dataset.lock)return;panel.dataset.lock=1;var ok=pic.inside(e,p,pad);pic.mark(e,ok?'good':'ring');if(!ok&&x&&x!==e)pic.add(x,'badr');rec(h,ok,1,type);fb(ok,fbHtml)}}
   function mk(item){var t=item.type,e=item.e;delete panel.dataset.lock;curH=null;
-    if(t==='find')return {render:function(){panel.innerHTML=head(t,'找一找：'+wordChip(e.word,'tgt'),'Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(e.word)},
+    if(t==='find')return {render:function(){panel.innerHTML=head(t,'找一找：'+(item.m?'<span class="tgt">'+esc(mean(e.word))+'</span>':wordChip(e.word,'tgt')),'Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak&&!item.m)say(e.word)},
       tap:tapper(e,e.word,t,wordChip(e.word)+' — '+esc(mean(e.word))+(e.rel?'<br>'+hz(relSentence(e)):''))};
     if(t==='listen'){var voice=canSpeak();return {render:function(){panel.innerHTML=head(t,voice?'听一听，点出来 '+sayBtn(e.word):'<span class="pybig">'+toneHTML(W(e.word).p)+'</span>',voice?'Hör zu und tippe an, was du gehört hast – diesmal ohne Schriftzeichen.':'Auf diesem Gerät gibt es keine chinesische Stimme, deshalb hier das Pinyin: Tippe an, was gemeint ist.')+'<div id="fb" class="fb"></div>';bindSpk(panel);if(voice)say(e.word)},
       tap:tapper(e,e.word,t,wordChip(e.word)+' — '+esc(mean(e.word)))}}
@@ -5232,7 +5232,7 @@ function fzWordsOf(scene,i,v){var k=scene.id+'|'+v.b+'|'+i;if(!fzWords[k]){var o
    lately, the one with most review words first – so "Neues Bild" goes through all versions of a place before repeating */
 function fzPick(scene,seed,focus){var L=fzList(scene);if(!L)return -1;var n=L.length,k=scene.id+'|'+(typeof wBand==='function'?wBand():0),st=fzLast[k];
   if(st&&st.s===seed&&st.i<n)return st.i;st=fzLast[k]=st||{recent:[]};var free=[],i,best=[],bn=-1;
-  for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i);if(!free.length){st.recent=st.recent.slice(-1);free=[];for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i)}
+  for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i);if(!free.length){st.recent=st.recent.slice(-1);free=[];for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i)}if(!free.length)for(i=0;i<n;i++)free.push(i);
   free.forEach(function(j){var c=0;if(focus&&focus.length){var w=fzWordsOf(scene,j,L[j]);focus.forEach(function(f){if(w[f])c++})}if(c>bn){bn=c;best=[j]}else if(c===bn)best.push(j)});
   i=best[(seed>>>0)%best.length];st.recent.push(i);if(st.recent.length>=n)st.recent=st.recent.slice(-(n-1));st.i=i;st.s=seed;return i}
 var generateFz=generate;
@@ -5260,7 +5260,7 @@ function ftMake(scene,i,seed){var ph=scene.ft[i],els=[],rnd=rng((seed>>>0)+i*791
   return {scene:scene,seed:seed,els:els,ftp:ph,ft:i}}
 function ftWordsOf(scene,i){var k=scene.id+'|'+i;if(!ftWordsC[k]){var o={};ftMake(scene,i,1).els.forEach(function(e){if(e.nohs)return;[e.word,e.actW,e.cw].forEach(function(w){if(w)o[w]=1})});ftWordsC[k]=o}return ftWordsC[k]}
 function ftPick(scene,seed,focus){var n=scene.ft.length,k=scene.id,st=ftLast[k];if(n===1)return 0;if(st&&st.s===seed&&st.i<n)return st.i;st=ftLast[k]=st||{recent:[]};var free=[],i,best=[],bn=-1;
-  for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i);if(!free.length){st.recent=st.recent.slice(-1);for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i)}
+  for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i);if(!free.length){st.recent=st.recent.slice(-1);for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i)}if(!free.length)for(i=0;i<n;i++)free.push(i);
   free.forEach(function(j){var c=0;if(focus&&focus.length){var w=ftWordsOf(scene,j);focus.forEach(function(f){if(w[f])c++})}if(c>bn){bn=c;best=[j]}else if(c===bn)best.push(j)});
   i=best[(seed>>>0)%best.length];st.recent.push(i);if(st.recent.length>=n)st.recent=st.recent.slice(-(n-1));st.i=i;st.s=seed;return i}
 var generateFt=generate;
@@ -5284,7 +5284,7 @@ function ftAll(){var a=[];SCENES.forEach(function(sc){(sc.ft||[]).forEach(functi
 function ftSave(btn){var a=ftAll(),n=0,bad=0,t=btn.textContent;btn.disabled=true;(function next(){if(n>=a.length){btn.disabled=false;btn.textContent=bad?('⚠ '+(a.length-bad)+' / '+a.length):'✓ '+t.replace(/^\S+\s/,'');try{localStorage.setItem('zhv-pic-saved',bad?'':String(a.length))}catch(e){}return}
   btn.textContent='⬇ '+Math.round(n/a.length*100)+' %';fetch(a[n++],{cache:'force-cache'}).then(function(r){if(!r.ok)bad++;return r.blob()}).catch(function(){bad++}).then(next)})()}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#ftsave');if(b)ftSave(b)});
-var drawScenesFt=drawScenes;drawScenes=function(){drawScenesFt.apply(this,arguments);var gl=document.querySelector('#v-scenes .goal');if(gl&&!document.querySelector('#v-scenes .ftq'))gl.insertAdjacentHTML('afterend',ftTogHTML());var b=document.getElementById('ftsave'),n='';try{n=localStorage.getItem('zhv-pic-saved')}catch(e){}
+var drawScenesFt=drawScenes;drawScenes=function(){drawScenesFt.apply(this,arguments);var gl=document.querySelector('#v-scenes .goal');if(gl&&!document.querySelector('#v-scenes .ftq'))gl.insertAdjacentHTML('afterend',ftTogHTML());var tq=document.querySelector('#v-scenes .ftq');if(tq&&!document.getElementById('ftfcb')&&typeof ftFcBtn==='function')tq.insertAdjacentHTML('afterend',ftFcBtn());var b=document.getElementById('ftsave'),n='';try{n=localStorage.getItem('zhv-pic-saved')}catch(e){}
   if(b&&n===String(ftAll().length))b.textContent='✓ '+b.textContent.replace(/^\S+\s/,'')};
 
 /* "What exactly?" – a person who does something to a thing of the picture (photos.txt: P … >thing): 哥哥在擦什么？ → 桌子.
@@ -5543,6 +5543,115 @@ Pic=function(host,inst,opt){var api=ftPicB(host,inst,opt);if(!ftWideOK())return 
   '@media (max-aspect-ratio:1/1){.ftfsb{flex-direction:column}.ftfsp{width:auto;max-height:44vh;flex:none}}'+
   '@media (min-width:560px) and (max-height:500px) and (pointer:coarse){body.zvs .sbody .panel .qp{position:sticky;top:-4px;z-index:3;background:var(--bg);padding:2px 0}}';
   document.head.appendChild(s)})();
+/* ---- 🃏 picture cards: you choose how many words and which category; each card shows a picture and a word,
+   and you tap the thing (or the person doing it) in the picture. The cards move from picture to picture:
+   each time the picture with most of the words still to come. ---- */
+function ftFcT(){return ftLang()==='ru'?{
+  t:'🃏 Карточки с картинками',s:'Ты выбираешь, сколько слов и какую тему. Появляется картинка и слово — найди и нажми его на картинке.',
+  cat:'Тема',all:'Все темы',which:'Какие слова',mix:'Вперемешку',nw:'Новые',old:'Уже изучал',miss:'Ошибки',n:'Сколько слов',allw:'Все',show:'Показывать',word:'Слово',mean:'Значение',
+  go:function(n){return 'Начать: '+n+' '+(n%10===1&&n%100!==11?'карточка':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'карточки':'карточек')+' →'},none:'В этой теме нет таких слов.',close:'Закрыть',
+  stop:'Стоп',done:'Готово',right:'верно',again:'Ещё раз те же слова',onlyMiss:'Только ошибки',newR:'Новая подборка',back:'К картинкам',skipped:'Не нашлось на картинке:',of:'из'}:{
+  t:'🃏 Bildkarten',s:'Du wählst, wie viele Wörter und welche Kategorie. Dann kommt ein Bild und ein Wort: Tippe im Bild an, was gemeint ist.',
+  cat:'Kategorie',all:'Alle Kategorien',which:'Welche Wörter',mix:'Gemischt',nw:'Neue',old:'Schon gelernt',miss:'Fehler',n:'Wie viele Wörter',allw:'Alle',show:'Zeigen als',word:'Wort',mean:'Bedeutung',
+  go:function(n){return 'Los: '+n+' Karte'+(n===1?'':'n')+' →'},none:'In dieser Kategorie gibt es keine solchen Wörter.',close:'Schließen',
+  stop:'Stopp',done:'Fertig',right:'richtig',again:'Nochmal dieselben Wörter',onlyMiss:'Nur die Fehler',newR:'Neue Auswahl',back:'Zu den Bildern',skipped:'Nicht im Bild gefunden:',of:'von'}}
+function ftFcO(){if(!S.set.fc)S.set.fc={cat:'all',which:'mix',n:10,show:'word'};return S.set.fc}
+/* words you can tap: in a picture, not a colour, a place or a sentence */
+var FTFCX=null;
+function ftFcSkip(){if(FTFCX)return FTFCX;FTFCX={};[typeof COLORKEYS!=='undefined'?COLORKEYS:[],typeof EXTKEYS!=='undefined'?EXTKEYS:[]].forEach(function(L){L.forEach(function(k){FTFCX[k]=1})});
+  SCENES.forEach(function(sc){if(sc.place)FTFCX[sc.place]=1});return FTFCX}
+function ftFcPool(cat,which){var X=ftFcSkip(),I=ftFcIndex().by;return WLIST.filter(function(w){var h=w.h;if(!I[h]||X[h]||isSent(h))return false;
+    if(cat&&cat!=='all'&&w.c.indexOf(cat)<0)return false;var st=status(h);
+    if(which==='new'&&st!=='new')return false;if(which==='old'&&st==='new')return false;if(which==='miss'&&!S.miss[h])return false;return true}).map(function(w){return w.h})}
+/* mistakes first, then words that are due, then new words (easier levels first), then the rest */
+function ftFcPick(pool,n){var sc=function(h){var c=S.cards[h];return (S.miss[h]?0:(c&&!c.q&&isDue(h))?1:status(h)==='new'?2+lvl(h)/10:3.2)+Math.random()*.6};
+  return shuffle(pool.map(function(h){return [sc(h),h]}).sort(function(a,b){return a[0]-b[0]}).slice(0,n).map(function(x){return x[1]}))}
+function ftFcSetup(){var T=ftFcT(),o=ftFcO(),old=document.getElementById('ftfcs');if(old)old.remove();
+  var b=document.createElement('div');b.className='sheetb';b.id='ftfcs';document.body.appendChild(b);
+  function chip(k,v,lab,on){return '<button type="button" class="chip" data-'+k+'="'+esc(v)+'" aria-pressed="'+on+'">'+lab+'</button>'}
+  function draw(){var pool=ftFcPool(o.cat,o.which),cnt=function(c){return ftFcPool(c,o.which).length};
+    var cats=Object.keys(CATN).filter(function(k){return k!=='extra'}).map(function(k){return [k,cnt(k)]}).filter(function(x){return x[1]>0});
+    if(o.cat!=='all'&&!cats.some(function(x){return x[0]===o.cat}))o.cat='all',pool=ftFcPool('all',o.which);
+    var n=Math.min(o.n==='all'?pool.length:o.n,pool.length);
+    b.innerHTML='<div class="sheet ftfc" role="dialog" aria-modal="true"><h3 style="margin:0 0 4px">'+T.t+'</h3><p class="muted" style="margin:0 0 10px">'+T.s+'</p>'+
+      '<h4>'+T.cat+'</h4><div class="chips">'+chip('c','all',T.all+' <small>'+cnt('all')+'</small>',o.cat==='all')+cats.map(function(x){return chip('c',x[0],esc(CATN[x[0]])+' <small>'+x[1]+'</small>',o.cat===x[0])}).join('')+'</div>'+
+      '<h4>'+T.which+'</h4><div class="chips">'+[['mix',T.mix],['new',T.nw],['old',T.old],['miss',T.miss]].map(function(x){return chip('w',x[0],x[1],o.which===x[0])}).join('')+'</div>'+
+      '<h4>'+T.n+'</h4><div class="chips">'+[5,10,20,30,50].map(function(x){return chip('n',x,x,o.n===x)}).join('')+chip('n','all',T.allw+' <small>'+pool.length+'</small>',o.n==='all')+
+        '<input id="ftfcn" type="number" min="1" max="'+Math.max(1,pool.length)+'" value="'+(o.n==='all'?pool.length:o.n)+'" aria-label="'+T.n+'" style="width:5.5em;font-size:1rem;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></div>'+
+      '<h4>'+T.show+'</h4><div class="chips">'+chip('s','word',T.word,o.show!=='mean')+chip('s','mean',T.mean,o.show==='mean')+'</div>'+
+      (pool.length?'':'<p class="fb bad">'+T.none+'</p>')+
+      '<div class="row" style="margin-top:14px"><button type="button" class="pri" id="ftfcgo"'+(n?'':' disabled')+'>'+T.go(n)+'</button><button type="button" class="ghost" id="ftfcx">'+T.close+'</button></div></div>'}
+  draw();
+  b.addEventListener('click',function(e){var t=e.target.closest('button');if(e.target===b||(t&&t.id==='ftfcx')){b.remove();return}if(!t)return;
+    if(t.dataset.c!=null)o.cat=t.dataset.c;else if(t.dataset.w!=null)o.which=t.dataset.w;else if(t.dataset.n!=null)o.n=t.dataset.n==='all'?'all':+t.dataset.n;else if(t.dataset.s!=null)o.show=t.dataset.s;
+    else if(t.id==='ftfcgo'){var pool=ftFcPool(o.cat,o.which),n=Math.min(o.n==='all'?pool.length:o.n,pool.length);if(!n)return;b.remove();save();ftFcStart(ftFcPick(pool,n));return}
+    else return;save();draw()});
+  b.addEventListener('change',function(e){if(e.target.id!=='ftfcn')return;var v=Math.max(1,Math.round(+e.target.value||1));o.n=v;save();draw()});
+  b.addEventListener('keydown',function(e){if(e.key==='Escape')b.remove()})}
+var FTFC=null;
+function ftFcStart(words){FTFC={all:words.slice(),rem:words.slice(),log:[],skip:[],bad:{},show:ftFcO().show,last:null};ftFcNext()}
+/* the tappable things in a picture for the words still to come (rem: word -> 1; null = every word) */
+function ftFcItems(inst,rem,M){var n={},items=[],got={},want=function(h){return h&&(!rem||rem[h])&&!got[h]};
+  inst.els.forEach(function(e){if(e.t==='person'){if(e.role)n['r'+e.role]=(n['r'+e.role]||0)+1;if(e.actW)n['a'+e.actW]=(n['a'+e.actW]||0)+1}});
+  inst.els.forEach(function(e){if(!e.box)return;
+    if(e.t==='sp'&&e.word&&want(e.word)&&e.uniq&&!e.nohs&&!isSent(e.word)&&WORDS[e.word]){items.push({type:'find',e:e,m:M});got[e.word]=1;return}
+    if(e.t==='person')[[e.role,'r'],[e.actW,'a']].forEach(function(x){var h=x[0];if(want(h)&&WORDS[h]&&n[x[1]+h]===1){var o=Object.create(e);o.word=h;items.push({type:'find',e:o,m:M});got[h]=1}})});
+  return items}
+/* every picture the cards can use: each photo of a place and each fixed variant of a drawn picture, with the words you can tap in it */
+var FTFCI=null;
+function ftFcMake(key,seed){var p=key.split('|'),sc=sceneById(p[0]),inst;if(!sc)return null;
+  if(p[1]==='f'){inst=ftMake(sc,+p[2],seed);if(typeof pxFix==='function')pxFix(inst);if(typeof vAmb==='function')vAmb(inst);return inst}
+  if(p[1]==='z'){var L=fzList(sc);if(!L||!L[+p[2]])return null;inst=fzMake(sc,L[+p[2]]);inst.seed=seed;return inst}
+  return generate(sc,seed,[])}
+function ftFcIndex(){var band=typeof wBand==='function'?wBand():0;if(FTFCI&&FTFCI.band===band)return FTFCI;var by={},keys={};
+  SCENES.forEach(function(sc){var K=[];
+    if(sc.ft&&sc.ft.length)sc.ft.forEach(function(x,i){K.push(sc.id+'|f|'+i)});
+    else{var L=typeof fzList==='function'&&FZON?fzList(sc):null;if(L)L.forEach(function(x,j){K.push(sc.id+'|z|'+j)})}
+    K.forEach(function(k){var inst=null;try{inst=ftFcMake(k,1)}catch(e){}if(!inst)return;var ws=ftFcItems(inst,null,false).map(function(it){return it.e.word});
+      if(!ws.length)return;keys[k]=ws;ws.forEach(function(h){(by[h]=by[h]||[]).push(k)})})});
+  FTFCI={band:band,by:by,keys:keys};return FTFCI}
+function ftFcHead(stop,k){var F=FTFC,T=ftFcT(),o=ftFcO(),d=F.log.length,tot=F.all.length-F.skip.length;
+  return '<div class="todaybar"><b>'+T.t+'</b><span>'+(k?(k>1?(d+1)+'–'+(d+k):(d+1))+' / '+tot:d+' / '+tot)+'</span><span class="muted">'+esc(o.cat==='all'?T.all:(CATN[o.cat]||''))+'</span>'+'<button class="ghost" id="tstop">'+(stop?T.stop:'✕')+'</button></div>'}
+function ftFcNext(){var F=FTFC;if(!F)return;var I=ftFcIndex();
+  for(var guard=0;guard<40;guard++){
+    if(!F.rem.length)return ftFcDone();
+    var rem={};F.rem.forEach(function(h){rem[h]=1});
+    /* the picture with most of the words still to come (not the one just shown, if there is another) */
+    var score={};F.rem.forEach(function(h){(I.by[h]||[]).forEach(function(k){if(!F.bad[h+'|'+k])score[k]=(score[k]||0)+1})});
+    var best=null,bn=0;shuffle(Object.keys(score)).forEach(function(k){var v=score[k]-(k===F.last?.5:0);if(v>bn){bn=v;best=k}});
+    if(!best){F.skip=F.skip.concat(F.rem);F.rem=[];return ftFcDone()}
+    var inst=null;try{inst=ftFcMake(best,newSeed())}catch(e){inst=null}
+    var items=inst?ftFcItems(inst,rem,F.show==='mean'):[],got={};items.forEach(function(it){got[it.e.word]=1});
+    F.rem.forEach(function(h){if(got[h]||(I.by[h]||[]).indexOf(best)<0)return;F.bad[h+'|'+best]=1;
+      if(!(I.by[h]||[]).some(function(k){return !F.bad[h+'|'+k]}))F.skip.push(h)});
+    F.rem=F.rem.filter(function(h){return !got[h]&&F.skip.indexOf(h)<0});
+    if(!items.length)continue;
+    F.last=best;var tg={};Object.keys(got).forEach(function(h){tg[h]=1});
+    CUR={view:'scene',mode:'quiz',targets:tg,inst:inst};go('scenes');
+    var v=$('#v-scenes');v.innerHTML=ftFcHead(1,items.length)+'<div class="sbody"><div id="picHost"></div><div id="panel" class="panel"></div></div>';
+    var st=$('#tstop',v);if(st)st.onclick=function(){ftFcDone()};
+    quiz(shuffle(items),function(log){if(FTFC!==F)return;F.log=F.log.concat(log||[]);ftFcNext()},{quick:1,head:'',allow:function(h){return !!tg[h]}});
+    return}
+  F.skip=F.skip.concat(F.rem);F.rem=[];ftFcDone()}
+function ftFcDone(){var F=FTFC;if(!F)return;var T=ftFcT(),v=$('#v-scenes');
+  /* a round stopped halfway: what was answered so far counts */
+  var ok=F.log.filter(function(x){return x.ok}).length,wrong=F.log.filter(function(x){return !x.ok}).map(function(x){return x.h});
+  if(!CUR||CUR.view!=='scene')CUR={view:'scene',mode:'cards',targets:{},inst:null};go('scenes');
+  v.innerHTML=ftFcHead(0)+'<div class="panel done"><h3>'+(F.log.length&&ok===F.log.length&&ftLang()==='zh'?'完美！ ':'')+T.done+': '+ok+' '+T.of+' '+F.log.length+' '+T.right+'</h3><ul class="rev">'+
+    F.log.map(function(x){return '<li class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'✓':'✗')+' '+wordChip(x.h)+' <small>'+esc(mean(x.h))+'</small></li>'}).join('')+'</ul>'+
+    (F.skip.length?'<p class="muted">'+T.skipped+' '+F.skip.map(function(h){return '<span class="hz">'+esc(h)+'</span>'}).join(' ')+'</p>':'')+
+    '<div class="row" style="flex-wrap:wrap"><button class="pri" id="fcagain">'+T.again+'</button>'+(wrong.length?'<button class="ghost" id="fcmiss">'+T.onlyMiss+' ('+wrong.length+')</button>':'')+
+    '<button class="ghost" id="fcnew">'+T.newR+'</button><button class="ghost" id="fcback">'+T.back+'</button></div></div>';
+  var all=F.all.filter(function(h){return F.skip.indexOf(h)<0});FTFC=null;
+  var cl=$('#tstop',v);if(cl){cl.title=T.back;cl.onclick=function(){CUR=null;go('scenes')}}
+  $('#fcagain').onclick=function(){ftFcStart(shuffle(all.length?all:F.all))};
+  var m=$('#fcmiss');if(m)m.onclick=function(){ftFcStart(shuffle(wrong.filter(function(h,i){return wrong.indexOf(h)===i})))};
+  $('#fcnew').onclick=function(){CUR=null;go('scenes');ftFcSetup()};
+  $('#fcback').onclick=function(){CUR=null;go('scenes')}}
+/* the button on the picture list, under the goal bar and the task switches */
+function ftFcBtn(){var T=ftFcT();return '<button type="button" class="gcard" id="ftfcb"><span class="gci" aria-hidden="true">🃏</span><span><b>'+T.t+'</b><small>'+T.s+'</small></span><span class="gcp" aria-hidden="true">▶</span></button>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ftfcb');if(b){e.preventDefault();ftFcSetup()}});
+(function(){var s=document.createElement('style');s.textContent='.ftfc h4{margin:12px 0 6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.ftfc .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ftfc .chip small{color:var(--muted);margin-left:2px}.ftfc .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}.ftfc .chip[aria-pressed=true] small{color:inherit;opacity:.8}.ftfc .pri[disabled]{opacity:.5}';document.head.appendChild(s)})();
 /*</zhv-photo2>*/
 /*<zhv-func>*/
 /* ===== 看图 · Lückensätze: the small words that cannot be drawn (我, 什么, 已经, 比 …) – tools/zhv/func/func.py puts this file
@@ -5654,7 +5763,7 @@ quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
   pic=Pic($('#picHost'),c.inst,{onTap:function(e,p){if(cur&&cur.tap)cur.tap(e,p)}});c.pic=pic;
   var allW=uniqWords(c.inst.els.filter(function(e){return e.t==='sp'&&e.word&&WORDS[e.word]}).map(function(e){return e.word}).concat(poolAll()));
   function next(){pic.clear();pic.labels(false);if(i>=q.length)return finish();delete panel.dataset.lock;if(pic.want)pic.want(q[i]);cur=mk(q[i]);cur.render()}
-  function finish(){var tot=log.length,ok=log.filter(function(x){return x.ok}).length;
+  function finish(){if(opt.quick&&done){done(log);return}var tot=log.length,ok=log.filter(function(x){return x.ok}).length;
     panel.innerHTML='<div class="done"><h3>'+(ok===tot?'Perfekt!':ok>=tot*.7?'Gut gemacht!':'Weiter so!')+'</h3><p>'+ok+' / '+tot+' richtig</p><ul class="rev">'+log.map(function(x){return '<li class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'✓':'✗')+' <span class="hz">'+esc(x.h)+'</span> <small>'+esc(mean(x.h))+'</small></li>'}).join('')+'</ul>'+
       '<div class="row"><button class="pri" id="again">'+(opt.nextLabel||'Nächstes Bild →')+'</button>'+(done?'':'<button class="ghost" id="ex">Dieses Bild erkunden</button>')+'</div></div>';
     $('#again').addEventListener('click',function(){if(done)done();else openScene(c.inst.scene.id,'quiz',c.targets,newSeed())});var ex=$('#ex');if(ex)ex.addEventListener('click',function(){c.mode='explore';renderSceneView()});pic.labels(true)}
@@ -5676,7 +5785,7 @@ quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
     var a=/^(der|die|das)\s+(.+)$/.exec(e.word),wl=a?{der:'Welcher',die:'Welche',das:'Welches'}[a[1]]:'Welche',q3=(pl?'Welche':wl)+' '+(a?a[2]:e.word)+(pl?' sind ':' ist ')+dS(st)+'?';
     return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(q3)+'</span>','Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(q3)},tap:tap(key,s1)}}
   function mk(item){var t=item.type,e=item.e,h=e.word,P=deP(h);if(e._ftq)return FTXT[e._ftq]?ftXQ(e._ftq,e,c,panel,pic,{head:head,opts:function(l,f){return opts(l,f).replace('<div id="fb" class="fb"></div>','')},bindOpts:bind,rec:rec,fb:fb,hz:function(x){return '<span class="hz">'+esc(x)+'</span>'}}):stQ(e._ftq,e);
-    if(t==='find')return {render:function(){panel.innerHTML=head(t,'Wo ist … <span class="hz tgt">'+esc(h)+'</span>?','Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(h)},tap:tapper(e,h,t)};
+    if(t==='find')return {render:function(){panel.innerHTML=head(t,'Wo ist … <span class="hz tgt">'+(item.m?esc(mean(h)):esc(h))+'</span>?','Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak&&!item.m)say(h)},tap:tapper(e,h,t)};
     if(t==='listen'){var v=canSpeak();return {render:function(){panel.innerHTML=head(t,v?'Hör zu '+spk(h):'<span class="hz tgt">'+esc(mean(h)||h)+'</span>',v?'Hör zu und tippe an, was du gehört hast.':'Auf diesem Gerät gibt es keine deutsche Stimme – tippe an, was das bedeutet.')+'<div id="fb" class="fb"></div>';bindSpk(panel);if(v)say(h)},tap:tapper(e,h,t)}}
     if(t==='name'){var os=shuffle(distract(h,allW,3).concat([h]));return {render:function(){panel.innerHTML=head(t,'Was ist das?','Wähle das Wort für das markierte Ding.')+opts(os);pic.mark(e);bind(h,function(ok){rec(h,ok,1,t);say(h);fb(ok,full(h))})}}}
     if(t==='mean'){var m=mean(h),os2=four(m,distract(h,allW,6).map(mean));return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(h)+'</span> '+spk(h),'Was bedeutet das? Wähle die englische Bedeutung.')+opts(os2);bindSpk(panel);pic.mark(e);if(S.set.speak)say(h);bind(m,function(ok){rec(h,ok,1,t);fb(ok,full(h))})}}}

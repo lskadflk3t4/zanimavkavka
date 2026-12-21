@@ -58,7 +58,7 @@ quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
   pic=Pic($('#picHost'),c.inst,{onTap:function(e,p){if(cur&&cur.tap)cur.tap(e,p)}});c.pic=pic;
   var allW=uniqWords(c.inst.els.filter(function(e){return e.t==='sp'&&e.word&&WORDS[e.word]}).map(function(e){return e.word}).concat(poolAll()));
   function next(){pic.clear();pic.labels(false);if(i>=q.length)return finish();delete panel.dataset.lock;if(pic.want)pic.want(q[i]);cur=mk(q[i]);cur.render()}
-  function finish(){var tot=log.length,ok=log.filter(function(x){return x.ok}).length;
+  function finish(){if(opt.quick&&done){done(log);return}var tot=log.length,ok=log.filter(function(x){return x.ok}).length;
     panel.innerHTML='<div class="done"><h3>'+(ok===tot?'Отлично!':ok>=tot*.7?'Хорошо!':'Так держать!')+'</h3><p>'+ok+' / '+tot+' правильно</p><ul class="rev">'+log.map(function(x){return '<li class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'✓':'✗')+' <span class="hz">'+esc(x.h)+'</span> <small>'+esc(mean(x.h))+'</small></li>'}).join('')+'</ul>'+
       '<div class="row"><button class="pri" id="again">'+(opt.nextLabel||'Следующая картинка →')+'</button>'+(done?'':'<button class="ghost" id="ex">Рассмотреть эту картинку</button>')+'</div></div>';
     $('#again').addEventListener('click',function(){if(done)done();else openScene(c.inst.scene.id,'quiz',c.targets,newSeed())});var ex=$('#ex');if(ex)ex.addEventListener('click',function(){c.mode='explore';renderSceneView()});pic.labels(true)}
@@ -81,7 +81,7 @@ quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
     var q3=kk+' '+rulc(e.word)+' '+dS(st)+'?';
     return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(q3)+'</span>','Нажми на него на картинке.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(q3)},tap:tap(key,s1)}}
   function mk(item){var t=item.type,e=item.e,h=e.word;if(e._ftq)return FTXT[e._ftq]?ftXQ(e._ftq,e,c,panel,pic,{head:head,opts:function(l,f){return opts(l,f).replace('<div id="fb" class="fb"></div>','')},bindOpts:bind,rec:rec,fb:fb,hz:function(x){return '<span class="hz">'+esc(x)+'</span>'}}):stQ(e._ftq,e);
-    if(t==='find')return {render:function(){panel.innerHTML=head(t,'Где … <span class="hz tgt">'+esc(h)+'</span>?','Нажми на это на картинке.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(h)},tap:tapper(e,h,t)};
+    if(t==='find')return {render:function(){panel.innerHTML=head(t,'Где … <span class="hz tgt">'+(item.m?esc(mean(h)):esc(h))+'</span>?','Нажми на это на картинке.')+'<div id="fb" class="fb"></div>';if(S.set.speak&&!item.m)say(h)},tap:tapper(e,h,t)};
     if(t==='listen'){var v=canSpeak();return {render:function(){panel.innerHTML=head(t,v?'Слушай '+spk(h):'<span class="hz tgt">'+esc(mean(h)||h)+'</span>',v?'Послушай и нажми на то, что услышал(а).':'На этом устройстве нет русского голоса — нажми на то, что это значит.')+'<div id="fb" class="fb"></div>';bindSpk(panel);if(v)say(h)},tap:tapper(e,h,t)}}
     if(t==='name'){var os=shuffle(distract(h,allW,3).concat([h]));return {render:function(){panel.innerHTML=head(t,'Что это?','Выбери слово для отмеченного предмета.')+opts(os);pic.mark(e);bind(h,function(ok){rec(h,ok,1,t);say(h);fb(ok,full(h))})}}}
     if(t==='mean'){var m=mean(h),os2=four(m,distract(h,allW,6).map(mean));return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(h)+'</span> '+spk(h),'Что это значит? Выбери английское значение.')+opts(os2);bindSpk(panel);pic.mark(e);if(S.set.speak)say(h);bind(m,function(ok){rec(h,ok,1,t);fb(ok,full(h))})}}}
