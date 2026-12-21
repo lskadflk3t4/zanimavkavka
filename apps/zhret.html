@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>课文复述 Retell the texts</title>
+<style>
+:root{
+  --bg:#F4F2EE;--surface:#FFFFFF;--ink:#221F1C;--muted:#6A635B;--line:#DEDAD3;
+  --jade:#8A3B2E;--jade-soft:#F5E6E2;--seal:#B5442F;--seal-soft:#F7E5E0;--gold:#8C6512;--gold-soft:#F6ECD6;--ok:#2B7A5E;--ok-soft:#E1EFE9;--blue:#2B6F8F;--blue-soft:#E2EEF4;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#E8947F;--jade-soft:#3A2520;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#E8947F;--jade-soft:#3A2520;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 90px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+h1 .han{font-family:var(--f-han)}
+.lede{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button .han{font-family:var(--f-han);margin-right:4px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.chip small{color:var(--muted);font-weight:400}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prog .pbar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.sub{font-size:12.5px;color:var(--muted)}
+.han{font-family:var(--f-han)}
+.sum{font-size:28px;font-family:var(--f-read);color:var(--jade)}
+.fb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.fb.good{background:color-mix(in srgb,var(--ok) 13%,var(--surface));border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.py{font-family:var(--f-ui);font-size:13px;color:var(--muted)}
+.en{font-family:var(--f-read);font-size:14.5px;color:var(--muted)}
+.note{font-size:13.5px;color:var(--gold);line-height:1.5;margin:0}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin:22px 0 6px;font-weight:700}
+.kbh{font-size:12px;color:var(--muted);margin:18px 0 0}
+/* the list of texts */
+.t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:11px 14px;margin-bottom:8px;cursor:pointer;align-items:center}
+.t:hover{border-color:var(--jade)}
+.t .z{font-family:var(--f-han);font-size:19px;line-height:1.35}
+.t .e{font-size:13px;color:var(--muted)}
+.t .w{font-size:12.5px;color:var(--muted);grid-column:1/-1}
+.t .w b{color:var(--ok);font-weight:700}.t .w b.d{color:var(--seal)}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);display:block}.dots i.on{background:var(--jade);border-color:var(--jade)}.dots i.ok{background:var(--ok);border-color:var(--ok)}
+.next{border-color:var(--jade)}
+/* one text */
+.bk{border:0;background:none;color:var(--jade);font-weight:600;padding:8px 0;min-height:44px;cursor:pointer}
+.ttl{font-family:var(--f-han);font-size:24px;line-height:1.35;margin:0;font-weight:600}
+.meta{font-size:13px;color:var(--muted);margin:2px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 14px}
+.steps button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 4px;min-height:52px;cursor:pointer;font-size:12.5px;line-height:1.25;color:var(--muted);font-weight:600}
+.steps button b{display:block;font-family:var(--f-han);font-size:16px;color:var(--ink)}
+.steps button[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft);color:var(--jade)}
+.steps button[aria-pressed="true"] b{color:var(--jade)}
+.steps button.ok b::after{content:" ✓";color:var(--ok);font-family:var(--f-ui);font-size:13px}
+.part{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.part .ph{display:flex;gap:10px;align-items:flex-start}
+.part .no,.ev .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--jade-soft);color:var(--jade);font-weight:700;font-size:13px;display:grid;place-items:center}
+.part .pt{flex:1;min-width:0;font-family:var(--f-han);font-size:17.5px;font-weight:600;line-height:1.4}
+.ln{font-family:var(--f-han);font-size:18.5px;line-height:1.75;margin:8px 0 0;border-radius:8px;padding:1px 6px;margin-left:-6px;margin-right:-6px}
+.ln.now{background:var(--gold-soft)}
+.ln[data-i]{cursor:pointer}
+.part .en,.ev .en{font-weight:400}
+.kws{display:flex;flex-wrap:wrap;gap:6px}
+.part .kws{margin-top:10px}
+.kw{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:4px 9px;text-align:left;cursor:pointer;font-family:var(--f-han);font-size:17px;line-height:1.35;min-height:38px}
+.kw small{display:none;font-family:var(--f-ui);font-size:12px;color:var(--muted)}
+.kw.open small,.kws.all .kw small{display:block}
+.kw.hit{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--surface))}
+.kw.mis{border-color:var(--gold);background:var(--gold-soft)}
+.spk{border:1px solid var(--line);background:var(--surface);border-radius:9px;min-width:44px;min-height:40px;cursor:pointer;font-size:14px;flex:none}
+.evs{display:grid;gap:8px}
+.ev{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 12px;cursor:pointer;min-height:52px}
+.ev .x{font-family:var(--f-han);font-size:18px;line-height:1.4;min-width:0}.ev .no.off{background:none;border:1.5px dashed var(--line)}
+.ev.sel{border-color:var(--jade)}
+.ev.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--surface))}.ev.bad{border-color:var(--seal);background:var(--seal-soft)}
+.ev[disabled]{cursor:default;color:inherit}
+.ev .r{margin-left:auto;font-size:12.5px;color:var(--seal);white-space:nowrap}
+.cue{font-family:var(--f-han);font-size:22px;line-height:1.5;font-weight:600}
+.mod{border-left:3px solid var(--jade);padding:2px 0 2px 12px}
+.mod .ln{margin-top:0}
+.rec{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rec .btn.on{background:var(--seal);border-color:var(--seal);color:var(--bg)}
+.rec .tm{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px}
+audio{width:100%;height:44px}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font:18px/1.7 var(--f-han);resize:vertical}
+textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;color:var(--jade)}
+.ck{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:11px 0;cursor:pointer}
+.ck input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--ok)}
+.ck .kws{margin-top:6px}
+ol.sk{margin:0;padding:0;list-style:none;display:grid;gap:8px}ol.sk li{display:flex;gap:10px;align-items:flex-start;font-family:var(--f-han);font-size:19px;line-height:1.45}
+ol.sk .no{flex:none;color:var(--jade);font:700 14px/27px var(--f-ui);min-width:18px}
+[hidden]{display:none!important}
+@media (hover:none){.kbh{display:none}}
+@media (max-width:640px){.wrap{padding-bottom:110px}.row>.btn.pri{flex:1 1 auto}}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow">中文 · 说 · speaking</div><h1><span class="han">课文复述</span> Retell the texts</h1></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span>Due</span></div><div class="stat"><b id="sKnown">0</b><span>Can retell</span></div><div class="stat"><b id="sMiss">0</b><span>Weak parts</span></div></div>
+</header>
+<main id="app"></main>
+</div>
+<script>
+/* ===== 课文复述 Retell the texts — data in zhret-data.json, made by tools/zhret/build.py from tools/zhret/texts.txt =====
+   Every text has four steps: 读 read it · 排 put the events in order · 帮 retell with help (key words, then the outline) ·
+   背 retell from memory. A retelling is compared part by part with a short model; from memory it comes back after 1, 2, 4, 7 … days.
+   The main texts and their audio come from 听力 1 (listening-data.json). For the Lectures only the page in the book is given. */
+const LSK='zhret-v1',IV=[1,1,2,4,7,14,30],DAY=864e5,PASS=.8;
+const BASE=/\/apps\/[^/]*$/.test(location.pathname)?'../':'';
+let D=null,S=null,BY={},L1=null,CUR=null,STEP=0,KEYH=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/DAY)};
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+const rec=id=>S.t[id]||(S.t[id]={s:[0,0,0],lv:0,due:0,last:0,weak:[]});
+const got=id=>S.t[id]||{s:[0,0,0],lv:0,due:0,last:0,weak:[]};
+const isDue=id=>{const r=got(id);return r.due>0&&r.due<=today()};
+const known=id=>got(id).lv>=2;
+const get=u=>fetch(BASE+u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+function shell(){try{for(let w=window;;w=w.parent){if(w.__dpOpenRec)return w;if(w===w.parent)break}}catch(e){}return null}
+function stats(){const k=D.t.map(t=>t.id);$('sDue').textContent=k.filter(isDue).length;$('sKnown').textContent=k.filter(known).length;$('sMiss').textContent=k.reduce((n,i)=>n+got(i).weak.length,0)}
+
+/* ---------- the device's Chinese voice (for the short versions; the main texts have real audio) ---------- */
+let VOICE=null;
+function voices(){try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}catch(e){}}
+try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){}
+const canSpeak=()=>'speechSynthesis' in window;
+function say(t){stopAudio();try{speechSynthesis.cancel();(t.match(/[^。？！]+[。？！”]*/g)||[t]).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang='zh-CN';if(VOICE)u.voice=VOICE;u.rate=.85;speechSynthesis.speak(u)})}catch(e){}}
+
+/* ---------- the recording of a main text ---------- */
+const AU=new Audio();let AEND=0,ALINES=null;
+AU.addEventListener('timeupdate',()=>{const t=AU.currentTime;if(AEND&&t>=AEND){AU.pause();return}
+  if(ALINES)document.querySelectorAll('.ln[data-i]').forEach(p=>{const l=ALINES[+p.dataset.i];p.classList.toggle('now',!AU.paused&&t>=l[0]-.15&&t<=l[1]+.3)})});
+AU.addEventListener('pause',()=>{document.querySelectorAll('.ln.now').forEach(p=>p.classList.remove('now'));paintPlay()});
+AU.addEventListener('play',paintPlay);
+AU.addEventListener('error',()=>{const m=$('aerr');if(m)m.hidden=false});
+function paintPlay(){const b=$('playall');if(b)b.textContent=AU.paused?'▶ Play the text':'⏸ Pause'}
+function play(tr,from,to){try{speechSynthesis.cancel()}catch(e){}const u='audio-'+(+tr<=68?1:2)+'/'+tr+'.webm';const go=()=>{AU.currentTime=Math.max(0,from-.15);AEND=to?to+.2:0;AU.play().catch(()=>{})};
+  if(AU.dataset.u!==u){AU.dataset.u=u;AU.src=BASE+u;AU.addEventListener('loadedmetadata',go,{once:true});AU.load()}else go()}
+function stopAudio(){try{AU.pause()}catch(e){}}
+const linesOf=t=>{const a=[];L1[t.a].blocks.forEach(b=>b.lines.forEach(l=>a.push(l)));return a};
+
+/* ---------- recording yourself: kept in memory only, gone when you leave the text ---------- */
+let MR=null,MST=null,RURL='',TICK=0;
+function dropRec(){clearInterval(TICK);if(MR&&MR.state!=='inactive'){MR.onstop=null;try{MR.stop()}catch(e){}}MR=null;if(MST){MST.getTracks().forEach(t=>t.stop());MST=null}if(RURL){URL.revokeObjectURL(RURL);RURL=''}}
+function recBox(host){host.innerHTML='<div class="rec"><button type="button" class="btn" id="rb">● Record yourself</button><span class="tm" id="rt" hidden>0:00</span></div><p class="sub" id="rm">The recording stays on this device and is deleted when you leave this text.</p><div id="rp"></div>'+
+    '<details id="ty"><summary>⌨ Or write it (or dictate with the 🎤 of your keyboard)</summary><textarea id="tx" lang="zh-CN" placeholder="用自己的话写…" aria-label="Your retelling in Chinese"></textarea></details>';
+  const b=$('rb'),m=$('rm');
+  b.onclick=async()=>{if(MR&&MR.state==='recording'){MR.stop();return}
+    stopAudio();try{speechSynthesis.cancel()}catch(e){}
+    if(!navigator.mediaDevices||!window.MediaRecorder){m.textContent='This browser can’t record. Say it aloud all the same, then compare.';return}
+    dropRec();$('rp').innerHTML='';b.disabled=true;let st;
+    try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){b.disabled=false;m.textContent='No access to the microphone: allow it for this site in your browser, or say it aloud without recording.';return}
+    b.disabled=false;if(!$('rb')){st.getTracks().forEach(t=>t.stop());return}
+    MST=st;const ch=[];MR=new MediaRecorder(st);const t0=Date.now();
+    MR.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+    MR.onstop=()=>{clearInterval(TICK);if(MST){MST.getTracks().forEach(t=>t.stop());MST=null}RURL=URL.createObjectURL(new Blob(ch,{type:(MR&&MR.mimeType)||'audio/webm'}));MR=null;
+      if($('rb')){$('rb').textContent='● Record again';$('rb').classList.remove('on');$('rp').innerHTML='<audio controls src="'+RURL+'"></audio>'}};
+    MR.start();b.textContent='■ Stop';b.classList.add('on');const tm=$('rt');tm.hidden=false;tm.textContent='0:00';
+    TICK=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),e=$('rt');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},250)}}
+
+/* ---------- shared bits ---------- */
+const kwH=(k,cls)=>'<button type="button" class="kw'+(cls?' '+cls:'')+'">'+esc(k[0])+'<small>'+esc(k[1])+' · '+esc(k[2])+'</small></button>';
+const modH=(e,o)=>'<div class="mod"><p class="ln">'+esc(e.m)+'</p>'+(o||S.o.py?'<div class="py">'+esc(e.mp)+'</div>':'')+(o||S.o.en?'<div class="en">'+esc(e.me)+'</div>':'')+'</div>';
+function opts(re){const d=document.createElement('div');d.className='opts';d.innerHTML=[['py','Pinyin'],['en','English']].map(x=>'<button type="button" class="chip" data-o="'+x[0]+'" aria-pressed="'+!!S.o[x[0]]+'">'+x[1]+'</button>').join('');
+  d.onclick=e=>{const b=e.target.closest('[data-o]');if(b){S.o[b.dataset.o]=S.o[b.dataset.o]?0:1;save();re()}};return d}
+document.addEventListener('click',e=>{const k=e.target.closest('.kw');if(k){e.preventDefault();k.classList.toggle('open')}
+  const s=e.target.closest('[data-say]');if(s&&CUR){e.preventDefault();const v=s.dataset.say;say(v==='all'?CUR.ev.map(x=>x.m).join(''):CUR.ev[+v].m)}});
+const KINDS=t=>t.a?'Texte':'Lecture';
+const meta=t=>'Leçon '+t.l+' · '+KINDS(t)+' · p. '+t.pg;
+
+/* =================== all the texts =================== */
+/* what to do now: reviews first, then the text you have started, then the next one in the book */
+function nextUp(){const due=D.t.filter(t=>isDue(t.id)).sort((a,b)=>got(a.id).due-got(b.id).due);if(due.length)return {t:due[0],s:3,due:due.length};
+  const op=t=>{const r=got(t.id);return r.lv>0?-1:r.s[0]?r.s[1]?r.s[2]?3:2:1:0};
+  const st=D.t.filter(t=>op(t)>0)[0]||D.t.filter(t=>op(t)===0)[0];return st?{t:st,s:op(st)}:null}
+function status(t){const r=got(t.id),n=r.due-today();if(isDue(t.id))return '<b class="d">Review now</b>'+(r.weak.length?' · '+r.weak.length+' weak part'+(r.weak.length>1?'s':''):'');
+  if(r.lv)return (known(t.id)?'<b>✓ You can retell it</b>':'Retold once from memory')+' · next review '+(n===1?'tomorrow':'in '+n+' days');
+  return r.s[0]||r.s[1]||r.s[2]?'Started':'New'}
+function dots(t){const r=got(t.id);return '<span class="dots" aria-hidden="true">'+[0,1,2].map(i=>'<i class="'+(r.s[i]?'on':'')+'"></i>').join('')+'<i class="'+(known(t.id)?'ok':r.lv?'on':'')+'"></i></span>'}
+function home(back){const was=CUR;CUR=null;KEYH=null;ALINES=null;stopAudio();dropRec();try{speechSynthesis.cancel()}catch(e){}
+  if(was){delete window.__dpOvClose;if(!back)tell(false)}
+  const nx=nextUp(),f=S.o.f||'all',v=$('app');
+  const list=D.t.filter(t=>f==='all'||(f==='t'?t.a:f==='l'?!t.a:isDue(t.id)));
+  let h='<p class="lede">Méthode de chinois 2, lessons 1–8</p>';
+  if(nx)h+='<div class="card next"><div class="sub">'+(nx.due?(nx.due>1?nx.due+' texts to review. First:':'To review:'):got(nx.t.id).s[0]?'Carry on with':'Next text')+'</div><div><h2 class="ttl" style="letter-spacing:0;text-transform:none;color:var(--ink)">'+esc(nx.t.zh)+'</h2><p class="meta">'+esc(nx.t.en)+' · '+meta(nx.t)+'</p></div><div class="row"><button type="button" class="btn pri" id="godue">'+(nx.due?'Review':['Start','Put it in order','Retell with help','Retell from memory'][nx.s])+' →</button></div></div>';
+  else h+='<div class="fb good">You have retold every text from memory, and nothing is due today.</div>';
+  h+='<div class="opts" id="flt" style="margin-top:16px">'+[['all','All '+D.t.length],['t','Main texts '+D.t.filter(t=>t.a).length],['l','Extra readings '+D.t.filter(t=>!t.a).length]].map(x=>'<button type="button" class="chip" data-f="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+  let l=0;list.forEach(t=>{if(t.l!==l){l=t.l;h+='<h2>Leçon '+l+'</h2>'}
+    h+='<button type="button" class="t" data-t="'+t.id+'"><span class="z">'+esc(t.zh)+'</span>'+dots(t)+'<span class="e">'+esc(t.en)+'</span><span></span><span class="w">'+KINDS(t)+' · p. '+t.pg+' · '+status(t)+'</span></button>'});
+  v.innerHTML=h;stats();
+  $('flt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){S.o.f=b.dataset.f;save();home()}};
+  v.querySelectorAll('.t').forEach(b=>b.onclick=()=>{const t=BY[b.dataset.t],r=got(t.id);openT(t,r.lv?3:r.s[0]?r.s[1]?r.s[2]?3:2:1:0)});
+  if(nx){$('godue').onclick=()=>openT(nx.t,nx.s);KEYH=e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('godue').click()}}}
+  scrollTo(0,was&&S.y||0)}
+function tell(on){try{const w=shell()||parent;w.postMessage({dp:'overlay',on,fid:window.__dpFID||'zhret'},'*')}catch(e){}}
+
+/* =================== one text =================== */
+const STEPS=[['读','Read'],['排','In order'],['帮','With help'],['背','From memory']];
+function openT(t,s){if(!CUR){S.y=scrollY;const t0=Date.now();window.__dpOvClose=()=>{if(Date.now()-t0>400)home(true)};tell(true)}CUR=t;go(s||0)}
+function go(s){STEP=s;KEYH=null;ALINES=null;stopAudio();dropRec();try{speechSynthesis.cancel()}catch(e){}
+  const t=CUR,r=got(t.id),v=$('app'),ok=[r.s[0],r.s[1],r.s[2],r.lv];
+  v.innerHTML='<button type="button" class="bk" id="bk">← All texts</button><h2 class="ttl" style="letter-spacing:0;text-transform:none;color:var(--ink)">'+esc(t.zh)+'</h2><p class="meta">'+esc(t.en)+' · '+meta(t)+'</p>'+
+    '<div class="steps" role="group" aria-label="Steps">'+STEPS.map((x,i)=>'<button type="button" data-s="'+i+'" aria-pressed="'+(i===s)+'" class="'+(ok[i]?'ok':'')+'"><b>'+x[0]+'</b> '+x[1]+'</button>').join('')+'</div><div id="st"></div>';
+  $('bk').onclick=()=>home();v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go(+b.dataset.s));
+  [stRead,stOrder,stHelp,stFree][s]($('st'),t);stats();scrollTo(0,0)}
+function done(i){const r=rec(CUR.id);r.s[i]=1;save();const b=document.querySelector('.steps [data-s="'+i+'"]');if(b)b.classList.add('ok')}
+
+/* ---------- 1 · read ---------- */
+function stRead(v,t){const draw=()=>{v.innerHTML='';
+    v.insertAdjacentHTML('beforeend',t.a?'<div class="row" style="margin-bottom:10px"><button type="button" class="btn pri" id="playall">▶ Play the text</button><button type="button" class="btn" id="o1">Open in 听力 1</button></div><p class="fb bad" id="aerr" hidden>The recording could not be loaded. Check your connection and try again.</p>'
+      :'<div class="fb good" style="margin-bottom:10px">📖 First read the original in your book, <b>p. '+t.pg+'</b>'+(t.fr?' (« '+esc(t.fr)+' »)':'')+'. Below is a shorter version in simple Chinese: this is about what your own retelling can sound like.</div>'+(canSpeak()?'<div class="row" style="margin-bottom:10px"><button type="button" class="btn" data-say="all">🔊 Listen (device voice)</button></div>':''));
+    v.appendChild(opts(draw));
+    const L=t.a?linesOf(t):null;ALINES=L;
+    v.insertAdjacentHTML('beforeend',t.ev.map((e,i)=>'<section class="part"><div class="ph"><span class="no">'+(i+1)+'</span><div class="pt">'+esc(e.z)+'<div class="en">'+esc(e.e)+'</div></div>'+(L?'<button type="button" class="spk" data-p="'+i+'" aria-label="Play part '+(i+1)+'">▶</button>':canSpeak()?'<button type="button" class="spk" data-say="'+i+'" aria-label="Listen to part '+(i+1)+'">🔊</button>':'')+'</div>'+
+      (L?L.slice(e.r[0],e.r[1]+1).map((l,k)=>'<p class="ln" data-i="'+(e.r[0]+k)+'">'+esc(l[2])+'</p>'+(S.o.py?'<div class="py">'+esc(l[3])+'</div>':'')+(S.o.en?'<div class="en">'+esc(l[4])+'</div>':'')).join('')
+        :'<p class="ln">'+esc(e.m)+'</p>'+(S.o.py?'<div class="py">'+esc(e.mp)+'</div>':'')+(S.o.en?'<div class="en">'+esc(e.me)+'</div>':''))+
+      '<div class="kws">'+e.k.map(k=>kwH(k)).join('')+'</div></section>').join('')+
+      '<p class="note">💡 '+esc(t.pt)+'</p>'+
+      (L?'<details><summary>A short retelling in simple Chinese</summary><div style="display:grid;gap:12px;margin-top:6px">'+(canSpeak()?'<div><button type="button" class="btn" data-say="all">🔊 Listen (device voice)</button></div>':'')+t.ev.map(e=>modH(e)).join('')+'</div></details>':'')+
+      '<div class="row" style="margin-top:16px"><button type="button" class="btn pri" id="nx">I’ve read it: put it in order →</button></div><p class="kbh">Tap a key word for its pinyin and meaning.</p>');
+    if(L){$('playall').onclick=()=>{if(!AU.paused){AU.pause();return}play(t.a,L[t.ev[0].r[0]][0],0)};$('o1').onclick=()=>{const w=shell();if(w)w.__dpOpenRec('zhl',t.a)};if(!shell())$('o1').hidden=true;
+      v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const e=t.ev[+b.dataset.p];play(t.a,L[e.r[0]][0],L[e.r[1]][1])});
+      v.querySelectorAll('.ln[data-i]').forEach(p=>p.onclick=()=>{const l=L[+p.dataset.i];play(t.a,l[0],l[1])})}
+    $('nx').onclick=()=>{done(0);go(1)}};
+  draw()}
+
+/* ---------- 2 · put the events in order ---------- */
+function stOrder(v,t){const n=t.ev.length;let ord=shuffle(t.ev.map((_,i)=>i));for(let k=0;k<20&&ord.filter((x,i)=>x===i).length>1;k++)ord=shuffle(ord);
+  let sel=[],over=false;
+  function draw(res){v.innerHTML='<p class="lede">What happens first? Tap the events in the right order. Tap again to undo.</p><div class="evs">'+ord.map((x,k)=>{const p=sel.indexOf(x),good=res&&p===x;
+      return '<button type="button" class="ev'+(res?good?' good':' bad':p>=0?' sel':'')+'" data-x="'+x+'"'+(res?' disabled':'')+'><span class="no'+(p<0?' off':'')+'">'+(p<0?'':p+1)+'</span><span class="x">'+esc(t.ev[x].z)+(res||S.o.en?'<div class="en">'+esc(t.ev[x].e)+'</div>':'')+'</span>'+(res&&good?'<span class="r" style="color:var(--ok)">✓</span>':res?'<span class="r">should be '+(x+1)+'</span>':'')+'</button>'}).join('')+'</div><div id="fb" style="margin-top:12px"></div>';
+    if(!res){v.querySelectorAll('.ev').forEach(b=>b.onclick=()=>{const x=+b.dataset.x,p=sel.indexOf(x);if(p>=0)sel.splice(p);else sel.push(x);if(sel.length===n)check();else{draw();const c=v.querySelector('[data-x="'+x+'"]');if(c)c.focus({preventScroll:true})}});return}
+    const ok=sel.every((x,i)=>x===i);
+    $('fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'<b>Right order!</b> Now tell each part in your own words.':'<b>Not quite.</b> Look at the right numbers, then try again.')+'</div><div class="row" style="margin-top:10px">'+(ok?'<button type="button" class="btn pri" id="nx">Retell it with help →</button>':'<button type="button" class="btn pri" id="nx">Try again</button><button type="button" class="btn" id="sk">Go on anyway</button>')+'</div>';
+    $('nx').onclick=()=>ok?go(2):stOrder(v,t);if($('sk'))$('sk').onclick=()=>go(2);$('nx').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})}
+  function check(){over=true;if(sel.every((x,i)=>x===i))done(1);draw(true)}
+  KEYH=e=>{const d=+e.key;if(!over&&d&&d<=n){e.preventDefault();const b=v.querySelectorAll('.ev')[d-1];if(b)b.click()}};
+  draw()}
+
+/* ---------- 3 · with help: part by part from the key words, then the whole text from the outline ---------- */
+function stHelp(v,t){let q=t.ev.map((_,i)=>i),i=0,again=[],all=false;
+  function card(){if(i>=q.length){if(again.length){q=again;again=[];i=0}else return outline()}
+    const x=q[i],e=t.ev[x];
+    v.innerHTML='<div class="card"><div class="prog"><span>Part '+(x+1)+' of '+t.ev.length+'</span><span class="pbar"><i style="width:'+Math.round(i/q.length*100)+'%"></i></span></div><div class="sub">Tell this part aloud in your own words. Use the key words.</div><div class="cue">'+esc(e.z)+'<div class="en" style="font-weight:400">'+esc(e.e)+'</div></div><div class="kws'+(all?' all':'')+'">'+e.k.map(k=>kwH(k)).join('')+'</div><div id="fb"><div class="row"><button type="button" class="btn pri" id="nx">Compare</button><button type="button" class="btn" id="al" aria-pressed="'+all+'">'+(all?'Hide':'Show')+' pinyin and meaning</button></div></div></div><div class="row" style="margin-top:12px"><button type="button" class="btn" id="ol">Skip to the outline →</button></div>';
+    $('al').onclick=()=>{all=!all;card()};$('ol').onclick=outline;
+    $('nx').onclick=()=>{$('fb').innerHTML=modH(e,true)+'<p class="sub" style="margin:10px 0">Your version doesn’t have to be the same. Did you say the main point, in correct sentences?</p><div class="row"><button type="button" class="btn pri" id="y">Yes, I said it</button><button type="button" class="btn" id="n">Not yet</button>'+(canSpeak()?'<button type="button" class="spk" data-say="'+x+'" aria-label="Listen">🔊</button>':'')+'</div>';
+      $('y').onclick=()=>{i++;card()};$('n').onclick=()=>{again.push(x);i++;card()};$('y').focus({preventScroll:true})}}
+  function outline(){v.innerHTML='<div class="card"><div class="sub">Now the whole text. Use only this outline.</div><ol class="sk">'+t.ev.map((e,k)=>'<li><span class="no">'+(k+1)+'</span><span>'+esc(e.z)+'</span></li>').join('')+'</ol><div id="rh"></div><div class="row"><button type="button" class="btn pri" id="nx">Compare</button><button type="button" class="btn" id="pp">← Part by part</button></div></div>';
+    recBox($('rh'));$('pp').onclick=()=>stHelp(v,t);$('nx').onclick=()=>compare(v,t,2);KEYH=ent}
+  const ent=e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY'){const b=$('nx');if(b){e.preventDefault();b.click()}}};KEYH=ent;
+  card()}
+
+/* ---------- 4 · from memory ---------- */
+function stFree(v,t){const r=got(t.id),early=r.lv&&!isDue(t.id);
+  v.innerHTML='<div class="card"><div class="sub">Tell the whole text without help, as in the exam. Take one to two minutes.</div><div class="cue">请用自己的话讲一讲这篇课文。</div>'+
+    (r.weak.length?'<details><summary>Last time you missed '+r.weak.length+' part'+(r.weak.length>1?'s':'')+' (a small hint)</summary><ol class="sk" style="margin-top:6px">'+r.weak.map(k=>'<li><span class="no">'+(k+1)+'</span><span>'+esc(t.ev[k].z)+'</span></li>').join('')+'</ol></details>':'')+
+    '<div id="rh"></div><div class="row"><button type="button" class="btn pri" id="nx">Compare</button></div>'+(early?'<p class="sub">This review isn’t due yet. Practise as often as you like: the date only moves on when it is due.</p>':'')+'</div>';
+  recBox($('rh'));$('nx').onclick=()=>compare(v,t,3);
+  KEYH=e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY'){e.preventDefault();$('nx').click()}}}
+
+/* ---------- compare with the model, part by part ---------- */
+const han=s=>(String(s).match(/[㐀-鿿〇]/g)||[]).length;
+const hit=(k,x)=>{let i=0;return k[0].split('…').every(p=>{const j=x.indexOf(p,i);if(j<0)return false;i=j+p.length;return true})};
+function compare(v,t,step){if(MR&&MR.state==='recording'){const m=MR;m.addEventListener('stop',()=>setTimeout(()=>compare(v,t,step),0),{once:true});m.stop();return}
+  const x=($('tx')?$('tx').value:'').trim(),u=RURL;stopAudio();try{speechSynthesis.cancel()}catch(e){}
+  /* a part counts as said when half of its key words are in what you wrote; you can always change the tick */
+  const pre=t.ev.map(e=>!!x&&e.k.filter(k=>hit(k,x)).length>=e.k.length/2);
+  v.innerHTML='<div class="card">'+(u?'<div class="sub">Listen to yourself and tick what you said.</div><audio controls src="'+u+'"></audio>':x?'<div class="sub">Your text, '+han(x)+' characters. Parts with at least half of their key words are ticked already: change them if you said it another way.</div>':'<div class="sub">Tick the parts you told.</div>')+
+    (x?'<p class="ln" style="white-space:pre-wrap">'+esc(x)+'</p>':'')+
+    '<div>'+t.ev.map((e,i)=>'<label class="ck"><input type="checkbox" data-c="'+i+'"'+(pre[i]?' checked':'')+'><span style="min-width:0"><b class="han">'+(i+1)+' · '+esc(e.z)+'</b>'+modH(e)+(x?'<span class="kws">'+e.k.map(k=>kwH(k,hit(k,x)?'hit':'mis')).join('')+'</span>':'')+'</span></label>').join('')+'</div>'+
+    '<div class="row"><button type="button" class="btn pri" id="nx">Save the result</button>'+(x?'<button type="button" class="btn" id="cp">⧉ Copy for correction</button>':'')+(canSpeak()?'<button type="button" class="btn" data-say="all">🔊 Model</button>':'')+'</div><p class="sub" id="cm" hidden></p></div>';
+  v.insertBefore(opts(()=>{const c=[...v.querySelectorAll('[data-c]')].map(b=>b.checked);redo(c)}),v.firstChild);
+  const redo=c=>{v.querySelectorAll('.ck .mod').forEach((m,i)=>{m.outerHTML=modH(t.ev[i])});v.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(!!S.o[b.dataset.o])))};
+  if($('cp'))$('cp').onclick=()=>copy(ask(t,x),$('cm'));
+  $('nx').onclick=()=>result(v,t,step,[...v.querySelectorAll('[data-c]')].map(b=>b.checked));
+  KEYH=null;scrollTo(0,Math.max(0,v.getBoundingClientRect().top+scrollY-70))}
+function ask(t,x){return 'I am learning Chinese (about HSK 3–4). For an exam I have to retell this text in my own words: 《'+t.zh+'》 ('+t.en+').\n\nMy retelling:\n'+x+'\n\nWhat the text says, in short:\n'+t.ev.map((e,i)=>(i+1)+'. '+e.m).join('\n')+
+  '\n\nPlease 1) correct my Chinese, keeping my own words and my level; 2) tell me which important points are missing or wrong; 3) list every correction on its own line as\nERR: wrong => right | type | explanation'}
+function copy(s,m){const ok=()=>{m.hidden=false;m.textContent='Copied. Paste it into Claude or send it to your teacher. The answer’s ERR lines can go into 写作 → 批改.'},no=()=>{m.hidden=false;m.textContent='Copying isn’t possible here. Select your text and copy it by hand.'};
+  const old=()=>{try{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const k=document.execCommand('copy');a.remove();k?ok():no()}catch(e){no()}};
+  try{navigator.clipboard?navigator.clipboard.writeText(s).then(ok,old):old()}catch(e){old()}}
+function result(v,t,step,c){const n=c.length,k=c.filter(Boolean).length,ok=k/n>=PASS,r=rec(t.id),d=today(),weak=c.map((x,i)=>x?-1:i).filter(i=>i>=0);let msg;
+  r.weak=weak;
+  if(step===2){if(ok)done(2);msg=ok?'Good. Now try it without any help.':'Tell the missing parts again, then the whole text.'}
+  else{if(ok){if(!r.lv||r.due<=d){r.lv++;r.due=d+IV[Math.min(r.lv,IV.length-1)]}}
+      else{r.lv=Math.max(0,r.lv-1);r.due=d+1}
+      r.last=d;const m=r.due-d;msg=ok?(r.lv>=2?'You can retell this text.':'Told from memory once. When you manage it again on another day, it counts as learnt.')+' It comes back '+(m===1?'tomorrow':'in '+m+' days')+'.':'It comes back tomorrow. Practise the missing parts first.'}
+  save();dropRec();
+  v.innerHTML='<div class="card"><div class="sum">'+k+' / '+n+' parts</div><p style="margin:0">'+msg+'</p>'+(weak.length?'<div><div class="sub">Missing:</div><ol class="sk" style="margin-top:6px">'+weak.map(i=>'<li><span class="no">'+(i+1)+'</span><span>'+esc(t.ev[i].z)+'</span></li>').join('')+'</ol></div>':'')+
+    '<div class="row">'+(step===2&&ok?'<button type="button" class="btn pri" id="nx">Retell from memory →</button>':!ok?'<button type="button" class="btn pri" id="nx">Practise with help</button>':'<button type="button" class="btn pri" id="nx">All texts</button>')+'<button type="button" class="btn" id="ag">Once more</button></div></div>';
+  $('nx').onclick=()=>step===2&&ok?go(3):!ok?go(2):home();$('ag').onclick=()=>go(step);
+  document.querySelectorAll('.steps [data-s]').forEach((b,i)=>b.classList.toggle('ok',!!(i<3?r.s[i]:r.lv)));
+  stats();$('nx').focus({preventScroll:true});scrollTo(0,0)}
+
+/* ---------- keys & start ---------- */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;if(KEYH)KEYH(e)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+window.__dpJump=sec=>{if(BY[sec])openT(BY[sec],0)};
+Promise.all([get('zhret-data.json'),get('listening-data.json')]).then(([d,l])=>{D=d;L1=l.p;D.t.forEach(t=>BY[t.id]=t);
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();S.t=S.t||{};S.o=Object.assign({py:0,en:0,f:'all'},S.o||{});home()},
+  ()=>{$('app').innerHTML='<p class="fb bad">The texts could not be loaded. Check your connection and reload.</p>'});
+</script>
+</body></html>
