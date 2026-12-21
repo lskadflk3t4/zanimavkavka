@@ -9,10 +9,13 @@
 /* actions the real pictures show that the generator never drew (the word must be in the deck) */
 var FTACT={'弹钢琴':'sit','下棋':'sit','玩游戏':'sit','上网':'sit','种花':'stand','穿衣服':'stand','检查':'stand','帮忙':'stand','观察':'stand','送货':'stand',
   '推':'stand','拉':'stand','爬山':'stand','切':'stand','打开':'stand','关':'stand','拿':'stand','放':'stand','搬':'stand','给':'stand','接':'stand','扔':'stand','听':'stand','问':'stand','起床':'sit','锻炼':'stand','洗衣服':'stand','旅行':'stand','开车':'sit','挥手':'stand',
-  '听音乐':'sit','看手机':'stand','倒':'stand','称':'stand','指':'stand','问路':'stand','看地图':'stand','想':'sit','修理':'sit'};
+  '听音乐':'sit','看手机':'stand','倒':'stand','称':'stand','指':'stand','问路':'stand','看地图':'stand','想':'sit','修理':'sit',
+  '点菜':'stand','排队':'stand','上车':'stand','打车':'stand','停车':'sit','脱':'stand','戴':'stand','扫':'stand','擦':'stand','拖地':'stand','游泳':'stand'};
 Object.keys(FTACT).forEach(function(a){if(!ACTS[a])ACTS[a]={pose:FTACT[a]}});
-/* materials and patterns are asked for by name only (no "the triangle is left of the metal") */
-var FTQW=['玻璃','金属','木头','布','圆点','条纹','格子','一半'];
+/* materials, patterns, times, seasons and areas are asked for by name only (no "the triangle is left of the metal") */
+var FTQW=['玻璃','金属','木头','布','圆点','条纹','格子','一半','颜色','早上','中午','下午','晚上','半夜','春天','夏天','秋天','冬天','海','海边','沙滩','河','饭馆','快餐','停车场','路口','马路','车站'];
+/* actions too close to tell apart in a picture: never offered as the wrong answer for each other */
+[['听音乐','听'],['看手机','上网','打电话'],['看地图','旅行'],['问路','问','聊天'],['扫','擦','拖地','打扫'],['付款','购物','排队'],['排队','等'],['点菜','指'],['上车','走路'],['脱','戴','穿衣服','试穿'],['停车','开车'],['称','工作'],['修理','工作']].forEach(function(g){var i=CONFG.push(g)-1;g.forEach(function(w){(CONFM[w]=CONFM[w]||[]).push(i)})});
 var FTMW=/*@@FTMW@@*/{},FTD=/*@@FTD@@*/{},FTBASE=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/':'pic/zhv/',FTBAD=[];
 /* places that exist only as real pictures (no generated version): added after the airport. "at" is how the place stands in a
    sentence (哥哥在山上爬山) when its name alone would not do. */

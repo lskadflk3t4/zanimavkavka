@@ -1920,3 +1920,76 @@ nach dem Weg fragen	спра'шивать доро'гу
 auf die Karte schauen	смотре'ть на ка'рту
 etwas reparieren	чини'ть
 nachdenken	ду'мать
+der Baozi	бао'цзы|м
+die Teigtasche	пельме'нь|м
+der gekochte Reis	варёный рис
+das Fleisch	мя'со
+die Gaststätte	закусо'чная
+Essen bestellen	зака'зывать еду'
+sauer	ки'слый
+bitter	го'рький
+scharf	о'стрый
+salzig	солёный
+der Zucker	са'хар
+die Chips	чи'псы|мн
+der Hamburger	га'мбургер
+die Pommes	карто'фель фри|м
+das Essen zum Mitnehmen	еда' навы'нос
+das Fast Food	фастфу'д
+Schlange stehen	стоя'ть в о'череди
+der Linienbus	городско'й авто'бус
+die Haltestelle	остано'вка
+der Sitzplatz	сиде'нье
+einsteigen	сади'ться в авто'бус
+ein Taxi nehmen	лови'ть такси'
+die Fahrbahn	прое'зжая часть|ж
+die Kreuzung	перекрёсток
+der Fußgänger	пешехо'д
+der Zebrastreifen	пешехо'дный перехо'д
+der Parkplatz	парко'вка
+parken	паркова'ться
+die Fahrkarte	биле'т
+der Wintermantel	пальто'
+die Schuhe	о'бувь|ж
+die Socken	носки'|мн
+die Brille	очки'|мн
+das Schuhregal	по'лка для о'буви
+ausziehen	снима'ть
+aufsetzen	надева'ть
+passend	подходя'щий
+die Farbe	цвет
+der Müll	му'сор
+der Besen	метла'
+der Lappen	тря'пка
+der Wischmopp	шва'бра
+der Eimer	ведро'
+fegen	подмета'ть
+abwischen	вытира'ть
+den Boden wischen	мыть пол
+der Morgen	у'тро
+der Mittag	по'лдень|м
+der Nachmittag	вре'мя по'сле обе'да
+der Abend	ве'чер
+die Mitternacht	по'лночь|ж
+regnen	идёт дождь
+schneien	идёт снег
+angenehm warm	тёплый
+angenehm kühl	прохла'дный
+das Meeresufer	побере'жье
+der Strand	пляж
+die Brücke	мост
+der alte Mensch	пожило'й челове'к
+das Kind	ребёнок
+der Junge	ма'льчик
+das Mädchen	де'вочка
+der Luftballon	возду'шный ша'рик
+eins	оди'н
+zwei	два
+drei	три
+vier	четы'ре
+fünf	пять
+sechs	шесть
+sieben	семь
+acht	во'семь
+neun	де'вять
+zehn	де'сять

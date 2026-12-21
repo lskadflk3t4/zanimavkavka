@@ -1994,3 +1994,81 @@ Er fragt einen Mann nach dem Weg.	Он спрашивает у мужчины д
 Er schaut auf die Karte, um den Weg zu finden.	Он смотрит на карту, чтобы найти дорогу.
 Er repariert die Kopfhörer.	Он чинит наушники.
 Er denkt über diese Frage nach.	Он думает над этим вопросом.
+Zum Frühstück habe ich zwei Baozi gegessen.	На завтрак я съел два баоцзы.
+Zum Frühlingsfest essen wir Teigtaschen.	На Новый год мы едим пельмени.
+Ich esse jeden Tag Reis.	Я каждый день ем рис.
+Ich esse kein Fleisch.	Я не ем мясо.
+Die Nudeln in dieser Gaststätte sind sehr lecker.	В этой закусочной очень вкусная лапша.
+Herr Ober, wir möchten bestellen.	Официант, мы хотим сделать заказ.
+Dieser Kaffee ist zu bitter.	Этот кофе слишком горький.
+Dieses Gericht ist sehr scharf.	Это блюдо очень острое.
+Diese Suppe ist zu salzig.	Этот суп слишком солёный.
+Möchtest du Zucker in den Kaffee?	Положить сахар в кофе?
+Chips sind sehr salzig.	Чипсы очень солёные.
+Er hat mittags einen Hamburger gegessen.	Он съел на обед гамбургер.
+Ich möchte eine Portion Pommes.	Я хочу порцию картофеля фри.
+Heute Abend bestellen wir Essen nach Hause.	Сегодня вечером закажем еду на дом.
+Ich esse nicht oft Fast Food.	Я нечасто ем фастфуд.
+Alle stehen Schlange, um einzusteigen.	Все стоят в очереди на посадку.
+Ich fahre jeden Tag mit dem Bus zur Arbeit.	Я каждый день езжу на работу на автобусе.
+Die Haltestelle ist gleich da vorne.	Остановка прямо впереди.
+Im Bus sind noch viele Plätze frei.	В автобусе ещё много свободных мест.
+Bitte stellen Sie sich zum Einsteigen an.	Пожалуйста, садитесь в автобус по очереди.
+Es ist zu spät, nehmen wir ein Taxi nach Hause.	Уже поздно, поедем домой на такси.
+Beim Überqueren der Straße muss man aufpassen.	Переходя дорогу, будь осторожен.
+An der Kreuzung gehst du nach rechts.	На перекрёстке иди направо.
+Die Fußgänger überqueren gerade die Straße.	Пешеходы переходят дорогу.
+Über die Straße geht man auf dem Zebrastreifen.	Дорогу переходят по пешеходному переходу.
+Auf dem Parkplatz stehen viele Autos.	На парковке много машин.
+Hier darf man nicht parken.	Здесь нельзя парковаться.
+Ich habe zwei Fahrkarten gekauft.	Я купил два билета.
+Im Winter zieht man draußen einen Mantel an.	Зимой на улицу надевают пальто.
+Bitte zieh an der Tür die Schuhe aus.	Пожалуйста, снимай обувь у двери.
+Dieses Paar Socken ist rot.	Эта пара носков красная.
+Papa liest mit Brille Zeitung.	Папа читает газету в очках.
+Im Schuhregal stehen viele Schuhe.	На полке для обуви много обуви.
+Er zog gleich an der Tür den Mantel aus.	Он снял пальто сразу у двери.
+Draußen ist es kalt, setz eine Mütze auf.	На улице холодно, надень шапку.
+Dieses Kleidungsstück passt gut.	Эта одежда хорошо подходит.
+Welche Farbe magst du?	Какой цвет тебе нравится?
+Bitte wirf den Müll in den Mülleimer.	Пожалуйста, выброси мусор в ведро.
+Sie fegt den Boden mit dem Besen.	Она подметает пол метлой.
+Er wischt den Tisch mit einem Lappen ab.	Он вытирает стол тряпкой.
+Der Wischmopp steht neben dem Eimer.	Швабра стоит рядом с ведром.
+Der Eimer ist halb voll Wasser.	В ведре полведра воды.
+Sie fegt den Boden.	Она подметает пол.
+Er hat den Tisch sauber gewischt.	Он вытер стол начисто.
+Ich wische einmal pro Woche den Boden.	Я мою пол раз в неделю.
+Ich stehe morgens um sechs Uhr auf.	Я встаю в шесть утра.
+Wir essen mittags um zwölf.	Мы обедаем в двенадцать часов дня.
+Die Kinder haben nachmittags um vier Schulschluss.	Дети заканчивают учёбу в четыре часа дня.
+Abends lese ich zu Hause.	Вечером я читаю дома.
+Er kam erst um Mitternacht nach Hause.	Он вернулся домой только в полночь.
+Draußen regnet es.	На улице идёт дождь.
+Im Winter schneit es hier oft.	Зимой здесь часто идёт снег.
+Heute ist es schön warm.	Сегодня тёплая погода.
+Im Herbst ist es angenehm kühl.	Осенью прохладно.
+Ich schwimme gern im Meer.	Я люблю плавать в море.
+Im Sommer fahren wir ans Meer.	Летом мы ездим на море.
+Die Kinder spielen am Strand.	Дети играют на пляже.
+Über den Fluss führt eine Brücke.	Через реку есть мост.
+Im Frühling blühen alle Blumen.	Весной распускаются все цветы.
+Im Sommer gehe ich oft schwimmen.	Летом я часто хожу плавать.
+Im Herbst sind die Blätter gelb.	Осенью листья жёлтые.
+Im Winter trinke ich gern heißen Tee.	Зимой я люблю пить горячий чай.
+Wir sollen alten Menschen helfen.	Мы должны помогать пожилым людям.
+Dieses Kind ist drei Jahre alt.	Этому ребёнку три года.
+Der Junge dort spielt Fußball.	Тот мальчик играет в футбол.
+Das Mädchen dort singt.	Та девочка поёт.
+Der Mann dort ist mein Lehrer.	Тот мужчина — мой учитель.
+Die Frau dort ist Ärztin.	Та женщина — врач.
+Das Kind hält einen roten Luftballon.	У ребёнка в руке красный шарик.
+Heute ist der zweite Februar.	Сегодня второе февраля.
+Auf dem Tisch liegen drei Äpfel.	На столе три яблока.
+Unsere Familie hat vier Personen.	В нашей семье четыре человека.
+Ich habe fünf Eier gekauft.	Я купил пять яиц.
+Er steht um sechs Uhr auf.	Он встаёт в шесть часов.
+Eine Woche hat sieben Tage.	В неделе семь дней.
+Mein Unterricht beginnt um acht.	У меня занятия в восемь.
+Jetzt ist es neun Uhr.	Сейчас девять часов.
+Ich habe zehn Yuan.	У меня десять юаней.

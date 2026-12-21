@@ -58,7 +58,7 @@ def parse(path):
                 if not os.path.exists(f): sys.exit('missing picture file ' + f)
     return {p: L for p, L in out.items() if L}
 
-UNCOUNT = set('面粉 油 盐 胡椒 洗衣液 木头 玻璃 金属 布 汤'.split())   # have a measure word in words.tsv, but are not counted (三个油)
+UNCOUNT = set('面粉 油 盐 胡椒 洗衣液 木头 玻璃 金属 布 汤 肉 米饭 糖 垃圾 快餐 外卖 薯片 薯条 海 沙滩 颜色'.split())   # have a measure word in words.tsv, but are not counted (三个油)
 
 def words(path):
     """words.tsv → deck entries (marked src:'pic') and measure words of the countable ones"""
