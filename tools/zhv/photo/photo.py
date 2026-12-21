@@ -33,10 +33,22 @@ def states(path):
         for x in (r[6] if len(r) > 6 else '').split(';'):
             x = x.strip()
             if x: w, d, u = x.split('='); by[w] = [d, u]
-        assert kind in ('很', '了', '的'), 'states.tsv line %d: 很, 了 or 的' % ln
+        assert kind in ('很', '了', '的', '有'), 'states.tsv line %d: 很, 了, 的 or 有' % ln
         out[zh] = {'k': kind, 'a': '' if anti == '-' else anti, 'g': '' if near == '-' else near, 'de': de, 'ru': ru, 'by': by}
     return out
 STATES = states(os.path.join(HERE, 'states.tsv'))
+def tags(path):
+    """tags.tsv: what a whole picture can be asked about (photos.txt: = 冬天 安静) – Chinese, kind (season time weather atmo),
+    Chinese sentence, German answer, German sentence, Russian answer, Russian sentence"""
+    out = {}
+    for ln, raw in enumerate(open(path, encoding='utf-8'), 1):
+        if raw.startswith('#') or not raw.strip(): continue
+        r = raw.rstrip('\n').split('\t')
+        if len(r) != 7: sys.exit('tags.tsv line %d: %d columns, not 7' % (ln, len(r)))
+        assert r[1] in ('season', 'time', 'weather', 'atmo'), 'tags.tsv line %d: kind' % ln
+        out[r[0]] = {'k': r[1], 'zh': r[2], 'de': r[3], 'des': r[4], 'ru': r[5].replace("'", '\u0301'), 'rus': r[6].replace("'", '\u0301')}
+    return out
+TAGS = tags(os.path.join(HERE, 'tags.tsv'))
 def ru4(w):
     """Russian adjective in the four forms (masculine, feminine, neuter, plural); a phrase or a verb stays as it is"""
     if w.endswith('ся') and ' ' not in w: return [x + 'ся' for x in ru4(w[:-2])]   # обрушившийся → обрушившаяся …
@@ -62,6 +74,10 @@ def parse(path):
                 assert place in out and name not in names, 'bad or repeated picture name'
                 names.add(name); cur = {'f': name, 't': [], 'p': [], 's': []}; out[place].append(cur)
             elif a[0] == '~': cur['s'] += a[1:]
+            elif a[0] == '=':
+                for x in a[1:]:
+                    if x.startswith('loc:'): cur['loc'] = x[4:]
+                    else: assert x in TAGS, 'unknown picture tag ' + x + ' (add it to tags.tsv)'; cur.setdefault('g', []).append(x)
             elif a[0] == 'P':
                 b = [int(x) for x in a[3:7]]; assert b[0] < b[2] <= 1200 and b[1] < b[3] <= 800 and min(b) >= 0
                 assert a[1] not in [p[0] for p in cur['p']], 'same person twice'
@@ -82,7 +98,9 @@ def parse(path):
                     elif x in BARE: o['r'] = x
                     elif x.startswith('c:'): o['c'] = x[2:]
                     elif x.startswith('n:'): o['n'] = int(x[2:]); assert 2 <= o['n'] <= 6
-                    elif x.startswith('s:'): o['s'] = x[2:]; assert o['s'] in STATES, 'unknown state ' + o['s'] + ' (add it to states.tsv)'
+                    elif x.startswith('s:'):
+                        o['s'] = x[2:].split(',')
+                        for y in o['s']: assert y in STATES, 'unknown state ' + y + ' (add it to states.tsv)'
                     else:
                         k, w = x.split(':'); assert k in RELS; o['r'] = k; o['o'] = w
                 cur['t'].append([a[0]] + b + ([o] if o else []))
@@ -143,7 +161,7 @@ def main():
     new, mw = words(os.path.join(HERE, 'words.tsv')); s, added = deck(s, new)
     s = strip(strip(s, 'zhv-photo1'), 'zhv-photo2')
     assert s.count(A1) == 1 and s.count(END) == 1
-    s = s.replace(A1, block('zhv-photo1', rd('photo1.js').replace('/*@@FTD@@*/{}', j).replace('/*@@FTMW@@*/{}', json.dumps(mw, ensure_ascii=False, separators=(',', ':'))).replace('/*@@FTST@@*/{}', json.dumps(ftst(), ensure_ascii=False, separators=(',', ':')))) + A1)
+    s = s.replace(A1, block('zhv-photo1', rd('photo1.js').replace('/*@@FTD@@*/{}', j).replace('/*@@FTMW@@*/{}', json.dumps(mw, ensure_ascii=False, separators=(',', ':'))).replace('/*@@FTST@@*/{}', json.dumps(ftst(), ensure_ascii=False, separators=(',', ':'))).replace('/*@@FTTAG@@*/{}', json.dumps(TAGS, ensure_ascii=False, separators=(',', ':')))) + A1)
     s = s.replace(END, END + '\n' + block('zhv-photo2', rd('photo2.js')).rstrip('\n'))
     mb = str(round(size / 1048576))
     PATCH = [  # (old, new) – small adjustments elsewhere in the app; each is applied once and recognised when already there

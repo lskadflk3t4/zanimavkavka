@@ -1,0 +1,25 @@
+# 看图: what a whole picture can be asked about (photos.txt: a line "= 冬天 安静 loc:码头"). Read by photo.py.
+# Columns, tab-separated: Chinese (a deck word) · kind: season, time, weather or atmo (what it is like there) · Chinese sentence ·
+#   German answer · German sentence · Russian answer · Russian sentence (' after the stressed vowel)
+春天	season	现在是春天。	Frühling	Es ist Frühling.	весна'	Сейча'с весна'.
+夏天	season	现在是夏天。	Sommer	Es ist Sommer.	ле'то	Сейча'с ле'то.
+秋天	season	现在是秋天。	Herbst	Es ist Herbst.	о'сень	Сейча'с о'сень.
+冬天	season	现在是冬天。	Winter	Es ist Winter.	зима'	Сейча'с зима'.
+早上	time	现在是早上。	Morgen	Es ist Morgen.	у'тро	Сейча'с у'тро.
+中午	time	现在是中午。	Mittag	Es ist Mittag.	по'лдень	Сейча'с по'лдень.
+下午	time	现在是下午。	Nachmittag	Es ist Nachmittag.	день	Сейча'с день.
+晚上	time	现在是晚上。	Abend	Es ist Abend.	ве'чер	Сейча'с ве'чер.
+下雨	weather	外面在下雨。	Es regnet.	Es regnet.	Идёт дождь.	Идёт дождь.
+下雪	weather	外面在下雪。	Es schneit.	Es schneit.	Идёт снег.	Идёт снег.
+刮风	weather	外面在刮风。	Es ist windig.	Es ist windig.	Ду'ет ве'тер.	Ду'ет ве'тер.
+晴天	weather	今天是晴天。	Die Sonne scheint.	Die Sonne scheint.	Со'лнечно.	Со'лнечно.
+阴天	weather	今天是阴天。	Es ist bewölkt.	Es ist bewölkt.	Па'смурно.	Па'смурно.
+热	weather	天气很热。	Es ist heiß.	Es ist heiß.	Жа'рко.	Жа'рко.
+冷	weather	天气很冷。	Es ist kalt.	Es ist kalt.	Хо'лодно.	Хо'лодно.
+热闹	atmo	这儿很热闹。	lebhaft	Hier ist es lebhaft.	шу'мно и ве'село	Здесь шу'мно и ве'село.
+安静	atmo	这儿很安静。	ruhig	Hier ist es ruhig.	ти'хо	Здесь ти'хо.
+忙	atmo	这儿很忙。	hektisch	Hier ist es hektisch.	суетли'во	Здесь суетли'во.
+乱	atmo	这儿很乱。	unordentlich	Hier ist es unordentlich.	беспоря'док	Здесь беспоря'док.
+舒服	atmo	这儿很舒服。	gemütlich	Hier ist es gemütlich.	ую'тно	Здесь ую'тно.
+危险	atmo	这儿很危险。	gefährlich	Hier ist es gefährlich.	опа'сно	Здесь опа'сно.
+紧张	atmo	这儿的气氛很紧张。	angespannt	Die Stimmung ist angespannt.	напряжённо	Здесь напряжённо.

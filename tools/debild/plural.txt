@@ -347,3 +347,8 @@ Bürste Bürsten
 Stock Stöcke
 Fliese Fliesen
 Lupe Lupen
+Fleck Flecken
+Loch Löcher
+Flicken Flicken
+Macke Macken
+Kratzer Kratzer

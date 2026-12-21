@@ -6,7 +6,7 @@ var ftLast={},ftWordsC={};
 function ftCol(h){if(!h)return null;var k;for(k in COLORS)if(COLORS[k]===h)return k;for(k in EXTCOL)if(EXTCOL[k]===h)return k;return null}
 function ftMake(scene,i,seed){var ph=scene.ft[i],els=[],rnd=rng((seed>>>0)+i*7919+1);
   ph.t.forEach(function(t){var b=t.b.slice(),w=SP[t.k].w;if(!w)return;var cw=t.n>1?null:ftCol(t.hex);
-    els.push({t:'sp',key:t.k,x:b[0]+b[2]/2,y:b[1]+b[3],sc:1,n:t.n,f:0,z:b[1]+b[3],hex:t.hex,cw:cw&&WORDS[cw]?cw:null,word:w,box:b,nohs:t.x?1:undefined,fixed:1,ftk:t,st:t.st&&FTST[t.st]?t.st:undefined,zw:t.zw,ftq:SP[t.k].q||typeof pxNoun==='function'&&!pxNoun(w)?1:undefined})});
+    els.push({t:'sp',key:t.k,x:b[0]+b[2]/2,y:b[1]+b[3],sc:1,n:t.n,f:0,z:b[1]+b[3],hex:t.hex,cw:cw&&WORDS[cw]?cw:null,word:w,box:b,nohs:t.x?1:undefined,fixed:1,ftk:t,sts:(t.st||[]).filter(function(x){return FTST[x]}),st:(t.st||[]).filter(function(x){return FTST[x]})[0],zw:t.zw,ftq:SP[t.k].q||typeof pxNoun==='function'&&!pxNoun(w)?1:undefined})});
   ph.t.forEach(function(t,n){if(!t.rk)return;var e=els.filter(function(x){return x.ftk===t})[0];if(!e)return;var ref=t.ro>=0?els.filter(function(x){return x.ftk===ph.t[t.ro]})[0]:null;
     if(t.ro>=0&&!ref)return;if(!REL[t.rk])return;e.rel=REL[t.rk](ref?ref.word:'');e.relOn=ref?ref.word:'';e.relKind=t.rk});
   var used={};
@@ -64,43 +64,120 @@ function ftGoal(){var n=0,k=0,d=0,G=3000;WLIST.forEach(function(w){if(!w.deck)re
 var FTMOODX={'累':['tired','F','zz',1],'无聊':['flat','O','dots',1],'冷':['shock','L','shake',1],'热':['worry','M','sweat',1],'疼':['sad','N','bang',1]};
 if(typeof WMOOD!=='undefined')Object.keys(FTMOODX).forEach(function(k){if(!WMOOD[k])WMOOD[k]=FTMOODX[k];var d=typeof DEMAP!=='undefined'&&DEMAP[k];if(d&&!WMOOD[d])WMOOD[d]=FTMOODX[k]});
 function ftMood(f){if(!f||typeof WMOOD==='undefined')return undefined;var m=f;if(!WMOOD[m]&&typeof DEMAP!=='undefined'&&DEMAP[m])m=DEMAP[m];return WMOOD[m]&&WORDS[m]?m:undefined}
-/* the state word that is graded (in the German and Russian drills the deck word has their name) */
+/* the word that is graded (in the German and Russian drills the deck word has their name) */
 function ftStW(st){var k=typeof DEMAP!=='undefined'&&DEMAP[st]?DEMAP[st]:st;return WORDS[k]?k:''}
-/* four states to choose from: the right one, its opposite, others of the picture, others – never two of one near group */
-function ftStOpts(st,inst){var S0=FTST[st],o=[st],g={};if(S0.g)g[S0.g]=1;
-  function ok(x){var X=FTST[x];return X&&x!==st&&o.indexOf(x)<0&&ftStW(x)&&!(X.g&&g[X.g])}
+function ftLang(){return typeof RUS!=='undefined'?'ru':(typeof DEMAP!=='undefined'&&Object.keys(DEMAP).length?'de':'zh')}
+function ftCap(x){x=String(x);return x.charAt(0).toUpperCase()+x.slice(1)}
+/* four states to choose from: the right one, its opposite, others of the picture, others – never two of one near group,
+   never another state the same thing is also in (a T-shirt that is dirty and stained) */
+function ftStOpts(st,inst,e){var S0=FTST[st],o=[st],g={},not=(e&&e.sts)||[];if(S0.g)g[S0.g]=1;
+  function ok(x){var X=FTST[x];return X&&x!==st&&o.indexOf(x)<0&&not.indexOf(x)<0&&ftStW(x)&&!(X.g&&g[X.g])}
   function add(x){if(o.length<4&&ok(x)){o.push(x);if(FTST[x].g)g[FTST[x].g]=1}}
-  if(S0.a)add(S0.a);shuffle(uniqWords(inst.els.filter(function(x){return x.st}).map(function(x){return x.st}))).forEach(add);shuffle(Object.keys(FTST)).forEach(add);return shuffle(o)}
-function ftStSent(n,st){var k=FTST[st]?FTST[st].k:'很';return n+(k==='很'?'很'+st:k==='了'?st+'了':'是'+st+'的')+'。'}
+  if(S0.a)add(S0.a);var inP=[];inst.els.forEach(function(x){(x.sts||[]).forEach(function(y){if(inP.indexOf(y)<0)inP.push(y)})});shuffle(inP).forEach(add);shuffle(Object.keys(FTST)).forEach(add);return shuffle(o)}
+function ftStSent(n,st){var k=FTST[st]?FTST[st].k:'很';return n+(k==='很'?'很'+st:k==='了'?st+'了':k==='有'?'有'+st:'是'+st+'的')+'。'}
+function ftStAsk(n,st,mw){var k=FTST[st].k,wh='哪'+(mw||'个')+n;return k==='很'?wh+'很'+st+'？':k==='了'?wh+st+'了？':k==='有'?wh+'有'+st+'？':wh+'是'+st+'的？'}
 /* a tap answer: right if inside the box of e */
 function ftTap(e,h,t,panel,pic,U,html){return function(x,p){if(panel.dataset.lock)return;panel.dataset.lock=1;var ok=pic.inside(e,p);pic.mark(e,ok?'good':'ring');if(!ok&&x&&x!==e&&pic.add)pic.add(x,'badr');U.rec(h,ok,1,t);U.fb(ok,html)}}
 function ftStQ(t,e,c,panel,pic,U){var st=e.st,n=e.word;
-  if(t==='howis'){var os=ftStOpts(st,c.inst);return {render:function(){panel.innerHTML=U.head(t,wordChip(n,'tgt')+'怎么样？','Wie ist das markierte Ding?')+U.opts(os)+'<div id="fb" class="fb"></div>';pic.mark(e);if(S.set.speak)say(n+'怎么样？');
+  if(FTXT[t])return ftXQ(t,e,c,panel,pic,U);
+  if(t==='howis'){var os=ftStOpts(st,c.inst,e);return {render:function(){panel.innerHTML=U.head(t,wordChip(n,'tgt')+'怎么样？','Wie ist das markierte Ding?')+U.opts(os)+'<div id="fb" class="fb"></div>';pic.mark(e);if(S.set.speak)say(n+'怎么样？');
     U.bindOpts(st,function(ok){U.rec(st,ok,1,t);var s=ftStSent(n,st);say(s);U.fb(ok,U.hz(s)+' — '+esc(mean(st)))})}}}
-  if(t==='state'){var k=FTST[st].k,mw=(typeof MW!=='undefined'&&MW[e.key])||'个',wh='哪'+mw+n,p=k==='很'?wh+'很'+st+'？':k==='了'?wh+st+'了？':wh+'是'+st+'的？';
+  if(t==='state'){var p=ftStAsk(n,st,typeof MW!=='undefined'&&MW[e.key]);
     return {render:function(){panel.innerHTML=U.head(t,U.hz(p),'Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(p)},tap:ftTap(e,st,t,panel,pic,U,U.hz(ftStSent(n,st))+' — '+esc(mean(st)))}}
   var m=e.mood,p2='谁很'+m+'？';
   return {render:function(){panel.innerHTML=U.head(t,U.hz(p2),'Tippe die Person an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(p2)},tap:ftTap(e,m,t,panel,pic,U,U.hz(e.role+'很'+m+'。')+' — '+esc(mean(m)))}}
-/* which questions a picture can give: things with a state (the one asked for by tapping must be the only one of its kind in that state)
-   and people with a feeling no one else in the picture has */
+/* which state and feeling questions a picture can give: things with a state (asked for by tapping only when no other thing of
+   its kind has that state) and people with a feeling no one else in the picture has. Returns [element, state] */
 function ftStPick(t,inst,used,A){
   if(t==='whomood'){var pm=inst.els.filter(function(e){return e.t==='person'&&e.mood&&WORDS[e.mood]&&e.box&&!used['m:'+e.mood]&&A(e.mood)&&inst.els.filter(function(x){return x.t==='person'&&x.mood===e.mood}).length===1});
-    if(!pm.length)return null;var em=pm[Math.floor(Math.random()*pm.length)];used['m:'+em.mood]=1;return em}
-  var sx=inst.els.filter(function(e){var w=e.st&&ftStW(e.st);return e.t==='sp'&&w&&e.box&&!e.nohs&&WORDS[e.word]&&!used['s:'+e.word+e.st]&&A(w)});
-  if(t==='state')sx=sx.filter(function(e){return inst.els.filter(function(x){return x.t==='sp'&&x.word===e.word&&x.st===e.st}).length===1});
-  if(!sx.length)return null;var es=sx[Math.floor(Math.random()*sx.length)];used['s:'+es.word+es.st]=1;return es}
+    if(!pm.length)return null;var em=pm[Math.floor(Math.random()*pm.length)];used['m:'+em.mood]=1;return [em]}
+  var c=[];inst.els.forEach(function(e){if(e.t!=='sp'||!e.box||e.nohs||!WORDS[e.word])return;(e.sts||[]).forEach(function(st){var w=ftStW(st);if(!w||used['s:'+e.word+st]||!A(w))return;
+    if(t==='state'&&inst.els.filter(function(x){return x.t==='sp'&&x.word===e.word&&(x.sts||[]).indexOf(st)>=0}).length!==1)return;c.push([e,st])})});
+  if(!c.length)return null;var r=c[Math.floor(Math.random()*c.length)];used['s:'+r[0].word+r[1]]=1;return r}
 /* true or false and sentence building with the states (Chinese) */
-if(typeof statements==='function'&&typeof FTST!=='undefined'&&!(typeof DEMAP!=='undefined'&&Object.keys(DEMAP).length)){var statementsSt=statements;statements=function(inst){var T=statementsSt(inst);
+if(typeof statements==='function'&&typeof FTST!=='undefined'&&ftLang()==='zh'){var statementsSt=statements;statements=function(inst){var T=statementsSt(inst);
   inst.els.forEach(function(e){if(e.t!=='sp'||!e.st||!WORDS[e.st]||!e.box||e.nohs)return;if(inst.els.filter(function(x){return x.t==='sp'&&x.word===e.word}).length>1)return;var a=FTST[e.st].a;
-    T.push({s:ftStSent(e.word,e.st),ok:1,e:e,h:e.st,mark:1});if(a&&WORDS[a])T.push({s:ftStSent(e.word,a),ok:0,e:e,h:e.st,mark:1,fix:ftStSent(e.word,e.st)})});return T};
+    T.push({s:ftStSent(e.word,e.st),ok:1,e:e,h:e.st,mark:1});if(a&&WORDS[a]&&(e.sts||[]).indexOf(a)<0)T.push({s:ftStSent(e.word,a),ok:0,e:e,h:e.st,mark:1,fix:ftStSent(e.word,e.st)})});return T};
   var buildItemsSt=buildItems;buildItems=function(inst){var out=buildItemsSt(inst);
     inst.els.forEach(function(e){if(e.t!=='sp'||!e.st||!WORDS[e.st]||!e.uniq)return;var k=FTST[e.st].k;
-      out.push({h:e.st,tiles:k==='很'?[e.word,'很',e.st]:k==='了'?[e.word,e.st,'了']:[e.word,'是',e.st,'的'],e:e,de:gl1([e.word,e.st]),src:'state',extra:k==='很'?['了','是']:['很','在']})});return out}}
+      out.push({h:e.st,tiles:k==='很'?[e.word,'很',e.st]:k==='了'?[e.word,e.st,'了']:k==='有'?[e.word,'有',e.st]:[e.word,'是',e.st,'的'],e:e,de:gl1([e.word,e.st]),src:'state',extra:k==='很'?['了','是']:['很','在']})});return out}}
+
+/* ===== questions about the whole picture and about how things in it relate (all three drills) =====
+   whereis  where is this? (photos.txt: = loc:码头, else the usual word for the place)
+   season · time · weather · atmo   what season / time of day / weather is it, what is it like here (photos.txt: = 冬天 安静 …, tags.tsv)
+   near     what is right next to the marked thing? (from the boxes: the nearest thing must be clearly nearer than the next one)
+   tapcol   tap something red (any thing of that colour is right)
+   odd      which one does not belong? (three things of the picture from one group, one from another) */
+var FTXT={whereis:1,season:1,time:1,weather:1,atmo:1,near:1,tapcol:1,odd:1};
+var FTLOC={kitchen:'厨房',bedroom:'卧室',bathroom:'浴室',living:'客厅',street:'街道',park:'公园',farm:'农场',market:'市场',restaurant:'饭馆',clothes:'商店',classroom:'教室',hospital:'医院',bank:'银行',
+  office:'办公室',station:'火车站',airport:'机场',room:'房间',hotel:'酒店',post:'邮局',beach:'海边',zoopark:'动物园',garden:'花园',library:'图书馆'};
+var FTXS={whereis:{zh:['这是哪儿？','Wo ist das? Wähle den Ort.'],de:['Wo ist das?','Wähle den Ort.'],ru:['Где это?','Выбери место.']},
+  season:{zh:['现在是什么季节？','Welche Jahreszeit ist es?'],de:['Welche Jahreszeit ist es?','Schau dir das ganze Bild an.'],ru:['Какое сейчас время года?','Посмотри на всю картинку.']},
+  time:{zh:['现在是什么时候？','Welche Tageszeit ist es?'],de:['Welche Tageszeit ist es?','Schau dir das ganze Bild an.'],ru:['Какое сейчас время суток?','Посмотри на всю картинку.']},
+  weather:{zh:['天气怎么样？','Wie ist das Wetter?'],de:['Wie ist das Wetter?','Schau dir das ganze Bild an.'],ru:['Какая погода?','Посмотри на всю картинку.']},
+  atmo:{zh:['这儿怎么样？','Wie ist die Stimmung an diesem Ort?'],de:['Wie ist es hier?','Wie wirkt der Ort?'],ru:['Как здесь?','Какая здесь атмосфера?']},
+  near:{zh:['旁边有什么？','Was ist direkt neben dem markierten Ding?'],de:['Was ist direkt daneben?','Schau auf das markierte Ding.'],ru:['Что рядом?','Посмотри на отмеченную вещь.']},
+  tapcol:{zh:['','Tippe etwas in dieser Farbe an.'],de:['','Irgendein Ding in dieser Farbe ist richtig.'],ru:['','Подойдёт любая вещь этого цвета.']},
+  odd:{zh:['哪个不一样？','Drei gehören zusammen – welches nicht?'],de:['Was passt nicht dazu?','Drei gehören zu einer Gruppe.'],ru:['Что здесь лишнее?','Три слова из одной группы.']}};
+if(typeof TYPES!=='undefined'){TYPES.howis='Wie ist es?';TYPES.state='Welches ist es?';TYPES.whomood='Wer fühlt sich so?';TYPES.whereis='Wo ist das?';TYPES.season='Jahreszeit';TYPES.time='Tageszeit';
+  TYPES.weather='Wetter';TYPES.atmo='Stimmung';TYPES.near='Was ist daneben?';TYPES.tapcol='Farbe finden';TYPES.odd='Was passt nicht?'}
+/* answers that could both be right: never offered against each other */
+var FTTGRP={'冷':'c','下雪':'c','冬天':'c','热':'h','晴天':'h','夏天':'h','阴天':'g','下雨':'g','刮风':'g','热闹':'b','忙':'b','乱':'b','安静':'q','舒服':'q'};
+var FTNEAR={'码头':['海边'],'咖啡馆':['饭馆'],'药店':['商店','医院'],'体育馆':['教室','房间'],'公园':['花园','动物园'],'花园':['公园','农场','动物园'],'农场':['花园'],'动物园':['公园','花园'],
+  '房间':['厨房','卧室','客厅','浴室','教室','办公室'],'厨房':['房间','饭馆'],'卧室':['房间','酒店'],'客厅':['房间'],'浴室':['房间'],'教室':['房间'],'办公室':['房间'],'酒店':['卧室'],'饭馆':['厨房']};
+function ftShow(w,L){return L==='zh'?wordChip(w,'tgt'):'<span class="hz tgt">'+esc(w)+'</span>'}
+function ftGap(a,b){var A=a.box,B=b.box,dx=Math.max(0,A[0]-(B[0]+B[2]),B[0]-(A[0]+A[2])),dy=Math.max(0,A[1]-(B[1]+B[3]),B[1]-(A[1]+A[3]));return Math.sqrt(dx*dx+dy*dy)}
+function ftThings(inst){return inst.els.filter(function(x){return x.t==='sp'&&x.box&&!x.nohs&&!x.ftq&&x.word&&WORDS[x.word]&&x.uniq})}
+/* German and Russian: "etwas Rotes" / "что-нибудь красное" */
+function ftColDe(w){w=String(w).replace(/\s*\(.*$/,'');return /^(rosa|lila|orange|beige)$/.test(w)?ftCap(w)+'farbenes':ftCap(w)+'es'}
+function ftColRu(w){return String(w).replace(/о(\u0301?)й$/,'о$1е').replace(/([гкхжшчщ])ий$/,'$1ое').replace(/ий$/,'ее').replace(/ый$/,'ое')}
+/* what a picture can ask: returns a question item or null */
+function ftXPick(t,inst,used,A){var ph=inst.ftp;if(!ph||used['x:'+t])return null;var L=ftLang(),box=[0,0,1200,800];
+  if(t==='whereis'){var lo=ph.loc||FTLOC[inst.scene.id];if(!lo||lo==='-'||!ftStW(lo)||!A(ftStW(lo)))return null;used['x:'+t]=1;return {t:'scene',word:ftStW(lo),box:box,_v:lo}}
+  if(t==='season'||t==='time'||t==='weather'||t==='atmo'){var g=(ph.g||[]).filter(function(w){return FTTAG[w]&&FTTAG[w].k===t&&ftStW(w)&&A(ftStW(w))})[0];if(!g)return null;used['x:'+t]=1;return {t:'scene',word:ftStW(g),box:box,_v:g}}
+  var th=ftThings(inst);
+  if(t==='near'){var c=[];function side(a,b){var A0=a.box,B0=b.box,oy=Math.min(A0[1]+A0[3],B0[1]+B0[3])-Math.max(A0[1],B0[1]),ox=Math.min(A0[0]+A0[2],B0[0]+B0[2])-Math.max(A0[0],B0[0]);
+      return oy>=0.4*Math.min(A0[3],B0[3])&&ox<=0.15*Math.min(A0[2],B0[2])}
+    th.forEach(function(e){var d=th.filter(function(x){return x!==e&&x.word!==e.word}).map(function(x){return [ftGap(e,x),x]}).sort(function(a,b){return a[0]-b[0]});
+      if(d.length>=4&&d[0][0]<40&&side(e,d[0][1])&&d[1][0]>=Math.max(60,d[0][0]*2.5)&&A(d[0][1].word)&&!used['n:'+d[0][1].word])c.push([e,d[0][1]])});
+    if(!c.length)return null;var r=c[Math.floor(Math.random()*c.length)];used['x:'+t]=1;used['n:'+r[1].word]=1;var w=Object.create(r[0]);w._n=r[1];return w}
+  if(t==='tapcol'){var by={};th.forEach(function(x){if(x.cw&&WORDS[x.cw]&&!(x.n>1))(by[x.cw]=by[x.cw]||[]).push(x)});var cs=Object.keys(by).filter(function(k){return by[k].length<=3&&A(k)&&th.filter(function(x){return x.cw&&x.cw!==k}).length>=3});
+    if(!cs.length)return null;var col=cs[Math.floor(Math.random()*cs.length)];used['x:'+t]=1;return {t:'scene',word:col,box:box,_v:col,_hits:by[col]}}
+  if(t==='odd'){var NO={hsk3:1,verb:1,adj:1,col:1,emo:1,extra:1},GR={food:1,animal:1,cloth:1,trans:1,body:1},grp={};function cs(w){var o=[];(W(w).c||[]).forEach(function(k){o.push(k)});return o}
+    th.forEach(function(x){cs(x.word).forEach(function(k){if(GR[k])(grp[k]=grp[k]||[]).push(x.word)})});
+    var gs=Object.keys(grp).filter(function(k){grp[k]=uniqWords(grp[k]);return grp[k].length>=3});if(!gs.length)return null;var k0=gs[Math.floor(Math.random()*gs.length)];
+    var OK={animal:1,cloth:1,trans:1,body:1,home:1,school:1},FAR={food:'animal',animal:'food'},odd=th.filter(function(x){var c2=cs(x.word);return c2.indexOf(k0)<0&&c2.indexOf(FAR[k0]||'-')<0&&c2.some(function(k){return OK[k]})&&grp[k0].indexOf(x.word)<0}).map(function(x){return x.word});if(!odd.length)return null;
+    var ow=odd[Math.floor(Math.random()*odd.length)];if(!A(ow))return null;used['x:'+t]=1;return {t:'scene',word:ow,box:box,_v:ow,_g:shuffle(grp[k0]).slice(0,3),_k:k0}}
+  return null}
+function ftXQ(t,e,c,panel,pic,U){var L=ftLang(),S1=FTXS[t][L],inst=c.inst,ph=inst.ftp;
+  function lab(k){return L==='zh'?k:(t==='whereis'?ftStW(k):(FTTAG[k]&&FTTAG[k][L])||ftStW(k))}
+  function fmtK(o){return L==='zh'?wordChip(o):esc(lab(o))}
+  function sentT(k){var T=FTTAG[k];return L==='zh'?T.zh:T[L+'s']}
+  if(t==='whereis'||t==='season'||t==='time'||t==='weather'||t==='atmo'){var v=e._v,os;
+    if(t==='whereis'){var pl=[];SCENES.forEach(function(sc){var w=FTLOC[sc.id];if(sc.ft&&w&&w!==v&&ftStW(w)&&pl.indexOf(w)<0)pl.push(w)});pl=pl.filter(function(w){return w!==FTLOC[inst.scene.id]&&!(FTNEAR[v]&&FTNEAR[v].indexOf(w)>=0)});os=shuffle([v].concat(shuffle(pl).slice(0,3)))}
+    else os=shuffle([v].concat(shuffle(Object.keys(FTTAG).filter(function(k){return FTTAG[k].k===t&&k!==v&&ftStW(k)&&(ph.g||[]).indexOf(k)<0&&!(FTTGRP[k]&&(ph.g||[]).some(function(g){return FTTGRP[g]===FTTGRP[k]}))})).slice(0,3)));
+    var fbS=t==='whereis'?(L==='zh'?'这是'+v+'。':L==='de'?'Das ist '+ftStW(v)+'.':'Это '+ftStW(v)+'.'):sentT(v);
+    return {render:function(){panel.innerHTML=U.head(t,U.hz(S1[0]),S1[1])+U.opts(os,fmtK)+'<div id="fb" class="fb"></div>';if(S.set.speak)say(S1[0]);
+      U.bindOpts(v,function(ok){U.rec(e.word,ok,1,t);say(fbS);U.fb(ok,U.hz(fbS)+(L==='zh'?' — '+esc(mean(v)):''))})}}}
+  if(t==='near'){var n2=e._n,ds=uniqWords(ftThings(inst).filter(function(x){return x.word!==n2.word&&x.word!==e.word&&ftGap(e,x)>=60}).map(function(x){return x.word}));
+    var os2=shuffle(shuffle(ds).slice(0,3).concat([n2.word])),p=L==='zh'?wordChip(e.word,'tgt')+'旁边有什么？':U.hz(S1[0]),
+      fs=L==='zh'?n2.word+'在'+e.word+'旁边。':L==='de'?ftCap(n2.word)+' ist direkt daneben.':ftCap(n2.word)+' — рядом.';
+    return {render:function(){panel.innerHTML=U.head(t,p,S1[1])+U.opts(os2,function(o){return L==='zh'?wordChip(o):esc(o)})+'<div id="fb" class="fb"></div>';pic.mark(e);if(S.set.speak)say(L==='zh'?e.word+'旁边有什么？':S1[0]);
+      U.bindOpts(n2.word,function(ok){U.rec(n2.word,ok,1,t);pic.add&&pic.add(n2,'good');say(fs);U.fb(ok,U.hz(fs))})}}}
+  if(t==='tapcol'){var col=e._v,hits=e._hits,p3=L==='zh'?'找一个'+col+'的东西。':L==='de'?'Tippe etwas '+ftColDe(col)+' an.':'Нажми на что-нибудь '+ftColRu(col)+'.';
+    return {render:function(){panel.innerHTML=U.head(t,U.hz(p3),S1[1])+'<div id="fb" class="fb"></div>';if(S.set.speak)say(p3)},
+      tap:function(x,pt){if(panel.dataset.lock)return;panel.dataset.lock=1;var h=hits.filter(function(z){return pic.inside(z,pt)})[0],ok=!!h;
+        if(ok)pic.mark(h,'good');else{pic.mark(hits[0],'ring');if(x&&pic.add)pic.add(x,'badr')}U.rec(col,ok,1,t);
+        U.fb(ok,hits.map(function(z){return L==='zh'?U.hz(col+'的'+z.word):U.hz(z.word)}).join(' · ')+(L==='zh'?' — '+esc(mean(col)):''))}}}
+  var gw=e._g,ow=e._v,os4=shuffle(gw.concat([ow])),cn=(typeof CATN!=='undefined'&&CATN[e._k])||'';
+  return {render:function(){panel.innerHTML=U.head(t,U.hz(S1[0]),S1[1])+U.opts(os4,function(o){return L==='zh'?wordChip(o):esc(o)})+'<div id="fb" class="fb"></div>';
+    U.bindOpts(ow,function(ok){U.rec(ow,ok,1,t);U.fb(ok,gw.map(function(w){return U.hz(w)}).join(' · ')+(cn?' → '+esc(cn):'')+' · '+U.hz(ow)+(L==='zh'?' — '+esc(mean(ow)):''))})}}}
 
 /* the new questions go into the plan of a real picture (as 'obj' items carrying their own type, so the question code finds them) */
-if(typeof TYPES!=='undefined'){TYPES.howis='Wie ist es?';TYPES.state='Welches ist es?';TYPES.whomood='Wer fühlt sich so?'}
-function ftWrap(e,t){var w=Object.create(e);w._ftq=t;return w}
-function ftStAdd(q,inst,n,allow){if(!inst.ftp)return q;var A=allow||function(){return true},used={},add=[];
-  ['howis','whomood','state','howis','state'].forEach(function(t){var e=ftStPick(t,inst,used,A);if(e)add.push({type:'obj',e:ftWrap(e,t)})});
-  add.forEach(function(it,k){q.splice(Math.min(q.length,1+k*2),0,it)});return q.slice(0,Math.max(n||10,1))}
+function ftWrap(e,t,st){var w=Object.create(e);w._ftq=t;if(st)w.st=st;return w}
+function ftStAdd(q,inst,n,allow){if(!inst.ftp)return q;var A=allow||function(){return true},used={},add=[],xs=[];
+  ['howis','whomood','state','howis','state'].forEach(function(t){var r=ftStPick(t,inst,used,A);if(r)add.push({type:'obj',e:ftWrap(r[0],t,r[1])})});
+  shuffle(['near','tapcol','odd','whereis','atmo','weather','season','time','near']).forEach(function(t){var e=ftXPick(t,inst,used,A);if(e)xs.push({type:'obj',e:ftWrap(e,t)})});
+  /* at most six new questions: states and feelings first (two of them if there are), then the others */
+  var pick=[];while(pick.length<6&&(add.length||xs.length))pick.push(add.length&&(pick.length%2===0||!xs.length)?add.shift():xs.shift());pick.forEach(function(it,k){q.splice(Math.min(q.length,1+k*2),0,it)});return q.slice(0,Math.max(n||10,1))}
 if(typeof buildQuiz==='function'){var buildQuizSt=buildQuiz;buildQuiz=function(inst,targets,n,allow){return ftStAdd(buildQuizSt(inst,targets,n,allow),inst,n,allow)}}

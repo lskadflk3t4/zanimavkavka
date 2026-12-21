@@ -2263,3 +2263,24 @@ T恤衫	T-shirt
 累	tired
 无聊	bored; boring
 工人	worker
+热闹	lively; bustling
+湿透	soaking wet
+褪色	to fade
+缩水	to shrink (cloth)
+瘪	deflated; dented
+蔫	wilted; drooping
+结霜	to frost over
+磨损	to wear out
+打结	to tie a knot
+油腻	greasy
+毛茸茸	fluffy
+扎手	prickly
+磨砂	frosted (glass)
+不透明	opaque
+暗淡	dull
+污渍	stain
+洞	hole
+补丁	patch
+缺口	chip; notch
+划痕	scratch
+灰尘	dust

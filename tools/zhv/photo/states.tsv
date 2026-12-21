@@ -5,7 +5,7 @@
 #   stressed vowel; the other forms are made by photo.py; a phrase stays as it is) · exceptions for single things:
 #   thing=German=Russian; …
 干净	很	脏	-	sauber	чи'стый
-脏	很	干净	-	schmutzig	гря'зный
+脏	很	干净	z	schmutzig	гря'зный
 新	很	旧	n	neu	но'вый
 旧	很	新	o	alt	ста'рый
 新鲜	很	烂	n	frisch	све'жий
@@ -31,11 +31,11 @@
 长	很	短	-	lang	дли'нный
 短	很	长	-	kurz	коро'ткий
 大	很	小	-	groß	большо'й
-小	很	大	-	klein	ма'ленький
+小	很	大	s	klein	ма'ленький
 清楚	很	模糊	-	scharf	чёткий	镜子=klar=чи'стое
 模糊	很	清楚	-	unscharf	размы'тый	镜子=beschlagen=запоте'вший
-透明	很	-	-	durchsichtig	прозра'чный
-亮	很	暗	h	hell	я'ркий	灯=an=гори'т
+透明	的	-	t	durchsichtig	прозра'чный
+亮	很	暗	h	hell	я'ркий	灯=an=гори'т;茶壶=glänzend=блестя'щий
 暗	很	亮	d	dunkel	тёмный	灯=aus=не гори'т
 平	很	皱	g	glatt	гла'дкий
 皱	很	平	-	zerknittert	мя'тый
@@ -46,13 +46,37 @@
 焦	了	-	-	angebrannt	подгоре'вший
 发霉	了	-	-	schimmelig	заплесневе'лый
 枯	了	新鲜	o	verwelkt	засо'хший
-破	了	-	k	kaputt	рва'ный	杯子=angeschlagen=отби'тый
+破	了	-	k	kaputt	рва'ный
 碎	了	-	k	zerbrochen	разби'тый
 断	了	-	k	durchgebrochen	сло'манный
 裂	了	-	k	gesprungen	тре'снувший
-坏	了	-	k	kaputt	сло'манный	水桶=verbeult=по'мятый
+坏	了	-	k	kaputt	сло'манный
 塌	了	-	-	eingestürzt	обру'шившийся
 生锈	了	新	o	rostig	ржа'вый
 化	了	-	-	geschmolzen	раста'явший
 开	了	-	-	aufgeblüht	распусти'вшийся
-扁	了	-	-	platt	сду'тый	罐子=zerdrückt=смя'тый
+扁	了	-	-	zerdrückt	смя'тый
+# refined states (the finer words of the states-and-changes pictures)
+湿透	了	干	w	klatschnass	промо'кший
+褪色	了	-	h	verblasst	вы'цветший
+缩水	了	-	s	eingelaufen	се'вший
+瘪	了	-	-	platt	сду'тый	水桶=verbeult=по'мятый
+蔫	了	新鲜	o	welk	вя'лый
+结霜	了	-	-	vereist	замёрзший
+磨损	了	新	k	abgenutzt	потёртый	绳子=ausgefranst=растрёпанный
+打结	了	-	-	verknotet	с узло'м
+油腻	很	干净	z	fettig	жи'рный
+毛茸茸	的	-	-	flauschig	пуши'стый
+扎手	很	-	-	stachelig	колю'чий
+磨砂	的	透明	t	milchig	ма'товый
+不透明	的	透明	t	undurchsichtig	непрозра'чный
+暗淡	很	亮	d	matt	ту'склый
+污渍	有	-	z	fleckig	в пя'тнах
+洞	有	-	k	löchrig	дыря'вый
+补丁	有	-	-	geflickt	зала'танный
+缺口	有	-	k	angeschlagen	со ско'лом
+划痕	有	-	-	zerkratzt	поцара'панный
+灰尘	有	干净	z	staubig	пы'льный
+苔藓	有	-	-	bemoost	замше'лый
+圆形	的	方形	-	rund	кру'глый
+方形	的	圆形	-	eckig	квадра'тный

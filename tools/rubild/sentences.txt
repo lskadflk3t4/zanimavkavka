@@ -2202,3 +2202,24 @@ Die Bücher liegen ordentlich.	Книги лежат аккуратно.
 Ich bin heute erschöpft.	Я сегодня устал.
 Der Junge langweilt sich.	Мальчику скучно.
 Der Arbeiter streicht die Tür.	Рабочий красит дверь.
+Auf dem Platz ist viel los.	На площади оживлённо.
+Meine Kleidung ist klatschnass.	Моя одежда промокла насквозь.
+Diese Jeans ist verblasst.	Эти джинсы выцвели.
+Der Pullover ist beim Waschen eingelaufen.	Свитер сел после стирки.
+Der Reifen ist platt.	Шина сдулась.
+Die Blume ist welk, gieß sie schnell.	Цветок завял, полей его.
+Das Fenster ist vereist.	Окно покрылось инеем.
+Das Seil ist ausgefranst.	Верёвка истрепалась.
+Das Seil ist verknotet.	На верёвке завязан узел.
+Diese Pfanne ist fettig.	Эта сковорода жирная.
+Das Küken ist flauschig.	Цыплёнок пушистый.
+Der Kaktus ist stachelig.	Кактус колючий.
+Dieses Glas ist milchig.	Этот стакан матовый.
+Diese Tasse ist undurchsichtig.	Эта чашка непрозрачная.
+Dieser Topf ist matt.	Этот горшок тусклый.
+Auf dem T-Shirt ist ein Fleck.	На футболке пятно.
+In der Socke ist ein Loch.	В носке дыра.
+Auf der Hose ist ein Flicken.	На брюках заплата.
+Die Tasse hat eine Macke.	На чашке скол.
+Auf dem Tisch sind viele Kratzer.	На столе много царапин.
+Auf dem Gestell liegt viel Staub.	На полке много пыли.

@@ -2119,3 +2119,24 @@ roh	сыро'й
 ordentlich	аккура'тный
 gelangweilt	скуча'ющий
 der Arbeiter	рабо'чий|м
+lebhaft	оживлённый
+klatschnass	промо'кший
+verblassen	выцвета'ть
+einlaufen	сади'ться
+luftleer	сду'тый
+welk	вя'лый
+vereisen	покры'ться и'неем
+sich abnutzen	изна'шиваться
+verknoten	завя'зывать у'зел
+fettig	жи'рный
+flauschig	пуши'стый
+stachelig	колю'чий
+milchig	ма'товый
+undurchsichtig	непрозра'чный
+matt	ту'склый
+der Fleck	пятно'
+das Loch	дыра'
+der Flicken	запла'та
+die Macke	скол
+der Kratzer	цара'пина
+der Staub	пыль|ж
