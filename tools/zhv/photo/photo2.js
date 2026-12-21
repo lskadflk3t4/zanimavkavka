@@ -63,7 +63,9 @@ function ftGoal(){var n=0,k=0,d=0,G=3000;WLIST.forEach(function(w){if(!w.deck)re
 /* moods only the real pictures use: [face, group, sign, 1 = never given to a generated figure] */
 var FTMOODX={'累':['tired','F','zz',1],'无聊':['flat','O','dots',1],'冷':['shock','L','shake',1],'热':['worry','M','sweat',1],'疼':['sad','N','bang',1]};
 if(typeof WMOOD!=='undefined')Object.keys(FTMOODX).forEach(function(k){if(!WMOOD[k])WMOOD[k]=FTMOODX[k];var d=typeof DEMAP!=='undefined'&&DEMAP[k];if(d&&!WMOOD[d])WMOOD[d]=FTMOODX[k]});
-function ftMood(f){if(!f||typeof WMOOD==='undefined')return undefined;var m=f;if(!WMOOD[m]&&typeof DEMAP!=='undefined'&&DEMAP[m])m=DEMAP[m];return WMOOD[m]&&WORDS[m]?m:undefined}
+function ftMood(f){if(!f||typeof WMOOD==='undefined')return undefined;var m=f;if(typeof DEMAP!=='undefined'&&DEMAP[f]&&WORDS[DEMAP[f]])m=DEMAP[f];
+  if(!WMOOD[m]&&FTMOODX[f]&&WORDS[m])WMOOD[m]=FTMOODX[f];   /* German and Russian names of the picture-only moods: known only once their drill has renamed the words */
+  return WMOOD[m]&&WORDS[m]?m:undefined}
 /* the word that is graded (in the German and Russian drills the deck word has their name) */
 function ftStW(st){var k=typeof DEMAP!=='undefined'&&DEMAP[st]?DEMAP[st]:st;return WORDS[k]?k:''}
 function ftLang(){return typeof RUS!=='undefined'?'ru':(typeof DEMAP!=='undefined'&&Object.keys(DEMAP).length?'de':'zh')}

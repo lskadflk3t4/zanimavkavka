@@ -2,7 +2,7 @@
    Raise VERSION (v44 -> v45 ...) when you upload changed files, so installed copies update.
    Several apps live on the same web address and share one cache store in the browser. This one only
    ever touches caches whose names start with "drills-", so the other apps keep their offline files. */
-const VERSION='v194';
+const VERSION='v195';
 const CORE='drills-core-'+VERSION, AUDIO='drills-audio-v1', PICS='drills-pics-v1';   /* PICS: the pictures in pic/ – kept across updates, like the audio */
 const LEGACY_AUDIO='audio-v1';                          /* name used up to v43: its files are moved over, not downloaded again */
 const isOld=k=>(k.startsWith('drills-')&&k!==CORE&&k!==AUDIO&&k!==PICS)||/^core-v\d+$/.test(k);   /* only this app's own old caches */

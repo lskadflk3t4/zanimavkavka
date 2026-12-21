@@ -22,7 +22,7 @@ function deWhere(e,k){k=k||e.relKind;var L=ruLoc(e.relOn);if(!L)return '';var P=
   if(k==='next')return 'рядом '+(/^(с|з|ш|ж)[^аеёиоуыэюя]/.test(I)?'со ':'с ')+I;if(k==='front')return 'перед '+I;return ''}
 function deWhereS(e){var w=deWhere(e);return w&&ruGen(e.word)&&!(e.n>1)?ruCap(ruS(e.word))+' '+w+'.':''}
 function deDoS(e){var v=DEACT[e.actW];return v&&WORDS[e.role]?ruCap(ruS(e.role))+' '+v+'.':''}
-var RUMV={'холодный':'мёрзнет','горячий':'изнывает от жары','болеть':'чувствует боль','сердиться':'сердится','бояться':'боится','беспокоиться':'беспокоится','хочется пить':'хочет пить','неловкий':'чувствует себя неловко'};
+var RUMV={'скучающий':'скучает','холодный':'мёрзнет','горячий':'изнывает от жары','болеть':'чувствует боль','сердиться':'сердится','бояться':'боится','беспокоиться':'беспокоится','хочется пить':'хочет пить','неловкий':'чувствует себя неловко'};
 function ruMoodF(m,g){var s=ruS(m);if(RUMV[s])return RUMV[s];if(g==='f')return s.replace(/(ый|ий|ой)$/,'ая');return s}
 function deMoodS(e){return e.mood&&WORDS[e.role]?ruCap(ruS(e.role))+' '+ruMoodF(e.mood,ruGen(e.role))+'.':''}
 function deIsS(e){return ruGen(e.word)?'Это '+rulc(e.word)+'.':''}
