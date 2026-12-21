@@ -19,6 +19,37 @@ END = '/*</zhv-frozen>*/'
 RELS = ('on', 'in', 'under', 'next', 'front'); BARE = ('wall', 'sky', 'road', 'lake', 'grass')
 PLACES = 'kitchen bedroom bathroom living street park farm market restaurant clothes classroom hospital bank office station airport outdoors seasons room things hotel post beach field zoopark garden library'.split()
 
+# feelings a person may show (f:…): the moods of the drill (WMOOD) and those added for the real pictures (FTMOODX in photo2.js)
+FEEL = set('高兴 开心 快乐 满意 兴奋 自豪 难过 悲伤 失望 沮丧 孤独 生气 愤怒 害怕 恐惧 紧张 担心 着急 困 疲惫 害羞 尴尬 惊讶 感动 饿 渴 累 无聊 冷 热 疼'.split())
+def states(path):
+    """states.tsv: what state a thing may be in (s:…) – Chinese, how it is said (很 X / X了 / 是 X 的), its opposite, a group of states too
+    close to be offered together, German, Russian (' after the stressed vowel; a phrase is used as it is) and per-thing exceptions"""
+    out = {}
+    for ln, raw in enumerate(open(path, encoding='utf-8'), 1):
+        if raw.startswith('#') or not raw.strip(): continue
+        r = raw.rstrip('\n').split('\t')
+        if len(r) < 6: sys.exit('states.tsv line %d: %d columns' % (ln, len(r)))
+        zh, kind, anti, near, de, ru = r[:6]; by = {}
+        for x in (r[6] if len(r) > 6 else '').split(';'):
+            x = x.strip()
+            if x: w, d, u = x.split('='); by[w] = [d, u]
+        assert kind in ('很', '了', '的'), 'states.tsv line %d: 很, 了 or 的' % ln
+        out[zh] = {'k': kind, 'a': '' if anti == '-' else anti, 'g': '' if near == '-' else near, 'de': de, 'ru': ru, 'by': by}
+    return out
+STATES = states(os.path.join(HERE, 'states.tsv'))
+def ru4(w):
+    """Russian adjective in the four forms (masculine, feminine, neuter, plural); a phrase or a verb stays as it is"""
+    if w.endswith('ся') and ' ' not in w: return [x + 'ся' for x in ru4(w[:-2])]   # обрушившийся → обрушившаяся …
+    if ' ' in w or not re.search(r"(ый|ий|о'?й)$", w): return [w] * 4
+    if w.endswith("о'й"):
+        s = w[:-3]; return [w, s + "а'я", s + "о'е", s + ("и'е" if s[-1] in 'гкхжшчщ' else "ы'е")]
+    s = w[:-2]; last = s.replace("'", '')[-1]
+    if w.endswith('ый') or w.endswith('ой'): return [w, s + 'ая', s + 'ое', s + 'ые']
+    if last in 'гкх': return [w, s + 'ая', s + 'ое', s + 'ие']
+    if last in 'жшчщ': return [w, s + 'ая', s + 'ее', s + 'ие']
+    return [w, s + 'яя', s + 'ее', s + 'ие']
+def ftst():
+    return {zh: {'k': v['k'], 'a': v['a'], 'g': v['g'], 'de': v['de'], 'ru': ru4(v['ru']), 'by': {n: [d, ru4(u)] for n, (d, u) in v['by'].items()}} for zh, v in STATES.items()}
 def parse(path):
     out = {p: [] for p in PLACES}; cur = None; names = set()
     for ln, raw in enumerate(open(path, encoding='utf-8'), 1):
@@ -34,9 +65,15 @@ def parse(path):
             elif a[0] == 'P':
                 b = [int(x) for x in a[3:7]]; assert b[0] < b[2] <= 1200 and b[1] < b[3] <= 800 and min(b) >= 0
                 assert a[1] not in [p[0] for p in cur['p']], 'same person twice'
-                ex = a[7:]; ob = [x[1:] for x in ex if x.startswith('>')]; top = [x for x in ex if not x.startswith('>')]
-                assert len(ob) <= 1 and len(top) <= 1
-                cur['p'].append([a[1], '' if a[2] == '-' else a[2]] + b + (top if top or ob else []) + ([''] if ob and not top else []) + ob)
+                ex = a[7:]; ob = [x[1:] for x in ex if x.startswith('>')]; fe = [x[2:] for x in ex if x.startswith('f:')]
+                top = [x for x in ex if not x.startswith('>') and not x.startswith('f:')]
+                assert len(ob) <= 1 and len(top) <= 1 and len(fe) <= 1
+                if fe: assert fe[0] in FEEL, 'unknown feeling ' + fe[0]
+                q = [a[1], '' if a[2] == '-' else a[2]] + b
+                if top or ob or fe: q.append(top[0] if top else '')
+                if ob or fe: q.append(ob[0] if ob else '')
+                if fe: q.append(fe[0])
+                cur['p'].append(q)
             else:
                 b = [int(x) for x in a[1:5]]; assert b[0] < b[2] <= 1200 and b[1] < b[3] <= 800 and min(b) >= 0
                 o = {}
@@ -45,6 +82,7 @@ def parse(path):
                     elif x in BARE: o['r'] = x
                     elif x.startswith('c:'): o['c'] = x[2:]
                     elif x.startswith('n:'): o['n'] = int(x[2:]); assert 2 <= o['n'] <= 6
+                    elif x.startswith('s:'): o['s'] = x[2:]; assert o['s'] in STATES, 'unknown state ' + o['s'] + ' (add it to states.tsv)'
                     else:
                         k, w = x.split(':'); assert k in RELS; o['r'] = k; o['o'] = w
                 cur['t'].append([a[0]] + b + ([o] if o else []))
@@ -57,7 +95,7 @@ def parse(path):
                 o = t[5] if len(t) > 5 else {}
                 if 'o' in o and o['o'] not in ws: sys.exit('%s: %s refers to %s, which is not in the picture' % (ph['f'], t[0], o['o']))
             for q in ph['p']:
-                if len(q) > 7 and q[7] not in ws: sys.exit('%s: %s %s >%s: that thing is not in the picture' % (ph['f'], q[0], q[1], q[7]))
+                if len(q) > 7 and q[7] and q[7] not in ws: sys.exit('%s: %s %s >%s: that thing is not in the picture' % (ph['f'], q[0], q[1], q[7]))
             for ext in ('', 't/'):
                 f = os.path.join(ROOT, 'pic', 'zhv', ext + ph['f'] + '.webp')
                 if not os.path.exists(f): sys.exit('missing picture file ' + f)
@@ -105,7 +143,7 @@ def main():
     new, mw = words(os.path.join(HERE, 'words.tsv')); s, added = deck(s, new)
     s = strip(strip(s, 'zhv-photo1'), 'zhv-photo2')
     assert s.count(A1) == 1 and s.count(END) == 1
-    s = s.replace(A1, block('zhv-photo1', rd('photo1.js').replace('/*@@FTD@@*/{}', j).replace('/*@@FTMW@@*/{}', json.dumps(mw, ensure_ascii=False, separators=(',', ':')))) + A1)
+    s = s.replace(A1, block('zhv-photo1', rd('photo1.js').replace('/*@@FTD@@*/{}', j).replace('/*@@FTMW@@*/{}', json.dumps(mw, ensure_ascii=False, separators=(',', ':'))).replace('/*@@FTST@@*/{}', json.dumps(ftst(), ensure_ascii=False, separators=(',', ':')))) + A1)
     s = s.replace(END, END + '\n' + block('zhv-photo2', rd('photo2.js')).rstrip('\n'))
     mb = str(round(size / 1048576))
     PATCH = [  # (old, new) – small adjustments elsewhere in the app; each is applied once and recognised when already there
@@ -119,6 +157,7 @@ def main():
         ("'where','doing','mood','tf','count','build','pos',", "'where','doing','obj','mood','tf','count','build','pos',"),
         ("if(t==='doing'||t==='who'||t==='describe'){take(t,ppl);continue}", "if(t==='obj'){var po=ppl.filter(function(e){return e.objW&&WORDS[e.objW]&&!used['o:'+e.word]});if(po.length){var eo=po[Math.floor(Math.random()*po.length)];used['o:'+eo.word]=1;q.push({type:'obj',e:eo})}continue}\n    if(t!=='obj'&&(t==='doing'||t==='who'||t==='describe')){take(t,ppl);continue}"),
         ("var TYPES={see:'Was siehst du?',", "var TYPES={obj:'Was genau?',see:'Was siehst du?',"),
+        ("var all=Object.keys(WMOOD).filter(function(w){return WORDS[w]});", "var all=Object.keys(WMOOD).filter(function(w){return WORDS[w]&&!WMOOD[w][3]});"),   # moods of the real pictures only
         ("    if(t==='doing'){var acts=uniqWords(Object.keys(ACTS)", "    if(t==='obj')return ftObjQ(e,c,panel,pic,{head:head,opts:opts,bindOpts:bindOpts,rec:rec,fb:fb,hz:hz});\n    if(t==='doing'&&e){var acts=uniqWords(Object.keys(ACTS)"),
         ('<b>Üben</b>. Jedes Bild wird neu erzeugt. Neue Wörter', '<b>Üben</b>. Mit 🔄 kommt ein anderes Bild. Neue Wörter'),
         ("änderbar).</p><div class=\"grid\">'+SCENES.map(", "änderbar).</p><p class=\"ftoff\"><button type=\"button\" class=\"ghost\" id=\"ftsave\">⬇ Bilder offline speichern (@@MB@@ MB)</button></p>'+ftGoal()+'<div class=\"grid\">'+SCENES.map("),

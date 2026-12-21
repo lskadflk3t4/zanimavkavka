@@ -2203,3 +2203,63 @@ T恤衫	T-shirt
 抱	to hug; to hold in one's arms
 吹	to blow
 鼓掌	to clap; to applaud
+树皮	tree bark
+砖	brick
+蜂蜜	honey
+小鸡	chick
+冰	ice
+棚子	shed
+大门	gate; main door
+熨斗	iron
+水龙头	tap; faucet
+脚印	footprint
+剪刀	scissors
+电线	cable; wire
+管子	pipe; tube
+铅笔	pencil
+海报	poster
+秋千	swing
+滑梯	slide
+栅栏	fence
+苗	seedling; sprout
+架子	shelf; rack
+刷子	brush
+棍子	stick
+地砖	floor tile
+放大镜	magnifying glass
+刷	to brush; to scrub; to paint
+撕	to tear
+折	to break; to fold
+扁	flat
+深	deep; dark (colour)
+粘	sticky
+歪	crooked; tilted
+化	to melt
+焦	burnt
+亮	bright; shiny
+直	straight
+模糊	blurry
+塌	to collapse
+浅	shallow; light (colour)
+斜	slanting
+枯	withered
+皱	wrinkled
+平	flat; smooth
+潮	damp
+碎	broken to pieces
+熟	ripe; cooked
+发霉	to go mouldy
+透明	transparent
+破	broken; torn
+乱	messy
+裂	to crack
+断	to break in two
+弯	bent; curved
+暗	dark
+滑	slippery
+生锈	to rust
+生	raw; unripe
+整齐	neat; tidy
+累	tired
+无聊	bored; boring
+工人	worker

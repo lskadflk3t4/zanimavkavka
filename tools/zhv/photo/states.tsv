@@ -1,0 +1,58 @@
+# 看图: states a thing in a real picture can be in (photos.txt: s:脏). Read by photo.py.
+# Columns, tab-separated:
+#   Chinese · how it is said: 很 (盘子很脏), 了 (窗户碎了) or 的 (鸡蛋是生的) · opposite (- none) · near group (- none; states of one
+#   group are never offered together, they could both be right) · German (after "ist") · Russian, masculine (' after the
+#   stressed vowel; the other forms are made by photo.py; a phrase stays as it is) · exceptions for single things:
+#   thing=German=Russian; …
+干净	很	脏	-	sauber	чи'стый
+脏	很	干净	-	schmutzig	гря'зный
+新	很	旧	n	neu	но'вый
+旧	很	新	o	alt	ста'рый
+新鲜	很	烂	n	frisch	све'жий
+烂	了	新鲜	o	verfault	гнило'й
+湿	很	干	w	nass	мо'крый
+潮	很	干	w	feucht	вла'жный
+干	很	湿	-	trocken	сухо'й
+软	很	硬	-	weich	мя'гкий
+硬	很	软	-	hart	твёрдый	面包=hart=чёрствый
+光滑	很	粗糙	g	glatt	гла'дкий
+粗糙	很	光滑	-	rau	шерша'вый
+粘	很	-	-	klebrig	ли'пкий
+滑	很	-	-	rutschig	ско'льзкий
+热	很	-	-	heiß	горя'чий
+满	很	空	-	voll	по'лный
+空	很	满	-	leer	пусто'й
+整齐	很	乱	-	ordentlich	аккура'тный
+乱	很	整齐	-	unordentlich	в беспоря'дке
+直	很	弯	-	gerade	прямо'й
+弯	很	直	-	krumm	изо'гнутый
+歪	很	-	-	schief	криво'й
+斜	很	-	-	schräg	накло'нный
+长	很	短	-	lang	дли'нный
+短	很	长	-	kurz	коро'ткий
+大	很	小	-	groß	большо'й
+小	很	大	-	klein	ма'ленький
+清楚	很	模糊	-	scharf	чёткий	镜子=klar=чи'стое
+模糊	很	清楚	-	unscharf	размы'тый	镜子=beschlagen=запоте'вший
+透明	很	-	-	durchsichtig	прозра'чный
+亮	很	暗	h	hell	я'ркий	灯=an=гори'т
+暗	很	亮	d	dunkel	тёмный	灯=aus=не гори'т
+平	很	皱	g	glatt	гла'дкий
+皱	很	平	-	zerknittert	мя'тый
+深	很	浅	d	dunkel	тёмный
+浅	很	深	h	hell	све'тлый
+熟	了	生	-	reif	спе'лый	鸡蛋=gebraten=жа'реный
+生	的	熟	-	unreif	незре'лый	鸡蛋=roh=сыро'й
+焦	了	-	-	angebrannt	подгоре'вший
+发霉	了	-	-	schimmelig	заплесневе'лый
+枯	了	新鲜	o	verwelkt	засо'хший
+破	了	-	k	kaputt	рва'ный	杯子=angeschlagen=отби'тый
+碎	了	-	k	zerbrochen	разби'тый
+断	了	-	k	durchgebrochen	сло'манный
+裂	了	-	k	gesprungen	тре'снувший
+坏	了	-	k	kaputt	сло'манный	水桶=verbeult=по'мятый
+塌	了	-	-	eingestürzt	обру'шившийся
+生锈	了	新	o	rostig	ржа'вый
+化	了	-	-	geschmolzen	раста'явший
+开	了	-	-	aufgeblüht	распусти'вшийся
+扁	了	-	-	platt	сду'тый	罐子=zerdrückt=смя'тый

@@ -1,10 +1,12 @@
 /* ===== Deutsch · Bilder: the same pictures, German words (tools/debild/build.py makes apps/debild.html from apps/zhv.html) =====
    Every word key becomes the German word ("der Kühlschrank"); meanings are English. Runs just before the app indexes the pictures. */
-var DEEN=/*@@EN@@*/{},DEPL=/*@@PL@@*/{},DEV3=/*@@V3@@*/{},DEVO=/*@@VO@@*/{},DEOBJ={},DEMAP={},DEACT={};
+var DEEN=/*@@EN@@*/{},DEPL=/*@@PL@@*/{},DEV3=/*@@V3@@*/{},DEVO=/*@@VO@@*/{},DEOBJ={},DEMAP={},DEACT={},DEPLN={};
 (function(){
 function deG(h){var w=WORDS[h],g=String((w.m||[])[0]||'').split(/[;|]/)[0].replace(/\s*\([^)]*\)/g,'').replace(/\s+/g,' ').trim();return /[一-鿿]/.test(g)?'':g}
 var DENO=/*@@NOFN@@*/[];/* small words of the Chinese fill-the-gap drill: not in this drill */
 Object.keys(WORDS).forEach(function(h){var g=deG(h);if(g&&DENO.indexOf(h)<0)DEMAP[h]=g});
+/* nouns that are plural in German (die Socken (Pl.)): "sind", "welche" */
+Object.keys(DEMAP).forEach(function(h){if(/\(Pl\.\)/.test(String((WORDS[h].m||[])[0]||'').split(/[;|]/)[0]))DEPLN[DEMAP[h]]=1});
 function dm(h){return DEMAP[h]||''}
 var W2={},L2=[];WLIST.forEach(function(w){var h=w.h,g=dm(h);if(g&&W2[g]){/* two deck words with one German word (die Bank: bank, bench): keep both meanings */var m2=DEEN[h];if(m2&&W2[g].m[0].split(/ \/ |; /).indexOf(m2)<0)W2[g].m[0]=W2[g].m[0]?W2[g].m[0]+' / '+m2:m2;return}if(!g)return;w.zh=h;w.h=g;w.p='';w.m=[DEEN[h]||''];w.x=(w.x||[]).filter(function(x){return x[2]}).map(function(x){return [x[2],'','']});
   if(w.s&&!/[.?!…]$/.test(g))w.s=0;W2[g]=w;L2.push(w)});

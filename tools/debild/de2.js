@@ -13,7 +13,9 @@ var DEPREP={on:'auf',under:'unter','in':'in',next:'neben',front:'vor'};
 function deWhere(e,k){k=k||e.relKind;var d=deDat(e.relOn);if(!DEPREP[k]||!d)return '';return (DEPREP[k]+' '+d).replace(/^in dem /,'im ')}
 function deWhereS(e){var w=deWhere(e);return w&&deP(e.word)&&!(e.n>1)?deCap(e.word)+' ist '+w+'.':''}
 function deDoS(e){var v=DEACT[e.actW];return v&&WORDS[e.role]?deCap(e.role)+' '+v+'.':''}
-function deMoodS(e){return e.mood&&WORDS[e.role]?deCap(e.role)+' ist '+e.mood+'.':''}
+/* feelings said with a verb rather than "ist …" */
+var DEMV={'sich ärgern':'ärgert sich','Angst haben':'hat Angst','sich Sorgen machen':'macht sich Sorgen','kalt':'friert','heiß':'schwitzt','wehtun':'hat Schmerzen','gelangweilt':'langweilt sich'};
+function deMoodS(e){return e.mood&&WORDS[e.role]?deCap(e.role)+' '+(DEMV[e.mood]||'ist '+e.mood)+'.':''}
 function deIsS(e){return deP(e.word)?'Das ist '+deEin(e.word)+'.':''}
 function deNorm(s){return String(s||'').toLowerCase().replace(/^(der|die|das|ein|eine)\s+/,'').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'')}
 function deSent(e,inst){if(!e)return '';if(e.t==='person')return deDoS(e);var sp=SP[e.key];if(sp.card&&sp.sent)return sp.sent;return deWhereS(e)||deIsS(e)}
@@ -26,7 +28,7 @@ wordCard=function(h,e,inst){var pl=dePl(h),s1=deSent(e,inst),ex=(examplesFor(h)|
     (e&&e.cw&&WORDS[e.cw]?'<p class="sub"><b>'+esc(e.cw)+'</b> — '+esc(mean(e.cw))+'</p>':'')+
     (ex?'<p class="sub"><button class="spk" data-say="'+esc(ex[0])+'" aria-label="Anhören">🔊</button> '+esc(ex[0])+'</p>':'')+'</div>'+
     (ins&&inst&&inst.scene.id!==ins?'<div class="row"><button class="pri wins" data-inside="'+ins+'">🔍 Hineinschauen</button></div>':'')};
-var DETY={find:'Finde es',listen:'Hören und tippen',name:'Was ist das?',mean:'Bedeutung',art:'der, die oder das?',plural:'Plural',type:'Wort eintippen',where:'Wo ist es?',doing:'Was macht die Person?',obj:'Was genau?',mood:'Wie fühlt sich die Person?',tf:'Richtig oder falsch?',build:'Satz bauen',count:'Wie viele?'};
+var DETY={find:'Finde es',listen:'Hören und tippen',name:'Was ist das?',mean:'Bedeutung',art:'der, die oder das?',plural:'Plural',type:'Wort eintippen',where:'Wo ist es?',doing:'Was macht die Person?',obj:'Was genau?',mood:'Wie fühlt sich die Person?',howis:'Wie ist es?',state:'Welches ist es?',whomood:'Wer fühlt sich so?',tf:'Richtig oder falsch?',build:'Satz bauen',count:'Wie viele?'};
 Object.keys(DETY).forEach(function(k){TYPES[k]=DETY[k]});
 buildQuiz=function(inst,targets,n,allow){n=n||10;var A=allow||function(){return true},q=[],used={};
   var objs=inst.els.filter(function(e){return e.t==='sp'&&e.uniq&&!e.nohs&&e.box&&WORDS[e.word]&&!(SP[e.key].zone&&inst.v)&&A(e.word)}),ppl=inst.els.filter(function(e){return e.t==='person'&&e.uniq&&e.box});
@@ -41,6 +43,8 @@ buildQuiz=function(inst,targets,n,allow){n=n||10;var A=allow||function(){return 
     e=best(objs,F[t],function(x){return x.word});if(e){used[e.word]=1;q.push({type:t,e:e})}}
   for(var k=0;q.length<n&&k<30;k++){var tt=['find','name','listen','type'][k%4],e2=best(objs,F[tt],function(x){return x.word});if(!e2){used={};continue}used[e2.word]=1;q.push({type:tt,e:e2})}
   return q};
+/* states and feelings of the real pictures (photo2.js picks them) */
+if(typeof ftStAdd==='function'){var deBQ=buildQuiz;buildQuiz=function(inst,targets,n,allow){return ftStAdd(deBQ(inst,targets,n,allow),inst,n,allow)}}
 quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[],cur=null,AL=opt.allow||function(){return true};
   pic=Pic($('#picHost'),c.inst,{onTap:function(e,p){if(cur&&cur.tap)cur.tap(e,p)}});c.pic=pic;
   var allW=uniqWords(c.inst.els.filter(function(e){return e.t==='sp'&&e.word&&WORDS[e.word]}).map(function(e){return e.word}).concat(poolAll()));
@@ -58,7 +62,15 @@ quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
   function spk(t){return canSpeak()?'<button class="spk big" data-say="'+esc(t)+'" aria-label="Nochmal anhören">🔊</button>':''}
   function tapper(e,h,type){return function(x,p){if(panel.dataset.lock)return;panel.dataset.lock=1;var ok=pic.inside(e,p);pic.mark(e,ok?'good':'ring');if(!ok&&x&&x!==e)pic.add(x,'badr');rec(h,ok,1,type);say(h);fb(ok,full(h))}}
   function four(right,pool){var o=[];shuffle(pool).forEach(function(x){if(o.length<3&&x&&x!==right&&o.indexOf(x)<0)o.push(x)});return shuffle(o.concat([right]))}
-  function mk(item){var t=item.type,e=item.e,h=e.word,P=deP(h);
+  /* states and feelings: "Wie ist der Teller?" · "Welcher Teller ist schmutzig?" · "Wer friert?" */
+  function stQ(t,e){var st=e.st,key=(st&&ftStW(st))||e.word;function dS(x){var X=FTST[x],b=X.by&&X.by[e.zw];return b?b[0]:X.de}
+    function tap(h,s){return function(x,p){if(panel.dataset.lock)return;panel.dataset.lock=1;var ok=pic.inside(e,p);pic.mark(e,ok?'good':'ring');if(!ok&&x&&x!==e)pic.add(x,'badr');rec(h,ok,1,t);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span>')}}
+    if(t==='whomood'){var m=e.mood,q2='Wer '+(DEMV[m]||'ist '+m)+'?';return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(q2)+'</span>','Tippe die Person an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(q2)},tap:tap(m,deMoodS(e))}}
+    var pl=!!DEPLN[e.word],s1=deCap(e.word)+(pl?' sind ':' ist ')+dS(st)+'.';
+    if(t==='howis'){var os=ftStOpts(st,c.inst);return {render:function(){panel.innerHTML=head(t,(pl?'Wie sind':'Wie ist')+' <span class="hz tgt">'+esc(e.word)+'</span>?','Wähle das passende Wort für das markierte Ding.')+opts(os,function(o){return esc(dS(o))});pic.mark(e);bind(st,function(ok){rec(key,ok,1,t);say(s1);fb(ok,'<span class="hz">'+esc(s1)+'</span>')})}}}
+    var a=/^(der|die|das)\s+(.+)$/.exec(e.word),wl=a?{der:'Welcher',die:'Welche',das:'Welches'}[a[1]]:'Welche',q3=(pl?'Welche':wl)+' '+(a?a[2]:e.word)+(pl?' sind ':' ist ')+dS(st)+'?';
+    return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(q3)+'</span>','Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(q3)},tap:tap(key,s1)}}
+  function mk(item){var t=item.type,e=item.e,h=e.word,P=deP(h);if(e._ftq)return stQ(e._ftq,e);
     if(t==='find')return {render:function(){panel.innerHTML=head(t,'Wo ist … <span class="hz tgt">'+esc(h)+'</span>?','Tippe es im Bild an.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(h)},tap:tapper(e,h,t)};
     if(t==='listen'){var v=canSpeak();return {render:function(){panel.innerHTML=head(t,v?'Hör zu '+spk(h):'<span class="hz tgt">'+esc(mean(h)||h)+'</span>',v?'Hör zu und tippe an, was du gehört hast.':'Auf diesem Gerät gibt es keine deutsche Stimme – tippe an, was das bedeutet.')+'<div id="fb" class="fb"></div>';bindSpk(panel);if(v)say(h)},tap:tapper(e,h,t)}}
     if(t==='name'){var os=shuffle(distract(h,allW,3).concat([h]));return {render:function(){panel.innerHTML=head(t,'Was ist das?','Wähle das Wort für das markierte Ding.')+opts(os);pic.mark(e);bind(h,function(ok){rec(h,ok,1,t);say(h);fb(ok,full(h))})}}}

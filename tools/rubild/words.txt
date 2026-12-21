@@ -2065,3 +2065,57 @@ blasen	дуть
 klatschen	хло'пать
 kicken	пина'ть
 das Bild	карти'на
+die Baumrinde	кора'
+der Ziegelstein	кирпи'ч
+der Honig	мёд
+das Küken	цыплёнок|м
+das Eis	лёд
+der Schuppen	сара'й
+das Gartentor	кали'тка
+das Bügeleisen	утю'г
+der Wasserhahn	кран
+der Fußabdruck	след|м
+die Schere	но'жницы|мн
+das Kabel	ка'бель|м
+das Rohr	труба'
+der Bleistift	каранда'ш
+das Poster	плака'т
+die Schaukel	каче'ли|мн
+die Rutsche	го'рка
+der Sprössling	росто'к
+das Gestell	по'лка
+die Bürste	щётка
+der Stock	па'лка
+die Fliese	пли'тка
+die Lupe	лу'па
+schrubben	чи'стить щёткой
+zerreißen	рвать
+durchbrechen	лома'ть
+platt	пло'ский
+tief	глубо'кий
+klebrig	ли'пкий
+schief	криво'й
+schmelzen	та'ять
+angebrannt	подгоре'вший
+aufrecht	прямо'й
+unscharf	размы'тый
+einstürzen	обру'шиться
+seicht	ме'лкий
+schräg	накло'нный
+verwelkt	засо'хший
+zerknittert	мя'тый
+zerbrochen	разби'тый
+reif	спе'лый
+schimmeln	пле'сневеть
+durchsichtig	прозра'чный
+kaputt	рва'ный
+unordentlich	беспоря'дочный
+Risse bekommen	тре'снуть
+abbrechen	слома'ться
+krumm	изо'гнутый
+rutschig	ско'льзкий
+rosten	ржаве'ть
+roh	сыро'й
+ordentlich	аккура'тный
+gelangweilt	скуча'ющий
+der Arbeiter	рабо'чий|м

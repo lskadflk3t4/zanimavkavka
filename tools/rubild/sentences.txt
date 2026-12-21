@@ -2143,3 +2143,62 @@ Die Tochter umarmt die Oma.	Дочь обнимает бабушку.
 Sie bläst die Kerzen aus.	Она задувает свечи.
 Alle klatschen.	Все хлопают.
 Er kickt den Fußball.	Он пинает мяч.
+Die Baumrinde ist rau.	Кора шершавая.
+Der Ziegelstein ist hart.	Кирпич твёрдый.
+Honig ist süß und klebrig.	Мёд сладкий и липкий.
+Das Küken ist gelb.	Цыплёнок жёлтый.
+Auf dem See ist Eis.	На озере лёд.
+Der alte Schuppen ist eingestürzt.	Старый сарай обрушился.
+Das Gartentor ist verrostet.	Калитка заржавела.
+Bügle das Hemd mit dem Bügeleisen glatt.	Погладь рубашку утюгом.
+Der Wasserhahn tropft.	Кран капает.
+Auf dem Boden sind nasse Fußabdrücke.	На полу мокрые следы.
+Gib mir bitte die Schere.	Дай мне, пожалуйста, ножницы.
+Die Kabel sind durcheinander.	Кабели запутались.
+Dieses Rohr ist krumm.	Эта труба изогнутая.
+An der Wand hängt ein Poster.	На стене висит плакат.
+Das Mädchen schaukelt.	Девочка качается на качелях.
+Kinder rutschen gern.	Дети любят кататься с горки.
+Um den Hof ist ein Zaun.	Вокруг двора забор.
+Aus der Erde wächst ein Sprössling.	Из земли вырос росток.
+Auf dem Gestell ist viel Staub.	На полке много пыли.
+Schrubb den Tisch mit der Bürste.	Почисти стол щёткой.
+Er hat den Stock zerbrochen.	Он сломал палку.
+Eine Fliese hat einen Sprung.	Одна плитка треснула.
+Er liest die kleine Schrift mit der Lupe.	Он читает мелкий шрифт с лупой.
+Mama schrubbt den Tisch.	Мама чистит стол щёткой.
+Sie hat das Papier zerrissen.	Она порвала бумагу.
+Er bricht einen Stock durch.	Он ломает палку.
+Der Fußball ist platt.	Мяч сдулся.
+Diese Hose ist dunkel.	Эти брюки тёмные.
+Der Honig an der Hand ist klebrig.	Мёд на руке липкий.
+Das Bild an der Wand hängt schief.	Картина висит криво.
+Der Schneemann ist geschmolzen.	Снеговик растаял.
+Das Brot ist angebrannt.	Хлеб подгорел.
+Diese Lampe ist hell.	Эта лампа яркая.
+Diese Straße ist gerade.	Эта дорога прямая.
+Dieses Foto ist unscharf.	Эта фотография размытая.
+Der alte Schuppen ist eingestürzt.	Старый сарай обрушился.
+Diese Hose ist hell.	Эти брюки светлые.
+Die Leiter lehnt schräg an der Wand.	Лестница стоит наклонно.
+Die Blume ist verwelkt.	Цветок засох.
+Das Hemd ist zerknittert.	Рубашка мятая.
+Dieses Papier ist glatt.	Эта бумага ровная.
+Das Handtuch ist noch etwas feucht.	Полотенце ещё влажное.
+Die Fensterscheibe ist zerbrochen.	Оконное стекло разбито.
+Die Banane ist reif.	Банан спелый.
+Diese Scheibe Brot ist verschimmelt.	Этот кусок хлеба заплесневел.
+Dieses Glas ist durchsichtig.	Этот стакан прозрачный.
+Die Socke hat ein Loch.	В носке дырка.
+Das Zimmer ist unordentlich.	В комнате беспорядок.
+Die Fliese hat einen Sprung.	Плитка треснула.
+Der Bleistift ist abgebrochen.	Карандаш сломался.
+Dieses Rohr ist krumm.	Эта труба изогнутая.
+Im Zimmer ist es dunkel.	В комнате темно.
+Der Boden ist rutschig.	Пол скользкий.
+Das Gartentor ist verrostet.	Калитка заржавела.
+Dieses Ei ist roh.	Это яйцо сырое.
+Die Bücher liegen ordentlich.	Книги лежат аккуратно.
+Ich bin heute erschöpft.	Я сегодня устал.
+Der Junge langweilt sich.	Мальчику скучно.
+Der Arbeiter streicht die Tür.	Рабочий красит дверь.
