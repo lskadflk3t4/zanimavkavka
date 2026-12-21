@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""看图: real pictures for the 16 places. Puts photo1.js / photo2.js and the picture list (photos.txt) into apps/zhv.html.
+"""看图: real pictures for the 16 places. Puts photo1.js / photo2.js and the picture list (photos.txt) into apps/zhv.html,
+and adds the words of words.tsv (things the pictures show that the deck did not have) to the deck.
 Run it last (after freeze/freeze.py), then tools/debild/build.py and tools/rubild/build.py. Safe to run again.
 
 photos.txt – one block per picture, coordinates in a 1200 x 800 frame (left top right bottom):
@@ -57,6 +58,32 @@ def parse(path):
                 if not os.path.exists(f): sys.exit('missing picture file ' + f)
     return {p: L for p, L in out.items() if L}
 
+UNCOUNT = set('面粉 油 盐 胡椒 洗衣液 木头 玻璃 金属 布 汤 肉 米饭 糖 垃圾 快餐 外卖 薯片 薯条 海 沙滩 颜色'.split())   # have a measure word in words.tsv, but are not counted (三个油)
+
+def words(path):
+    """words.tsv → deck entries (marked src:'pic') and measure words of the countable ones"""
+    out, mw = [], {}
+    for ln, raw in enumerate(open(path, encoding='utf-8'), 1):
+        if raw.startswith('#') or not raw.strip(): continue
+        r = raw.rstrip('\n').split('\t')
+        if len(r) != 14: sys.exit('words.tsv line %d: %d columns, not 14' % (ln, len(r)))
+        h, py, cat, lv, m, de = r[:6]
+        out.append({'h': h, 'p': py, 'm': de, 'c': cat, 'l': 'de', 'L': int(lv.lstrip('≈')), 'Le': 1 if lv.startswith('≈') else 0,
+                    'x': [[r[7], r[8], r[9]]], 'src': 'pic'})
+        if m != '-' and h not in UNCOUNT: mw[h] = m
+    return out, mw
+
+def deck(s, new):
+    """put the new words into var DB (again: the entries of an earlier run are taken out first)"""
+    i = s.index('var DB=') + 7; db, end = json.JSONDecoder().raw_decode(s[i:])
+    db['v'] = [e for e in db['v'] if e.get('src') != 'pic']; have = {e['h'] for e in db['v']}; n = max(e['i'] for e in db['v'])
+    cats = set(db['cats']); add = 0
+    for e in new:
+        assert e['c'] in cats, 'words.tsv: unknown category ' + e['c']
+        if e['h'] in have: print('words.tsv: already in the deck, left out:', e['h']); continue
+        n += 1; add += 1; db['v'].append(dict(e, i=n))
+    return s[:i] + json.dumps(db, ensure_ascii=False, separators=(',', ':')) + s[i + end:], add
+
 def block(tag, body): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (tag, body, tag)
 def strip(s, tag): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (tag, tag), '', s, flags=re.S)
 
@@ -67,9 +94,10 @@ def main():
     j = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
     path = os.path.join(ROOT, 'apps', 'zhv.html'); s = open(path, encoding='utf-8').read()
+    new, mw = words(os.path.join(HERE, 'words.tsv')); s, added = deck(s, new)
     s = strip(strip(s, 'zhv-photo1'), 'zhv-photo2')
     assert s.count(A1) == 1 and s.count(END) == 1
-    s = s.replace(A1, block('zhv-photo1', rd('photo1.js').replace('/*@@FTD@@*/{}', j)) + A1)
+    s = s.replace(A1, block('zhv-photo1', rd('photo1.js').replace('/*@@FTD@@*/{}', j).replace('/*@@FTMW@@*/{}', json.dumps(mw, ensure_ascii=False, separators=(',', ':')))) + A1)
     s = s.replace(END, END + '\n' + block('zhv-photo2', rd('photo2.js')).rstrip('\n'))
     mb = str(round(size / 1048576))
     PATCH = [  # (old, new) – small adjustments elsewhere in the app; each is applied once and recognised when already there
@@ -91,6 +119,6 @@ def main():
             m = re.search(pat, s); assert m, 'not found: ' + old
             s = s[:m.start()] + new + s[m.end():]
     open(path, 'w', encoding='utf-8').write(s)
-    print('apps/zhv.html: %d pictures in %d places · %d things · %d people · %d MB of pictures' % (n, len(data), things, ppl, round(size / 1048576)))
+    print('apps/zhv.html: %d pictures in %d places · %d things · %d people · %d MB of pictures · %d words added to the deck' % (n, len(data), things, ppl, round(size / 1048576), added))
 if __name__ == '__main__':
     main()

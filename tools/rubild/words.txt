@@ -1849,3 +1849,147 @@ der Körper	те'ло
 das Wetter	пого'да
 treten	пина'ть
 zumachen	закры'ть
+die Kopfhörer	нау'шники|мн
+das Handy	смартфо'н
+das Tablet	планше'т
+die Waschmaschine	стира'льная маши'на
+der Wäschekorb	корзи'на для белья'
+das Waschmittel	сре'дство для сти'рки
+der Wäscheständer	суши'лка для белья'
+die Kleidung	оде'жда
+der Kompass	ко'мпас
+das Seil	верёвка
+der Mülleimer	му'сорное ведро'
+das Puzzle	пазл
+die Bauklötze	ку'бики|мн
+der Stein	ка'мень|м
+der Rucksack	рюкза'к
+der Wanderstock	тре'кинговая па'лка
+der Pfad	тропи'нка
+der Karton	коро'бка
+das Einmachglas	ба'нка
+das Mehl	мука'
+das Öl	ма'сло
+das Salz	соль|ж
+der Pfeffer	пе'рец
+die Frühlingszwiebel	зелёный лук
+die Suppe	суп
+der Keks	пече'нье
+die Hantel	ганте'ль|ж
+die Yogamatte	ко'врик для йо'ги
+die Waage	весы'|мн
+der Schwamm	гу'бка
+das Holz	древеси'на
+das Glas	стекло'
+das Metall	мета'лл
+der Stoff	ткань|ж
+das Quadrat	квадра'т
+die Streifen	поло'ски|мн
+das Karomuster	кле'тка
+die Punkte	горо'шек
+verfault	гнило'й
+die Hälfte	полови'на
+der Regenbogen	ра'дуга
+die Pfütze	лу'жа
+die Kirschblüte	цвету'щая ви'шня
+die Sonnenblume	подсо'лнух
+das Blatt	лист
+der Sonnenaufgang	восхо'д
+der Sonnenuntergang	зака'т
+der Sonnenschirm	зо'нтик от со'лнца
+das Café	кафе'
+der Fahrgast	пассажи'р
+der Apotheker	фармаце'вт
+die Apotheke	апте'ка
+der Haftzettel	сти'кер
+der Stift	ру'чка
+die Schraube	шуру'п
+die Anleitung	инстру'кция
+die Zeitung	газе'та
+die Armbanduhr	нару'чные часы'
+der Gehstock	трость|ж
+der Einkaufskorb	корзи'на для поку'пок
+viel	мно'го
+wenig	ма'ло
+Musik hören	слу'шать му'зыку
+aufs Handy schauen	смотре'ть в телефо'н
+eingießen	налива'ть
+wiegen	взве'шивать
+auf etwas zeigen	ука'зывать
+nach dem Weg fragen	спра'шивать доро'гу
+auf die Karte schauen	смотре'ть на ка'рту
+etwas reparieren	чини'ть
+nachdenken	ду'мать
+der Baozi	бао'цзы|м
+die Teigtasche	пельме'нь|м
+der gekochte Reis	варёный рис
+das Fleisch	мя'со
+die Gaststätte	закусо'чная
+Essen bestellen	зака'зывать еду'
+sauer	ки'слый
+bitter	го'рький
+scharf	о'стрый
+salzig	солёный
+der Zucker	са'хар
+die Chips	чи'псы|мн
+der Hamburger	га'мбургер
+die Pommes	карто'фель фри|м
+das Essen zum Mitnehmen	еда' навы'нос
+das Fast Food	фастфу'д
+Schlange stehen	стоя'ть в о'череди
+der Linienbus	городско'й авто'бус
+die Haltestelle	остано'вка
+der Sitzplatz	сиде'нье
+einsteigen	сади'ться в авто'бус
+ein Taxi nehmen	лови'ть такси'
+die Fahrbahn	прое'зжая часть|ж
+die Kreuzung	перекрёсток
+der Fußgänger	пешехо'д
+der Zebrastreifen	пешехо'дный перехо'д
+der Parkplatz	парко'вка
+parken	паркова'ться
+die Fahrkarte	биле'т
+der Wintermantel	пальто'
+die Schuhe	о'бувь|ж
+die Socken	носки'|мн
+die Brille	очки'|мн
+das Schuhregal	по'лка для о'буви
+ausziehen	снима'ть
+aufsetzen	надева'ть
+passend	подходя'щий
+die Farbe	цвет
+der Müll	му'сор
+der Besen	метла'
+der Lappen	тря'пка
+der Wischmopp	шва'бра
+der Eimer	ведро'
+fegen	подмета'ть
+abwischen	вытира'ть
+den Boden wischen	мыть пол
+der Morgen	у'тро
+der Mittag	по'лдень|м
+der Nachmittag	вре'мя по'сле обе'да
+der Abend	ве'чер
+die Mitternacht	по'лночь|ж
+regnen	идёт дождь
+schneien	идёт снег
+angenehm warm	тёплый
+angenehm kühl	прохла'дный
+das Meeresufer	побере'жье
+der Strand	пляж
+die Brücke	мост
+der alte Mensch	пожило'й челове'к
+das Kind	ребёнок
+der Junge	ма'льчик
+das Mädchen	де'вочка
+der Luftballon	возду'шный ша'рик
+eins	оди'н
+zwei	два
+drei	три
+vier	четы'ре
+fünf	пять
+sechs	шесть
+sieben	семь
+acht	во'семь
+neun	де'вять
+zehn	де'сять

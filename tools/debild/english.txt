@@ -1978,3 +1978,157 @@ T恤衫	T-shirt
 放风筝	to fly a kite
 头	head
 东西	thing
+耳机	headphones
+手机	mobile phone
+平板电脑	tablet computer
+洗衣机	washing machine
+洗衣篮	laundry basket
+洗衣液	laundry detergent
+晾衣架	clothes drying rack
+衣服	clothes
+指南针	compass
+绳子	rope
+垃圾桶	rubbish bin
+拼图	jigsaw puzzle
+积木	toy building blocks
+石头	stone; rock
+背包	backpack
+登山杖	trekking pole
+小路	path
+纸箱	cardboard box
+罐子	jar
+面粉	flour
+油	oil
+盐	salt
+胡椒	pepper
+葱	spring onion
+汤	soup
+饼干	biscuit; cookie
+哑铃	dumbbell
+瑜伽垫	yoga mat
+秤	scales
+海绵	sponge
+木头	wood
+玻璃	glass
+金属	metal
+布	cloth; fabric
+正方形	square
+椭圆	oval
+条纹	stripes
+格子	checks; plaid
+圆点	dots; polka dots
+烂	rotten
+一半	half
+彩虹	rainbow
+水坑	puddle
+樱花	cherry blossom
+向日葵	sunflower
+树叶	leaf
+日出	sunrise
+日落	sunset
+星星	star
+遮阳伞	parasol
+咖啡馆	café
+乘客	passenger
+药剂师	pharmacist
+药店	pharmacy
+便利贴	sticky note
+笔	pen
+螺丝	screw
+说明书	instructions
+报纸	newspaper
+手表	wristwatch
+拐杖	walking stick
+购物篮	shopping basket
+多	many; much
+少	few; little
+听音乐	listen to music
+看手机	look at one's phone
+倒	pour
+称	weigh
+指	point at
+问路	ask the way
+看地图	look at a map
+修理	repair; fix
+想	think
+包子	steamed stuffed bun
+饺子	dumpling
+米饭	cooked rice
+肉	meat
+饭馆	small restaurant
+点菜	order food
+酸	sour
+苦	bitter
+辣	spicy; hot
+咸	salty
+糖	sugar
+薯片	crisps; potato chips
+汉堡	hamburger
+薯条	French fries
+外卖	takeaway; delivery food
+快餐	fast food
+排队	queue up
+公交车	city bus
+车站	stop; station
+座位	seat
+上车	get on (a vehicle)
+打车	take a taxi
+马路	road
+路口	crossroads; intersection
+行人	pedestrian
+斑马线	zebra crossing
+停车场	car park
+停车	park (a car)
+车票	ticket
+大衣	overcoat
+鞋	shoes
+袜子	socks
+眼镜	glasses
+鞋架	shoe rack
+脱	take off (clothes)
+戴	put on; wear (hat, glasses)
+合适	suitable; fitting
+颜色	colour
+垃圾	rubbish
+扫帚	broom
+抹布	cleaning cloth
+拖把	mop
+水桶	bucket
+扫	sweep
+擦	wipe
+拖地	mop the floor
+早上	early morning
+中午	noon
+下午	afternoon
+晚上	evening
+半夜	midnight
+下雨	rain
+下雪	snow
+暖和	nice and warm
+凉快	pleasantly cool
+海	sea
+海边	seaside
+沙滩	beach
+河	river
+桥	bridge
+春天	spring
+夏天	summer
+秋天	autumn
+冬天	winter
+老人	old person
+孩子	child
+男孩儿	boy
+女孩儿	girl
+男人	man
+女人	woman
+气球	balloon
+一	one
+二	two
+三	three
+四	four
+五	five
+六	six
+七	seven
+八	eight
+九	nine
+十	ten

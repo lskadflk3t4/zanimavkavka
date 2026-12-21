@@ -6,7 +6,7 @@ var ftLast={},ftWordsC={};
 function ftCol(h){if(!h)return null;var k;for(k in COLORS)if(COLORS[k]===h)return k;for(k in EXTCOL)if(EXTCOL[k]===h)return k;return null}
 function ftMake(scene,i,seed){var ph=scene.ft[i],els=[],rnd=rng((seed>>>0)+i*7919+1);
   ph.t.forEach(function(t){var b=t.b.slice(),w=SP[t.k].w;if(!w)return;var cw=t.n>1?null:ftCol(t.hex);
-    els.push({t:'sp',key:t.k,x:b[0]+b[2]/2,y:b[1]+b[3],sc:1,n:t.n,f:0,z:b[1]+b[3],hex:t.hex,cw:cw&&WORDS[cw]?cw:null,word:w,box:b,nohs:t.x?1:undefined,fixed:1,ftk:t,ftq:typeof pxNoun==='function'&&!pxNoun(w)?1:undefined})});
+    els.push({t:'sp',key:t.k,x:b[0]+b[2]/2,y:b[1]+b[3],sc:1,n:t.n,f:0,z:b[1]+b[3],hex:t.hex,cw:cw&&WORDS[cw]?cw:null,word:w,box:b,nohs:t.x?1:undefined,fixed:1,ftk:t,ftq:SP[t.k].q||typeof pxNoun==='function'&&!pxNoun(w)?1:undefined})});
   ph.t.forEach(function(t,n){if(!t.rk)return;var e=els.filter(function(x){return x.ftk===t})[0];if(!e)return;var ref=t.ro>=0?els.filter(function(x){return x.ftk===ph.t[t.ro]})[0]:null;
     if(t.ro>=0&&!ref)return;if(!REL[t.rk])return;e.rel=REL[t.rk](ref?ref.word:'');e.relOn=ref?ref.word:'';e.relKind=t.rk});
   var used={};
