@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 A1 = 'var SCENEWORDS={},PICT={};'
 END = '/*</zhv-frozen>*/'
 RELS = ('on', 'in', 'under', 'next', 'front'); BARE = ('wall', 'sky', 'road', 'lake', 'grass')
-PLACES = 'kitchen bedroom bathroom living street park farm market restaurant clothes classroom hospital bank office station airport'.split()
+PLACES = 'kitchen bedroom bathroom living street park farm market restaurant clothes classroom hospital bank office station airport outdoors seasons room things'.split()
 
 def parse(path):
     out = {p: [] for p in PLACES}; cur = None; names = set()
@@ -77,6 +77,9 @@ def main():
         ('aria-hidden="true">\'+renderScene(inst)+\'</svg><span class="sn">', 'aria-hidden="true">\'+ftThumb(inst)+\'</svg><span class="sn">'),
         ("if(np&&!$('#wbandS',v)&&!sc.static){np.insertAdjacentHTML", "if(np&&!$('#wbandS',v)&&!sc.static&&!sc.ft){np.insertAdjacentHTML"),
         ("(modes&&!c.inst.scene.static||modes&&c.inst.scene.inside?'<div class=\"wband\">", "(modes&&!c.inst.scene.static&&!c.inst.scene.ft||modes&&c.inst.scene.inside?'<div class=\"wband\">"),
+        ("(e.rel?e.word+e.rel+'。':'这是'+e.word+'。')))):'';", "(e.rel?e.word+e.rel+'。':(e.ftq?e.word+'。':'这是'+e.word+'。'))))):'';"),
+        ("e.role+'在'+inst.scene.place+e.actW+'。'", "e.role+'在'+(inst.scene.at||inst.scene.place)+e.actW+'。'"),
+        ("if(t==='describe'){var place=c.inst.scene.place,parts=", "if(t==='describe'){var place=c.inst.scene.at||c.inst.scene.place,parts="),
         ('<b>Üben</b>. Jedes Bild wird neu erzeugt. Neue Wörter', '<b>Üben</b>. Mit 🔄 kommt ein anderes Bild. Neue Wörter'),
         ("änderbar).</p><div class=\"grid\">'+SCENES.map(", "änderbar).</p><p class=\"ftoff\"><button type=\"button\" class=\"ghost\" id=\"ftsave\">⬇ Bilder offline speichern (@@MB@@ MB)</button></p><div class=\"grid\">'+SCENES.map("),
     ]

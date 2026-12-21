@@ -6,7 +6,7 @@ var ftLast={},ftWordsC={};
 function ftCol(h){if(!h)return null;var k;for(k in COLORS)if(COLORS[k]===h)return k;for(k in EXTCOL)if(EXTCOL[k]===h)return k;return null}
 function ftMake(scene,i,seed){var ph=scene.ft[i],els=[],rnd=rng((seed>>>0)+i*7919+1);
   ph.t.forEach(function(t){var b=t.b.slice(),w=SP[t.k].w;if(!w)return;var cw=t.n>1?null:ftCol(t.hex);
-    els.push({t:'sp',key:t.k,x:b[0]+b[2]/2,y:b[1]+b[3],sc:1,n:t.n,f:0,z:b[1]+b[3],hex:t.hex,cw:cw&&WORDS[cw]?cw:null,word:w,box:b,nohs:t.x?1:undefined,fixed:1,ftk:t})});
+    els.push({t:'sp',key:t.k,x:b[0]+b[2]/2,y:b[1]+b[3],sc:1,n:t.n,f:0,z:b[1]+b[3],hex:t.hex,cw:cw&&WORDS[cw]?cw:null,word:w,box:b,nohs:t.x?1:undefined,fixed:1,ftk:t,ftq:typeof pxNoun==='function'&&!pxNoun(w)?1:undefined})});
   ph.t.forEach(function(t,n){if(!t.rk)return;var e=els.filter(function(x){return x.ftk===t})[0];if(!e)return;var ref=t.ro>=0?els.filter(function(x){return x.ftk===ph.t[t.ro]})[0]:null;
     if(t.ro>=0&&!ref)return;if(!REL[t.rk])return;e.rel=REL[t.rk](ref?ref.word:'');e.relOn=ref?ref.word:'';e.relKind=t.rk});
   var used={};
@@ -32,6 +32,9 @@ function ftThumb(inst){return inst.ftp?ftImg(inst,1):renderScene(inst)}
 if(typeof vInst==='function'){var vInstFt=vInst;vInst=function(inst){if(!inst.ftp)return vInstFt(inst);if(inst._vis)return inst._vis;var got={'z:人':1},o;
   inst.els.forEach(function(e){if(e.t==='sp'&&SP[e.key]&&SP[e.key].ph)got[SP[e.key].ph]=1});inst.ftp.s.forEach(function(k){got[k]=1});o=vWords(got,null);
   inst.els.forEach(function(e){if(e.word)o[e.word]=1;if(e.actW){o[e.actW]=1;var za=e.act.split('_')[0];VZL.forEach(function(x){if(x!==za&&za.indexOf(x)>=0&&VZK[x]&&SP[VZK[x]]&&SP[VZK[x]].w)o[SP[VZK[x]].w]=1})}});return inst._vis=o}}
+if(typeof GROOMS!=='undefined')FTNEW.forEach(function(n){if(FTD[n.id]&&GROOMS.indexOf(n.id)<0)GROOMS.push(n.id)});
+/* qualities, actions and phrases shown in a real picture (重, 春 … 直走) are asked for by name only: no "A is left of B" with them */
+if(typeof pxOKref==='function'){var pxOKrefFt=pxOKref;pxOKref=function(e){return e.ftq?false:pxOKrefFt(e)}}
 /* look inside (fridge, cupboard, wardrobe, suitcase, toolbox) also from a real picture */
 if(typeof WINSIDE!=='undefined')Object.keys(SP).forEach(function(k){var b=SP[k].ph;if(b&&WINSIDE[b])WINSIDE[k]=WINSIDE[b]});
 /* keep all pictures for offline use: fetched one after another, the service worker stores them */

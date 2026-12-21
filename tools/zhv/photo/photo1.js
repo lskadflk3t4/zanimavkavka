@@ -7,9 +7,17 @@
    Things are named by their Chinese word; the drawing that word already has (a plain one first, then a card) lends its
    measure word and its look-inside picture. */
 /* actions the real pictures show that the generator never drew (the word must be in the deck) */
-var FTACT={'弹钢琴':'sit','下棋':'sit','玩游戏':'sit','上网':'sit','种花':'stand','穿衣服':'stand','检查':'stand','帮忙':'stand','观察':'stand','送货':'stand'};
+var FTACT={'弹钢琴':'sit','下棋':'sit','玩游戏':'sit','上网':'sit','种花':'stand','穿衣服':'stand','检查':'stand','帮忙':'stand','观察':'stand','送货':'stand',
+  '推':'stand','拉':'stand','爬山':'stand','切':'stand','打开':'stand','关':'stand','拿':'stand','放':'stand','搬':'stand','给':'stand','接':'stand','扔':'stand','听':'stand','问':'stand','起床':'sit','锻炼':'stand','洗衣服':'stand','旅行':'stand','开车':'sit','挥手':'stand'};
 Object.keys(FTACT).forEach(function(a){if(!ACTS[a])ACTS[a]={pose:FTACT[a]}});
 var FTD=/*@@FTD@@*/{},FTBASE=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/':'pic/zhv/',FTBAD=[];
+/* places that exist only as real pictures (no generated version): added after the airport. "at" is how the place stands in a
+   sentence (哥哥在山上爬山) when its name alone would not do. */
+var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'⛰️'},{id:'seasons',place:'季节',at:'外面',en:'Jahreszeiten · Wetter',icon:'🍂'},
+  {id:'room',place:'房间',en:'Zimmer · Schreibtisch',icon:'🖥️'},{id:'things',place:'东西',at:'这儿',en:'Dinge · Eigenschaften',icon:'🧊'}];
+(function(){var at=SCENES.length;SCENES.forEach(function(sc,i){if(sc.id==='airport')at=i+1});
+  FTNEW.forEach(function(n,k){if(!FTD[n.id]||SCENES.some(function(sc){return sc.id===n.id}))return;
+    SCENES.splice(at++,0,{id:n.id,place:n.place,at:n.at,en:n.en,icon:n.icon,vb:[0,0,1200,800],items:[],slots:[],spots:[],bg:function(){return ''}})})})();
 (function(){
   var by={};Object.keys(SP).forEach(function(k){var s=SP[k],w=s.w;if(!w||s.zone||s.face||/^(ft_|z_|ph_|w_in_)/.test(k))return;var r=s.card?(k.indexOf('q_')===0?1:2):0;if(!by[w]||by[w][1]>r)by[w]=[k,r]});
   function key(w){var b=by[w];if(!b){FTBAD.push(w);return null}var k='ph_'+b[0];

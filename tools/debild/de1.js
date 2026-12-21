@@ -17,7 +17,7 @@ function arr(a){var m=a.map(dm).filter(Boolean),seen={};a.length=0;m.forEach(fun
 ren(ROLES);arr(FAMILY);arr(KIDS);if(typeof OFFICE!=='undefined')arr(OFFICE);
 ren(COLORS);COLORKEYS.length=0;Object.keys(COLORS).forEach(function(k){COLORKEYS.push(k)});ren(EXTCOL);EXTKEYS.length=0;Object.keys(EXTCOL).forEach(function(k){EXTKEYS.push(k)});ren(COLGRP);ren(FACEGRP);Object.keys(FACES).forEach(function(k){if(dm(k))FACES[dm(k)]=FACES[k]});ren(WMOOD);ren(CONFM);CONFG.forEach(arr);
 for(var i=SCENES.length-1;i>=0;i--)if(/^(sound\d|ba$|w_hsk3)/.test(SCENES[i].id))SCENES.splice(i,1);
-SCENES.forEach(function(sc){sc.place=dm(sc.place)||sc.en.split(' · ')[0];
+SCENES.forEach(function(sc){delete sc.at;sc.place=dm(sc.place)||sc.en.split(' · ')[0];
   sc.items.forEach(function(it){if(it.w)it.w=dm(it.w)});
   sc.spots.forEach(function(sp){sp.roles=sp.roles===FAMILY||sp.roles===KIDS?sp.roles:sp.roles.map(dm).filter(function(r,i,a){return r&&a.indexOf(r)===i})})});
 })();
