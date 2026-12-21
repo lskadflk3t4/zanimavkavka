@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>部首 Radicals & character building</title>
+<style>
+:root{
+  --bg:#F4F2EE;--surface:#FFFFFF;--ink:#221F1C;--muted:#6A635B;--line:#DEDAD3;
+  --jade:#8A3B2E;--jade-soft:#F5E6E2;--seal:#B5442F;--seal-soft:#F7E5E0;--gold:#8C6512;--gold-soft:#F6ECD6;--ok:#2B7A5E;--ok-soft:#E1EFE9;--blue:#2B6F8F;--blue-soft:#E2EEF4;
+  --c0:#2B6F8F;--c1:#B5442F;--c2:#2B7A5E;--c3:#A8770F;--c4:#6B4FA0;--ghost:#E4DED5;--stroke:#221F1C;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-han:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Noto Serif SC",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#E8947F;--jade-soft:#3A2520;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;
+  --c0:#7CC0E0;--c1:#E58169;--c2:#62C39C;--c3:#E0B357;--c4:#B9A0EA;--ghost:#3A3430;--stroke:#ECE6DF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#E8947F;--jade-soft:#3A2520;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;
+  --c0:#7CC0E0;--c1:#E58169;--c2:#62C39C;--c3:#E0B357;--c4:#B9A0EA;--ghost:#3A3430;--stroke:#ECE6DF;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 90px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+h1 .han,.han{font-family:var(--f-han)}
+.lede{color:var(--muted);margin:0 0 6px;max-width:64ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button .han{margin-right:4px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.chip small{color:var(--muted);font-weight:400}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.card+.card{margin-top:12px}
+.sub{font-size:12.5px;color:var(--muted)}
+.py{font-family:var(--f-ui);font-size:13px;color:var(--jade);font-weight:600;letter-spacing:.01em}
+.mn{color:var(--muted);font-size:13.5px}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin:22px 0 8px;font-weight:700}
+h3{font-family:var(--f-read);font-size:19px;margin:0;font-weight:600}
+p{margin:0}
+.prose p+p{margin-top:8px}
+.prose{max-width:66ch}
+.note{font-size:13px;color:var(--gold);line-height:1.45}
+.k{font-family:var(--f-han)}
+.c0{color:var(--c0)}.c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}.c4{color:var(--c4)}
+/* glyph drawings */
+.gl{display:inline-grid;place-items:center;width:var(--s,120px);height:var(--s,120px);flex:none;position:relative}
+.gl svg{width:100%;height:100%;display:block}
+.gl .gtx{font-family:var(--f-han);font-size:calc(var(--s,120px)*.78);line-height:1}
+.gl .grid{stroke:var(--line);stroke-width:1.2;stroke-dasharray:6 6;fill:none}
+.gl path{fill:var(--stroke);transition:fill .25s,opacity .25s}
+.gl path.p0{fill:var(--c0)}.gl path.p1{fill:var(--c1)}.gl path.p2{fill:var(--c2)}.gl path.p3{fill:var(--c3)}.gl path.p4{fill:var(--c4)}
+.gl path.dim{opacity:.22}
+.gl.play path{fill:var(--ghost)!important;opacity:1}
+.gl.play path.on{fill:var(--stroke)!important}
+.gl.play path.on.p0{fill:var(--c0)!important}.gl.play path.on.p1{fill:var(--c1)!important}.gl.play path.on.p2{fill:var(--c2)!important}.gl.play path.on.p3{fill:var(--c3)!important}.gl.play path.on.p4{fill:var(--c4)!important}
+.gl .sn{position:absolute;font:700 11px var(--f-ui);color:var(--muted);right:2px;bottom:0}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 4px 7px;cursor:pointer;min-height:96px;text-align:center;position:relative}
+.tile:hover{border-color:var(--jade)}
+.tile .g{font-family:var(--f-han);font-size:32px;line-height:1.15}
+.tile .g small{font-size:17px;color:var(--muted);margin-left:3px}
+.tile .m{font-size:12px;color:var(--muted);line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile .no{position:absolute;left:6px;top:4px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile .dot{position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tile .dot.k1{background:var(--gold)}.tile .dot.k2{background:var(--ok)}.tile .dot.mi{background:var(--seal)}
+.chars{display:flex;flex-wrap:wrap;gap:6px}
+.ch{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:4px 8px 3px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;min-width:52px}
+.ch:hover{border-color:var(--jade)}
+.ch b{font-family:var(--f-han);font-size:24px;font-weight:400;line-height:1.2}
+.ch span{font-size:11px;color:var(--muted);line-height:1.2;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch i{font-style:normal;font-size:11.5px;color:var(--jade);font-weight:600}
+/* lessons */
+.les{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.lesb{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:76px}
+.lesb:hover{border-color:var(--jade)}
+.lesb .n{font-family:var(--f-han);font-size:28px;color:var(--jade);flex:none;width:44px;text-align:center}
+.lesb b{display:block;font-size:15px}.lesb small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.lesb .ok{margin-left:auto;color:var(--ok);font-weight:700}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t td,table.t th{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle;text-align:left}
+table.t th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;border-top:0}
+table.t td.g{font-family:var(--f-han);font-size:26px;white-space:nowrap}
+table.t td.ex{font-family:var(--f-han);font-size:19px;letter-spacing:.06em;width:46%}
+table.t td.ex .ch{min-width:0;padding:2px 7px;margin:2px 1px}
+.tbl{overflow-x:auto}
+.idc{font-family:var(--f-han);font-size:26px;color:var(--jade)}
+.eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-han);font-size:30px}
+.eq .op{font-family:var(--f-ui);font-size:22px;color:var(--muted)}
+.eq small{display:block;font:12px var(--f-ui);color:var(--muted);text-align:center}
+.box{border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+/* quiz */
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prog .pbar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.qt{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.qp{font-size:17px;font-weight:600}
+.qbig{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qbig .hz{font-family:var(--f-han);font-size:64px;line-height:1.05}
+.qbig .hz small{font-size:30px;color:var(--muted);margin-left:8px}
+.list-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:58px}
+.opt .kk{flex:none;font:600 12px/22px var(--f-ui);width:22px;height:22px;border-radius:6px;border:1px solid var(--line);text-align:center;color:var(--muted)}
+.opt .w{font-family:var(--f-han);font-size:30px;line-height:1.1}
+.opt .w small{font-size:17px;color:var(--muted);margin-left:4px}
+.opt .t{font-size:14.5px;line-height:1.3}
+.opt .t small{display:block;color:var(--muted);font-size:12px}
+.opt:hover{border-color:var(--jade)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--seal);background:var(--seal-soft)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.fb.good{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.fb .tx{flex:1;min-width:200px}
+.fb b.v{display:block;margin-bottom:3px}
+.sw{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;cursor:pointer;text-align:left;min-height:52px;width:100%}
+.sw input{width:20px;height:20px;accent-color:var(--jade);flex:none}
+.sw b{display:block;font-size:14px}.sw small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+/* look up */
+.sbar{display:flex;gap:8px;align-items:center;position:sticky;top:46px;z-index:4;background:var(--bg);padding:4px 0 8px}
+.sbar input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;font-size:20px;font-family:var(--f-han)}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:start}
+@media (max-width:560px){.res{grid-template-columns:minmax(0,1fr)}.res .gcol{justify-self:center}}
+.gcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.facts dt{color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding-top:2px}
+.facts dd{margin:0}
+.parts{display:flex;flex-direction:column;gap:6px}
+.part{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--surface);cursor:pointer;text-align:left;width:100%}
+.part:hover{border-color:var(--jade)}
+.part .pg{font-family:var(--f-han);font-size:30px;min-width:42px;text-align:center;flex:none;line-height:1.2}
+.part .pg.sm{font-size:21px;letter-spacing:.02em}
+.part .pt{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.part .pt b{font-weight:600}
+.role{display:inline-block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px;vertical-align:middle;white-space:nowrap}
+.role.r{border-color:var(--jade);color:var(--jade);background:var(--jade-soft)}
+.role.m{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+.role.s{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.tree{font-family:var(--f-han);font-size:20px;line-height:1.6}
+.tree ul{list-style:none;margin:0;padding-left:22px;border-left:1px dashed var(--line)}
+.tree>ul{padding-left:0;border:0}
+.tree li span.idc{font-size:17px;margin-right:4px}
+.tree li .x{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-left:6px}
+.tree li button{border:0;background:none;padding:0 2px;cursor:pointer;font:inherit;color:inherit;border-radius:6px}
+.tree li button:hover{background:var(--jade-soft)}
+.empty{color:var(--muted);padding:20px 0}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media (min-width:760px){.overlay{align-items:center}.sheet{border-radius:18px;max-height:88vh}}
+.sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sheet .hd .x{margin-left:auto}
+.kbh{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+@media (hover:none){.kbh{display:none}}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;justify-content:center}
+.legend span{font-family:var(--f-han);font-size:18px}
+.mini{font-size:12px;color:var(--muted)}
+details.more summary{cursor:pointer;color:var(--jade);font-weight:600;font-size:13.5px}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow">中文 · 汉字 · how characters are built</div><h1><span class="han">部首</span> Radicals</h1>
+  <p class="lede">All 214 radicals, the parts characters are built from, and the six ways characters were made. Learn them, drill them, and look up any character to see what it is made of.</p></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span>Practised</span></div><div class="stat"><b id="sKnown">0</b><span>Radicals known</span></div><div class="stat"><b id="sMiss">0</b><span>Mistakes</span></div></div>
+</header>
+<nav class="seg" role="tablist" id="tabs"></nav>
+<main id="app"></main>
+<p class="kbh">Keys: 1–4 choose · Enter next · / look up</p>
+<p class="mini" style="margin-top:14px">Character parts, origins and stroke drawings: Make Me a Hanzi by Shaunak Kishore (dictionary: LGPL 3.0; drawings from the Arphic PL fonts, Arphic Public License). Common characters: 通用规范汉字表 (2013). Frequency: Jun Da.</p>
+</div>
+<script>
+/* ===== 部首 Radicals & character building — data: zhrad-data.json (saved offline), zhrad-dict.json and zhrad/g/*.json (loaded when needed) ===== */
+const LSK='zhrad-v1';
+let D=null,X=null,S=null,R=[],RN={},CH={},BUILD=new Set(),KEYH=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const isHan=c=>/[\u2E80-\u2FDF\u3005\u3400-\u9FFF\uF900-\uFAFF\u{20000}-\u{3134F}]/u.test(c);
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+function get(u){return fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
+function getRoot(u){return get(u).catch(()=>get('../'+u))}
+
+/* ---------- speech ---------- */
+let VOICE=null;
+function voices(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
+try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(VOICE)u.voice=VOICE;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- characters ---------- */
+/* entry: 0 pinyin, 1 meaning, 2 parts (IDS), 3 radical no., 4 type p/i/s, 5 origin, 6 meaning part, 7 sound part, 8 frequency rank, 9 strokes, 10 level */
+function E(c){const v=(X&&X[c])||CH[c];if(!v)return null;return {c,py:v[0],m:v[1],ids:v[2],rad:v[3],ty:v[4],hint:v[5],sem:v[6],ph:v[7],rank:v[8],st:v[9],lv:v[10]}}
+const firstPy=p=>String(p||'').split(' / ')[0];
+const shortM=m=>String(m||'').split(/[;,]/)[0].replace(/…$/,'').trim();
+const IDC={'⿰':['left – right','左右',2],'⿱':['top – bottom','上下',2],'⿲':['left – middle – right','左中右',3],'⿳':['top – middle – bottom','上中下',3],'⿴':['fully enclosed','全包围',2],'⿵':['enclosed, open at the bottom','上三包围',2],'⿶':['enclosed, open at the top','下三包围',2],'⿷':['enclosed, open on the right','左三包围',2],'⿸':['wrapped from the top-left','左上包围',2],'⿹':['wrapped from the top-right','右上包围',2],'⿺':['wrapped from the bottom-left','左下包围',2],'⿻':['overlapping','交叉',2]};
+const TYPES={p:['象形','Pictograph','a drawing of a thing'],i:['会意 · 指事','Idea compound','parts or marks that together show an idea'],s:['形声','Meaning + sound','one part gives the meaning, the other the sound']};
+function parse(ids){const a=[...String(ids||'')];let i=0;function rd(){const t=a[i++];if(t===undefined)return null;if(IDC[t]){const k=[];for(let j=0;j<IDC[t][2];j++)k.push(rd());return {op:t,k}}return {c:t}}return a.length?rd():null}
+function topParts(c){const e=E(c),t=e&&parse(e.ids);if(!t||!t.op)return [];return t.k.map(n=>n&&(n.c||flat(n))).filter(Boolean)}
+function flat(n){return !n?'':n.c?n.c:n.k.map(flat).join('')}
+const real=c=>c&&c!=='？'&&!IDC[c];
+/* radical forms */
+function radForms(r){return [...new Set([r.s,r.k].concat(r.f.map(f=>f[0])))]}
+function radIn(c){const e=E(c);if(!e)return null;const r=RN[e.rad];if(!r)return null;const ids=[...e.ids];const fs=radForms(r);
+  if(e.rad===170||e.rad===163){if(ids.includes('阝'))return '阝'}
+  for(const f of fs)if(ids.includes(f))return f;
+  return r.f.length?r.f[0][0]:r.s}
+function radLabel(r){return r.s+(r.s!==r.k?' ('+r.k+')':'')}
+function radFormsHTML(r,cls){const f=r.f.map(x=>x[0]).filter(x=>x!==r.s);return '<span class="k '+(cls||'')+'">'+esc(r.s)+(f.length?'<small> '+esc(f.join(' '))+'</small>':'')+'</span>'}
+
+/* ---------- stroke drawings ---------- */
+const SHARD={};
+function shard(c){const i=c.codePointAt(0)%128;return SHARD[i]||(SHARD[i]=getRoot('zhrad/g/'+i+'.json').catch(()=>{delete SHARD[i];return {}}))}
+/* draw c into el. o.col: colour the parts (top level, or the parts of o.path); o.hi: index of the part to stress; o.grid */
+function glyph(el,c,o){o=o||{};el.classList.add('gl');if(o.size)el.style.setProperty('--s',o.size+'px');el.dataset.c=c;
+  el.innerHTML='<span class="gtx">'+esc(c)+'</span>';
+  return shard(c).then(sh=>{const g=sh[c];if(!g||el.dataset.c!==c)return false;const st=g[0],m=g[1]||[],base=o.path!=null?String(o.path):'';
+    const cls=i=>{if(!o.col)return '';const p=m[i]||'';let k;
+      if(base===''){k=p.split('.')[0]}else{if(!(p===base||p.indexOf(base+'.')===0))return 'dim';k=p.slice(base.length+1).split('.')[0]}
+      if(k===''||k==null)return '';const n=+k;let s='p'+(n%5);if(o.hi!=null&&n!==o.hi)s+=' dim';return s};
+    el.innerHTML='<svg viewBox="0 0 512 512" aria-label="'+esc(c)+'">'+(o.grid?'<path class="grid" d="M0 0L512 512M512 0L0 512M256 0V512M0 256H512"/>':'')+'<g transform="scale(1,-1) translate(0,-450)">'+st.map((d,i)=>'<path d="'+d+'" class="'+cls(i)+'"/>').join('')+'</g></svg>'+(o.num?'<span class="sn">'+st.length+'</span>':'');
+    return true})}
+function playStrokes(el){const ps=[...el.querySelectorAll('g path')];if(!ps.length)return;clearInterval(el._t);el.classList.add('play');ps.forEach(p=>p.classList.remove('on'));let i=0;
+  el._t=setInterval(()=>{if(i>=ps.length){clearInterval(el._t);setTimeout(()=>el.classList.remove('play'),900);return}ps[i++].classList.add('on')},Math.max(180,Math.min(480,4200/ps.length)))}
+
+/* ---------- stats & marks ---------- */
+function known(n){const a=S.res['m:'+n],b=S.res['f:'+n];return (a&&a.s>=2?1:0)+(b&&b.s>=2?1:0)}
+function stats(){$('sDue').textContent=Object.keys(S.res).length;$('sKnown').textContent=R.filter(r=>known(r.n)===2).length;$('sMiss').textContent=Object.keys(S.miss).length}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpMark(q,ok){try{const lg=dpLog();if(!lg)return;const f=window.__dpFID||'zhrad',k=String(q.key);if(ok){lg.right({f,k});return}
+  lg.wrong({f,k,a:q.ans,acc:[q.ans],loose:[q.ans],q:q.plain||q.ans,ex:q.exPlain||'',tl:'部首 Radicals',src:q.kindName||''})}catch(e){}}
+function mark(q,ok){dpMark(q,ok);const r=S.res[q.key]||(S.res[q.key]={n:0,k:0,s:0});r.n++;r.t=Date.now();if(ok){r.k++;r.s++;if(r.s>=2)delete S.miss[q.key]}else{r.s=0;S.miss[q.key]=1}save();stats()}
+
+/* ---------- tabs ---------- */
+const TABS=[['learn','学','Learn'],['rad','部首','All 214'],['prac','练','Practise'],['look','查','Look up']];
+function tabs(){$('tabs').innerHTML=TABS.map(t=>'<button role="tab" type="button" data-t="'+t[0]+'"><span class="han">'+t[1]+'</span> '+t[2]+'</button>').join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)}}
+function go(t,arg){S.tab=t;save();KEYH=null;document.querySelectorAll('#tabs [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));closeSheet();
+  const app=$('app');app.innerHTML='';({learn:vLearn,rad:vRad,prac:vPrac,look:vLook})[t](app,arg);try{window.scrollTo(0,0)}catch(e){}}
+function chHTML(c,extra){const e=E(c);return '<button type="button" class="ch" data-look="'+esc(c)+'"><b>'+esc(c)+'</b>'+(e?'<i>'+esc(firstPy(e.py))+'</i><span>'+esc(shortM(e.m))+'</span>':'')+(extra||'')+'</button>'}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-look]');if(l){e.preventDefault();lookAt(l.dataset.look);return}
+  const r=e.target.closest('[data-rad]');if(r){e.preventDefault();radSheet(+r.dataset.rad)}});
+function lookAt(c){closeSheet();if(S.tab!=='look')go('look',c);else{const i=$('q');if(i){i.value=c;doLook()}}}
+
+/* ---------- sheet (radical card) ---------- */
+function closeSheet(){const o=document.querySelector('.overlay');if(o)o.remove()}
+function sheet(html){closeSheet();const o=document.createElement('div');o.className='overlay';o.innerHTML='<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>';
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.x'))closeSheet()});document.body.appendChild(o);return o.firstChild}
+function radSheet(n){const r=RN[n];if(!r)return;const k=known(n);
+  const ex=[...r.ex].slice(0,24);
+  const sh=sheet('<div class="hd"><span class="qt">Radical '+r.n+' of 214 · '+r.st+' stroke'+(r.st===1?'':'s')+'</span><button class="btn sm x" type="button" aria-label="Close">✕</button></div>'+
+    '<div class="res"><div class="gcol"><div id="rg"></div><button class="btn sm" type="button" id="rplay">▶ Stroke order</button></div><div>'+
+    '<h3><span class="han" style="font-size:30px">'+esc(r.s)+'</span> '+(r.s!==r.k?'<span class="han mn">('+esc(r.k)+')</span> ':'')+'<span class="py">'+esc(r.py)+'</span></h3>'+
+    '<p style="font-size:17px;margin-top:4px"><b>'+esc(r.m)+'</b> <span class="mn">· '+esc(r.nm)+'</span></p>'+(r.note?'<p class="note" style="margin-top:6px">'+esc(r.note)+'</p>':'')+
+    (r.f.length?'<table class="t" style="margin-top:10px"><tr><th>Form</th><th>Where</th><th>Name</th></tr>'+r.f.map(f=>'<tr><td class="g">'+esc(f[0])+'</td><td>'+({L:'on the left',R:'on the right',T:'on top',B:'at the bottom',W:'wraps the bottom-left',E:'around',S:'anywhere'}[f[1]]||'')+'</td><td class="han">'+esc(f[2])+'</td></tr>').join('')+'</table>':'')+
+    '<p class="sub" style="margin-top:8px">'+(r.c1?r.c1+' of the 3,500 common characters are filed under it ('+r.ca+' of the 8,105 standard ones). Rank '+r.rk+' of 214 by use.':'Rare today: no common character is filed under it'+(r.ca?' ('+r.ca+' of the 8,105 standard ones)':'')+'.')+'</p>'+
+    '<p class="sub">Practice: '+(k===2?'✓ known':k===1?'half way':'not yet')+'</p></div></div>'+
+    (ex.length?'<h2>Characters with this radical</h2><div class="chars">'+ex.map(c=>chHTML(c)).join('')+'</div>':'')+
+    '<div class="row" style="margin-top:14px"><button class="btn pri" type="button" id="rprac">Practise this radical →</button></div>');
+  const g=sh.querySelector('#rg');glyph(g,r.s,{size:150,grid:true,num:true}).then(ok=>{if(!ok&&r.k!==r.s)glyph(g,r.k,{size:150,grid:true,num:true})});
+  sh.querySelector('#rplay').onclick=()=>playStrokes(g);
+  sh.querySelector('#rprac').onclick=()=>{closeSheet();startRound({only:n})}}
+
+/* ======================= LEARN ======================= */
+const LESSONS=[
+ ['what','部','What a radical is','Parts, radicals and why they help',lWhat],
+ ['strokes','笔','Strokes and stroke order','The basic strokes and the rules for writing',lStrokes],
+ ['six','六','The six ways (六书)','How characters were made',lSix],
+ ['struct','⿰','Structures','Left–right, top–bottom, enclosed …',lStruct],
+ ['forms','氵','Radicals change shape','水 → 氵, 心 → 忄, 手 → 扌 …',lForms],
+ ['meaning','意','Meaning parts','What the most useful radicals tell you',lMeaning],
+ ['sound','声','Sound parts','Families like 青 清 请 情 晴',lSound],
+ ['dict','查','Looking characters up','Radical + remaining strokes',lDict],
+];
+function vLearn(app,arg){if(arg){const L=LESSONS.find(l=>l[0]===arg);if(L){lesson(app,L);return}}
+  app.innerHTML='<div class="prose" style="margin-bottom:12px"><p>Almost every Chinese character is built from smaller parts. About 8 in 10 combine a <b>meaning part</b> (usually the radical) with a <b>sound part</b>. Once you know the radicals, a new character stops being a picture to memorise and becomes a small puzzle you can read.</p></div>'+
+  '<div class="les">'+LESSONS.map((l,i)=>'<button type="button" class="lesb" data-l="'+l[0]+'"><span class="n">'+esc(l[1])+'</span><span><b>'+(i+1)+'. '+esc(l[2])+'</b><small>'+esc(l[3])+'</small></span>'+(S.les[l[0]]?'<span class="ok">✓</span>':'')+'</button>').join('')+'</div>'+
+  '<h2>Start practising</h2><div class="row"><button class="btn pri" type="button" id="go20">The 20 most useful radicals →</button><button class="btn" type="button" id="goall">All 214 →</button></div>';
+  app.querySelector('.les').onclick=e=>{const b=e.target.closest('[data-l]');if(b)go('learn',b.dataset.l)};
+  $('go20').onclick=()=>{S.o.rng=20;save();startRound({})};$('goall').onclick=()=>go('rad')}
+function lesson(app,L){const i=LESSONS.indexOf(L),nx=LESSONS[i+1];
+  app.innerHTML='<div class="row" style="margin-bottom:10px"><button class="btn sm" type="button" id="lback">← Lessons</button><span class="sub">Lesson '+(i+1)+' of '+LESSONS.length+'</span></div><div class="card prose" id="lc"><h3><span class="han" style="color:var(--jade)">'+esc(L[1])+'</span> '+esc(L[2])+'</h3></div>'+
+   '<div class="row" style="margin-top:12px">'+(nx?'<button class="btn" type="button" id="lnext">Next: '+esc(nx[2])+' →</button>':'<button class="btn" type="button" id="lnext">All lessons</button>')+'</div>';
+  $('lback').onclick=()=>go('learn');$('lnext').onclick=()=>{S.les[L[0]]=1;save();go('learn',nx?nx[0]:null)};
+  const c=$('lc');L[4](c);S.les[L[0]]=1;save();
+  c.querySelectorAll('[data-gl]').forEach(el=>{const o=JSON.parse(el.dataset.o||'{}');glyph(el,el.dataset.gl,o)});
+  c.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const g=c.querySelector('[data-gl="'+b.dataset.play+'"]');if(g)playStrokes(g)})}
+const P=h=>'<p>'+h+'</p>';
+const glH=(c,o)=>'<span data-gl="'+esc(c)+'" data-o=\''+JSON.stringify(o||{col:1,size:90})+'\'></span>';
+const pr=(kinds,label)=>'<div class="row"><button class="btn pri" type="button" data-kinds="'+kinds+'">'+esc(label||'Practise this')+' →</button></div>';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kinds]');if(b){const k={};b.dataset.kinds.split(',').forEach(x=>k[x]=1);startRound({kinds:k})}});
+function chs(s){return '<div class="chars">'+[...s].map(c=>chHTML(c)).join('')+'</div>'}
+function lWhat(c){c.insertAdjacentHTML('beforeend',
+  P('A character is built from <b>components</b> (部件 bùjiàn). One component is used to file the character in a dictionary: its <b>radical</b> (部首 bùshǒu, "section head"). The classic list, from the Kangxi Dictionary of 1716, has <b>214 radicals</b>; mainland dictionaries today use a slightly shorter list (201), but the 214 are still the reference.')+
+  P('Very often the radical also shows what the character is <b>about</b>. All of these are filed under 水 water, written 氵 on the left:')+
+  '<div class="row">'+[...'河海湖洗游'].map(x=>glH(x,{col:1,size:84})).join('')+'</div>'+chs('河海湖洗游')+
+  P('The other part usually gives a hint to the <b>sound</b>: 湖 hú gets its sound from 胡 hú. Coloured drawings in this drill always show the parts: <span class="c0">first part</span>, <span class="c1">second part</span>, <span class="c2">third part</span>.')+
+  P('Some radicals are characters you already know (口 mouth, 木 tree, 女 woman). Others only appear as parts (宀 roof, 辶 walking, 疒 illness). And a few are just strokes (一, 丨, 丿), used to file characters that have no clearer part.')+
+  '<p class="note">Tip: the radical is not always on the left. It can be on top (花 → 艹), at the bottom (想 → 心), around (国 → 囗) or wrapped round the corner (这 → 辶).</p>'+pr('mean,form','Learn the radicals'))}
+function lStrokes(c){const B=[['一','横','héng','horizontal, left to right','三'],['丨','竖','shù','vertical, top to bottom','十'],['丿','撇','piě','falling to the left','人'],['丶','点','diǎn','dot','六'],['㇏','捺','nà','falling to the right','八'],['㇀','提','tí','rising to the right','打'],['𠃍','横折','héngzhé','horizontal, then turn down','口'],['亅','竖钩','shùgōu','vertical with a hook','小'],['乛','横钩','hénggōu','horizontal with a hook','买'],['𠃊','竖折','shùzhé','vertical, then turn right','山'],['乚','竖弯钩','shùwāngōu','vertical, bend, hook','七'],['㇂','斜钩','xiégōu','slanting hook','我']];
+  c.insertAdjacentHTML('beforeend',P('Every character is written with a small set of strokes (笔画 bǐhuà). Knowing their names helps when you count strokes or describe a character.')+
+  '<div class="tbl"><table class="t"><tr><th>Stroke</th><th>Name</th><th>How</th><th>In</th></tr>'+B.map(b=>'<tr><td class="g">'+b[0]+'</td><td><span class="han">'+b[1]+'</span> <span class="py">'+b[2]+'</span></td><td>'+b[3]+'</td><td class="ex"><button type="button" class="ch" data-look="'+b[4]+'"><b>'+b[4]+'</b></button></td></tr>').join('')+'</table></div>'+
+  '<h2>Stroke order rules</h2><div class="tbl"><table class="t"><tr><th>Rule</th><th>Example</th><th></th></tr>'+
+  [['Top before bottom','三'],['Left before right','川'],['Horizontal before vertical','十'],['Left-falling before right-falling','人'],['Outside before inside','月'],['Inside before closing the frame','国'],['Middle before the sides','小'],['The walking radical 辶 last','这']].map(r=>'<tr><td>'+r[0]+'</td><td>'+glH(r[1],{size:70})+'</td><td><button class="btn sm" type="button" data-play="'+r[1]+'">▶</button></td></tr>').join('')+'</table></div>'+
+  P('Press ▶ to see the order. Every character you open under 查 Look up has the same button.'))}
+function lSix(c){const n={p:0,i:0,s:0};Object.values(CH).forEach(v=>{if(v[10]===1&&n[v[4]]!=null)n[v[4]]++});const tot=n.p+n.i+n.s;const pc=k=>Math.round(n[k]*100/tot);
+  const blk=(h,t,ex,txt)=>'<div class="box"><b class="han" style="font-size:18px">'+h+'</b> <b>'+t+'</b><p style="margin:4px 0 8px">'+txt+'</p>'+chs(ex)+'</div>';
+  c.insertAdjacentHTML('beforeend',P('Around the year 100, Xu Shen (许慎) described six kinds of characters, the 六书 liùshū. Four are about how characters were built, two about how they came to be used.')+
+  blk('象形 xiàngxíng','Pictographs','日月山木水火人口目马鱼雨','Simple drawings of things. Only a few hundred characters began like this, but they are the building blocks of the rest.')+
+  '<div class="row">'+['日','山','木','马'].map(x=>glH(x,{size:76})).join('')+'</div>'+
+  blk('指事 zhǐshì','Indicatives','上下本末刃一二三','A sign or a mark points at an idea: a dot under a line for "below" (下), a mark at the root of a tree for "root" (本).')+
+  blk('会意 huìyì','Idea compounds','休明林森好男看尖','Two or more meanings put together: a person 亻 resting against a tree 木 = 休 rest; sun 日 + moon 月 = 明 bright; small 小 over big 大 = 尖 pointed.')+
+  '<div class="row">'+['休','明','尖'].map(x=>glH(x,{col:1,size:76})).join('')+'</div>'+
+  blk('形声 xíngshēng','Meaning + sound','妈河请晴问花铜饭','One part gives the meaning, the other the sound: 女 woman + 马 mǎ → 妈 mā. Most characters are made this way.')+
+  '<div class="row">'+['妈','河','晴'].map(x=>glH(x,{col:1,size:76})).join('')+'</div>'+
+  blk('转注 zhuǎnzhù','Related characters','考老','Pairs that share a radical and explain each other, like 考 and 老 (both once meant "old"). Scholars still argue what exactly Xu Shen meant.')+
+  blk('假借 jiǎjiè','Borrowing','来我其而','A word with no character borrows one that sounds the same: 来 was a picture of wheat, borrowed for "to come"; 我 was a weapon, borrowed for "I".')+
+  '<p class="note">Among the 3,500 common characters in this drill: '+pc('s')+'% meaning + sound, '+pc('i')+'% idea compounds or indicatives, '+pc('p')+'% pictographs (the rest are not classified).</p>'+pr('type','Practise: how was it made?'))}
+function lStruct(c){const ex={'⿰':'好你明','⿲':'谢班树','⿱':'字早花','⿳':'意亮冀','⿴':'国回困','⿵':'问同网','⿶':'凶画','⿷':'区医','⿸':'病房左','⿹':'句可气','⿺':'这道建','⿻':'坐来'};
+  c.insertAdjacentHTML('beforeend',P('Parts are arranged in a few standard ways. Unicode has a symbol for each (the "ideographic description characters"), which this drill uses too. Characters that cannot be split are 独体字, single-part characters: 人 口 大 中 我.')+
+  '<div class="tbl"><table class="t"><tr><th></th><th>Structure</th><th>Examples</th></tr>'+Object.keys(IDC).map(k=>'<tr><td class="idc">'+k+'</td><td>'+esc(IDC[k][0])+' <span class="han mn">'+IDC[k][1]+'</span></td><td class="ex">'+[...ex[k]].map(x=>'<button type="button" class="ch" data-look="'+x+'"><b>'+x+'</b></button>').join(' ')+'</td></tr>').join('')+'</table></div>'+
+  '<div class="row">'+['好','字','国','这'].map(x=>glH(x,{col:1,size:80})).join('')+'</div>'+
+  P('About two thirds of common characters are left–right, about a quarter top–bottom. Parts can be nested: 湖 is ⿰ 氵 + 胡, and 胡 is again ⿰ 古 + 月.')+pr('struct','Practise structures'))}
+function lForms(c){const L=R.filter(r=>r.f.length&&r.rk<=120).sort((a,b)=>a.rk-b.rk);
+  c.insertAdjacentHTML('beforeend',P('A radical squeezed to one side often changes shape. These forms have their own names, which Chinese speakers use to spell out a character ("三点水的湖": 湖 with three drops of water).')+
+  '<div class="tbl"><table class="t"><tr><th>Full</th><th>Form</th><th>Name</th><th>Meaning</th><th>Examples</th></tr>'+L.map(r=>r.f.map((f,j)=>'<tr><td class="g"><button type="button" class="ch" data-rad="'+r.n+'"><b>'+esc(f[0]===r.s?r.k:r.s)+'</b></button></td><td class="g">'+esc(f[0])+'</td><td class="han" style="white-space:nowrap">'+esc(f[2])+'</td><td>'+(j?'':esc(r.m))+'</td><td class="ex">'+esc(exWith(r,f[0]))+'</td></tr>').join('')).join('')+'</table></div>'+
+  '<p class="note">Two traps: 阝 on the <b>left</b> is 阜 (hill: 阳 院 陆), on the <b>right</b> it is 邑 (town: 都 部 那). And 月 on the left is mostly 肉 meat, not the moon (脸 脚 肚).</p>'+pr('pos','Practise the forms'))}
+function exWith(r,f){return [...r.ex].filter(c=>{const e=E(c);return e&&[...e.ids].includes(f)&&(f!=='阝'||(r.n===170?/^⿰阝/.test(e.ids):/阝$/.test(e.ids)))}).slice(0,6).join(' ')}
+function lMeaning(c){const L=R.slice().sort((a,b)=>a.rk-b.rk).slice(0,30);
+  c.insertAdjacentHTML('beforeend',P('These 30 radicals cover more than half of all common characters. When you meet a new character, look for one of them first: it tells you roughly what the word is about.')+
+  '<div class="tbl"><table class="t"><tr><th>Radical</th><th>Meaning</th><th>Characters</th></tr>'+L.map(r=>'<tr><td class="g"><button type="button" class="ch" data-rad="'+r.n+'"><b>'+esc(r.s)+'</b>'+(r.f.length?'<span>'+esc(r.f.map(f=>f[0]).join(' '))+'</span>':'')+'</button></td><td><b>'+esc(r.m)+'</b><br><span class="mini">'+r.c1+' common characters</span></td><td>'+[...r.ex].slice(0,7).map(x=>chHTML(x)).join(' ')+'</td></tr>').join('')+'</table></div>'+
+  '<p class="note">The hint is about the original meaning: 钱 money has 钅 metal (coins), 笔 pen has ⺮ bamboo (brushes were bamboo), 读 read has 讠 speech (reading aloud).</p>'+pr('guess,which','Practise: use the radical'))}
+function lSound(c){const F=D.fam.slice(0,24);
+  c.insertAdjacentHTML('beforeend',P('In a meaning + sound character the other part is the <b>sound part</b> (声旁). It was chosen because it sounded like the word 2,000–3,000 years ago, so today it gives a strong hint, not a guarantee: sometimes the tone or even the vowel has changed.')+
+  '<div class="tbl"><table class="t"><tr><th>Sound part</th><th>Same syllable</th><th>Others</th></tr>'+F.map(f=>{const ph=E(f[0]),same=[...f[2]],oth=[...f[1]].filter(x=>!f[2].includes(x)).slice(0,5);
+   return '<tr><td class="g"><button type="button" class="ch" data-look="'+esc(f[0])+'"><b>'+esc(f[0])+'</b><i>'+esc(firstPy(ph&&ph.py))+'</i></button></td><td>'+same.slice(0,8).map(x=>chHTML(x)).join(' ')+'</td><td>'+oth.map(x=>chHTML(x)).join(' ')+'</td></tr>'}).join('')+'</table></div>'+
+  P('Learn a family together: once you know 青 qīng, you can read 清 qīng, 请 qǐng, 情 qíng and 晴 qíng, and the radical tells them apart (water, speech, heart, sun).')+pr('sound','Practise sound parts'))}
+function lDict(c){c.insertAdjacentHTML('beforeend',P('Paper dictionaries sort characters by radical, then by the number of strokes left over. To find 湖: its radical is 氵 (3 strokes, under 水), and 胡 adds 9 more strokes, so look in section 氵 under 9.')+
+  '<div class="eq">'+glH('湖',{col:1,size:96})+'<span class="op">=</span><span>氵<small>radical · 3</small></span><span class="op">+</span><span>胡<small>9 strokes</small></span></div>'+
+  P('On a phone you rarely need this: handwriting input or pinyin is faster. But the same skill tells you how to describe a character, how to guess its meaning, and helps you remember it.')+
+  P('Try it: open 查 Look up and type any character, or press 🎲 for a random one. You will see its parts, what each part does, its radical and its stroke order.')+
+  '<div class="row"><button class="btn pri" type="button" onclick="go(\'look\')">Open Look up →</button></div>')}
+
+/* ======================= ALL 214 ======================= */
+function vRad(app){const o=S.ro=Object.assign({sort:'use',f:'all',q:''},S.ro||{});
+  app.innerHTML='<div class="opts"><span class="lab">Order</span>'+[['use','Most useful first'],['kx','Kangxi order'],['st','By strokes']].map(x=>'<button class="chip" type="button" data-s="'+x[0]+'" aria-pressed="'+(o.sort===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
+   '<div class="opts"><span class="lab">Show</span>'+[['all','All 214'],['50','Top 50'],['100','Top 100'],['rare','Rare'],['learn','Not known yet'],['miss','⚑ Mistakes']].map(x=>'<button class="chip" type="button" data-f="'+x[0]+'" aria-pressed="'+(o.f===x[0])+'">'+x[1]+'</button>').join('')+
+   '<input id="rq" class="chip" style="flex:1;min-width:150px;border-radius:10px" placeholder="Find: water, 水, shui …" value="'+esc(o.q)+'"></div><div id="rlist"></div>';
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{o.sort=b.dataset.s;save();vRadL();app.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{o.f=b.dataset.f;save();vRadL();app.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('rq').oninput=e=>{o.q=e.target.value;vRadL()};vRadL()}
+function radMatch(r,q){q=q.trim().toLowerCase();if(!q)return true;const pl=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  return radForms(r).includes(q)||r.m.toLowerCase().includes(q)||pl(r.py)===pl(q)||r.nm.includes(q)||r.f.some(f=>f[2].includes(q))||String(r.n)===q}
+function vRadL(){const o=S.ro;let L=R.filter(r=>radMatch(r,o.q));
+  if(o.f==='50')L=L.filter(r=>r.rk<=50);else if(o.f==='100')L=L.filter(r=>r.rk<=100);else if(o.f==='rare')L=L.filter(r=>r.c1<5);else if(o.f==='learn')L=L.filter(r=>known(r.n)<2);else if(o.f==='miss')L=L.filter(r=>S.miss['m:'+r.n]||S.miss['f:'+r.n]||Object.keys(S.miss).some(k=>k.indexOf('p:'+r.n+':')===0));
+  L=L.slice().sort(o.sort==='use'?(a,b)=>a.rk-b.rk:o.sort==='st'?(a,b)=>a.st-b.st||a.n-b.n:(a,b)=>a.n-b.n);
+  const el=$('rlist');if(!L.length){el.innerHTML='<p class="empty">Nothing here yet.</p>';return}
+  let h='',last=null;
+  L.forEach(r=>{if(o.sort==='st'&&r.st!==last){if(last!==null)h+='</div>';h+='<h2>'+r.st+' stroke'+(r.st===1?'':'s')+'</h2><div class="tiles">';last=r.st}
+    else if(last===null&&o.sort!=='st'){h+='<div class="tiles">';last=0}
+    const k=known(r.n),mi=S.miss['m:'+r.n]||S.miss['f:'+r.n];
+    h+='<button type="button" class="tile" data-rad="'+r.n+'"><span class="no">'+r.n+'</span><span class="dot '+(mi?'mi':k===2?'k2':k?'k1':'')+'"></span><span class="g">'+esc(r.s)+(r.f.length?'<small>'+esc(r.f.map(f=>f[0]).filter(x=>x!==r.s).slice(0,2).join(''))+'</small>':'')+'</span><span class="m">'+esc(r.m)+'</span></button>'});
+  el.innerHTML=h+'</div><p class="sub" style="margin-top:10px">'+L.length+' radical'+(L.length===1?'':'s')+'. Dot: <span style="color:var(--ok)">●</span> known · <span style="color:var(--gold)">●</span> half way · <span style="color:var(--seal)">●</span> mistake. Tap one for its card.</p>'}
+
+/* ======================= PRACTISE ======================= */
+const KINDS=[
+ ['mean','Radical → meaning','See 氵, choose "water"'],
+ ['form','Meaning → radical','See "water", choose 水'],
+ ['pos','Shapes by position','氵 is which radical? 三点水?'],
+ ['which','Find the radical','Which part of 湖 is the radical?'],
+ ['guess','Guess from the radical','Which one means "lake"?'],
+ ['sound','Sound parts','Which part of 清 gives the sound?'],
+ ['build','Put it together','女 + 子 = ?'],
+ ['struct','Structure','Is 国 left–right or enclosed?'],
+ ['type','How it was made','Pictograph, idea, or meaning + sound?'],
+];
+const KN={};KINDS.forEach(k=>KN[k[0]]=k[1]);
+function vPrac(app){const o=S.o;
+  app.innerHTML='<div class="card"><div class="opts" style="margin:0"><span class="lab">Radicals</span>'+[[20,'Top 20'],[50,'Top 50'],[100,'Top 100'],[214,'All 214'],['miss','⚑ Mistakes']].map(x=>'<button class="chip" type="button" data-r="'+x[0]+'" aria-pressed="'+(String(o.rng)===String(x[0]))+'">'+x[1]+(x[0]==='miss'?' <small>'+Object.keys(S.miss).length+'</small>':'')+'</button>').join('')+'</div>'+
+   '<p class="sub" style="margin:-4px 0 0">"Top" = radicals used by the most common characters. Questions about characters use common characters filed under those radicals.</p>'+
+   '<div class="sws">'+KINDS.map(k=>'<label class="sw"><input type="checkbox" data-k="'+k[0]+'"'+(o.on[k[0]]?' checked':'')+'><span><b>'+esc(k[1])+'</b><small>'+esc(k[2])+'</small></span></label>').join('')+'</div>'+
+   '<div class="row"><button class="btn pri" type="button" id="start">Start 10 questions →</button><button class="btn sm" type="button" id="allk">All kinds</button></div></div>'+
+   '<h2>Your radicals</h2><div id="pstat"></div>';
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{o.rng=b.dataset.r==='miss'?'miss':+b.dataset.r;save();app.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  app.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{o.on[i.dataset.k]=i.checked?1:0;if(!KINDS.some(k=>o.on[k[0]])){o.on[i.dataset.k]=1;i.checked=true}save()});
+  $('allk').onclick=()=>{KINDS.forEach(k=>o.on[k[0]]=1);save();vPrac(app)};
+  $('start').onclick=()=>startRound({});
+  const top=R.slice().sort((a,b)=>a.rk-b.rk),b=[[20],[50],[100],[214]].map(x=>{const L=top.slice(0,x[0]);return '<span class="chip" style="cursor:default">Top '+x[0]+': <b>'+L.filter(r=>known(r.n)===2).length+'</b> / '+x[0]+' known</span>'}).join(' ');
+  $('pstat').innerHTML='<div class="opts">'+b+'</div>';
+  KEYH=e=>{if(e.key==='Enter'){e.preventDefault();startRound({})}}}
+
+/* --- choosing what to ask --- */
+function radPool(only){if(only)return [RN[only]];const o=S.o;if(o.rng==='miss'){const s=new Set();Object.keys(S.miss).forEach(k=>{const m=k.match(/^[mfp]:(\d+)/);if(m)s.add(+m[1])});const L=[...s].map(n=>RN[n]).filter(Boolean);return L.length?L:R.filter(r=>r.rk<=20)}
+  return R.filter(r=>r.rk<=o.rng)}
+function charPool(rads,filter){const ok=new Set(rads.map(r=>r.n));const L=[];for(const c in CH){const v=CH[c];if(v[10]===1&&ok.has(v[3])&&(!filter||filter(c)))L.push(c)}return L.sort((a,b)=>(CH[a][8]||99999)-(CH[b][8]||99999))}
+/* mistakes first, then new ones (frequent first), then the shakiest */
+function choose(keys,used){keys=keys.filter(k=>!used.has(k));if(!keys.length)return null;const miss=keys.filter(k=>S.miss[k]);if(miss.length&&Math.random()<.6)return pick(miss);
+  const fresh=keys.filter(k=>!S.res[k]);if(fresh.length&&Math.random()<.7)return pick(fresh.slice(0,8));
+  const seen=keys.filter(k=>S.res[k]).sort((a,b)=>(S.res[a].s-S.res[b].s)||((S.res[a].t||0)-(S.res[b].t||0)));if(seen.length)return pick(seen.slice(0,6));return pick(keys)}
+function distinctBy(arr,f,n,excl){const out=[],seen=new Set(excl||[]);for(const x of shuffle(arr)){const k=f(x);if(seen.has(k))continue;seen.add(k);out.push(x);if(out.length>=n)break}return out}
+
+const GEN={
+ mean(ctx){const L=ctx.rads,key=choose(L.map(r=>'m:'+r.n),ctx.used);if(!key)return null;const r=RN[+key.slice(2)];
+   const ds=distinctBy(R.filter(x=>x!==r&&Math.abs(x.rk-r.rk)<80),x=>x.m,3,[r.m]);
+   return {key,kind:'mean',q:'What does this radical mean?',big:radFormsHTML(r),plain:r.s,ans:r.m,
+     opts:shuffle([r].concat(ds)).map(x=>({h:'<span class="t">'+esc(x.m)+'</span>',ok:x===r})),glyph:r.s,expl:()=>radExpl(r)}},
+ form(ctx){const L=ctx.rads,key=choose(L.map(r=>'f:'+r.n),ctx.used);if(!key)return null;const r=RN[+key.slice(2)];
+   const ds=distinctBy(R.filter(x=>x!==r&&Math.abs(x.rk-r.rk)<80),x=>x.m,3,[r.m]);
+   return {key,kind:'form',q:'Which radical means “'+r.m+'”?',plain:r.m,ans:r.s,
+     opts:shuffle([r].concat(ds)).map(x=>({h:'<span class="w">'+esc(x.s)+(x.f.length?'<small>'+esc(x.f.map(f=>f[0]).filter(y=>y!==x.s).slice(0,2).join(' '))+'</small>':'')+'</span>',ok:x===r})),glyph:r.s,expl:()=>radExpl(r)}},
+ pos(ctx){const L=ctx.rads.filter(r=>r.f.length),keys=[];L.forEach(r=>r.f.forEach(f=>{if(f[0]!==r.s)keys.push('p:'+r.n+':'+f[0])}));const key=choose(keys,ctx.used);if(!key)return null;
+   const [,n,f]=key.split(':');const r=RN[+n],fm=r.f.find(x=>x[0]===f),ex=exWith(r,f);
+   const others=R.filter(x=>x!==r&&x.f.length&&x.rk<=120);
+   if(Math.random()<.5||!fm[2]){const ds=distinctBy(others,x=>x.s,3,[r.s]);
+     return {key,kind:'pos',q:'This shape is a form of which radical?',big:'<span class="k">'+esc(f)+'</span>'+(ex?'<small class="han">'+esc(ex)+'</small>':''),plain:f,ans:r.s+' '+r.m,
+       opts:shuffle([r].concat(ds)).map(x=>({h:'<span class="w">'+esc(x.s)+'</span><span class="t">'+esc(x.m)+'</span>',ok:x===r})),glyph:ex?ex[0]:r.s,expl:()=>'<b class="han">'+esc(f)+'</b> = <b class="han">'+esc(r.s)+'</b> '+esc(r.m)+', called <span class="han">'+esc(fm[2])+'</span>. '+(ex?'In <span class="han">'+esc(ex)+'</span>.':'')}}
+   const names=[];others.forEach(x=>x.f.forEach(y=>{if(y[2]!==fm[2])names.push(y)}));const ds=distinctBy(names,y=>y[2],3,[fm[2]]);
+   return {key,kind:'pos',q:'What is this shape called?',big:'<span class="k">'+esc(f)+'</span>'+(ex?'<small class="han">'+esc(ex)+'</small>':''),plain:f,ans:fm[2],
+     opts:shuffle([fm].concat(ds)).map(y=>({h:'<span class="t han" style="font-size:18px">'+esc(y[2])+'</span>',ok:y===fm})),glyph:ex?ex[0]:r.s,expl:()=>'<b class="han">'+esc(f)+'</b> is <span class="han">'+esc(fm[2])+'</span>, a form of <b class="han">'+esc(r.s)+'</b> '+esc(r.m)+'. '+(ex?'In <span class="han">'+esc(ex)+'</span>.':'')}},
+ which(ctx){const P=charPool(ctx.rads,c=>{const t=topParts(c),e=E(c),rf=radIn(c);return t.length>=2&&t.every(real)&&!!rf&&t.includes(rf)&&e.rad>6});const key=choose(P.slice(0,700).map(c=>'w:'+c),ctx.used);if(!key)return null;
+   const c=key.slice(2),e=E(c),r=RN[e.rad],rf=radIn(c),parts=topParts(c).filter(p=>p!==rf&&p.length===1);
+   const dist=distinctBy(R.filter(x=>x!==r&&x.rk<=100).map(x=>x.f.length?x.f[0][0]:x.s),x=>x,3,[rf].concat(parts));
+   const opts=[rf].concat(parts.slice(0,2),dist).slice(0,4);
+   return {key,kind:'which',q:'Which part is the radical?',big:esc(c)+'<small>'+esc(firstPy(e.py))+'</small>',sub:shortM(e.m),plain:c,ans:rf,
+     opts:shuffle(opts).map(x=>({h:'<span class="w">'+esc(x)+'</span>',ok:x===rf})),glyph:c,expl:()=>'<b class="han">'+esc(c)+'</b> is filed under <b class="han">'+esc(rf)+'</b> = <span class="han">'+esc(radLabel(r))+'</span> '+esc(r.m)+' (No. '+r.n+'). '+partsLine(c)}},
+ guess(ctx){const P=charPool(ctx.rads,c=>{const e=E(c);return e.ty==='s'&&e.sem&&e.rank&&e.rank<3000&&radForms(RN[e.rad]).includes(e.sem)});const key=choose(P.slice(0,600).map(c=>'g:'+c),ctx.used);if(!key)return null;
+   const c=key.slice(2),e=E(c);
+   const pool=Object.keys(CH).filter(x=>{const v=CH[x];return v[10]===1&&v[3]!==e.rad&&v[4]==='s'&&v[8]&&Math.abs(v[8]-e.rank)<900&&v[2][0]===e.ids[0]});
+   const ds=distinctBy(pool,x=>CH[x][3],3,[e.rad]);if(ds.length<3)return null;
+   return {key,kind:'guess',q:'Which character means “'+shortM(e.m)+'”?',sub:'Hint: look at the radicals.',plain:shortM(e.m),ans:c,
+     opts:shuffle([c].concat(ds)).map(x=>({h:'<span class="w">'+esc(x)+'</span>',ok:x===c})),glyph:c,expl:()=>'<b class="han">'+esc(c)+'</b> <span class="py">'+esc(firstPy(e.py))+'</span> '+esc(e.m)+'. '+partsLine(c)}},
+ sound(ctx){const ok=new Set(ctx.rads.map(r=>r.n));const F=D.fam.filter(f=>[...f[2]].some(c=>ok.has((E(c)||{}).rad)));const keys=[];F.forEach(f=>[...f[2]].forEach(c=>{if(ok.has((E(c)||{}).rad))keys.push('s:'+c+':'+f[0])}));
+   const key=choose(keys,ctx.used);if(!key)return null;const [,c,ph]=key.split(':'),e=E(c),pe=E(ph);const fam=F.find(f=>f[0]===ph);
+   if(Math.random()<.5){const parts=topParts(c).filter(p=>p.length===1);if(parts.length>=2&&parts.includes(ph)){const dist=distinctBy(D.fam.map(f=>f[0]).filter(x=>!parts.includes(x)),x=>x,4-parts.length);
+     return {key,kind:'sound',q:'Which part gives the sound?',big:esc(c)+'<small>'+esc(firstPy(e.py))+'</small>',sub:shortM(e.m),plain:c+' '+firstPy(e.py),ans:ph,
+       opts:shuffle(parts.concat(dist)).map(x=>({h:'<span class="w">'+esc(x)+'</span><span class="t">'+esc(firstPy((E(x)||{}).py))+'</span>',ok:x===ph})),glyph:c,expl:()=>soundExpl(c,ph,fam)}}}
+   const right=firstPy(e.py),toneless=p=>p.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+   const wrong=distinctBy(Object.keys(CH).filter(x=>CH[x][10]===1&&CH[x][0]).map(x=>firstPy(CH[x][0])),p=>toneless(p),3,[toneless(right)]);
+   return {key,kind:'sound',q:'How is it probably read?',big:esc(c),sub:'Its sound part is '+ph+' ('+firstPy(pe&&pe.py)+').',plain:c,ans:right,
+     opts:shuffle([right].concat(wrong)).map(x=>({h:'<span class="t" style="font-size:18px">'+esc(x)+'</span>',ok:x===right})),glyph:c,expl:()=>soundExpl(c,ph,fam)}},
+ build(ctx){const ok=new Set(ctx.rads.map(r=>r.n));const P=[...BUILD].filter(c=>ok.has(CH[c][3]));const key=choose(P.map(c=>'b:'+c),ctx.used);if(!key)return null;
+   const c=key.slice(2),e=E(c),t=parse(e.ids),a=t.k[0].c,b=t.k[1].c;
+   const sib=[...BUILD].filter(x=>x!==c&&([...CH[x][2]].includes(a)||[...CH[x][2]].includes(b)));
+   const ds=distinctBy(sib.length>=3?sib:sib.concat(Object.keys(CH).filter(x=>CH[x][10]===1&&CH[x][2][0]===e.ids[0])),x=>x,3,[c]);
+   const pa=E(a),pb=E(b);
+   return {key,kind:'build',q:'Put the parts together '+(t.op==='⿰'?'(side by side)':'(one on top of the other)')+':',big:'<span class="eq"><span>'+esc(a)+'<small>'+esc(shortM(pa&&pa.m))+'</small></span><span class="op">+</span><span>'+esc(b)+'<small>'+esc(shortM(pb&&pb.m))+'</small></span><span class="op">=</span><span>?</span></span>',plain:a+' + '+b,ans:c,
+     opts:shuffle([c].concat(ds)).map(x=>({h:'<span class="w">'+esc(x)+'</span>',ok:x===c})),glyph:c,expl:()=>'<b class="han">'+esc(a)+'</b> + <b class="han">'+esc(b)+'</b> = <b class="han">'+esc(c)+'</b> <span class="py">'+esc(firstPy(e.py))+'</span> '+esc(e.m)+'. '+(e.hint&&e.ty==='i'?esc(e.hint)+'.':partsLine(c))}},
+ struct(ctx){const P=charPool(ctx.rads,c=>{const e=E(c);return (e.ty==='s'||e.ty==='i')&&IDC[e.ids[0]]&&e.ids[0]!=='⿻'&&topParts(c).every(real)&&e.rank&&e.rank<3000});const key=choose(P.slice(0,600).map(c=>'t:'+c),ctx.used);if(!key)return null;
+   const c=key.slice(2),e=E(c),op=e.ids[0];const near={'⿰':['⿱','⿲','⿸'],'⿱':['⿰','⿳','⿹'],'⿲':['⿰','⿳','⿱'],'⿳':['⿱','⿲','⿰'],'⿴':['⿵','⿷','⿸'],'⿵':['⿴','⿶','⿹'],'⿶':['⿵','⿴','⿱'],'⿷':['⿴','⿵','⿰'],'⿸':['⿺','⿹','⿰'],'⿹':['⿸','⿺','⿵'],'⿺':['⿸','⿹','⿰']}[op]||['⿰','⿱','⿴'];
+   return {key,kind:'struct',q:'How are the parts arranged?',big:esc(c)+'<small>'+esc(firstPy(e.py))+'</small>',plain:c,ans:IDC[op][0],
+     opts:shuffle([op].concat(near.slice(0,3))).map(x=>({h:'<span class="w" style="color:var(--jade)">'+x+'</span><span class="t">'+esc(IDC[x][0])+'<small class="han">'+IDC[x][1]+'</small></span>',ok:x===op})),glyph:c,expl:()=>'<b class="han">'+esc(c)+'</b>: '+esc(IDC[op][0])+' ('+IDC[op][1]+'), '+topParts(c).map(p=>'<span class="han">'+esc(p)+'</span>').join(' + ')+'.'}},
+ type(ctx){const P=charPool(ctx.rads,c=>{const e=E(c);return e.ty&&e.rank&&e.rank<2500&&(e.ty!=='i'||e.hint)});const byT={p:[],i:[],s:[]};P.forEach(c=>byT[E(c).ty].push(c));
+   const t=pick(['p','i','s','p','i']),L=byT[t].length?byT[t]:P;const key=choose(L.slice(0,400).map(c=>'y:'+c),ctx.used);if(!key)return null;const c=key.slice(2),e=E(c);
+   return {key,kind:'type',q:'How was this character made?',big:esc(c)+'<small>'+esc(firstPy(e.py))+'</small>',sub:shortM(e.m),plain:c,ans:TYPES[e.ty][1],
+     opts:['p','i','s'].map(x=>({h:'<span class="t"><b>'+TYPES[x][1]+'</b> <span class="han">'+TYPES[x][0]+'</span><small>'+TYPES[x][2]+'</small></span>',ok:x===e.ty})),glyph:c,expl:()=>'<b class="han">'+esc(c)+'</b>: '+TYPES[e.ty][1]+(e.hint?'. '+esc(e.hint)+(e.ty==='s'?' (meaning part '+esc(e.sem)+', sound part '+esc(e.ph)+')':'')+'.':'.')}},
+};
+function radExpl(r){return '<b class="han">'+esc(r.s)+'</b>'+(r.s!==r.k?' (<span class="han">'+esc(r.k)+'</span>)':'')+' <span class="py">'+esc(r.py)+'</span> = '+esc(r.m)+'. '+(r.f.length?'Forms: '+r.f.map(f=>'<span class="han">'+esc(f[0])+' '+esc(f[2])+'</span>').join(', ')+'. ':'')+(r.note?esc(r.note)+' ':'')+([...r.ex].length?'<br>In: <span class="han">'+esc([...r.ex].slice(0,8).join(' '))+'</span>':'')}
+function partsLine(c){const e=E(c);if(!e)return '';if(e.ty==='s'&&e.sem&&e.ph){const pe=E(e.ph);return 'Meaning part <span class="han">'+esc(e.sem)+'</span>'+(e.hint?' ('+esc(e.hint)+')':'')+' + sound part <span class="han">'+esc(e.ph)+'</span>'+(pe?' '+esc(firstPy(pe.py)):'')+'.'}
+  if(e.hint)return esc(e.hint)+'.';return ''}
+function soundExpl(c,ph,fam){const e=E(c),pe=E(ph);return '<b class="han">'+esc(c)+'</b> <span class="py">'+esc(firstPy(e.py))+'</span> gets its sound from <b class="han">'+esc(ph)+'</b> <span class="py">'+esc(firstPy(pe&&pe.py))+'</span>.'+(fam?' Same family: <span class="han">'+esc([...fam[2]].filter(x=>x!==c).slice(0,7).join(' '))+'</span>.':'')}
+
+/* --- a round --- */
+let RD=null;
+function startRound(o){if(S.tab!=='prac'){S.tab='prac';document.querySelectorAll('#tabs [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==='prac'))}
+  closeSheet();const rads=radPool(o.only),on=o.kinds||(o.only?{mean:1,form:1,pos:1,which:1,guess:1}:S.o.on);
+  let kinds=KINDS.map(k=>k[0]).filter(k=>on[k]);if(!kinds.length)kinds=['mean','form'];
+  const ctx={rads,used:new Set()},Q=[];let tries=0,i=0;kinds=shuffle(kinds);
+  while(Q.length<10&&tries<80){const k=kinds[i++%kinds.length];tries++;let q=null;try{q=GEN[k](ctx)}catch(e){q=null}if(q&&q.opts.length>=2){ctx.used.add(q.key);Q.push(q)}}
+  RD={Q,i:0,ok:0,o};const app=$('app');app.innerHTML='';if(!Q.length){app.innerHTML='<p class="empty">Nothing to ask with these settings. Choose more radicals or other kinds of questions.</p><button class="btn" type="button" onclick="go(\'prac\')">Settings</button>';return}
+  showQ()}
+function showQ(){const R0=RD,q=R0.Q[R0.i],app=$('app');
+  app.innerHTML='<div class="card"><div class="prog"><span>'+(R0.i+1)+' / '+R0.Q.length+'</span><span class="pbar"><i style="width:'+(R0.i*100/R0.Q.length)+'%"></i></span><span>'+esc(KN[q.kind])+'</span></div>'+
+   '<div class="qp">'+esc(q.q)+'</div>'+(q.big?'<div class="qbig"><span class="hz">'+q.big+'</span></div>':'')+(q.sub?'<div class="sub">'+esc(q.sub)+'</div>':'')+
+   '<div class="list-opts" id="ops">'+q.opts.map((x,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="kk">'+(j+1)+'</span>'+x.h+'</button>').join('')+'</div><div id="fb"></div></div>'+
+   '<div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="qset">Settings</button></div>';
+  $('qset').onclick=()=>go('prac');
+  const ops=$('ops');ops.onclick=e=>{const b=e.target.closest('[data-j]');if(b&&!b.disabled)answer(+b.dataset.j)};
+  KEYH=e=>{const n=+e.key;if(n>=1&&n<=q.opts.length&&!$('nx')){e.preventDefault();answer(n-1)}else if(e.key==='Enter'&&$('nx')){e.preventDefault();$('nx').click()}}}
+function answer(j){const q=RD.Q[RD.i],ok=q.opts[j].ok;document.querySelectorAll('#ops .opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add('good');else if(k===j)b.classList.add('bad')});
+  if(ok)RD.ok++;const tmp=document.createElement('div');tmp.innerHTML=q.expl();q.exPlain=tmp.textContent;mark(q,ok);
+  $('fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'"><span id="fbg"></span><div class="tx"><b class="v">'+(ok?'✓ Right':'✗ Not quite')+'</b>'+q.expl()+'</div></div><div class="row" style="margin-top:10px"><button class="btn pri" type="button" id="nx">'+(RD.i+1<RD.Q.length?'Next →':'Finish')+'</button>'+(q.glyph?'<button class="btn sm" type="button" data-look="'+esc(q.glyph)+'">Look up '+esc(q.glyph)+'</button>':'')+'</div>';
+  if(q.glyph)glyph($('fbg'),q.glyph,{col:1,size:96});
+  const nx=$('nx');nx.onclick=()=>{RD.i++;if(RD.i<RD.Q.length)showQ();else done()};try{nx.focus({preventScroll:true})}catch(e){}}
+function done(){const app=$('app'),n=RD.Q.length;
+  app.innerHTML='<div class="card"><h3>'+RD.ok+' of '+n+' right</h3><p class="sub">'+(RD.ok===n?'Perfect round.':'Your mistakes come back first next time (⚑ Mistakes).')+'</p><div class="row"><button class="btn pri" type="button" id="again">Another round →</button><button class="btn" type="button" id="set">Settings</button></div></div>';
+  $('again').onclick=()=>startRound(RD.o);$('set').onclick=()=>go('prac');try{$('again').focus({preventScroll:true})}catch(e){}
+  KEYH=e=>{if(e.key==='Enter'){e.preventDefault();startRound(RD.o)}}}
+
+/* ======================= LOOK UP ======================= */
+let DICTP=null;
+function dict(){return DICTP||(DICTP=getRoot('zhrad-dict.json').then(d=>{X=d.c;return X}).catch(e=>{DICTP=null;throw e}))}
+function vLook(app,arg){app.innerHTML='<div class="sbar"><input id="q" type="search" placeholder="Type or paste characters, or a word: water, hú …" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="button" id="rnd" title="Random character">🎲</button></div><div id="out"></div>';
+  const q=$('q');let comp=false,tm=0;q.addEventListener('compositionstart',()=>comp=true);q.addEventListener('compositionend',()=>{comp=false;doLook()});
+  q.addEventListener('input',()=>{if(comp)return;clearTimeout(tm);tm=setTimeout(doLook,250)});
+  $('rnd').onclick=()=>{dict().then(()=>{const L=Object.keys(X).filter(c=>X[c][10]===1);q.value=pick(L);doLook()},()=>{q.value=pick(Object.keys(CH).filter(c=>CH[c][10]===1));doLook()})};
+  q.value=arg||S.lq||'';if(q.value)doLook();else lookHome();
+  if(!arg)setTimeout(()=>{try{if(matchMedia('(hover:hover)').matches)q.focus()}catch(e){}},50)}
+function lookHome(){$('out').innerHTML='<div class="card prose"><p>Type any character (or paste a word) to see how it is built: its parts, what each part does, its radical, how it was made and its stroke order. Tap any part to look it up too.</p><p class="sub">Works for 9,574 characters. You can also search by meaning (“water”) or pinyin (“hu”).</p><div class="chars">'+[...'湖妈明想谢国这森'].map(c=>chHTML(c)).join('')+'</div></div>'}
+function doLook(){const v=$('q').value.trim();S.lq=v;save();const out=$('out');if(!v){lookHome();return}
+  const hs=[...v].filter(isHan);
+  out.innerHTML='<p class="empty">Loading the character list …</p>';
+  dict().then(()=>render(),()=>render());
+  function render(){if($('q').value.trim()!==v)return;
+    if(hs.length){out.innerHTML=[...new Set(hs)].slice(0,6).map((c,i)=>'<div class="card" id="lk'+i+'"></div>').join('');[...new Set(hs)].slice(0,6).forEach((c,i)=>card($('lk'+i),c,i===0));return}
+    searchText(v,out)}}
+function searchText(v,out){const pl=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ü/g,'v');const q=v.toLowerCase(),qp=pl(v).replace(/[^a-z]/g,'');
+  const rads=R.filter(r=>radMatch(r,v)).slice(0,8);const src=X||CH,res=[];
+  for(const c in src){const e=src[c];const py=pl(e[0]).replace(/[^a-z/ ]/g,'');const m=String(e[1]).toLowerCase();
+    if((qp&&py.split(/[ /]+/).includes(qp))||new RegExp('(^|[^a-z])'+q.replace(/[^a-z ]/g,'')+'($|[^a-z])').test(m))res.push(c);if(res.length>400)break}
+  res.sort((a,b)=>(src[a][8]||99999)-(src[b][8]||99999));
+  out.innerHTML=(rads.length?'<h2>Radicals</h2><div class="tiles">'+rads.map(r=>'<button type="button" class="tile" data-rad="'+r.n+'"><span class="no">'+r.n+'</span><span class="g">'+esc(r.s)+'</span><span class="m">'+esc(r.m)+'</span></button>').join('')+'</div>':'')+
+    '<h2>Characters</h2>'+(res.length?'<div class="chars">'+res.slice(0,60).map(c=>chHTML(c)).join('')+'</div>':'<p class="empty">No character found for “'+esc(v)+'”.</p>')}
+const ROLEN={r:'radical',m:'meaning',s:'sound'};
+function card(el,c,first){const e=E(c);
+  if(!e){el.innerHTML='<div class="qbig"><span class="hz">'+esc(c)+'</span></div><p class="sub">This character is not in the list (9,574 characters).</p>';return}
+  const r=RN[e.rad],t=parse(e.ids),parts=t&&t.op?t.k:[],rf=radIn(c);
+  const role=p=>{const L=[];if(p===rf||(r&&radForms(r).includes(p)))L.push('r');if(e.sem&&p===e.sem)L.push('m');if(e.ph&&p===e.ph)L.push('s');return L};
+  const legend=parts.map((p,i)=>{const pc=flat(p);return '<span class="c'+(i%5)+'">'+esc(pc)+'</span>'}).join(' ');
+  el.innerHTML='<div class="res"><div class="gcol"><div class="lg"></div><div class="legend">'+legend+'</div><div class="row"><button class="btn sm" type="button" data-a="play">▶ Strokes</button><button class="btn sm" type="button" data-a="say" title="Listen">🔊</button></div></div>'+
+   '<div><h3><span class="han" style="font-size:34px">'+esc(c)+'</span> <span class="py" style="font-size:16px">'+esc(e.py)+'</span></h3><p style="margin:2px 0 10px">'+esc(e.m)+'</p><dl class="facts">'+
+   (r?'<dt>Radical</dt><dd><button type="button" class="ch" data-rad="'+r.n+'" style="flex-direction:row;gap:6px"><b>'+esc(rf||r.s)+'</b><span style="max-width:none">'+esc(radLabel(r))+' '+esc(r.m)+' · No. '+r.n+'</span></button></dd>':'')+
+   (t&&t.op?'<dt>Structure</dt><dd><span class="idc" style="font-size:20px">'+t.op+'</span> '+esc(IDC[t.op][0])+' <span class="han mn">'+IDC[t.op][1]+'</span></dd>':'<dt>Structure</dt><dd>single part (独体字)</dd>')+
+   (e.ty?'<dt>Made as</dt><dd><b>'+TYPES[e.ty][1]+'</b> <span class="han mn">'+TYPES[e.ty][0]+'</span>'+(e.hint?': '+esc(e.hint)+(e.ty==='s'&&e.ph?' + sound '+esc(e.ph):''):'')+'</dd>':'')+
+   '<dt>Strokes</dt><dd>'+(e.st||'?')+(r&&e.st&&r.st?' <span class="mn">(radical '+(rf&&rf!==r.s&&E(rf)&&E(rf).st?E(rf).st:r.st)+' + '+Math.max(0,e.st-(rf&&rf!==r.s&&E(rf)&&E(rf).st?E(rf).st:r.st))+')</span>':'')+'</dd>'+
+   '<dt>Level</dt><dd>'+(e.lv===1?'common (one of the 3,500)':e.lv===2?'standard, less common':e.lv===3?'standard, rare':'outside the standard list')+(e.rank?' · frequency rank '+e.rank:'')+'</dd></dl></div></div>'+
+   (parts.length?'<h2>Parts</h2><div class="parts">'+parts.map((p,i)=>{const pc=flat(p),pe=pc.length===1?E(pc):null,ro=role(pc),pr=pc.length===1?RN[(R.find(x=>radForms(x).includes(pc))||{}).n]:null;
+     return '<button type="button" class="part" data-look="'+esc(pc.length===1&&real(pc)?pc:'')+'" data-i="'+i+'"><span class="pg c'+(i%5)+([...pc].length>1?' sm':'')+'">'+esc(pc==='？'?'?':[...pc].filter(real).join(' + ')||'?')+'</span><span class="pt">'+
+     (pe?'<b>'+esc(firstPy(pe.py))+'</b> '+esc(shortM(pe.m)):pr?'<b>'+esc(pr.m)+'</b>':(pc==='？'?'a part with no name':p&&p.op?'<span class="idc" style="font-size:16px">'+p.op+'</span> '+esc(IDC[p.op][0]):''))+
+     (pr&&pe?' <span class="mn">· radical '+pr.n+' '+esc(pr.m)+'</span>':'')+ro.map(x=>'<span class="role '+x+'">'+ROLEN[x]+'</span>').join('')+'</span></button>'}).join('')+'</div>':'')+
+   (parts.length?'<details class="more"'+(first?' open':'')+'><summary>Break it down completely</summary><div class="tree">'+tree(c,0)+'</div></details>':'')+
+   '<div class="fam"></div>';
+  el.querySelectorAll('.part').forEach(b=>{if(!b.dataset.look)b.removeAttribute('data-look');b.addEventListener('mouseenter',()=>glyph(g,c,{col:1,size:150,grid:1,hi:+b.dataset.i}));b.addEventListener('mouseleave',()=>glyph(g,c,{col:1,size:150,grid:1}))});
+  const g=el.querySelector('.lg');glyph(g,c,{col:1,size:150,grid:1});
+  el.querySelector('[data-a="play"]').onclick=()=>playStrokes(g);el.querySelector('[data-a="say"]').onclick=()=>say(c);
+  /* relatives */
+  const src=X||CH,same=[],sameph=[];
+  if(e.ph){for(const x in src){if(x!==c&&src[x][7]===e.ph&&src[x][10])sameph.push(x)}}
+  if(r){for(const x in src){if(x!==c&&src[x][3]===r.n&&src[x][10]===1)same.push(x);if(same.length>=24)break}}
+  const ord=a=>a.sort((p,q)=>(src[p][8]||99999)-(src[q][8]||99999));
+  el.querySelector('.fam').innerHTML=(sameph.length?'<h2>Same sound part '+esc(e.ph)+'</h2><div class="chars">'+ord(sameph).slice(0,16).map(x=>chHTML(x)).join('')+'</div>':'')+
+    (same.length?'<h2>Same radical '+esc(rf||r.s)+'</h2><div class="chars">'+ord(same).slice(0,16).map(x=>chHTML(x)).join('')+'</div>':'')}
+function tree(c,d){const e=E(c);const t=e&&parse(e.ids);if(!t||!t.op||d>4)return '';
+  const node=n=>{if(!n)return '';if(n.op)return '<li><span class="idc">'+n.op+'</span><span class="x">'+esc(IDC[n.op][0])+'</span><ul>'+n.k.map(node).join('')+'</ul></li>';
+    const pe=E(n.c);const r=R.find(x=>radForms(x).includes(n.c));
+    /* stop at radicals and at parts that cannot be split into named parts */
+    const deeper=real(n.c)&&n.c!==c&&!r&&d<3&&pe&&parse(pe.ids)&&parse(pe.ids).op&&topParts(n.c).every(real);
+    return '<li>'+(real(n.c)?'<button type="button" data-look="'+esc(n.c)+'">'+esc(n.c)+'</button>':'?')+'<span class="x">'+(pe?esc(firstPy(pe.py))+' '+esc(shortM(pe.m)):'')+(r?' · radical '+r.n+' '+esc(r.m):'')+'</span>'+(deeper?tree(n.c,d+1):'')+'</li>'};
+  return '<ul><li><span class="idc">'+t.op+'</span><span class="x">'+esc(IDC[t.op][0])+'</span><ul>'+t.k.map(node).join('')+'</ul></li></ul>'}
+
+/* ---------- keys & boot ---------- */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;
+  if(e.key==='Escape'&&document.querySelector('.overlay')){closeSheet();return}
+  if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
+  if(e.key==='/'){e.preventDefault();go('look');return}
+  if(KEYH)KEYH(e)});
+function boot(){R=D.r;R.forEach(r=>RN[r.n]=r);CH=D.c;BUILD=new Set([...D.build]);
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();
+  S.res=S.res||{};S.miss=S.miss||{};S.les=S.les||{};S.o=Object.assign({rng:20,on:{mean:1,form:1,pos:1,which:1,guess:1,sound:1,build:1,struct:1,type:1}},S.o||{});S.tab=S.tab||'learn';
+  tabs();stats();go(TABS.some(t=>t[0]===S.tab)?S.tab:'learn')}
+getRoot('zhrad-data.json').then(d=>{D=d;boot()},()=>{$('app').innerHTML='<p class="fb bad">zhrad-data.json could not be loaded.</p>'});
+</script>
+</body></html>

@@ -1,0 +1,216 @@
+# The 214 Kangxi radicals (康熙部首), in their order (Unicode Kangxi Radicals block U+2F00–U+2FD5).
+# n	simplified	position forms (form:where:Chinese name; where = L left, R right, T top, B bottom, W wraps bottom-left, E encloses, S anywhere)	meaning	name of the radical	origin / how to remember it (empty = from Make Me a Hanzi)	pinyin (empty = from Make Me a Hanzi)
+1			one	横	One horizontal stroke: the number one, also the ground or the sky.	
+2			vertical line	竖	A single vertical stroke.	shù
+3			dot	点	A single dot, like a drop or a flame.	diǎn
+4			slash	撇	The left-falling stroke.	piě
+5		乚:S:乙字;乛:S:横折	second; bent	乙字	A bent, folded stroke; the second of the ten heavenly stems.	
+6			hook	竖钩	A vertical stroke ending in a hook.	
+7			two	二字		
+8			lid	点横头	A dot over a line: a lid or a head-cover sitting on top (亡, 京, 交).	tóu
+9		亻:L:单人旁;𠆢:T:人字头	person	人字	A person seen from the side, walking. On the left it becomes 亻 (你, 他, 们, 住).	
+10			legs; son	儿字底	Two legs: under a character it shows a person (元, 兄, 先, 光).	
+11			enter	入字		
+12		丷:T:倒八	eight; divide	八字	Two strokes moving apart: dividing. On top it often looks like 丷 (半, 关, 并).	
+13			borders; wide	同字框	An outline or frame (同, 网, 周).	
+14			cover	秃宝盖	A cloth spread over something: a cover (写, 军, 农).	
+15			ice	两点水	Two drops of ice: cold, freezing (冰, 冷, 冻, 净).	
+16			small table	几字	A small low table. It also wraps characters like 风.	
+17			open box	凶字框	A container open at the top (凶, 出, 画).	
+18		刂:R:立刀旁;⺈:T:刀字头	knife	刀字	A knife. On the right it becomes 刂 (到, 别, 利, 刻): cutting.	
+19			power; strength	力字		
+20			wrap	包字头	An arm wrapping around something (包, 句, 够).	
+21			spoon	匕字		
+22			box	区字框	A box open on the right (区, 医, 匠).	
+23			hiding enclosure	匸字框	A box with a lid, for hiding things; in simplified script it looks like 匚.	
+24			ten	十字	A cross: ten, complete (千, 半, 南, 博).	
+25		⺊:T:卜字头	divination	卜字		bǔ
+26		㔾:B:卷字底	seal; kneeling person	单耳刀		
+27			cliff	厂字旁	A cliff with an overhang: places and buildings (厅, 历, 原, 厕).	
+28			private	私字儿		
+29			right hand; again	又字	A right hand. In many characters it is a hand doing something (取, 友, 受).	
+30			mouth	口字旁	An open mouth: eating, speaking, sounds (吃, 喝, 叫, 唱, 吗).	
+31			enclosure	国字框	A wall all around: borders, enclosed places (国, 园, 围, 图).	
+32			earth	提土旁	A lump of earth on the ground: soil, places, buildings (地, 场, 城, 坐).	
+33			scholar; soldier	士字		
+34			go	冬字头	A foot pointing down: walking, coming (各, 冬, 备).	
+35			go slowly	夊字底	A foot dragging along; today it is written like 夂.	
+36			evening	夕字	A crescent moon: evening, night (多, 外, 夜, 梦).	
+37			big	大字		
+38			woman	女字旁	A woman kneeling with arms crossed: women, family, also feelings (妈, 姐, 好, 妹).	
+39			child	子字旁		zǐ
+40			roof	宝盖头	The roof of a house: home, buildings, safety (家, 室, 安, 客, 宿).	mián
+41			inch; hand	寸字		
+42		⺌:T:小字头;⺍:T:小字头	small	小字		
+43		⺐:L:尢字旁	lame	尤字旁		
+44			corpse; body	尸字头	A person lying down or sitting: body, house (屋, 尾, 层, 局).	
+45			sprout	屮字		
+46			mountain	山字旁		
+47		川:S:川字	river	三拐儿	Water flowing between banks: river (川, 州, 巡).	
+48			work	工字旁		
+49		已:S:已字;巳:S:巳字	oneself	己字		
+50			cloth; towel	巾字旁		
+51			dry; shield	干字		
+52			tiny; thread	幺字	A tiny twist of silk thread: small, young (幼, 几, 乡).	
+53			shelter	广字旁	A roof leaning on a wall: buildings and rooms (店, 床, 应, 座, 庭).	guǎng
+54			long stride	建之旁	A long stride; it wraps the bottom-left (建, 延, 廷).	
+55			two hands	弄字底		
+56			shoot	弋字		
+57			bow	弓字旁		
+58		彑:T:彑字	snout; hand	彐字	A pig's snout; in modern characters often a hand (寻, 当, 雪, 归).	jì
+59			bristles; hair	三撇儿		
+60			step	双人旁	A step taken with the left foot, part of 行 (crossroads): walking, going (很, 往, 得, 街).	
+61		忄:L:竖心旁;⺗:B:心字底	heart	心字底	A heart: thinking and feeling. On the left 忄 (忙, 快, 怕), at the bottom 心 (想, 念, 意).	
+62			halberd	戈字		
+63	户		door	户字头		
+64		扌:L:提手旁;龵:T:手字头	hand	手字	A hand. On the left 扌: actions done with the hand (打, 拿, 找, 推, 拉).	
+65			branch	支字		
+66		攵:R:反文旁	rap; strike	攴字	A hand holding a stick: actions, often forceful (放, 教, 收, 数, 改).	
+67			script; writing	文字		
+68			dipper; measure	斗字		
+69			axe	斤字旁	An axe with a handle: cutting, also a weight (断, 新, 所, 斯).	
+70			square; direction	方字旁	A boat or a spade; today: square, direction, place (放, 旁, 旅, 族).	
+71		旡:S:旡字	not; without	无字	The simplified 无 (wú, "not have") belongs here.	
+72			sun; day	日字旁		
+73			say	曰字		
+74			moon; month	月字	A crescent moon: time, month (明, 期, 朋, 望). Careful: 月 on the left side is usually the "meat" radical 肉 (body parts).	
+75			tree; wood	木字旁	A tree with branches and roots: trees, wood, wooden things (林, 树, 桌, 椅, 板).	
+76			yawn; lack	欠字旁		
+77			stop; foot	止字		
+78			death; bad	歹字旁		
+79			weapon; strike	殳字		
+80		母:S:母字	do not; mother	毋字		
+81			compare	比字		
+82			fur; hair	毛字	Hair, fur or feathers (毯, 毫).	
+83			clan	氏字		
+84			air; steam	气字头		
+85		氵:L:三点水;氺:B:水字底	water	水字	Flowing water. On the left 氵: water and liquids (河, 海, 洗, 游, 汤, 酒).	
+86		灬:B:四点底;火:L:火字旁	fire	火字	Flames. On the left 火 (炒, 烧, 灯), at the bottom four dots 灬 (热, 点, 照, 熟).	
+87		爫:T:爪字头	claw	爪字		
+88			father	父字头		
+89			crossed lines	爻字		
+90		丬:L:将字旁	split wood	爿字		
+91			slice	片字旁		
+92			tooth; fang	牙字	Molar teeth (呀, 芽, 穿).	
+93		牜:L:牛字旁	cow; ox	牛字		
+94		犭:L:反犬旁	dog	犬字	A dog. On the left 犭: animals (狗, 猫, 猪, 狮).	
+95			dark; profound	玄字	A twisted thread hanging down: dark, mysterious.	
+96		王:L:王字旁	jade; king	玉字	Pieces of jade on a string. On the left it looks like 王 (玩, 现, 球, 理, 班): jade, precious things.	
+97			melon	瓜字		
+98			tile	瓦字		
+99			sweet	甘字		
+100			life; grow	生字		
+101			use	用字	A bucket or a fence; today: to use.	
+102			field	田字旁		
+103		⺪:L:足字旁	bolt of cloth; foot	疋字		
+104			sickness	病字旁	A sick person lying on a bed: illness (病, 疼, 痛, 瘦).	
+105			two feet	登字头		
+106			white	白字旁		
+107			skin	皮字		
+108			dish; vessel	皿字底	A bowl or dish seen from the side (盘, 盒, 盖, 盐).	
+109			eye	目字旁		
+110			spear	矛字		
+111			arrow	矢字旁		
+112			stone	石字旁		
+113		礻:L:示字旁	altar; spirit	示字	An altar for offerings: gods, rites, blessings. On the left 礻 (礼, 祝, 福, 神).	
+114			track	禸字	A footprint of an animal.	
+115			grain	禾木旁		
+116			cave; hole	穴宝盖		
+117			stand	立字旁		
+118		⺮:T:竹字头	bamboo	竹字	Two stalks of bamboo. On top ⺮: things made of bamboo, also writing (笔, 筷, 第, 等, 答).	
+119			rice	米字旁		
+120		纟:L:绞丝旁;糹:L:绞丝旁	silk; thread	绞丝	A twisted strand of silk. On the left 纟 (simplified): thread, cloth, connections (红, 给, 经, 结, 线).	
+121			jar	缶字旁		
+122		罒:T:四字头;⺳:T:网字头	net	网字	A net for fish. On top it is flattened to 罒 (罗, 罚, 置).	
+123		⺶:T:羊字头;⺷:T:羊字头	sheep	羊字		
+124			feather; wing	羽字		
+125		耂:T:老字头	old	老字头		
+126			and; beard	而字	A beard hanging down; today a joining word ("and, but").	
+127			plow	耒字旁		
+128			ear	耳字旁		
+129		肀:T:肀字	brush	聿字		
+130		⺼:L:肉月旁	meat; flesh	肉字	A piece of meat with ribs. On the left it looks like 月 (⺼): body parts (肚, 脸, 脚, 腿, 胖).	
+131			minister	臣字	An eye looking down: a servant bowing to the ruler.	
+132			self; nose	自字		
+133			arrive	至字		
+134			mortar	臼字		
+135			tongue	舌字旁		
+136			oppose	舛字	Two feet pointing in opposite directions.	
+137			boat	舟字旁		
+138			stopping; tough	艮字	An eye turned back: stopping, stubborn; it often gives a sound (根, 很, 跟, 银).	
+139			colour	色字		
+140	艹	艹:T:草字头	grass; plant	草字头	Grass sprouting. On top 艹: plants, flowers, vegetables, tea (花, 草, 茶, 菜, 药).	
+141			tiger	虎字头	The head and stripes of a tiger (虎, 虑, 虚).	
+142			insect	虫字旁	A snake or worm: insects and small animals (蛇, 蚊, 蛋, 虾).	
+143			blood	血字		
+144			walk; go	行字	A crossroads: walking, going, roads (街, 衡). 彳 is its left half.	
+145		衤:L:衣字旁	clothes	衣字	A robe with a collar. On the left 衤: clothes (衬, 衫, 裤, 袜).	
+146		覀:T:西字头;西:T:西字	cover; west	西字头	A cover on top; 西 (west) and 要 are written with it.	
+147	见		see	见字	An eye on legs: a person looking (觉, 现, 视, 观).	
+148			horn	角字旁		
+149		讠:L:言字旁;訁:L:言字旁	speech; words	言字	A tongue coming out of a mouth. On the left 讠 (simplified): speaking, language (说, 话, 语, 请, 谢, 让).	
+150			valley	谷字		
+151			bean	豆字		
+152			pig	豕字		
+153			beast; cat-like animal	豸字旁	A beast with a long back, ready to pounce (豹, 貌).	
+154	贝		shell; money	贝字旁	A cowrie shell, once used as money: buying, value, wealth (买, 卖, 贵, 货, 费).	
+155			red	赤字		
+156			run; walk	走字旁	A person with swinging arms over a foot: running, walking (起, 赶, 越, 趣).	
+157		⻊:L:足字旁	foot	足字	A leg and a foot. On the left ⻊: walking and moving (跑, 跳, 路, 跟, 踢).	
+158			body	身字旁		
+159	车		cart; vehicle	车字旁		
+160			bitter	辛字		
+161			morning; time	辰字	A clam or a hoe; used for time words (辰, 晨, 农).	
+162	辶	辶:W:走之底	walk; movement	走之底	A road and a foot: walking, distance, movement. Written 辶 wrapping the bottom-left (这, 进, 还, 近, 远, 送, 道).	
+163		阝:R:右耳旁	city; town	邑字	A place where people settle. On the right it shrinks to 阝 (都, 部, 那, 邮): towns and places.	
+164			wine; alcohol	酉字旁		
+165			distinguish	釆字		
+166			village; mile	里字旁		
+167		钅:L:金字旁;釒:L:金字旁	metal; gold	金字	A bell cast from metal. On the left 钅 (simplified): metals and metal things (钱, 银, 铁, 钟, 锅).	
+168	长		long	长字		
+169	门		gate; door	门字框	A gate with two doors; it frames characters (问, 间, 闻, 闹).	
+170		阝:L:左耳旁	mound; hill	阜字	A hill with steps cut into it. On the left it shrinks to 阝 (阳, 阴, 院, 除, 陆): hills, height, places.	
+171			slave; capture	隶字		
+172			short-tailed bird	隹字	A bird; it also gives a sound to many characters (谁, 难, 准, 集).	
+173		⻗:T:雨字头	rain	雨字头	Drops falling from a cloud. On top: weather (雪, 雷, 雾, 零, 需).	
+174	青		blue-green	青字	The colour of young plants; 青 is a well-known sound part (清, 请, 情, 晴, 睛).	
+175			wrong; not	非字		
+176			face	面字		
+177			leather	革字旁		
+178	韦		tanned leather	韦字		
+179			leek	韭字		
+180			sound	音字		
+181	页		page; head	页字旁	A person with a big head; in characters it means head (顶, 题, 须, 颜, 顺).	
+182	风		wind	风字	A sail filled with wind; inside, an insect (虫) that the wind was thought to bring.	
+183	飞		fly	飞字		
+184		饣:L:食字旁;飠:L:食字旁	eat; food	食字	A dish of food with a lid. On the left 饣 (simplified): food and eating (饭, 饿, 饱, 饺, 馆).	
+185			head	首字		
+186			fragrant	香字		
+187	马		horse	马字旁		
+188			bone	骨字旁		
+189			tall	高字		
+190			long hair	髟字头		
+191			fight	斗字	Two people fighting. In simplified script 鬥 is written 斗.	
+192			sacrificial wine	鬯字	Fragrant wine in a vessel, for offerings.	
+193			cauldron	鬲字		
+194			ghost	鬼字旁		
+195	鱼		fish	鱼字旁		
+196	鸟		bird	鸟字旁		
+197	卤		salt	卤字		
+198			deer	鹿字		
+199	麦		wheat	麦字		
+200			hemp	麻字		
+201	黄		yellow	黄字		
+202			millet	黍字		
+203			black	黑字旁		
+204			embroidery	黹字	A piece of embroidered cloth.	
+205	黾		frog	黾字		
+206			tripod cauldron	鼎字		
+207			drum	鼓字		
+208			rat; mouse	鼠字		
+209			nose	鼻字	A nose: the self (自) plus the sound part 畀.	
+210	齐		even; neat	齐字		
+211	齿		tooth	齿字旁		
+212	龙		dragon	龙字		
+213	龟		turtle	龟字		
+214			flute	龠字		
