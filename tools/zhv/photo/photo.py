@@ -81,7 +81,7 @@ def words(path):
 def deck(s, new):
     """put the new words into var DB (again: the entries of an earlier run are taken out first)"""
     i = s.index('var DB=') + 7; db, end = json.JSONDecoder().raw_decode(s[i:])
-    db['v'] = [e for e in db['v'] if e.get('src') != 'pic']; have = {e['h'] for e in db['v']}; n = max(e['i'] for e in db['v'])
+    db['v'] = [e for e in db['v'] if e.get('src') != 'pic']; have = {e['h'] for e in db['v']}; n = max(e['i'] for e in db['v'] if e.get('src') not in ('pic', 'func'))   # numbers stay the same from run to run
     cats = set(db['cats']); add = 0
     for e in new:
         assert e['c'] in cats, 'words.tsv: unknown category ' + e['c']
