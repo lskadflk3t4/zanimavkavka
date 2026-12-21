@@ -2072,3 +2072,154 @@ Eine Woche hat sieben Tage.	В неделе семь дней.
 Mein Unterricht beginnt um acht.	У меня занятия в восемь.
 Jetzt ist es neun Uhr.	Сейчас девять часов.
 Ich habe zehn Yuan.	У меня десять юаней.
+Der kleine Hund jagt den Ball.	Щенок гонится за мячом.
+Er trägt eine große Kiste.	Он несёт большой ящик.
+Das Kind spielt auf dem Boden mit Spielzeug.	Ребёнок играет с игрушкой на полу.
+Opa gießt die Blumen mit der Gießkanne.	Дедушка поливает цветы из лейки.
+Im Korb sind viele Äpfel.	В корзине много яблок.
+Auf dem Berg steht eine alte Burg.	На горе стоит старый замок.
+Der Kellner trägt ein Tablett.	Официант держит поднос.
+Er schaufelt mit der Schaufel Schnee.	Он убирает снег лопатой.
+Im Sommer esse ich gern Eis.	Летом я люблю есть мороженое.
+Auf dem Platz sind viele Tauben.	На площади много голубей.
+Auf dem Tisch steht ein Globus.	На столе стоит глобус.
+Mama schiebt den Kinderwagen.	Мама везёт коляску.
+Er fährt mit dem Tretroller zur Schule.	Он едет в школу на самокате.
+Die Kaffeemaschine ist kaputt.	Кофемашина сломалась.
+Er liest eine Zeitschrift.	Он читает журнал.
+Er sitzt auf dem Hocker.	Он сидит на табуретке.
+Im Verbandskasten sind Medikamente und Verbände.	В аптечке есть лекарства и бинты.
+Sie putzt sich mit einem Taschentuch die Nase.	Она вытирает нос салфеткой.
+Der Fischer zieht das Netz ein.	Рыбак вытаскивает сеть.
+In der Teekanne ist heißer Tee.	В заварочном чайнике горячий чай.
+Der Toaster steht auf dem Tisch.	Тостер стоит на столе.
+Ich habe Oma einen Brief geschrieben.	Я написал бабушке письмо.
+Er wirft den Brief in den Postkasten.	Он опускает письмо в почтовый ящик.
+Beim Radfahren trägt man einen Helm.	На велосипеде нужно надевать шлем.
+In der Mitte des Platzes ist ein Brunnen.	В центре площади фонтан.
+Gib mir bitte ein Blatt Papier.	Дай мне, пожалуйста, лист бумаги.
+Vergiss am Meer die Sonnencreme nicht.	Не забудь на пляж солнцезащитный крем.
+Im Zoo gibt es vier Pinguine.	В зоопарке четыре пингвина.
+Sie schaut mit dem Fernglas aufs Meer.	Она смотрит на море в бинокль.
+Auf dem Kuchen sind fünf Kerzen.	На торте пять свечей.
+Papa fährt die Kürbisse mit der Schubkarre.	Папа везёт тыквы на тачке.
+Auf dem Fensterbrett stehen drei Blumentöpfe.	На подоконнике три цветочных горшка.
+Die Touristen fotografieren vor der Statue.	Туристы фотографируются у статуи.
+Hol bitte den Schlüssel an der Rezeption.	Возьмите ключ на ресепшене.
+In der Vase sind ein paar Blumen.	В вазе несколько цветов.
+Auf dem Bildschirm im Flughafen stehen die Flüge.	На экране в аэропорту — информация о рейсах.
+Sie tippt auf der Tastatur.	Она печатает на клавиатуре.
+Ein Polizeiauto hält am Straßenrand.	У дороги стоит полицейская машина.
+Bei Regen trägt sie rote Stiefel.	В дождь она надевает красные сапоги.
+Am Straßenrand steht ein roter Hydrant.	У дороги стоит красный гидрант.
+Die Kinder fahren mit dem Schlitten den Berg hinunter.	Дети катаются с горки на санках.
+Auf dem See sind ein paar Enten.	На озере несколько уток.
+Opa hört jeden Tag Radio.	Дедушка каждый день слушает радио.
+Diese Bahnstrecke ist sehr lang.	Эта железная дорога очень длинная.
+Oma hält einen Fächer.	Бабушка держит веер.
+Die Giraffe hat einen sehr langen Hals.	У жирафа очень длинная шея.
+Die Band spielt auf der Bühne.	Группа выступает на сцене.
+Opa spielt Schlagzeug.	Дедушка играет на барабане.
+Der Ball fliegt ins Tor.	Мяч летит в ворота.
+Sie laufen auf der Laufbahn.	Они бегают по беговой дорожке.
+Sie hat eine Medaille gewonnen.	Она выиграла медаль.
+Am Meer steht ein rot-weißer Leuchtturm.	На берегу стоит красно-белый маяк.
+Auf dem Schiff gibt es Rettungsringe.	На корабле есть спасательные круги.
+Die Möwen laufen auf dem Kai herum.	Чайки ходят по причалу.
+Am Baum hängen drei Lampions.	На дереве висят три бумажных фонарика.
+Wir bauen am See ein Zelt auf.	Мы ставим палатку у озера.
+Nachts schläft er im Schlafsack.	Ночью он спит в спальном мешке.
+Es ist dunkel, mach die Taschenlampe an.	Темно, включи фонарик.
+Abends machen wir draußen ein Feuer.	Вечером мы разводим огонь на улице.
+Das Baby lacht im Kinderwagen.	Младенец смеётся в коляске.
+Am Wochenende gehen wir in den Zoo.	На выходных мы идём в зоопарк.
+Der Pilot geht in den Flughafen.	Пилот идёт в аэропорт.
+Die Flugbegleiterin hat im Flugzeug viel zu tun.	Стюардесса в самолёте очень занята.
+Der Trainer pfeift.	Тренер свистит в свисток.
+Der Rettungsschwimmer beobachtet die Leute im Meer.	Спасатель следит за людьми в море.
+Die Braut trägt ein weißes Kleid.	Невеста в белом платье.
+Der Bräutigam klatscht.	Жених хлопает.
+Die Tochter umarmt die Oma.	Дочь обнимает бабушку.
+Sie bläst die Kerzen aus.	Она задувает свечи.
+Alle klatschen.	Все хлопают.
+Er kickt den Fußball.	Он пинает мяч.
+Die Baumrinde ist rau.	Кора шершавая.
+Der Ziegelstein ist hart.	Кирпич твёрдый.
+Honig ist süß und klebrig.	Мёд сладкий и липкий.
+Das Küken ist gelb.	Цыплёнок жёлтый.
+Auf dem See ist Eis.	На озере лёд.
+Der alte Schuppen ist eingestürzt.	Старый сарай обрушился.
+Das Gartentor ist verrostet.	Калитка заржавела.
+Bügle das Hemd mit dem Bügeleisen glatt.	Погладь рубашку утюгом.
+Der Wasserhahn tropft.	Кран капает.
+Auf dem Boden sind nasse Fußabdrücke.	На полу мокрые следы.
+Gib mir bitte die Schere.	Дай мне, пожалуйста, ножницы.
+Die Kabel sind durcheinander.	Кабели запутались.
+Dieses Rohr ist krumm.	Эта труба изогнутая.
+An der Wand hängt ein Poster.	На стене висит плакат.
+Das Mädchen schaukelt.	Девочка качается на качелях.
+Kinder rutschen gern.	Дети любят кататься с горки.
+Um den Hof ist ein Zaun.	Вокруг двора забор.
+Aus der Erde wächst ein Sprössling.	Из земли вырос росток.
+Auf dem Gestell ist viel Staub.	На полке много пыли.
+Schrubb den Tisch mit der Bürste.	Почисти стол щёткой.
+Er hat den Stock zerbrochen.	Он сломал палку.
+Eine Fliese hat einen Sprung.	Одна плитка треснула.
+Er liest die kleine Schrift mit der Lupe.	Он читает мелкий шрифт с лупой.
+Mama schrubbt den Tisch.	Мама чистит стол щёткой.
+Sie hat das Papier zerrissen.	Она порвала бумагу.
+Er bricht einen Stock durch.	Он ломает палку.
+Der Fußball ist platt.	Мяч сдулся.
+Diese Hose ist dunkel.	Эти брюки тёмные.
+Der Honig an der Hand ist klebrig.	Мёд на руке липкий.
+Das Bild an der Wand hängt schief.	Картина висит криво.
+Der Schneemann ist geschmolzen.	Снеговик растаял.
+Das Brot ist angebrannt.	Хлеб подгорел.
+Diese Lampe ist hell.	Эта лампа яркая.
+Diese Straße ist gerade.	Эта дорога прямая.
+Dieses Foto ist unscharf.	Эта фотография размытая.
+Der alte Schuppen ist eingestürzt.	Старый сарай обрушился.
+Diese Hose ist hell.	Эти брюки светлые.
+Die Leiter lehnt schräg an der Wand.	Лестница стоит наклонно.
+Die Blume ist verwelkt.	Цветок засох.
+Das Hemd ist zerknittert.	Рубашка мятая.
+Dieses Papier ist glatt.	Эта бумага ровная.
+Das Handtuch ist noch etwas feucht.	Полотенце ещё влажное.
+Die Fensterscheibe ist zerbrochen.	Оконное стекло разбито.
+Die Banane ist reif.	Банан спелый.
+Diese Scheibe Brot ist verschimmelt.	Этот кусок хлеба заплесневел.
+Dieses Glas ist durchsichtig.	Этот стакан прозрачный.
+Die Socke hat ein Loch.	В носке дырка.
+Das Zimmer ist unordentlich.	В комнате беспорядок.
+Die Fliese hat einen Sprung.	Плитка треснула.
+Der Bleistift ist abgebrochen.	Карандаш сломался.
+Dieses Rohr ist krumm.	Эта труба изогнутая.
+Im Zimmer ist es dunkel.	В комнате темно.
+Der Boden ist rutschig.	Пол скользкий.
+Das Gartentor ist verrostet.	Калитка заржавела.
+Dieses Ei ist roh.	Это яйцо сырое.
+Die Bücher liegen ordentlich.	Книги лежат аккуратно.
+Ich bin heute erschöpft.	Я сегодня устал.
+Der Junge langweilt sich.	Мальчику скучно.
+Der Arbeiter streicht die Tür.	Рабочий красит дверь.
+Auf dem Platz ist viel los.	На площади оживлённо.
+Meine Kleidung ist klatschnass.	Моя одежда промокла насквозь.
+Diese Jeans ist verblasst.	Эти джинсы выцвели.
+Der Pullover ist beim Waschen eingelaufen.	Свитер сел после стирки.
+Der Reifen ist platt.	Шина сдулась.
+Die Blume ist welk, gieß sie schnell.	Цветок завял, полей его.
+Das Fenster ist vereist.	Окно покрылось инеем.
+Das Seil ist ausgefranst.	Верёвка истрепалась.
+Das Seil ist verknotet.	На верёвке завязан узел.
+Diese Pfanne ist fettig.	Эта сковорода жирная.
+Das Küken ist flauschig.	Цыплёнок пушистый.
+Der Kaktus ist stachelig.	Кактус колючий.
+Dieses Glas ist milchig.	Этот стакан матовый.
+Diese Tasse ist undurchsichtig.	Эта чашка непрозрачная.
+Dieser Topf ist matt.	Этот горшок тусклый.
+Auf dem T-Shirt ist ein Fleck.	На футболке пятно.
+In der Socke ist ein Loch.	В носке дыра.
+Auf der Hose ist ein Flicken.	На брюках заплата.
+Die Tasse hat eine Macke.	На чашке скол.
+Auf dem Tisch sind viele Kratzer.	На столе много царапин.
+Auf dem Gestell liegt viel Staub.	На полке много пыли.

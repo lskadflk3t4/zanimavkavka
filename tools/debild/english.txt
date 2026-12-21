@@ -4,7 +4,7 @@
 过	to pass
 如果	if; in case
 只	only
-被	quilt; by
+被	by (passive marker)
 跟	with
 自己	oneself; one's own
 用	to use
@@ -20,10 +20,10 @@
 带	to bring along
 然后	after; then
 一样	same; like
-当然	only natural; as it should be
+当然	of course
 相信	to be convinced; to believe
 认为	to believe; to think
-明白	clear; obvious
+明白	to understand; clear
 一直	straight; continuously
 地	the earth; ground
 地方	place
@@ -38,7 +38,7 @@
 为了	in order to; for the purpose of
 向	towards
 老	old
-位	position; location
+位	(polite measure word for people)
 先	first
 种	kind; sort
 最后	final; last
@@ -47,14 +47,14 @@
 或者	or; possibly
 过去	past; former
 担心	anxious; worried
-条	strip; item
+条	(measure word for long, thin things)
 以前	before; formerly
 长	long
 世界	world
 重要	important; significant
 别人	other people; others
 机会	opportunity; chance
-张	to open up; to spread
+张	(measure word for flat things)
 接	to pick up; to receive
 比赛	competition; match
 关	to close; to switch off
@@ -73,7 +73,7 @@
 照片	photograph; picture
 欢迎	to welcome; welcome
 总是	always
-嘴	mouth; beak
+嘴	mouth
 参加	to participate; to take part
 办法	means; method
 选择	to select; to pick
@@ -87,7 +87,7 @@
 久	for a long time
 只有	only have ...; there is only ...
 讲	to speak
-故事	old practice; narrative
+故事	story
 换	to change
 结婚	to marry; to get married
 段	paragraph; section
@@ -143,7 +143,7 @@
 遇到	to meet; to run into
 新闻	news
 比较	to compare; to contrast
-双	two; double
+双	pair (measure word)
 见面	to meet; to see each other
 经常	frequently; constantly
 城市	city; town
@@ -185,7 +185,7 @@
 元	yuan
 客人	visitor; guest
 会议	meeting; conference
-奶奶	grandma; mistress of the house
+奶奶	grandma (father's mother)
 裤子	trousers; pants
 邻居	neighbor; next door
 经理	manager; director
@@ -215,7 +215,7 @@
 地图	map
 面包	bread
 电子邮件	email
-耳朵	ear; handle
+耳朵	ear
 裙子	skirt
 新鲜	fresh; freshness
 放心	to feel relieved; to feel reassured
@@ -234,7 +234,7 @@
 衬衫	shirt; blouse
 成绩	achievement; performance records
 碗	bowl
-阿姨	maternal aunt; step-mother
+阿姨	aunt; auntie
 图书馆	library
 文化	culture; civilization
 绿	green
@@ -257,7 +257,7 @@
 一共	altogether
 瓶子	bottle
 街道	street; subdistrict
-锻炼	to toughen; to temper
+锻炼	to exercise; to work out
 感冒	to catch cold; cold
 爱好	to like; to take pleasure in
 超市	supermarket
@@ -270,7 +270,7 @@
 菜单	menu
 北方	north; the northern part a country
 上网	to go online; to connect to the Internet
-季节	time; season
+季节	season
 渴	thirsty
 发烧	to have a high temperature; to have a fever
 不但	not only
@@ -322,7 +322,7 @@
 乐观	optimistic; hopeful
 长寿	longevity; ability to live long
 睡眠	sleep; to sleep
-阳光	sunshine; transparent
+阳光	sunshine
 适度	moderately; appropriate
 体检	physical check-up; medical exam
 减压	to reduce pressure; to relax
@@ -373,7 +373,7 @@
 睡觉	to go to bed; to sleep
 开会	to hold a meeting; to attend a meeting
 打电话	to make a telephone call
-打印	to affix a seal; to stamp
+打印	to print
 复印	to photocopy; to duplicate a document
 签字	to sign; signature
 计划	plan; project
@@ -395,7 +395,7 @@
 从不	never
 每天	every day; everyday
 首先	first; in the first place
-接着	to catch and hold on; to continue
+接着	then; next
 以后	after; later
 同时	at the same time; simultaneously
 然而	however; yet
@@ -459,15 +459,15 @@
 笑	to laugh
 问	to ask
 买	to buy; to purchase
-卖	to sell; to betray
+卖	to sell
 走	to go; to walk
 让	to let
 喜欢	to like; to be fond of
-帮助	assistance; aid
+帮助	to help
 洗	to wash; to bathe
 打开	to open; to show
 玩	to play; to have fun
-告诉	to press charges; to file a complaint
+告诉	to tell
 带来	to bring; to bring about
 出发	to set off; to start
 回	to return
@@ -528,7 +528,7 @@
 停止	to stop; to halt
 创造	to create; to bring about
 添加	to add; to increase
-花费	expense; cost
+花费	to spend
 成长	to mature; to grow
 赢	to win
 记住	to remember; to bear in mind
@@ -549,7 +549,7 @@
 躺	to recline; to lie down
 挑选	to choose; to select
 增加	to raise; to increase
-证明	proof; certificate
+证明	to prove
 加入	to become a member; to join
 进入	to enter; to join
 支持	to be in favor of; to support
@@ -659,7 +659,7 @@
 喊叫	to cry out; to shout
 下沉	to sink down
 微笑	smile; to smile
-分类	classification
+分类	to sort
 听起来	to sound like
 说明	to explain; to illustrate
 加速	to speed up; to expedite
@@ -672,7 +672,7 @@
 锁定	to lock; to close with a latch
 倾向于	to incline to; to prefer
 测试	to test; test
-感谢	thanks; gratitude
+感谢	to thank
 扔	to throw
 对待	to treat; treatment
 信任	to trust; to have confidence in
@@ -681,15 +681,15 @@
 投票	to vote; vote
 警告	to warn; to admonish
 挥手	to wave
-红色	red; revolutionary
+红色	red
 蓝色	blue
 黄色	yellow
 绿色	green
 紫色	purple; violet
-粉色	pink; white
+粉色	pink
 橙色	orange
 黑色	black
-白色	white; fig. reactionary
+白色	white
 棕色	brown
 灰色	gray; ash gray
 银色	silver
@@ -767,7 +767,7 @@
 电影院	cinema; movie theater
 博物馆	museum
 体育馆	gym; gymnasium
-酒店	wine shop; pub
+酒店	hotel
 警察局	police station; police department
 加油站	gas station
 办公楼	office building
@@ -825,7 +825,7 @@
 餐厅	dining hall; dining room
 花园	garden
 储藏室	storeroom
-入口	entrance; to import
+入口	entrance
 洗衣房	laundry room
 衣帽间	cloakroom
 阁楼	garret; loft
@@ -845,7 +845,7 @@
 镜子	mirror
 书架	bookshelf
 信箱	mailbox; post office box
-挂钩	hook; to couple
+挂钩	hook
 收纳盒	storage box
 炉子	stove
 微波炉	microwave oven
@@ -858,7 +858,7 @@
 平底锅	frying pan
 菜刀	vegetable knife; kitchen knife
 叉子	fork
-勺子	scoop; ladle
+勺子	spoon
 杯子	cup
 水壶	kettle
 搅拌机	blender; food mixer
@@ -871,7 +871,7 @@
 漏勺	perforated spoon; strainer spoon
 量杯	measuring cup; graduated measuring cylinder
 洗手池	bathroom sink; wash basin
-马桶	chamber pot; wooden pan used as toilet
+马桶	toilet bowl
 浴缸	bathtub
 淋浴	to take a shower; shower
 毛巾	towel
@@ -992,15 +992,15 @@
 南极	south pole
 地球	the earth
 月球	the moon
-金星	gold star; stars
-火星	spark
+金星	Venus
+火星	Mars
 彗星	comet
 流星	meteor; shooting star
 行星	planet
 小行星	asteroid; minor planet
 恒星	star
 卫星	satellite; moon
-星系	see 恆星系|恒星系[heng2 xing1 xi4]
+星系	galaxy
 宇宙	universe; cosmos
 黑洞	black hole
 星云	nebula
@@ -1016,7 +1016,7 @@
 舅舅	mother's brother; maternal uncle
 姑姑	paternal aunt
 丈夫	husband
-妻子	wife and children; wife
+妻子	wife
 儿子	son
 女儿	daughter
 朋友	friend
@@ -1032,7 +1032,7 @@
 继母	stepmother
 继子	stepson
 继女	stepdaughter
-老公	husband; eunuch
+老公	husband
 老婆	wife
 男朋友	boyfriend
 女朋友	girlfriend
@@ -1042,7 +1042,7 @@
 未婚夫	fiancé
 未婚妻	fiancée
 室友	roommate
-同学	to study at the same school; fellow student
+同学	classmate
 客户	client; customer
 队友	teammate
 网友	online friend; Internet user
@@ -1062,20 +1062,20 @@
 蛇	snake; serpent
 大象	elephant
 狼	wolf
-狐狸	fox; fig. sly and treacherous person
+狐狸	fox
 鼠	mouse
-山羊	goat; small-sized vaulting horse
+山羊	goat
 驴	donkey
 鹅	goose
 火鸡	turkey
-骆驼	camel; blockhead
+骆驼	camel
 蜜蜂	bee; honeybee
 竹子	bamboo
 松树	pine; pine tree
 柳树	willow
 玫瑰	rugosa rose; rose flower
 荷花	lotus
-菊花	chrysanthemum; anus
+菊花	chrysanthemum
 葡萄	grape
 橡树	oak
 枫树	maple
@@ -1086,7 +1086,7 @@
 眉毛	eyebrow
 眼睛	eye
 睫毛	eyelashes
-嘴巴	mouth; slap in the face
+嘴巴	mouth
 舌头	tongue
 下巴	chin
 脸颊	cheek
@@ -1098,7 +1098,7 @@
 腮	cheek
 脖子	neck
 肩膀	shoulder
-手臂	arm; helper
+手臂	arm
 肘	elbow
 手	hand
 手指	finger
@@ -1108,7 +1108,7 @@
 腰	waist
 背	back
 胯	hip
-膝盖	knee; to kneel down
+膝盖	knee
 小腿	lower leg; shank
 脚趾	toe
 脚跟	heel
@@ -1123,7 +1123,7 @@
 脾脏	spleen
 膀胱	urinary bladder; bladder
 甲状腺	thyroid gland
-食道	esophagus; the proper way to eat
+食道	esophagus
 气管	windpipe; trachea
 睾丸	testicle
 卵巢	ovary
@@ -1177,7 +1177,7 @@
 泳衣	swimsuit; bathing suit
 墨镜	sunglasses
 草帽	straw hat
-长裙	cheong sam
+长裙	long skirt; long dress
 外套	coat; jacket
 风衣	windbreaker; wind cheater
 牛仔裤	jeans
@@ -1221,7 +1221,7 @@
 西装	suit; Western-style clothes
 领带	necktie
 长裤	trousers
-马甲	corset; sockpuppet
+马甲	vest; waistcoat
 领结	bow tie; loop of a necktie
 运动衫	sports shirt; sweatshirt
 篮球	basketball
@@ -1244,7 +1244,7 @@
 摄影	to take a photograph; photography
 写作	to write; to compose
 看书	to read; to study
-钓鱼	to fish; to dupe
+钓鱼	to fish
 烹饪	cooking; culinary arts
 种花	to grow flowers; floriculture
 集邮	stamp collecting; philately
@@ -1285,14 +1285,14 @@
 水管工	plumber
 裁缝	tailor; dressmaker
 邮递员	mailman
-保安	to ensure public security; to ensure safety
+保安	security guard
 摄影师	photographer; cameraman
 管家	housekeeper; butler
 教书	to teach
 种田	to farm; farming
 拍照	to take a picture
 研究	research; a study
-维修	maintenance; to protect and maintain
+维修	to repair; maintenance
 缝纫	to sew; tailoring
 经营	to engage in; to run
 巡逻	to patrol
@@ -1400,7 +1400,7 @@
 宵夜	midnight snack; late-night snack
 蔬菜	vegetables
 胡萝卜	carrot
-土豆	potato; peanut
+土豆	potato
 西红柿	tomato
 黄瓜	cucumber
 洋葱	onion; bulb onion
@@ -1410,7 +1410,7 @@
 生菜	lettuce; raw fresh vegetables
 西兰花	broccoli
 花椰菜	cauliflower
-蘑菇	mushroom; to pester
+蘑菇	mushroom
 辣椒	hot pepper; chili
 南瓜	pumpkin
 豆角	string bean; snap bean
@@ -1458,7 +1458,7 @@
 咖啡	coffee
 葡萄酒	wine
 汽水	soda; pop
-可乐	amusing; entertaining
+可乐	cola
 矿泉水	mineral spring water
 苏打水	soda drink
 大	big; huge
@@ -1515,7 +1515,7 @@
 送货	to deliver goods
 购物袋	shopping bag
 柜台	sales counter; front desk
-开票	to open ballot boxes; to count votes
+开票	to issue an invoice
 推销	to market; to sell
 试用	to try sth out; to be on probation
 营业时间	time of business; opening hours
@@ -1830,7 +1830,7 @@
 冥王星	Pluto
 表弟	younger male cousin
 表妹	younger female cousin
-驼鸟	ostrich
+鸵鸟	ostrich
 短袖衬衫	short-sleeved shirt
 太阳帽	sun hat
 T恤衫	T-shirt
@@ -2132,3 +2132,155 @@ T恤衫	T-shirt
 八	eight
 九	nine
 十	ten
+球	ball
+箱子	box; chest
+玩具	toy
+喷壶	watering can
+篮子	basket
+城堡	castle
+托盘	tray
+包裹	parcel
+铲子	shovel
+冰淇淋	ice cream
+鸽子	pigeon; dove
+地球仪	globe
+婴儿车	pram; stroller
+滑板车	kick scooter
+咖啡机	coffee machine
+杂志	magazine
+凳子	stool
+急救箱	first-aid kit
+纸巾	tissue
+网	net
+茶壶	teapot
+烤面包机	toaster
+信	letter
+邮筒	postbox; mailbox
+头盔	helmet
+喷泉	fountain
+纸	paper
+防晒霜	sunscreen
+企鹅	penguin
+望远镜	binoculars; telescope
+蜡烛	candle
+手推车	wheelbarrow
+花盆	flower pot
+雕像	statue
+前台	reception desk
+花瓶	vase
+屏幕	screen
+键盘	keyboard
+警车	police car
+靴子	boots
+消防栓	fire hydrant
+雪橇	sled
+鸭子	duck
+收音机	radio
+铁路	railway
+扇子	hand fan
+长颈鹿	giraffe
+舞台	stage
+鼓	drum
+球门	goal
+跑道	running track
+奖牌	medal
+灯塔	lighthouse
+救生圈	lifebuoy
+海鸥	seagull
+灯笼	lantern
+帐篷	tent
+睡袋	sleeping bag
+手电筒	flashlight; torch
+火	fire
+婴儿	baby
+动物园	zoo
+飞行员	pilot
+空姐	flight attendant
+教练	coach
+救生员	lifeguard
+新娘	bride
+新郎	bridegroom
+抱	to hug; to hold in one's arms
+吹	to blow
+鼓掌	to clap; to applaud
+树皮	tree bark
+砖	brick
+蜂蜜	honey
+小鸡	chick
+冰	ice
+棚子	shed
+大门	gate; main door
+熨斗	iron
+水龙头	tap; faucet
+脚印	footprint
+剪刀	scissors
+电线	cable; wire
+管子	pipe; tube
+铅笔	pencil
+海报	poster
+秋千	swing
+滑梯	slide
+栅栏	fence
+苗	seedling; sprout
+架子	shelf; rack
+刷子	brush
+棍子	stick
+地砖	floor tile
+放大镜	magnifying glass
+刷	to brush; to scrub; to paint
+撕	to tear
+折	to break; to fold
+扁	flat
+深	deep; dark (colour)
+粘	sticky
+歪	crooked; tilted
+化	to melt
+焦	burnt
+亮	bright; shiny
+直	straight
+模糊	blurry
+塌	to collapse
+浅	shallow; light (colour)
+斜	slanting
+枯	withered
+皱	wrinkled
+平	flat; smooth
+潮	damp
+碎	broken to pieces
+熟	ripe; cooked
+发霉	to go mouldy
+透明	transparent
+破	broken; torn
+乱	messy
+裂	to crack
+断	to break in two
+弯	bent; curved
+暗	dark
+滑	slippery
+生锈	to rust
+生	raw; unripe
+整齐	neat; tidy
+累	tired
+无聊	bored; boring
+工人	worker
+热闹	lively; bustling
+湿透	soaking wet
+褪色	to fade
+缩水	to shrink (cloth)
+瘪	deflated; dented
+蔫	wilted; drooping
+结霜	to frost over
+磨损	to wear out
+打结	to tie a knot
+油腻	greasy
+毛茸茸	fluffy
+扎手	prickly
+磨砂	frosted (glass)
+不透明	opaque
+暗淡	dull
+污渍	stain
+洞	hole
+补丁	patch
+缺口	chip; notch
+划痕	scratch
+灰尘	dust

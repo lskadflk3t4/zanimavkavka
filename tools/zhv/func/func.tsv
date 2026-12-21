@@ -1,0 +1,87 @@
+# 看图 · Lückensätze: small words that cannot be drawn (我, 什么, 已经, 比 …). tools/zhv/func/func.py adds them to the deck of
+# apps/zhv.html (marked src:'func') together with the fill-the-gap drill (func.js). Chinese only: the German and Russian drills leave them out.
+# Columns, tab-separated: Chinese · pinyin · HSK level (HSK 3.0; ≈ = estimated) · group (words of one group are offered as each other's
+# wrong answers) · German meaning · example Chinese (must contain the word) · example pinyin · example German
+我	wǒ	1	pron	ich	我是学生。	Wǒ shì xuésheng.	Ich bin Student.
+你	nǐ	1	pron	du	你叫什么名字？	Nǐ jiào shénme míngzi?	Wie heißt du?
+他	tā	1	pron	er	他是我的朋友。	Tā shì wǒ de péngyou.	Er ist mein Freund.
+她	tā	1	pron	sie (eine Frau)	她在医院工作。	Tā zài yīyuàn gōngzuò.	Sie arbeitet im Krankenhaus.
+它	tā	2	pron	es (Tier oder Ding)	这是我的猫，它很可爱。	Zhè shì wǒ de māo, tā hěn kě'ài.	Das ist meine Katze, sie ist sehr süß.
+我们	wǒmen	1	pron	wir	我们一起去公园吧。	Wǒmen yìqǐ qù gōngyuán ba.	Lass uns zusammen in den Park gehen.
+你们	nǐmen	1	pron	ihr	你们是哪国人？	Nǐmen shì nǎ guó rén?	Aus welchem Land kommt ihr?
+他们	tāmen	1	pron	sie (Mehrzahl)	他们都是老师。	Tāmen dōu shì lǎoshī.	Sie sind alle Lehrer.
+您	nín	1	pron	Sie (höflich)	您好，请坐。	Nín hǎo, qǐng zuò.	Guten Tag, bitte setzen Sie sich.
+大家	dàjiā	2	pron	alle; alle Leute	大家好！	Dàjiā hǎo!	Hallo zusammen!
+这	zhè	1	dem	das hier; dies	这是我的书。	Zhè shì wǒ de shū.	Das ist mein Buch.
+那	nà	1	dem	das dort; jenes	那是谁的手机？	Nà shì shéi de shǒujī?	Wessen Handy ist das dort?
+这儿	zhèr	1	dem	hier	我的家在这儿。	Wǒ de jiā zài zhèr.	Mein Zuhause ist hier.
+那儿	nàr	1	dem	dort	洗手间在那儿。	Xǐshǒujiān zài nàr.	Die Toilette ist dort.
+这些	zhèxiē	1	dem	diese (Mehrzahl)	这些苹果很甜。	Zhèxiē píngguǒ hěn tián.	Diese Äpfel sind sehr süß.
+那些	nàxiē	1	dem	jene (Mehrzahl)	那些人是谁？	Nàxiē rén shì shéi?	Wer sind die Leute dort?
+谁	shéi	1	q	wer	谁是你的老师？	Shéi shì nǐ de lǎoshī?	Wer ist dein Lehrer?
+什么	shénme	1	q	was	你想吃什么？	Nǐ xiǎng chī shénme?	Was möchtest du essen?
+哪	nǎ	1	q	welcher	你要哪个？	Nǐ yào nǎ ge?	Welches möchtest du?
+哪儿	nǎr	1	q	wo; wohin	你去哪儿？	Nǐ qù nǎr?	Wohin gehst du?
+怎么	zěnme	1	q	wie (auf welche Weise)	这个字怎么写？	Zhège zì zěnme xiě?	Wie schreibt man dieses Zeichen?
+怎么样	zěnmeyàng	2	q	wie (ist es)	今天天气怎么样？	Jīntiān tiānqì zěnmeyàng?	Wie ist das Wetter heute?
+为什么	wèishénme	2	q	warum	你为什么不来？	Nǐ wèishénme bù lái?	Warum kommst du nicht?
+几	jǐ	1	q	wie viele (bis etwa zehn)	你家有几口人？	Nǐ jiā yǒu jǐ kǒu rén?	Wie viele Personen seid ihr in der Familie?
+多少	duōshao	1	q	wie viel	这个多少钱？	Zhège duōshao qián?	Wie viel kostet das?
+吗	ma	1	part	Fragepartikel (ja oder nein)	你是学生吗？	Nǐ shì xuésheng ma?	Bist du Student?
+呢	ne	1	part	und …? (Rückfrage)	我很好，你呢？	Wǒ hěn hǎo, nǐ ne?	Mir geht es gut, und dir?
+吧	ba	1	part	Partikel (Vorschlag)	我们走吧。	Wǒmen zǒu ba.	Lass uns gehen.
+今天	jīntiān	1	time	heute	今天是星期一。	Jīntiān shì xīngqīyī.	Heute ist Montag.
+明天	míngtiān	1	time	morgen	明天我不上班。	Míngtiān wǒ bú shàngbān.	Morgen arbeite ich nicht.
+昨天	zuótiān	1	time	gestern	昨天下雨了。	Zuótiān xià yǔ le.	Gestern hat es geregnet.
+现在	xiànzài	1	time	jetzt	现在几点？	Xiànzài jǐ diǎn?	Wie spät ist es jetzt?
+已经	yǐjīng	2	time	schon; bereits	他已经回家了。	Tā yǐjīng huí jiā le.	Er ist schon nach Hause gegangen.
+正在	zhèngzài	1	time	gerade (dabei sein)	我正在吃饭。	Wǒ zhèngzài chīfàn.	Ich esse gerade.
+刚	gāng	2	time	gerade eben	我刚到家。	Wǒ gāng dào jiā.	Ich bin gerade erst nach Hause gekommen.
+常	cháng	1	time	oft	我常去那家饭馆。	Wǒ cháng qù nà jiā fànguǎn.	Ich gehe oft in dieses Lokal.
+有时候	yǒushíhou	1	time	manchmal	我有时候坐公交车上班。	Wǒ yǒushíhou zuò gōngjiāochē shàngbān.	Manchmal fahre ich mit dem Bus zur Arbeit.
+不	bù	1	adv	nicht	我不喝咖啡。	Wǒ bù hē kāfēi.	Ich trinke keinen Kaffee.
+没	méi	1	adv	nicht (Vergangenheit; nicht haben)	我没去过北京。	Wǒ méi qùguo Běijīng.	Ich war noch nie in Peking.
+没有	méiyǒu	1	adv	nicht haben; es gibt nicht	我没有时间。	Wǒ méiyǒu shíjiān.	Ich habe keine Zeit.
+很	hěn	1	adv	sehr	今天很冷。	Jīntiān hěn lěng.	Heute ist es sehr kalt.
+太	tài	1	adv	zu (sehr)	这件衣服太贵了。	Zhè jiàn yīfu tài guì le.	Dieses Kleidungsstück ist zu teuer.
+都	dōu	1	adv	alle; beide	我们都喜欢喝茶。	Wǒmen dōu xǐhuan hē chá.	Wir trinken alle gern Tee.
+也	yě	1	adv	auch	我也是学生。	Wǒ yě shì xuésheng.	Ich bin auch Student.
+就	jiù	1	adv	gleich; dann; schon	我马上就来。	Wǒ mǎshàng jiù lái.	Ich komme sofort.
+再	zài	1	adv	noch einmal; wieder	请再说一遍。	Qǐng zài shuō yí biàn.	Bitte sag es noch einmal.
+最	zuì	1	adv	am meisten (Superlativ)	我最喜欢吃饺子。	Wǒ zuì xǐhuan chī jiǎozi.	Am liebsten esse ich Teigtaschen.
+非常	fēicháng	1	adv	äußerst; sehr	这本书非常有意思。	Zhè běn shū fēicháng yǒu yìsi.	Dieses Buch ist äußerst interessant.
+真	zhēn	1	adv	wirklich	这儿的风景真美！	Zhèr de fēngjǐng zhēn měi!	Die Landschaft hier ist wirklich schön!
+一起	yìqǐ	1	adv	zusammen	我们一起吃午饭吧。	Wǒmen yìqǐ chī wǔfàn ba.	Lass uns zusammen zu Mittag essen.
+别	bié	1	adv	nicht (Verbot)	别说话！	Bié shuōhuà!	Nicht reden!
+和	hé	1	conj	und; mit	我和妈妈去超市。	Wǒ hé māma qù chāoshì.	Ich gehe mit Mama in den Supermarkt.
+但是	dànshì	2	conj	aber	我想去，但是没有时间。	Wǒ xiǎng qù, dànshì méiyǒu shíjiān.	Ich möchte hingehen, aber ich habe keine Zeit.
+因为	yīnwèi	2	conj	weil	因为下雨，我没去公园。	Yīnwèi xià yǔ, wǒ méi qù gōngyuán.	Weil es regnete, bin ich nicht in den Park gegangen.
+所以	suǒyǐ	2	conj	deshalb	我很累，所以早睡了。	Wǒ hěn lèi, suǒyǐ zǎo shuì le.	Ich war sehr müde, deshalb bin ich früh schlafen gegangen.
+虽然	suīrán	2	conj	obwohl	虽然很贵，但是我很喜欢。	Suīrán hěn guì, dànshì wǒ hěn xǐhuan.	Obwohl es teuer ist, mag ich es sehr.
+在	zài	1	prep	in; an; sich befinden	我在北京工作。	Wǒ zài Běijīng gōngzuò.	Ich arbeite in Peking.
+从	cóng	1	prep	von; aus	我从德国来。	Wǒ cóng Déguó lái.	Ich komme aus Deutschland.
+到	dào	1	prep	bis; ankommen	从我家到学校要十分钟。	Cóng wǒ jiā dào xuéxiào yào shí fēnzhōng.	Von mir zu Hause bis zur Schule braucht man zehn Minuten.
+对	duì	1	prep	zu; gegenüber; richtig	他对我很好。	Tā duì wǒ hěn hǎo.	Er ist sehr gut zu mir.
+比	bǐ	1	prep	als (Vergleich)	哥哥比我高。	Gēge bǐ wǒ gāo.	Mein älterer Bruder ist größer als ich.
+离	lí	2	prep	entfernt von	我家离车站很近。	Wǒ jiā lí chēzhàn hěn jìn.	Mein Zuhause ist nah an der Haltestelle.
+往	wǎng	2	prep	in Richtung	一直往前走。	Yìzhí wǎng qián zǒu.	Geh immer geradeaus.
+要	yào	1	verb	wollen; müssen	我要一杯茶。	Wǒ yào yì bēi chá.	Ich möchte eine Tasse Tee.
+会	huì	1	verb	können (gelernt haben); werden	我会说一点儿中文。	Wǒ huì shuō yìdiǎnr Zhōngwén.	Ich kann ein bisschen Chinesisch sprechen.
+能	néng	1	verb	können (möglich sein)	你能帮我吗？	Nǐ néng bāng wǒ ma?	Kannst du mir helfen?
+可以	kěyǐ	2	verb	dürfen; können	这儿可以拍照吗？	Zhèr kěyǐ pāizhào ma?	Darf man hier fotografieren?
+觉得	juéde	1	verb	finden; meinen	我觉得这个菜很好吃。	Wǒ juéde zhège cài hěn hǎochī.	Ich finde dieses Gericht sehr lecker.
+的	de	1	part	Partikel (Besitz, Beschreibung)	这是我的手机。	Zhè shì wǒ de shǒujī.	Das ist mein Handy.
+了	le	1	part	Partikel (abgeschlossen; neue Lage)	我吃了两个包子。	Wǒ chī le liǎng ge bāozi.	Ich habe zwei Baozi gegessen.
+着	zhe	1	part	Partikel (dauert an)	门开着。	Mén kāizhe.	Die Tür steht offen.
+得	de	2	part	Partikel (wie etwas getan wird)	他跑得很快。	Tā pǎo de hěn kuài.	Er läuft sehr schnell.
+个	gè	1	num	Zählwort (allgemein)	我有三个苹果。	Wǒ yǒu sān ge píngguǒ.	Ich habe drei Äpfel.
+一些	yìxiē	1	num	einige; etwas	我买了一些水果。	Wǒ mǎi le yìxiē shuǐguǒ.	Ich habe etwas Obst gekauft.
+一点儿	yìdiǎnr	1	num	ein bisschen	请给我一点儿水。	Qǐng gěi wǒ yìdiǎnr shuǐ.	Bitte gib mir ein bisschen Wasser.
+每	měi	3	num	jeder	我每天早上跑步。	Wǒ měi tiān zǎoshang pǎobù.	Ich jogge jeden Morgen.
+两	liǎng	1	num	zwei (vor Zählwort)	我买了两张车票。	Wǒ mǎi le liǎng zhāng chēpiào.	Ich habe zwei Fahrkarten gekauft.
+谢谢	xièxie	1	say	danke	谢谢你的帮助。	Xièxie nǐ de bāngzhù.	Danke für deine Hilfe.
+对不起	duìbuqǐ	1	say	Entschuldigung	对不起，我来晚了。	Duìbuqǐ, wǒ lái wǎn le.	Entschuldigung, ich bin zu spät gekommen.
+没关系	méi guānxi	1	say	macht nichts	没关系，我们还有时间。	Méi guānxi, wǒmen hái yǒu shíjiān.	Macht nichts, wir haben noch Zeit.
+再见	zàijiàn	1	say	auf Wiedersehen	老师，再见！	Lǎoshī, zàijiàn!	Auf Wiedersehen, Herr Lehrer!
+请	qǐng	1	say	bitte	请进！	Qǐng jìn!	Bitte kommen Sie herein!
+不客气	bú kèqi	1	say	gern geschehen	你帮了我，谢谢！——不客气。	Nǐ bāng le wǒ, xièxie! — Bú kèqi.	Du hast mir geholfen, danke! — Gern geschehen.

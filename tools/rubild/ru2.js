@@ -6,6 +6,13 @@ say=function(t){sayAt(t,.9)};sayAt=function(t,rate){try{speechSynthesis.cancel()
 py=function(){return ''};
 function ruGen(h){return RUN[h]||''}
 var RUPRO={m:'он',f:'она',n:'оно',p:'они'},RUGN={m:'masculine',f:'feminine',n:'neuter',p:'plural only'};
+/* accusative of a thing (inanimate): only feminine words change – шапка → шапку, стиральная машина → стиральную машину;
+   adjectives and the first noun are declined, what follows (для обуви) is not */
+/* animals and people (masculine, one word): accusative = genitive (показывает на жирафа) */
+function ruAnim(h){var w=WORDS[h];return !!ROLES[h]||!!(w&&w.c&&w.c.some(function(c){return c==='animal'||c==='fam'||c==='work'}))}
+function ruAcc(h){if(RUN[h]==='m'&&String(h).indexOf(' ')<0&&ruAnim(h)){if(/ь$/.test(h))return h.replace(/ь$/,'я');if(/й$/.test(h))return h.replace(/й$/,'я');if(/[бвгджзклмнпрстфхцчшщ]$/.test(h))return h+'а';return h}
+  if(RUN[h]!=='f')return h;var ws=String(h).split(' '),go=1;
+  return ws.map(function(w){if(!go)return w;if(/(а\u0301?я|яя)$/.test(w))return w.replace(/а(\u0301?)я$/,'у$1ю').replace(/яя$/,'юю');go=0;return w.replace(/а(\u0301?)$/,'у$1').replace(/я(\u0301?)$/,'ю$1')}).join(' ')}
 function ruCap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function rulc(h){var s=ruS(h);return /^[А-ЯЁ][а-яё]/.test(s)&&/^(Тихий|Атлант|Индий|Север|Южный|Мерк|Венер|Марс|Юпит|Сатурн|Уран|Нептун|Плутон)/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1)}
 function dePl(h){return ruGen(h)&&DEPL[ruS(h)]||''}
@@ -15,7 +22,7 @@ function deWhere(e,k){k=k||e.relKind;var L=ruLoc(e.relOn);if(!L)return '';var P=
   if(k==='next')return 'рядом '+(/^(с|з|ш|ж)[^аеёиоуыэюя]/.test(I)?'со ':'с ')+I;if(k==='front')return 'перед '+I;return ''}
 function deWhereS(e){var w=deWhere(e);return w&&ruGen(e.word)&&!(e.n>1)?ruCap(ruS(e.word))+' '+w+'.':''}
 function deDoS(e){var v=DEACT[e.actW];return v&&WORDS[e.role]?ruCap(ruS(e.role))+' '+v+'.':''}
-var RUMV={'сердиться':'сердится','бояться':'боится','беспокоиться':'беспокоится','хочется пить':'хочет пить','неловкий':'чувствует себя неловко'};
+var RUMV={'скучающий':'скучает','холодный':'мёрзнет','горячий':'изнывает от жары','болеть':'чувствует боль','сердиться':'сердится','бояться':'боится','беспокоиться':'беспокоится','хочется пить':'хочет пить','неловкий':'чувствует себя неловко'};
 function ruMoodF(m,g){var s=ruS(m);if(RUMV[s])return RUMV[s];if(g==='f')return s.replace(/(ый|ий|ой)$/,'ая');return s}
 function deMoodS(e){return e.mood&&WORDS[e.role]?ruCap(ruS(e.role))+' '+ruMoodF(e.mood,ruGen(e.role))+'.':''}
 function deIsS(e){return ruGen(e.word)?'Это '+rulc(e.word)+'.':''}
@@ -30,20 +37,23 @@ wordCard=function(h,e,inst){var pl=dePl(h),s1=deSent(e,inst),ex=(examplesFor(h)|
     (e&&e.cw&&WORDS[e.cw]?'<p class="sub"><b>'+esc(e.cw)+'</b> — '+esc(mean(e.cw))+'</p>':'')+
     (ex?'<p class="sub"><button class="spk" data-say="'+esc(ex[0])+'" aria-label="Послушать">🔊</button> '+esc(ex[0])+'</p>':'')+'</div>'+
     (ins&&inst&&inst.scene.id!==ins?'<div class="row"><button class="pri wins" data-inside="'+ins+'">🔍 Заглянуть внутрь</button></div>':'')};
-var DETY={find:'Найди',listen:'Слушай и нажимай',name:'Что это?',mean:'Значение',art:'он, она или оно?',plural:'Множественное число',type:'Напиши слово',where:'Где это?',doing:'Что делает человек?',mood:'Как себя чувствует человек?',tf:'Верно или неверно?',build:'Составь предложение',count:'Сколько?'};
+var DETY={find:'Найди',listen:'Слушай и нажимай',name:'Что это?',mean:'Значение',art:'он, она или оно?',plural:'Множественное число',type:'Напиши слово',where:'Где это?',doing:'Что делает человек?',obj:'Что именно?',howis:'Какой он?',state:'Который?',whomood:'Кто так себя чувствует?',whereis:'Где это?',season:'Время года',time:'Время суток',weather:'Погода',atmo:'Атмосфера',near:'Что рядом?',tapcol:'Найди цвет',odd:'Что лишнее?',mood:'Как себя чувствует человек?',tf:'Верно или неверно?',build:'Составь предложение',count:'Сколько?'};
 Object.keys(DETY).forEach(function(k){TYPES[k]=DETY[k]});
 buildQuiz=function(inst,targets,n,allow){n=n||10;var A=allow||function(){return true},q=[],used={};
   var objs=inst.els.filter(function(e){return e.t==='sp'&&e.uniq&&!e.nohs&&e.box&&WORDS[e.word]&&!(SP[e.key].zone&&inst.v)&&A(e.word)}),ppl=inst.els.filter(function(e){return e.t==='person'&&e.uniq&&e.box});
   var F={find:function(e){return !isSent(e.word)},listen:function(e){return !isSent(e.word)},name:function(){return true},mean:function(e){return !!mean(e.word)},art:function(e){return /^[mfn]$/.test(ruGen(e.word))&&!/ /.test(e.word)},plural:function(e){return !!dePl(e.word)},
     type:function(e){return !isSent(e.word)},where:function(e){return !!deWhereS(e)},build:function(e){var s=SP[e.key];return s.card&&s.tiles&&s.tiles.length>=3&&s.tiles.length<=9},count:function(){return false},tf:function(e){return !!deSent(e,inst)}};
-  var plan=['find','name','art','where','doing','listen','mean','tf','type','build','mood','plural','count','find','art','name','type','listen','mean','tf','where','art','find','name'];
+  var plan=['find','name','art','where','doing','obj','listen','mean','tf','type','build','mood','plural','count','find','art','name','type','listen','mean','tf','where','art','find','name'];
   function best(list,f,key){var c=list.filter(function(e){return !used[key(e)]&&f(e)}).map(function(e){return [priority(key(e),targets),e]}).sort(function(a,b){return b[0]-a[0]});return c.length?c[0][1]:null}
   for(var i=0;i<plan.length&&q.length<n;i++){var t=plan[i],e;
+    if(t==='obj'){e=best(ppl,function(x){return !!x.objW&&!!DEOBJ[x.actW]&&!!WORDS[x.objW]&&!!WORDS[x.role]&&A(x.actW)},function(x){return 'o:'+x.actW});if(e){used['o:'+e.actW]=1;q.push({type:t,e:e})}continue}
     if(t==='doing'){e=best(ppl,function(x){return !!deDoS(x)&&A(x.actW)},function(x){return x.actW});if(e){used[e.actW]=1;q.push({type:t,e:e})}continue}
     if(t==='mood'){e=best(ppl,function(x){return !!deMoodS(x)&&A(x.mood)},function(x){return x.mood});if(e){used[e.mood]=1;q.push({type:t,e:e})}continue}
     e=best(objs,F[t],function(x){return x.word});if(e){used[e.word]=1;q.push({type:t,e:e})}}
   for(var k=0;q.length<n&&k<30;k++){var tt=['find','name','listen','type'][k%4],e2=best(objs,F[tt],function(x){return x.word});if(!e2){used={};continue}used[e2.word]=1;q.push({type:tt,e:e2})}
   return q};
+/* states and feelings of the real pictures (photo2.js picks them) */
+if(typeof ftStAdd==='function'){var ruBQ=buildQuiz;buildQuiz=function(inst,targets,n,allow){return ftStAdd(ruBQ(inst,targets,n,allow),inst,n,allow)}}
 quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[],cur=null,AL=opt.allow||function(){return true};
   pic=Pic($('#picHost'),c.inst,{onTap:function(e,p){if(cur&&cur.tap)cur.tap(e,p)}});c.pic=pic;
   var allW=uniqWords(c.inst.els.filter(function(e){return e.t==='sp'&&e.word&&WORDS[e.word]}).map(function(e){return e.word}).concat(poolAll()));
@@ -61,7 +71,16 @@ quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
   function spk(t){return canSpeak()?'<button class="spk big" data-say="'+esc(t)+'" aria-label="Послушать ещё раз">🔊</button>':''}
   function tapper(e,h,type){return function(x,p){if(panel.dataset.lock)return;panel.dataset.lock=1;var ok=pic.inside(e,p);pic.mark(e,ok?'good':'ring');if(!ok&&x&&x!==e)pic.add(x,'badr');rec(h,ok,1,type);say(h);fb(ok,full(h))}}
   function four(right,pool){var o=[];shuffle(pool).forEach(function(x){if(o.length<3&&x&&x!==right&&o.indexOf(x)<0)o.push(x)});return shuffle(o.concat([right]))}
-  function mk(item){var t=item.type,e=item.e,h=e.word;
+  /* states and feelings: "Какая тарелка?" · "Какая тарелка грязная?" · "Кто мёрзнет?" (the adjective agrees with the noun) */
+  function stQ(t,e){var st=e.st,key=(st&&ftStW(st))||e.word,g=ruGen(e.word)||'m',gi={m:0,f:1,n:2,p:3}[g]||0;
+    function dS(x){var X=FTST[x],b=X.by&&X.by[e.zw];return (b?b[1]:X.ru)[gi].replace(/'/g,'\u0301')}
+    function tap(h,s){return function(x,p){if(panel.dataset.lock)return;panel.dataset.lock=1;var ok=pic.inside(e,p);pic.mark(e,ok?'good':'ring');if(!ok&&x&&x!==e)pic.add(x,'badr');rec(h,ok,1,t);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span>')}}
+    if(t==='whomood'){var m=e.mood,q2='Кто '+ruMoodF(m,'m')+'?';return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(q2)+'</span>','Нажми на человека.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(q2)},tap:tap(m,deMoodS(e))}}
+    var kk={m:'Какой',f:'Какая',n:'Какое',p:'Какие'}[g]||'Какой',s1=ruCap(e.word)+' '+dS(st)+'.';
+    if(t==='howis'){var os=ftStOpts(st,c.inst,e);return {render:function(){panel.innerHTML=head(t,kk+' <span class="hz tgt">'+esc(rulc(e.word))+'</span>?','Выбери слово для отмеченной вещи.')+opts(os,function(o){return esc(dS(o))});pic.mark(e);bind(st,function(ok){rec(key,ok,1,t);say(s1);fb(ok,'<span class="hz">'+esc(s1)+'</span>')})}}}
+    var q3=kk+' '+rulc(e.word)+' '+dS(st)+'?';
+    return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(q3)+'</span>','Нажми на него на картинке.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(q3)},tap:tap(key,s1)}}
+  function mk(item){var t=item.type,e=item.e,h=e.word;if(e._ftq)return FTXT[e._ftq]?ftXQ(e._ftq,e,c,panel,pic,{head:head,opts:function(l,f){return opts(l,f).replace('<div id="fb" class="fb"></div>','')},bindOpts:bind,rec:rec,fb:fb,hz:function(x){return '<span class="hz">'+esc(x)+'</span>'}}):stQ(e._ftq,e);
     if(t==='find')return {render:function(){panel.innerHTML=head(t,'Где … <span class="hz tgt">'+esc(h)+'</span>?','Нажми на это на картинке.')+'<div id="fb" class="fb"></div>';if(S.set.speak)say(h)},tap:tapper(e,h,t)};
     if(t==='listen'){var v=canSpeak();return {render:function(){panel.innerHTML=head(t,v?'Слушай '+spk(h):'<span class="hz tgt">'+esc(mean(h)||h)+'</span>',v?'Послушай и нажми на то, что услышал(а).':'На этом устройстве нет русского голоса — нажми на то, что это значит.')+'<div id="fb" class="fb"></div>';bindSpk(panel);if(v)say(h)},tap:tapper(e,h,t)}}
     if(t==='name'){var os=shuffle(distract(h,allW,3).concat([h]));return {render:function(){panel.innerHTML=head(t,'Что это?','Выбери слово для отмеченного предмета.')+opts(os);pic.mark(e);bind(h,function(ok){rec(h,ok,1,t);say(h);fb(ok,full(h))})}}}
@@ -75,6 +94,8 @@ quiz=function(q,done,opt){opt=opt||{};var c=CUR,panel=$('#panel'),pic,i=0,log=[]
       return {render:function(){panel.innerHTML=head(t,'Где <span class="hz tgt">'+esc(h)+'</span>?','Посмотри на картинку. (на, в + предложный падеж · под, рядом с, перед + творительный)')+opts(os4);pic.mark(e);if(S.set.speak)say('Где '+h+'?');bind(w,function(ok){rec(h,ok,1,t);var s=deWhereS(e);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span>')})}}}
     if(t==='count'){var os5=[2,3,4,5,6].filter(function(x){return Math.abs(x-e.n)<=2}).slice(0,4).map(String);if(os5.indexOf(String(e.n))<0)os5[0]=String(e.n);
       return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(dePl(h))+'</span> — сколько их на картинке?','Посчитай.')+opts(os5);pic.mark(e);bind(String(e.n),function(ok){rec(h,ok,1,t);fb(ok,esc(dePl(h))+': '+e.n+' · '+full(h))})}}}
+    if(t==='obj'){var tm=DEOBJ[e.actW],ra=ruAcc(e.objW),os9=four(ra,c.inst.els.filter(function(x){return x.t==='sp'&&x.word&&x.word!==e.objW&&RUN[x.word]&&!x.ftq&&!x.nohs}).map(function(x){return ruAcc(x.word)}).concat(shuffle(poolAll().filter(function(x){return RUN[x]&&x!==e.objW&&!ROLES[x]})).slice(0,3).map(ruAcc))),s9=ruCap(e.role)+' '+tm.replace('…',ra)+'.';
+      return {render:function(){panel.innerHTML=head(t,'<span class="hz tgt">'+esc(ruCap(e.role))+'</span> '+esc(tm.replace('…','___'))+'.','Посмотри на отмеченного человека: что именно? (винительный падеж)')+opts(os9);pic.mark(e);bind(ra,function(ok){rec(e.actW,ok,1,t);say(ruS(s9));fb(ok,'<span class="hz">'+esc(s9)+'</span> <small>'+esc(e.actW)+' — '+esc(mean(e.actW))+'</small>')})}}}
     if(t==='doing'){var s6=DEACT[e.actW],os6=four(s6,Object.keys(DEACT).filter(function(a){return !conf(a,e.actW)}).map(function(a){return DEACT[a]}));
       return {render:function(){panel.innerHTML=head(t,'Что делает <span class="hz tgt">'+esc(e.role)+'</span>?','Что делает отмеченный человек?')+opts(os6);pic.mark(e);if(S.set.speak)say('Что делает '+e.role+'?');bind(s6,function(ok){rec(e.actW,ok,1,t);var s=deDoS(e);say(s);fb(ok,'<span class="hz">'+esc(s)+'</span> <small>'+esc(e.actW)+' — '+esc(mean(e.actW))+'</small>')})}}}
     if(t==='mood'){var g=WMOOD[e.mood][1],seen={},os7=[];seen[g]=1;shuffle(Object.keys(WMOOD)).forEach(function(w){var gg=WMOOD[w][1];if(os7.length<3&&!seen[gg]&&WORDS[w]){seen[gg]=1;os7.push(w)}});os7=shuffle(os7.concat([e.mood]));

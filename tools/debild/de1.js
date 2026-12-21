@@ -1,14 +1,17 @@
 /* ===== Deutsch · Bilder: the same pictures, German words (tools/debild/build.py makes apps/debild.html from apps/zhv.html) =====
    Every word key becomes the German word ("der Kühlschrank"); meanings are English. Runs just before the app indexes the pictures. */
-var DEEN=/*@@EN@@*/{},DEPL=/*@@PL@@*/{},DEV3=/*@@V3@@*/{},DEMAP={},DEACT={};
+var DEEN=/*@@EN@@*/{},DEPL=/*@@PL@@*/{},DEV3=/*@@V3@@*/{},DEVO=/*@@VO@@*/{},DEOBJ={},DEMAP={},DEACT={},DEPLN={};
 (function(){
 function deG(h){var w=WORDS[h],g=String((w.m||[])[0]||'').split(/[;|]/)[0].replace(/\s*\([^)]*\)/g,'').replace(/\s+/g,' ').trim();return /[一-鿿]/.test(g)?'':g}
-Object.keys(WORDS).forEach(function(h){var g=deG(h);if(g)DEMAP[h]=g});
+var DENO=/*@@NOFN@@*/[];/* small words of the Chinese fill-the-gap drill: not in this drill */
+Object.keys(WORDS).forEach(function(h){var g=deG(h);if(g&&DENO.indexOf(h)<0)DEMAP[h]=g});
+/* nouns that are plural in German (die Socken (Pl.)): "sind", "welche" */
+Object.keys(DEMAP).forEach(function(h){if(/\(Pl\.\)/.test(String((WORDS[h].m||[])[0]||'').split(/[;|]/)[0]))DEPLN[DEMAP[h]]=1});
 function dm(h){return DEMAP[h]||''}
-var W2={},L2=[];WLIST.forEach(function(w){var h=w.h,g=dm(h);if(!g||W2[g])return;w.zh=h;w.h=g;w.p='';w.m=[DEEN[h]||''];w.x=(w.x||[]).filter(function(x){return x[2]}).map(function(x){return [x[2],'','']});
+var W2={},L2=[];WLIST.forEach(function(w){var h=w.h,g=dm(h);if(g&&W2[g]){/* two deck words with one German word (die Bank: bank, bench): keep both meanings */var m2=DEEN[h];if(m2&&W2[g].m[0].split(/ \/ |; /).indexOf(m2)<0)W2[g].m[0]=W2[g].m[0]?W2[g].m[0]+' / '+m2:m2;return}if(!g)return;w.zh=h;w.h=g;w.p='';w.m=[DEEN[h]||''];w.x=(w.x||[]).filter(function(x){return x[2]}).map(function(x){return [x[2],'','']});
   if(w.s&&!/[.?!…]$/.test(g))w.s=0;W2[g]=w;L2.push(w)});
 WORDS=W2;WLIST=L2;
-Object.keys(DEV3).forEach(function(z){if(dm(z))DEACT[dm(z)]=DEV3[z]});
+Object.keys(DEV3).forEach(function(z){if(dm(z))DEACT[dm(z)]=DEV3[z]});Object.keys(DEVO).forEach(function(z){if(dm(z))DEOBJ[dm(z)]=DEVO[z]});
 function tiles(s){return String(s||'').replace(/[.?!,;:„“"]/g,'').split(/\s+/).filter(Boolean)}
 Object.keys(SP).forEach(function(k){var s=SP[k];s.w=dm(s.w);if(typeof s.face==='string')s.face=dm(s.face);if(s.card){s.sent=s.de||'';s.tiles=tiles(s.sent);s.de='';s.say=0}});
 Object.keys(ACTS).forEach(function(a){var A=ACTS[a];A.w=dm(A.w||a)});

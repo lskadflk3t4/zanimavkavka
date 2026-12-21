@@ -10,17 +10,22 @@
 var FTACT={'弹钢琴':'sit','下棋':'sit','玩游戏':'sit','上网':'sit','种花':'stand','穿衣服':'stand','检查':'stand','帮忙':'stand','观察':'stand','送货':'stand',
   '推':'stand','拉':'stand','爬山':'stand','切':'stand','打开':'stand','关':'stand','拿':'stand','放':'stand','搬':'stand','给':'stand','接':'stand','扔':'stand','听':'stand','问':'stand','起床':'sit','锻炼':'stand','洗衣服':'stand','旅行':'stand','开车':'sit','挥手':'stand',
   '听音乐':'sit','看手机':'stand','倒':'stand','称':'stand','指':'stand','问路':'stand','看地图':'stand','想':'sit','修理':'sit',
-  '点菜':'stand','排队':'stand','上车':'stand','打车':'stand','停车':'sit','脱':'stand','戴':'stand','扫':'stand','擦':'stand','拖地':'stand','游泳':'stand'};
+  '点菜':'stand','排队':'stand','上车':'stand','打车':'stand','停车':'sit','脱':'stand','戴':'stand','扫':'stand','擦':'stand','拖地':'stand','游泳':'stand',
+  '抱':'stand','吹':'stand','鼓掌':'stand','踢':'stand','挂':'stand','爬':'stand','刷':'stand','撕':'stand','折':'stand','滑倒':'stand'};
 Object.keys(FTACT).forEach(function(a){if(!ACTS[a])ACTS[a]={pose:FTACT[a]}});
 /* materials, patterns, times, seasons and areas are asked for by name only (no "the triangle is left of the metal") */
 var FTQW=['玻璃','金属','木头','布','圆点','条纹','格子','一半','颜色','早上','中午','下午','晚上','半夜','春天','夏天','秋天','冬天','海','海边','沙滩','河','饭馆','快餐','停车场','路口','马路','车站'];
 /* actions too close to tell apart in a picture: never offered as the wrong answer for each other */
-[['听音乐','听'],['看手机','上网','打电话'],['看地图','旅行'],['问路','问','聊天'],['扫','擦','拖地','打扫'],['付款','购物','排队'],['排队','等'],['点菜','指'],['上车','走路'],['脱','戴','穿衣服','试穿'],['停车','开车'],['称','工作'],['修理','工作']].forEach(function(g){var i=CONFG.push(g)-1;g.forEach(function(w){(CONFM[w]=CONFM[w]||[]).push(i)})});
-var FTMW=/*@@FTMW@@*/{},FTD=/*@@FTD@@*/{},FTBASE=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/':'pic/zhv/',FTBAD=[];
-/* places that exist only as real pictures (no generated version): added after the airport. "at" is how the place stands in a
+[['听音乐','听'],['看手机','上网','打电话'],['看地图','旅行'],['问路','问','聊天'],['扫','擦','拖地','打扫','刷'],['付款','购物','排队'],['排队','等'],['点菜','指'],['上车','走路'],['脱','戴','穿衣服','试穿'],['停车','开车'],['称','工作'],['修理','工作']].forEach(function(g){var i=CONFG.push(g)-1;g.forEach(function(w){(CONFM[w]=CONFM[w]||[]).push(i)})});
+var FTMW=/*@@FTMW@@*/{},FTD=/*@@FTD@@*/{},FTST=/*@@FTST@@*/{},FTTAG=/*@@FTTAG@@*/{},FTBASE=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/':'pic/zhv/',FTBAD=[];
+/* places that exist only as real pictures (no generated version): added after the airport. Their ids must differ from
+   the generated places (sports, zoo, travel … are taken). "at" is how the place stands in a
    sentence (哥哥在山上爬山) when its name alone would not do. */
 var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'⛰️'},{id:'seasons',place:'季节',at:'外面',en:'Jahreszeiten · Wetter',icon:'🍂'},
-  {id:'room',place:'房间',en:'Zimmer · Schreibtisch',icon:'🖥️'},{id:'things',place:'东西',at:'这儿',en:'Dinge · Eigenschaften',icon:'🧊'}];
+  {id:'room',place:'房间',en:'Zimmer · Schreibtisch',icon:'🖥️'},{id:'things',place:'东西',at:'这儿',en:'Dinge · Eigenschaften',icon:'🧊'},
+  {id:'hotel',place:'酒店',at:'酒店里',en:'Hotel · Reisen',icon:'🏨'},{id:'post',place:'邮局',at:'邮局里',en:'Post · Briefe',icon:'📮'},{id:'beach',place:'海边',at:'海边',en:'Meer · Strand',icon:'🏖️'},
+  {id:'field',place:'体育',at:'这儿',en:'Sport · Spiele',icon:'⚽'},{id:'zoopark',place:'动物园',at:'动物园里',en:'Zoo · Tiere',icon:'🦁'},{id:'garden',place:'花园',at:'花园里',en:'Garten · Feste',icon:'🌻'},
+  {id:'library',place:'图书馆',at:'图书馆里',en:'Bibliothek · Lesen',icon:'📚'}];
 (function(){var at=SCENES.length;SCENES.forEach(function(sc,i){if(sc.id==='airport')at=i+1});
   FTNEW.forEach(function(n,k){if(!FTD[n.id]||SCENES.some(function(sc){return sc.id===n.id}))return;
     SCENES.splice(at++,0,{id:n.id,place:n.place,at:n.at,en:n.en,icon:n.icon,vb:[0,0,1200,800],items:[],slots:[],spots:[],bg:function(){return ''}})})})();
@@ -35,11 +40,11 @@ var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'�
     L.forEach(function(ph,i){
       ph.t=ph.t.map(function(t,j){var k=key(t[0]),o=t[5]||{};if(!k)return null;if(o.c&&!hex(o.c))FTBAD.push(o.c);
         items.push({id:'f'+i+'_'+j,s:k,x:0,y:0,nohs:o.x?1:undefined});if(o.c&&hex(o.c)&&!o.x)cols[o.c]=1;
-        return {k:k,b:[t[1],t[2],t[3]-t[1],t[4]-t[2]],hex:hex(o.c),n:o.n||1,x:o.x?1:0,rk:o.r||'',ro:o.o==null?-1:o.o}}).filter(Boolean);
+        return {k:k,b:[t[1],t[2],t[3]-t[1],t[4]-t[2]],hex:hex(o.c),n:o.n||1,x:o.x?1:0,rk:o.r||'',ro:o.o==null?-1:o.o,st:o.s||[],zw:t[0]}}).filter(Boolean);
       /* a relation names the other thing by its word: keep the index of that thing in this picture */
       ph.t.forEach(function(t){if(typeof t.ro==='string'){var w=t.ro,r=-1;ph.t.forEach(function(u,n){if(r<0&&SP[u.k].w===w&&u!==t)r=n});if(r<0&&w)FTBAD.push('→'+w);t.ro=r}});
       ph.p=ph.p.map(function(p){var act=ACTS[p[1]]?p[1]:'';if(p[1]&&!act)FTBAD.push(p[1]);if(!by[p[0]]&&!ROLES[p[0]]){if(WORDS[p[0]])ROLES[p[0]]={any:1};else FTBAD.push(p[0])}if(p[6]&&!hex(p[6]))FTBAD.push(p[6]);
-        var sp={x:0,y:0,acts:act?[act]:[],roles:[p[0]]};spots.push(sp);return {sp:sp,act:act,b:[p[2],p[3],p[4]-p[2],p[5]-p[3]],top:hex(p[6])}});
+        var sp={x:0,y:0,acts:act?[act]:[],roles:[p[0]]},ob=-1;if(p[7])ph.t.forEach(function(u,n){if(ob<0&&SP[u.k].w===p[7])ob=n});spots.push(sp);return {sp:sp,act:act,b:[p[2],p[3],p[4]-p[2],p[5]-p[3]],top:hex(p[6]),ob:ob,f:p[8]||''}});
       ph.s=(ph.s||[]).map(function(w){return by[w]&&by[w][1]<9?by[w][0]:WORDS[w]?'z:'+w:(FTBAD.push(w),null)}).filter(Boolean)});
     Object.keys(cols).forEach(function(c,n){if(items.length)items.push({id:'fc'+n,s:items[0].s,x:0,y:0,w:c})});
     sc.ft=L;sc.items=items;sc.slots=[];sc.spots=spots;sc.vb=[0,0,1200,800];sc.nocol=1;delete sc.shuffle;delete sc.variants;

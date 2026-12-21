@@ -260,7 +260,7 @@ der Teller	таре'лка
 insgesamt	всего'
 die Flasche	буты'лка
 die Straße	у'лица
-trainieren	закаля'ться
+trainieren	занима'ться физкульту'рой
 die Erkältung	просту'да
 das Hobby	хо'бби|с
 der Supermarkt	суперма'ркет
@@ -305,11 +305,11 @@ die Kopfschmerzen	головна'я боль|ж
 der Durchfall	поно'с
 die verstopfte Nase	зало'женный нос
 die Grippe	грипп
-die Magenschmerzen	боль в животе'|ж
+die Magenschmerzen	боль в желу'дке|ж
 die Halsschmerzen	боль в го'рле|ж
 der Hitzschlag	теплово'й уда'р
-sich übergeben	тошни'ть
-die Bauchschmerzen	боль в желу'дке|ж
+sich übergeben	рво'та
+die Bauchschmerzen	боль в животе'|ж
 die Schlaflosigkeit	бессо'нница
 ohnmächtig werden	па'дать в о'бморок
 die Zahnschmerzen	зубна'я боль|ж
@@ -387,7 +387,7 @@ nach Hause gehen	идти' домо'й
 Hausarbeit machen	де'лать дома'шние дела'
 kochen	гото'вить
 zu Abend essen	у'жинать
-fernsehen	смотре'ть телеви'зор
+fernsehen	ви'деть телеви'зор
 schlafen	спать
 eine Besprechung haben	проводи'ть совеща'ние
 telefonieren	звони'ть по телефо'ну
@@ -421,7 +421,7 @@ daraufhin	по'сле э'того
 von da an	с тех пор
 bis	до
 sobald	как то'лько
-seit	с
+seit	с тех пор как
 zu Fuß gehen	идти' пешко'м
 joggen	бе'гать
 springen	пры'гать
@@ -523,7 +523,7 @@ kommen	приходи'ть
 wollen	хоте'ть
 scheinen	каза'ться
 bedeuten	зна'чить
-halten	держа'ть
+halten	уде'рживать
 anfangen	начина'ть
 sich unterhalten	бесе'довать
 sich drehen	враща'ться
@@ -532,7 +532,7 @@ zeigen	пока'зывать
 bewegen	дви'гать
 passieren	случа'ться
 anbieten	предлага'ть
-verlieren	теря'ть
+verlieren	прои'грывать
 einschließen	включа'ть в себя'
 weitermachen	продолжа'ть
 festlegen	устана'вливать
@@ -559,7 +559,7 @@ ankommen	прибыва'ть
 töten	убива'ть
 vorschlagen	сове'товать
 hochheben	поднима'ть
-bestehen	состоя'ть
+bestehen	сдава'ть экза'мен
 anziehen	надева'ть
 liegen	лежа'ть
 aussuchen	подбира'ть
@@ -629,7 +629,7 @@ nicht mögen	не люби'ть
 verstecken	пря'тать
 sich vorstellen	вообража'ть
 jemanden beeindrucken	производи'ть впечатле'ние
-durchhalten	держа'ться
+durchhalten	наста'ивать
 pflegen	подде'рживать в поря'дке
 messen	измеря'ть
 erwähnen	упомина'ть
@@ -1065,7 +1065,7 @@ der Schneetag	сне'жный день|м
 nebliges Wetter	тума'нная пого'да
 der Hagel	град
 windiges Wetter	ве'треная пого'да
-der Frost	моро'з
+der Frost	за'морозки|мн
 das Erdbeben	землетрясе'ние
 der Tornado	торна'до|с
 die Überschwemmung	наводне'ние
@@ -1262,7 +1262,7 @@ vermissen	скуча'ть
 gern zurückdenken an	вспомина'ть с теплото'й
 sehnlich erwarten	о'чень ждать
 bewundern	восхища'ться
-der Kummer	го'ре
+der Kummer	огорче'ние
 das Kurzarmhemd	руба'шка с коро'тким рукаво'м
 die Shorts	шо'рты|мн
 das Kleid	пла'тье
@@ -1343,8 +1343,8 @@ das Sweatshirt	толсто'вка
 die Jeansjacke	джи'нсовая ку'ртка
 die Wolljacke	шерстяна'я ко'фта
 die Jogginghose	спорти'вные штаны'|мн
-der Basketball	баскетбо'л
-der Fußball	футбо'л
+der Basketball	баскетбо'льный мяч
+der Fußball	футбо'льный мяч
 der Volleyball	волейбо'л
 das Badminton	бадминто'н
 das Tischtennis	насто'льный те'ннис
@@ -1363,7 +1363,7 @@ angeln	лови'ть ры'бу
 Blumen pflanzen	сажа'ть цветы'
 Briefmarken sammeln	собира'ть ма'рки
 Schach spielen	игра'ть в ша'хматы
-einen Film sehen	смотре'ть фильм
+einen Film sehen	ви'деть фильм
 Gitarre spielen	игра'ть на гита'ре
 Geige spielen	игра'ть на скри'пке
 ein Haustier halten	держа'ть дома'шнее живо'тное
@@ -1691,7 +1691,7 @@ das Konto	банко'вский счёт
 sich registrieren	регистри'роваться
 sich einloggen	входи'ть в систе'му
 sich abmelden	выходи'ть из систе'мы
-nachschlagen	справля'ться в словаре'
+nachschlagen	запра'шивать све'дения
 die Sendungsverfolgung	отсле'живание посы'лки
 die Lieferadresse	а'дрес доста'вки
 nachliefern	допоставля'ть
@@ -1993,3 +1993,150 @@ sieben	семь
 acht	во'семь
 neun	де'вять
 zehn	де'сять
+der Ball	мяч
+die Kiste	я'щик
+das Spielzeug	игру'шка
+die Gießkanne	ле'йка
+der Korb	корзи'на
+die Burg	за'мок|м
+das Tablett	подно'с
+das Paket	посы'лка
+die Schaufel	лопа'та
+die Eiscreme	моро'женое|с
+die Taube	го'лубь|м
+der Globus	гло'бус
+der Kinderwagen	коля'ска
+der Tretroller	самока'т
+die Kaffeemaschine	кофема'шина
+die Zeitschrift	журна'л
+der Hocker	табуре'тка
+der Verbandskasten	апте'чка
+das Taschentuch	салфе'тка
+das Netz	сеть|ж
+die Teekanne	зава'рочный ча'йник
+der Toaster	то'стер
+der Brief	письмо'
+der Postkasten	почто'вый я'щик
+der Helm	шлем
+der Brunnen	фонта'н
+das Papier	бума'га
+die Sonnencreme	солнцезащи'тный крем
+der Pinguin	пингви'н
+das Fernglas	бино'кль|м
+die Kerze	свеча'
+die Schubkarre	та'чка
+der Blumentopf	цвето'чный горшо'к
+die Statue	ста'туя
+die Rezeption	ресе'пшен|м
+die Vase	ва'за
+der Bildschirm	экра'н
+die Tastatur	клавиату'ра
+das Polizeiauto	полице'йская маши'на
+die Stiefel	сапоги'|мн
+der Hydrant	гидра'нт
+der Schlitten	са'нки|мн
+das Radio	ра'дио|с
+die Bahnstrecke	желе'зная доро'га
+der Fächer	ве'ер
+die Giraffe	жира'ф
+die Bühne	сце'на
+die Trommel	бараба'н
+das Tor	воро'та|мн
+die Laufbahn	бегова'я доро'жка
+die Medaille	меда'ль|ж
+der Leuchtturm	мая'к
+der Rettungsring	спаса'тельный круг
+die Möwe	ча'йка
+der Lampion	бума'жный фона'рик
+das Zelt	пала'тка
+der Schlafsack	спа'льный мешо'к
+die Taschenlampe	фона'рик|м
+das Feuer	ого'нь|м
+das Baby	младе'нец|м
+der Zoo	зоопа'рк
+der Pilot	пило'т
+die Flugbegleiterin	стюарде'сса
+der Trainer	тре'нер
+der Rettungsschwimmer	спаса'тель|м
+die Braut	неве'ста
+der Bräutigam	жени'х
+umarmen	обнима'ть
+blasen	дуть
+klatschen	хло'пать
+kicken	пина'ть
+das Bild	карти'на
+die Baumrinde	кора'
+der Ziegelstein	кирпи'ч
+der Honig	мёд
+das Küken	цыплёнок|м
+das Eis	лёд
+der Schuppen	сара'й
+das Gartentor	кали'тка
+das Bügeleisen	утю'г
+der Wasserhahn	кран
+der Fußabdruck	след|м
+die Schere	но'жницы|мн
+das Kabel	ка'бель|м
+das Rohr	труба'
+der Bleistift	каранда'ш
+das Poster	плака'т
+die Schaukel	каче'ли|мн
+die Rutsche	го'рка
+der Sprössling	росто'к
+das Gestell	по'лка
+die Bürste	щётка
+der Stock	па'лка
+die Fliese	пли'тка
+die Lupe	лу'па
+schrubben	чи'стить щёткой
+zerreißen	рвать
+durchbrechen	лома'ть
+platt	пло'ский
+tief	глубо'кий
+klebrig	ли'пкий
+schief	криво'й
+schmelzen	та'ять
+angebrannt	подгоре'вший
+aufrecht	прямо'й
+unscharf	размы'тый
+einstürzen	обру'шиться
+seicht	ме'лкий
+schräg	накло'нный
+verwelkt	засо'хший
+zerknittert	мя'тый
+zerbrochen	разби'тый
+reif	спе'лый
+schimmeln	пле'сневеть
+durchsichtig	прозра'чный
+kaputt	рва'ный
+unordentlich	беспоря'дочный
+Risse bekommen	тре'снуть
+abbrechen	слома'ться
+krumm	изо'гнутый
+rutschig	ско'льзкий
+rosten	ржаве'ть
+roh	сыро'й
+ordentlich	аккура'тный
+gelangweilt	скуча'ющий
+der Arbeiter	рабо'чий|м
+lebhaft	оживлённый
+klatschnass	промо'кший
+verblassen	выцвета'ть
+einlaufen	сади'ться
+luftleer	сду'тый
+welk	вя'лый
+vereisen	покры'ться и'неем
+sich abnutzen	изна'шиваться
+verknoten	завя'зывать у'зел
+fettig	жи'рный
+flauschig	пуши'стый
+stachelig	колю'чий
+milchig	ма'товый
+undurchsichtig	непрозра'чный
+matt	ту'склый
+der Fleck	пятно'
+das Loch	дыра'
+der Flicken	запла'та
+die Macke	скол
+der Kratzer	цара'пина
+der Staub	пыль|ж
