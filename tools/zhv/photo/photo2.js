@@ -12,7 +12,7 @@ function ftMake(scene,i,seed){var ph=scene.ft[i],els=[],rnd=rng((seed>>>0)+i*791
   var used={};
   ph.p.forEach(function(p){var role=p.sp.roles[0];if(!role||!WORDS[role]||used[role])return;used[role]=1;var act=p.act||'等',A=ACTS[act],lk=look(role,rnd),b=p.b.slice();
     lk.sc=1;if(p.top){lk.top=p.top;lk.coat=0;lk.apron=0}else lk.top='#d0cbc2';
-    els.push({t:'person',x:b[0]+b[2]/2,y:b[1]+b[3],f:0,z:b[1]+b[3]+2,role:role,act:act,actW:p.act?(A.w||act):'',lk:lk,word:role,box:b,_vd:{}})});
+    els.push({t:'person',x:b[0]+b[2]/2,y:b[1]+b[3],f:0,z:b[1]+b[3]+2,role:role,act:act,actW:p.act?(A.w||act):'',lk:lk,word:role,box:b,_vd:{},objW:(function(){var oe=p.ob>=0?els.filter(function(x){return x.ftk===ph.t[p.ob]})[0]:null;return oe?oe.word:''})()})});
   els.forEach(function(e){delete e.ftk});
   var c={};els.forEach(function(e){if(e.word&&!e.nohs)c[e.word]=(c[e.word]||0)+1});els.forEach(function(e){e.uniq=!!(e.word&&c[e.word]===1&&!e.nohs)});
   return {scene:scene,seed:seed,els:els,ftp:ph,ft:i}}
@@ -44,3 +44,14 @@ function ftSave(btn){var a=ftAll(),n=0,bad=0,t=btn.textContent;btn.disabled=true
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#ftsave');if(b)ftSave(b)});
 var drawScenesFt=drawScenes;drawScenes=function(){drawScenesFt.apply(this,arguments);var b=document.getElementById('ftsave'),n='';try{n=localStorage.getItem('zhv-pic-saved')}catch(e){}
   if(b&&n===String(ftAll().length))b.textContent='✓ '+b.textContent.replace(/^\S+\s/,'')};
+
+/* "What exactly?" – a person who does something to a thing of the picture (photos.txt: P … >thing): 哥哥在擦什么？ → 桌子.
+   The German and Russian drills have their own version of this question (de2.js, ru2.js). */
+function ftObjQ(e,c,panel,pic,U){var ow=e.objW,ds=uniqWords(c.inst.els.filter(function(x){return x.t==='sp'&&x.word&&WORDS[x.word]&&x.word!==ow&&!x.ftq&&!x.nohs}).map(function(x){return x.word}));
+  if(ds.length<3)ds=uniqWords(ds.concat(shuffle(poolAll().filter(function(x){return x!==ow})).slice(0,3)));var os=shuffle(shuffle(ds).slice(0,3).concat([ow]));
+  return {render:function(){panel.innerHTML=U.head('obj',wordChip(e.role,'tgt')+'在'+U.hz(e.actW)+'什么？','Schau auf die markierte Person: was genau?')+U.opts(os)+'<div id="fb" class="fb"></div>';pic.mark(e);if(S.set.speak)say(e.role+'在'+e.actW+'什么？');
+    U.bindOpts(ow,function(ok){U.rec(e.actW,ok,1,'obj');var s=e.role+'在'+e.actW+ow+'。';say(s);U.fb(ok,U.hz(s)+' — '+esc(mean(e.actW))+' · '+esc(mean(ow)))})}}}
+
+/* the goal: 3000 words. How many deck words have been learned (answered at least once) and how many are known (review interval of a week or more) */
+function ftGoal(){var n=0,k=0,d=0,G=3000;WLIST.forEach(function(w){if(!w.deck)return;d++;var s=status(w.h);if(s!=='new')n++;if(s==='known'||s==='mastered')k++});
+  return '<div class="goal" style="margin:10px 0 14px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:5px"><b>'+'Ziel: 3000 Wörter'+'</b><small class="muted">'+n+' gelernt · '+k+' gekonnt · '+d+' im Deck'+'</small></div><span class="bar"><i style="width:'+Math.min(100,n/G*100)+'%"></i><i class="k" style="width:'+Math.min(100,k/G*100)+'%"></i></span></div>'}

@@ -39,7 +39,7 @@ var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'�
       /* a relation names the other thing by its word: keep the index of that thing in this picture */
       ph.t.forEach(function(t){if(typeof t.ro==='string'){var w=t.ro,r=-1;ph.t.forEach(function(u,n){if(r<0&&SP[u.k].w===w&&u!==t)r=n});if(r<0&&w)FTBAD.push('→'+w);t.ro=r}});
       ph.p=ph.p.map(function(p){var act=ACTS[p[1]]?p[1]:'';if(p[1]&&!act)FTBAD.push(p[1]);if(!by[p[0]]&&!ROLES[p[0]]){if(WORDS[p[0]])ROLES[p[0]]={any:1};else FTBAD.push(p[0])}if(p[6]&&!hex(p[6]))FTBAD.push(p[6]);
-        var sp={x:0,y:0,acts:act?[act]:[],roles:[p[0]]};spots.push(sp);return {sp:sp,act:act,b:[p[2],p[3],p[4]-p[2],p[5]-p[3]],top:hex(p[6])}});
+        var sp={x:0,y:0,acts:act?[act]:[],roles:[p[0]]},ob=-1;if(p[7])ph.t.forEach(function(u,n){if(ob<0&&SP[u.k].w===p[7])ob=n});spots.push(sp);return {sp:sp,act:act,b:[p[2],p[3],p[4]-p[2],p[5]-p[3]],top:hex(p[6]),ob:ob}});
       ph.s=(ph.s||[]).map(function(w){return by[w]&&by[w][1]<9?by[w][0]:WORDS[w]?'z:'+w:(FTBAD.push(w),null)}).filter(Boolean)});
     Object.keys(cols).forEach(function(c,n){if(items.length)items.push({id:'fc'+n,s:items[0].s,x:0,y:0,w:c})});
     sc.ft=L;sc.items=items;sc.slots=[];sc.spots=spots;sc.vb=[0,0,1200,800];sc.nocol=1;delete sc.shuffle;delete sc.variants;

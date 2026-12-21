@@ -2,13 +2,13 @@ var RUSC={"Berge":"Горы","Wandern":"Поход","Jahreszeiten":"Времен
 Object.keys(CATN).forEach(function(k){if(RUSC[CATN[k]])CATN[k]=RUSC[CATN[k]]});
 /* ===== Русский · Картинки: the same pictures, Russian words (tools/rubild/build.py makes apps/rubild.html from apps/zhv.html) =====
    Every word key becomes the Russian word with its stress mark; meanings are English. Runs just before the app indexes the pictures. */
-var DEEN=/*@@EN@@*/{},DEPL=/*@@PL@@*/{},DEV3=/*@@V3@@*/{},DEMAP=/*@@RU@@*/{},RUS=/*@@RUS@@*/{},RUN=/*@@RUN@@*/{},RULOC=/*@@LOC@@*/{},DEACT={};
+var DEEN=/*@@EN@@*/{},DEPL=/*@@PL@@*/{},DEV3=/*@@V3@@*/{},DEVO=/*@@VO@@*/{},DEOBJ={},DEMAP=/*@@RU@@*/{},RUS=/*@@RUS@@*/{},RUN=/*@@RUN@@*/{},RULOC=/*@@LOC@@*/{},DEACT={};
 (function(){
 function dm(h){return DEMAP[h]||''}
-var W2={},L2=[];WLIST.forEach(function(w){var h=w.h,g=dm(h);if(!g||W2[g])return;w.zh=h;w.h=g;w.p='';w.m=[DEEN[h]||''];w.x=(w.x||[]).filter(function(x){return RUS[x[2]]}).map(function(x){return [RUS[x[2]],'','']});
+var W2={},L2=[];WLIST.forEach(function(w){var h=w.h,g=dm(h);if(g&&W2[g]){/* two deck words with one Russian word (острый: pointed, spicy): keep both meanings */var m2=DEEN[h];if(m2&&W2[g].m[0].split(/ \/ |; /).indexOf(m2)<0)W2[g].m[0]=W2[g].m[0]?W2[g].m[0]+' / '+m2:m2;return}if(!g)return;w.zh=h;w.h=g;w.p='';w.m=[DEEN[h]||''];w.x=(w.x||[]).filter(function(x){return RUS[x[2]]}).map(function(x){return [RUS[x[2]],'','']});
   if(w.s&&!/[.?!…]$/.test(g))w.s=0;W2[g]=w;L2.push(w)});
 WORDS=W2;WLIST=L2;
-Object.keys(DEV3).forEach(function(z){if(dm(z))DEACT[dm(z)]=DEV3[z]});
+Object.keys(DEV3).forEach(function(z){if(dm(z))DEACT[dm(z)]=DEV3[z]});Object.keys(DEVO).forEach(function(z){if(dm(z))DEOBJ[dm(z)]=DEVO[z]});
 function tiles(s){return String(s||'').replace(/[.?!,;:«»—"]/g,'').split(/\s+/).filter(Boolean)}
 Object.keys(SP).forEach(function(k){var s=SP[k];s.w=dm(s.w);if(typeof s.face==='string')s.face=dm(s.face);if(s.card){s.sent=RUS[s.de]||'';s.tiles=tiles(s.sent);s.de='';s.say=0}});
 Object.keys(ACTS).forEach(function(a){var A=ACTS[a];A.w=dm(A.w||a)});

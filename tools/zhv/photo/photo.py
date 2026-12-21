@@ -9,6 +9,7 @@ photos.txt – one block per picture, coordinates in a 1200 x 800 frame (left to
   锅 480 365 605 435 on:炉子 c:灰色   on: in: under: next: front: + the word of another thing of this picture; wall sky road lake grass
                                     c: its colour   n:3 three of them in the box   ! = can be seen, is never asked for
   P 妈妈 做饭 595 180 775 710 绿色    a person: who, what they do (an action of the drill, or - for none), box, colour of the top
+  P 哥哥 擦 630 200 815 570 蓝色 >桌子   … and, after >, the thing they do it to (a thing of this picture): asked as 哥哥在擦什么？
   ~ 书 杯子                          also to be seen (never offered as a wrong answer)
 """
 import json, os, re, sys
@@ -33,7 +34,9 @@ def parse(path):
             elif a[0] == 'P':
                 b = [int(x) for x in a[3:7]]; assert b[0] < b[2] <= 1200 and b[1] < b[3] <= 800 and min(b) >= 0
                 assert a[1] not in [p[0] for p in cur['p']], 'same person twice'
-                cur['p'].append([a[1], '' if a[2] == '-' else a[2]] + b + ([a[7]] if len(a) > 7 else []))
+                ex = a[7:]; ob = [x[1:] for x in ex if x.startswith('>')]; top = [x for x in ex if not x.startswith('>')]
+                assert len(ob) <= 1 and len(top) <= 1
+                cur['p'].append([a[1], '' if a[2] == '-' else a[2]] + b + (top if top or ob else []) + ([''] if ob and not top else []) + ob)
             else:
                 b = [int(x) for x in a[1:5]]; assert b[0] < b[2] <= 1200 and b[1] < b[3] <= 800 and min(b) >= 0
                 o = {}
@@ -53,6 +56,8 @@ def parse(path):
             for t in ph['t']:
                 o = t[5] if len(t) > 5 else {}
                 if 'o' in o and o['o'] not in ws: sys.exit('%s: %s refers to %s, which is not in the picture' % (ph['f'], t[0], o['o']))
+            for q in ph['p']:
+                if len(q) > 7 and q[7] not in ws: sys.exit('%s: %s %s >%s: that thing is not in the picture' % (ph['f'], q[0], q[1], q[7]))
             for ext in ('', 't/'):
                 f = os.path.join(ROOT, 'pic', 'zhv', ext + ph['f'] + '.webp')
                 if not os.path.exists(f): sys.exit('missing picture file ' + f)
@@ -108,9 +113,15 @@ def main():
         ("(e.rel?e.word+e.rel+'。':'这是'+e.word+'。')))):'';", "(e.rel?e.word+e.rel+'。':(e.ftq?e.word+'。':'这是'+e.word+'。'))))):'';"),
         ("e.role+'在'+inst.scene.place+e.actW+'。'", "e.role+'在'+(inst.scene.at||inst.scene.place)+e.actW+'。'"),
         ("if(t==='describe'){var place=c.inst.scene.place,parts=", "if(t==='describe'){var place=c.inst.scene.at||c.inst.scene.place,parts="),
+        ("'where','doing','mood','tf','count','build','pos',", "'where','doing','obj','mood','tf','count','build','pos',"),
+        ("if(t==='doing'||t==='who'||t==='describe'){take(t,ppl);continue}", "if(t==='obj'){var po=ppl.filter(function(e){return e.objW&&WORDS[e.objW]&&!used['o:'+e.word]});if(po.length){var eo=po[Math.floor(Math.random()*po.length)];used['o:'+eo.word]=1;q.push({type:'obj',e:eo})}continue}\n    if(t!=='obj'&&(t==='doing'||t==='who'||t==='describe')){take(t,ppl);continue}"),
+        ("var TYPES={see:'Was siehst du?',", "var TYPES={obj:'Was genau?',see:'Was siehst du?',"),
+        ("    if(t==='doing'){var acts=uniqWords(Object.keys(ACTS)", "    if(t==='obj')return ftObjQ(e,c,panel,pic,{head:head,opts:opts,bindOpts:bindOpts,rec:rec,fb:fb,hz:hz});\n    if(t==='doing'&&e){var acts=uniqWords(Object.keys(ACTS)"),
         ('<b>Üben</b>. Jedes Bild wird neu erzeugt. Neue Wörter', '<b>Üben</b>. Mit 🔄 kommt ein anderes Bild. Neue Wörter'),
-        ("änderbar).</p><div class=\"grid\">'+SCENES.map(", "änderbar).</p><p class=\"ftoff\"><button type=\"button\" class=\"ghost\" id=\"ftsave\">⬇ Bilder offline speichern (@@MB@@ MB)</button></p><div class=\"grid\">'+SCENES.map("),
+        ("änderbar).</p><div class=\"grid\">'+SCENES.map(", "änderbar).</p><p class=\"ftoff\"><button type=\"button\" class=\"ghost\" id=\"ftsave\">⬇ Bilder offline speichern (@@MB@@ MB)</button></p>'+ftGoal()+'<div class=\"grid\">'+SCENES.map("),
+        ("v.innerHTML='<div class=\"tot\"><div><b>'+ks.length+'</b><span>Wörter gelernt</span>", "v.innerHTML=ftGoal()+'<div class=\"tot\"><div><b>'+ks.length+'</b><span>Wörter gelernt</span>"),
     ]
+    s = re.sub(r"(MB\)</button></p>)(<div class=\"grid\">'\+SCENES\.map\()", r"\1'+ftGoal()+'\2", s)   # apps built before the goal bar
     for old, new in PATCH:
         new = new.replace('@@MB@@', mb)
         if old in s: assert s.count(old) == 1, old; s = s.replace(old, new)

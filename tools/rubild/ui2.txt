@@ -73,3 +73,7 @@ an	вкл.
 aus	выкл.
 ⏱ Spiel auf Zeit (59 Sekunden)	⏱ Игра на время (59 секунд)
 🔊 Automatisch vorlesen	🔊 Читать вслух автоматически
+Ziel: 3000 Wörter	Цель: 3000 слов
+ gelernt · 	 изучено · 
+ gekonnt · 	 знаю · 
+ im Deck	 в колоде
