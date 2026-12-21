@@ -37,7 +37,7 @@ function fzWordsOf(scene,i,v){var k=scene.id+'|'+v.b+'|'+i;if(!fzWords[k]){var o
    lately, the one with most review words first – so "Neues Bild" goes through all versions of a place before repeating */
 function fzPick(scene,seed,focus){var L=fzList(scene);if(!L)return -1;var n=L.length,k=scene.id+'|'+(typeof wBand==='function'?wBand():0),st=fzLast[k];
   if(st&&st.s===seed&&st.i<n)return st.i;st=fzLast[k]=st||{recent:[]};var free=[],i,best=[],bn=-1;
-  for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i);if(!free.length){st.recent=st.recent.slice(-1);free=[];for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i)}
+  for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i);if(!free.length){st.recent=st.recent.slice(-1);free=[];for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i)}if(!free.length)for(i=0;i<n;i++)free.push(i);
   free.forEach(function(j){var c=0;if(focus&&focus.length){var w=fzWordsOf(scene,j,L[j]);focus.forEach(function(f){if(w[f])c++})}if(c>bn){bn=c;best=[j]}else if(c===bn)best.push(j)});
   i=best[(seed>>>0)%best.length];st.recent.push(i);if(st.recent.length>=n)st.recent=st.recent.slice(-(n-1));st.i=i;st.s=seed;return i}
 var generateFz=generate;
