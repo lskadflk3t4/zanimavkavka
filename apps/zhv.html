@@ -5252,7 +5252,7 @@ function ftAll(){var a=[];SCENES.forEach(function(sc){(sc.ft||[]).forEach(functi
 function ftSave(btn){var a=ftAll(),n=0,bad=0,t=btn.textContent;btn.disabled=true;(function next(){if(n>=a.length){btn.disabled=false;btn.textContent=bad?('⚠ '+(a.length-bad)+' / '+a.length):'✓ '+t.replace(/^\S+\s/,'');try{localStorage.setItem('zhv-pic-saved',bad?'':String(a.length))}catch(e){}return}
   btn.textContent='⬇ '+Math.round(n/a.length*100)+' %';fetch(a[n++],{cache:'force-cache'}).then(function(r){if(!r.ok)bad++;return r.blob()}).catch(function(){bad++}).then(next)})()}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#ftsave');if(b)ftSave(b)});
-var drawScenesFt=drawScenes;drawScenes=function(){drawScenesFt.apply(this,arguments);var b=document.getElementById('ftsave'),n='';try{n=localStorage.getItem('zhv-pic-saved')}catch(e){}
+var drawScenesFt=drawScenes;drawScenes=function(){drawScenesFt.apply(this,arguments);var gl=document.querySelector('#v-scenes .goal');if(gl&&!document.querySelector('#v-scenes .ftq'))gl.insertAdjacentHTML('afterend',ftTogHTML());var b=document.getElementById('ftsave'),n='';try{n=localStorage.getItem('zhv-pic-saved')}catch(e){}
   if(b&&n===String(ftAll().length))b.textContent='✓ '+b.textContent.replace(/^\S+\s/,'')};
 
 /* "What exactly?" – a person who does something to a thing of the picture (photos.txt: P … >thing): 哥哥在擦什么？ → 桌子.
@@ -5388,11 +5388,53 @@ function ftXQ(t,e,c,panel,pic,U){var L=ftLang(),S1=FTXS[t][L],inst=c.inst,ph=ins
 /* the new questions go into the plan of a real picture (as 'obj' items carrying their own type, so the question code finds them) */
 function ftWrap(e,t,st){var w=Object.create(e);w._ftq=t;if(st)w.st=st;return w}
 function ftStAdd(q,inst,n,allow){if(!inst.ftp)return q;var A=allow||function(){return true},used={},add=[],xs=[];
-  ['howis','whomood','state','howis','state'].forEach(function(t){var r=ftStPick(t,inst,used,A);if(r)add.push({type:'obj',e:ftWrap(r[0],t,r[1])})});
-  shuffle(['near','tapcol','odd','whereis','atmo','weather','season','time','near']).forEach(function(t){var e=ftXPick(t,inst,used,A);if(e)xs.push({type:'obj',e:ftWrap(e,t)})});
+  ['howis','whomood','state','howis','state'].forEach(function(t){if(!ftOn(t))return;var r=ftStPick(t,inst,used,A);if(r)add.push({type:'obj',e:ftWrap(r[0],t,r[1])})});
+  shuffle(['near','tapcol','odd','whereis','atmo','weather','season','time','near']).forEach(function(t){if(!ftOn(t))return;var e=ftXPick(t,inst,used,A);if(e)xs.push({type:'obj',e:ftWrap(e,t)})});
   /* at most six new questions: states and feelings first (two of them if there are), then the others */
   var pick=[];while(pick.length<6&&(add.length||xs.length))pick.push(add.length&&(pick.length%2===0||!xs.length)?add.shift():xs.shift());pick.forEach(function(it,k){q.splice(Math.min(q.length,1+k*2),0,it)});return q.slice(0,Math.max(n||10,1))}
 if(typeof buildQuiz==='function'){var buildQuizSt=buildQuiz;buildQuiz=function(inst,targets,n,allow){return ftStAdd(buildQuizSt(inst,targets,n,allow),inst,n,allow)}}
+
+
+/* ===== choose what to practise on the pictures (picture list: "Welche Aufgaben?") =====
+   Each group can be switched off (S.set.qoff); a round then has only the chosen kinds of questions. A picture that has none of
+   them gets the usual mixed round, so a round is never empty. */
+var FTGRP=[['things',['find','listen','name','type','see','mean'],{de:'Dinge finden & benennen',ru:'Найти и назвать вещи'}],
+  ['people',['doing','who','obj'],{de:'Personen & Tätigkeiten',ru:'Люди и действия'}],
+  ['feel',['mood','emo','whomood'],{de:'Gefühle',ru:'Чувства'}],
+  ['state',['howis','state'],{de:'Zustand & Oberfläche (schmutzig, nass, kaputt …)',ru:'Состояние и поверхность (грязный, мокрый …)'}],
+  ['colour',['color','tapcol'],{de:'Farben',ru:'Цвета'}],
+  ['where',['where','pos','mid','near'],{de:'Wo im Bild? (auf, links, daneben …)',ru:'Где на картинке? (на, слева, рядом …)'}],
+  ['scene',['whereis','season','time','weather','atmo','wx'],{de:'Ort, Wetter, Jahreszeit, Stimmung',ru:'Место, погода, время года, атмосфера'}],
+  ['odd',['odd'],{de:'Was passt nicht dazu?',ru:'Что лишнее?'}],
+  ['tf',['tf'],{de:'Richtig oder falsch?',ru:'Верно или неверно?'}],
+  ['sent',['build','describe'],{de:'Sätze bauen',ru:'Составить предложение'}],
+  ['count',['count'],{de:'Zählen',ru:'Счёт'}],
+  ['lang',['mw','coll','tone','art','plural'],{zh:'Zählwörter, Töne, Verb + Nomen',de:'der, die, das & Plural',ru:'Род и множественное число'}]];
+var FTGOF={};FTGRP.forEach(function(g){g[1].forEach(function(t){FTGOF[t]=g[0]})});
+function ftOff(){var o=(typeof S!=='undefined'&&S.set&&S.set.qoff)||{},n=0;FTGRP.forEach(function(g){if(o[g[0]])n++});return n>=FTGRP.length?{}:o}
+function ftOn(t){var g=FTGOF[t];return !g||!ftOff()[g]}
+function ftItemType(it){return it.type==='obj'&&it.e&&it.e._ftq?it.e._ftq:it.type}
+function ftTogInstall(){if(typeof buildQuiz!=='function'||buildQuiz._tg)return;var prev=buildQuiz;
+  buildQuiz=function(inst,targets,n,allow){n=n||10;var off=ftOff();if(!Object.keys(off).length)return prev(inst,targets,n,allow);
+    function key(it){var t=ftItemType(it),e=it.e||{};return t+'|'+(e.word||'')+(e.st||'')+(e._v||'')+(e.mood&&(t==='mood'||t==='whomood')?e.mood:'')+(it.b?it.b.tiles.join(''):'')}
+    var all=prev(inst,targets,n*3,allow),seen={},q=all.filter(function(it){var t=ftItemType(it),k=key(it);if(!ftOn(t)||seen[k])return false;seen[k]=1;return true});
+    if(q.length<n&&ftOn('mood'))inst.els.forEach(function(e){if(q.length>=n||e.t!=='person'||!e.mood||!e.uniq||!WORDS[e.role])return;var it={type:'mood',e:e},k=key(it);if(!seen[k]){seen[k]=1;q.push(it)}});
+    if(q.length<n&&inst.ftp){var A=allow||function(){return true},used={},more=1;
+      while(q.length<n&&more){more=0;['howis','state','whomood','near','tapcol','odd','whereis','atmo','weather','season','time'].forEach(function(t){if(q.length>=n||!ftOn(t))return;
+        var r=(t==='howis'||t==='state'||t==='whomood')?ftStPick(t,inst,used,A):ftXPick(t,inst,used,A);if(!r)return;more=1;var it={type:'obj',e:t==='howis'||t==='state'||t==='whomood'?ftWrap(r[0],t,r[1]):ftWrap(r,t)},k=key(it);if(!seen[k]){seen[k]=1;q.push(it)}})}}
+    return q.length?q.slice(0,n):prev(inst,targets,n,allow)};buildQuiz._tg=1}
+setTimeout(ftTogInstall,0);if(typeof window!=='undefined')window.addEventListener('load',ftTogInstall);
+function ftTogHTML(){var L0=ftLang(),L=L0==='ru'?'ru':'de',off=ftOff(),T=L==='ru'?['Какие задания?','Выключи то, что не хочешь сейчас тренировать. Если на картинке нет ни одного выбранного задания, будут обычные вопросы.','Все','Ничего, кроме …']:
+  ['Welche Aufgaben?','Schalte aus, was du gerade nicht üben willst. Hat ein Bild keine der gewählten Aufgaben, kommen die üblichen gemischten Fragen.','Alle','Nur …'];
+  return '<details class="ftq" style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:600">⚙ '+T[0]+' <small class="muted">'+(FTGRP.length-Object.keys(off).length)+' / '+FTGRP.length+'</small></summary><p class="muted" style="font-size:.85rem;margin:6px 0">'+T[1]+'</p>'+
+    '<div class="chips">'+FTGRP.map(function(g){return '<label class="tog"><input type="checkbox" data-ftq="'+g[0]+'" '+(off[g[0]]?'':'checked')+'> '+esc(g[2][L0]||g[2][L])+'</label>'}).join('')+
+    '</div><div class="row" style="margin-top:8px"><button type="button" class="ghost" data-ftqall="1">'+T[2]+'</button></div></details>'}
+document.addEventListener('change',function(ev){var x=ev.target;if(!x||!x.dataset||!x.dataset.ftq)return;S.set.qoff=S.set.qoff||{};
+  if(x.checked)delete S.set.qoff[x.dataset.ftq];else S.set.qoff[x.dataset.ftq]=1;
+  var n=0;FTGRP.forEach(function(g){if(S.set.qoff[g[0]])n++});if(n>=FTGRP.length){delete S.set.qoff[x.dataset.ftq];x.checked=true}
+  if(typeof save==='function')save();var s=x.closest('details');if(s){var m=s.querySelector('summary small');if(m)m.textContent=(FTGRP.length-Object.keys(ftOff()).length)+' / '+FTGRP.length}});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ftqall]');if(!b)return;S.set.qoff={};if(typeof save==='function')save();
+  var d=b.closest('details');if(d)Array.prototype.forEach.call(d.querySelectorAll('[data-ftq]'),function(c){c.checked=true});var m=d&&d.querySelector('summary small');if(m)m.textContent=FTGRP.length+' / '+FTGRP.length});
 /*</zhv-photo2>*/
 /*<zhv-func>*/
 /* ===== 看图 · Lückensätze: the small words that cannot be drawn (我, 什么, 已经, 比 …) – tools/zhv/func/func.py puts this file
