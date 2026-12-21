@@ -5435,6 +5435,82 @@ document.addEventListener('change',function(ev){var x=ev.target;if(!x||!x.datase
   if(typeof save==='function')save();var s=x.closest('details');if(s){var m=s.querySelector('summary small');if(m)m.textContent=(FTGRP.length-Object.keys(ftOff()).length)+' / '+FTGRP.length}});
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ftqall]');if(!b)return;S.set.qoff={};if(typeof save==='function')save();
   var d=b.closest('details');if(d)Array.prototype.forEach.call(d.querySelectorAll('[data-ftq]'),function(c){c.checked=true});var m=d&&d.querySelector('summary small');if(m)m.textContent=FTGRP.length+' / '+FTGRP.length});
+/* ---- the picture fits the screen; zooming keeps the task and the answers in view ----
+   Phone: unchanged (the picture is sized around the question there; only landscape keeps the question pinned).
+   Wider screens: the picture is never wider or higher than the screen, so it is always seen whole next to
+   (or above) the question and the answers. ⛶ opens the picture large to zoom and drag, with the question,
+   the answers and the feedback beside it (below it on an upright screen); you answer right there. */
+function ftWideOK(){return !(typeof PH==='function'&&PH())}
+var FTFS=null,FTSB=null,FTFQ=0;
+function ftFitQ(){if(FTFQ)return;FTFQ=requestAnimationFrame(function(){FTFQ=0;ftFit()})}
+function ftFit(){var v=document.getElementById('v-scenes'),sb=v&&v.querySelector('.sbody'),on=!!sb&&ftWideOK()&&v.offsetParent!==null;
+  document.body.classList.toggle('ftsc',on);if(!on||FTFS)return;
+  var host=sb.querySelector('#picHost'),wrap=host&&host.querySelector('.picw'),svg=wrap&&wrap.querySelector('svg.pic');if(!svg||svg.classList.contains('infs'))return;
+  var vb=(svg.getAttribute('viewBox')||'0 0 1200 800').split(/[ ,]+/).map(Number),r=vb[2]/vb[3],panel=sb.querySelector('#panel'),two=getComputedStyle(sb).display==='grid';
+  var vh=window.innerHeight,gap=14,col;
+  if(two){sb.style.gridTemplateColumns='';col=Math.floor((sb.clientWidth-gap)*1.75/2.75)}else{sb.style.gridTemplateColumns='';col=host.clientWidth}
+  var nat=col/r,P=0;
+  if(!two&&panel){P=panel.offsetHeight+12;var f=panel.querySelector('#fb');if(f&&!f.textContent.trim())P+=110}
+  var top=wrap.getBoundingClientRect().top+window.scrollY,H=Math.min(nat,vh-top-P-12),fresh=sb!==FTSB;FTSB=sb;
+  var scroll=H<Math.min(nat,Math.max(300,nat*.7));
+  if(scroll)H=Math.min(nat,vh-16-P);
+  H=Math.max(H,Math.min(nat,240));
+  var W=Math.max(200,Math.floor(Math.min(col,H*r)));
+  wrap.style.maxWidth=W+'px';wrap.style.marginLeft=two?'':'auto';wrap.style.marginRight=two?'':'auto';
+  if(two)sb.style.gridTemplateColumns=W+'px minmax(320px,1fr)';
+  var wr=wrap.getBoundingClientRect(),low=two?wr.bottom:(panel?panel.getBoundingClientRect().bottom:wr.bottom);
+  if(fresh&&scroll)window.scrollTo(0,Math.max(0,top-8));
+  else if(low>vh+1&&wr.top>8)window.scrollBy(0,Math.min(low-vh+8,wr.top-8))}
+(function(){var v=document.getElementById('v-scenes');if(!v)return;
+  new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(!(t.closest&&t.closest('svg')))return ftFitQ()}}).observe(v,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('resize',ftFitQ);document.addEventListener('click',function(){setTimeout(ftFitQ,30)},true)})();
+/* the large picture with the task beside it */
+function ftFSOpen(api,wrap,inst){if(FTFS)return;var svg=api.svg,panel=document.getElementById('panel'),ph=document.createComment('ftpanel'),RU=ftLang()==='ru';
+  var fs=document.createElement('div');fs.className='fsov ftfs';
+  fs.innerHTML='<div class="fstop"><div class="fsq">'+esc(inst.scene.place)+(RU?'':' <small>'+esc(inst.scene.en||'')+'</small>')+'</div><button type="button" class="fsx" aria-label="'+(RU?'Закрыть':'Vollbild schließen')+'">✕</button></div>'+
+    '<div class="ftfsb"><div class="fsst"></div><div class="ftfsp"></div></div>'+
+    '<div class="fsbar"><button type="button" data-z="1">＋</button><button type="button" data-z="-1">－</button><button type="button" data-z="0">⤢ '+(RU?'целиком':'ganz')+'</button><span>'+(RU?'Масштаб: двумя пальцами или колёсиком мыши · перетаскивай картинку':'Mit zwei Fingern oder Mausrad zoomen · ziehen zum Verschieben')+'</span></div>';
+  document.body.appendChild(fs);var st=fs.querySelector('.fsst'),side=fs.querySelector('.ftfsp');
+  st.appendChild(svg);svg.classList.add('infs');if(panel){panel.parentNode.insertBefore(ph,panel);side.appendChild(panel)}
+  document.body.classList.add('noscroll');
+  var zs=1,tx=0,ty=0,pts={},startD=0,startZ=1,last=null,moved=0;
+  function apply(){svg.style.transform='translate('+tx+'px,'+ty+'px) scale('+zs+')'}
+  function zoomAt(cx,cy,f){var nz=Math.max(1,Math.min(6,zs*f));tx=cx-(cx-tx)*nz/zs;ty=cy-(cy-ty)*nz/zs;zs=nz;if(zs===1){tx=0;ty=0}}
+  fs.querySelectorAll('.fsbar [data-z]').forEach(function(b){b.onclick=function(){var d=+b.dataset.z;if(!d){zs=1;tx=0;ty=0}else zoomAt(st.clientWidth/2,st.clientHeight/2,d>0?1.4:1/1.4);apply()}});
+  st.addEventListener('pointerdown',function(e){pts[e.pointerId]=[e.clientX,e.clientY];moved=0;last=[e.clientX,e.clientY];var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];startD=Math.hypot(a[0]-b[0],a[1]-b[1]);startZ=zs}});
+  st.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(pts),rr=st.getBoundingClientRect();
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(startD){zoomAt((a[0]+b[0])/2-rr.left,(a[1]+b[1])/2-rr.top,startZ*d/startD/zs);apply();moved=99}return}
+    var dx=e.clientX-last[0],dy=e.clientY-last[1];moved+=Math.abs(dx)+Math.abs(dy);last=[e.clientX,e.clientY];if(zs>1&&moved>6){tx+=dx;ty+=dy;apply()}});
+  function up(e){delete pts[e.pointerId];if(Object.keys(pts).length<2)startD=0}
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  /* a drag is not a tap */
+  st.addEventListener('click',function(e){if(moved>8){e.stopPropagation();e.preventDefault();moved=0}},true);
+  st.addEventListener('wheel',function(e){e.preventDefault();var rr=st.getBoundingClientRect();zoomAt(e.clientX-rr.left,e.clientY-rr.top,e.deltaY<0?1.15:1/1.15);apply()},{passive:false});
+  function key(e){if(e.key==='Escape')close()}document.addEventListener('keydown',key);
+  /* the scene was drawn anew (next picture, other mode): the large view is no longer this one */
+  var view=document.getElementById('v-scenes'),mo=new MutationObserver(function(){if(!wrap.isConnected)close(true)});if(view)mo.observe(view,{childList:true,subtree:true});
+  function close(gone){if(!FTFS)return;FTFS=null;mo.disconnect();document.removeEventListener('keydown',key);svg.classList.remove('infs');svg.style.transform='';
+    if(!gone){wrap.insertBefore(svg,wrap.firstChild);if(panel&&ph.parentNode){ph.parentNode.insertBefore(panel,ph)}}
+    if(ph.parentNode)ph.remove();fs.remove();document.body.classList.remove('noscroll');ftFitQ()}
+  fs.querySelector('.fsx').onclick=function(){close()};
+  FTFS={close:close}}
+var ftPicB=Pic;
+Pic=function(host,inst,opt){var api=ftPicB(host,inst,opt);if(!ftWideOK())return api;var wrap=host.querySelector('.picw'),b=wrap&&wrap.querySelector('.fsb');if(!b)return api;
+  var nb=b.cloneNode(true);b.replaceWith(nb);nb.addEventListener('click',function(){ftFSOpen(api,wrap,inst)});
+  api.enter=function(){ftFSOpen(api,wrap,inst)};
+  api.exit=function(){};          /* the drills close the large view after an answer: here it stays open, the task is in it */
+  api.isFS=function(){return !!FTFS};ftFitQ();return api};
+(function(){var s=document.createElement('style');s.textContent=
+  '.sbody svg.pic{min-width:0}body.ftsc .wrap{max-width:1500px}.sbody .picw{overflow:hidden}'+
+  '@media (min-width:980px){.sbody .panel .qp{position:sticky;top:-14px;z-index:2;background:var(--sheet);padding:4px 0;margin-top:-4px}}'+
+  '.ftfsb{flex:1;display:flex;min-height:0}.ftfsb .fsst{flex:1;min-width:0}'+
+  '.ftfsp{flex:none;width:min(420px,36vw);overflow:auto;background:var(--bg);color:var(--ink);overscroll-behavior:contain}'+
+  '.ftfsp .panel{margin:0!important;border:0;border-radius:0;min-height:100%;box-sizing:border-box;position:static!important;max-height:none!important;overflow:visible!important}'+
+  '.ftfsp .panel .qp{position:sticky;top:-14px;z-index:2;background:var(--sheet);padding:4px 0}.ftfsp .opts{grid-template-columns:1fr 1fr}'+
+  '.ftfs .fsq small{font-weight:500;color:#97a6a0;font-size:.8em;margin-left:6px}'+
+  '@media (max-aspect-ratio:1/1){.ftfsb{flex-direction:column}.ftfsp{width:auto;max-height:44vh;flex:none}}'+
+  '@media (min-width:560px) and (max-height:500px) and (pointer:coarse){body.zvs .sbody .panel .qp{position:sticky;top:-4px;z-index:3;background:var(--bg);padding:2px 0}}';
+  document.head.appendChild(s)})();
 /*</zhv-photo2>*/
 /*<zhv-func>*/
 /* ===== 看图 · Lückensätze: the small words that cannot be drawn (我, 什么, 已经, 比 …) – tools/zhv/func/func.py puts this file
