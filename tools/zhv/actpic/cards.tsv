@@ -1235,3 +1235,34 @@ v_job_reporter	记者	男人 照相机 摄影师 灰色 紫色 新闻 面试	记
 v_wverbc_37	溜冰	冰 滑冰 冬天	她|在|冰|上|溜冰	Sie läuft auf dem Eis Schlittschuh.	Она катается на коньках по льду.	
 v_wverbc_42	跌倒	石头 摔倒 滑倒 被绊倒	他|跌倒|了	Er stolpert über einen Stein und fällt hin.	Он споткнулся о камень и упал.	
 v_whobbyb_1	高尔夫	球 草 高尔夫球 爷爷	爷爷|在|打|高尔夫	Opa spielt Golf auf dem grünen Rasen.	Дедушка играет в гольф на траве.	
+v_x_wave	挥手	奶奶 花园 门 树 老人 女人 紫色 笑 再见 高兴	奶奶|在|门口|挥手	Oma steht am Gartentor und winkt.	Бабушка машет рукой у калитки.	
+v_x_crawl	爬	弟弟 树 男孩儿 孩子 红色 绿色 高	弟弟|在|爬|树	Der kleine Bruder klettert auf den Baum.	Младший брат лазит по деревьям.	
+v_x_swim	游泳	姐姐 水 女人 女孩儿 黄色 蓝色 泳衣	姐姐|游泳|游|得|很|快	Die große Schwester schwimmt schnell.	Старшая сестра быстро плавает.	
+v_x_laundry	洗衣服	妈妈 洗衣机 衣服 篮子 女人 绿色 洗	妈妈|用|洗衣机|洗衣服	Mama wäscht die Wäsche in der Maschine.	Мама стирает бельё в машине.	
+v_x_cut	切	奶奶 黄瓜 刀子 砧板 厨房 老人 女人 紫色 做饭 蔬菜 绿色	奶奶|在|切|黄瓜	Oma schneidet eine Gurke.	Бабушка режет огурец.	
+v_x_kick	踢	弟弟 足球 球 草地 男孩儿 孩子 红色 玩	弟弟|在|踢|足球	Der kleine Bruder kickt den Ball über die Wiese.	Младший брат пинает мяч.	
+v_wworkc_27	陶工	塑造 花瓶 手 工人 椅子	陶工|在|做|一个|花瓶	Der Töpfer macht eine Vase aus Ton.	Гончар делает вазу из глины.	
+v_wverbc_24	塑造	陶工 花瓶 手 工人 椅子 做	他|用|手|塑造|花瓶	Er formt die Vase mit den Händen.	Он лепит вазу руками.	
+v_wworkc_30	抛光	手 碗 干净 灰色 擦 洗	这个|碗|抛光|了|一半	Die Schüssel wird mit einem Tuch poliert.	Миску полируют тряпкой до блеска.	
+v_wworkc_31	锯	爸爸 木头 眼镜 男人 蓝色 木匠	爸爸|在|锯|木头	Papa sägt ein Brett.	Папа пилит доску.	
+v_wworkc_33	铺设	工人 男人 锤子 地板 修补	工人|在|铺设|地砖	Der Arbeiter verlegt neue Platten auf dem Boden.	Рабочий укладывает плитку на пол.	
+v_wworkc_34	打磨	哥哥 桌子 木头 男人 蓝色 棕色 木匠	哥哥|在|打磨|桌子	Der große Bruder schleift die Tischplatte.	Старший брат шлифует стол.	
+v_wworkc_35	打孔	爸爸 墙 眼镜 男人 蓝色 电钻	爸爸|在|墙|上|打孔	Papa bohrt ein Loch in die Wand.	Папа сверлит дырку в стене.	
+v_wverba_17	下课	弟弟 学生 老师 黑板 教室 学校 孩子 男孩儿 高兴 书包 门 同学 开心 笑	下课|了|孩子|们|很|高兴	Der Unterricht ist aus, alle rennen hinaus.	Урок окончен, все бегут из класса.	
+v_wverba_18	爱	爷爷 奶奶 老人 抱 男人 女人 棕色 紫色 高兴 喜欢 结婚	爷爷|很|爱|奶奶	Opa und Oma lieben sich sehr.	Дедушка и бабушка любят друг друга.	
+v_wverba_19	打	哥哥 鼓 音乐 男人 高兴 玩 蓝色 笑	哥哥|在|打|鼓	Der große Bruder schlägt auf die Trommel.	Старший брат бьёт в барабан.	
+v_wverba_20	唱	妹妹 梳子 女孩儿 孩子 粉色 唱歌 音乐 高兴	妹妹|在|唱|歌	Die kleine Schwester singt in eine Haarbürste.	Младшая сестра поёт в расчёску, как в микрофон.	
+v_wverba_22	找到	爸爸 沙发 枕头 眼镜 男人 高兴 蓝色 笑 客厅 得到	爸爸|找到|了|他|的|钥匙	Papa findet den Schlüssel im Sofa.	Папа находит ключ в диване.	
+v_wverba_27	来	妹妹 树 路 公园 女孩儿 孩子 粉色 高兴 笑 走 跑步	妹妹|来|了	Die kleine Schwester kommt angelaufen.	Младшая сестра всегда приходит бегом.	
+v_day_cook	做饭	爸爸 平底锅 厨房 胡萝卜 刀子 蔬菜 眼镜 男人 烹饪 蓝色 切 砧板	爸爸|在|厨房|做饭	Papa kocht heute das Abendessen.	Папа готовит ужин.	
+v_whobbyc_2	烹饪	爸爸 平底锅 厨房 胡萝卜 刀子 蔬菜 眼镜 男人 做饭 蓝色 切 砧板	爸爸|喜欢|烹饪	Papa kocht gern in der Pfanne.	Папа любит стряпать.	
+v_x_drive	开车	爸爸 汽车 眼镜 男人 驾驶 司机 蓝色	爸爸|开车|去|上班	Papa fährt mit dem Auto zur Arbeit.	Папа ведёт машину на работу.	
+v_wverbb_109	驾驶	爸爸 汽车 眼镜 男人 开车 司机 蓝色	爸爸|会|驾驶|汽车	Papa fährt vorsichtig.	Папа умеет управлять транспортом.	
+v_ba_open	打开	姐姐 门 女人 女孩儿 黄色 毛衣 开 进入	姐姐|把|门|打开|了	Die große Schwester öffnet die Haustür.	Старшая сестра открывает входную дверь.	
+v_wverba_21	开	姐姐 门 女人 女孩儿 黄色 毛衣 打开 进入	姐姐|在|开|门	Die große Schwester will die Tür öffnen.	Старшая сестра хочет открыть дверь.	
+v_ba_put	放	妈妈 花 花瓶 桌子 椅子 女人 绿色 蓝色 放置 拿	妈妈|把|花瓶|放|在|桌子|上	Die Vase mit Blumen steht jetzt auf dem Tisch.	Мама ставит вазу на стол.	zh
+v_wverbc_52	放置	妈妈 花 花瓶 桌子 椅子 女人 绿色 蓝色 放 拿	花瓶|放置|在|桌子|中间	Mama stellt die Vase in der Mitte des Tisches hin.	Мама аккуратно ставит вазу посередине стола.	
+v_hb_games	玩游戏	弟弟 电视 男孩儿 孩子 红色 坐 玩 游戏 看电视	弟弟|喜欢|玩游戏	Der kleine Bruder spielt ein Videospiel.	Младший брат играет в игры на приставке.	
+v_whsk3a_115	游戏	弟弟 电视 男孩儿 孩子 红色 坐 玩 玩游戏 看电视 看	这个|游戏|很|好玩	Das Spiel macht dem kleinen Bruder Spaß.	Эта игра нравится младшему брату.	
+v_z_help	帮忙	哥哥 奶奶 老人 男人 女人 帮助 蔬菜 紫色 蓝色 购物 拿 重 走	哥哥|来|帮忙	Der große Bruder hilft Oma beim Tragen.	Старший брат помогает бабушке нести сумку.	
+v_wverba_43	帮助	哥哥 奶奶 老人 男人 女人 帮忙 蔬菜 紫色 蓝色 购物 拿 重 走	哥哥|帮助|奶奶|拿|东西	Oma freut sich, denn der große Bruder hilft ihr.	Бабушка рада: старший брат ей помогает.	

@@ -34,7 +34,7 @@ PY = {'还好': 'hái hǎo', '尺子': 'chǐ zi', '圆规': 'yuán guī', '有�
       '惊讶地': 'jīng yà de', '尴尬地': 'gān gà de',
       '花生': 'huā shēng', '厕所': 'cè suǒ', '刷卡': 'shuā kǎ', '无线': 'wú xiàn', '网络': 'wǎng luò', '有没有': 'yǒu méi yǒu', '素食': 'sù shí', '几点': 'jǐ diǎn', '关门': 'guān mén', '一款': 'yì kuǎn', '酒单': 'jiǔ dān',
       '鸡尾酒': 'jī wěi jiǔ', '取': 'qǔ', '转机': 'zhuǎn jī', '办理': 'bàn lǐ', '登机': 'dēng jī', '手续': 'shǒu xù', '小熊': 'xiǎo xióng',
-      '路上': 'lù shang', '地基': 'dì jī', '铁': 'tiě', '灭火': 'miè huǒ', '宽': 'kuān', '大海': 'dà hǎi', '片': 'piàn', '车窗': 'chē chuāng', '出门': 'chū mén', '铲': 'chǎn', '瓶': 'píng', '第一': 'dì yī', '一件': 'yí jiàn'}
+      '路上': 'lù shang', '地基': 'dì jī', '铁': 'tiě', '灭火': 'miè huǒ', '宽': 'kuān', '大海': 'dà hǎi', '片': 'piàn', '车窗': 'chē chuāng', '出门': 'chū mén', '铲': 'chǎn', '瓶': 'píng', '第一': 'dì yī', '一件': 'yí jiàn', '游': 'yóu', '好玩': 'hǎo wán'}
 # pinyin of a tile that is wrong in the app itself (replaced, not only added)
 PYFIX = {'疫苗接种证明': 'yì miáo jiē zhòng zhèng míng', '疫苗接种': 'yì miáo jiē zhòng', '戒指': 'jiè zhi', '继子': 'jì zǐ', '子宫': 'zǐ gōng', '滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
 # loose pieces of the page 相似的东西 · 交通 (look_ride), not cards: pic/zhv/c/s_<key>.webp has no background and is drawn in the size of the

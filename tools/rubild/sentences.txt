@@ -3389,3 +3389,34 @@ Der Journalist stellt ihm Fragen.	Журналист задаёт ему воп�
 Sie läuft auf dem Eis Schlittschuh.	Она катается на коньках по льду.
 Er stolpert über einen Stein und fällt hin.	Он споткнулся о камень и упал.
 Opa spielt Golf auf dem grünen Rasen.	Дедушка играет в гольф на траве.
+Oma steht am Gartentor und winkt.	Бабушка машет рукой у калитки.
+Der kleine Bruder klettert auf den Baum.	Младший брат лазит по деревьям.
+Die große Schwester schwimmt schnell.	Старшая сестра быстро плавает.
+Mama wäscht die Wäsche in der Maschine.	Мама стирает бельё в машине.
+Oma schneidet eine Gurke.	Бабушка режет огурец.
+Der kleine Bruder kickt den Ball über die Wiese.	Младший брат пинает мяч.
+Der Töpfer macht eine Vase aus Ton.	Гончар делает вазу из глины.
+Er formt die Vase mit den Händen.	Он лепит вазу руками.
+Die Schüssel wird mit einem Tuch poliert.	Миску полируют тряпкой до блеска.
+Papa sägt ein Brett.	Папа пилит доску.
+Der Arbeiter verlegt neue Platten auf dem Boden.	Рабочий укладывает плитку на пол.
+Der große Bruder schleift die Tischplatte.	Старший брат шлифует стол.
+Papa bohrt ein Loch in die Wand.	Папа сверлит дырку в стене.
+Der Unterricht ist aus, alle rennen hinaus.	Урок окончен, все бегут из класса.
+Opa und Oma lieben sich sehr.	Дедушка и бабушка любят друг друга.
+Der große Bruder schlägt auf die Trommel.	Старший брат бьёт в барабан.
+Die kleine Schwester singt in eine Haarbürste.	Младшая сестра поёт в расчёску, как в микрофон.
+Papa findet den Schlüssel im Sofa.	Папа находит ключ в диване.
+Die kleine Schwester kommt angelaufen.	Младшая сестра всегда приходит бегом.
+Papa kocht heute das Abendessen.	Папа готовит ужин.
+Papa kocht gern in der Pfanne.	Папа любит стряпать.
+Papa fährt mit dem Auto zur Arbeit.	Папа ведёт машину на работу.
+Papa fährt vorsichtig.	Папа умеет управлять транспортом.
+Die große Schwester öffnet die Haustür.	Старшая сестра открывает входную дверь.
+Die große Schwester will die Tür öffnen.	Старшая сестра хочет открыть дверь.
+Die Vase mit Blumen steht jetzt auf dem Tisch.	Мама ставит вазу на стол.
+Mama stellt die Vase in der Mitte des Tisches hin.	Мама аккуратно ставит вазу посередине стола.
+Der kleine Bruder spielt ein Videospiel.	Младший брат играет в игры на приставке.
+Das Spiel macht dem kleinen Bruder Spaß.	Эта игра нравится младшему брату.
+Der große Bruder hilft Oma beim Tragen.	Старший брат помогает бабушке нести сумку.
+Oma freut sich, denn der große Bruder hilft ihr.	Бабушка рада: старший брат ей помогает.
