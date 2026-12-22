@@ -12,7 +12,7 @@ try:
     s=open(f'{R}/apps/{app}.html',encoding='utf-8').read().replace(END,"window.__open=function(id,m,s){go('scenes');openScene(id,m||'explore',undefined,s)};window.__c=function(){return CUR.inst};window.__q=buildQuiz;window.__S=S;window.__ids=SCENES.map(x=>x.id);"+END)
     pg.route(f'**/apps/{app}.html',lambda r:r.fulfill(body=s,content_type='text/html; charset=utf-8'));pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
     pg.goto(f'http://localhost:{PORT}/apps/{app}.html');pg.wait_for_function('()=>!!window.__open')
-    for sid in ('body','house','weather','in_fridge','in_cupboard','in_wardrobe','in_suitcase','familytree'):
+    for sid in ('body','house','weather','in_fridge','in_cupboard','in_wardrobe','in_suitcase','in_toolbox','familytree'):
       if sid not in pg.evaluate('__ids'): print(app,'no',sid);continue
       seq=[]
       for k in range(6):

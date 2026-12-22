@@ -2284,3 +2284,6 @@ T恤衫	T-shirt
 缺口	chip; notch
 划痕	scratch
 灰尘	dust
+果酱	jam
+卷尺	tape measure
+胶带	adhesive tape

@@ -7,14 +7,16 @@ var APC=/*@@APC@@*/{},APC2=/*@@APC2@@*/{},APB=/\/apps\/[^\/]*$/.test(location.pa
 (function(){var py=/*@@APPY@@*/{};Object.keys(py).forEach(function(t){if(!TILEPY[t])TILEPY[t]=py[t]});
   var px=/*@@APPX@@*/{};Object.keys(px).forEach(function(t){TILEPY[t]=px[t]});
   /* new cards (words that had only a tap zone or a loose small drawing) go to the page of their beginning, all others to 日常动作 */
-  var PG={zb:'body2',zp:'plants',zf:'fruitveg',zn:'w_naturea',zk:'kitchen2',zm:'meatdrink',zc:'clothes2',zo:'home2',zs:'sports',zt:'w_citya',zv:'travel',zd:'w_schoola'},add={w_naturea:['v_ss_spring','v_ss_summer','v_ss_autumn','v_ss_winter']};
+  var PG={zb:'body2',zp:'plants',zf:'fruitveg',zn:'w_naturea',zk:'kitchen2',zm:'meatdrink',zc:'clothes2',zo:'home2',zs:'sports',zt:'w_citya',zv:'travel',zd:'w_schoola',za:'zoo',zh:'vehicles',zl:'life'},add={w_naturea:['v_ss_spring','v_ss_summer','v_ss_autumn','v_ss_winter']};
   /* look-alike words of the new cards: never together, never each other's wrong answer */
-  [['雨','雨天','下雨','雷阵雨'],['闪电','雷阵雨'],['雪','雪天','下雪'],['风','风天','刮风'],['见','见面'],['洗手间','卫生间'],['租房','租客']].forEach(function(g){var i=CONFG.length;CONFG.push(g);g.forEach(function(w){(CONFM[w]=CONFM[w]||[]).push(i)})});
+  [['雨','雨天','下雨','雷阵雨'],['闪电','雷阵雨'],['雪','雪天','下雪'],['风','风天','刮风'],['见','见面'],['洗手间','卫生间'],['租房','租客'],['书','词典']].forEach(function(g){var i=CONFG.length;CONFG.push(g);g.forEach(function(w){(CONFM[w]=CONFM[w]||[]).push(i)})});
   Object.keys(APC).forEach(function(k){var a=APC[k],s=SP[k];
     if(!s){vcard(k,a.w,function(){return ''},{});s=SP[k];var g=PG[k.slice(2,4)]||'daily';(add[g]=add[g]||[]).push(k)}
     if(a.o||a.b)return;   /* Chinese only, or drawing and picture in turn: changed in part 2 */
     var w=WORDS[a.w],old=s.sent;s.sent=a.z;s.tiles=a.t.slice();s.de=a.d;
     if(w&&w.x&&w.x.length===1&&old&&w.x[0][0]===old)w.x[0]=[a.z,a.t.map(function(t){return tilePy(t)}).join(' '),a.d]});
+  /* 表情: 兴奋 never comes together with 高兴, 开心, 满意, and one of these is always in the first frame: let it come there too */
+  SCENES.forEach(function(sc){if(sc.id==='faces'&&sc.slots[0].pool.indexOf('face_11')<0)sc.slots[0].pool=sc.slots[0].pool.concat('face_11')});
   SCENES.forEach(function(sc){if(add[sc.id])sc.slots.forEach(function(sl){sl.pool=sl.pool.concat(add[sc.id].filter(function(k){return sl.pool.indexOf(k)<0}))})})})();
 /* 家谱: portraits (pic/zhv/c/ft_….webp) instead of the drawn figures, in round frames, and a wider tree: the older ones of us in the third row, the younger ones in the fourth */
 var APFT={yeye:[205,150],nainai:[345,150],waigong:[850,150],waipo:[990,150],shushu:[110,345],gugu:[245,345],baba:[440,345],mama:[760,345],jiujiu:[934,345],ayi:[1100,345],

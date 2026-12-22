@@ -29,6 +29,7 @@ PY = {'还好': 'hái hǎo', '尺子': 'chǐ zi', '圆规': 'yuán guī', '有�
       '儿童座椅': 'ér tóng zuò yǐ', '弄弯': 'nòng wān', '铁棍': 'tiě gùn', '举不起': 'jǔ bu qǐ', '扇扇子': 'shān shàn zi', '搬不动': 'bān bu dòng', '猎豹': 'liè bào', '乌龟': 'wū guī',
       '床垫': 'chuáng diàn', '签名': 'qiān míng', '转弯': 'zhuǎn wān', '行驶': 'xíng shǐ', '箭头': 'jiàn tóu', '针': 'zhēn', '青蛙': 'qīng wā', '台': 'tái', '拼好': 'pīn hǎo', '大笑': 'dà xiào',
       '大哭': 'dà kū', '叹气': 'tàn qì', '大喊': 'dà hǎn', '大叫': 'dà jiào', '咬': 'yǎo', '出汗': 'chū hàn', '发抖': 'fā dǒu', '伸出': 'shēn chū', '一座': 'yí zuò', '一层': 'yì céng', '一双': 'yì shuāng',
+      '一年': 'yì nián', '尾巴': 'wěi ba', '零件': 'líng jiàn', '图纸': 'tú zhǐ', '法庭': 'fǎ tíng', '好用': 'hǎo yòng', '一艘': 'yì sōu', '隧道': 'suì dào', '薄': 'báo', '项链': 'xiàng liàn', '打哈欠': 'dǎ hā qian', '看起来': 'kàn qǐ lái', '害羞地': 'hài xiū de', '小时候': 'xiǎo shí hou',
       '核桃': 'hé tao', '门把手': 'mén bǎ shou',
       '兴奋地': 'xīng fèn de', '高兴地': 'gāo xìng de', '开心地': 'kāi xīn de', '满意地': 'mǎn yì de', '难过地': 'nán guò de', '悲伤地': 'bēi shāng de', '失望地': 'shī wàng de', '生气地': 'shēng qì de', '愤怒地': 'fèn nù de',
       '惊讶地': 'jīng yà de', '尴尬地': 'gān gà de',
@@ -39,7 +40,7 @@ PY = {'还好': 'hái hǎo', '尺子': 'chǐ zi', '圆规': 'yuán guī', '有�
 PYFIX = {'短袖T恤': 'duǎn xiù T xù', '疫苗接种证明': 'yì miáo jiē zhòng zhèng míng', '疫苗接种': 'yì miáo jiē zhòng', '戒指': 'jiè zhi', '继子': 'jì zǐ', '子宫': 'zǐ gōng', '滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
 # loose pieces of the page 相似的东西 · 交通 (look_ride), not cards: pic/zhv/c/s_<key>.webp has no background and is drawn in the size of the
 # old piece: key -> (width, height) in the units of the piece, standing on the ground line
-CUT = {'bus': [270, 113.0], 'truck': [200, 100.9], 'bicycle': [96, 59.9], 'motorbike': [110, 60.3], 'train': [520, 142.1], 'boat': [126.0, 115.6]}
+CUT = {'bus': [270, 113.0], 'truck': [200, 100.9], 'bicycle': [96, 59.9], 'motorbike': [110, 60.3], 'train': [520, 142.1], 'boat': [126.0, 115.6], 'car': [150, 55.6], 'taxi': [150, 62.9]}
 def zs(w, t):
     """the Chinese sentence: the tiles and a full stop; a card whose word is a whole phrase (可以刷卡吗？) keeps it as it is"""
     s = ''.join(t)
