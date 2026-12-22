@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""看图: finished pictures on the activity cards. Reads cards.tsv and puts actpic1.js (before the pictures are indexed) and
+actpic2.js (last) into apps/zhv.html; the German → Russian sentences go into tools/rubild/sentences.txt.
+Run after photo/photo.py, before func/func.py; then tools/debild/build.py and tools/rubild/build.py; raise VERSION in sw.js.
+If a card's "also visible" list or word changed: freeze/check.py, and freeze/pick.py if it says CHANGED."""
+import json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+A1 = 'var SCENEWORDS={},PICT={};'
+END = "upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');"
+PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', '洗干净': 'xǐ gān jìng', '走路': 'zǒu lù', '举起来': 'jǔ qǐ lái', '东西': 'dōng xi', '红色的': 'hóng sè de', '天上': 'tiān shàng', '大声': 'dà shēng',
+      '认真': 'rèn zhēn', '热气球': 'rè qì qiú', '他们': 'tā men', '公共汽车': 'gōng gòng qì chē', '客人': 'kè rén', '公司': 'gōng sī', '前进': 'qián jìn', '后面': 'hòu miàn', '慢慢': 'màn màn', '下去': 'xià qù',
+      '今天': 'jīn tiān', '晚上': 'wǎn shang', '每天': 'měi tiān', '练习': 'liàn xí', '爱好': 'ài hào', '喜欢': 'xǐ huan', '比赛': 'bǐ sài', '问题': 'wèn tí', '一个': 'yí gè', '按钮': 'àn niǔ', '瓶子': 'píng zi'}
+def block(t, b): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (t, b, t)
+def strip(s, t): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (t, t), '', s, flags=re.S)
+def main():
+    C = {}; ru = {}
+    for n, l in enumerate(open(os.path.join(HERE, 'cards.tsv'), encoding='utf-8'), 1):
+        if l.startswith('#') or not l.strip(): continue
+        r = l.rstrip('\n').split('\t'); assert len(r) == 7, 'cards.tsv line %d: %d columns' % (n, len(r))
+        k, w, v, t, d, rs, only = r; t = t.split('|')
+        assert os.path.exists(os.path.join(ROOT, 'pic', 'zhv', 'c', k[2:] + '.webp')), 'no picture for ' + k
+        C[k] = {'w': w, 'v': v.split(), 't': t, 'z': ''.join(t) + '。', 'd': d, 'r': rs}
+        if only: C[k]['o'] = 1
+        ru[d] = rs
+    p = os.path.join(ROOT, 'apps', 'zhv.html'); s = open(p, encoding='utf-8').read()
+    s = strip(strip(s, 'zhv-actpic1'), 'zhv-actpic2'); assert s.count(A1) == 1 and s.count(END) == 1
+    j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+    rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
+    s = s.replace(A1, block('zhv-actpic1', rd('actpic1.js').replace('/*@@APC@@*/{}', j(C)).replace('/*@@APPY@@*/{}', j(PY))) + A1)
+    s = s.replace(END, block('zhv-actpic2', rd('actpic2.js')) + END)
+    open(p, 'w', encoding='utf-8').write(s)
+    f = os.path.join(ROOT, 'tools', 'rubild', 'sentences.txt'); t = open(f, encoding='utf-8').read(); have = {l.split('\t')[0] for l in t.split('\n')}
+    add = [a + '\t' + b for a, b in ru.items() if a not in have]
+    if add: open(f, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n' + '\n'.join(add) + '\n')
+    print('apps/zhv.html:', len(C), 'activity cards with finished pictures ·', len(add), 'new Russian sentences')
+if __name__ == '__main__': main()
