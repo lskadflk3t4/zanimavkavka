@@ -387,7 +387,7 @@ nach Hause gehen	идти' домо'й
 Hausarbeit machen	де'лать дома'шние дела'
 kochen	гото'вить
 zu Abend essen	у'жинать
-fernsehen	ви'деть телеви'зор
+fernsehen	смотре'ть телеви'зор
 schlafen	спать
 eine Besprechung haben	проводи'ть совеща'ние
 telefonieren	звони'ть по телефо'ну
@@ -629,7 +629,7 @@ nicht mögen	не люби'ть
 verstecken	пря'тать
 sich vorstellen	вообража'ть
 jemanden beeindrucken	производи'ть впечатле'ние
-durchhalten	наста'ивать
+durchhalten	не сдава'ться
 pflegen	подде'рживать в поря'дке
 messen	измеря'ть
 erwähnen	упомина'ть
@@ -2140,3 +2140,4 @@ der Flicken	запла'та
 die Macke	скол
 der Kratzer	цара'пина
 der Staub	пыль|ж
+die Marmelade	варе'нье

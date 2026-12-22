@@ -14,7 +14,7 @@ var FTACT={'弹钢琴':'sit','下棋':'sit','玩游戏':'sit','上网':'sit','�
   '抱':'stand','吹':'stand','鼓掌':'stand','踢':'stand','挂':'stand','爬':'stand','刷':'stand','撕':'stand','折':'stand','滑倒':'stand'};
 Object.keys(FTACT).forEach(function(a){if(!ACTS[a])ACTS[a]={pose:FTACT[a]}});
 /* materials, patterns, times, seasons and areas are asked for by name only (no "the triangle is left of the metal") */
-var FTQW=['玻璃','金属','木头','布','圆点','条纹','格子','一半','颜色','早上','中午','下午','晚上','半夜','春天','夏天','秋天','冬天','海','海边','沙滩','河','饭馆','快餐','停车场','路口','马路','车站'];
+var FTQW=['玻璃','金属','木头','布','圆点','条纹','格子','一半','颜色','早上','中午','下午','晚上','半夜','春天','夏天','秋天','冬天','海','海边','沙滩','河','卧室','浴室','客厅','厨房','阁楼','地下室','饭馆','快餐','停车场','路口','马路','车站'];
 /* actions too close to tell apart in a picture: never offered as the wrong answer for each other */
 [['听音乐','听'],['看手机','上网','打电话'],['看地图','旅行'],['问路','问','聊天'],['扫','擦','拖地','打扫','刷'],['付款','购物','排队'],['排队','等'],['点菜','指'],['上车','走路'],['脱','戴','穿衣服','试穿'],['停车','开车'],['称','工作'],['修理','工作']].forEach(function(g){var i=CONFG.push(g)-1;g.forEach(function(w){(CONFM[w]=CONFM[w]||[]).push(i)})});
 var FTMW=/*@@FTMW@@*/{},FTD=/*@@FTD@@*/{},FTST=/*@@FTST@@*/{},FTTAG=/*@@FTTAG@@*/{},FTBASE=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/':'pic/zhv/',FTBAD=[];
@@ -36,7 +36,7 @@ var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'�
       if(FTMW[w]){MW['ph_'+b[0]]=FTMW[w];COUNTABLE.push('ph_'+b[0])}}var k='ph_'+b[0];
     if(!SP[k]){SP[k]={k:k,w:w,bw:60,bh:60,c:null,ph:b[0],d:function(){return ''}};if(MW[b[0]])MW[k]=MW[b[0]];if(COUNTABLE.indexOf(b[0])>=0)COUNTABLE.push(k)}if(FTQW.indexOf(w)>=0)SP[k].q=1;return k}
   function hex(c){return c?(COLORS[c]||EXTCOL[c]||null):null}
-  SCENES.forEach(function(sc){var L=FTD[sc.id];if(!L)return;var items=[],spots=[],cols={};
+  SCENES.forEach(function(sc){var L=FTD[sc.id];if(!L)return;var items=[],spots=[],cols={},mix=/^((body|house|weather)$|in_)/.test(sc.id);
     L.forEach(function(ph,i){
       ph.t=ph.t.map(function(t,j){var k=key(t[0]),o=t[5]||{};if(!k)return null;if(o.c&&!hex(o.c))FTBAD.push(o.c);
         items.push({id:'f'+i+'_'+j,s:k,x:0,y:0,nohs:o.x?1:undefined});if(o.c&&hex(o.c)&&!o.x)cols[o.c]=1;
@@ -46,6 +46,8 @@ var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'�
       ph.p=ph.p.map(function(p){var act=ACTS[p[1]]?p[1]:'';if(p[1]&&!act)FTBAD.push(p[1]);if(!by[p[0]]&&!ROLES[p[0]]){if(WORDS[p[0]])ROLES[p[0]]={any:1};else FTBAD.push(p[0])}if(p[6]&&!hex(p[6]))FTBAD.push(p[6]);
         var sp={x:0,y:0,acts:act?[act]:[],roles:[p[0]]},ob=-1;if(p[7])ph.t.forEach(function(u,n){if(ob<0&&SP[u.k].w===p[7])ob=n});spots.push(sp);return {sp:sp,act:act,b:[p[2],p[3],p[4]-p[2],p[5]-p[3]],top:hex(p[6]),ob:ob,f:p[8]||''}});
       ph.s=(ph.s||[]).map(function(w){return by[w]&&by[w][1]<9?by[w][0]:WORDS[w]?'z:'+w:(FTBAD.push(w),null)}).filter(Boolean)});
+    /* 身体, 房子, 天气 and the look-inside pages: the big pictures take turns with the drawn version (photo2.js) */
+    if(mix){sc.ftx=L;sc.ftspots=spots;if(sc.id==='weather')sc.at='外面';return}   /* 奶奶在外面散步, not 在天气 */
     Object.keys(cols).forEach(function(c,n){if(items.length)items.push({id:'fc'+n,s:items[0].s,x:0,y:0,w:c})});
     sc.ft=L;sc.items=items;sc.slots=[];sc.spots=spots;sc.vb=[0,0,1200,800];sc.nocol=1;delete sc.shuffle;delete sc.variants;
     sc.bg=function(inst){return ftImg(inst)}});

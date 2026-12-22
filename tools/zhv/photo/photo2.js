@@ -24,6 +24,24 @@ function ftPick(scene,seed,focus){var n=scene.ft.length,k=scene.id,st=ftLast[k];
 var generateFt=generate;
 generate=function(scene,seed,focus){if(!scene.ft||!scene.ft.length)return generateFt(scene,seed,focus);
   var inst=ftMake(scene,ftPick(scene,seed,focus),seed);if(typeof pxFix==='function')pxFix(inst);if(typeof vAmb==='function')vAmb(inst);return inst};
+/* pages that have a drawn version and big pictures (sc.ftx: 身体, 房子, 天气, 衣柜 …): drawing, picture, (next picture,) drawing … – every new number is
+   the next turn, the same number shows the same one again. A few words asked for on purpose decide first: a version that shows most of them.
+   With a word level chosen, 天气 and the look-inside pages show their drawings only (they are made for the level).
+   ftxFull: on 身体 and the look-inside pages the drawings go once the pictures show nearly all of their words; they come only for a word
+   that no picture has. */
+var ftxSc={},ftxLast={};
+function ftxScene(sc){var p=ftxSc[sc.id];if(!p){p=ftxSc[sc.id]=Object.create(sc);p.ft=sc.ftx;p.vb=[0,0,1200,800];p.nocol=1;p.variants=p.shuffle=undefined;p.bg=function(inst){return ftImg(inst)}}return p}
+var ftxFullC={};
+function ftxFull(sc){if(ftxFullC[sc.id]==null){var D=SCENEWORDS[sc.id]||[],n=0,P=ftxScene(sc),W=sc.ftx.map(function(p,i){return ftWordsOf(P,i)});D.forEach(function(w){if(W.some(function(o){return o[w]}))n++});
+  ftxFullC[sc.id]=/^(body$|in_)/.test(sc.id)&&D.length>0&&n>=D.length*.85}return ftxFullC[sc.id]}
+function ftxTurn(sc,seed,focus){var n=sc.ftx.length+1,st=ftxLast[sc.id],i,c=[],o,m=0;if((sc.inside||sc.id==='weather')&&typeof wBand==='function'&&wBand())return 0;if(st&&st.s===seed)return st.i;
+  if(!S.ftx)S.ftx={};i=S.ftx[sc.id]==null?Math.floor(Math.random()*n):(S.ftx[sc.id]+1)%n;if(!i&&ftxFull(sc))i=1;
+  if(focus&&focus.length&&focus.length<=4){for(o=0;o<n;o++){var W=o?ftWordsOf(ftxScene(sc),o-1):null,D=SCENEWORDS[sc.id]||[];c[o]=focus.filter(function(f){return o?W[f]:D.indexOf(f)>=0}).length;m=Math.max(m,c[o])}
+    for(o=0;o<n&&c[i]<m;o++)i=(i+1)%n}
+  S.ftx[sc.id]=i;ftxLast[sc.id]={s:seed,i:i};return i}
+var generateFtx=generate;
+generate=function(scene,seed,focus){var i=scene.ftx&&!scene.ft&&(typeof FZON==='undefined'||FZON)?ftxTurn(scene,seed,focus):0;if(!i)return generateFtx(scene,seed,focus);
+  var inst=ftMake(ftxScene(scene),i-1,seed);if(typeof pxFix==='function')pxFix(inst);return inst};
 var renderSceneFt=renderScene;renderScene=function(inst){return inst.ftp?ftImg(inst):renderSceneFt(inst)};
 function ftThumb(inst){return inst.ftp?ftImg(inst,1):renderScene(inst)}
 /* A person in a real picture is not the generator's figure: what that figure would hold (book, cup, thought clock) is not
@@ -38,7 +56,7 @@ if(typeof pxOKref==='function'){var pxOKrefFt=pxOKref;pxOKref=function(e){return
 /* look inside (fridge, cupboard, wardrobe, suitcase, toolbox) also from a real picture */
 if(typeof WINSIDE!=='undefined')Object.keys(SP).forEach(function(k){var b=SP[k].ph;if(b&&WINSIDE[b])WINSIDE[k]=WINSIDE[b]});
 /* keep all pictures for offline use: fetched one after another, the service worker stores them */
-function ftAll(){var a=[];SCENES.forEach(function(sc){(sc.ft||[]).forEach(function(p){a.push(FTBASE+p.f+'.webp');a.push(FTBASE+'t/'+p.f+'.webp')})});return a}
+function ftAll(){var a=[];SCENES.forEach(function(sc){(sc.ft||sc.ftx||[]).forEach(function(p){a.push(FTBASE+p.f+'.webp');a.push(FTBASE+'t/'+p.f+'.webp')})});return a}
 function ftSave(btn){var a=ftAll(),n=0,bad=0,t=btn.textContent;btn.disabled=true;(function next(){if(n>=a.length){btn.disabled=false;btn.textContent=bad?('⚠ '+(a.length-bad)+' / '+a.length):'✓ '+t.replace(/^\S+\s/,'');try{localStorage.setItem('zhv-pic-saved',bad?'':String(a.length))}catch(e){}return}
   btn.textContent='⬇ '+Math.round(n/a.length*100)+' %';fetch(a[n++],{cache:'force-cache'}).then(function(r){if(!r.ok)bad++;return r.blob()}).catch(function(){bad++}).then(next)})()}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#ftsave');if(b)ftSave(b)});
@@ -138,7 +156,7 @@ function ftXPick(t,inst,used,A){var ph=inst.ftp;if(!ph||used['x:'+t])return null
   if(t==='whereis'){var lo=ph.loc||FTLOC[inst.scene.id];if(!lo||lo==='-'||!ftStW(lo)||!A(ftStW(lo)))return null;used['x:'+t]=1;return {t:'scene',word:ftStW(lo),box:box,_v:lo}}
   if(t==='season'||t==='time'||t==='weather'||t==='atmo'){var g=(ph.g||[]).filter(function(w){return FTTAG[w]&&FTTAG[w].k===t&&ftStW(w)&&A(ftStW(w))})[0];if(!g)return null;used['x:'+t]=1;return {t:'scene',word:ftStW(g),box:box,_v:g}}
   var th=ftThings(inst);
-  if(t==='near'){var c=[];function side(a,b){var A0=a.box,B0=b.box,oy=Math.min(A0[1]+A0[3],B0[1]+B0[3])-Math.max(A0[1],B0[1]),ox=Math.min(A0[0]+A0[2],B0[0]+B0[2])-Math.max(A0[0],B0[0]);
+  if(t==='near'){if(inst.scene.id==='body')return null;var c=[];function side(a,b){var A0=a.box,B0=b.box,oy=Math.min(A0[1]+A0[3],B0[1]+B0[3])-Math.max(A0[1],B0[1]),ox=Math.min(A0[0]+A0[2],B0[0]+B0[2])-Math.max(A0[0],B0[0]);
       return oy>=0.4*Math.min(A0[3],B0[3])&&ox<=0.15*Math.min(A0[2],B0[2])}
     th.forEach(function(e){var d=th.filter(function(x){return x!==e&&x.word!==e.word}).map(function(x){return [ftGap(e,x),x]}).sort(function(a,b){return a[0]-b[0]});
       if(d.length>=4&&d[0][0]<40&&side(e,d[0][1])&&d[1][0]>=Math.max(60,d[0][0]*2.5)&&A(d[0][1].word)&&!used['n:'+d[0][1].word])c.push([e,d[0][1]])});
