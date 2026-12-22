@@ -2409,3 +2409,137 @@ Der Arzt stellt Oma ein Rezept aus.	Врач выписал бабушке ре�
 Die Krankenschwester gibt den Kindern Gesundheitserziehung.	Медсестра проводит для детей урок здоровья.
 Die Arbeiter reinigen die Straße für die öffentliche Gesundheit.	Рабочие убирают улицу ради общественного здоровья.
 Oma bekommt im Krankenhaus eine Infusion.	Бабушке в больнице ставят капельницу.
+Früher war Opa jung.	Раньше дедушка был молодым.
+Früher hatte Opa keine weißen Haare.	Раньше у дедушки не было седых волос.
+Die kleine Schwester hat den Keks geteilt.	Младшая сестра разделила печенье.
+Der Keks ist groß, ich gebe dir die Hälfte ab.	Печенье большое, я отдам тебе половину.
+Papa bringt dem kleinen Bruder bei, die Schuhe zu binden.	Папа учит младшего брата завязывать шнурки.
+Dem kleinen Bruder tut das Knie weh.	У младшего брата болит колено.
+In unserer Klasse sind viele Schüler.	В нашем классе много учеников.
+Diese Vögel sind so süß, ich mag Vögel sehr.	Эти птицы такие милые, я очень люблю птиц.
+Auf dem Tisch liegen ein paar Yuan.	На столе лежит несколько юаней.
+Auf dem Tisch liegt etwas Geld.	На столе лежит немного денег.
+Mit Geld kann man viele Dinge kaufen.	За деньги можно купить много вещей.
+Hier hast du einen Yuan, kauf dir Süßigkeiten.	Вот тебе один юань, купи себе конфет.
+Der große Bruder hat viele Hobbys.	У старшего брата много хобби.
+Die große Schwester lernt Chinesisch.	Старшая сестра учит китайский язык.
+Sie lernt bei einer Lehrerin Chinesisch.	Она учит китайский язык с учительницей.
+Papa benutzt eine Schere, um das Paket zu öffnen.	Папа пользуется ножницами, чтобы открыть коробку.
+Papa kann eine Schere benutzen.	Папа умеет пользоваться ножницами.
+Mama nimmt das Baby mit nach draußen.	Мама берёт ребёнка с собой на улицу.
+Mama trägt eine Tasche mit sich.	Мама носит с собой сумку.
+Oma geht zuerst.	Сначала идёт бабушка.
+Der kleine Bruder pflanzt Blumen.	Младший брат сажает цветы.
+Die anderen sind alle fröhlich.	Все другие люди веселятся.
+Andere unterhalten sich, sie steht allein da.	Другие болтают, а она стоит одна.
+Mama möchte das rote oder das grüne Kleid anziehen.	Мама хочет надеть красное или зелёное платье.
+Mama weiß nicht, ob sie das rote oder das grüne Kleid anziehen soll.	Мама не знает, надеть красное или зелёное платье.
+Die große Schwester wählt einen Kuchen aus.	Старшая сестра выбирает торт.
+Die große Schwester hat sich einen Kuchen ausgesucht.	Старшая сестра подобрала себе торт.
+Sie entscheidet sich für diesen Kuchen.	Она решает купить этот торт.
+Das sind ein Blatt Papier und ein Ticket.	Это лист бумаги и билет.
+Das sind ein Fisch und eine Hose.	Это рыба и брюки.
+Hier sind drei Fahrzeuge.	Здесь три машины.
+Das sind ein Paar Schuhe und ein Paar Essstäbchen.	Это пара обуви и пара палочек.
+Hier sind drei Tiere.	Здесь три животных.
+Die große Schwester gewinnt den Wettkampf.	Старшая сестра выигрывает соревнование.
+Die Kisten sind schwer, mach die Tür nicht zu!	Коробки тяжёлые, не закрывай дверь!
+Der kleine Bruder läuft sofort hinaus.	Младший брат сразу выбегает.
+Mama hat das Spiel beendet.	Мама закончила игру.
+Mama hat das Puzzle fertiggestellt.	Мама завершила сборку пазла.
+Der Rahmen ist leer, ich habe kein Foto.	Рамка пустая, у меня нет фотографии.
+Der kleine Bruder nimmt an ihrem Spiel teil.	Младший брат участвует в их игре.
+Der kleine Bruder schließt sich ihnen an.	Младший брат присоединяется к ним.
+Die große Schwester hat eine gute Methode gefunden.	Старшая сестра нашла хороший способ.
+Die große Schwester hat das Problem gelöst.	Старшая сестра решила проблему.
+Der große Bruder strengt sich beim Lernen sehr an.	Старший брат очень старается в учёбе.
+Das ist eine Sendung über das Kochen.	Это передача о кулинарии.
+Du gehst mit einem Fisch spazieren, du bist so seltsam.	Ты гуляешь с рыбкой, ты такой странный.
+Papa hat zugestimmt.	Папа согласился.
+Papa hat ihren Vorschlag angenommen.	Папа принял её предложение.
+Ich bin mit diesem Plan nicht einverstanden.	Я не согласна с этим планом.
+Die große Schwester lehnt es ab zu unterschreiben.	Старшая сестра отказывается подписывать.
+Der Klang der Glocke ist sehr laut.	Звук колокола очень громкий.
+Mama kümmert sich um den kleinen Bruder.	Мама заботится о младшем брате.
+Mama kümmert sich sehr um den kleinen Bruder.	Мама очень заботится о младшем брате.
+Die Lehrerin sagt: „Du bist klug.“	Учительница говорит: «Ты умная».
+Plötzlich springt eine Katze heraus.	Вдруг выпрыгивает кошка.
+Endlich ist Papa an der Reihe.	Наконец подошла очередь папы.
+Der kleine Bruder sagt: „Ich weine nicht gern.“	Младший брат говорит: «Я не люблю плакать».
+Mama hat vergessen, den Regenschirm mitzunehmen.	Мама забыла взять зонт.
+Mama vergleicht zwei Melonen.	Мама сравнивает две дыни.
+Die kleine Schwester malt sehr sorgfältig.	Младшая сестра рисует очень старательно.
+Die kleine Schwester konzentriert sich auf das Malen.	Младшая сестра сосредоточилась на рисунке.
+Der Teller ist leer, ich habe solchen Hunger!	Тарелка пустая, я так хочу есть!
+Opa findet: Gesundheit ist das Wichtigste.	Дедушка считает: здоровье важнее всего.
+Die große Schwester übt jeden Tag Gitarre.	Старшая сестра каждый день тренируется играть на гитаре.
+Die kleine Schwester sagt: „Sei nicht traurig.“	Младшая сестра говорит: «Не грусти».
+Der große Bruder ist erkältet und meldet sich krank.	Старший брат простудился и отпрашивается с работы.
+Der kleine Bruder interessiert sich sehr für Ameisen.	Младший брат очень интересуется муравьями.
+Die große Schwester studiert im Ausland.	Старшая сестра учится за границей.
+Die kleine Schwester findet das sehr gut.	Младшая сестра думает, что это очень хорошо.
+Auf dem Globus sind viele Länder.	На глобусе много стран.
+Später wurde er erwachsen.	Позже он стал взрослым.
+Später wird er groß sein.	Потом он будет высоким.
+Der Junge wächst schnell auf.	Мальчик быстро растёт.
+Am Wochenende ruhen wir uns im Park aus.	В выходные мы отдыхаем в парке.
+Am Abend des Festes ist viel los.	Вечером в праздник очень оживлённо.
+Sie heiraten heute.	Они сегодня женятся.
+Im Fernsehen laufen die Nachrichten.	По телевизору идут новости.
+Ich habe eine E-Mail bekommen.	Я получил электронное письмо.
+Die große Schwester geht ins Internet.	Старшая сестра выходит в интернет.
+Papa trainiert zu Hause.	Папа занимается дома физкультурой.
+Der Schuh steht selten im Kasten.	Кроссовка редко лежит в ящике.
+Diese Kästen werden kaum benutzt.	Эти ящики едва используются.
+Der Schuh steht nie im Kasten.	Кроссовка никогда не лежит в ящике.
+Der kleine Bruder hat viele Murmeln.	У младшего брата есть много стеклянных шариков.
+Die kleine Schwester weiß die Antwort.	Младшая сестра знает ответ.
+Papa und Mama planen eine Reise.	Папа и мама планируют поездку.
+Sie organisieren gerade eine Reise.	Они организуют поездку.
+Mama ordnet Unterlagen.	Мама разбирает документы.
+Papa macht abends Überstunden.	Папа вечером работает сверхурочно.
+Mama erinnert den kleinen Bruder an das Mittagessen.	Мама напоминает младшему брату про обед.
+Sie nehmen an einem Pferderennen teil.	Они участвуют в скачках.
+Die große Schwester fühlt den Wind.	Старшая сестра чувствует ветер.
+Die kleine Schwester bekommt gern Post.	Младшая сестра любит получать почту.
+Oma hat einen Kuchen mitgebracht.	Бабушка принесла с собой пирог.
+Opa hat einen Witz erzählt.	Дедушка рассказал шутку.
+Er übersetzt für sie.	Он переводит для них.
+Papa überlegt seinen nächsten Zug.	Папа обдумывает следующий ход.
+Mama bezahlt mit der Kreditkarte.	Мама платит кредитной картой.
+Man kann mit der Kreditkarte bezahlen.	Можно платить кредитной картой.
+Mama bezahlt im Supermarkt.	Мама платит в супермаркете.
+Die große Schwester begleitet Oma zum Arzt.	Старшая сестра сопровождает бабушку к врачу.
+Der Kellner bietet Papa Getränke an.	Официант предлагает папе напитки.
+Papa schaut sich ein Fußballspiel an.	Папа смотрит футбольный матч.
+In dem Hut erscheint ein Kaninchen.	В шляпе появляется кролик.
+Er schlägt Mama vor, dieses Buch zu lesen.	Он советует маме прочитать эту книгу.
+Er empfiehlt Mama ein Buch.	Он рекомендует маме книгу.
+Die Kugeln im Glas haben zugenommen.	Количество шариков в банке увеличилось.
+Die Zahl der Kugeln im Glas hat sich verringert.	Количество шариков в банке уменьшилось.
+Der große Bruder beweist es mit dem Schuh.	Старший брат доказывает это с помощью ботинка.
+Wer eine Karte hat, darf eintreten.	Входить может тот, у кого есть билет.
+Sie warten an der Tür, um einzutreten.	Они ждут у двери, чтобы войти.
+Mama und der kleine Bruder unterstützen diese Mannschaft.	Мама и младший брат поддерживают эту команду.
+Sie haben sich vereinigt.	Они объединились.
+Ich habe dich nicht verstanden, sag das noch einmal.	Я не расслышал, скажи это ещё раз.
+Er hält sich hier eine Weile auf.	Он некоторое время пребывает здесь.
+Die große Schwester reist gern allein.	Старшая сестра любит путешествовать одна.
+Opa beobachtet mit dem Fernglas Tiere.	Дедушка наблюдает в бинокль за животными.
+Die Musik klingt sehr schön.	Музыка звучит очень красиво.
+Die Öffnungszeiten beginnen, er schließt die Tür auf.	Начинаются часы работы, он открывает дверь.
+Der Laden macht heute einen Räumungsverkauf.	Сегодня в магазине распродажа.
+Er verkauft Tomaten im Großhandel.	Он занимается оптовой торговлей помидорами.
+Dieser Laden gehört zum Einzelhandel.	Этот магазин занимается розничной торговлей.
+Er stellt Kleidung aus.	Он выставляет одежду.
+Opa schlägt ein Wort im Buch nach.	Дедушка ищет слово в справочнике.
+Ich möchte parken, habe aber kein Kleingeld.	Я хочу припарковаться, но у меня нет мелочи.
+In der Hand liegt etwas Kleingeld.	В руке немного мелочи.
+Mama gibt dem kleinen Bruder Taschengeld.	Мама даёт младшему брату карманные деньги.
+Das Einkommen des Arbeiters ist diesen Monat hoch.	В этом месяце у рабочего высокий доход.
+Papa hat einen Bonus bekommen.	Папа получил премию.
+Der große Bruder hat Papa das Geld zurückgezahlt.	Старший брат вернул папе долг.
+Fünf Aktionäre teilen sich einen Kuchen.	Пять акционеров делят торт.
+Die Aktionäre bekommen ihre Dividende.	Акционеры получают дивиденды.
+Das ist die Notreserve unserer Familie.	Это резервный фонд нашей семьи.
+Der kleine Bruder möchte noch Suppe.	Младший брат хочет ещё супа.
