@@ -8,7 +8,7 @@ var APC=/*@@APC@@*/{},APB=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/
   var px=/*@@APPX@@*/{};Object.keys(px).forEach(function(t){TILEPY[t]=px[t]});
   var pool=[];Object.keys(APC).forEach(function(k){var a=APC[k],s=SP[k];
     if(!s){vcard(k,a.w,function(){return ''},{});s=SP[k];pool.push(k)}
-    if(a.o)return;   /* Chinese only: changed in part 2 */
+    if(a.o||a.b)return;   /* Chinese only, or drawing and picture in turn: changed in part 2 */
     var w=WORDS[a.w],old=s.sent;s.sent=a.z;s.tiles=a.t.slice();s.de=a.d;
     if(w&&w.x&&w.x.length===1&&old&&w.x[0][0]===old)w.x[0]=[a.z,a.t.map(function(t){return tilePy(t)}).join(' '),a.d]});
   SCENES.forEach(function(sc){if(sc.id==='daily')sc.slots.forEach(function(sl){pool.forEach(function(k){if(sl.pool.indexOf(k)<0)sl.pool.push(k)})})})})();

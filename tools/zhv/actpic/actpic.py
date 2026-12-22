@@ -17,7 +17,12 @@ PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', 
       '结果': 'jié guǒ', '数字': 'shù zì', '贝壳': 'bèi ké', '太空': 'tài kōng', '留下深刻印象': 'liú xià shēn kè yìn xiàng', '乐队': 'yuè duì', '墓': 'mù', '牌': 'pái', '倒了': 'dǎo le',
       '苍蝇拍': 'cāng ying pāi', '苍蝇': 'cāng ying', '于': 'yú', '胶水': 'jiāo shuǐ', '远方': 'yuǎn fāng', '收银员': 'shōu yín yuán', '栏杆': 'lán gān', '小河': 'xiǎo hé', '蹦床': 'bèng chuáng',
       '工地': 'gōng dì', '下水': 'xià shuǐ', '果酱': 'guǒ jiàng', '种子': 'zhǒng zi', '踩到': 'cǎi dào', '香蕉皮': 'xiāng jiāo pí', '烟花': 'yān huā', '铁球': 'tiě qiú', '小羊': 'xiǎo yáng',
-      '成': 'chéng', '树根': 'shù gēn', '得了': 'dé le', '一次': 'yí cì'}
+      '成': 'chéng', '树根': 'shù gēn', '得了': 'dé le', '一次': 'yí cì',
+      '为基础': 'wéi jī chǔ', '互相': 'hù xiāng', '亚洲': 'yà zhōu', '体积': 'tǐ jī', '做好': 'zuò hǎo', '冰柱': 'bīng zhù', '响': 'xiǎng', '坡道': 'pō dào', '孤单': 'gū dān',
+      '学过': 'xué guò', '弄湿': 'nòng shī', '弹': 'tán', '恐龙': 'kǒng lóng', '打翻': 'dǎ fān', '收拾': 'shōu shi', '歌': 'gē', '去世': 'qù shì', '水波': 'shuǐ bō',
+      '漏水': 'lòu shuǐ', '澳大利亚': 'ào dà lì yà', '的时候': 'de shí hou', '矿': 'kuàng', '终点': 'zhōng diǎn', '美洲': 'měi zhōu', '质量': 'zhì liàng', '踩': 'cǎi', '进': 'jìn',
+      '队长': 'duì zhǎng', '雪球': 'xuě qiú', '非洲': 'fēi zhōu', '香水': 'xiāng shuǐ', '首': 'shǒu', '还抱': 'hái bào', '推倒': 'tuī dǎo', '倒下': 'dǎo xià', '一块': 'yí kuài',
+      '种树': 'zhòng shù'}
 # pinyin of a tile that is wrong in the app itself (replaced, not only added)
 PYFIX = {'滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
 def block(t, b): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (t, b, t)
@@ -30,7 +35,9 @@ def main():
         k, w, v, t, d, rs, only = r; t = t.split('|')
         assert os.path.exists(os.path.join(ROOT, 'pic', 'zhv', 'c', re.sub('^v_', '', k) + '.webp')), 'no picture for ' + k
         C[k] = {'w': w, 'v': v.split(), 't': t, 'z': ''.join(t) + '。', 'd': d, 'r': rs}
-        if only: C[k]['o'] = 1
+        assert set(only.split()) <= {'zh', 'both'}, 'cards.tsv line %d: %s' % (n, only)
+        if 'zh' in only: C[k]['o'] = 1
+        if 'both' in only: C[k]['b'] = 1   # drawing and picture in turn
         ru[d] = rs
     p = os.path.join(ROOT, 'apps', 'zhv.html'); s = open(p, encoding='utf-8').read()
     s = strip(strip(s, 'zhv-actpic1'), 'zhv-actpic2'); assert s.count(A1) == 1 and s.count(END) == 1

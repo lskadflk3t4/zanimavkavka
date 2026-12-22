@@ -2663,3 +2663,130 @@ Die kleine Schwester füttert ein Lamm.	Младшая сестра кормит
 Mama deckt das Geheimnis unter dem Tuch auf.	Мама раскрывает секрет под тканью.
 Der König herrscht über das Land.	Король правит страной.
 Das Eis hat sich in zwei Teile gespalten.	Лёд раскололся на две части.
+Das Paket geht an die Lieferadresse.	Посылка едет на адрес доставки.
+Auf dem Paket steht die Bestellnummer.	На посылке есть номер заказа.
+Auf dieser Plattform gibt es viele Läden.	На этой платформе много магазинов.
+In der Favoritenliste sind drei Produkte.	В списке избранного три товара.
+Ein Schuh fehlte, der Laden hat ihn nachgeliefert.	Одной кроссовки не хватало, магазин её допоставил.
+Er legt den Preis der Teekannen fest.	Он устанавливает цену на чайники.
+Er hat Nervenschmerzen im Arm.	У него невралгия в руке.
+Links steht die Magermilch.	Слева обезжиренное молоко.
+Links steht die Vollmilch.	Слева цельное молоко.
+Der Pazifik liegt zwischen Asien und Amerika.	Тихий океан лежит между Азией и Америкой.
+Der Atlantik liegt zwischen Amerika und Afrika.	Атлантический океан лежит между Америкой и Африкой.
+Der Indische Ozean liegt zwischen Afrika und Australien.	Индийский океан лежит между Африкой и Австралией.
+Hier liegen mehrere zehntausend Münzen.	Здесь несколько десятков тысяч монет.
+Ich bin groß, ich bin 1,80 m groß.	Я высокий, мой рост — метр восемьдесят.
+Wenn es regnet, hat Mama einen Schirm.	Если пойдёт дождь, у мамы есть зонт.
+Die Wurst wurde von dem Hund gefressen.	Колбаса была съедена собакой.
+Opa hat für die kleine Schwester ein Häuschen gebaut.	Дедушка сделал для младшей сестры домик.
+Um den Wettkampf zu gewinnen, trainiert die große Schwester jeden Tag.	Чтобы выиграть соревнование, старшая сестра каждый день тренируется.
+Die Blume braucht dringend Wasser.	Цветок очень нуждается в воде.
+Beim Radfahren soll man einen Helm tragen.	На велосипеде нужно быть в шлеме.
+Bei Rot muss man anhalten.	На красный свет надо остановиться.
+Ich komme bestimmt hinauf.	Я обязательно поднимусь наверх.
+Der große Bruder steht erst mittags auf.	Старший брат встал только в полдень.
+Der kleine Bruder hat wieder Milch verschüttet.	Младший брат опять пролил молоко.
+Der orange Kürbis ist noch größer.	Оранжевая тыква ещё больше.
+Je weiter der Schneeball rollt, desto größer wird er.	Чем дальше катится снежный ком, тем он больше.
+Papa sagt: „Natürlich darfst du!“	Папа говорит: «Конечно, можно!»
+Der kleine Bruder meint, dass die Wolke wie ein Hase aussieht.	Младший брат считает, что облако похоже на кролика.
+Wir wollen an diesen Ort fahren.	Мы хотим поехать в это место.
+Mama trägt nicht nur den Einkauf, sondern auch das Kind.	Мама несёт не только покупки, но и ребёнка.
+Mama hat eingekauft, außerdem trägt sie das Kind.	Мама купила продукты, кроме того, она несёт ребёнка.
+In der Schultasche ist der Notfallkontakt.	В рюкзаке лежит контакт для экстренной связи.
+Die Ärztin gibt dem großen Bruder das Gesundheitszeugnis.	Врач выдала старшему брату медицинскую справку.
+Er füllt den Visumantrag aus.	Он заполняет заявление на визу.
+Sie hat die Reisegenehmigung und darf in die Berge.	У неё есть разрешение на поездку, ей можно в горы.
+Auf dem Reiseplan stehen Flugzeug und Zug.	В маршруте поездки есть самолёт и поезд.
+Das ist ein Inlandsflug.	Это внутренний рейс.
+Die kleine Schwester ist bereit, Papa beim Fegen zu helfen.	Младшая сестра готова помочь папе подметать.
+Papa plant, angeln zu gehen.	Папа планирует поехать на рыбалку.
+Eigentlich ist das ein Kätzchen.	На самом деле это котёнок.
+Das Seil ist in drei Abschnitte gerissen.	Верёвка разорвалась на три части.
+In letzter Zeit habe ich viel zu tun.	В последнее время я очень занят.
+Mama verlangt, dass der kleine Bruder das Spielzeug aufräumt.	Мама требует, чтобы младший брат убрал игрушки.
+Das ist eine gute Gelegenheit.	Это хорошая возможность.
+In welcher Beziehung stehen sie zueinander?	В каких они отношениях?
+Das ist ein Buch über Dinosaurier.	Это книга о динозаврах.
+Sie lernen sich gegenseitig besser verstehen.	Они учатся лучше понимать друг друга.
+Der rechte Baum ist klar zu sehen.	Дерево справа ясно видно.
+Frag jemand anderen, das weiß ich nicht genau.	Спроси кого-нибудь другого, я точно не знаю.
+Die große Schwester wählt ihr Wahlfach.	Старшая сестра выбирает предмет по выбору.
+Er hat viel Berufserfahrung.	У него большой опыт работы.
+Beim Reparieren sammelt man die nötige Praxiserfahrung.	Ремонт даёт практический опыт.
+Die große Schwester hat das Bewerbungsschreiben fertig.	Старшая сестра написала сопроводительное письмо.
+Bitte füllen Sie das Bewerbungsformular aus.	Пожалуйста, заполните анкету.
+Papa arbeitet Vollzeit.	У папы полная занятость.
+Mama ist warm angezogen, jedoch ist es heiß.	Мама тепло одета, однако на улице жарко.
+Es regnete, daraufhin spielten sie drinnen weiter.	Пошёл дождь, после этого они играли дома.
+Papa hat jetzt einen Hund, von da an war er nicht mehr einsam.	У папы появилась собака, с тех пор он не одинок.
+Seit er den Baum gepflanzt hat, sind viele Jahre vergangen.	С тех пор как он посадил дерево, прошло много лет.
+Dieses Haus basiert auf Stein.	Этот дом основывается на камне.
+Die Straßenarbeiten werden gerade durchgeführt.	Сейчас осуществляют ремонт дороги.
+Alle zahlen gemeinsam in den Fonds ein.	Все вместе вкладывают деньги в фонд.
+Der Fondsmanager lässt das Geld wachsen.	Управляющий фондом помогает деньгам расти.
+Opas Geldanlage bringt den erhofften Ertrag.	Вложения дедушки приносят прибыль.
+Die Rendite dieser Anlage ist hoch.	Доходность этого вложения высокая.
+Sie übernimmt für Oma die Vermögensverwaltung.	Она занимается для бабушки управлением активами.
+Das Portfolio verteilt man auf mehrere Körbe.	Портфель не кладут в одну корзину.
+Ihr Niveau beim Klettern ist verschieden.	Их уровень в скалолазании разный.
+In den drei Körben sind insgesamt viele Äpfel.	В трёх корзинах всего много яблок.
+Fünf Wörter bilden einen Satz.	Пять слов — это предложение.
+Die kleine Schwester lässt Oma sitzen.	Младшая сестра позволяет бабушке сесть.
+Zuerst tritt der kleine Bruder auf den orangen Stein.	Сначала младший брат наступает на оранжевый камень.
+Als Papa essen wollte, klingelte das Telefon.	Когда папа хотел поесть, зазвонил телефон.
+Die Rampe ermöglicht ihm den Eintritt.	Пандус даёт ему возможность войти.
+Mama hat Opa erwähnt.	Мама упомянула дедушку.
+Sobald ein Stein kippt, fallen alle.	Как только упадёт одна костяшка, упадут все.
+Die große Schwester übernimmt die Rolle der Kapitänin.	Старшая сестра принимает должность капитана команды.
+Der Stock scheint gebrochen zu sein.	Кажется, палка сломана.
+Schwarze Wolken bedeuten Regen.	Чёрная туча значит, что будет дождь.
+Er hat Aktien verkauft.	Он продал акции.
+Er hat Aktien gekauft.	Он купил акции.
+Opa hat bei der Bank ein Guthaben.	У дедушки есть вклад в банке.
+Das alles gehört zum Vermögen.	Всё это — его имущество.
+Diesen Monat sind die Ausgaben hoch.	В этом месяце большие расходы.
+Das Guthaben bringt kleine Zinsen.	Вклад приносит небольшие проценты.
+Auch der kleine Bruder trägt etwas bei.	Младший брат тоже вносит вклад.
+Er drückt mit den Händen Trauer aus.	Он выражает грусть руками.
+Am Dach haben sich Eiszapfen gebildet.	Под крышей образовались сосульки.
+Papa erledigt die Reparatur am Wasserrohr.	Папа справляется с протечкой.
+Die große Schwester behandelt den Vogel sanft.	Старшая сестра бережно обращается с птицей.
+Wie schön die Sonne ist!	Как красиво солнце!
+Die Wellen betreffen alle drei Enten.	Волны касаются всех трёх уточек.
+Nehmen wir an, ich könnte fliegen.	Предположим, я умею летать.
+Der kleine Bruder neigt zum Kuchen.	Младший брат склонен выбрать торт.
+Er behauptet, dass der Fisch riesig ist.	Он заявляет, что рыба огромная.
+Mama hat etwas dagegen, dass er raucht.	Мама возражает против курения.
+Guten Tag, meine Zimmernummer ist …	Здравствуйте, мой номер комнаты — …
+Der Arbeiter zahlt die Einkommensteuer.	Рабочий платит подоходный налог.
+Vom Lohn des Arbeiters geht die Lohnsteuer ab.	С зарплаты рабочего берут налог на зарплату.
+Große Firmen zahlen die Körperschaftsteuer.	Большие фирмы платят налог на прибыль.
+Beim Einkaufen zahlt man die Mehrwertsteuer.	При покупке платят налог на добавленную стоимость.
+Der kleine Laden zahlt die Umsatzsteuer.	Маленький магазин платит налог с оборота.
+Auf Wein und Parfüm gibt es die Verbrauchsteuer.	На вино и духи есть акциз.
+Der alte Mann ist gestorben, die Familie zahlt die Erbschaftsteuer.	Старик умер, семья платит налог на наследство.
+Außer dem kleinen Bruder haben alle einen Schirm.	Кроме младшего брата, у всех есть зонты.
+Papa beeinflusst die kleine Schwester, auch sie liest gern.	Папа влияет на младшую сестру: она тоже любит читать.
+Mama baut das Regal laut Anleitung.	Мама собирает полку согласно инструкции.
+Das Puzzle ist fast fertig.	Пазл почти готов.
+Er spielt hauptsächlich die großen Rollen.	Он главным образом играет большие роли.
+Sie sind nicht in derselben Klassenstufe.	У них разный год обучения.
+Für teure Geschenke zahlt man die Schenkungsteuer.	За дорогие подарки платят налог на дарение.
+Für dieses Haus zahlt man die Grundsteuer.	За этот дом платят земельный налог.
+Wer eine Villa hat, zahlt die Vermögensteuer.	Владелец виллы платит налог на имущество.
+Brücken repariert man mit Geld aus der Städtebausteuer.	Мосты ремонтируют на налог на городское строительство.
+Das Bergwerk zahlt die Ressourcensteuer.	Шахта платит налог на ресурсы.
+Für diesen Vertrag zahlt man die Stempelsteuer.	За этот договор платят гербовый сбор.
+Zuletzt ist der große Bruder sehr müde.	В конце старший брат очень устал.
+Sie kommen gleichzeitig ins Ziel.	Они финишируют одновременно.
+Der kleine Bruder macht nach dem Sturz weiter.	Младший брат продолжает ехать после падения.
+Papa unterrichtet nicht, aber er bringt dem kleinen Bruder etwas bei.	Папа не преподаёт, но он учит младшего брата.
+Die große Schwester wiederholt das Lied.	Старшая сестра повторяет песню.
+Die große Schwester wiederholt die gelernten Lieder.	Старшая сестра повторяет выученные песни.
+Die Luft erweitert den Ballon.	Воздух расширяет шарик.
+Er prüft die Qualität des Spielzeugs.	Он проверяет качество игрушки.
+Papa konnte nasse Schuhe nicht vermeiden.	Папа не смог избежать мокрых ботинок.
+Die große Schwester meldet sich ab.	Старшая сестра выходит из системы.
+Der kleine Bruder freut sich auf den Kuchen.	Младший брат ждёт пирог с нетерпением.
