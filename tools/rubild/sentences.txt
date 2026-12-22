@@ -3420,3 +3420,175 @@ Der kleine Bruder spielt ein Videospiel.	Младший брат играет в
 Das Spiel macht dem kleinen Bruder Spaß.	Эта игра нравится младшему брату.
 Der große Bruder hilft Oma beim Tragen.	Старший брат помогает бабушке нести сумку.
 Oma freut sich, denn der große Bruder hilft ihr.	Бабушка рада: старший брат ей помогает.
+Die kleine Schwester sieht einen Schmetterling.	Младшая сестра видит бабочку.
+Die große Schwester liest unter dem Baum.	Старшая сестра читает книгу под деревом.
+Mama sieht heute ihre Freundin.	Мама видит подругу.
+Mama trifft sich mit ihrer Freundin im Café.	Мама встречается с подругой в кафе.
+Papa sagt, dass er viel zu tun hat.	Папа хочет сказать, что он занят.
+Der kleine Bruder macht Papierflieger.	Младший брат делает бумажные самолёты.
+Mama ruft die Kinder nach Hause.	Мама зовёт детей домой.
+Die Arbeiter installieren eine Klimaanlage.	Рабочие устанавливают кондиционер.
+Die Designerin zeichnet ein Kleid.	Дизайнер рисует платье.
+Sie entwirft ein buntes Kleid.	Она проектирует яркое платье.
+Der Architekt misst das Modell des Hauses.	Архитектор измеряет модель дома.
+Der Werkzeugmacher misst ein Teil aus Metall.	Инструментальщик измеряет деталь.
+Der Uhrmacher repariert eine alte Uhr.	Часовщик чинит старые часы.
+Die Arbeiter montieren die Räder an das Auto.	Рабочие монтируют колёса на машину.
+Der Regenschirm ist blau und offen.	Этот зонт синий.
+Der Fußball ist schwarz und weiß.	Футбольный мяч чёрно-белый.
+Die Bank ist aus Holz.	Эта скамейка сделана из дерева.
+Das Geschenk ist für dich.	Этот подарок для тебя.
+Der Zauberwürfel ist noch nicht fertig.	Кубик Рубика ещё не собран.
+Der Einkaufswagen ist schon voll.	Тележка для покупок уже полная.
+Auf dem Handwagen stehen zwei Kartons.	На тележке стоят две коробки.
+Die gelbe Jacke sitzt gut.	Жёлтая куртка хорошо сидит.
+Gelb passt der großen Schwester gut.	Жёлтый цвет подходит старшей сестре.
+Die Hose ist dem kleinen Bruder zu weit.	Брюки младшему брату слишком широкие.
+Der Schneider nimmt bei Papa Maß.	Портной снимает с папы мерку.
+Er misst seine Taillenweite.	Он измеряет обхват талии.
+Er misst seine Oberweite.	Он измеряет обхват груди.
+Er misst seine Hüftweite.	Он измеряет обхват бёдер.
+Mama lächelt freundlich.	Мама ласково улыбается.
+Die große Schwester macht ein Foto von der Blume.	Старшая сестра фотографирует цветок.
+Der kleine Bruder steht früh auf.	Младший брат рано встаёт.
+Die kleine Schwester putzt sich die Zähne.	Младшая сестра чистит зубы.
+Die große Schwester kämmt sich die Haare vor dem Spiegel.	Старшая сестра причёсывается перед зеркалом.
+Der kleine Bruder zieht sich allein an.	Младший брат одевается сам.
+Das Hemd ist weiß und sauber.	Белая рубашка чистая.
+Die Jacke ist braun und warm.	Коричневая куртка тёплая.
+Der Trenchcoat hat einen Gürtel.	Этот плащ с поясом.
+Die Daunenjacke ist blau und leicht.	Синий пуховик лёгкий и тёплый.
+Der Regenmantel ist gelb und hat eine Kapuze.	Жёлтый дождевик с капюшоном.
+Die Jeansjacke hat zwei Taschen auf der Brust.	Джинсовая куртка с двумя карманами.
+Der Anzug hängt auf einem Bügel.	Костюм висит на вешалке.
+Die Jeans ist blau.	Синие джинсы совсем новые.
+Die Shorts sind gut für den Sommer.	Летом удобно носить шорты.
+Der Minirock ist orange.	Эта мини-юбка оранжевая.
+Das Kleid ist rosa.	Это платье розовое.
+Der Hut ist schwarz und hat ein Band.	Чёрная шляпа с лентой очень красивая.
+In der Garderobe hängen viele Kleider.	В гардеробной много одежды.
+Die Toilette ist sauber.	Туалет чистый.
+Hier ist die Toilette mit Waschbecken.	Здесь туалет с раковиной.
+In der Waschküche stehen drei Maschinen.	В прачечной стоят три машины.
+Im Abstellraum steht ein Fahrrad.	В кладовке стоит велосипед.
+Der Eingang ist offen, viele Leute gehen hinein.	Вход открыт, люди идут внутрь.
+Der Flur ist lang und hat viele Türen.	Этот коридор длинный, в нём много дверей.
+Das Duschgel macht viel Schaum.	Гель для душа хорошо пенится.
+Der Badezimmerspiegel hängt über dem Waschbecken.	Зеркало в ванной висит над раковиной.
+Das Bettlaken hat bunte Blumen.	Простыня в ярких цветах.
+Der Schminktisch hat einen runden Spiegel.	Туалетный столик с круглым зеркалом.
+Der Schuhschrank ist voll.	Шкаф для обуви полный.
+Am Schlüsselbrett hängen vier Schlüssel.	Ключница висит на стене, на ней четыре ключа.
+Auf dem Lagerregal stehen viele Kartons.	Стеллаж полон коробок.
+Die Möbel sind aus Holz.	Эта мебель сделана из дерева.
+Die Bohrmaschine ist laut.	Эта дрель очень громкая.
+Die Zange hat rote Griffe.	Плоскогубцы с красными ручками.
+Der Farbeimer ist voll mit blauer Farbe.	Ведро с краской стоит открытое.
+Der Rasenmäher schneidet das hohe Gras.	Газонокосилка стрижёт высокую траву.
+Am Garderobenständer hängen Hut, Mantel und Schal.	Вешалка-стойка: на ней шляпа, пальто и шарф.
+Der Haken ist an der Wand, daran hängt eine Jacke.	Крючок на стене, на нём висит куртка.
+Die Aufbewahrungsbox ist voll mit Spielzeug.	Ящик для хранения полон игрушек.
+Im Schirmständer stehen drei Schirme.	Подставка для зонтов: в ней три зонта.
+Die Klimaanlage macht das Zimmer kühl.	Кондиционер охлаждает комнату.
+Der Aufzug ist da, die Tür ist offen.	Лифт приехал, двери открыты.
+Der Briefkasten ist rot und voll.	Почтовый ящик красный и полный.
+Der Werkzeugkasten ist rot.	Ящик с инструментами красный.
+Der Reifen ist schwarz und neu.	Эта шина чёрная и новая.
+Der Schraubenzieher liegt neben einer Schraube.	Отвёртка лежит рядом с винтом.
+Der Hammer liegt neben einem Nagel.	Молоток лежит рядом с гвоздём.
+Der Schraubenschlüssel hält eine Mutter.	Гаечный ключ держит гайку.
+Der Strohhut ist gelb und leicht.	Соломенная шляпа жёлтая и лёгкая.
+Die weiße Mütze schützt vor der Sonne.	Белая кепка защищает от солнца.
+Der Schal ist rot gestreift.	Красный шарф в полоску.
+Die Handschuhe sind blau.	Эти перчатки синие.
+Die Krawatte ist blau gestreift.	Синий галстук в полоску.
+Die Sonnenbrille ist schwarz.	Эти солнечные очки чёрные.
+Die Turnschuhe sind weiß.	Эти кроссовки белые.
+Die Lederschuhe sind braun.	Эти кожаные туфли коричневые.
+Die Sandalen haben zwei Riemen.	Летом хорошо носить сандалии.
+Die Flip-Flops sind blau, ich trage sie am Strand.	Синие шлёпанцы для пляжа.
+Die Hausschuhe sind rosa und weich.	Розовые тапочки мягкие.
+Im Esszimmer steht ein langer Tisch.	Это столовая с длинным столом.
+Das Zimmer hat ein Bett und ein Fenster.	Эта комната с кроватью и окном.
+Das Einzelzimmer hat nur ein Bett.	Одноместный номер: только одна кровать.
+Das Doppelzimmer hat zwei Betten.	Двухместный номер: две кровати.
+Mama macht das Gästezimmer fertig.	Мама готовит комнату для гостей.
+Im Kinderzimmer liegt viel Spielzeug.	Детская полна игрушек.
+Das Badetuch hängt über der Wanne.	Банное полотенце висит на ванне.
+Das Handtuch ist blau.	Полотенце синее.
+Das Shampoo ist in einer lila Flasche.	Шампунь в фиолетовой бутылке.
+In der Seifenschale liegt ein Stück Seife.	Мыльница с куском мыла.
+Der Duschvorhang hat bunte Punkte.	Занавеска для душа в цветной горошек.
+Die Badematte liegt vor der Wanne.	Коврик для ванной лежит на полу.
+Die Duschhaube hat blaue Punkte.	Шапочка для душа в синий горошек.
+Die Zahnbürste ist rot und weiß.	Зубная щётка красно-белая.
+Die Zahnpasta ist offen.	Зубная паста открыта.
+Der Kamm ist orange.	Эта расчёска оранжевая.
+Der Kleiderschrank ist offen, darin hängen fünf Sachen.	Шкаф для одежды открыт.
+Das T-Shirt ist rot.	Эта футболка красная.
+Das Kurzarm-T-Shirt ist rot und dünn.	Футболка с коротким рукавом хороша для лета.
+Das Kurzarmhemd ist hellblau.	Рубашка с коротким рукавом голубая.
+Das weite Hemd ist sehr bequem.	Свободная рубашка очень удобная.
+Das Unterhemd ist weiß und dünn.	Белая майка тонкая.
+Das ärmellose Oberteil ist rosa.	Этот топ без рукавов розовый.
+Der Pullover ist grün und warm.	Зелёный свитер тёплый.
+Im Winter hält ein Wollpullover warm.	Зелёная шерсть греет зимой.
+Das Sweatshirt ist grau.	Эта толстовка серая.
+Die Weste hat keine Ärmel.	Этот жилет коричневый.
+Die dicke Jacke hält im Winter warm.	Тёплая куртка нужна зимой.
+Die leichte Jacke ist gut für den Frühling.	Лёгкая куртка хороша весной.
+Die Regenjacke ist blau, das Wasser läuft ab.	Непромокаемая куртка синяя.
+Die UV-Schutzjacke schützt vor der Sonne.	Солнцезащитная куртка нужна летом.
+Der große Bruder prüft sein Körpergewicht.	Старший брат проверяет вес тела.
+Mama misst die Körpergröße des kleinen Bruders.	Мама измеряет рост младшего брата.
+Der kleine Bruder ist größer geworden.	Младший брат вырос.
+In der Windhose friert die große Schwester nicht.	Ветрозащитные брюки хороши в такой ветер.
+Die Mietdauer ist nur eine Woche.	Срок аренды — одна неделя.
+Der große Bruder bekommt die Kaution zurück.	Старший брат получает залог обратно.
+Die Nebenkosten für Wasser und Strom sind hoch.	Коммунальные расходы: вода и свет стоят дорого.
+Die Halle hat einen großen Leuchter.	Большой зал с люстрой.
+Das Wohnheim hat Zimmer mit Etagenbetten.	Общежитие: в комнате двухъярусные кровати.
+Mama wohnt in diesem Haus.	Мама живёт в этом доме.
+Hier ist der Wohnsitz von Mama.	Это место жительства мамы.
+Die Vermieterin gibt ihr den Schlüssel.	Арендодатель даёт ей ключ.
+Sie will hier eine Wohnung mieten.	Она хочет снимать квартиру здесь.
+Die neue Mieterin bekommt den Schlüssel.	Новый квартиросъёмщик получает ключ.
+Die WG kocht zusammen in der Küche.	Совместная аренда: друзья вместе готовят на кухне.
+Die Hose ist braun.	Эти брюки коричневые.
+Die lange Hose ist braun.	Осенью я ношу длинные брюки.
+Die Anzughose ist schwarz und elegant.	Эти костюмные брюки чёрные.
+Die Jogginghose ist grau mit weißen Streifen.	Спортивные штаны серые, с белыми полосками.
+Die leichte Hose ist gut für warme Tage.	Лёгкие брюки хороши в тёплые дни.
+Die Sporthose ist grün und kurz.	Эти спортивные шорты зелёные.
+Die Badeshorts haben bunte Palmen.	Эти плавки яркие, с пальмами.
+Die Regenhose ist gelb und wasserdicht.	Непромокаемые брюки жёлтые.
+Der Rock ist lila.	Эта юбка фиолетовая.
+Der lange Rock reicht bis zu den Schuhen.	Длинная юбка до самых туфель.
+Das Freizeitkleid ist blau und weiß gestreift.	Повседневное платье в сине-белую полоску.
+Der Boho-Rock ist bunt und lang.	Юбка в стиле бохо длинная и яркая.
+Der Badeanzug ist rot.	Этот купальник красный.
+Der Makler zeigt ihnen die Wohnung.	Маклер показывает им квартиру.
+Der große Bruder zahlt die Miete bar.	Старший брат вносит арендную плату.
+Papa unterschreibt einen Vertrag.	Папа подписывает договор.
+Papa checkt aus und gibt den Schlüssel zurück.	Папа выезжает из номера и отдаёт ключ.
+Der Vertrag liegt auf dem Tisch.	Договор лежит на столе.
+Mama bezahlt die Hausverwaltungsgebühr.	Мама вносит плату за обслуживание дома.
+Der Kanister ist rot.	Эта канистра красная.
+Der Hochdruckreiniger macht die Mauer sauber.	Мойка высокого давления чистит стену.
+Das Autowerkzeug liegt neben dem Rad.	Автоинструменты лежат рядом с колесом.
+Das Gepäck steht bereit: drei Koffer und eine Tasche.	Багаж готов: три чемодана и сумка.
+Das Flugticket ist für morgen.	Авиабилет на завтра.
+Die Eintrittskarte ist für das Schloss.	Входной билет в замок.
+Die Kreditkarte ist blau.	Кредитная карта синяя.
+Mit der Kundenkarte ist es billiger.	Карта покупателя даёт скидку.
+Das Wörterbuch ist sehr dick.	Этот словарь очень толстый.
+Der Gutschein wird ausgeschnitten.	Этот купон можно вырезать.
+Die Quittung ist sehr lang.	Этот чек очень длинный.
+Das Souvenir in der Mitte ist eine Schneekugel.	Сувенир посередине — это снежный шар.
+Der Stau ist lang, nichts geht mehr.	Это длинная пробка, машины стоят.
+Der Verkehrsunfall war zum Glück nicht schlimm.	Небольшая авария: две машины столкнулись.
+In der Textilfabrik laufen viele Maschinen.	Текстильная фабрика: здесь много станков.
+Am Fernbusbahnhof lädt man die Koffer ein.	Автовокзал: пассажиры грузят чемоданы.
+Am Taxistand warten zwei Taxis.	Стоянка такси: ждут две машины.
+An der Straßenbahnhaltestelle warten drei Leute.	Трамвайная остановка: три человека ждут.
+Der Eingang zu den Zügen hat drei Sperren.	Здесь вход к поездам.

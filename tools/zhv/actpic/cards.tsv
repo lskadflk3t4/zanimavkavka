@@ -1266,3 +1266,181 @@ v_hb_games	玩游戏	弟弟 电视 男孩儿 孩子 红色 坐 玩 游戏 看电
 v_whsk3a_115	游戏	弟弟 电视 男孩儿 孩子 红色 坐 玩 玩游戏 看电视 看	这个|游戏|很|好玩	Das Spiel macht dem kleinen Bruder Spaß.	Эта игра нравится младшему брату.	
 v_z_help	帮忙	哥哥 奶奶 老人 男人 女人 帮助 蔬菜 紫色 蓝色 购物 拿 重 走	哥哥|来|帮忙	Der große Bruder hilft Oma beim Tragen.	Старший брат помогает бабушке нести сумку.	
 v_wverba_43	帮助	哥哥 奶奶 老人 男人 女人 帮忙 蔬菜 紫色 蓝色 购物 拿 重 走	哥哥|帮助|奶奶|拿|东西	Oma freut sich, denn der große Bruder hilft ihr.	Бабушка рада: старший брат ей помогает.	
+v_wverba_3	看	妹妹 花 女孩儿 孩子 粉色 植物	妹妹|在|看|蝴蝶	Die kleine Schwester sieht einen Schmetterling.	Младшая сестра видит бабочку.	
+v_wverba_4	读书	姐姐 树 书 女孩儿 女人 黄色 坐 草地 看 看书 学习 公园	姐姐|在|树|下|读书	Die große Schwester liest unter dem Baum.	Старшая сестра читает книгу под деревом.	
+v_wverba_5	见	妈妈 朋友 桌子 椅子 女人 绿色 见面 遇见 遇到 欢迎	妈妈|今天|见|朋友	Mama sieht heute ihre Freundin.	Мама видит подругу.	zh
+v_whsk3a_141	见面	妈妈 朋友 桌子 椅子 女人 绿色 见 遇见 遇到 欢迎	妈妈|和|朋友|见面	Mama trifft sich mit ihrer Freundin im Café.	Мама встречается с подругой в кафе.	
+v_wverba_6	说	爸爸 眼镜 桌子 男人 蓝色 坐 告诉 介绍 聊天	爸爸|说|他|很|忙	Papa sagt, dass er viel zu tun hat.	Папа хочет сказать, что он занят.	
+v_wverba_7	做	弟弟 桌子 纸 男孩儿 孩子 红色 坐 玩 做手工 飞机	弟弟|在|做|纸|飞机	Der kleine Bruder macht Papierflieger.	Младший брат делает бумажные самолёты.	
+v_wverba_9	叫	妈妈 门 房子 孩子 女人 绿色 草地 喊叫 说	妈妈|叫|孩子|们|回家	Mama ruft die Kinder nach Hause.	Мама зовёт детей домой.	zh
+v_wworkb_12	安装	空调 梯子 男人 工人 工具箱 维修 修理 墙 打孔 电钻	工人|在|安装|空调	Die Arbeiter installieren eine Klimaanlage.	Рабочие устанавливают кондиционер.	
+v_wworkc_1	设计师	连衣裙 纸 桌子 女人 绿色 画 裁缝 笔 设计 衣服 裙子	设计师|在|画|裙子	Die Designerin zeichnet ein Kleid.	Дизайнер рисует платье.	
+v_wverbb_108	设计	连衣裙 纸 桌子 女人 绿色 画 裁缝 笔 设计师 衣服 裙子	她|在|设计|一|条|裙子	Sie entwirft ein buntes Kleid.	Она проектирует яркое платье.	
+v_wworkc_2	建筑师	房子 纸 桌子 男人 蓝色 测量 工程师 设计师 测绘	建筑师|在|量|房子	Der Architekt misst das Modell des Hauses.	Архитектор измеряет модель дома.	
+v_wworkc_4	模具工	男人 工人 蓝色 工厂 测量 钳工 机械厂	模具工|在|机器|旁边|工作	Der Werkzeugmacher misst ein Teil aus Metall.	Инструментальщик измеряет деталь.	
+v_wworkc_6	制表师	灯 桌子 男人 手表 钟 修理 维修 坐	制表师|在|修理|手表	Der Uhrmacher repariert eine alte Uhr.	Часовщик чинит старые часы.	
+v_wworkc_7	装配	汽车 轮胎 工人 工厂 男人 安装 修理 维修	工人|在|装配|汽车	Die Arbeiter montieren die Räder an das Auto.	Рабочие монтируют колёса на машину.	
+v_zc_umbrella	伞	- 蓝色 下雨	这|把|伞|是|蓝色|的	Der Regenschirm ist blau und offen.	Этот зонт синий.	
+v_zs_football	足球	- 球 白色 黑色 圆形 球体	弟弟|喜欢|踢|足球	Der Fußball ist schwarz und weiß.	Футбольный мяч чёрно-белый.	
+v_zt_bench	长椅	- 棕色 椅子 公园	公园|里|有|一|把|长椅	Die Bank ist aus Holz.	Эта скамейка сделана из дерева.	
+v_buy_gift	礼物	- 红色 黄色 立方体	这|是|给|你|的|礼物	Das Geschenk ist für dich.	Этот подарок для тебя.	
+v_hb_cube	魔方	- 立方体 红色 黄色 蓝色 绿色 玩具 橙色	我|会|玩|魔方	Der Zauberwürfel ist noch nicht fertig.	Кубик Рубика ещё не собран.	
+v_m_cart	购物车	- 面包 牛奶 超市 购物 买	购物车|里|有|面包|和|牛奶	Der Einkaufswagen ist schon voll.	Тележка для покупок уже полная.	
+v_wtransb_5	推车	- 箱子 纸箱 棕色 搬家 推	推车|上|有|两个|箱子	Auf dem Handwagen stehen zwei Kartons.	На тележке стоят две коробки.	
+v_wclothb_3	合身	姐姐 镜子 女人 女孩儿 黄色 外套 牛仔裤 适合 高兴 试穿 衣服	这|件|外套|很|合身	Die gelbe Jacke sitzt gut.	Жёлтая куртка хорошо сидит.	
+v_wverbb_54	适合	姐姐 镜子 女人 女孩儿 黄色 外套 牛仔裤 合身 高兴 试穿 衣服	黄色|很|适合|姐姐	Gelb passt der großen Schwester gut.	Жёлтый цвет подходит старшей сестре.	
+v_wclothc_3	肥	弟弟 裤子 男孩儿 孩子 红色 大 惊讶 衣服 长裤	这|条|裤子|太|肥|了	Die Hose ist dem kleinen Bruder zu weit.	Брюки младшему брату слишком широкие.	
+v_wclothc_17	量尺寸	爸爸 裁缝 男人 眼镜 蓝色 测量 衣服 身高	裁缝|给|爸爸|量尺寸	Der Schneider nimmt bei Papa Maß.	Портной снимает с папы мерку.	
+v_wclothc_2	腰围	裤子 黄色 手 测量 腹部 量尺寸	他|在|量|腰围	Er misst seine Taillenweite.	Он измеряет обхват талии.	
+v_wclothc_15	胸围	黄色 手 测量 胸 量尺寸 T恤衫	他|在|量|胸围	Er misst seine Oberweite.	Он измеряет обхват груди.	
+v_wclothc_16	臀围	裤子 黄色 手 测量 量尺寸 长裤	他|在|量|臀围	Er misst seine Hüftweite.	Он измеряет обхват бёдер.	
+v_wverbb_133	微笑	妈妈 女人 脸 绿色 高兴 笑 开心 头发 快乐 嘴	妈妈|在|微笑	Mama lächelt freundlich.	Мама ласково улыбается.	
+v_wverbb_23	拍	姐姐 花 手机 女人 女孩儿 黄色 拍照 摄影 照片 头发	姐姐|用|手机|拍|花	Die große Schwester macht ein Foto von der Blume.	Старшая сестра фотографирует цветок.	zh
+v_day_up	起床	弟弟 床 枕头 早上 太阳 男孩儿 孩子 红色 闹钟 窗户 卧室 高兴 日出	弟弟|早上|七|点|起床	Der kleine Bruder steht früh auf.	Младший брат рано встаёт.	
+v_day_teeth	刷牙	妹妹 镜子 牙刷 女孩儿 孩子 粉色 浴室 水龙头 洗手间 卫生间 水槽	妹妹|在|刷牙	Die kleine Schwester putzt sich die Zähne.	Младшая сестра чистит зубы.	
+v_day_comb	梳头发	姐姐 镜子 梳子 头发 女人 女孩儿 黄色	姐姐|在|镜子|前面|梳头发	Die große Schwester kämmt sich die Haare vor dem Spiegel.	Старшая сестра причёсывается перед зеркалом.	
+v_day_dress	穿衣服	弟弟 床 裤子 男孩儿 孩子 红色 卧室 衬衫 袜子 牛仔裤 坐 衣服 穿 枕头	弟弟|自己|穿衣服	Der kleine Bruder zieht sich allein an.	Младший брат одевается сам.	
+v_zc_shirt	衬衫	- 白色	白色|的|衬衫|很|好看	Das Hemd ist weiß und sauber.	Белая рубашка чистая.	
+v_zc_coat	外套	- 棕色 大衣	这|件|外套|很|暖和	Die Jacke ist braun und warm.	Коричневая куртка тёплая.	
+v_cw_trench	风衣	-	春天|我|穿|风衣	Der Trenchcoat hat einen Gürtel.	Этот плащ с поясом.	
+v_cw_downjacket	羽绒服	- 蓝色	冬天|我|穿|羽绒服	Die Daunenjacke ist blau und leicht.	Синий пуховик лёгкий и тёплый.	
+v_cw_raincoat	雨衣	- 黄色 下雨	下雨|的|时候|我|穿|雨衣	Der Regenmantel ist gelb und hat eine Kapuze.	Жёлтый дождевик с капюшоном.	
+v_cw_denimjacket	牛仔夹克	- 蓝色	我|喜欢|这|件|牛仔夹克	Die Jeansjacke hat zwei Taschen auf der Brust.	Джинсовая куртка с двумя карманами.	
+v_cw_suit	西装	- 黑色 红色	上班|的|时候|他|穿|西装	Der Anzug hängt auf einem Bügel.	Костюм висит на вешалке.	
+v_zc_jeans	牛仔裤	- 蓝色	这|条|牛仔裤|很|新	Die Jeans ist blau.	Синие джинсы совсем новые.	
+v_zc_shorts	短裤	-	夏天|我|穿|短裤	Die Shorts sind gut für den Sommer.	Летом удобно носить шорты.	
+v_cw_miniskirt	短裙	- 橙色	这|条|短裙|是|橙色|的	Der Minirock ist orange.	Эта мини-юбка оранжевая.	
+v_zc_dress	连衣裙	- 粉色	这|条|连衣裙|是|粉色|的	Das Kleid ist rosa.	Это платье розовое.	
+v_zc_hat	帽子	- 黑色	爷爷|有|一|顶|黑色|的|帽子	Der Hut ist schwarz und hat ein Band.	Чёрная шляпа с лентой очень красивая.	
+v_whomeb_12	衣帽间	- 衣服 鞋 帽子 架子 椅子 衬衫 T恤衫 皮鞋 衣柜 储藏室 毛衣	衣帽间|里|有|很多|衣服	In der Garderobe hängen viele Kleider.	В гардеробной много одежды.	
+v_whsk3a_31	洗手间	- 镜子 水槽 水龙头 浴室 卫生间 马桶 浴垫	洗手间|很|干净	Die Toilette ist sauber.	Туалет чистый.	
+v_wcitya_3	卫生间	- 镜子 水槽 水龙头 浴室 洗手间 马桶 浴垫	卫生间|在|这里	Hier ist die Toilette mit Waschbecken.	Здесь туалет с раковиной.	zh
+v_whomea_4	洗衣房	- 洗衣机 衣服 篮子 三 洗衣服	洗衣房|里|有|三|台|洗衣机	In der Waschküche stehen drei Maschinen.	В прачечной стоят три машины.	
+v_whomec_13	储藏室	- 自行车 箱子 架子 扫帚 储物架 瓶子 棕色 仓库 纸箱	自行车|在|储藏室|里	Im Abstellraum steht ein Fahrrad.	В кладовке стоит велосипед.	
+v_whomeb_2	入口	门 房子 进来 男人 女人 走 学校	入口|在|前面	Der Eingang ist offen, viele Leute gehen hinein.	Вход открыт, люди идут внутрь.	
+v_wcityc_4	走廊	- 门 灯 地毯 酒店 棕色	走廊|很|长	Der Flur ist lang und hat viele Türen.	Этот коридор длинный, в нём много дверей.	
+v_hm_showergel	沐浴露	- 瓶子 蓝色 洗发水 海绵	沐浴露|在|浴室|里	Das Duschgel macht viel Schaum.	Гель для душа хорошо пенится.	
+v_whomec_18	浴室镜	- 镜子 水槽 水龙头	浴室镜|很|干净	Der Badezimmerspiegel hängt über dem Waschbecken.	Зеркало в ванной висит над раковиной.	
+v_hm_sheet	床单	床 枕头 手 花 卧室	我|换|了|新|的|床单	Das Bettlaken hat bunte Blumen.	Простыня в ярких цветах.	
+v_hm_vanity	化妆台	- 镜子 椅子 桌子 棕色 家具	化妆台|上|有|镜子	Der Schminktisch hat einen runden Spiegel.	Туалетный столик с круглым зеркалом.	
+v_hm_shoecab	鞋柜	- 鞋 靴子 运动鞋 棕色 家具	鞋柜|里|有|很多|鞋	Der Schuhschrank ist voll.	Шкаф для обуви полный.	
+v_hm_keyrack	钥匙架	- 四 棕色 挂钩	钥匙架|上|有|四|把|钥匙	Am Schlüsselbrett hängen vier Schlüssel.	Ключница висит на стене, на ней четыре ключа.	
+v_whomec_20	储物架	- 箱子 架子 灰色 纸箱 仓库	储物架|上|有|很多|箱子	Auf dem Lagerregal stehen viele Kartons.	Стеллаж полон коробок.	
+v_whomeb_5	家具	- 沙发 桌子 椅子 灯 衣柜 棕色 客厅	我|家|要|买|新|家具	Die Möbel sind aus Holz.	Эта мебель сделана из дерева.	
+v_tl_drill	电钻	- 绿色 打孔	我|用|电钻|在|墙|上|打孔	Die Bohrmaschine ist laut.	Эта дрель очень громкая.	
+v_tl_pliers	钳子	- 红色	我|需要|一|把|钳子	Die Zange hat rote Griffe.	Плоскогубцы с красными ручками.	
+v_tl_paintcan	油漆桶	- 蓝色 刷子 油漆	油漆桶|里|是|蓝色|的|油漆	Der Farbeimer ist voll mit blauer Farbe.	Ведро с краской стоит открытое.	
+v_tl_mower	割草机	- 草 草地 红色 绿色 花园	爸爸|有|一|台|红色|的|割草机	Der Rasenmäher schneidet das hohe Gras.	Газонокосилка стрижёт высокую траву.	
+v_hm_coatrack	衣帽架	- 帽子 围巾 外套 棕色 绿色 红色 大衣	帽子|在|衣帽架|上	Am Garderobenständer hängen Hut, Mantel und Schal.	Вешалка-стойка: на ней шляпа, пальто и шарф.	
+v_hm_hook	挂钩	- 外套 黄色 挂 墙 羽绒服	外套|挂|在|挂钩|上	Der Haken ist an der Wand, daran hängt eine Jacke.	Крючок на стене, на нём висит куртка.	
+v_hm_storagebox	收纳盒	- 玩具 箱子 棕色 汽车	玩具|都|在|收纳盒|里	Die Aufbewahrungsbox ist voll mit Spielzeug.	Ящик для хранения полон игрушек.	
+v_hm_umbstand	伞架	- 伞 三 蓝色 红色 绿色 黄色	伞架|里|有|三|把|伞	Im Schirmständer stehen drei Schirme.	Подставка для зонтов: в ней три зонта.	
+v_hm_aircon	空调	- 冷 白色	夏天|家|里|开|空调	Die Klimaanlage macht das Zimmer kühl.	Кондиционер охлаждает комнату.	
+v_hm_elevator	电梯	- 门 灰色 酒店	我们|坐|电梯|上楼	Der Aufzug ist da, die Tür ist offen.	Лифт приехал, двери открыты.	
+v_hm_mailbox	信箱	- 信 红色 邮局 篱笆 棕色	信箱|里|有|很多|信	Der Briefkasten ist rot und voll.	Почтовый ящик красный и полный.	
+v_tl_toolbox	工具箱	- 红色 锤子 螺丝刀 扳手	锤子|在|工具箱|里	Der Werkzeugkasten ist rot.	Ящик с инструментами красный.	
+v_tl_tyre	轮胎	- 黑色 汽车 圆形	爸爸|要|换|轮胎	Der Reifen ist schwarz und neu.	Эта шина чёрная и новая.	
+v_tl_screwdriver	螺丝刀	- 红色 螺丝	这|把|螺丝刀|是|红色|的	Der Schraubenzieher liegt neben einer Schraube.	Отвёртка лежит рядом с винтом.	
+v_tl_hammer	锤子	- 棕色	我|用|锤子|打|钉子	Der Hammer liegt neben einem Nagel.	Молоток лежит рядом с гвоздём.	
+v_tl_wrench	扳手	- 灰色 螺丝	我|用|扳手|修理|自行车	Der Schraubenschlüssel hält eine Mutter.	Гаечный ключ держит гайку.	
+v_cw_strawhat	草帽	- 黄色	夏天|奶奶|戴|草帽	Der Strohhut ist gelb und leicht.	Соломенная шляпа жёлтая и лёгкая.	
+v_cw_sunhat	太阳帽	- 白色	太阳帽|是|白色|的	Die weiße Mütze schützt vor der Sonne.	Белая кепка защищает от солнца.	zh
+v_zc_scarf	围巾	- 红色 冬天	这|条|围巾|很|暖和	Der Schal ist rot gestreift.	Красный шарф в полоску.	
+v_zc_gloves	手套	- 蓝色 冬天	外面|很|冷|戴|手套|吧	Die Handschuhe sind blau.	Эти перчатки синие.	
+v_zc_tie	领带	- 蓝色	爸爸|今天|戴|领带	Die Krawatte ist blau gestreift.	Синий галстук в полоску.	
+v_zc_sunglasses	墨镜	- 黑色 眼镜	夏天|姐姐|戴|墨镜	Die Sonnenbrille ist schwarz.	Эти солнечные очки чёрные.	
+v_zc_sneakers	运动鞋	- 白色 鞋	这|双|运动鞋|是|白色|的	Die Turnschuhe sind weiß.	Эти кроссовки белые.	
+v_zc_leathershoes	皮鞋	- 棕色 鞋	爸爸|的|皮鞋|是|棕色|的	Die Lederschuhe sind braun.	Эти кожаные туфли коричневые.	
+v_cw_sandals	凉鞋	- 棕色 鞋	夏天|我|穿|凉鞋	Die Sandalen haben zwei Riemen.	Летом хорошо носить сандалии.	
+v_cw_flipflops	人字拖	- 蓝色 鞋	我|穿|人字拖|去|海边	Die Flip-Flops sind blau, ich trage sie am Strand.	Синие шлёпанцы для пляжа.	
+v_zc_slippers	拖鞋	- 粉色 鞋	在|家|里|我|穿|拖鞋	Die Hausschuhe sind rosa und weich.	Розовые тапочки мягкие.	
+v_whomeb_1	餐厅	- 桌子 椅子 盘子 灯 杯子 家具 餐桌 棕色	餐厅|里|有|一|张|大|桌子	Im Esszimmer steht ein langer Tisch.	Это столовая с длинным столом.	
+v_wcitya_1	房间	- 床 窗户 灯 枕头 窗帘 卧室 床头柜 单人间 客房 家具 酒店 双人间	我|的|房间|很|安静	Das Zimmer hat ein Bett und ein Fenster.	Эта комната с кроватью и окном.	
+v_whomeb_7	单人间	- 床 灯 枕头 房间 卧室 床头柜 客房 酒店 一	单人间|里|有|一|张|床	Das Einzelzimmer hat nur ein Bett.	Одноместный номер: только одна кровать.	
+v_whomeb_8	双人间	- 床 灯 枕头 房间 卧室 床头柜 客房 酒店 二	双人间|里|有|两|张|床	Das Doppelzimmer hat zwei Betten.	Двухместный номер: две кровати.	
+v_whomec_14	客房	妈妈 床 客人 行李箱 花 灯 女人 绿色 枕头 房间 毛巾 卧室 酒店 行李	客人|住|在|客房|里	Mama macht das Gästezimmer fertig.	Мама готовит комнату для гостей.	
+v_whomeb_13	儿童房	- 床 玩具 箱子 积木 枕头 房间 卧室 收纳盒 星星	儿童房|里|有|很多|玩具	Im Kinderzimmer liegt viel Spielzeug.	Детская полна игрушек.	
+v_hm_bathtowel	浴巾	- 橙色 浴缸 浴室	浴巾|比|毛巾|大	Das Badetuch hängt über der Wanne.	Банное полотенце висит на ванне.	
+v_zo_towel	毛巾	- 蓝色 浴室	毛巾|是|蓝色|的	Das Handtuch ist blau.	Полотенце синее.	
+v_zo_shampoo	洗发水	- 瓶子 紫色 沐浴露	我|用|洗发水|洗|头发	Das Shampoo ist in einer lila Flasche.	Шампунь в фиолетовой бутылке.	
+v_whomec_17	肥皂盒	- 粉色	肥皂|在|肥皂盒|里	In der Seifenschale liegt ein Stück Seife.	Мыльница с куском мыла.	
+v_hm_curtainb	浴帘	- 浴缸 浴室 窗帘	浴帘|上|有|红色|和|蓝色|的|点	Der Duschvorhang hat bunte Punkte.	Занавеска для душа в цветной горошек.	
+v_hm_bathmat	浴垫	- 浴缸 绿色 浴室 地毯	浴垫|在|地上	Die Badematte liegt vor der Wanne.	Коврик для ванной лежит на полу.	
+v_hm_toiletbrush	马桶刷	- 马桶 刷子	马桶刷|在|马桶|旁边	Die Klobürste steht neben der Toilette.	Ёршик для унитаза стоит рядом с ним.	
+v_hm_showercap	洗发帽	- 蓝色 帽子	洗澡|的|时候|我|戴|洗发帽	Die Duschhaube hat blaue Punkte.	Шапочка для душа в синий горошек.	
+v_zo_toothbrush	牙刷	- 红色 白色	我|的|牙刷|是|红色|的	Die Zahnbürste ist rot und weiß.	Зубная щётка красно-белая.	
+v_zo_toothpaste	牙膏	- 蓝色	牙膏|快|用|完|了	Die Zahnpasta ist offen.	Зубная паста открыта.	
+v_zo_comb	梳子	- 橙色	我|用|梳子|梳|头发	Der Kamm ist orange.	Эта расчёска оранжевая.	
+v_zo_wardrobe	衣柜	- 衣服 棕色 衣帽间 衬衫 外套	衣柜|里|有|五|件|衣服	Der Kleiderschrank ist offen, darin hängen fünf Sachen.	Шкаф для одежды открыт.	
+v_zc_tshirt	T恤衫	- 红色	我|喜欢|红色|的|T恤衫	Das T-Shirt ist rot.	Эта футболка красная.	
+v_wclothc_18	短袖T恤	- 红色	夏天|我|穿|短袖T恤	Das Kurzarm-T-Shirt ist rot und dünn.	Футболка с коротким рукавом хороша для лета.	
+v_wclothc_12	短袖衬衫	- 蓝色	这|件|短袖衬衫|是|蓝色|的	Das Kurzarmhemd ist hellblau.	Рубашка с коротким рукавом голубая.	
+v_wclothc_19	宽松衬衫	- 白色	宽松衬衫|穿|着|很|舒服	Das weite Hemd ist sehr bequem.	Свободная рубашка очень удобная.	
+v_cw_vest	背心	- 白色	天气|很|热|我|穿|背心	Das Unterhemd ist weiß und dünn.	Белая майка тонкая.	
+v_wclothc_13	无袖上衣	- 粉色	这|件|无袖上衣|是|粉色|的	Das ärmellose Oberteil ist rosa.	Этот топ без рукавов розовый.	
+v_zc_sweater	毛衣	- 绿色 冬天	奶奶|给|我|做|了|一件|毛衣	Der Pullover ist grün und warm.	Зелёный свитер тёплый.	
+v_wclothb_8	羊毛衫	- 绿色 冬天 羊毛	冬天|穿|羊毛衫|很|暖和	Im Winter hält ein Wollpullover warm.	Зелёная шерсть греет зимой.	zh
+v_cw_sweatshirt	运动衫	- 灰色	跑步|的|时候|我|穿|运动衫	Das Sweatshirt ist grau.	Эта толстовка серая.	
+v_cw_waistcoat	马甲	- 棕色	爷爷|喜欢|穿|马甲	Die Weste hat keine Ärmel.	Этот жилет коричневый.	
+v_wclothb_4	厚外套	- 羽绒服 冬天 棕色	冬天|要|穿|厚外套	Die dicke Jacke hält im Winter warm.	Тёплая куртка нужна зимой.	
+v_wclothb_9	薄外套	- 花 春天 春 白色	春天|穿|薄外套	Die leichte Jacke ist gut für den Frühling.	Лёгкая куртка хороша весной.	
+v_wclothc_21	防水夹克	- 蓝色 雨衣 水 下雨	下雨|的|时候|我|穿|防水夹克	Die Regenjacke ist blau, das Wasser läuft ab.	Непромокаемая куртка синяя.	
+v_wclothc_4	防晒衫	- 太阳 防晒霜 白色 夏天	太阳|很|大|我|穿|防晒衫	Die UV-Schutzjacke schützt vor der Sonne.	Солнцезащитная куртка нужна летом.	
+v_wclothb_2	体重	哥哥 男人 蓝色 秤 站 重	哥哥|在|量|体重	Der große Bruder prüft sein Körpergewicht.	Старший брат проверяет вес тела.	
+v_wclotha_4	身高	妈妈 弟弟 铅笔 女人 孩子 男孩儿 绿色 红色 个子 高 测量	妈妈|在|量|弟弟|的|身高	Mama misst die Körpergröße des kleinen Bruders.	Мама измеряет рост младшего брата.	
+v_whsk3a_35	个子	妈妈 弟弟 铅笔 女人 孩子 男孩儿 绿色 红色 身高 高 测量	弟弟|的|个子|高|了	Der kleine Bruder ist größer geworden.	Младший брат вырос.	
+v_wclothc_5	防风裤	姐姐 裤子 女人 女孩儿 黄色 树叶 风 走 刮风 跑步 长裤 运动裤 黑色	刮风|的|时候|姐姐|穿|防风裤	In der Windhose friert die große Schwester nicht.	Ветрозащитные брюки хороши в такой ветер.	
+v_whomea_3	租期	- 日历	租期|只有|一个|星期	Die Mietdauer ist nur eine Woche.	Срок аренды — одна неделя.	both
+v_whomeb_19	押金	房东 哥哥 钱 女人 男人 老人 橙色 租房 蓝色 退房	房东|把|押金|还给|哥哥	Der große Bruder bekommt die Kaution zurück.	Старший брат получает залог обратно.	both
+v_whomeb_22	水电费	- 灯 水龙头 水 钱 硬币 黄色	这个|月|的|水电费|很|贵	Die Nebenkosten für Wasser und Strom sind hoch.	Коммунальные расходы: вода и свет стоят дорого.	
+v_wcityb_3	大厅	- 灯 椅子 酒店 棕色 桌子 地毯 沙发	酒店|的|大厅|很|漂亮	Die Halle hat einen großen Leuchter.	Большой зал с люстрой.	
+v_wschoolb_15	宿舍	床 桌子 灯 学生 电脑 椅子 男人 大学 蓝色 房间 学习 自习 室友 枕头 同学	学生|住|在|宿舍|里	Das Wohnheim hat Zimmer mit Etagenbetten.	Общежитие: в комнате двухъярусные кровати.	
+v_wverba_23	住	妈妈 窗户 花 信箱 女人 绿色 衣服 房子 住所 高兴	妈妈|住|在|这里	Mama wohnt in diesem Haus.	Мама живёт в этом доме.	
+v_wcitya_4	住所	妈妈 窗户 花 信箱 女人 绿色 衣服 房子 住 房屋	这|是|妈妈|的|住所	Hier ist der Wohnsitz von Mama.	Это место жительства мамы.	both
+v_whomeb_4	房东	女人 橙色 门 给 租房 租客 房屋	房东|把|钥匙|给|她	Die Vermieterin gibt ihr den Schlüssel.	Арендодатель даёт ей ключ.	
+v_whomea_1	租房	女人 粉色 给 房东 租客 包 房子 搬家	她|在|这里|租房	Sie will hier eine Wohnung mieten.	Она хочет снимать квартиру здесь.	
+v_whomea_2	租客	女人 粉色 给 房东 租房 包 房子 搬家	租客|拿到|了|钥匙	Die neue Mieterin bekommt den Schlüssel.	Новый квартиросъёмщик получает ключ.	
+v_whomeb_6	合租	哥哥 做饭 厨房 锅 香蕉 朋友 男人 蔬菜 室友 蓝色 女人 烹饪 水果 架子	哥哥|和|朋友|们|合租	Die WG kocht zusammen in der Küche.	Совместная аренда: друзья вместе готовят на кухне.	
+v_zc_trousers	裤子	- 棕色	这|条|裤子|是|棕色|的	Die Hose ist braun.	Эти брюки коричневые.	
+v_cw_longpants	长裤	- 棕色	秋天|我|穿|长裤	Die lange Hose ist braun.	Осенью я ношу длинные брюки.	
+v_wclotha_6	西裤	- 黑色	爸爸|上班|穿|西裤	Die Anzughose ist schwarz und elegant.	Эти костюмные брюки чёрные.	
+v_cw_trackpants	运动裤	- 灰色	运动|的|时候|我|穿|运动裤	Die Jogginghose ist grau mit weißen Streifen.	Спортивные штаны серые, с белыми полосками.	
+v_wclothb_10	薄长裤	- 白色	夏天|穿|薄长裤|很|舒服	Die leichte Hose ist gut für warme Tage.	Лёгкие брюки хороши в тёплые дни.	
+v_wclotha_5	运动短裤	- 绿色 足球 球 白色	踢|足球|的|时候|我|穿|运动短裤	Die Sporthose ist grün und kurz.	Эти спортивные шорты зелёные.	
+v_wclothc_14	沙滩裤	- 沙滩 橙色 蓝色 树	他|穿|沙滩裤|去|海边	Die Badeshorts haben bunte Palmen.	Эти плавки яркие, с пальмами.	
+v_wclothc_7	防水裤	- 黄色 水 下雨 水坑	下雨|的|时候|我|穿|防水裤	Die Regenhose ist gelb und wasserdicht.	Непромокаемые брюки жёлтые.	
+v_zc_skirt	裙子	- 紫色	这|条|裙子|是|紫色|的	Der Rock ist lila.	Эта юбка фиолетовая.	
+v_cw_longskirt	长裙	- 紫色 鞋	她|穿|着|一|条|长裙	Der lange Rock reicht bis zu den Schuhen.	Длинная юбка до самых туфель.	
+v_wclothb_11	休闲裙	- 鞋 蓝色 白色 连衣裙 帆布鞋	周末|我|穿|休闲裙	Das Freizeitkleid ist blau und weiß gestreift.	Повседневное платье в сине-белую полоску.	
+v_wclothc_20	波西米亚裙	- 花 红色 橙色 长裙 蓝色 裙子	波西米亚裙|上|有|很多|花	Der Boho-Rock ist bunt und lang.	Юбка в стиле бохо длинная и яркая.	
+v_cw_swimsuit	泳衣	- 红色 游泳	游泳|的|时候|她|穿|泳衣	Der Badeanzug ist rot.	Этот купальник красный.	
+v_whomeb_20	中介	爸爸 妈妈 窗户 男人 女人 眼镜 西装 房间 领带 绿色 蓝色 介绍 租房	中介|带|他们|看|房子	Der Makler zeigt ihnen die Wohnung.	Маклер показывает им квартиру.	
+v_whomeb_3	房租	哥哥 钱 门 女人 男人 房东 给 支付 租房 租客 蓝色 红色 付款	哥哥|每|个|月|付|房租	Der große Bruder zahlt die Miete bar.	Старший брат вносит арендную плату.	
+v_whomeb_23	签合同	爸爸 桌子 纸 笔 眼镜 男人 合同 写 坐 蓝色	爸爸|在|签合同	Papa unterschreibt einen Vertrag.	Папа подписывает договор.	
+v_whomec_12	退房	爸爸 行李箱 酒店 眼镜 男人 女人 前台 给 行李 蓝色 服务员	爸爸|在|前台|退房	Papa checkt aus und gibt den Schlüssel zurück.	Папа выезжает из номера и отдаёт ключ.	
+v_whomeb_21	合同	- 纸 笔 桌子 棕色 文件	桌子|上|有|一份|合同	Der Vertrag liegt auf dem Tisch.	Договор лежит на столе.	
+v_whomeb_24	物业费	妈妈 楼梯 扫帚 男人 女人 绿色 给 钱 付款 支付	妈妈|付|了|物业费	Mama bezahlt die Hausverwaltungsgebühr.	Мама вносит плату за обслуживание дома.	both
+v_tl_jerrycan	油桶	- 红色	油桶|里|有|汽油	Der Kanister ist rot.	Эта канистра красная.	
+v_whomec_19	高压清洗机	- 水 黄色 墙	高压清洗机|洗|墙|很|快	Der Hochdruckreiniger macht die Mauer sauber.	Мойка высокого давления чистит стену.	
+v_whomeb_14	修车工具	- 轮胎 钳子 红色 黑色 扳手	修车工具|都|在|这里	Das Autowerkzeug liegt neben dem Rad.	Автоинструменты лежат рядом с колесом.	
+v_tv_luggage	行李	- 行李箱 包 箱子 蓝色 绿色 橙色 旅行 四	我们|有|四|件|行李	Das Gepäck steht bereit: drei Koffer und eine Tasche.	Багаж готов: три чемодана и сумка.	
+v_zv_ticket	机票	- 飞机	我|买|了|两|张|机票	Das Flugticket ist für morgen.	Авиабилет на завтра.	
+v_tv_ticket	门票	- 城堡	这|是|我|的|门票	Die Eintrittskarte ist für das Schloss.	Входной билет в замок.	
+v_zv_creditcard	信用卡	- 蓝色	我|用|信用卡|付款	Die Kreditkarte ist blau.	Кредитная карта синяя.	
+v_buy_card	会员卡	手 黄色 收银台 付款 信用卡	你|有|会员卡|吗	Mit der Kundenkarte ist es billiger.	Карта покупателя даёт скидку.	
+v_zd_dictionary	词典	- 放大镜 棕色	这|本|词典|很|厚	Das Wörterbuch ist sehr dick.	Этот словарь очень толстый.	
+v_m_coupon	优惠券	- 剪刀 礼物 纸 打折	我|有|一|张|优惠券	Der Gutschein wird ausgeschnitten.	Этот купон можно вырезать.	
+v_m_receipt	收据	- 收银台 纸 灰色	这|张|收据|很|长	Die Quittung ist sehr lang.	Этот чек очень длинный.	
+v_tv_souvenir	纪念品	- 桌子 棕色 旅行	我|买|了|三|个|纪念品	Das Souvenir in der Mitte ist eine Schneekugel.	Сувенир посередине — это снежный шар.	
+v_vh_jam	堵车	汽车 路 男人 红色 黄色 蓝色 绿色 橙色 生气 等	路上|堵车|了	Der Stau ist lang, nichts geht mehr.	Это длинная пробка, машины стоят.	
+v_vh_accident	交通事故	汽车 男人 红色 蓝色 路 生气 撞到 二	这里|发生|了|交通事故	Der Verkehrsunfall war zum Glück nicht schlimm.	Небольшая авария: две машины столкнулись.	
+v_wtransa_2	车坏了	爸爸 汽车 眼镜 男人 路 烦恼 蓝色	车|坏|了	Das Auto ist kaputt.	Машина сломалась.	
+v_wtransc_8	轮胎没气	妈妈 汽车 女人 绿色 路 轮胎 难过 烦恼 车坏了	轮胎|没|气	Der Reifen ist platt.	Шина спустила.	
+v_wtransb_6	汽油用完了	哥哥 汽车 推 男人 路 油桶 红色 蓝色 加油站 车坏了	汽油|用|完|了	Das Benzin ist alle.	Бензин кончился.	
+v_wtransb_4	没地方停车	妈妈 汽车 女人 绿色 开车 路 生气 停车场 驾驶 停车 堵车	没|地方|停车	Es gibt keinen Parkplatz.	Негде припарковаться.	
+v_wcityc_16	纺织厂	工人 工厂 红色 蓝色 绿色 布 工厂区	纺织厂|里|有|很多|机器	In der Textilfabrik laufen viele Maschinen.	Текстильная фабрика: здесь много станков.	
+v_wcityc_17	橡胶厂	工人 轮胎 工厂 男人 黑色 工厂区	橡胶厂|做|轮胎	Die Gummifabrik stellt Reifen her.	Резиновый завод выпускает шины.	
+v_wcityc_12	长途汽车站	巴士 行李箱 行李 黄色 停车场 男人 旅行 公交车	长途汽车站|很|大	Am Fernbusbahnhof lädt man die Koffer ein.	Автовокзал: пассажиры грузят чемоданы.	
+v_wcitya_2	出租车站	出租车 男人 路 黄色 汽车	出租车站|在|前面	Am Taxistand warten zwei Taxis.	Стоянка такси: ждут две машины.	
+v_wcitya_5	电车站	有轨电车 长椅 等 车站 坐 男人	我们|在|电车站|等|车	An der Straßenbahnhaltestelle warten drei Leute.	Трамвайная остановка: три человека ждут.	
+v_wtravela_2	进站口	火车 行李箱 火车站 地铁站 地铁 男人 站台 行李 入口 车站	进站口|在|这里	Der Eingang zu den Zügen hat drei Sperren.	Здесь вход к поездам.	
