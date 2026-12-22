@@ -2543,3 +2543,123 @@ Fünf Aktionäre teilen sich einen Kuchen.	Пять акционеров дел�
 Die Aktionäre bekommen ihre Dividende.	Акционеры получают дивиденды.
 Das ist die Notreserve unserer Familie.	Это резервный фонд нашей семьи.
 Der kleine Bruder möchte noch Suppe.	Младший брат хочет ещё супа.
+Masken und Tee gehören zur chinesischen Kultur.	Маски и чай — это китайская культура.
+Papa steht lange an und ist ungeduldig.	Папа долго стоит в очереди и нервничает.
+Die Bausteine sind höher gestapelt.	Башня из кубиков стала выше.
+Das Flugzeug ist abgeflogen.	Самолёт вылетел.
+Die Äpfel wiegen zusammen ein Kilogramm.	Яблоки весят один килограмм.
+Der kleine Bruder kontrolliert die Drohne.	Младший брат контролирует дрон.
+Die kleine Schwester leugnet, Schokolade gegessen zu haben.	Младшая сестра отрицает, что ела шоколад.
+Opa kann sich auf den großen Bruder verlassen.	Дедушка может положиться на старшего брата.
+Mama beschreibt der Polizistin den Mann.	Мама описывает полицейской этого мужчину.
+Das Wasser hat das Glas aufgefüllt.	Вода наполнила стакан.
+Die große Schwester erlebt eine Achterbahnfahrt.	Старшая сестра переживает поездку на американских горках.
+Eine Achterbahnfahrt muss man erlebt haben.	Поездку на американских горках надо пережить.
+Sie entwickeln einen Roboter.	Они разрабатывают робота.
+Der große Bruder kann das Gleichgewicht halten.	Старший брат может удерживать равновесие.
+Mama unterhält sich mit einer Freundin.	Мама беседует с подругой.
+Der kleine Bruder zeigt sein Bild.	Младший брат показывает свой рисунок.
+Dieses Bild zeigt seine Familie.	Этот рисунок показывает его семью.
+Papa bewegt den Kleiderschrank.	Папа двигает шкаф.
+Alle besichtigen das Museum.	Все осматривают музей.
+Der große Bruder berichtet über die Ergebnisse.	Старший брат докладывает о результатах.
+Er legt allen die Zahlen dar.	Он излагает всем цифры.
+Sie empfängt in der Firma Kunden.	Она принимает в фирме клиентов.
+Die kleine Schwester hat ihre Hausaufgabe eingereicht.	Младшая сестра подала домашнюю работу.
+Mama reserviert telefonisch ein Hotel.	Мама бронирует отель по телефону.
+Der Chef hat Papas Antrag genehmigt.	Начальник утвердил заявление папы.
+Der kleine Bruder sammelt Muscheln.	Младший брат собирает ракушки.
+Die kleine Schwester stellt sich vor, im Weltraum zu sein.	Младшая сестра воображает, что она в космосе.
+Opas Vorführung beeindruckt die Kinder.	Выступление дедушки производит на детей впечатление.
+Der Garten hat sich verbessert.	Состояние сада улучшилось.
+Der kleine Bruder besitzt viele Spielzeugautos.	Младший брат владеет множеством игрушечных машинок.
+Mama verhindert, dass die kleine Schwester die heiße Pfanne anfasst.	Мама предотвращает ожог у младшей сестры.
+Er koordiniert das Orchester.	Он координирует оркестр.
+Papa startet das Boot.	Папа запускает лодку.
+Die große Schwester führt die Kinder.	Старшая сестра ведёт детей.
+Die Entenküken folgen ihrer Mutter.	Утята следуют за мамой.
+Mama fügt Salz in den Topf hinzu.	Мама добавляет в кастрюлю соль.
+Jemand ist gestorben, am Grab liegen Blumen.	Кто-то умер, у могилы лежат цветы.
+Die Steine fallen, das führt zu einem umgekippten Glas.	Костяшки падают, это приводит к падению стакана.
+Die kleine Schwester teilt ihre Schokolade mit allen.	Младшая сестра делится со всеми шоколадом.
+Mama sortiert den Müll.	Мама сортирует мусор.
+Das Motorrad beschleunigt.	Мотоцикл ускоряется.
+Die Pflanze überlebt in der Wüste.	Растение выживает в пустыне.
+Er testet ein Spielzeugauto.	Он тестирует игрушечную машинку.
+Der kleine Bruder geht auf die Toilette.	Младший брат идёт в туалет.
+Mama hat die Tür zugemacht.	Мама закрыла дверь.
+Die kleine Schwester zieht ihren Mantel an.	Младшая сестра надевает пальто.
+Dieser Hocker ist sehr niedrig.	Этот табурет очень низкий.
+Er hat eine Magenschleimhautentzündung und Magenschmerzen.	У него гастрит, и болит желудок.
+Er hat Hepatitis, seine Leber schmerzt.	У него гепатит, и болит печень.
+Der kleine Bruder läuft mit einem Mitschüler um die Wette.	Младший брат бегает с одноклассником наперегонки.
+Er gleitet über die Berge.	Он скользит по воздуху над горами.
+Mama stellt den Wecker.	Мама ставит будильник.
+Die Fliegenklatsche hat die Fliege getötet.	Мухобойка убила муху.
+Kinder und Vögel profitieren von diesem Baum.	Дети и птицы получают от этого дерева выгоду.
+Er erklärt es den Journalisten.	Он объявляет об этом журналистам.
+Der Kleber klebt an den Händen des kleinen Bruders.	Клей клеит пальцы младшего брата друг к другу.
+Das Tor ist abgeschlossen.	Ворота заперты.
+Sie trainieren Judo.	Они занимаются дзюдо.
+Opa sammelt gern Münzen.	Дедушка любит собирать монеты.
+Die kleine Schwester liebt es, Haustiere zu halten.	Младшая сестра любит держать домашних животных.
+Mama und die kleine Schwester basteln.	Мама и младшая сестра мастерят.
+Der große Bruder streitet mit ihm.	Старший брат спорит с ним.
+Mama verspricht der kleinen Schwester, mit ihr in den Park zu gehen.	Мама обещает младшей сестре пойти с ней в парк.
+Die Bahnstrecke erstreckt sich bis in die Ferne.	Железная дорога простирается вдаль.
+Mama zwingt den kleinen Bruder, Gemüse zu essen.	Мама заставляет младшего брата есть овощи.
+Opa pflegt das Fahrrad.	Дедушка поддерживает велосипед в порядке.
+Er befiehlt allen vorzurücken.	Он приказывает всем идти вперёд.
+Die kleine Schwester hat einen Vogel freigelassen.	Младшая сестра освободила птицу.
+Papa hat den Baumstumpf entfernt.	Папа убрал пень прочь.
+Die Kassiererin scannt die Milch.	Кассир сканирует молоко.
+Der große Bruder sucht nach Hilfe.	Старший брат ищет помощи.
+Der Korb enthält Obst und Brot.	Корзина содержит фрукты и хлеб.
+Das Mittagessen schließt Brot und Käse ein.	Обед включает в себя хлеб и сыр.
+Die kleine Schwester hat ein Tier erschaffen.	Младшая сестра создала животное.
+Die große Schwester hat viel Geld ausgegeben.	Старшая сестра потратила много денег.
+Die große Schwester gibt gern Geld für Einkäufe aus.	Старшая сестра любит тратить деньги на покупки.
+Die große Schwester konsumiert viel.	Старшая сестра много потребляет.
+Die Arbeiter bauen ein Haus.	Рабочие строят дом.
+Oma ist mit dem Zug angekommen.	Бабушка прибыла на поезде.
+Oma erleidet einen Wasserschaden im Haus.	Бабушка страдает от потопа в доме.
+Dieser Wagen liefert allen Wasser.	Эта машина поставляет всем воду.
+Der Rettungsschwimmer warnt alle.	Спасатель предупреждает всех.
+Die große Schwester springt über die Hürde.	Старшая сестра прыгает через барьер.
+Der kleine Bruder macht einen großen Schritt über den Bach.	Младший брат делает большой шаг через ручей.
+Die kleine Schwester hüpft auf dem Trampolin.	Младшая сестра подпрыгивает на батуте.
+Die große Schwester erklärt ihm, wie der Zug fährt.	Старшая сестра объясняет ему, как едет поезд.
+Die große Schwester erklärt dieses Spielzeug.	Старшая сестра поясняет, как устроена игрушка.
+Er verwaltet die Baustelle.	Он управляет стройкой.
+Der Professor unterrichtet die Studenten.	Профессор ведёт занятие у студентов.
+Die große Schwester beantragt einen Pass.	Старшая сестра подаёт заявление на паспорт.
+Der große Bruder hat seinen Gegner besiegt.	Старший брат победил соперника.
+Papa ermutigt die kleine Schwester, ins Wasser zu gehen.	Папа ободряет младшую сестру: можно идти в воду.
+Der kleine Bruder steht einem großen Hund gegenüber.	Младший брат противостоит большой собаке.
+Der kleine Bruder ist gescheitert, der Turm ist eingestürzt.	Младший брат потерпел неудачу: башня рухнула.
+Mama hatte Erfolg und steht auf dem Gipfel.	Мама имела успех: она поднялась на гору.
+Der kleine Bruder mag keinen Brokkoli.	Младший брат не любит брокколи.
+Papa schützt die kleine Schwester mit dem Schirm.	Папа защищает младшую сестру от дождя.
+Opa dankt dem Fahrer.	Дедушка благодарит водителя.
+Mama genießt am Meer die Sonne.	Мама наслаждается солнцем у моря.
+Oma bewahrt die Marmelade im Keller auf.	Бабушка сохраняет варенье в подвале.
+Der Wind verbreitet die Samen.	Ветер распространяет семена.
+Der Arzt behandelt den Arm des kleinen Bruders.	Врач лечит руку младшего брата.
+Verbindet man die Kabel, leuchtet die Lampe.	Если соединить провода, лампа загорится.
+Papa ist auf einer Bananenschale ausgerutscht.	Папа поскользнулся на банановой кожуре.
+Der kleine Bruder will gern wissen, was hinter der Tür ist.	Младший брат хочет знать, что за дверью.
+Der Hund wartet, bis Papa nach Hause kommt.	Собака ждёт до самого вечера, пока не придёт папа.
+Dieser Ort entwickelt sich sehr schnell.	Это место развивается очень быстро.
+Auf der Straße ist ein Unfall passiert.	На дороге случилась авария.
+Ah, das Feuerwerk ist wunderschön!	Ах, какой красивый салют!
+Der große Bruder macht in dieser Firma ein bezahltes Praktikum.	У старшего брата в этой фирме оплачиваемая стажировка.
+Das unbezahlte Praktikum bringt kein Geld.	Неоплачиваемая стажировка не приносит денег.
+Der Verkäufer stellt Mama eine Rechnung aus.	Продавец выписывает маме счёт.
+Das ist die Rechnung.	Это счёт.
+Der Kundenservice beantwortet Fragen.	Служба поддержки отвечает на вопросы.
+Der große Bruder verteidigt das Tor.	Старший брат обороняет ворота.
+Die Abrissbirne hat das Haus zerstört.	Шар разрушил дом.
+Die kleine Schwester füttert ein Lamm.	Младшая сестра кормит ягнёнка.
+Mama deckt das Geheimnis unter dem Tuch auf.	Мама раскрывает секрет под тканью.
+Der König herrscht über das Land.	Король правит страной.
+Das Eis hat sich in zwei Teile gespalten.	Лёд раскололся на две части.

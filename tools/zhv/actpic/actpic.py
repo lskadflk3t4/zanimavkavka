@@ -12,9 +12,14 @@ PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', 
       '今天': 'jīn tiān', '晚上': 'wǎn shang', '每天': 'měi tiān', '练习': 'liàn xí', '爱好': 'ài hào', '喜欢': 'xǐ huan', '比赛': 'bǐ sài', '问题': 'wèn tí', '一个': 'yí gè', '按钮': 'àn niǔ', '瓶子': 'píng zi',
       '收到': 'shōu dào', '掉': 'diào', '蜘蛛': 'zhī zhū', '盒子': 'hé zi', '见到': 'jiàn dào', '找不到': 'zhǎo bu dào', '这位': 'zhè wèi', '运动员': 'yùn dòng yuán', '打破': 'dǎ pò', '烫': 'tàng',
       '厉害': 'lì hai', '顿': 'dùn', '孩子们': 'hái zi men', '系鞋带': 'jì xié dài', '绿色的': 'lǜ sè de', '相框': 'xiàng kuàng', '想到': 'xiǎng dào', '蚂蚁': 'mǎ yǐ', '国外': 'guó wài', '玻璃球': 'bō li qiú',
-      '答案': 'dá àn', '听清': 'tīng qīng', '股东们': 'gǔ dōng men', '种花': 'zhòng huā', '还想': 'hái xiǎng', '一步': 'yí bù'}
+      '答案': 'dá àn', '听清': 'tīng qīng', '股东们': 'gǔ dōng men', '种花': 'zhòng huā', '还想': 'hái xiǎng', '一步': 'yí bù',
+      '面具': 'miàn jù', '高度': 'gāo dù', '无人机': 'wú rén jī', '巧克力': 'qiǎo kè lì', '过山车': 'guò shān chē', '特别的': 'tè bié de', '机器人': 'jī qì rén', '平衡': 'píng héng', '家人': 'jiā rén',
+      '结果': 'jié guǒ', '数字': 'shù zì', '贝壳': 'bèi ké', '太空': 'tài kōng', '留下深刻印象': 'liú xià shēn kè yìn xiàng', '乐队': 'yuè duì', '墓': 'mù', '牌': 'pái', '倒了': 'dǎo le',
+      '苍蝇拍': 'cāng ying pāi', '苍蝇': 'cāng ying', '于': 'yú', '胶水': 'jiāo shuǐ', '远方': 'yuǎn fāng', '收银员': 'shōu yín yuán', '栏杆': 'lán gān', '小河': 'xiǎo hé', '蹦床': 'bèng chuáng',
+      '工地': 'gōng dì', '下水': 'xià shuǐ', '果酱': 'guǒ jiàng', '种子': 'zhǒng zi', '踩到': 'cǎi dào', '香蕉皮': 'xiāng jiāo pí', '烟花': 'yān huā', '铁球': 'tiě qiú', '小羊': 'xiǎo yáng',
+      '成': 'chéng', '树根': 'shù gēn', '得了': 'dé le', '一次': 'yí cì'}
 # pinyin of a tile that is wrong in the app itself (replaced, not only added)
-PYFIX = {'教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
+PYFIX = {'滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
 def block(t, b): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (t, b, t)
 def strip(s, t): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (t, t), '', s, flags=re.S)
 def main():
