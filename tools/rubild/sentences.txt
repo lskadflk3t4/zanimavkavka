@@ -3053,3 +3053,23 @@ Er ist mein Mitschüler.	Он мой одноклассник.
 Opa trinkt nur maßvoll Wein.	Дедушка пьёт вино в умеренном количестве.
 Die Türklinke ist ein Übertragungsweg für Viren.	Дверная ручка — это путь передачи вирусов.
 Der Arzt kümmert sich um die Kontaktverfolgung.	Врач занимается отслеживанием контактов.
+Bitte rufen Sie mir ein Taxi.	Вызовите мне, пожалуйста, такси.
+Die Fahrkarte des kleinen Bruders ist weg.	Билет младшего брата потерялся.
+Alle holen ihre Koffer an der Gepäckausgabe.	Все забирают вещи в зоне выдачи багажа.
+Papa muss am Schalter einchecken.	Папа идёт регистрироваться на рейс.
+Mama ist bei der Gepäckaufgabe.	Мама стоит у стойки сдачи багажа.
+Der große Bruder lässt den Rucksack in der Gepäckaufbewahrung.	Старший брат оставляет рюкзак в камере хранения.
+Der Teddy war im Fundbüro.	Мишка нашёлся в бюро находок.
+Das Flugzeug hat Verspätung, Papa wartet.	Из-за опоздания самолёта папа ждёт.
+Viele Studenten hören den Vortrag.	Много студентов слушает лекцию.
+Die Abschlussarbeit ist fertig, der große Bruder ist müde.	Дипломная работа готова, старший брат устал.
+Der Betreuer liest die Arbeit der großen Schwester.	Наставник читает работу старшей сестры.
+Der Professor gibt dem großen Bruder ein Empfehlungsschreiben.	Профессор даёт старшему брату рекомендательное письмо.
+Der große Bruder ist beim Vorstellungsgespräch sehr nervös.	Старший брат волнуется на собеседовании.
+Auf dem Lebenslauf ist ein Foto.	В резюме есть фотография.
+Rosa markiert ist hier der Darm.	Розовым отмечен кишечник.
+Gelb markiert ist hier die Blase.	Жёлтым отмечен мочевой пузырь.
+Das Zwerchfell liegt unter der Lunge.	Диафрагма находится под лёгкими.
+Orange markiert ist hier die Schilddrüse.	Оранжевым отмечена щитовидная железа.
+Mit offenem Mund sieht man den Hals.	Если открыть рот, видно горло.
+Rot markiert ist hier der Kehlkopf.	Красным отмечена гортань.

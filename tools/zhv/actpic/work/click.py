@@ -1,11 +1,13 @@
 """Random clicks on the pages in pp: click.py zhv,debild,rubild 360x780   (again with 1100x800). Wants: errors [], failed [], no WIDE line.
-Screenshots in shots/. accounts.google.com errors are harmless."""
+Screenshots in shots/. accounts.google.com errors are harmless.
+Many "Element is not visible": the clicks started the 59-second game, which hides the page. Not an error, but run that app again alone with
+another number at the end (click.py debild 360x780 7)."""
 import subprocess,time,random
 from common import *
 R=REPO;PORT=str(random.randint(8100,8999));os.makedirs('shots',exist_ok=True);END="upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');"
 srv=subprocess.Popen([sys.executable,'-m','http.server',PORT,'-d',R],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 T={}
-PAGES=open('pp').read().strip().split(',');random.seed(5)
+PAGES=open('pp').read().strip().split(',');random.seed(int(sys.argv[3]) if len(sys.argv)>3 else 5)
 try:
  with sync_playwright() as p:
   b=p.chromium.launch()

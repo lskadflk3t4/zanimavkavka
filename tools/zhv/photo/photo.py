@@ -18,8 +18,9 @@ A1 = 'var SCENEWORDS={},PICT={};'
 END = '/*</zhv-frozen>*/'
 RELS = ('on', 'in', 'under', 'next', 'front'); BARE = ('wall', 'sky', 'road', 'lake', 'grass')
 PLACES = 'kitchen bedroom bathroom living street park farm market restaurant clothes classroom hospital bank office station airport outdoors seasons room things hotel post beach field zoopark garden library'.split()
-# generated pages that keep their drawn version and show the big pictures in turn with it (photos.txt: @ body-01, @ in_wardrobe-01)
-MIX = 'body in_fridge in_cupboard in_wardrobe in_suitcase in_toolbox'.split(); PLACES += MIX
+# generated pages that show the big pictures in turn with their drawn version (photos.txt: @ house-01, @ in_fridge-01). On 身体 and the look-inside
+# pages the drawn version goes as soon as the pictures show nearly all of its words (ftxFull in photo2.js)
+MIX = 'body house weather in_fridge in_cupboard in_wardrobe in_suitcase in_toolbox'.split(); PLACES += MIX
 
 # feelings a person may show (f:…): the moods of the drill (WMOOD) and those added for the real pictures (FTMOODX in photo2.js)
 FEEL = set('高兴 开心 快乐 满意 兴奋 自豪 难过 悲伤 失望 沮丧 孤独 生气 愤怒 害怕 恐惧 紧张 担心 着急 困 疲惫 害羞 尴尬 惊讶 感动 饿 渴 累 无聊 冷 热 疼'.split())

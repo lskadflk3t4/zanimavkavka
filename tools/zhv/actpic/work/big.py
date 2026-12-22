@@ -12,18 +12,18 @@ try:
     s=open(f'{R}/apps/{app}.html',encoding='utf-8').read().replace(END,"window.__open=function(id,m,s){go('scenes');openScene(id,m||'explore',undefined,s)};window.__c=function(){return CUR.inst};window.__q=buildQuiz;window.__S=S;window.__ids=SCENES.map(x=>x.id);"+END)
     pg.route(f'**/apps/{app}.html',lambda r:r.fulfill(body=s,content_type='text/html; charset=utf-8'));pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
     pg.goto(f'http://localhost:{PORT}/apps/{app}.html');pg.wait_for_function('()=>!!window.__open')
-    for sid in ('body','in_wardrobe','faces','body2'):
+    for sid in ('body','house','weather','in_fridge','in_cupboard','in_wardrobe','in_suitcase','familytree'):
       if sid not in pg.evaluate('__ids'): print(app,'no',sid);continue
       seq=[]
-      for k in range(4):
+      for k in range(6):
         pg.evaluate('([i,s])=>window.__open(i,"explore",s)',[sid,1000+k]);seq.append(pg.evaluate('(__c().ftp||{}).f||0'))
         pg.wait_for_timeout(250);pg.screenshot(path=f'shots/P_{app}_{vw[0]}_{sid}_{k}.png')
       print(app,vw,sid,seq)
-      if sid in('body','in_wardrobe'):
-        for k in range(12):
+      if sid!='familytree':
+        for k in range(3):
           pg.evaluate('([i,s])=>window.__open(i,"quiz",s)',[sid,2000+k])
           if pg.evaluate('!!__c().ftp'):
             ty=pg.evaluate("()=>{let o={};for(let k=0;k<30;k++)__q(__c(),{},10).forEach(q=>{let t=(q.e&&q.e._ftq)||q.type;o[t]=(o[t]||0)+1});return [o,__c().els.filter(e=>!e.nohs).map(e=>e.word+(e.uniq?'':'?')+(e.cw?'/'+e.cw:'')).join(' ')]}")
-            print('  ',ty);pg.wait_for_timeout(200);pg.screenshot(path=f'shots/Q_{app}_{vw[0]}_{sid}.png');break
+            print('  ',ty);pg.wait_for_timeout(200);pg.screenshot(path=f'shots/Q_{app}_{vw[0]}_{sid}.png')
     print(app,vw,'errors',errs[:3]);c.close()
 finally: srv.kill()

@@ -31,12 +31,18 @@ PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', 
       '大哭': 'dà kū', '叹气': 'tàn qì', '大喊': 'dà hǎn', '大叫': 'dà jiào', '咬': 'yǎo', '出汗': 'chū hàn', '发抖': 'fā dǒu', '伸出': 'shēn chū', '一座': 'yí zuò', '一层': 'yì céng', '一双': 'yì shuāng',
       '核桃': 'hé tao', '门把手': 'mén bǎ shou',
       '兴奋地': 'xīng fèn de', '高兴地': 'gāo xìng de', '开心地': 'kāi xīn de', '满意地': 'mǎn yì de', '难过地': 'nán guò de', '悲伤地': 'bēi shāng de', '失望地': 'shī wàng de', '生气地': 'shēng qì de', '愤怒地': 'fèn nù de',
-      '惊讶地': 'jīng yà de', '尴尬地': 'gān gà de'}
+      '惊讶地': 'jīng yà de', '尴尬地': 'gān gà de',
+      '花生': 'huā shēng', '厕所': 'cè suǒ', '刷卡': 'shuā kǎ', '无线': 'wú xiàn', '网络': 'wǎng luò', '有没有': 'yǒu méi yǒu', '素食': 'sù shí', '几点': 'jǐ diǎn', '关门': 'guān mén', '一款': 'yì kuǎn', '酒单': 'jiǔ dān',
+      '鸡尾酒': 'jī wěi jiǔ', '取': 'qǔ', '转机': 'zhuǎn jī', '办理': 'bàn lǐ', '登机': 'dēng jī', '手续': 'shǒu xù', '小熊': 'xiǎo xióng'}
 # pinyin of a tile that is wrong in the app itself (replaced, not only added)
 PYFIX = {'戒指': 'jiè zhi', '继子': 'jì zǐ', '子宫': 'zǐ gōng', '滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
 # loose pieces of the page 相似的东西 · 交通 (look_ride), not cards: pic/zhv/c/s_<key>.webp has no background and is drawn in the size of the
 # old piece: key -> (width, height) in the units of the piece, standing on the ground line
 CUT = {'bus': [270, 113.0], 'truck': [200, 100.9], 'bicycle': [96, 59.9], 'motorbike': [110, 60.3], 'train': [520, 142.1], 'boat': [126.0, 115.6]}
+def zs(w, t):
+    """the Chinese sentence: the tiles and a full stop; a card whose word is a whole phrase (可以刷卡吗？) keeps it as it is"""
+    s = ''.join(t)
+    return w if re.search('[。？！]$', w) and re.sub('[。？！，]', '', w) == s else s + ('？' if s.startswith('在哪里') else '。')
 def block(t, b): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (t, b, t)
 def strip(s, t): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (t, t), '', s, flags=re.S)
 def main():
@@ -49,7 +55,7 @@ def main():
         assert os.path.exists(os.path.join(ROOT, 'pic', 'zhv', 'c', re.sub('^v_', '', k) + ('_2' if alt else '') + '.webp')), 'no picture for ' + k
         if alt: assert k in C and k not in C2 and not {'o', 'b'} & set(C[k]), 'cards.tsv line %d: alt needs a plain line of the same card above it' % n
         else: assert k not in C, 'cards.tsv line %d: card twice' % n
-        (C2 if alt else C)[k] = {'w': w, 'v': v.split(), 't': t, 'z': ''.join(t) + '。', 'd': d, 'r': rs}
+        (C2 if alt else C)[k] = {'w': w, 'v': v.split(), 't': t, 'z': zs(w, t), 'd': d, 'r': rs}
         if alt: ru[d] = rs; continue
         assert set(only.split()) <= {'zh', 'both'}, 'cards.tsv line %d: %s' % (n, only)
         if 'zh' in only: C[k]['o'] = 1

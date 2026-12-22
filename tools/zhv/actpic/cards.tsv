@@ -861,3 +861,54 @@ v_wfama_7	同学	学生 男孩儿 书 红色 坐 桌子 教室 上课 学校 弟
 v_whealthc_3	适度	爷爷 葡萄酒 杯子 拒绝 桌子 服务员 老人 瓶子 胡子 椅子 否认 停止 饮料 坐 避免 棕色 阻止	爷爷|喝|葡萄酒|很|适度	Opa trinkt nur maßvoll Wein.	Дедушка пьёт вино в умеренном количестве.	both
 v_whealthc_9	传播途径	手 门 传染病 传播 感染 摸 手指 开 打开 疫情 脏 绿色 接触者追踪 公共卫生	门把手|是|病毒|的|传播途径	Die Türklinke ist ein Übertragungsweg für Viren.	Дверная ручка — это путь передачи вирусов.	both
 v_whealthc_27	接触者追踪	医生 白板 照片 指 关系 连接 解释 说明 疫情 红色 男人 研究 传播途径 传染病 科学家 公共卫生	医生|在|做|接触者追踪	Der Arzt kümmert sich um die Kontaktverfolgung.	Врач занимается отслеживанием контактов.	
+v_r_peanut	我对花生过敏。	哥哥 服务员 碗 手 过敏 桌子 椅子 餐厅 红色 手臂 担心 指 坐	我|对|花生|过敏	Ich bin allergisch gegen Erdnüsse.	У меня аллергия на арахис.	
+v_r_wc	厕所在哪里？	洗手间在哪里？ 弟弟 服务员 马桶 洗手间 卫生间 问 着急	厕所|在|哪里	Wo ist die Toilette?	Где туалет?	
+v_wresta_4	洗手间在哪里？	厕所在哪里？ 弟弟 服务员 马桶 洗手间 卫生间 问 着急	洗手间|在|哪里	Wo ist die Toilette?	Где туалет?	
+v_r_beer	请给我一杯啤酒。	爷爷 啤酒 服务员 椅子 凳子 坐 点菜 饮料 胡子 老人 指	请|给|我|一|杯|啤酒	Ein Bier, bitte.	Одно пиво, пожалуйста.	
+v_r_card	可以刷卡吗？	妈妈 信用卡 收银台 付款 付 支付 结账 购物 商店 问	可以|刷卡|吗	Kann ich mit Karte bezahlen?	Можно заплатить картой?	
+v_r_wifi	有无线网络吗？	姐姐 手机 服务员 上网 网 问 黄色 看手机	有|无线|网络|吗	Gibt es WLAN?	Есть вай-фай?	
+v_r_veg	有没有素食？	姐姐 菜单 服务员 蔬菜 肉 牛肉 拒绝 点菜 桌子 坐 胡萝卜 西红柿 碗 看 生气 请给我菜单。 我要点菜。	有没有|素食	Gibt es vegetarische Gerichte?	Есть вегетарианские блюда?	
+v_r_close	你们几点关门？	爸爸 手表 门 关 玻璃 商店 迟到 指 营业时间 锁定	你们|几点|关门	Wann schließen Sie?	Когда вы закрываетесь?	
+v_r_taxi	请帮我叫出租车。	奶奶 出租车 电话 前台 酒店 打电话 帮助 帮忙 打车 汽车 问 叫	请|帮|我|叫|出租车	Bitte rufen Sie mir ein Taxi.	Вызовите мне, пожалуйста, такси.	
+v_wresta_1	再来一杯，谢谢。	爸爸 果汁 服务员 杯子 托盘 喝 饮料 餐厅 坐 桌子 来一杯水。	再|来|一|杯|谢谢	Noch ein Glas, bitte.	Ещё один бокал, пожалуйста.	
+v_wresta_3	我的房间没有热水。	妈妈 淋浴 打电话 电话 冷 水 洗澡 浴室 冰 担心	我|的|房间|没有|热|水	In meinem Zimmer gibt es kein warmes Wasser.	В моём номере нет горячей воды.	
+v_wresta_5	有地图吗？	哥哥 地图 书架 问 问路 书 前台 女人 看地图 给	有|地图|吗	Haben Sie eine Karte?	У вас есть карта?	
+v_wresta_6	房间可以打扫吗？	妈妈 床 乱 门 房间 打扫 脏 衣服 指 拖把 卧室	房间|可以|打扫|吗	Kann das Zimmer geputzt werden?	Можно убрать в номере?	
+v_wrestb_1	请给我一些冰块。	弟弟 可乐 服务员 冰 杯子 饮料 坐 桌子 帮忙	请|给|我|一些|冰块	Bitte geben Sie mir etwas Eis.	Дайте, пожалуйста, немного льда.	
+v_wrestb_2	请给我一把房卡。	爸爸 前台 酒店 给 女人 我有预订。	请|给|我|一|把|房卡	Bitte geben Sie mir eine Zimmerkarte.	Дайте, пожалуйста, карту от номера.	
+v_wrestb_3	早餐几点开始？	妈妈 鸡蛋 面包 早餐 早饭 指 前台 问 桌子	早餐|几点|开始	Wann beginnt das Frühstück?	Когда начинается завтрак?	
+v_wrestb_4	你们有什么推荐？	请帮我推荐一款饮料。 爷爷 菜单 服务员 问 推荐 点菜 胡子 坐 介绍 建议 我要点菜。	你们|有|什么|推荐	Was empfehlen Sie?	Что вы посоветуете?	
+v_wrestc_3	请帮我推荐一款饮料。	你们有什么推荐？ 爷爷 菜单 服务员 问 推荐 点菜 胡子 坐 介绍 建议 我要点菜。	请|帮|我|推荐|一款|饮料	Können Sie mir ein Getränk empfehlen?	Вы можете посоветовать напиток?	both
+v_wrestb_5	我可以看酒单吗？	妈妈 菜单 服务员 葡萄酒 盘子 点菜 指 刀子 坐 桌子 无酒精的饮料有哪些？ 请给我菜单。	我|可以|看|酒单|吗	Kann ich die Getränkekarte sehen?	Можно посмотреть карту напитков?	
+v_wrestb_6	这里可以吸烟吗？	男人 服务员 拒绝 沙发 停止 阻止	这里|可以|吸烟|吗	Darf man hier rauchen?	Здесь можно курить?	
+v_wrestb_7	我有预订。	爸爸 行李箱 手机 前台 酒店 行李 预订 女人	我|有|预订	Ich habe reserviert.	У меня бронь.	
+v_wrestb_8	我可以寄存行李吗？	姐姐 行李箱 前台 酒店 行李 走 走路 行李寄存处 退房 离开	我|可以|寄存|行李|吗	Kann ich mein Gepäck hier lassen?	Можно оставить здесь багаж?	
+v_wrestb_9	可以帮我叫醒吗？	哥哥 闹钟 电话 打电话 床 晚上 星星 枕头 窗户 半夜 手机 起床 卧室	可以|帮|我|叫醒|吗	Können Sie mich wecken?	Вы можете меня разбудить?	
+v_wrestb_10	请帮我订机场接送。	爸爸 飞机 公交车 前台 打电话 电话 行李箱 机场 酒店 行李 巴士 帮忙	请|帮|我|订|机场|接送	Bitte buchen Sie mir einen Flughafentransfer.	Закажите мне, пожалуйста, трансфер в аэропорт.	
+v_wrestb_11	有吹风机吗？	妈妈 吹风机 毛巾 前台 头发 洗澡 湿 电话 白色 绿色 酒店	有|吹风机|吗	Haben Sie einen Föhn?	У вас есть фен?	
+v_wrestc_1	请问有什么鸡尾酒？	妈妈 服务员 饮料 果汁 灯 晚上 喝 杯子 水果	请问|有|什么|鸡尾酒	Welche Cocktails haben Sie?	Какие у вас коктейли?	
+v_wrestc_4	可以延迟退房吗？	姐姐 行李箱 拖鞋 门 请求 衣服 退房 房间 黄色 房间可以打扫吗？	可以|延迟|退房|吗	Kann ich später auschecken?	Можно выехать попозже?	
+v_wrestc_2	无酒精的饮料有哪些？	哥哥 葡萄酒 水 果汁 服务员 瓶子 杯子 饮料 拒绝 矿泉水 指 坐	无|酒精|的|饮料|有|哪些	Welche alkoholfreien Getränke gibt es?	Какие есть безалкогольные напитки?	
+v_wtravela_1	我的行李丢了	妈妈 行李 着急 担心 机场 行李领取 在哪里取行李 记录 写 头痛 惊讶	我|的|行李|丢|了	Mein Gepäck ist verloren gegangen.	Мой багаж потерялся.	
+v_wtransa_3	车票丢了	弟弟 检票 地铁 车站 空 地铁站 难过 进站口 火车站	弟弟|的|车票|丢|了	Die Fahrkarte des kleinen Bruders ist weg.	Билет младшего брата потерялся.	
+v_wtravelb_3	在哪里取行李	行李领取 行李 行李箱 机场 拿 多 箱子 背包 包 我的行李丢了	在|哪里|取|行李	Wo hole ich mein Gepäck ab?	Где мне получить багаж?	
+v_tv_baggageclaim	行李领取	在哪里取行李 行李 行李箱 机场 拿 多 箱子 背包 包 我的行李丢了	大家|在|行李领取|拿|行李	Alle holen ihre Koffer an der Gepäckausgabe.	Все забирают вещи в зоне выдачи багажа.	
+v_wtravelb_2	我有转机	姐姐 飞机 跑步 机场 背包 着急 迟到 快 起飞 旅行 黄色	我|有|转机	Ich habe einen Anschlussflug.	У меня стыковочный рейс.	both
+v_wtravelb_16	带我去登机口	奶奶 飞机 机场 包 椅子 走路 帮助 空姐 门 帮忙 登机口 指 带领 老人	带|我|去|登机口	Bringen Sie mich zum Gate.	Проводите меня к выходу на посадку.	
+v_wtravelb_15	办理登机手续	爸爸 行李箱 护照 机场 机票 柜台 行李 秤 称 行李托运 给 登机牌	爸爸|在|办理|登机|手续	Papa muss am Schalter einchecken.	Папа идёт регистрироваться на рейс.	
+v_wtravelc_3	行李托运	妈妈 行李箱 行李 机场 箱子 行李领取 在哪里取行李 绿色	妈妈|在|办|行李托运	Mama ist bei der Gepäckaufgabe.	Мама стоит у стойки сдачи багажа.	
+v_wtravelb_17	行李寄存处	哥哥 背包 包 放 拿 灰色 我可以寄存行李吗？	哥哥|把|背包|放|在|行李寄存处	Der große Bruder lässt den Rucksack in der Gepäckaufbewahrung.	Старший брат оставляет рюкзак в камере хранения.	
+v_tv_lostfound	失物招领处	妹妹 玩具 熊 手套 伞 包 球 鞋 高兴 靴子 架子 找到 给 女人 开心 兴奋	小熊|在|失物招领处|找到|了	Der Teddy war im Fundbüro.	Мишка нашёлся в бюро находок.	
+v_tv_delay	延误	爸爸 飞机 等 睡觉 雾 机场 椅子 眼镜 无聊 躺 累 休息 疲惫	飞机|延误|了|爸爸|在|等	Das Flugzeug hat Verspätung, Papa wartet.	Из-за опоздания самолёта папа ждёт.	
+v_wschoolb_16	讲座	教授 学生 黑板 多 大学 上课 听 老师 椅子 教室 会议	很多|学生|在|听|讲座	Viele Studenten hören den Vortrag.	Много студентов слушает лекцию.	
+v_wschoolb_18	论文	哥哥 书 电脑 纸 疲惫 累 学习 写 文件 忙 多 打包 桌子	论文|写|完|了|哥哥|很|累	Die Abschlussarbeit ist fertig, der große Bruder ist müde.	Дипломная работа готова, старший брат устал.	
+v_wschoolc_3	导师	姐姐 铅笔 纸 教授 老师 老人 男人 写 帮助 解释 说明 学习 桌子 论文 讨论	导师|在|看|姐姐|的|论文	Der Betreuer liest die Arbeit der großen Schwester.	Наставник читает работу старшей сестры.	
+v_wschoolc_1	推荐信	哥哥 信 老师 教授 男人 给 教室 白板 办公室	教授|给|了|哥哥|推荐信	Der Professor gibt dem großen Bruder ein Empfehlungsschreiben.	Профессор даёт старшему брату рекомендательное письмо.	
+v_wschoolb_9	面试	哥哥 西装 椅子 桌子 紧张 坐 男人 女人 领带 会议 开会 考试	哥哥|今天|有|面试|很|紧张	Der große Bruder ist beim Vorstellungsgespräch sehr nervös.	Старший брат волнуется на собеседовании.	
+v_wschoolb_22	简历	- 照片 笔 纸 桌子 文件 申请 哥哥	简历|上|有|一张|照片	Auf dem Lebenslauf ist ein Foto.	В резюме есть фотография.	
+v_wbodyc_3	肠	粉色	粉色|的|地方|是|肠	Rosa markiert ist hier der Darm.	Розовым отмечен кишечник.	
+v_wbodyc_13	膀胱	黄色	黄色|的|地方|是|膀胱	Gelb markiert ist hier die Blase.	Жёлтым отмечен мочевой пузырь.	
+v_wbodyc_21	膈肌	橙色	膈肌|在|肺|的|下面	Das Zwerchfell liegt unter der Lunge.	Диафрагма находится под лёгкими.	
+v_wbodyc_14	甲状腺	橙色	橙色|的|地方|是|甲状腺	Orange markiert ist hier die Schilddrüse.	Оранжевым отмечена щитовидная железа.	
+v_wbodyc_7	喉咙	喉 牙齿 红色	张开|嘴|能|看到|喉咙	Mit offenem Mund sieht man den Hals.	Если открыть рот, видно горло.	
+v_wbodyc_23	喉	喉咙 牙齿 红色	红色|的|地方|是|喉	Rot markiert ist hier der Kehlkopf.	Красным отмечена гортань.	zh

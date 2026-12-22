@@ -24,13 +24,18 @@ function ftPick(scene,seed,focus){var n=scene.ft.length,k=scene.id,st=ftLast[k];
 var generateFt=generate;
 generate=function(scene,seed,focus){if(!scene.ft||!scene.ft.length)return generateFt(scene,seed,focus);
   var inst=ftMake(scene,ftPick(scene,seed,focus),seed);if(typeof pxFix==='function')pxFix(inst);if(typeof vAmb==='function')vAmb(inst);return inst};
-/* pages that have a drawn version and big pictures (sc.ftx: 身体, 衣柜 …): drawing, picture, (next picture,) drawing … – every new number is
+/* pages that have a drawn version and big pictures (sc.ftx: 身体, 房子, 天气, 衣柜 …): drawing, picture, (next picture,) drawing … – every new number is
    the next turn, the same number shows the same one again. A few words asked for on purpose decide first: a version that shows most of them.
-   With a word level chosen, a look-inside page shows its drawings only (they are made for the level). */
+   With a word level chosen, 天气 and the look-inside pages show their drawings only (they are made for the level).
+   ftxFull: on 身体 and the look-inside pages the drawings go once the pictures show nearly all of their words; they come only for a word
+   that no picture has. */
 var ftxSc={},ftxLast={};
-function ftxScene(sc){var p=ftxSc[sc.id];if(!p){p=ftxSc[sc.id]=Object.create(sc);p.ft=sc.ftx;p.vb=[0,0,1200,800];p.nocol=1;p.bg=function(inst){return ftImg(inst)}}return p}
-function ftxTurn(sc,seed,focus){var n=sc.ftx.length+1,st=ftxLast[sc.id],i,c=[],o,m=0;if(sc.inside&&typeof wBand==='function'&&wBand())return 0;if(st&&st.s===seed)return st.i;
-  if(!S.ftx)S.ftx={};i=S.ftx[sc.id]==null?Math.floor(Math.random()*n):(S.ftx[sc.id]+1)%n;
+function ftxScene(sc){var p=ftxSc[sc.id];if(!p){p=ftxSc[sc.id]=Object.create(sc);p.ft=sc.ftx;p.vb=[0,0,1200,800];p.nocol=1;p.variants=p.shuffle=undefined;p.bg=function(inst){return ftImg(inst)}}return p}
+var ftxFullC={};
+function ftxFull(sc){if(ftxFullC[sc.id]==null){var D=SCENEWORDS[sc.id]||[],n=0,P=ftxScene(sc),W=sc.ftx.map(function(p,i){return ftWordsOf(P,i)});D.forEach(function(w){if(W.some(function(o){return o[w]}))n++});
+  ftxFullC[sc.id]=/^(body$|in_)/.test(sc.id)&&D.length>0&&n>=D.length*.85}return ftxFullC[sc.id]}
+function ftxTurn(sc,seed,focus){var n=sc.ftx.length+1,st=ftxLast[sc.id],i,c=[],o,m=0;if((sc.inside||sc.id==='weather')&&typeof wBand==='function'&&wBand())return 0;if(st&&st.s===seed)return st.i;
+  if(!S.ftx)S.ftx={};i=S.ftx[sc.id]==null?Math.floor(Math.random()*n):(S.ftx[sc.id]+1)%n;if(!i&&ftxFull(sc))i=1;
   if(focus&&focus.length&&focus.length<=4){for(o=0;o<n;o++){var W=o?ftWordsOf(ftxScene(sc),o-1):null,D=SCENEWORDS[sc.id]||[];c[o]=focus.filter(function(f){return o?W[f]:D.indexOf(f)>=0}).length;m=Math.max(m,c[o])}
     for(o=0;o<n&&c[i]<m;o++)i=(i+1)%n}
   S.ftx[sc.id]=i;ftxLast[sc.id]={s:seed,i:i};return i}

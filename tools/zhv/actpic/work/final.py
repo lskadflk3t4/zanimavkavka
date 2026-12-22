@@ -1,5 +1,7 @@
 # the last N cards in all three drills and both turns: right sentence with the right picture? final.py 131
 from common import *
+sys.path.insert(0,HERE+'/..')
+from actpic import zs
 import lab
 lab.HOOK+='window.TURN=apTurn;'
 rows=table()[-int(sys.argv[1]):]
@@ -10,7 +12,7 @@ with sync_playwright() as p:
         n=[0,0];bad=[]
         for r,x in zip(rows,R):
             if not x: bad.append((r[0],'no card'));continue
-            want=r[c] if c else ''.join(r[3].split('|'))+'。';both='both' in r[6]
+            want=r[c] if c else zs(r[1],r[3].split('|'));both='both' in r[6]
             if 'zh' in r[6] and c: continue
             if r[6]=='alt':   # two pictures in turn
                 n[1]+=r[0] in on;q=[x[1][0],x[2][0]]

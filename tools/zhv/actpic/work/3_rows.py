@@ -12,7 +12,7 @@ for l in open('rows.txt',encoding='utf8'):
     if not l.strip(): continue
     r=l.rstrip('\n').split('#');assert len(r)==7,l
     p,w,v,t,d,ru,o=r;used.add((p,w));assert o in('','zh','both','zh both','alt'),l
-    if w.split('...')[-1] not in t.replace('|',''): print('! word not in the sentence:',w,t)
+    if re.sub('[。？！，]','',w.split('...')[-1]) not in t.replace('|',''): print('! word not in the sentence:',w,t)
     V=[]
     for x in v.split():
         if x!='-' and x not in ws: no.setdefault(x,[]).append(w);continue
