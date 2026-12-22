@@ -4,14 +4,14 @@
 body 0 104732 blgrtg
 weather 0 2199312 myt9ok
 weather 0 1466209 1tjq657
-weather 0 7226304 ccs0w1
-weather 0 5969556 1stn2ej
+weather 0 7121575 1ou4mn5
+weather 0 628377 76j95w
 weather 0 942564 1pvwxvi
 weather 0 1361480 1dhq6kr
-weather 1 12261215 xf0hby
+weather 1 1893044 1grqbaa
 weather 1 2102502 cqyzt4
 weather 1 3882895 qvg8be
-weather 1 3463979 lpx55t
+weather 1 5663288 1wa90sc
 weather 1 217380 r4www5
 weather 2 2005692 1bjnrn1
 weather 2 3471898 ke5t2c
@@ -271,10 +271,10 @@ w_fama 0 104732 17mlw4e
 w_fama 0 209461 1tmebh1
 w_fama 0 314190 5ve3vp
 w_fama 0 418919 flpiyn
-w_naturea 0 104732 1yvewkq
-w_naturea 0 209461 e4hioq
-w_naturea 0 314190 ktexsy
-w_naturea 0 418919 18xu9px
+w_naturea 0 104732 17mlw4e
+w_naturea 0 628377 31e4aw
+w_naturea 0 209461 1tmebh1
+w_naturea 0 314190 5ve3vp
 w_travela 0 104732 pqmbrj
 w_travela 0 209461 1irg4ax
 w_travela 0 314190 1qu7hyb
@@ -331,7 +331,7 @@ w_hsk3b 0 209461 10nd3gm
 w_hsk3b 0 314190 1cuckqx
 w_hsk3b 0 418919 2refpx
 w_moneyb 0 104732 17mlw4e
-w_moneyb 0 942564 1fho0t7
+w_moneyb 0 5655369 1a30btq
 w_moneyb 0 733106 9jcqd4
 w_moneyb 0 209461 1tmebh1
 w_homeb 0 104732 17mlw4e
@@ -557,10 +557,10 @@ in_fridge 3 2956172 o5v76o
 in_fridge 3 13219614 y2hsvp
 in_fridge 3 1594695 r07qk2
 in_fridge 3 6726416 13ufxv4
-in_cupboard 0 5445911 17lt57x
-in_cupboard 0 13510044 okssqe
-in_cupboard 0 6493201 1isxsw1
-in_cupboard 0 16337727 1usdjda
+in_cupboard 0 5445911 17lt57x chopsticks@838,718:size=1.60
+in_cupboard 0 13510044 okssqe chopsticks@758,718:size=1.60
+in_cupboard 0 6493201 1isxsw1 chopsticks@837,718:size=1.60
+in_cupboard 0 16337727 1usdjda chopsticks@837,718:size=1.60
 in_cupboard 1 10061906 1m5p433 chopsticks@557,718:size=1.60
 in_cupboard 1 15193627 mc8kys chopsticks@358,718:size=1.60
 in_cupboard 1 7862597 xjdpw0 chopsticks@558,718:size=1.60

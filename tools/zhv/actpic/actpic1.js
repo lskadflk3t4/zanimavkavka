@@ -6,13 +6,14 @@
 var APC=/*@@APC@@*/{},APC2=/*@@APC2@@*/{},APB=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/c/':'pic/zhv/c/',APN=0,APCUT=/*@@APCUT@@*/{};
 (function(){var py=/*@@APPY@@*/{};Object.keys(py).forEach(function(t){if(!TILEPY[t])TILEPY[t]=py[t]});
   var px=/*@@APPX@@*/{};Object.keys(px).forEach(function(t){TILEPY[t]=px[t]});
-  var pool=[],body=[];   /* new cards: v_zb_… (parts of the body that had only a tap zone) go to the page body2, all others to 日常动作 */
+  /* new cards (words that had only a tap zone or a loose small drawing) go to the page of their beginning, all others to 日常动作 */
+  var PG={zb:'body2',zp:'plants',zf:'fruitveg',zn:'w_naturea'},add={w_naturea:['v_ss_spring','v_ss_summer','v_ss_autumn','v_ss_winter']};
   Object.keys(APC).forEach(function(k){var a=APC[k],s=SP[k];
-    if(!s){vcard(k,a.w,function(){return ''},{});s=SP[k];(/^v_zb_/.test(k)?body:pool).push(k)}
+    if(!s){vcard(k,a.w,function(){return ''},{});s=SP[k];var g=PG[k.slice(2,4)]||'daily';(add[g]=add[g]||[]).push(k)}
     if(a.o||a.b)return;   /* Chinese only, or drawing and picture in turn: changed in part 2 */
     var w=WORDS[a.w],old=s.sent;s.sent=a.z;s.tiles=a.t.slice();s.de=a.d;
     if(w&&w.x&&w.x.length===1&&old&&w.x[0][0]===old)w.x[0]=[a.z,a.t.map(function(t){return tilePy(t)}).join(' '),a.d]});
-  SCENES.forEach(function(sc){if(sc.id==='daily')sc.slots.forEach(function(sl){pool.forEach(function(k){if(sl.pool.indexOf(k)<0)sl.pool.push(k)})});if(sc.id==='body2')sc.slots.forEach(function(sl){sl.pool=sl.pool.concat(body.filter(function(k){return sl.pool.indexOf(k)<0}))})})})();
+  SCENES.forEach(function(sc){if(add[sc.id])sc.slots.forEach(function(sl){sl.pool=sl.pool.concat(add[sc.id].filter(function(k){return sl.pool.indexOf(k)<0}))})})})();
 /* 家谱: portraits (pic/zhv/c/ft_….webp) instead of the drawn figures, in round frames, and a wider tree: the older ones of us in the third row, the younger ones in the fourth */
 var APFT={yeye:[205,150],nainai:[345,150],waigong:[850,150],waipo:[990,150],shushu:[110,345],gugu:[245,345],baba:[440,345],mama:[760,345],jiujiu:[934,345],ayi:[1100,345],
   tanggege:[51,540],tangjie:[169,540],tangdi:[51,680],tangmei:[169,680],gege:[485,540],jiejie:[715,540],didi:[485,680],meimei:[715,680],biaoge:[875,540],biaojie:[993,540],biaodi:[1041,680],biaomei:[1159,680]};

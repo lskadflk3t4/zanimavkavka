@@ -7,7 +7,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 A1 = 'var SCENEWORDS={},PICT={};'
 END = "upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');"
-PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', '洗干净': 'xǐ gān jìng', '走路': 'zǒu lù', '举起来': 'jǔ qǐ lái', '东西': 'dōng xi', '红色的': 'hóng sè de', '天上': 'tiān shàng', '大声': 'dà shēng',
+PY = {'还好': 'hái hǎo', '尺子': 'chǐ zi', '圆规': 'yuán guī', '有意思': 'yǒu yì si', '复印机': 'fù yìn jī', '咖啡店': 'kā fēi diàn', '不同': 'bù tóng', '星': 'xīng', '水果店': 'shuǐ guǒ diàn', '吸尘器': 'xī chén qì', '海关': 'hǎi guān', '电': 'diàn', '鲸鱼': 'jīng yú', '朵': 'duǒ', '刺': 'cì', '松果': 'sōng guǒ', '橘子': 'jú zi', '筛': 'shāi', '袋子': 'dài zi', '细': 'xì', '一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', '洗干净': 'xǐ gān jìng', '走路': 'zǒu lù', '举起来': 'jǔ qǐ lái', '东西': 'dōng xi', '红色的': 'hóng sè de', '天上': 'tiān shàng', '大声': 'dà shēng',
       '认真': 'rèn zhēn', '热气球': 'rè qì qiú', '他们': 'tā men', '公共汽车': 'gōng gòng qì chē', '客人': 'kè rén', '公司': 'gōng sī', '前进': 'qián jìn', '后面': 'hòu miàn', '慢慢': 'màn màn', '下去': 'xià qù',
       '今天': 'jīn tiān', '晚上': 'wǎn shang', '每天': 'měi tiān', '练习': 'liàn xí', '爱好': 'ài hào', '喜欢': 'xǐ huan', '比赛': 'bǐ sài', '问题': 'wèn tí', '一个': 'yí gè', '按钮': 'àn niǔ', '瓶子': 'píng zi',
       '收到': 'shōu dào', '掉': 'diào', '蜘蛛': 'zhī zhū', '盒子': 'hé zi', '见到': 'jiàn dào', '找不到': 'zhǎo bu dào', '这位': 'zhè wèi', '运动员': 'yùn dòng yuán', '打破': 'dǎ pò', '烫': 'tàng',
@@ -35,7 +35,7 @@ PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', 
       '花生': 'huā shēng', '厕所': 'cè suǒ', '刷卡': 'shuā kǎ', '无线': 'wú xiàn', '网络': 'wǎng luò', '有没有': 'yǒu méi yǒu', '素食': 'sù shí', '几点': 'jǐ diǎn', '关门': 'guān mén', '一款': 'yì kuǎn', '酒单': 'jiǔ dān',
       '鸡尾酒': 'jī wěi jiǔ', '取': 'qǔ', '转机': 'zhuǎn jī', '办理': 'bàn lǐ', '登机': 'dēng jī', '手续': 'shǒu xù', '小熊': 'xiǎo xióng'}
 # pinyin of a tile that is wrong in the app itself (replaced, not only added)
-PYFIX = {'戒指': 'jiè zhi', '继子': 'jì zǐ', '子宫': 'zǐ gōng', '滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
+PYFIX = {'疫苗接种证明': 'yì miáo jiē zhòng zhèng míng', '疫苗接种': 'yì miáo jiē zhòng', '戒指': 'jiè zhi', '继子': 'jì zǐ', '子宫': 'zǐ gōng', '滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
 # loose pieces of the page 相似的东西 · 交通 (look_ride), not cards: pic/zhv/c/s_<key>.webp has no background and is drawn in the size of the
 # old piece: key -> (width, height) in the units of the piece, standing on the ground line
 CUT = {'bus': [270, 113.0], 'truck': [200, 100.9], 'bicycle': [96, 59.9], 'motorbike': [110, 60.3], 'train': [520, 142.1], 'boat': [126.0, 115.6]}

@@ -912,3 +912,162 @@ v_wbodyc_21	膈肌	橙色	膈肌|在|肺|的|下面	Das Zwerchfell liegt unter d
 v_wbodyc_14	甲状腺	橙色	橙色|的|地方|是|甲状腺	Orange markiert ist hier die Schilddrüse.	Оранжевым отмечена щитовидная железа.	
 v_wbodyc_7	喉咙	喉 牙齿 红色	张开|嘴|能|看到|喉咙	Mit offenem Mund sieht man den Hals.	Если открыть рот, видно горло.	
 v_wbodyc_23	喉	喉咙 牙齿 红色	红色|的|地方|是|喉	Rot markiert ist hier der Kehlkopf.	Красным отмечена гортань.	zh
+v_r_menu	请给我菜单。	妈妈 菜单 服务员 餐厅 椅子 桌子 坐 给 看 我要点菜。 饭馆	请|给|我|菜单	Bitte geben Sie mir die Speisekarte.	Дайте, пожалуйста, меню.	
+v_r_order	我要点菜。	爸爸 菜单 服务员 餐厅 椅子 桌子 坐 写 指 点菜 请给我菜单。 笔记本	我|要|点菜	Ich möchte bestellen.	Я хочу сделать заказ.	
+v_r_water	来一杯水。	姐姐 水 服务员 餐厅 椅子 桌子 坐 杯子 指 点菜 冰 再来一杯，谢谢。 我要点菜。	来|一|杯|水	Ein Glas Wasser, bitte.	Стакан воды, пожалуйста.	
+v_r_spicy	不要辣。	妹妹 辣椒 服务员 餐厅 椅子 桌子 坐 碗 拒绝 红色 辣 蔬菜	不要|辣	Nicht scharf, bitte.	Не острое, пожалуйста.	
+v_r_bill	请结账。	爸爸 服务员 餐厅 椅子 桌子 坐 碗 盘子 筷子 钱包 挥手 结账 付款 付 支付 账单 托盘	请|结账	Die Rechnung, bitte.	Счёт, пожалуйста.	
+v_r_box	可以打包吗？	奶奶 服务员 餐厅 椅子 桌子 坐 盘子 米饭 指 打包 纸箱 外卖	可以|打包|吗	Kann ich das einpacken lassen?	Можно завернуть это с собой?	
+v_tv_visa	签证	护照 照片 手 蓝色 批准	护照|上|有|新|的|签证	Im Reisepass ist jetzt ein Visum.	В паспорте теперь есть виза.	
+v_wtravelb_12	到达大厅	花 行李箱 行李 机场 门 等 多 女人 男人 欢迎 背包 到达 旅行 朋友	大家|在|到达大厅|等|朋友	In der Ankunftshalle warten alle auf ihre Freunde.	В зале прилёта все ждут друзей.	
+v_wtravelb_5	旅游景点	拍照 山 摄影 照相机 手机 拍 城堡 桥 墙 背包 包 参观 旅行 丘陵	很多|人|在|旅游景点|拍照	An der Sehenswürdigkeit machen viele Leute Fotos.	У достопримечательности многие фотографируют.	
+v_wtravelb_7	自由行	姐姐 摩托车 海 海洋 路 背包 旅行 海岸 地图 骑 黄色 海边 弯曲 马路	姐姐|喜欢|自由行	Die große Schwester macht eine Individualreise am Meer.	Старшая сестра в самостоятельной поездке у моря.	
+v_wtravelc_1	跟团游	导游 巴士 公交车 帽子 多 旅行 女人 红色 带领 拥挤 跟随	导游|带|大家|跟团游	Die Reiseleiterin führt die Gruppenreise.	Гид ведёт групповой тур.	
+v_wtravelb_4	行程	- 地图 笔 山 城市 海 旅行 路 沙滩 桌子 计划 岛屿	地图|上|有|我们|的|行程	Auf der Karte ist unser Reiseplan eingezeichnet.	На карте показан наш маршрут поездки.	
+v_wtravelb_6	旅行保险	爸爸 床 腿 沙滩 海 打电话 骨折 树 窗帘 手机 酒店 躺 男人 休息	爸爸|腿|断|了|还好|有|旅行保险	Papas Bein ist gebrochen, zum Glück hat er eine Reiseversicherung.	Папа сломал ногу, но у него есть туристическая страховка.	both
+v_wtravelb_13	国际航班	- 飞机 地球 世界 海洋 旅行 地图 蓝色 绿色 圆形 岛屿 行星 太平洋 大西洋	国际航班|飞|得|很|远	Der internationale Flug ist sehr lang.	Международный рейс очень долгий.	
+v_wtravelc_4	补票处	火车 钱 车票 窗户 付款 付 男人 座位 山 帽子 买 检票 警察 钞票 柜台	他|在|补票处|买|票	Er kauft am Nachlöseschalter eine Fahrkarte.	Он покупает билет в кассе доплаты.	
+v_wtravelc_6	疫苗接种证明	妈妈 医生 打针 护照 疫苗 窗户 女人 指 绿色 黄色 给 男人	妈妈|给|医生|看|疫苗接种证明	Mama zeigt dem Arzt ihren Impfnachweis.	Мама показывает врачу справку о прививке.	
+v_buy_online	网购	妈妈 沙发 电脑 箱子 纸箱 包裹 快递 鞋 上网 购物 坐 买 购买	妈妈|坐|在|沙发|上|网购	Mama will auf dem Sofa online einkaufen.	Мама на диване покупает вещи в интернете.	
+v_buy_pack	打包	花瓶 箱子 纸箱 手 包裹 放 保护 发货	花瓶|要|打包|好	Man muss die Vase gut einpacken.	Вазу надо хорошо упаковывать.	
+v_buy_return	退货	姐姐 鞋 钱 柜台 运动鞋 男人 付款 给 商店 换货 卖	鞋|不|合适|姐姐|要|退货	Die große Schwester gibt die Schuhe zurück.	Старшая сестра возвращает кроссовки в магазин.	
+v_wshopb_5	换货	爸爸 毛衣 红色 柜台 大 小 男人 商店 衣服 退货 给 试穿	毛衣|太|小|了|爸爸|要|换货	Der Pullover ist zu klein, Papa will ihn umtauschen.	Свитер слишком мал, папа его обменивает.	
+v_buy_customer	顾客	收银台 排队 付款 女人 男人 三 等 橙色 绿色 紫色 客户 椅子 买家 买 购物	三|个|顾客|在|排队	Drei Kunden stehen in der Schlange.	Три клиента стоят в очереди.	
+v_wfamb_4	客户	收银台 排队 付款 女人 男人 三 等 橙色 绿色 紫色 顾客 椅子 买家 买 购物	收银台|前面|有|三|个|客户	Vor der Kasse warten drei Kunden.	Перед кассой ждут три клиента.	
+v_buy_promo	促销	果汁 橙色 多 拥挤 打折 男人 女人 手 买 饮料 两 二 桌子 想要 购物	果汁|在|促销|大家|都|想|买	Für den Saft gibt es eine Sonderaktion.	На сок действует акция со скидками.	
+v_m_sale	打折	果汁 橙色 礼物 多 拥挤 促销 男人 女人 手 买 饮料 两 二 桌子 想要 购物	今天|果汁|打折	Heute gibt es Rabatt auf den Saft.	Сегодня на сок делают скидку.	both
+v_buy_deliver	送货	冰箱 房子 搬 推 男人 街道 路 帽子 灰色 快递员 移动 发货 递送	冰箱|到|了|他们|送货|很|快	Der Laden liefert den Kühlschrank nach Hause.	Магазин поставляет холодильник на дом.	
+v_m_till	收银台	信用卡 付款 女人 可乐 购物 超市 灰色 坐	收银员|坐|在|收银台|后面	Die Kassiererin sitzt an der Kasse.	Кассирша сидит за кассой.	
+v_sub_math	数学	- 桌子 球 三角形 立方体 锥形 柱形 方形 颜色 木头 圆形 球体	数学|课|要|用|尺子|和|圆规	In Mathematik braucht man Lineal und Zirkel.	Математика: нужны линейка и циркуль.	
+v_sub_en	英语	- 公交车 巴士 红色 钟	在|英国|大家|说|英语	In England spricht man Englisch.	Английский язык — это язык Англии.	
+v_sub_de	德语	- 门 面包 黄色 红色 黑色	在|德国|大家|说|德语	In Deutschland spricht man Deutsch.	Немецкий язык — это язык Германии.	
+v_sub_fr	法语	- 面包 红色 蓝色 白色	在|法国|大家|说|法语	In Frankreich spricht man Französisch.	Французский язык — это язык Франции.	
+v_sub_phy	物理	- 灯 彩虹 桌子 颜色 电线 科学	物理|课|上|有|很多|实验	In der Physik macht man viele Versuche.	Физика — это много опытов.	
+v_sub_chem	化学	- 火 水 瓶子 桌子 紫色 橙色 颜色 科学 玻璃	化学|实验|很|有意思	In der Chemie blubbert und brennt es.	Химия — это интересно: всё кипит и горит.	
+v_sub_it	信息技术	- 电脑 键盘 桌子 屏幕 玩具 技术	学|信息技术|要|用|电脑	In der Informatik braucht man einen Computer.	Информатика: без компьютера никак.	
+v_wschoolb_1	科学	妹妹 火山 惊讶 眼镜 桌子 白色 红色 粉色 化学 科学家 女孩儿 孩子	妹妹|喜欢|科学|做|了|一个|火山	Die kleine Schwester liebt Naturwissenschaft und baut einen Vulkan.	Младшая сестра любит естествознание и сделала вулкан.	
+v_wschoolb_2	技术	- 钳子 桌子 螺丝 螺丝刀 灰色 电脑 信息技术 复杂 金属	机器人|用|了|很多|新|技术	In diesem Roboter steckt viel Technik.	В этом роботе много техники.	
+v_wschoolb_12	经济学	教授 白板 男人 老师 老人 讲座 增加 水果 市场 钱 屏幕 胡子 解释 说明 灰色 指 硬币	教授|在|讲|经济学	Der Professor unterrichtet Wirtschaftswissenschaft.	Профессор преподаёт: его предмет — экономика.	
+v_wschoolb_13	文学	- 书 书架 桌子 笔 笔记本 写 图书馆 历史 读书 棕色 旧 木头	书架|上|都|是|文学|书	Im Regal steht viel Literatur.	На полках стоит литература.	
+v_wschoolb_11	政治	男人 会议 讨论 开会 多 女人 桌子 讲座 争论 椅子	他们|在|讨论|政治	Im Parlament geht es um Politik.	В парламенте главное — политика.	
+v_wschoolc_2	录用	姐姐 男人 西装 领带 黄色 欢迎 面试 给 上司 批准	公司|录用|了|姐姐	Die Firma will die große Schwester einstellen.	Фирма решила нанимать новых людей и взяла старшую сестру.	
+v_wschoolb_28	入职培训	技能培训 哥哥 打印机 男人 同事 办公室 解释 说明 指 介绍 打印 复印 朋友	哥哥|今天|参加|入职培训	Bei der Einarbeitung lernt der große Bruder den Kopierer kennen.	Старшему брату показывают ксерокс: идёт ввод в должность.	
+v_wschoolb_26	技能培训	入职培训 哥哥 打印机 男人 同事 办公室 解释 说明 指 介绍 打印 复印 朋友	技能培训|教|大家|用|复印机	In der Schulung lernen sie, den Kopierer zu bedienen.	Сегодня обучение: как работает ксерокс.	
+v_wschoolc_5	兼职	姐姐 咖啡 杯子 托盘 背包 服务员 晚上 餐厅 茶 窗户 黄色 服务 工作	姐姐|晚上|在|咖啡店|兼职	Die große Schwester arbeitet abends Teilzeit im Café.	У старшей сестры неполная занятость: вечером она работает в кафе.	
+v_wschoola_5	工作环境	- 办公室 电脑 椅子 桌子 植物 窗户 明亮 宽敞 屏幕 花盆 舒适 通风	工作环境|又|明亮|又|舒服	Das Arbeitsumfeld ist hell und angenehm.	Рабочая среда светлая и приятная.	
+v_wschoolb_10	工作任务	爸爸 男人 文件 桌子 上司 办公室 给 工作 整理文件 椅子 领带 西装 上班 蓝色 忙 加班	老板|给|爸爸|新|的|工作任务	Der Chef gibt Papa eine neue Arbeitsaufgabe.	Начальник даёт папе новое рабочее задание.	
+v_wschoolb_24	行业	厨师 农民 护士 医生 工作 帽子 女人 男人 三 草帽 兽医	他们|在|不同|的|行业|工作	Jeder arbeitet in einer anderen Branche.	У каждого своя отрасль.	both
+v_wshopb_1	商品	- 鞋 玩具 熊 架子 汽车 瓶子 超市 商店 平底锅 洗发水 果汁 运动鞋 颜色 购物 洗衣液 陈列	商店|里|有|很多|商品	Im Laden gibt es viele Waren.	В магазине каждый товар на своём месте.	
+v_wshopb_2	购买	爸爸 电视 箱子 纸箱 门 商店 购物 买 搬 拿 蓝色 顾客 抱 包裹 高兴 买家	爸爸|购买|了|一台|电视	Papa wollte einen Fernseher kaufen.	Папа решил покупать новый телевизор.	
+v_wshopb_4	试用	妈妈 吹风机 女人 商店 风 吹 测试 绿色 购物 顾客	妈妈|在|试用|吹风机	Mama will den Föhn ausprobieren.	Мама испытывает новый фен.	
+v_wshopb_3	保证	奶奶 男人 换货 坏 新 旧 售后服务 柜台 给 高兴 商店 修理	他|保证|新|的|没有|问题	Er kann garantieren, dass der neue Toaster funktioniert.	Он гарантирует, что новый тостер работает.	both
+v_wshopc_6	售后服务	奶奶 男人 换货 坏 新 旧 保证 柜台 给 高兴 商店 修理	奶奶|觉得|售后服务|很|好	Oma ist mit dem Kundendienst zufrieden.	Сервисная служба помогла бабушке.	
+v_wshopb_6	评价	姐姐 手机 箱子 纸箱 星星 五 包裹 黄色 高兴 开心 满意 推荐 网购	姐姐|给|了|五|星|的|评价	Die große Schwester bewertet das Produkt mit fünf Sternen.	Старшая сестра оценивает товар на пять звёзд.	
+v_wshopb_8	订货	妈妈 打电话 电话 架子 笔 空 写 铅笔 手机 纸 桌子 绿色 订单 预订	架子|空|了|妈妈|要|订货	Das Regal ist leer, Mama will neue Ware bestellen.	Полки пустые, мама заказывает товар.	
+v_wshopc_4	订单	妈妈 打电话 电话 架子 笔 空 写 铅笔 手机 纸 桌子 绿色 订货 预订	妈妈|在|写|订单	Mama schreibt eine Bestellung.	Мама записывает заказ.	
+v_wshopb_9	专卖店	包 男人 三 西装 商店 灯 陈列 展示 贵 领带 棕色 专柜 商品 介绍	这|家|专卖店|只|卖|包	Dieses Markengeschäft verkauft nur Taschen.	Этот фирменный магазин продаёт только сумки.	
+v_wshopc_13	专柜	包 男人 三 西装 商店 灯 陈列 展示 贵 领带 棕色 专卖店 商品 介绍	专柜|上|有|三|个|包	An der Markentheke stehen drei Taschen.	Фирменный прилавок: здесь три сумки.	
+v_wshopb_10	假货	- 包 放大镜 手 棕色 破 比较 检查 坏 观察	右边|的|包|是|假货	Die rechte Tasche ist eine Fälschung.	Правая сумка — подделка.	
+v_wshopb_11	进货	苹果 水果 箱子 搬 男人 商店 门 送货 橙子 拿 市场 纸箱	水果店|今天|进货	Der Laden will heute frische Ware einkaufen.	Магазин сегодня закупает свежий товар.	
+v_wshopb_12	发货	箱子 纸箱 包裹 快递员 快递 搬 男人 帽子 送货 灰色 多 递送 打包	包裹|好|了|可以|发货	Die Pakete sind fertig, jetzt kann man sie versenden.	Посылки готовы, можно их отправлять.	
+v_buy_parcel	快递	- 包裹 箱子 纸箱 门 地毯 植物 发货 递送	快递|在|门口	Das Paket vom Express-Versand liegt vor der Tür.	Экспресс-доставка: посылка лежит у двери.	zh
+v_wshopc_2	推销	奶奶 男人 门 西装 领带 拒绝 生气 介绍 展示 紫色 卖	他|想|给|奶奶|推销|吸尘器	Er will Oma einen Staubsauger verkaufen.	Он пытается продавать бабушке пылесос.	
+v_wshopc_16	物流信息	妈妈 手机 地图 看手机 绿色 女人 路 查询 看地图 快递 上网	妈妈|在|看|物流信息	Mama schaut sich die Sendungsverfolgung an.	Маме помогает отслеживание посылки.	
+v_wshopb_15	注册	登录 账户 姐姐 电脑 上网 椅子 桌子 黄色 写 工作 坐 学习 照片	姐姐|在|网上|注册	Die große Schwester möchte sich im Internet registrieren.	Старшая сестра хочет регистрироваться на сайте.	
+v_wshopb_16	登录	注册 账户 姐姐 电脑 上网 椅子 桌子 黄色 写 工作 坐 学习 照片	姐姐|要|登录|账户	Die große Schwester möchte sich in ihr Konto einloggen.	Старшая сестра входит в систему.	
+v_wshopb_14	账户	注册 登录 姐姐 电脑 上网 椅子 桌子 黄色 写 工作 坐 学习 照片	姐姐|开|了|一个|账户	Die große Schwester legt ein Konto an.	Старшая сестра открывает счёт.	zh
+v_wshopa_2	买家	妈妈 茶壶 包 市场 女人 绿色 购物 顾客 购买 买 客户	妈妈|是|茶壶|的|买家	Mama ist die Käuferin der Teekanne.	Покупатель выбирает чайник.	
+v_wshopa_3	卖家	茶壶 男人 市场 老人 卖 给 推销 零售	卖家|手|里|拿|着|茶壶	Der Verkäufer hält eine Teekanne in der Hand.	Продавец держит чайник.	
+v_m_save	存钱	妹妹 硬币 猪 储蓄 节省 粉色 桌子 女孩儿 放 零钱 钱 零花钱	妹妹|每天|都|存钱	Die kleine Schwester will Geld sparen.	Младшая сестра любит копить деньги.	
+v_wmoneyc_10	储蓄	妹妹 硬币 猪 存钱 节省 粉色 桌子 女孩儿 放 零钱 钱 零花钱	妹妹|把|零花钱|储蓄|起来	Die kleine Schwester will ihr Taschengeld sparen.	Младшая сестра решила копить карманные деньги.	
+v_m_lend	借钱	哥哥 爸爸 钱包 钱 给 空 钞票 男孩儿 眼镜 蓝色 借款 没有零钱 担心 零花钱	哥哥|跟|爸爸|借钱	Der große Bruder leiht sich Geld von Papa.	Старший брат занимает деньги у папы.	
+v_wmoneyc_9	借款	哥哥 爸爸 钱包 钱 给 空 钞票 男孩儿 眼镜 蓝色 借钱 没有零钱 担心 零花钱 贷款	哥哥|向|爸爸|借款	Papa gibt dem großen Bruder einen Kredit.	Папа даёт старшему брату кредит.	zh
+v_wmoneyc_44	债务	负债 男人 球 文件 累 重 黑色 拉 推 疲惫 纸 搬 移动	他|的|债务|太|重|了	Seine Schulden sind eine schwere Last.	Его долги — тяжёлый груз.	both
+v_wmoneyc_50	负债	债务 男人 球 文件 累 重 黑色 拉 推 疲惫 纸 搬 移动	他|的|负债|太|多|了	Seine Verbindlichkeiten erdrücken ihn.	Обязательства давят на него.	both
+v_wmoneyc_1	财富	- 箱子 金色 硬币 钱 财产 贵 铜板	箱子|里|有|很多|财富	In der Truhe liegt ein großer Reichtum.	В сундуке лежит большое богатство.	
+v_wmoneyc_2	财产	男人 房子 汽车 船 车库 高兴 笑 自豪 灰色 财富 拥有 站	房子|车|和|船|都|是|他|的|财产	Haus, Auto und Boot sind sein Eigentum.	Дом, машина и лодка — его собственность.	
+v_wmoneyc_42	钞票	- 钱 绿色 纸 多	这里|有|很多|钞票	Hier liegen viele Geldscheine.	Здесь каждая банкнота зелёная.	
+v_wmoneyc_41	铜板	- 硬币 零钱 棕色 圆形 钱 旧 金属	这些|铜板|很|旧	Diese Kupfermünzen sind sehr alt.	Каждая медная монета здесь очень старая.	
+v_wmoneyc_6	贷款	爸爸 妈妈 钱 钞票 房子 银行 男人 桌子 借款 借钱 给 投资	爸爸|妈妈|贷款|买|房子	Papa und Mama nehmen für das Haus einen Kredit auf.	Папа и мама берут кредит на дом.	
+v_wmoneyc_8	投资	爷爷 树 硬币 花盆 种花 草地 钱 植物 胡子 花园 增值 老人	爷爷|投资|以后|钱|多|了	Opa möchte sein Geld gut investieren.	Дедушка хочет выгодно инвестировать деньги.	both
+v_wmoneyc_11	理财	预算 预算表 妈妈 钱 钞票 罐子 玻璃 分配 绿色 储蓄 节省 存钱	妈妈|很|会|理财	Mama möchte ihr Geld klug anlegen.	Мама умеет вкладывать деньги.	both
+v_wmoneyc_45	预算	理财 预算表 妈妈 钱 钞票 罐子 玻璃 分配 绿色 储蓄 节省 存钱	妈妈|在|做|这|个|月|的|预算	Mama teilt das Budget für den Monat ein.	Мама распределяет бюджет на месяц.	both
+v_wmoneyb_17	预算表	理财 预算 妈妈 钱 钞票 罐子 玻璃 分配 绿色 储蓄 节省 存钱	妈妈|按|预算表|分|钱	Mama verteilt das Geld nach dem Haushaltsplan.	Мама делит деньги: у неё есть план бюджета.	both
+v_wmoneyc_14	股市	股票 男人 屏幕 生气 喊叫 多 颜色 紧张 忙 指 电视 增加 灰色 增值 投资	股市|今天|很|忙	Am Aktienmarkt ist heute viel los.	Фондовый рынок сегодня очень неспокойный.	
+v_wmoneyc_13	股票	股市 男人 屏幕 生气 喊叫 多 颜色 紧张 忙 指 电视 增加 灰色 增值 投资	他们|都|在|看|股票	Alle schauen, wie die Aktien stehen.	Все смотрят, сколько стоит акция.	
+v_wmoneyc_52	关税	男人 箱子 警察 钱 付款 帽子 检查 支付 给 路 钞票 税	过|海关|要|交|关税	An der Grenze muss man Zoll zahlen.	На границе надо платить пошлину.	
+v_wmoneyb_6	税	税收 硬币 多 排队 箱子 路 学校 房子 建筑物 城市 付款 建造	大家|都|要|交|税	Jeder muss die Steuer zahlen.	Каждый должен платить налог.	both
+v_wmoneyc_47	税收	税 硬币 多 排队 箱子 路 学校 房子 建筑物 城市 付款 建造	国家|用|税收|修|路	Mit den Steuereinnahmen baut der Staat Straßen.	На налоговые поступления государство строит дороги.	both
+v_wmoneyc_48	通货膨胀	面包 硬币 手 钱 贵 比较 价格 多 增加	通货膨胀|以后|面包|更|贵|了	Durch die Inflation wird das Brot teurer.	Инфляция: хлеб стал намного дороже.	both
+v_wmoneyb_16	节省	爸爸 水 灯 台灯 水龙头 水槽 关 硬币 蓝色 厨房 眼镜 钱	爸爸|节省|水|和|电	Papa will Wasser und Strom sparen.	Папа хочет экономить воду и свет.	
+v_wmoneyc_15	分期付款	姐姐 自行车 硬币 付款 付 买 购物 黄色 柜台 给 零钱 收银台	姐姐|分期付款|买|自行车	Die große Schwester kauft das Fahrrad auf Ratenzahlung.	Рассрочка: старшая сестра платит за велосипед по частям.	
+v_wmoneyb_18	分配	爷爷 硬币 孩子 桌子 给 钱 两 男孩儿 零花钱 胡子 孙子 游戏	爷爷|给|他们|分配|硬币	Opa will die Münzen gerecht verteilen.	Дедушка хочет честно распределять монеты.	
+v_m_price	价格	妈妈 熊 玩具 纸 看 绿色 购物 拿	妈妈|在|看|小熊|的|价格	Mama schaut auf den Preis des Teddys.	Мама смотрит, какая цена у мишки.	both
+v_wmoneyb_10	风险	危险 男人 高 走路 绳子 走	在|绳子|上|走|有|风险	Auf dem Seil ist das Risiko groß.	На канате большой риск.	both
+v_wmoneyc_62	增值	- 房子 硬币 三 钱 增加 房屋 贵 投资 价格 屋顶	这些|房子|每年|都|在|增值	Die Häuser haben jedes Jahr eine Wertsteigerung.	У этих домов каждый год рост стоимости.	both
+v_pl_moss	苔藓	- 石头 绿色 草 灰色 植物	石头|上面|都|是|苔藓	Der Stein ist voller Moos.	На камне растёт мох.	
+v_pl_fern	蕨类	- 绿色 植物 树叶 草 石头	这|棵|蕨类|植物|很|绿	Dieser Farn ist sehr grün.	Этот папоротник очень зелёный.	
+v_na_desert	沙漠	- 太阳 沙滩 热 橙色 黄色 日落 夏天 干旱	太阳|在|沙漠|上面	Über der Wüste steht die Sonne.	Это пустыня, над ней солнце.	
+v_na_forest	森林	- 树 绿色 松树 树皮 木头 橡树	森林|里|的|树|很|高	Die Bäume im Wald sind sehr hoch.	Этот лес очень высокий.	
+v_na_grassland	草原	- 马 动物 草 草地 绿色 丘陵 平原 山	草原|上|有|很多|马	Auf der Steppe grasen Pferde.	Это степь, здесь пасутся лошади.	
+v_na_island	岛屿	- 海 海洋 树 沙滩 水 蓝色 三 太平洋	岛屿|上|有|三|棵|树	Auf der Insel stehen drei Palmen.	Маленький остров, на нём три пальмы.	
+v_wnaturec_9	半岛	- 海 海洋 海岸 树 绿色 岛屿 蓝色 水 森林 海峡	半岛|的|三|面|都|是|海	Die Halbinsel hat auf drei Seiten Meer.	Это полуостров, с трёх сторон море.	
+v_na_waterfall	瀑布	- 水 山 石头 悬崖 河 树 湖泊 蓝色 峡谷	瀑布|的|水|很|多	Der Wasserfall hat viel Wasser.	Водопад падает с высокой скалы.	
+v_na_glacier	冰川	- 冰 雪 山 海 水 山脉 白色 蓝色 冷 海洋 北极 南极 冬天	冰川|又|大|又|冷	Der Gletscher ist groß und kalt.	Ледник большой и холодный.	
+v_na_canyon	峡谷	- 河 山 河流 悬崖 石头 红色 橙色 溪流	峡谷|里|有|一条|小|河	Durch die Schlucht fließt ein kleiner Fluss.	Глубокое ущелье, внизу течёт река.	
+v_na_ocean	海洋	- 海 水 动物 蓝色 大 太平洋 大西洋	海洋|里|有|大|鲸鱼	Im Meer schwimmt ein großer Wal.	Это море, здесь плавает кит.	
+v_na_stream	溪流	- 水 河 石头 草地 花 河流 草 绿色 小 弯曲	溪流|里|有|很多|石头	Im Bach liegen viele Steine.	Маленький ручей течёт по лугу.	
+v_pl_bamboo	竹子	- 绿色 植物 树叶 高 草	竹子|又|高|又|绿	Der Bambus ist hoch und grün.	Бамбук высокий и зелёный.	
+v_pl_willow	柳树	- 树 水 绿色 湖泊 草地 河	柳树|下面|有|水	Unter der Weide ist ein Teich.	У пруда растёт ива.	
+v_pl_rose	玫瑰	- 花 红色 植物	这|是|一|朵|红色|的|玫瑰	Das ist eine rote Rose.	Это красная роза.	
+v_pl_lotus	荷花	- 花 水 粉色 湖泊 树叶 植物 绿色	荷花|在|水|上面	Die Lotusblume schwimmt auf dem Wasser.	Лотос плавает на воде.	
+v_pl_cactus	仙人掌	- 绿色 植物 沙漠 扎手	仙人掌|有|很多|刺	Der Kaktus hat viele Stacheln.	Этот кактус очень колючий.	
+v_zp_flower	花	- 植物 草	这里|有|三|朵|花	Hier blühen drei Blumen.	Здесь цветёт красивый цветок.	
+v_zp_tree	树	- 植物 草 橡树	这|棵|树|很|大	Dieser Baum ist sehr groß.	Это дерево очень большое.	
+v_zp_pine	松树	- 树 植物	松树|上|有|松果	An der Kiefer hängen Zapfen.	Это сосна, на ней шишки.	
+v_na_volcano	火山	- 山 火 红色 云 橙色 黑色 热 灰色	火山|很|危险	Der Vulkan ist gefährlich.	Вулкан очень опасный.	
+v_na_river	河流	- 河 水 草地 绿色 蓝色 江 溪流 弯曲 草	草地|中间|有|一条|河流	Der Fluss fließt durch die Wiesen.	Река течёт через луга.	
+v_zn_sun	太阳	- 黄色 蓝色 热 晴天	今天|的|太阳|很|大	Die Sonne scheint heute stark.	Солнце сегодня очень яркое.	
+v_zn_cloud	云	- 白色 蓝色 晴天	这|朵|云|很|白	Die Wolke ist ganz weiß.	Облако совсем белое.	
+v_zn_rain	雨	- 下雨 阴天 云 水 水坑	雨|下|得|很|大	Der Regen ist sehr stark.	Дождь очень сильный.	
+v_zn_snow	雪	- 下雪 冬天 冬 冷 白色	山|上|都|是|雪	Auf den Hügeln liegt Schnee.	На холмах лежит снег.	
+v_zn_fog	雾	- 云 桥	桥|在|雾|里	Die Brücke liegt im Nebel.	Над мостом густой туман.	
+v_zn_lightning	闪电	- 晚上 黄色 黑色	晚上|有|闪电	In der Nacht kommt ein Blitz.	Ночью сверкает молния.	
+v_zn_snowman	雪人	- 冬天 冬 冷 雪 围巾	雪人|戴|着|红色|的|围巾	Der Schneemann trägt einen roten Schal.	Снеговик носит красный шарф.	
+v_ss_spring	春	- 树 花 粉色 草地 草 春天 绿色	春天|树|上|开|了|花	Im Frühling blüht der Baum.	Наступила весна, дерево цветёт.	
+v_ss_summer	夏	- 遮阳伞 太阳 海 沙滩 伞 冰淇淋 夏天 热 海边 黄色 毛巾 海岸 晴天	夏天|去|海边|玩	Im Sommer fahren wir ans Meer.	Лето — это солнце и море.	
+v_ss_autumn	秋	- 树 树叶 南瓜 蘑菇 橙色 秋天 红色 枫树 草	秋天|树叶|红|了	Im Herbst fallen bunte Blätter.	Осень: падают разноцветные листья.	
+v_ss_winter	冬	- 雪橇 雪 冰 树 冬天 湖泊 冷 白色	冬天|湖|上|有|冰	Im Winter ist der See zugefroren.	Зима: озеро замёрзло.	
+v_job_barber	理发师	妈妈 头发 剪刀 镜子 剪发 女人 椅子 梳子 洗发水 坐 绿色	理发师|给|妈妈|剪|头发	Die Friseurin schneidet Mama die Haare.	Парикмахер стрижёт маму.	
+v_wworkc_3	剪发	妈妈 头发 剪刀 镜子 理发师 女人 椅子 梳子 洗发水 坐 绿色	妈妈|今天|去|剪发	Mama lässt sich die Haare schneiden.	Маме стригут волосы.	
+v_job_postman	邮递员	自行车 信 邮筒 包 男人 帽子 绿色 房子 送信 街道 信箱	邮递员|骑|自行车|来|了	Der Briefträger kommt mit dem Fahrrad.	Почтальон приехал на велосипеде.	
+v_wworkb_6	送信	自行车 信 邮筒 包 男人 帽子 绿色 房子 邮递员 街道 信箱	他|每天|都|送信	Er muss jeden Tag Briefe austragen.	Он каждый день разносит письма.	
+v_job_courier	快递员	奶奶 箱子 包裹 纸箱 门 帽子 男人 递送 给 送货 快递 紫色 发货	快递员|给|奶奶|送|包裹	Der Paketbote bringt Oma ein Paket.	Курьер привёз бабушке посылку.	
+v_wverbb_104	递送	奶奶 箱子 包裹 纸箱 门 帽子 男人 快递员 给 送货 快递 紫色 发货	他|把|包裹|递送|给|奶奶	Er soll Oma das Paket zustellen.	Он доставляет бабушке посылку.	
+v_job_painter	画家	画 画画 男人 帽子 颜色 山 衣服 刷子 美术	画家|在|画|山	Der Maler malt eine Berglandschaft.	Художник рисует горы.	
+v_job_singer	歌手	唱歌 吉他 鼓 男人 音乐 表演 灯 唱 挥手 高兴 演员	歌手|在|台|上|唱歌	Der Sänger singt auf der Bühne.	Певец поёт на сцене.	
+v_job_vet	兽医	妹妹 狗 医生 动物 检查 女人 桌子 女孩儿 白色 养宠物 摸 医院	兽医|在|检查|妹妹|的|狗	Die Tierärztin untersucht den Hund der kleinen Schwester.	Ветеринар осматривает собаку младшей сестры.	
+v_fv_spinach	菠菜	- 绿色 蔬菜 植物 新鲜	菠菜|很|新鲜	Der Spinat ist ganz frisch.	Шпинат совсем свежий.	
+v_fv_cauli	花椰菜	- 白色 蔬菜 绿色	花椰菜|又|大|又|白	Der Blumenkohl ist groß und weiß.	Цветная капуста большая и белая.	
+v_fv_celery	芹菜	- 绿色 蔬菜	芹菜|很|长	Der Sellerie ist sehr lang.	Сельдерей очень длинный.	
+v_fv_peach	桃子	- 水果 粉色	桃子|是|粉色|的	Der Pfirsich ist rosa.	Персик розовый.	
+v_fv_cherry	樱桃	- 水果 红色	这里|有|两|个|樱桃	Hier sind zwei Kirschen.	Вишня красная и сладкая.	
+v_fv_melon	哈密瓜	- 水果 黄色 橙色	哈密瓜|里面|是|橙色|的	Die Honigmelone ist innen orange.	Дыня внутри оранжевая.	
+v_fv_pomelo	柚子	- 水果 黄色 橙子 橙色	柚子|比|橘子|大	Die Pomelo ist größer als die Mandarine.	Помело больше мандарина.	
+v_fv_plum	李子	- 水果 紫色 黄色	李子|里面|是|黄色|的	Die Pflaume ist innen gelb.	Слива внутри жёлтая.	
+v_fv_kiwi	猕猴桃	- 水果 绿色 棕色	猕猴桃|外面|是|棕色|的	Die Kiwi ist außen braun.	Киви снаружи коричневый.	
+v_fv_blueberry	蓝莓	- 水果 蓝色 碗	这|是|一|碗|蓝莓	Das ist eine Schüssel Heidelbeeren.	В миске черника.	
+v_fd_pork	猪肉	- 猪 肉 砧板 粉色 动物 木头	砧板|上|有|一块|猪肉	Auf dem Brett liegt Schweinefleisch.	На доске лежит свинина.	
+v_wfoodb_4	羊肉	- 羊 肉 砧板 动物 木头	砧板|上|的|肉|是|羊肉	Auf dem Brett liegt Lammfleisch.	На доске лежит баранина.	
+v_kt_sieve	滤网	- 面粉 白色 灰色 糖	用|滤网|筛|面粉	Man siebt das Mehl mit dem Sieb.	Сито нужно для муки.	
+v_kt_skimmer	漏勺	- 饺子 锅 水 包子 热	漏勺|里|有|四|个|饺子	In der Schaumkelle sind vier Teigtaschen.	Шумовка полная: в ней пельмени.	
+v_kt_whisk	搅拌器	- 鸡蛋 碗 黄色	搅拌器|在|碗|里	Der Schneebesen ist in der Schüssel.	Венчик лежит в миске.	
+v_whomec_16	蒜泥器	- 蒜 灰色 金属	蒜泥器|里|有|蒜	In der Knoblauchpresse ist Knoblauch.	Чеснокодавка давит чеснок.	
+v_whsk3a_145	米	- 米饭 碗 白色 勺子	袋子|里|有|很多|米	Im Sack ist viel Reis.	В мешке белый рис.	
+v_fv_veg	蔬菜	- 胡萝卜 西红柿 茄子 篮子 白菜 生菜 绿色 红色 橙色	篮子|里|都|是|蔬菜	Im Korb liegt viel Gemüse.	В корзине свежие овощи.	
+v_fv_lettuce	生菜	- 绿色 蔬菜 白菜	生菜|很|绿	Der Kopfsalat ist ganz grün.	Салат совсем зелёный.	
+v_fv_broccoli	西兰花	- 绿色 蔬菜	西兰花|像|一|棵|小|树	Der Brokkoli sieht aus wie ein kleiner Baum.	Брокколи похожа на маленькое дерево.	
+v_fv_pumpkin	南瓜	- 橙色 蔬菜 圆形	南瓜|是|橙色|的	Der Kürbis ist orange.	Тыква оранжевая.	
+v_fv_beans	豆角	- 绿色 蔬菜	豆角|又|长|又|细	Die grünen Bohnen sind lang und dünn.	Стручковая фасоль длинная и тонкая.	
+v_fv_garlic	蒜	- 白色 蔬菜	这些|蒜|很|新鲜	Der Knoblauch ist frisch.	Чеснок свежий.	
+v_zf_cabbage	白菜	- 蔬菜 黄色	这|颗|白菜|很|新鲜	Der Chinakohl ist frisch.	Китайская капуста свежая.	
