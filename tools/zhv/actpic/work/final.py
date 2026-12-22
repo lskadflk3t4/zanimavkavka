@@ -4,7 +4,7 @@ sys.path.insert(0,HERE+'/..')
 from actpic import zs
 import lab
 lab.HOOK+='window.TURN=apTurn;'
-rows=table()[-int(sys.argv[1]):]
+rows=table()[-int(sys.argv[1]):];ZH={r[0] for r in table() if 'zh' in r[6]}
 with sync_playwright() as p:
     for app,c in (('zhv',None),('debild',4),('rubild',5)):
         b,pg,e=lab.page(p,app);R=pg.evaluate('ks=>ks.map(k=>{let c=FZT.SP[k];if(!c)return null;let a=[c.sent,/<image/.test(c.d())];TURN();let b=[c.sent,/<image/.test(c.d())];TURN();return [c.w,a,b,k]})',[r[0] for r in rows])
@@ -13,6 +13,7 @@ with sync_playwright() as p:
         for r,x in zip(rows,R):
             if not x: bad.append((r[0],'no card'));continue
             want=r[c] if c else zs(r[1],r[3].split('|'));both='both' in r[6]
+            if r[6]=='alt' and c and r[0] in ZH: continue   # Chinese only
             if 'zh' in r[6] and c: continue
             if r[6]=='alt':   # two pictures in turn
                 n[1]+=r[0] in on;q=[x[1][0],x[2][0]]

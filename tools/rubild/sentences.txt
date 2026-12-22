@@ -3755,3 +3755,141 @@ Der kleine Bruder ähnelt Papa als Baby.	Младший брат похож на
 Das Glas und die Schüssel sind leer.	Стакан и миска пустые.
 Das Glas ist voll.	Этот стакан полный.
 Der kleine Bruder ist ganz schmutzig.	Младший брат весь грязный.
+In der Biologie geht es um Pflanzen und Tiere.	Биология — это растения и животные.
+In der Erdkunde braucht man Karten.	География: на столе глобус и карта.
+Die Geschichte erzählt von Rittern und Pyramiden.	История рассказывает о рыцарях и пирамидах.
+In Kunst malen wir mit vielen Farben.	Искусство: здесь много красок и кистей.
+Für die Musik stehen hier drei Instrumente.	Музыка: скрипка, барабан и труба.
+Beim Sport hängt der kleine Bruder am Seil.	Спорт: младший брат висит на канате.
+Mama holt den kleinen Bruder von der Schule ab.	Мама встречает младшего брата у школы.
+Der Beamte untersucht den Koffer.	Таможенник обследует чемодан.
+Papa und der große Bruder tragen den Tisch.	Папа и старший брат несут стол.
+Der Gast bringt ein Geschenk mit.	Гость пришёл с подарком.
+In der Besprechung sitzen alle um einen Tisch.	Это совещание: все сидят за столом.
+Der Nachbar unterhält sich mit Papa.	Сосед разговаривает с папой в саду.
+Die Veränderung ist groß: Aus der Raupe wird ein Schmetterling.	Большое изменение: гусеница стала бабочкой.
+Die Raupe ändert ihr Aussehen.	Гусеница изменяет свой вид.
+Mama ist beruhigt, die große Schwester schafft das.	Мама спокойна за старшую сестру.
+Oma begrüßt den Gast sehr herzlich.	Бабушка оказала гостье сердечный приём.
+Als Schulleiter begrüßt man morgens die Kinder.	Директор школы встречает детей у входа.
+Die Hausaufgabe ist noch nicht fertig.	Домашнее задание ещё не готово.
+Die Note ist sehr gut.	У младшего брата отличная оценка.
+Die kleine Schwester versucht Fahrrad zu fahren.	Младшая сестра пробует ездить на велосипеде.
+Sie versucht es zum ersten Mal ohne Stützräder.	Она пробует ехать без боковых колёс.
+An der Straße muss man gut aufpassen.	У дороги надо обращать внимание на машины.
+Ein Auto kommt, da muss man vorsichtig sein.	Около дороги надо быть осторожным.
+Papa wartet schon sehr lange.	Папа ждёт уже очень долго.
+Oma spricht am Feuer zu den Kindern.	Бабушка рассказывает детям сказку.
+Die Geschichte handelt von einem Drachen.	Этот рассказ — о драконе.
+Papa wechselt die Glühbirne.	Папа меняет лампочку.
+Papa tauscht die alte Glühbirne aus.	Папа заменяет старую лампочку новой.
+In der Prüfung schreiben alle ganz still.	Идёт экзамен, все пишут молча.
+Der große Bruder lernt abends selbstständig.	Вечером старший брат занимается самостоятельно.
+Heute macht die große Schwester den Abschluss.	Старшая сестра оканчивает учёбу.
+Das Stipendium bekommt heute die große Schwester.	Старшая сестра получила стипендию.
+Jeder Kurs hat im Plan ein kleines Bild.	Каждый курс отмечен картинкой.
+Der Austausch macht beiden Spaß.	Обмен культурами интересен обоим.
+Die kleine Schwester glaubt, dass Papa sie auffängt.	Младшая сестра верит, что папа её поймает.
+Sie vertraut ihrem Papa ganz.	Она полностью доверяет папе.
+Jetzt versteht es der große Bruder.	Теперь старший брат всё понимает.
+Er versteht die Aufgabe jetzt gut.	Он хорошо понимает это задание.
+Papa verlässt das Haus.	Папа покидает дом.
+Die große Schwester schickt eine Nachricht.	Старшая сестра посылает сообщение.
+Der kleine Bruder entdeckt eine Schatzkiste.	Младший брат обнаруживает сундук с сокровищами.
+Sie zeigt nach rechts, dort ist ein Schiff.	Они пришли к морю.
+Die Fabrik stellt Teddybären her.	Фабрика производит плюшевых мишек.
+Papa merkt, dass er zwei verschiedene Schuhe trägt.	Папа осознаёт, что надел разные туфли.
+Er bemerkt den Fehler an seinen Füßen.	Он замечает, что обувь разная.
+Die große Schwester schreibt auf, wie hoch die Pflanze ist.	Старшая сестра записывает высоту растения.
+Der See spiegelt den Berg wider.	Озеро отражает гору и лес.
+Die kleine Schwester vertritt die ganze Klasse.	Младшая сестра представляет интересы всего класса.
+Der kleine Bruder bittet Mama um einen Hund.	Младший брат просит у мамы собаку.
+Das Nordpolarmeer liegt am Nordpol.	Северный Ледовитый океан окружает Северный полюс.
+Das Südpolarmeer liegt rund um die Antarktis.	Южный океан окружает Антарктиду.
+Gerade eben hat die kleine Schwester noch geschaukelt.	Только что младшая сестра качалась на качелях.
+Erst wäscht er sich die Hände, danach isst er.	Сначала он моет руки, потом ест.
+Er wäscht sich die Hände und isst danach.	Он вымыл руки, а потом поел.
+In den Händen liegt dunkle Erde.	Тёмная земля хороша для цветов.
+Es kommen drei Gäste.	Пришли три гостя.
+Die Einreisekarte füllt man im Flugzeug aus.	Миграционная карта заполняется в самолёте.
+Mit der Wartekarte sitzt Oma im Wartesaal.	Талон ожидания у бабушки в руке.
+Das Büro des Bahnhofsvorstehers hat große Fenster.	Кабинет начальника вокзала с видом на поезда.
+Das Semester hat gerade angefangen.	Новый семестр уже начался.
+Wieder ist ein Leistungspunkt dazugekommen.	Вот ещё одна зачётная единица.
+Das Pflichtfach müssen alle lernen.	Обязательный предмет изучают все.
+Der Frost liegt auf den Blättern.	Утром были заморозки.
+Der Tsunami rollt auf die Stadt zu.	Цунами приближается к городу.
+Die Schlammlawine kommt auf das Dorf zu.	Сель сходит с горы к деревне.
+Der Erdrutsch hat die Straße blockiert.	Оползень перекрыл дорогу.
+Der Saturn hat einen großen Ring.	Сатурн окружён кольцом.
+Der Jupiter ist der größte Planet.	Юпитер — самая большая планета.
+Der Uranus ist blassgrün.	Уран бледно-зелёный.
+Der Neptun ist tiefblau.	Нептун тёмно-синий.
+Der Merkur ist der Sonne am nächsten.	Меркурий ближе всех к Солнцу.
+Die Venus ist hell und gelblich.	Венера яркая и желтоватая.
+Der Pluto ist klein und sehr weit weg.	Плутон маленький и очень далёкий.
+Das Entenfleisch ist knusprig braun.	Утятина с хрустящей корочкой.
+Das Gänsefleisch kommt frisch aus dem Ofen.	Гусятина только что из духовки.
+Die Muscheln liegen auf dem Teller.	Мидии лежат на тарелке.
+Der Käse hat viele Löcher.	Жёлтый сыр с дырками.
+Der Käse ist gelb.	Этот сыр жёлтый.
+Die Sahne ist fertig geschlagen.	Сливки уже взбиты.
+Der Snack ist noch warm.	Этот перекус ещё тёплый.
+Das Sodawasser hat viele Bläschen.	Это газированная вода с пузырьками.
+Die Limonade ist grün und süß.	Зелёный лимонад с трубочкой.
+Die Ziegenmilch kommt direkt von der Ziege.	Козье молоко дала эта коза.
+Die Kondensmilch ist dick und süß.	Сгущённое молоко густое и сладкое.
+Der grüne Tee ist mild.	Этот зелёный чай очень ароматный.
+Der schwarze Tee mit Zitrone ist fertig.	Чёрный чай с лимоном готов.
+Sonniges Wetter ist gut zum Wäschetrocknen.	Солнечная погода: бельё быстро сохнет.
+Trübes Wetter: Im Park ist niemand.	Пасмурная погода: в парке никого.
+Heute ist es bewölkt.	Сегодня в парке облачно.
+Papa ist es viel zu heiß.	Папе слишком жарко.
+Draußen ist es der kleinen Schwester zu kalt.	Младшей сестре на улице слишком холодно.
+Man zahlt 1 Monatsmiete Kaution, 3 Monate im Voraus.	Условия аренды: залог за месяц, оплата за три месяца вперёд.
+In den Kartons sind immer Schuhe.	В коробках всегда есть обувь.
+Jeder Planet kreist um die Sonne.	Каждая планета движется вокруг Солнца.
+Der Asteroid ist ein großer Felsbrocken.	Астероид похож на большой камень.
+Der Stern leuchtet heiß und hell.	Эта звезда — огромный горячий шар.
+Der Mond hat viele Krater.	Вся Луна в кратерах.
+Der Komet zieht einen langen Schweif hinter sich her.	Комета летит с длинным хвостом.
+Die Sternschnuppe fliegt über den Nachthimmel.	Падающая звезда летит по небу.
+Der Satellit fliegt um die Erde.	Спутник летит вокруг Земли.
+Die Raumstation schwebt über der Erde.	Космическая станция летит над Землёй.
+Die Galaxie hat Milliarden Sterne.	Галактика состоит из миллиардов звёзд.
+Der Nebel leuchtet rosa und violett.	Туманность светится розовым и фиолетовым.
+Das Schwarze Loch hat einen hellen Ring.	Чёрная дыра окружена светящимся кольцом.
+Das Universum ist unendlich groß.	Вселенная бесконечна.
+Der Fahrer lenkt den Bus.	Водитель ведёт автобус.
+Der Zahnarzt schaut sich die Zähne an.	Зубной врач осматривает зубы.
+Der Reiseleiter zeigt den Touristen die Burg.	Экскурсовод показывает туристам крепость.
+In den Kaffee kommt etwas Kaffeeweißer.	В кофе добавляют сухие сливки.
+Das Polyester kommt hier aus alten Flaschen.	Полиэстер делают из старых бутылок.
+Die Polyesterfaser ist weiß und leicht.	Полиэфирное волокно белое и лёгкое.
+Der Tiger hat schwarze Streifen.	Тигр полосатый и сильный.
+Die Schlange ist grün und zeigt die Zunge.	Зелёная змея высунула язык.
+Der Wolf heult den Mond an.	Волк воет на луну.
+Der Fuchs hat einen buschigen Schwanz.	Лиса рыжая, с пушистым хвостом.
+Die Maus knabbert am Käse.	Мышь грызёт сыр.
+Der Strauß rennt sehr schnell.	Страус бежит очень быстро.
+Das Kamel hat zwei Höcker.	Верблюд с двумя горбами.
+Der Panda frisst Bambus.	Панда ест бамбук.
+Jedes Tier sieht anders aus.	Каждое животное особенное.
+Die Chrysantheme ist gelb.	Жёлтая хризантема пышно цветёт.
+Die Eiche trägt Eicheln.	Дуб большой, с желудями.
+Der Ahorn wird im Herbst rot.	Осенью клён красный.
+Der Eistee ist eiskalt.	Холодный чай с лимоном и льдом.
+Die heiße Schokolade dampft noch.	Горячий шоколад с зефиром.
+Das Bier hat viel Schaum.	Холодное пиво с пеной.
+Das Sportgetränk ist blau.	Спортивный напиток голубой.
+Zum Frühstück gibt es Brötchen und ein Ei.	На завтрак булочки, яйцо и кофе.
+Das Frühstück steht auf dem Tablett.	Этот завтрак стоит на подносе.
+Zum Mittagessen gibt es Reis mit Fleisch.	На обед рис с мясом и овощами.
+Das Mittagessen ist gesund und bunt.	Этот обед полезный и яркий.
+Zum Abendessen gibt es Suppe.	На ужин сегодня суп.
+Das Abendessen ist bei Kerzenlicht.	Этот ужин при свечах.
+Der Mitternachtssnack ist heute eine Nudelsuppe.	Ночной перекус — миска лапши.
+Der Esslöffel liegt in der Suppe.	Столовая ложка лежит в супе.
+Der Sparschäler schält die Kartoffel.	Овощечистка чистит картошку.
+Der Dosenöffner macht die Dose auf.	Консервный нож открывает банку.
+Der Pfannenwender liegt unter dem Pfannkuchen.	Лопатка переворачивает блин.
