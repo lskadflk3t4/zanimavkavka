@@ -2141,3 +2141,5 @@ die Macke	скол
 der Kratzer	цара'пина
 der Staub	пыль|ж
 die Marmelade	варе'нье
+das Maßband	руле'тка
+das Klebeband	кле'йкая ле'нта

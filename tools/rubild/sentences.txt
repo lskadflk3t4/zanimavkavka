@@ -3592,3 +3592,166 @@ Am Fernbusbahnhof lädt man die Koffer ein.	Автовокзал: пассажи
 Am Taxistand warten zwei Taxis.	Стоянка такси: ждут две машины.
 An der Straßenbahnhaltestelle warten drei Leute.	Трамвайная остановка: три человека ждут.
 Der Eingang zu den Zügen hat drei Sperren.	Здесь вход к поездам.
+Die Thermounterwäsche ist gut für den Winter.	Это термобельё для зимы: рубашка и штаны.
+Die Fliege ist rot.	Этот галстук-бабочка красный.
+Die Stoffschuhe haben weiße Schnürsenkel.	Красные тканевые туфли с белыми шнурками.
+Die Gummistiefel stehen in einer Pfütze.	Резиновые сапоги стоят в луже.
+Die dicken Socken sind rot und warm.	Толстые носки красные и тёплые.
+Die dünnen Socken sind fast durchsichtig.	Тонкие носки почти прозрачные.
+Das orange T-Shirt hat die Größe S.	У маленькой оранжевой футболки размер S.
+Das T-Shirt in der Mitte hat die Größe M.	Футболка посередине — размер M.
+Ganz rechts ist die Größe L.	Справа оранжевая футболка: размер L.
+Das größte T-Shirt hat die Größe XL.	Самая большая футболка — размер XL.
+Jedes T-Shirt hat eine andere Größe.	У каждой футболки свой размер.
+Die Wolle kommt vom Schaf.	Эта шерсть — от белой овцы.
+Die Welt sieht aus dem All blau aus.	Весь мир виден из космоса.
+Jede Jahreszeit hat ihre Farbe.	Каждое время года красиво по-своему.
+Der Löwe hat eine große Mähne.	Это лев с большой гривой.
+Der Bär ist groß und braun.	Медведь большой и бурый.
+Der Affe hängt an einem Ast.	Обезьяна висит на ветке.
+Der Elefant hat einen langen Rüssel.	Это слон, у него длинный хобот.
+Die Ziege hat Hörner und einen Bart.	Белая коза с рогами и бородой.
+Der Truthahn schlägt ein Rad.	Индюк распустил хвост.
+Die Biene fliegt zu einer Blume.	Пчела летит к цветку.
+Der Hund wedelt mit dem Schwanz.	Собака виляет хвостом.
+Die Katze hat ein gestreiftes Fell.	Рыжая кошка сидит спокойно.
+Der Vogel sitzt auf einem Zweig.	Птица сидит на ветке.
+Zwei Polizisten patrouillieren nachts in der Stadt.	Двое полицейских патрулируют улицу ночью.
+Der Steinmetz meißelt einen Löwen aus Stein.	Каменотёс высекает льва из камня.
+Er schnitzt einen Vogel aus Holz.	Он вырезает птицу из дерева.
+Der Holzschnitzer arbeitet mit einem scharfen Messer.	Резчик по дереву работает острым ножом.
+Der Maurer baut eine Mauer aus Ziegeln.	Каменщик строит стену из кирпича.
+Der Maurer setzt den nächsten Ziegel.	Каменщик кладёт следующий кирпич.
+Der Arbeiter mauert Ziegel.	Рабочий кладёт кирпич.
+Der Schweißer trägt eine dunkle Maske.	Сварщик работает в тёмной маске.
+Der Elektroschweißer arbeitet, die Funken fliegen.	Электросварщик работает, летят искры.
+Er schweißt zwei Stahlträger zusammen.	Он сваривает две балки.
+Der Gießer arbeitet mit flüssigem Metall.	Литейщик работает с жидким металлом.
+Er gießt das Metall in eine Form.	Он отливает деталь из металла.
+Der Ingenieur prüft den Plan auf der Baustelle.	Инженер смотрит план на стройке.
+Der Rechtsanwalt spricht vor dem Richter.	Адвокат выступает перед судьёй.
+Der Schriftsteller denkt über sein neues Buch nach.	Писатель думает о новой книге.
+In seiner Freizeit schreibt er Geschichten.	В свободное время он сочиняет рассказы.
+Der Schauspieler spielt einen König.	Актёр играет короля.
+Die Stationsleitung verteilt die Aufgaben.	Старшая медсестра даёт задания.
+Die beiden forschen an neuen Pflanzen.	Они исследуют новые растения.
+Die Leiter ist aus Holz.	Эта стремянка сделана из дерева.
+Die Luftpumpe steht auf dem Boden.	Велосипедный насос стоит на полу.
+Der Fahrradhelm ist grün.	Этот велосипедный шлем зелёный.
+Die Nagelschachtel ist offen und voll.	Коробка гвоздей открытая и полная.
+Der Koffer ist blau und hat Rollen.	Это синий чемодан на колёсиках.
+Der Reisepass ist dunkelrot.	Этот паспорт тёмно-красный.
+Die Bordkarte steckt im Reisepass.	Посадочный талон лежит в паспорте.
+Der Geldbeutel ist voll mit Scheinen.	Коричневый кошелёк полон денег.
+Das Buch ist rot und dick.	Эта книга красная и толстая.
+Das Notizbuch ist noch leer.	Этот блокнот ещё пустой.
+Die Kamera ist schwarz.	Этот фотоаппарат чёрный.
+Die Tasche ist aus braunem Leder.	Эта сумка из коричневой кожи.
+Mama spielt gern Tennis.	Мама играет в теннис.
+Der große Bruder fährt Skateboard.	Старший брат катается на скейтборде.
+Opa spielt mit einem Freund Schach.	Дедушка играет с другом в шахматы.
+Die kleine Schwester spielt Klavier.	Младшая сестра играет на пианино.
+Oma pflanzt Blumen im Garten.	Бабушка сажает цветы в саду.
+Papa nimmt eine Tasse aus dem Regal.	Папа берёт чашку с полки.
+In der Elektronikfabrik arbeiten drei Leute.	Завод электроники выпускает платы.
+Die Papierfabrik macht aus Holz Papier.	Бумажная фабрика делает бумагу из дерева.
+Die Pharmafabrik füllt Tabletten in Flaschen.	Фармацевтическая фабрика выпускает таблетки.
+Die Glasfabrik stellt Flaschen her.	Стекольный завод выпускает бутылки.
+Die Werft baut gerade ein riesiges Schiff.	Эта верфь строит большой корабль.
+Die Maschinenfabrik baut eine riesige Maschine.	Машиностроительный завод делает огромный станок.
+Die Stadtbahn fährt hoch über der Straße.	Лёгкое метро идёт над улицей.
+Die U-Bahn kommt aus dem Tunnel.	Метро выезжает из туннеля.
+Das Schiff fährt auf dem Meer.	Большой корабль плывёт по морю.
+Das Ausflugsboot ist voller Touristen.	Прогулочный катер полон туристов.
+Die Seilbahn fährt über die Berge.	Красная канатная дорога идёт над горами.
+Der harte Sitz ist nicht sehr bequem.	Жёсткое сиденье не очень удобное.
+Der weiche Sitz ist sehr bequem.	Мягкое сиденье очень удобное.
+Die Flugzeugkabine ist noch leer.	Салон самолёта ещё пустой.
+Der Notausgang hat ein grünes Schild.	Аварийный выход отмечен зелёным знаком.
+Orange markiert ist hier die Treppe.	Оранжевым отмечена лестница.
+Das Auto ist rot.	Эта машина красная.
+Das Taxi ist gelb.	Это такси жёлтое.
+Mama hängt die Jacke auf.	Мама вешает куртку.
+Die kleine Schwester gibt ihm einen Apfel.	Младшая сестра даёт ему яблоко.
+Normalerweise steht der Schuh im Kasten.	Обычно кроссовка лежит в ящике.
+In den Kästen sind normalerweise Schuhe.	В ящиках обычно есть обувь.
+Der Schuh steht oft im Kasten.	Кроссовка часто лежит в ящике.
+In den Kästen sind oft Schuhe.	В ящиках часто есть обувь.
+Der Schuh steht manchmal im Kasten.	Кроссовка иногда лежит в ящике.
+Der Schuh steht ab und zu im Kasten.	Кроссовка время от времени лежит в ящике.
+Das Wollgarn ist zum Stricken.	Эта шерстяная пряжа для вязания.
+Der Wollstoff ist dick und warm.	Шерстяная ткань толстая и тёплая.
+Die Baumwolle ist weiß und weich.	Хлопок белый и мягкий.
+Das Leinen ist im Sommer angenehm.	Лён хорош летом.
+Das Leinen ist grob und beige.	Этот лён грубый и бежевый.
+Der Jeansstoff ist blau.	Джинсовая ткань синяя.
+Der Samt glänzt dunkelrot.	Тёмно-красный бархат блестит.
+Der Samt ist weich.	Этот бархат очень мягкий.
+Die Seide ist rosa und glatt.	Розовый шёлк очень гладкий.
+Das Zelt ist aus Nylon.	Нейлон лёгкий, из него шьют палатки.
+Das Leder ist braun.	Эта кожа коричневая.
+Durch die Gaze sieht man die Blume.	Марля тонкая, сквозь неё виден цветок.
+Die Daunen sind weiß und leicht.	Белый пух очень лёгкий.
+Das Elasthan macht die Hose dehnbar.	Эластан хорошо тянется.
+Opa ist satt und zufrieden.	Дедушка сытый и довольный.
+Das Zimmer ist schmutzig und unordentlich.	Комната грязная и неубранная.
+Der Mann im orangen Pullover ist klein.	Этот мужчина невысокий.
+Die Halskette ist Mama zu teuer.	Это ожерелье слишком дорогое.
+Die Äpfel sind heute billig.	Сегодня яблоки дешёвые.
+Die Hütte ist alt und kaputt.	Этот сарай старый и сломанный.
+Der kleine Bruder ist müde und gähnt.	Усталый младший брат зевает.
+Papa sieht völlig erschöpft aus.	Папа выглядит измученным.
+Die kleine Schwester lächelt schüchtern.	Младшая сестра застенчивая и смотрит в сторону.
+Die große Schwester ist aufgeregt und strahlt.	Старшая сестра взволнованная и радостная.
+Der große Bruder ist hungrig und leckt sich die Lippen.	Старший брат голодный и облизывается.
+Opa ist durstig, aber das Glas ist leer.	Дедушке хочется пить, а стакан пустой.
+Die Verlobte freut sich über den Ring.	Невеста радуется кольцу.
+Die Enkelin sitzt bei Opa auf dem Schoß.	Внучка сидит у дедушки на коленях.
+Mein Mitbewohner liest im Bett ein Buch.	Мой сосед по квартире читает на кровати.
+Jeder Teamkollege trägt ein rotes Trikot.	Каждый товарищ по команде в красной форме.
+Ihr Internetfreund winkt am Laptop.	Её друг по интернету машет рукой.
+Ihr Sohn trägt ein grünes T-Shirt.	Их сын в зелёной футболке.
+Orange markiert ist hier die Taille.	Оранжевым отмечена талия.
+Orange markiert ist hier die Hüfte.	Оранжевым отмечено бедро.
+Orange markiert ist hier der Arm.	Оранжевым отмечена рука.
+Orange markiert ist hier der Ellenbogen.	Оранжевым отмечен локоть.
+Orange markiert ist hier die Hand.	Оранжевым отмечена кисть руки.
+Orange markiert ist hier jeder Finger.	Оранжевым отмечен каждый палец.
+Jeder Fingernagel ist rot lackiert.	Каждый ноготь покрашен красным лаком.
+Orange markiert ist hier das Bein.	Оранжевым отмечена нога.
+Orange markiert ist hier das Knie.	Оранжевым отмечено колено.
+Orange markiert ist hier der Unterschenkel.	Оранжевым отмечена голень.
+Orange markiert ist hier der Knöchel.	Оранжевым отмечена лодыжка.
+Orange markiert ist hier der Fuß.	Оранжевым отмечена ступня.
+Orange markiert ist hier die Ferse.	Оранжевым отмечена пятка.
+Orange markiert ist hier jeder Zeh.	Оранжевым отмечен каждый палец ноги.
+Rot markiert ist hier das Herz.	Красным отмечено сердце.
+Rosa markiert ist hier die Lunge.	Розовым отмечено каждое лёгкое.
+Orange markiert ist hier der Magen.	Оранжевым отмечен желудок.
+Orange markiert ist hier die Speiseröhre.	Оранжевым отмечен пищевод.
+Blau markiert ist hier die Luftröhre.	Голубым отмечена трахея.
+Dunkelrot markiert ist hier die Leber.	Тёмно-красным отмечена печень.
+Grün markiert ist hier die Gallenblase.	Зелёным отмечен жёлчный пузырь.
+Rotbraun markiert ist hier jede Niere.	Красно-коричневым отмечена каждая почка.
+Lila markiert ist hier die Milz.	Фиолетовым отмечена селезёнка.
+Gelb markiert ist hier die Bauchspeicheldrüse.	Жёлтым отмечена поджелудочная железа.
+Orange markiert ist hier das Haar.	Оранжевым отмечены волосы.
+Orange markiert ist hier die Stirn.	Оранжевым отмечен лоб.
+Orange markiert ist hier jede Augenbraue.	Оранжевым отмечена каждая бровь.
+Jedes Auge ist blaugrün.	Каждый глаз сине-зелёный.
+Orange markiert ist hier jede Wimper.	Оранжевым отмечена каждая ресница.
+Orange markiert ist hier die Nase.	Оранжевым отмечен нос.
+Orange markiert ist hier jedes Nasenloch.	Оранжевым отмечена каждая ноздря.
+Orange markiert ist hier jede Wange.	Оранжевым отмечена каждая щека.
+Orange markiert ist hier die Backe.	Оранжевым отмечена пухлая щека.
+Rot markiert ist hier der Mund.	Красным отмечен рот.
+Der Mund ist geschlossen und rot.	Рот закрыт, губы красные.
+Der Mund ist in diesem Gesicht rot.	Рот на этом лице красный.
+Jeder Zahn ist weiß.	Каждый зуб белый.
+Rosa markiert ist hier das Zahnfleisch.	Розовым отмечена десна.
+Dieser Fisch ist besonders bunt.	Эта рыба особенно яркая.
+Die beiden Mädchen sehen gleich aus.	Одежда у девочек одинаковая.
+Der kleine Bruder ähnelt Papa als Baby.	Младший брат похож на папу в детстве.
+Das Glas und die Schüssel sind leer.	Стакан и миска пустые.
+Das Glas ist voll.	Этот стакан полный.
+Der kleine Bruder ist ganz schmutzig.	Младший брат весь грязный.

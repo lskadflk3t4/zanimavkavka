@@ -1444,3 +1444,166 @@ v_wcityc_12	长途汽车站	巴士 行李箱 行李 黄色 停车场 男人 旅�
 v_wcitya_2	出租车站	出租车 男人 路 黄色 汽车	出租车站|在|前面	Am Taxistand warten zwei Taxis.	Стоянка такси: ждут две машины.	
 v_wcitya_5	电车站	有轨电车 长椅 等 车站 坐 男人	我们|在|电车站|等|车	An der Straßenbahnhaltestelle warten drei Leute.	Трамвайная остановка: три человека ждут.	
 v_wtravela_2	进站口	火车 行李箱 火车站 地铁站 地铁 男人 站台 行李 入口 车站	进站口|在|这里	Der Eingang zu den Zügen hat drei Sperren.	Здесь вход к поездам.	
+v_wclothc_6	保暖内衣	- 米色 白色 窗户 冬天 冬 冷 雪 裤子 长裤 衣服	冬天|要|穿|保暖内衣	Die Thermounterwäsche ist gut für den Winter.	Это термобельё для зимы: рубашка и штаны.	
+v_cw_bowtie	领结	- 红色	这|个|领结|是|红色|的	Die Fliege ist rot.	Этот галстук-бабочка красный.	
+v_cw_canvas	帆布鞋	- 红色 白色 鞋 运动鞋 双	这|双|帆布鞋|是|红色|的	Die Stoffschuhe haben weiße Schnürsenkel.	Красные тканевые туфли с белыми шнурками.	
+v_cw_rainboots	雨鞋	- 绿色 水坑 水 靴子 鞋 双	下雨|的时候|我|穿|雨鞋	Die Gummistiefel stehen in einer Pfütze.	Резиновые сапоги стоят в луже.	
+v_wclothb_5	厚袜子	- 红色 袜子 冬天 暖和	冬天|我|喜欢|穿|厚袜子	Die dicken Socken sind rot und warm.	Толстые носки красные и тёплые.	
+v_wclothb_12	薄袜子	- 白色 袜子 透明	夏天|我|穿|薄袜子	Die dünnen Socken sind fast durchsichtig.	Тонкие носки почти прозрачные.	
+v_wclotha_1	小号	- 橙色 T恤衫 短袖T恤 小 尺码	橙色|的|T恤衫|是|小号	Das orange T-Shirt hat die Größe S.	У маленькой оранжевой футболки размер S.	
+v_wclotha_3	中号	- 橙色 T恤衫 短袖T恤 尺码 中间	中间|的|T恤衫|是|中号	Das T-Shirt in der Mitte hat die Größe M.	Футболка посередине — размер M.	
+v_wclotha_2	大号	- 橙色 T恤衫 短袖T恤 大 尺码	这|件|橙色|的|T恤衫|是|大号	Ganz rechts ist die Größe L.	Справа оранжевая футболка: размер L.	
+v_wclothb_1	加大号	- 橙色 T恤衫 短袖T恤 大 尺码	最|大|的|T恤衫|是|加大号	Das größte T-Shirt hat die Größe XL.	Самая большая футболка — размер XL.	
+v_wclothc_1	尺码	- 蓝色 T恤衫 短袖T恤 四 小号 中号 大号 加大号	T恤衫|有|四|种|尺码	Jedes T-Shirt hat eine andere Größe.	У каждой футболки свой размер.	
+v_wclothb_6	羊毛	- 羊 白色 毛茸茸	羊毛|又|白|又|软	Die Wolle kommt vom Schaf.	Эта шерсть — от белой овцы.	
+v_ss_world	世界	- 地球 蓝色 绿色 星星 地图 行星 圆形 海洋	世界|很|大	Die Welt sieht aus dem All blau aus.	Весь мир виден из космоса.	
+v_whsk3a_188	季节	- 树 春 夏 秋 冬 春天 夏天 秋天 冬天 花 树叶 雪 四	一年|有|四|个|季节	Jede Jahreszeit hat ihre Farbe.	Каждое время года красиво по-своему.	
+v_zoo_lion	狮子	- 动物 黄色 橙色 坐	狮子|坐|在|地上	Der Löwe hat eine große Mähne.	Это лев с большой гривой.	
+v_zoo_bear	熊	- 动物 棕色	这|只|熊|很|大	Der Bär ist groß und braun.	Медведь большой и бурый.	
+v_zoo_monkey	猴子	- 动物 树 棕色 树叶	猴子|挂|在|树|上	Der Affe hängt an einem Ast.	Обезьяна висит на ветке.	
+v_zoo_elephant	大象	- 动物 灰色 大	大象|的|鼻子|很|长	Der Elefant hat einen langen Rüssel.	Это слон, у него длинный хобот.	
+v_zoo_goat	山羊	- 动物 白色 羊 胡子	山羊|有|胡子	Die Ziege hat Hörner und einen Bart.	Белая коза с рогами и бородой.	
+v_zoo_turkey	火鸡	- 动物 棕色 鸟 鸡	火鸡|的|尾巴|很|漂亮	Der Truthahn schlägt ein Rad.	Индюк распустил хвост.	
+v_zoo_bee	蜜蜂	- 花 动物 黄色 黑色 飞	蜜蜂|喜欢|花	Die Biene fliegt zu einer Blume.	Пчела летит к цветку.	
+v_za_dog	狗	- 动物 棕色 坐	这|只|狗|很|高兴	Der Hund wedelt mit dem Schwanz.	Собака виляет хвостом.	
+v_za_cat	猫	- 动物 橙色 坐	这|只|猫|是|橙色|的	Die Katze hat ein gestreiftes Fell.	Рыжая кошка сидит спокойно.	
+v_za_bird	鸟	- 动物 蓝色 树 树叶	鸟|在|树|上	Der Vogel sitzt auf einem Zweig.	Птица сидит на ветке.	
+v_wworkc_13	巡逻	警察 晚上 手电筒 走路 走 男人 女人 路 街道 保安 帽子 黑色 蓝色 暗 二	警察|晚上|在|巡逻	Zwei Polizisten patrouillieren nachts in der Stadt.	Двое полицейских патрулируют улицу ночью.	
+v_wworkc_14	石匠	男人 工人 石头 狮子 锤子 雕刻 雕像 眼镜 灰色	石匠|用|石头|做|狮子	Der Steinmetz meißelt einen Löwen aus Stein.	Каменотёс высекает льва из камня.	
+v_wworkc_40	雕刻	木雕匠 男人 鸟 刀子 木头 木匠 工人 桌子 坐 棕色 做手工	他|在|雕刻|一|只|鸟	Er schnitzt einen Vogel aus Holz.	Он вырезает птицу из дерева.	
+v_wworkc_25	木雕匠	雕刻 男人 鸟 刀子 木头 木匠 工人 桌子 坐 棕色 做手工	木雕匠|用|木头|做|鸟	Der Holzschnitzer arbeitet mit einem scharfen Messer.	Резчик по дереву работает острым ножом.	
+v_wworkc_15	瓦工	泥瓦匠 砌砖 砖 墙 男人 工人 头盔 黄色 红色 建造	瓦工|在|砌墙	Der Maurer baut eine Mauer aus Ziegeln.	Каменщик строит стену из кирпича.	
+v_wworkc_19	泥瓦匠	瓦工 砌砖 砖 墙 男人 工人 头盔 黄色 红色 建造	泥瓦匠|手|里|拿|着|砖	Der Maurer setzt den nächsten Ziegel.	Каменщик кладёт следующий кирпич.	
+v_wworkc_32	砌砖	瓦工 泥瓦匠 砖 墙 男人 工人 头盔 黄色 红色 建造	工人|在|砌砖	Der Arbeiter mauert Ziegel.	Рабочий кладёт кирпич.	
+v_wworkc_16	焊工	电焊工 焊接 男人 工人 金属 亮 手套 火 灰色	焊工|戴|着|面具	Der Schweißer trägt eine dunkle Maske.	Сварщик работает в тёмной маске.	
+v_wworkc_22	电焊工	焊工 焊接 男人 工人 金属 亮 手套 火 灰色 危险	电焊工|的|工作|很|危险	Der Elektroschweißer arbeitet, die Funken fliegen.	Электросварщик работает, летят искры.	
+v_wworkc_29	焊接	焊工 电焊工 男人 工人 金属 亮 手套 火 灰色	他|在|焊接|金属	Er schweißt zwei Stahlträger zusammen.	Он сваривает две балки.	
+v_wworkc_17	铸工	铸造 浇注 男人 工人 火 热 金属 头盔 手套 钢铁工人 倒 橙色	铸工|在|倒|很|热|的|金属	Der Gießer arbeitet mit flüssigem Metall.	Литейщик работает с жидким металлом.	
+v_wworkc_37	铸造	铸工 浇注 男人 工人 火 热 金属 头盔 手套 钢铁工人 倒 橙色	工人|在|铸造|零件	Er gießt das Metall in eine Form.	Он отливает деталь из металла.	
+v_job_engineer	工程师	男人 头盔 桌子 工具箱 建筑师 工人 白色 橙色 工作 纸 木匠	工程师|在|工地|看|图纸	Der Ingenieur prüft den Plan auf der Baustelle.	Инженер смотрит план на стройке.	
+v_wworkb_1	律师	男人 说 黑色 站 老人 眼镜	律师|在|法庭|上|说话	Der Rechtsanwalt spricht vor dem Richter.	Адвокат выступает перед судьёй.	
+v_wworkb_2	作家	男人 桌子 书 纸 写 笔 写作 坐 书架 窗户 想 考虑 铅笔 书桌	作家|在|想|新|的|故事	Der Schriftsteller denkt über sein neues Buch nach.	Писатель думает о новой книге.	
+v_whobbyb_2	写作	男人 桌子 书 纸 写 笔 作家 坐 书架 窗户 想 考虑 铅笔 书桌 看书	他|的|爱好|是|写作	In seiner Freizeit schreibt er Geschichten.	В свободное время он сочиняет рассказы.	
+v_wworkb_3	演员	男人 剧院 舞台 城堡 红色 戏剧 表演 灯 窗帘 胡子 歌手	演员|在|台|上|表演	Der Schauspieler spielt einen König.	Актёр играет короля.	
+v_wworkb_4	护士长	护士 女人 男人 医院 医生 走廊 老人 说 绿色	护士长|在|安排|工作	Die Stationsleitung verteilt die Aufgaben.	Старшая медсестра даёт задания.	
+v_wworkb_5	研究	男人 女人 科学家 植物 白色 写 眼镜 手套 化学 科学 生物 记录 观察 二	他们|在|研究|植物	Die beiden forschen an neuen Pflanzen.	Они исследуют новые растения.	
+v_tl_ladder	梯子	- 棕色 木头	这|把|梯子|是|木头|做|的	Die Leiter ist aus Holz.	Эта стремянка сделана из дерева.	
+v_tl_pump	打气筒	- 灰色 黑色	这|个|打气筒|很|好用	Die Luftpumpe steht auf dem Boden.	Велосипедный насос стоит на полу.	
+v_tl_helmet	自行车头盔	- 绿色 头盔	骑|自行车|要|戴|自行车头盔	Der Fahrradhelm ist grün.	Этот велосипедный шлем зелёный.	
+v_whomec_21	钉子盒	- 箱子 纸箱 棕色 螺丝	钉子盒|里|有|很多|钉子	Die Nagelschachtel ist offen und voll.	Коробка гвоздей открытая и полная.	
+v_zv_suitcase	行李箱	- 行李 蓝色 箱子 旅行	我|的|行李箱|是|蓝色|的	Der Koffer ist blau und hat Rollen.	Это синий чемодан на колёсиках.	
+v_zv_passport	护照	- 红色	别|忘记|带|护照	Der Reisepass ist dunkelrot.	Этот паспорт тёмно-красный.	
+v_zv_boardingpass	登机牌	- 护照 飞机 机票 红色	登机牌|在|护照|里	Die Bordkarte steckt im Reisepass.	Посадочный талон лежит в паспорте.	
+v_zv_wallet	钱包	- 钱 棕色 钞票 纸币	钱包|里|有|很多|钱	Der Geldbeutel ist voll mit Scheinen.	Коричневый кошелёк полон денег.	
+v_zl_book	书	- 红色	这|本|书|是|红色|的	Das Buch ist rot und dick.	Эта книга красная и толстая.	
+v_ss_notebook	笔记本	- 笔 纸 白色	这|个|笔记本|是|新|的	Das Notizbuch ist noch leer.	Этот блокнот ещё пустой.	
+v_ss_camera	照相机	- 黑色	我|用|照相机|拍照	Die Kamera ist schwarz.	Этот фотоаппарат чёрный.	
+v_zc_bag	包	- 棕色	这|个|包|是|棕色|的	Die Tasche ist aus braunem Leder.	Эта сумка из коричневой кожи.	
+v_spt_tennis	网球	妈妈 女人 球 绿色 打 体育 短裤 运动短裤	妈妈|在|打|网球	Mama spielt gern Tennis.	Мама играет в теннис.	
+v_spt_skate	滑板	哥哥 男孩儿 男人 蓝色 牛仔裤 路	哥哥|在|玩|滑板	Der große Bruder fährt Skateboard.	Старший брат катается на скейтборде.	
+v_hb_chess	下棋	爷爷 老人 男人 桌子 椅子 坐 游戏 玩游戏 玩 二 白色 黑色	爷爷|和|朋友|在|下棋	Opa spielt mit einem Freund Schach.	Дедушка играет с другом в шахматы.	
+v_hb_piano	弹钢琴	妹妹 女孩儿 孩子 钢琴 椅子 粉色 棕色 音乐 坐 练习	妹妹|会|弹钢琴	Die kleine Schwester spielt Klavier.	Младшая сестра играет на пианино.	
+v_hb_garden	种花	奶奶 花 老人 女人 铲子 花园 紫色 种植 植物 草地	奶奶|在|花园|里|种花	Oma pflanzt Blumen im Garten.	Бабушка сажает цветы в саду.	
+v_y_take	拿	爸爸 杯子 厨房 眼镜 男人 橱柜 碗 盘子 蓝色 放 架子	爸爸|拿|了|一个|杯子	Papa nimmt eine Tasse aus dem Regal.	Папа берёт чашку с полки.	
+v_wcityb_13	电子厂	工厂 工人 男人 绿色 灰色 机械厂 装配 三 工厂区	他们|在|电子厂|工作	In der Elektronikfabrik arbeiten drei Leute.	Завод электроники выпускает платы.	
+v_wcityc_8	造纸厂	- 工厂 纸 木头 白色 灰色 机械厂 工厂区	造纸厂|用|木头|做|纸	Die Papierfabrik macht aus Holz Papier.	Бумажная фабрика делает бумагу из дерева.	
+v_wcityc_9	制药厂	工厂 药 工人 瓶子 口罩 白色 蓝色 手套 男人 女人 食品厂 四 工厂区	制药厂|生产|很多|药	Die Pharmafabrik füllt Tabletten in Flaschen.	Фармацевтическая фабрика выпускает таблетки.	
+v_wcityc_10	玻璃厂	- 工厂 瓶子 热 火 橙色 玻璃 工厂区	玻璃厂|生产|瓶子	Die Glasfabrik stellt Flaschen her.	Стекольный завод выпускает бутылки.	
+v_wcityc_11	造船厂	船 工人 海 码头 轮船 焊接 灰色 建造 云 工厂 海边 男人 工厂区	造船厂|在|造|一艘|大|船	Die Werft baut gerade ein riesiges Schiff.	Эта верфь строит большой корабль.	
+v_wcityc_15	机械厂	工厂 工人 男人 扳手 灰色 四 修理 维修 装配 安装 工厂区	机械厂|里|有|四|个|工人	Die Maschinenfabrik baut eine riesige Maschine.	Машиностроительный завод делает огромный станок.	
+v_wtransc_7	轻轨	- 蓝色 桥 火车 有轨电车 地铁 路 汽车 街道 树	轻轨|在|马路|上面|开	Die Stadtbahn fährt hoch über der Straße.	Лёгкое метро идёт над улицей.	
+v_vh_subway	地铁	- 火车 红色 山 铁路 草地 轻轨	地铁|从|隧道|里|出来|了	Die U-Bahn kommt aus dem Tunnel.	Метро выезжает из туннеля.	
+v_vh_ship	轮船	- 船 海 水 蓝色 红色 海洋	轮船|在|海|上	Das Schiff fährt auf dem Meer.	Большой корабль плывёт по морю.	
+v_wverbc_35	游船	船 河 河流 水 蓝色 江 照相机 男人 女人 坐 拍照 旅行 跟团游 导游 旅游景点	很多|人|坐|游船	Das Ausflugsboot ist voller Touristen.	Прогулочный катер полон туристов.	
+v_vh_cablecar	缆车	- 红色 山 雪 灰色	我们|坐|缆车|上山	Die Seilbahn fährt über die Berge.	Красная канатная дорога идёт над горами.	
+v_tv_hardseat	硬座	- 绿色 火车 窗户 座位 长椅 椅子	硬座|不|太|舒服	Der harte Sitz ist nicht sehr bequem.	Жёсткое сиденье не очень удобное.	
+v_wtravelc_5	软座	- 红色 火车 窗户 座位 椅子 舒服	软座|又|大|又|舒服	Der weiche Sitz ist sehr bequem.	Мягкое сиденье очень удобное.	
+v_tv_cabin	机舱	- 飞机 座位 蓝色 窗户 行李 包 椅子	机舱|里|没有|人	Die Flugzeugkabine ist noch leer.	Салон самолёта ещё пустой.	
+v_tv_exit	紧急出口	男人 跑步 门 绿色 灰色 出去	紧急出口|就|在|那儿	Der Notausgang hat ein grünes Schild.	Аварийный выход отмечен зелёным знаком.	
+v_hs_stairs	楼梯	- 橙色	橙色|的|地方|是|楼梯	Orange markiert ist hier die Treppe.	Оранжевым отмечена лестница.	
+v_zh_car	汽车	- 红色	这|辆|汽车|是|红色|的	Das Auto ist rot.	Эта машина красная.	
+v_zh_taxi	出租车	- 黄色 汽车	这|辆|出租车|是|黄色|的	Das Taxi ist gelb.	Это такси жёлтое.	
+v_y_hang	挂	妈妈 外套 女人 绿色 衣架 挂钩 衣帽架 蓝色 大衣 衣服 牛仔裤	妈妈|把|外套|挂|在|墙|上	Mama hängt die Jacke auf.	Мама вешает куртку.	
+v_wverba_8	给	妹妹 苹果 孩子 男孩儿 女孩儿 红色 粉色 送 分享 水果 二 拿 接 弟弟	妹妹|给|他|一个|苹果	Die kleine Schwester gibt ihm einen Apfel.	Младшая сестра даёт ему яблоко.	
+v_wverbb_70	通常	- 一般 经常 常常 总是 每天 有时 鞋 运动鞋 箱子 架子 鞋架 鞋柜 收纳盒 五 一 方形 正方形	鞋|通常|在|盒子|里	Normalerweise steht der Schuh im Kasten.	Обычно кроссовка лежит в ящике.	both
+v_whsk3a_153	一般	- 通常 经常 常常 总是 每天 有时 鞋 运动鞋 箱子 架子 鞋架 鞋柜 收纳盒 五 一 方形 正方形	盒子|里|一般|有|鞋	In den Kästen sind normalerweise Schuhe.	В ящиках обычно есть обувь.	both
+v_whsk3a_22	经常	- 通常 一般 常常 有时 总是 鞋 运动鞋 箱子 架子 鞋架 鞋柜 收纳盒 四 二 方形 正方形	鞋|经常|在|盒子|里	Der Schuh steht oft im Kasten.	Кроссовка часто лежит в ящике.	both
+v_wverba_36	常常	- 通常 一般 经常 有时 总是 鞋 运动鞋 箱子 架子 鞋架 鞋柜 收纳盒 四 二 方形 正方形	盒子|里|常常|有|鞋	In den Kästen sind oft Schuhe.	В ящиках часто есть обувь.	both
+v_wverba_1	有时	- 偶尔 常常 经常 一般 通常 很少 半 一半 鞋 运动鞋 箱子 架子 鞋架 鞋柜 收纳盒 三 方形 正方形	鞋|有时|在|盒子|里	Der Schuh steht manchmal im Kasten.	Кроссовка иногда лежит в ящике.	both
+v_wverbb_6	偶尔	- 有时 很少 几乎不 经常 鞋 运动鞋 箱子 架子 鞋架 鞋柜 收纳盒 二 四 方形 正方形	鞋|偶尔|在|盒子|里	Der Schuh steht ab und zu im Kasten.	Кроссовка время от времени лежит в ящике.	both
+v_wclothc_11	毛线	- 红色 绿色 羊毛 二 球	奶奶|用|毛线|做|毛衣	Das Wollgarn ist zum Stricken.	Эта шерстяная пряжа для вязания.	
+v_wclothb_7	呢料	- 棕色 布 羊毛 毛茸茸	这|块|呢料|很|厚	Der Wollstoff ist dick und warm.	Шерстяная ткань толстая и тёплая.	
+v_wclothc_8	棉	- 白色 植物 树叶	棉|是|白色|的	Die Baumwolle ist weiß und weich.	Хлопок белый и мягкий.	
+v_wclothb_13	亚麻	- 麻 布 花 蓝色 棕色 米色	亚麻|可以|做|衣服	Das Leinen ist im Sommer angenehm.	Лён хорош летом.	
+v_wclothc_22	麻	- 亚麻 布 花 蓝色 棕色 米色	这|块|布|是|麻|的	Das Leinen ist grob und beige.	Этот лён грубый и бежевый.	
+v_wclothc_9	牛仔布	- 蓝色 布	牛仔布|可以|做|裤子	Der Jeansstoff ist blau.	Джинсовая ткань синяя.	
+v_wclothc_28	天鹅绒	- 绒 红色 酒红色 布	天鹅绒|又|软|又|亮	Der Samt glänzt dunkelrot.	Тёмно-красный бархат блестит.	
+v_wclothc_10	绒	- 天鹅绒 红色 酒红色 布	这|块|绒|是|红色|的	Der Samt ist weich.	Этот бархат очень мягкий.	
+v_wclothc_23	真丝	- 粉色 布 围巾 光滑	真丝|很|光滑	Die Seide ist rosa und glatt.	Розовый шёлк очень гладкий.	
+v_wclothc_25	尼龙	- 帐篷 绳子 橙色	帐篷|是|尼龙|做|的	Das Zelt ist aus Nylon.	Нейлон лёгкий, из него шьют палатки.	
+v_wclothc_26	皮革	- 包 棕色	包|是|皮革|做|的	Das Leder ist braun.	Эта кожа коричневая.	
+v_wclothc_27	纱	手 花 白色 透明 布	这|块|纱|很|薄	Durch die Gaze sieht man die Blume.	Марля тонкая, сквозь неё виден цветок.	
+v_wclothc_29	羽绒	- 羽绒服 外套 蓝色 白色	羽绒服|里|有|羽绒	Die Daunen sind weiß und leicht.	Белый пух очень лёгкий.	
+v_wclothc_31	氨纶	手 黑色 裤子 运动裤 长裤	这|条|裤子|里|有|氨纶	Das Elasthan macht die Hose dehnbar.	Эластан хорошо тянется.	
+v_a_full	饱	爷爷 老人 男人 盘子 桌子 高兴 满意 满足 开心 快乐 叉子 笑 棕色 坐 胖 舒服	爷爷|吃|饱|了	Opa ist satt und zufrieden.	Дедушка сытый и довольный.	
+v_whomeb_18	脏乱	- 床 衣服 房间 卧室 脏 乱 垃圾 盘子 枕头 台灯 床头柜 毯子	这|个|房间|很|脏乱	Das Zimmer ist schmutzig und unordentlich.	Комната грязная и неубранная.	
+v_a_short	矮	男人 橙色 小 二 短 胖	他|比较|矮	Der Mann im orangen Pullover ist klein.	Этот мужчина невысокий.	
+v_a_exp	贵	妈妈 女人 钱包 钱 惊讶 难过 失望 担心 商店 绿色 空 玻璃 烦恼	这|条|项链|太|贵|了	Die Halskette ist Mama zu teuer.	Это ожерелье слишком дорогое.	
+v_a_cheap	便宜	妈妈 女人 苹果 水果 付款 付 支付 买 购买 钱 硬币 开心 高兴 快乐 红色 绿色 市场 手 满意 好 新鲜	苹果|很|便宜	Die Äpfel sind heute billig.	Сегодня яблоки дешёвые.	
+v_whomec_32	破旧	- 房子 房屋 木头 破 洞 旧 平房 棚子 草地 灰色 棕色 坏 老 简陋	这|个|房子|很|破旧	Die Hütte ist alt und kaputt.	Этот сарай старый и сломанный.	
+face_16	困	疲惫 累 男孩儿 孩子 红色 哭 喊叫 睡觉	弟弟|很|困|在|打哈欠	Der kleine Bruder ist müde und gähnt.	Усталый младший брат зевает.	alt
+face_9	疲惫	累 困 眼镜 男人 生病 无聊 失望 蓝色	爸爸|看起来|非常|疲惫	Papa sieht völlig erschöpft aus.	Папа выглядит измученным.	alt
+face_10	害羞	女孩儿 孩子 粉色 尴尬 微笑 笑 安静	妹妹|害羞地|笑|了	Die kleine Schwester lächelt schüchtern.	Младшая сестра застенчивая и смотрит в сторону.	alt
+face_11	兴奋	女孩儿 女人 高兴 开心 快乐 黄色 笑	姐姐|又|高兴|又|兴奋	Die große Schwester ist aufgeregt und strahlt.	Старшая сестра взволнованная и радостная.	alt
+face_14	饿	男孩儿 男人 鸡肉 鸡 吃 想 蓝色 火鸡	哥哥|看|着|鸡肉|更|饿|了	Der große Bruder ist hungrig und leckt sich die Lippen.	Старший брат голодный и облизывается.	alt
+face_15	渴	老人 男人 水 杯子 累 疲惫 胡子 棕色 空 失望 舌头 困	爷爷|很|渴|想|喝|水	Opa ist durstig, aber das Glas ist leer.	Дедушке хочется пить, а стакан пустой.	alt
+v_wfamc_3	未婚妻	女人 结婚 高兴 开心 颜色 妻子 女朋友 坐	她|是|他|的|未婚妻	Die Verlobte freut sich über den Ring.	Невеста радуется кольцу.	
+v_wfamb_2	孙女	女孩儿 孩子 颜色 连衣裙 裙子 妹妹 坐 女儿	孙女|坐|在|爷爷|的|腿|上	Die Enkelin sitzt bei Opa auf dem Schoß.	Внучка сидит у дедушки на коленях.	
+v_wfama_8	室友	男人 男孩儿 宿舍 房间 床 书 电脑 看书 读书 学生 椅子 书包 桌子 学习 卧室 二 朋友	我|和|室友|住|一个|房间	Mein Mitbewohner liest im Bett ein Buch.	Мой сосед по квартире читает на кровати.	
+v_wfamb_5	队友	男人 足球 红色 五 朋友 体育场 体育 白色 比赛 同学	他们|都|是|队友	Jeder Teamkollege trägt ein rotes Trikot.	Каждый товарищ по команде в красной форме.	
+v_wfamb_3	网友	女孩儿 男孩儿 电脑 挥手 聊天 晚上 上网 朋友 二 月亮 桌子 同学 坐 笑	她|在|和|网友|聊天	Ihr Internetfreund winkt am Laptop.	Её друг по интернету машет рукой.	both
+v_wfama_3	儿子	男孩儿 孩子 绿色 牛仔裤 弟弟 笑 颜色	他们|的|儿子|穿|着|绿色|的|T恤衫	Ihr Sohn trägt ein grünes T-Shirt.	Их сын в зелёной футболке.	
+v_zb_waist	腰	橙色 背	橙色|的|地方|是|腰	Orange markiert ist hier die Taille.	Оранжевым отмечена талия.	
+v_wbodyc_9	胯	橙色	橙色|的|地方|是|胯	Orange markiert ist hier die Hüfte.	Оранжевым отмечено бедро.	
+v_zb_arm	手臂	橙色 手 肘	橙色|的|地方|是|手臂	Orange markiert ist hier der Arm.	Оранжевым отмечена рука.	
+v_zb_elbow	肘	橙色	橙色|的|地方|是|肘	Orange markiert ist hier der Ellenbogen.	Оранжевым отмечен локоть.	
+v_zb_hand	手	橙色 手指	橙色|的|地方|是|手	Orange markiert ist hier die Hand.	Оранжевым отмечена кисть руки.	
+v_zb_finger	手指	橙色 五 手	一|只|手|有|五|个|手指	Orange markiert ist hier jeder Finger.	Оранжевым отмечен каждый палец.	
+v_bd_nail	指甲	红色	她|的|指甲|是|红色|的	Jeder Fingernagel ist rot lackiert.	Каждый ноготь покрашен красным лаком.	
+v_zb_leg	腿	橙色 脚 膝盖 小腿	橙色|的|地方|是|腿	Orange markiert ist hier das Bein.	Оранжевым отмечена нога.	
+v_zb_knee	膝盖	橙色	橙色|的|地方|是|膝盖	Orange markiert ist hier das Knie.	Оранжевым отмечено колено.	
+v_zb_calf	小腿	橙色 腿	橙色|的|地方|是|小腿	Orange markiert ist hier der Unterschenkel.	Оранжевым отмечена голень.	
+v_zb_ankle	脚踝	橙色	橙色|的|地方|是|脚踝	Orange markiert ist hier der Knöchel.	Оранжевым отмечена лодыжка.	
+v_zb_foot	脚	橙色 脚趾 脚跟	橙色|的|地方|是|脚	Orange markiert ist hier der Fuß.	Оранжевым отмечена ступня.	
+v_bd_heel	脚跟	橙色	橙色|的|地方|是|脚跟	Orange markiert ist hier die Ferse.	Оранжевым отмечена пятка.	
+v_zb_toe	脚趾	橙色 五	一|只|脚|有|五|个|脚趾	Orange markiert ist hier jeder Zeh.	Оранжевым отмечен каждый палец ноги.	
+v_wbodyc_1	心脏	红色	红色|的|地方|是|心脏	Rot markiert ist hier das Herz.	Красным отмечено сердце.	
+v_wbodyc_2	肺	粉色 气管	粉色|的|地方|是|肺	Rosa markiert ist hier die Lunge.	Розовым отмечено каждое лёгкое.	
+v_wbodyb_1	胃	橙色	橙色|的|地方|是|胃	Orange markiert ist hier der Magen.	Оранжевым отмечен желудок.	
+v_wbodyb_3	食道	橙色	橙色|的|地方|是|食道	Orange markiert ist hier die Speiseröhre.	Оранжевым отмечен пищевод.	
+v_wbodyc_15	气管	蓝色	蓝色|的|地方|是|气管	Blau markiert ist hier die Luftröhre.	Голубым отмечена трахея.	
+v_wbodyc_10	肝脏	红色 棕色	红色|的|地方|是|肝脏	Dunkelrot markiert ist hier die Leber.	Тёмно-красным отмечена печень.	
+v_wbodyc_22	胆囊	绿色	绿色|的|地方|是|胆囊	Grün markiert ist hier die Gallenblase.	Зелёным отмечен жёлчный пузырь.	
+v_wbodyc_11	肾脏	红色 棕色 二	人|有|两|个|肾脏	Rotbraun markiert ist hier jede Niere.	Красно-коричневым отмечена каждая почка.	
+v_wbodyb_2	脾脏	紫色	紫色|的|地方|是|脾脏	Lila markiert ist hier die Milz.	Фиолетовым отмечена селезёнка.	
+v_wbodyc_12	胰腺	黄色	黄色|的|地方|是|胰腺	Gelb markiert ist hier die Bauchspeicheldrüse.	Жёлтым отмечена поджелудочная железа.	
+v_zb_hair	头发	橙色	他|的|头发|是|橙色|的	Orange markiert ist hier das Haar.	Оранжевым отмечены волосы.	
+v_zb_forehead	额头	橙色	橙色|的|地方|是|额头	Orange markiert ist hier die Stirn.	Оранжевым отмечен лоб.	
+v_zb_brow	眉毛	橙色 二	橙色|的|地方|是|眉毛	Orange markiert ist hier jede Augenbraue.	Оранжевым отмечена каждая бровь.	
+v_zb_eye	眼睛	蓝色 绿色 二	他|的|眼睛|很|漂亮	Jedes Auge ist blaugrün.	Каждый глаз сине-зелёный.	
+v_zb_lash	睫毛	橙色 眼睛	他|的|睫毛|很|长	Orange markiert ist hier jede Wimper.	Оранжевым отмечена каждая ресница.	
+v_zb_nose	鼻子	橙色	橙色|的|地方|是|鼻子	Orange markiert ist hier die Nase.	Оранжевым отмечен нос.	
+v_wbodyc_6	鼻孔	橙色 鼻子 二	橙色|的|地方|是|鼻孔	Orange markiert ist hier jedes Nasenloch.	Оранжевым отмечена каждая ноздря.	
+v_zb_cheek	脸颊	橙色 腮 二	橙色|的|地方|是|脸颊	Orange markiert ist hier jede Wange.	Оранжевым отмечена каждая щека.	
+v_wbodyc_8	腮	橙色 脸颊	橙色|的|地方|是|腮	Orange markiert ist hier die Backe.	Оранжевым отмечена пухлая щека.	
+v_zb_mouth	嘴巴	嘴 口 红色	红色|的|地方|是|嘴巴	Rot markiert ist hier der Mund.	Красным отмечен рот.	
+v_bd_mouth	嘴	嘴巴 口 红色	他|的|嘴|是|红色|的	Der Mund ist geschlossen und rot.	Рот закрыт, губы красные.	
+v_whsk3a_20	口	嘴巴 嘴 红色	红色|的|地方|是|口	Der Mund ist in diesem Gesicht rot.	Рот на этом лице красный.	
+v_zb_teeth	牙齿	白色 嘴巴 嘴 口 舌头 笑 微笑	他|的|牙齿|很|白	Jeder Zahn ist weiß.	Каждый зуб белый.	
+v_whealthc_24	牙龈	粉色 牙齿 嘴巴 嘴 口	粉色|的|地方|是|牙龈	Rosa markiert ist hier das Zahnfleisch.	Розовым отмечена десна.	
+v_whsk3a_96	特别	- 鱼 彩虹 水 海 颜色 灰色 蓝色 海洋 一 动物	这|条|鱼|特别|漂亮	Dieser Fisch ist besonders bunt.	Эта рыба особенно яркая.	
+v_whsk3a_50	一样	女孩儿 二 双 像 衣服 书包 背包 鞋 黑色 灰色 女人 同学 学生	她们|的|衣服|一样	Die beiden Mädchen sehen gleich aus.	Одежда у девочек одинаковая.	
+v_whsk3a_41	像	男孩儿 孩子 照片 红色 笑 开心 高兴 二 一样 弟弟 婴儿 可爱	弟弟|很|像|小时候|的|爸爸	Der kleine Bruder ähnelt Papa als Baby.	Младший брат похож на папу в детстве.	
+v_a_empty	空	- 杯子 碗 桌子 棕色 玻璃	杯子|和|碗|都|是|空|的	Das Glas und die Schüssel sind leer.	Стакан и миска пустые.	
+v_wadjb_5	满	- 杯子 水 蓝色 玻璃	杯子|里|的|水|很|满	Das Glas ist voll.	Этот стакан полный.	
+v_a_dirty	脏	弟弟 男孩儿 红色 孩子 鞋 棕色 T恤衫 衣服 污渍 笑 乱	弟弟|的|衣服|很|脏	Der kleine Bruder ist ganz schmutzig.	Младший брат весь грязный.	
