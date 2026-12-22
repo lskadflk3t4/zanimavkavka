@@ -11,7 +11,10 @@ PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', 
       '认真': 'rèn zhēn', '热气球': 'rè qì qiú', '他们': 'tā men', '公共汽车': 'gōng gòng qì chē', '客人': 'kè rén', '公司': 'gōng sī', '前进': 'qián jìn', '后面': 'hòu miàn', '慢慢': 'màn màn', '下去': 'xià qù',
       '今天': 'jīn tiān', '晚上': 'wǎn shang', '每天': 'měi tiān', '练习': 'liàn xí', '爱好': 'ài hào', '喜欢': 'xǐ huan', '比赛': 'bǐ sài', '问题': 'wèn tí', '一个': 'yí gè', '按钮': 'àn niǔ', '瓶子': 'píng zi',
       '收到': 'shōu dào', '掉': 'diào', '蜘蛛': 'zhī zhū', '盒子': 'hé zi', '见到': 'jiàn dào', '找不到': 'zhǎo bu dào', '这位': 'zhè wèi', '运动员': 'yùn dòng yuán', '打破': 'dǎ pò', '烫': 'tàng',
-      '厉害': 'lì hai', '顿': 'dùn', '孩子们': 'hái zi men'}
+      '厉害': 'lì hai', '顿': 'dùn', '孩子们': 'hái zi men', '系鞋带': 'jì xié dài', '绿色的': 'lǜ sè de', '相框': 'xiàng kuàng', '想到': 'xiǎng dào', '蚂蚁': 'mǎ yǐ', '国外': 'guó wài', '玻璃球': 'bō li qiú',
+      '答案': 'dá àn', '听清': 'tīng qīng', '股东们': 'gǔ dōng men', '种花': 'zhòng huā', '还想': 'hái xiǎng', '一步': 'yí bù'}
+# pinyin of a tile that is wrong in the app itself (replaced, not only added)
+PYFIX = {'教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
 def block(t, b): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (t, b, t)
 def strip(s, t): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (t, t), '', s, flags=re.S)
 def main():
@@ -28,7 +31,7 @@ def main():
     s = strip(strip(s, 'zhv-actpic1'), 'zhv-actpic2'); assert s.count(A1) == 1 and s.count(END) == 1
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
-    s = s.replace(A1, block('zhv-actpic1', rd('actpic1.js').replace('/*@@APC@@*/{}', j(C)).replace('/*@@APPY@@*/{}', j(PY))) + A1)
+    s = s.replace(A1, block('zhv-actpic1', rd('actpic1.js').replace('/*@@APC@@*/{}', j(C)).replace('/*@@APPY@@*/{}', j(PY)).replace('/*@@APPX@@*/{}', j(PYFIX))) + A1)
     s = s.replace(END, block('zhv-actpic2', rd('actpic2.js')) + END)
     open(p, 'w', encoding='utf-8').write(s)
     f = os.path.join(ROOT, 'tools', 'rubild', 'sentences.txt'); t = open(f, encoding='utf-8').read(); have = {l.split('\t')[0] for l in t.split('\n')}
