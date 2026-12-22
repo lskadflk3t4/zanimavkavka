@@ -2223,3 +2223,68 @@ Auf der Hose ist ein Flicken.	На брюках заплата.
 Die Tasse hat eine Macke.	На чашке скол.
 Auf dem Tisch sind viele Kratzer.	На столе много царапин.
 Auf dem Gestell liegt viel Staub.	На полке много пыли.
+Er steht allein da.	Он стоит один.
+Oma sitzt auf dem Stuhl.	Бабушка сидит на стуле.
+Papa liegt auf der Wiese.	Папа лежит на траве.
+Sie taucht im Meer.	Она ныряет в море.
+Mama klettert am Felsen.	Мама лезет по скале.
+Papa wäscht sich das Gesicht.	Папа умывается.
+Sie reitet.	Она едет верхом.
+Oma schickt einen Brief ab.	Бабушка отправляет письмо.
+Er kann Geige spielen.	Он умеет играть на скрипке.
+Oma füttert die Katze.	Бабушка кормит кошку.
+Sie frühstückt.	Она завтракает.
+Mama gibt ihre Stimme ab.	Мама голосует.
+Papa hebt die Kiste hoch.	Папа поднимает ящик.
+Sie streichelt das Kaninchen.	Она гладит кролика.
+Mama hat die Äpfel gewaschen.	Мама вымыла яблоки.
+Er geht zu Fuß zur Schule.	Он идёт в школу пешком.
+Er hat den Wettkampf verloren.	Он проиграл соревнование.
+Opa spielt Karten.	Дедушка играет в карты.
+Oma riecht an der Blume.	Бабушка нюхает цветок.
+Er macht Hausaufgaben.	Он делает уроки.
+Sie surft auf dem Meer.	Она занимается сёрфингом на море.
+Mama zieht heute um.	Мама сегодня переезжает.
+Er schüttelt die Flasche.	Он трясёт бутылку.
+Mama probiert die Suppe.	Мама пробует суп.
+Opa rudert.	Дедушка гребёт.
+Papa sucht etwas.	Папа что-то ищет.
+Sie drückt den roten Knopf.	Она нажимает красную кнопку.
+Er schreit laut.	Он громко кричит.
+Sie isst in der Schule zu Mittag.	Она обедает в школе.
+Opa spielt gern Golf.	Дедушка любит играть в гольф.
+Mama räumt das Zimmer auf.	Мама убирает комнату.
+Sie leiht in der Bibliothek ein Buch aus.	Она берёт книгу в библиотеке.
+Oma steckt Blumen.	Бабушка составляет букет.
+Die Schülerin hat die Frage des Lehrers beantwortet.	Ученица ответила на вопрос учителя.
+Papa geht zur Arbeit.	Папа идёт на работу.
+Mama misst den Tisch aus.	Мама измеряет стол.
+Opa kümmert sich zu Hause um das Kind.	Дедушка сидит дома с ребёнком.
+Sie trainiert Gewichtheben.	Она занимается тяжёлой атлетикой.
+Sie versteckt sich hinter dem Baum.	Она прячется за деревом.
+Papa schreibt Kalligrafie.	Папа занимается каллиграфией.
+Oma schenkt ihm ein Geschenk.	Бабушка дарит ему подарок.
+Sie lernt, Scherenschnitte zu machen.	Она учится вырезать узоры из бумаги.
+Der Heißluftballon ist aufgestiegen.	Воздушный шар поднялся.
+Opa hört aufmerksam zu.	Дедушка внимательно слушает.
+Sie liest laut vor.	Она читает вслух.
+Papa geht am Abend nach Hause.	Папа вечером идёт домой.
+Sie prügeln sich.	Они дерутся.
+Das Boot sinkt langsam.	Лодка медленно тонет.
+Oma treibt jeden Tag Sport.	Бабушка каждый день занимается спортом.
+Mama isst zu Hause zu Abend.	Мама ужинает дома.
+Er hat den Ball gefangen.	Он поймал мяч.
+Sie kommt herein.	Она заходит в комнату.
+Opas Hobby ist Briefmarkensammeln.	Дедушкино хобби — собирать марки.
+Papa wartet auf den Bus.	Папа ждёт автобус.
+Er läuft einen Marathon.	Он бежит марафон.
+Mama heißt die Gäste willkommen.	Мама приветствует гостей.
+Er sieht einen Film.	Он смотрит фильм.
+Opa macht Hausarbeit.	Дедушка делает домашние дела.
+Papa hat Feierabend.	Папа закончил работу.
+Sie probiert einen Mantel an.	Она примеряет пальто.
+Sie geht hinaus zum Spielen.	Она выходит поиграть.
+Mama spielt Tischtennis.	Мама играет в настольный теннис.
+Das Auto hält an.	Машина останавливается.
+Papa hat in der Firma eine Besprechung.	У папы совещание в компании.
+Sie spielt Rugby.	Она играет в регби.

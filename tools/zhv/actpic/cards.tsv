@@ -1,0 +1,84 @@
+# 看图: finished pictures on the activity cards (put in by actpic.py).
+# card key <TAB> word <TAB> what else can be seen (never offered as a wrong answer) <TAB> sentence, tiles split by | <TAB> German <TAB> Russian <TAB> drills (empty = all three, zh = Chinese only, because the German / Russian word means something narrower)
+# The picture is pic/zhv/c/<key without v_>.webp. A key that has no drawing yet (v_y_wait …) becomes a new card of the page 日常动作.
+v_x_stand	站		他|一个人|站着	Er steht allein da.	Он стоит один.	
+v_x_sit	坐	椅子	奶奶|坐|在|椅子|上	Oma sitzt auf dem Stuhl.	Бабушка сидит на стуле.	
+v_x_lie	躺	草	爸爸|躺|在|草地|上	Papa liegt auf der Wiese.	Папа лежит на траве.	
+v_spt_dive	潜水	鱼 水	她|在|海|里|潜水	Sie taucht im Meer.	Она ныряет в море.	
+v_spt_climb	攀岩	绳子	妈妈|在|攀岩	Mama klettert am Felsen.	Мама лезет по скале.	
+v_x_ski	滑雪	雪	他|在|滑雪	Er fährt Ski.	Он катается на лыжах.	
+v_x_feed	喂狗	狗 碗	他|在|喂狗	Er füttert den Hund.	Он кормит собаку.	
+v_day_wash	洗脸	水 水龙头 洗手池 洗	爸爸|在|洗脸	Papa wäscht sich das Gesicht.	Папа умывается.	
+v_y_ride	骑	马	她|在|骑|马	Sie reitet.	Она едет верхом.	
+v_y_post	寄	信 信封 邮筒 邮箱	奶奶|在|寄|信	Oma schickt einen Brief ab.	Бабушка отправляет письмо.	
+v_hb_violin	拉小提琴	小提琴	他|会|拉小提琴	Er kann Geige spielen.	Он умеет играть на скрипке.	
+v_z_roll	滚	球 草	球|滚|下去|了	Der Ball ist hinuntergerollt.	Мяч скатился вниз.	
+v_y_feedcat	喂猫	猫 碗	奶奶|在|喂猫	Oma füttert die Katze.	Бабушка кормит кошку.	
+v_day_bfast	吃早餐	碗 勺子 窗户 太阳 桌子 椅子 睡衣 吃	她|在|吃早餐	Sie frühstückt.	Она завтракает.	
+v_x_skate	滑冰	冰	她|在|滑冰	Sie läuft Schlittschuh.	Она катается на коньках.	
+v_z_vote	投票	纸	妈妈|在|投票	Mama gibt ihre Stimme ab.	Мама голосует.	
+v_x_lift	举起	箱子 盒子 纸箱	爸爸|把|箱子|举起来|了	Papa hebt die Kiste hoch.	Папа поднимает ящик.	
+v_y_ask	问	老师 学生 桌子 椅子 问题	学生|问|老师|问题	Der Schüler stellt dem Lehrer eine Frage.	Ученик задаёт учителю вопрос.	
+v_x_touch	摸	兔子	她|在|摸|兔子	Sie streichelt das Kaninchen.	Она гладит кролика.	
+v_ba_wash	洗	苹果 水 水龙头	妈妈|把|苹果|洗干净|了	Mama hat die Äpfel gewaschen.	Мама вымыла яблоки.	
+v_spt_archery	射箭		她|在|学|射箭	Sie lernt Bogenschießen.	Она учится стрелять из лука.	
+v_day_school	上学	学校 书包 走路	他|走路|去|上学	Er geht zu Fuß zur Schule.	Он идёт в школу пешком.	
+v_z_lose	输	奖杯 赢	他|输|了|比赛	Er hat den Wettkampf verloren.	Он проиграл соревнование.	
+v_hb_cards	打扑克	桌子	爷爷|在|打扑克	Opa spielt Karten.	Дедушка играет в карты.	
+v_x_smell	闻	花	奶奶|在|闻|花	Oma riecht an der Blume.	Бабушка нюхает цветок.	
+v_day_hw	做作业	书 本子 笔记本 台灯 书包 桌子 椅子 铅笔 笔 写 学习	他|在|做作业	Er macht Hausaufgaben.	Он делает уроки.	
+v_spt_surf	冲浪	海 水	她|在|海|上|冲浪	Sie surft auf dem Meer.	Она занимается сёрфингом на море.	
+v_y_move	搬家	沙发 箱子 纸箱 门 货车 车 搬	妈妈|今天|搬家	Mama zieht heute um.	Мама сегодня переезжает.	
+v_z_shake	摇动	瓶子	他|在|摇动|瓶子	Er schüttelt die Flasche.	Он трясёт бутылку.	
+v_x_taste	尝	汤 锅 勺子 围裙 吃	妈妈|在|尝|汤	Mama probiert die Suppe.	Мама пробует суп.	
+v_x_row	划船	船 水 湖	爷爷|在|划船	Opa rudert.	Дедушка гребёт.	
+v_z_win	赢	奖杯 鼓掌	她|赢|了|比赛	Sie hat den Wettkampf gewonnen.	Она выиграла соревнование.	
+v_z_search	寻找	沙发 手电筒 枕头	爸爸|在|寻找|东西	Papa sucht etwas.	Папа что-то ищет.	
+v_z_press	按压	按钮	她|在|按|红色的|按钮	Sie drückt den roten Knopf.	Она нажимает красную кнопку.	
+v_x_shout	喊叫	山	他|在|大声|喊叫	Er schreit laut.	Он громко кричит.	
+v_day_lunch	吃午饭	盘子 叉子 饭 桌子 吃	她|在|学校|吃午饭	Sie isst in der Schule zu Mittag.	Она обедает в школе.	
+v_spt_golf	高尔夫球	旗子 球 草	爷爷|喜欢|打|高尔夫球	Opa spielt gern Golf.	Дедушка любит играть в гольф.	
+v_y_tidy	收拾房间	玩具 箱子 纸箱 汽车 球	妈妈|在|收拾房间	Mama räumt das Zimmer auf.	Мама убирает комнату.	
+v_y_borrow	借	书 书架 图书馆 给	她|在|图书馆|借|书	Sie leiht in der Bibliothek ein Buch aus.	Она берёт книгу в библиотеке.	
+v_x_fly	飞	鸟 房子 屋顶	鸟|在|天上|飞	Der Vogel fliegt am Himmel.	Птица летит в небе.	
+v_x_fall	摔倒	石头	他|摔倒|了	Er ist hingefallen.	Он упал.	
+v_hb_ikebana	插花	花 花瓶 剪刀 桌子	奶奶|在|插花	Oma steckt Blumen.	Бабушка составляет букет.	
+v_hb_photo	摄影	照相机 相机 山 拍照	他|的|爱好|是|摄影	Sein Hobby ist Fotografie.	Его хобби — фотография.	
+v_y_answer	回答	学生 老师 桌子 椅子 纸 问题	学生|回答|了|老师|的|问题	Die Schülerin hat die Frage des Lehrers beantwortet.	Ученица ответила на вопрос учителя.	
+v_day_work	上班	太阳 门 包 走路	爸爸|去|上班	Papa geht zur Arbeit.	Папа идёт на работу.	
+v_z_measure	测量	桌子 尺子	妈妈|在|测量|桌子	Mama misst den Tisch aus.	Мама измеряет стол.	
+v_y_babysit	照顾孩子	孩子 椅子 碗 勺子 玩具	爷爷|在|家|照顾孩子	Opa kümmert sich zu Hause um das Kind.	Дедушка сидит дома с ребёнком.	
+v_spt_weights	举重	举起	她|在|练|举重	Sie trainiert Gewichtheben.	Она занимается тяжёлой атлетикой.	
+v_z_hide	隐藏	树 孩子	她|藏|在|树|后面	Sie versteckt sich hinter dem Baum.	Она прячется за деревом.	
+v_y_boil	烧水	水壶 炉子 火 水	妈妈|在|烧水	Mama kocht Wasser.	Мама кипятит воду.	
+v_y_late	迟到	门 钟 学生 老师 桌子 椅子 跑步 教室	他|上学|迟到|了	Er kommt zu spät zur Schule.	Он опаздывает в школу.	
+v_hb_callig	写书法	毛笔 纸 桌子 写	爸爸|在|写书法	Papa schreibt Kalligrafie.	Папа занимается каллиграфией.	
+v_y_give	送	礼物 孩子 给	奶奶|送|他|一个|礼物	Oma schenkt ihm ein Geschenk.	Бабушка дарит ему подарок.	
+v_spt_baseball	棒球	球	他|会|打|棒球	Er kann Baseball spielen.	Он умеет играть в бейсбол.	
+v_hb_papercut	剪纸	剪刀 纸 桌子 凳子	她|在|学|剪纸	Sie lernt, Scherenschnitte zu machen.	Она учится вырезать узоры из бумаги.	
+v_z_rise	升起	热气球	热气球|升起|来|了	Der Heißluftballon ist aufgestiegen.	Воздушный шар поднялся.	zh
+v_x_listen	听	说	爷爷|在|认真|听	Opa hört aufmerksam zu.	Дедушка внимательно слушает.	
+v_y_read	读	书 孩子 听 看书	她|在|大声|读|书	Sie liest laut vor.	Она читает вслух.	
+v_spt_gym	体操		她|在|做|体操	Sie macht Turnübungen.	Она делает гимнастические упражнения.	
+v_day_home	回家	房子 月亮 孩子 门 路 窗户 走路 挥手	爸爸|晚上|回家	Papa geht am Abend nach Hause.	Папа вечером идёт домой.	
+v_z_fight	打架	孩子 男孩	他们|在|打架	Sie prügeln sich.	Они дерутся.	
+v_hb_birds	养鸟	鸟 笼子	爷爷|喜欢|养鸟	Opa hält gern Vögel.	Дедушка любит держать птиц.	
+v_z_sink	下沉	船 水	船|在|慢慢|下沉	Das Boot sinkt langsam.	Лодка медленно тонет.	
+v_y_exercise	锻炼身体	草 哑铃 体操	奶奶|每天|锻炼身体	Oma treibt jeden Tag Sport.	Бабушка каждый день занимается спортом.	
+v_day_dinner	吃晚饭	月亮 灯 盘子 叉子 窗户 桌子 椅子 吃	妈妈|在|家|吃晚饭	Mama isst zu Hause zu Abend.	Мама ужинает дома.	
+v_z_catch	抓住	球 足球	他|抓住|了|球	Er hat den Ball gefangen.	Он поймал мяч.	
+v_z_comein	进来	门 花 花园	她|进来|了	Sie kommt herein.	Она заходит в комнату.	
+v_hb_stamps	集邮	邮票 放大镜 桌子	爷爷|的|爱好|是|集邮	Opas Hobby ist Briefmarkensammeln.	Дедушкино хобби — собирать марки.	
+v_y_wait	等	手表 长椅 椅子 路 马路 车站	爸爸|在|等|公共汽车	Papa wartet auf den Bus.	Папа ждёт автобус.	
+v_spt_marathon	马拉松	跑步	他|在|跑|马拉松	Er läuft einen Marathon.	Он бежит марафон.	
+v_z_welcome	欢迎	花 门 客人	妈妈|在|欢迎|客人	Mama heißt die Gäste willkommen.	Мама приветствует гостей.	
+v_hb_movie	看电影	爆米花 椅子	他|在|看电影	Er sieht einen Film.	Он смотрит фильм.	
+v_day_chores	做家务	吸尘器 篮子 衣服 打扫	爷爷|在|做家务	Opa macht Hausarbeit.	Дедушка делает домашние дела.	
+v_day_off	下班	包 门 领带 走路	爸爸|下班|了	Papa hat Feierabend.	Папа закончил работу.	
+v_y_tryon	试穿	大衣 外套 镜子 衣服 穿	她|在|试穿|大衣	Sie probiert einen Mantel an.	Она примеряет пальто.	
+v_spt_boxing	拳击	手套	他|在|练习|拳击	Er trainiert Boxen.	Он занимается боксом.	
+v_z_goout	出去	门 花 花园	她|出去|玩	Sie geht hinaus zum Spielen.	Она выходит поиграть.	
+v_spt_pingpong	乒乓球	桌子 球	妈妈|在|打|乒乓球	Mama spielt Tischtennis.	Мама играет в настольный теннис.	
+v_z_stop	停止	汽车 车 路 马路	汽车|停止|前进	Das Auto hält an.	Машина останавливается.	zh
+v_y_meeting	开会	桌子 文件 纸	爸爸|在|公司|开会	Papa hat in der Firma eine Besprechung.	У папы совещание в компании.	
+v_spt_rugby	橄榄球	球	她|在|打|橄榄球	Sie spielt Rugby.	Она играет в регби.	
