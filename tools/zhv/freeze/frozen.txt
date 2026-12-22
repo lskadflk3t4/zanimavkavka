@@ -92,6 +92,7 @@ plants 0 104732 17mlw4e
 plants 0 314190 5ve3vp
 plants 0 209461 1tmebh1
 plants 0 418919 flpiyn
+plants 0 1256751 ytzg95
 landscape 0 104732 17mlw4e
 landscape 0 1989854 1pkthwc
 landscape 0 314190 5ve3vp
@@ -119,6 +120,8 @@ meatdrink 0 209461 1tmebh1
 meatdrink 0 4922266 1dc8c12
 meatdrink 0 8587781 6hisjx
 meatdrink 0 837835 1x744kq
+meatdrink 0 14347876 1un1br6
+meatdrink 0 1780396 163f02l
 clothes2 0 104732 17mlw4e
 clothes2 0 4398621 1wqs7ca
 clothes2 0 314190 5ve3vp
@@ -297,6 +300,9 @@ w_hsk3a 0 628377 31e4aw
 w_hsk3a 0 1466209 1lx3ldb
 w_hsk3a 0 2094583 dpxn7i
 w_hsk3a 0 14976250 1nvyls
+w_hsk3a 0 11834380 24dtag
+w_hsk3a 0 3979705 14r0nz3
+w_hsk3a 0 4712808 1etq09b
 w_moneya 0 104732 sspbnc
 w_moneya 0 209461 zs7qe1
 w_moneya 0 314190 19dh2c8
@@ -334,6 +340,8 @@ w_naturea 0 628377 31e4aw
 w_naturea 0 209461 1tmebh1
 w_naturea 0 314190 5ve3vp
 w_naturea 0 7435762 ybuk88
+w_naturea 0 11310735 awkko8
+w_naturea 0 1780396 163f02l
 w_travela 0 104732 pqmbrj
 w_travela 0 209461 1irg4ax
 w_travela 0 314190 1qu7hyb
@@ -396,6 +404,9 @@ w_verbb 0 7645220 1464zfh
 w_verbb 0 15395166 1qnxklh
 w_verbb 0 16442456 1x32lay
 w_verbb 0 8797239 skbkfh
+w_verbb 0 9425613 1ps4cv2
+w_verbb 0 942564 1fho0t7
+w_verbb 0 1885125 12qtl4r
 w_hsk3b 0 104732 129i8r0
 w_hsk3b 0 209461 10nd3gm
 w_hsk3b 0 314190 1cuckqx
@@ -442,9 +453,9 @@ w_famb 0 209461 1tmebh1
 w_famb 0 314190 5ve3vp
 w_famb 0 418919 flpiyn
 w_natureb 0 104732 17mlw4e
-w_natureb 0 209461 1tmebh1
 w_natureb 0 314190 5ve3vp
-w_natureb 0 628377 17su4xy
+w_natureb 0 523648 yjbydt
+w_natureb 0 209461 11dmwf
 w_emob 0 104732 1qav0i
 w_emob 0 209461 11dmwf
 w_emob 0 314190 1gar75p
@@ -562,6 +573,7 @@ w_naturec 0 4817537 imctqz
 w_naturec 0 209461 1tmebh1
 w_naturec 0 15499895 1h7uynq
 w_naturec 0 314190 5ve3vp
+w_naturec 0 523648 1yxof6r
 w_emoc 0 104732 17mlw4e
 w_emoc 0 1675667 19eblsc
 w_emoc 0 2722957 1srb6nr
@@ -636,6 +648,7 @@ in_fridge 0 14871521 3v8ao4
 in_fridge 0 1570938 1w1utxs
 in_fridge 0 942564 htv28u
 in_fridge 0 209461 vk6e44
+in_fridge 0 418919 1okc64z
 in_fridge 1 3463979 6s2oa6
 in_fridge 1 13203776 wy0lzc
 in_fridge 1 3568708 1sl64de

@@ -29,6 +29,7 @@ PY = {'还好': 'hái hǎo', '尺子': 'chǐ zi', '圆规': 'yuán guī', '有�
       '儿童座椅': 'ér tóng zuò yǐ', '弄弯': 'nòng wān', '铁棍': 'tiě gùn', '举不起': 'jǔ bu qǐ', '扇扇子': 'shān shàn zi', '搬不动': 'bān bu dòng', '猎豹': 'liè bào', '乌龟': 'wū guī',
       '床垫': 'chuáng diàn', '签名': 'qiān míng', '转弯': 'zhuǎn wān', '行驶': 'xíng shǐ', '箭头': 'jiàn tóu', '针': 'zhēn', '青蛙': 'qīng wā', '台': 'tái', '拼好': 'pīn hǎo', '大笑': 'dà xiào',
       '大哭': 'dà kū', '叹气': 'tàn qì', '大喊': 'dà hǎn', '大叫': 'dà jiào', '咬': 'yǎo', '出汗': 'chū hàn', '发抖': 'fā dǒu', '伸出': 'shēn chū', '一座': 'yí zuò', '一层': 'yì céng', '一双': 'yì shuāng',
+      '样子': 'yàng zi', '第一次': 'dì yī cì', '灯泡': 'dēng pào', '接住': 'jiē zhù', '信息': 'xìn xī', '湖水': 'hú shuǐ', '出': 'chū', '通': 'tōng', '气泡': 'qì pào', '浓': 'nóng', '晒': 'shài', '坑': 'kēng', '上空': 'shàng kōng', '加': 'jiā', '小鼠': 'xiǎo shǔ', '驼峰': 'tuó fēng', '份': 'fèn', '罐头': 'guàn tou',
       '一年': 'yì nián', '尾巴': 'wěi ba', '零件': 'líng jiàn', '图纸': 'tú zhǐ', '法庭': 'fǎ tíng', '好用': 'hǎo yòng', '一艘': 'yì sōu', '隧道': 'suì dào', '薄': 'báo', '项链': 'xiàng liàn', '打哈欠': 'dǎ hā qian', '看起来': 'kàn qǐ lái', '害羞地': 'hài xiū de', '小时候': 'xiǎo shí hou',
       '核桃': 'hé tao', '门把手': 'mén bǎ shou',
       '兴奋地': 'xīng fèn de', '高兴地': 'gāo xìng de', '开心地': 'kāi xīn de', '满意地': 'mǎn yì de', '难过地': 'nán guò de', '悲伤地': 'bēi shāng de', '失望地': 'shī wàng de', '生气地': 'shēng qì de', '愤怒地': 'fèn nù de',
@@ -55,7 +56,7 @@ def main():
         k, w, v, t, d, rs, only = r; t = t.split('|')
         alt = only == 'alt'   # a second picture for a card of the table: the two pictures take turns
         assert os.path.exists(os.path.join(ROOT, 'pic', 'zhv', 'c', re.sub('^v_', '', k) + ('_2' if alt else '') + '.webp')), 'no picture for ' + k
-        if alt: assert k in C and k not in C2 and not {'o', 'b'} & set(C[k]), 'cards.tsv line %d: alt needs a plain line of the same card above it' % n
+        if alt: assert k in C and k not in C2 and not {'b'} & set(C[k]), 'cards.tsv line %d: alt needs a plain line of the same card above it' % n
         else: assert k not in C, 'cards.tsv line %d: card twice' % n
         (C2 if alt else C)[k] = {'w': w, 'v': v.split(), 't': t, 'z': zs(w, t), 'd': d, 'r': rs}
         if alt: ru[d] = rs; continue

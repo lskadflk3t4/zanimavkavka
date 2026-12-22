@@ -14,7 +14,8 @@ var apTurn=function(){};
     s._new=L==='z'?{sent:a.z,tiles:a.t.slice(),de:a.d,say:s.say}:{sent:a[L],tiles:tl(a[L]),de:'',say:0};if(!s._old.sent)s._old=s._new;s.pic=1;
     s.d=function(){var x=d0.apply(this,arguments),y=d1();return s._t?y:x};set(k)});
   /* "alt" in the table: a card with two finished pictures (a scene and a portrait on 表情); they take turns in the same way */
-  Object.keys(APC2).forEach(function(k){var a=APC2[k],s=SP[k];if(!s)return;var d0=s.d,d1=apPic(k,2),h=0,i;for(i=0;i<k.length;i++)h+=k.charCodeAt(i);s._h=h;s._old={};F.forEach(function(f){s._old[f]=s[f]});
+  Object.keys(APC2).forEach(function(k){var a=APC2[k],s=SP[k];if(!s||APC[k].o&&L!=='z')return;   /* Chinese only: both pictures only there */
+    var d0=s.d,d1=apPic(k,2),h=0,i;for(i=0;i<k.length;i++)h+=k.charCodeAt(i);s._h=h;s._old={};F.forEach(function(f){s._old[f]=s[f]});
     s._new=L==='z'?{sent:a.z,tiles:a.t.slice(),de:a.d,say:s.say}:{sent:a[L],tiles:tl(a[L]),de:'',say:0};s.d=function(){var x=d0.apply(this,arguments),y=d1();return s._t?y:x};B.push(k);set(k)});
   apTurn=function(){if(!S)return;S.apt=((S.apt||0)+1)%2;B.forEach(set)};
   /* loose pieces (not cards): the picture without background instead of the drawing */

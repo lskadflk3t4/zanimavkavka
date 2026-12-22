@@ -2143,3 +2143,4 @@ der Staub	пыль|ж
 die Marmelade	варе'нье
 das Maßband	руле'тка
 das Klebeband	кле'йкая ле'нта
+der Kohl	капу'ста

@@ -2287,3 +2287,4 @@ T恤衫	T-shirt
 果酱	jam
 卷尺	tape measure
 胶带	adhesive tape
+卷心菜	cabbage
