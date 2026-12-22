@@ -82,3 +82,127 @@ v_spt_pingpong	乒乓球	桌子 球	妈妈|在|打|乒乓球	Mama spielt Tischte
 v_z_stop	停止	汽车 车 路 马路	汽车|停止|前进	Das Auto hält an.	Машина останавливается.	zh
 v_y_meeting	开会	桌子 文件 纸	爸爸|在|公司|开会	Papa hat in der Firma eine Besprechung.	У папы совещание в компании.	
 v_spt_rugby	橄榄球	球	她|在|打|橄榄球	Sie spielt Rugby.	Она играет в регби.	
+# Feelings and health (picture sheets A1–A19). A list of visible things that starts with - means: no person in the picture.
+# face_… keys are the cards of the page 表情; they keep their place and size there.
+face_0	高兴	礼物 开心 快乐 笑	妹妹|收到|礼物|很|高兴	Die kleine Schwester freut sich über das Geschenk.	Младшая сестра рада подарку.	
+v_wadja_3	快乐	礼物 开心 高兴 笑	妹妹|今天|很|快乐	Die kleine Schwester ist heute glücklich.	Сегодня младшая сестра счастлива.	
+face_1	开心	笑 高兴 快乐	弟弟|笑|得|很|开心	Der kleine Bruder lacht fröhlich.	Младший брат весело смеётся.	
+face_19	满意	书架 书 满足 高兴	妈妈|对|书架|很|满意	Mama ist mit dem Regal zufrieden.	Мама довольна полкой.	
+v_wemob_6	满足	猫 沙发 椅子 睡觉 满意 舒服 舒适	爷爷|觉得|很|满足	Opa ist rundum zufrieden.	Дедушка всем доволен.	
+face_2	难过	玩具 汽车 哭 坏 悲伤 失望	玩具|坏|了|妹妹|很|难过	Das Spielzeug ist kaputt, die kleine Schwester ist traurig.	Игрушка сломалась, младшая сестра грустит.	
+face_3	悲伤	照片 狗 哭 难过 纸巾	奶奶|非常|悲伤	Oma ist sehr traurig.	Бабушка очень печальна.	
+face_12	失望	冰淇淋 难过 悲伤	冰淇淋|掉|了|弟弟|很|失望	Das Eis ist heruntergefallen, der kleine Bruder ist enttäuscht.	Мороженое упало, младший брат разочарован.	
+face_4	生气	脏 地板 愤怒	地板|脏|了|妈妈|很|生气	Der Boden ist schmutzig, Mama ärgert sich.	Пол грязный, мама сердится.	
+face_5	愤怒	生气 喊叫 眼镜	爸爸|非常|愤怒	Papa ist sehr wütend.	Папа в ярости.	
+face_6	害怕	床 衣柜 被子 晚上 恐惧 枕头	妹妹|晚上|很|害怕	Die kleine Schwester hat nachts Angst.	Ночью младшая сестра боится.	
+v_wemoc_4	恐惧	蜘蛛 害怕 墙	他|对|蜘蛛|有|恐惧	Er hat große Angst vor Spinnen.	Он панически боится пауков.	
+face_8	紧张	纸 窗帘 担心 害怕	表演|以前|姐姐|很|紧张	Vor dem Auftritt ist die große Schwester nervös.	Перед выступлением старшая сестра нервничает.	
+face_13	担心	手机 窗户 晚上 紧张 害怕	妈妈|很|担心|孩子	Mama macht sich Sorgen um ihr Kind.	Мама беспокоится о ребёнке.	
+face_7	惊讶	盒子 箱子 玩具 纸箱	爷爷|打开|盒子|很|惊讶	Opa öffnet die Schachtel und ist überrascht.	Дедушка открывает коробку и удивляется.	
+face_9	疲惫	椅子 累 困 睡觉 眼镜	爸爸|下班|以后|很|疲惫	Nach der Arbeit ist Papa erschöpft.	После работы папа измотан.	
+face_16	困	睡衣 玩具 门 疲惫 累	弟弟|困|了|想|睡觉	Der kleine Bruder ist müde und will schlafen.	Младший брат сонный и хочет спать.	
+face_10	害羞	客人 门 妈妈 挥手	妹妹|见到|客人|很|害羞	Die kleine Schwester ist vor dem Gast schüchtern.	Младшая сестра стесняется гостя.	
+face_11	兴奋	跳 高兴 开心 快乐	弟弟|兴奋|地|跳|起来	Der kleine Bruder springt aufgeregt in die Luft.	Младший брат прыгает от восторга.	
+face_14	饿	鸡肉 鸡 窗户 商店	哥哥|很|饿|想|吃|鸡肉	Der große Bruder ist hungrig und möchte Hähnchen essen.	Старший брат голоден и хочет курицу.	
+face_15	渴	水 杯子 桌子 热 累	姐姐|跑步|以后|很|渴	Nach dem Joggen ist die große Schwester durstig.	После пробежки старшая сестра хочет пить.	
+v_wemob_1	怀疑	盘子 巧克力 桌子 蛋糕 笑 椅子 弟弟	妈妈|怀疑|弟弟|吃|了|蛋糕	Mama ist misstrauisch und schaut den kleinen Bruder an.	Мама с подозрением смотрит на младшего брата.	
+v_wemob_2	羡慕	自行车 骑 嫉妒	弟弟|羡慕|别人|的|新|自行车	Der kleine Bruder beneidet den anderen um das neue Fahrrad.	Младший брат завидует чужому новому велосипеду.	
+v_wemoc_11	嫉妒	孩子 抱 生气 妈妈 羡慕	妈妈|抱|着|孩子|妹妹|很|嫉妒	Mama hält das Baby, die kleine Schwester ist eifersüchtig.	Мама держит малыша, младшая сестра ревнует.	
+v_wemob_3	感动	画 孩子 哭 礼物 高兴	奶奶|收到|画|很|感动	Oma bekommt ein Bild und ist gerührt.	Бабушка получила рисунок и растрогана.	
+v_wemoc_3	感激	门 袋子 蔬菜 帮忙 帮助 感谢 握手	奶奶|很|感激|他|的|帮助	Oma ist ihm für die Hilfe dankbar.	Бабушка благодарна ему за помощь.	
+v_wemob_4	烦恼	纸 桌子 文件 头痛 担心 眼镜	爸爸|有|很多|烦恼	Papa hat viel Kummer.	У папы много забот.	
+v_wemob_5	无助	哭 害怕 迷路 难过	妹妹|找不到|妈妈|很|无助	Die kleine Schwester findet Mama nicht und ist hilflos.	Младшая сестра не может найти маму и чувствует себя беспомощной.	
+v_wemob_7	想念	照片 奶奶 窗户 晚上 思念 怀念	姐姐|很|想念|奶奶	Die große Schwester vermisst Oma.	Старшая сестра скучает по бабушке.	
+v_wemoc_8	思念	照片 奶奶 窗户 晚上 想念 怀念	她|看|着|照片|思念|奶奶	Sie betrachtet das Foto und sehnt sich nach Oma.	Она смотрит на фотографию и тоскует по бабушке.	
+v_wemoc_9	怀念	照片 书 想念 思念	爷爷|怀念|年轻|的|时候	Opa denkt gern an seine Jugend zurück.	Дедушка с теплом вспоминает молодость.	
+v_wemoc_1	尴尬	裤子 害羞 羞愧	裤子|破|了|哥哥|很|尴尬	Die Hose ist gerissen, dem großen Bruder ist das peinlich.	Брюки порвались, старшему брату неловко.	
+v_wemoc_2	自豪	奖牌 高兴 笑 开心	妹妹|为|自己|感到|自豪	Die kleine Schwester ist stolz auf sich.	Младшая сестра гордится собой.	
+v_wemoc_5	孤独	桌子 椅子 盘子 难过	爷爷|一个人|吃饭|很|孤独	Opa isst allein und fühlt sich einsam.	Дедушка ест один, и ему одиноко.	
+v_wemoc_6	温柔	孩子 睡觉 摸	妈妈|对|孩子|很|温柔	Mama ist sehr sanft zu dem Baby.	Мама очень нежна с малышом.	
+v_wemoc_7	宽慰	抱 哭 弟弟 安心	妈妈|抱|着|弟弟|他|感到|宽慰	Mama umarmt den kleinen Bruder, und er fühlt sich getröstet.	Мама обняла младшего брата, и он утешился.	
+v_wemoc_13	安心	猫 抱 宽慰 放心	猫|找到|了|姐姐|安心|了	Die Katze ist wieder da, die große Schwester ist beruhigt.	Кошка нашлась, старшая сестра успокоилась.	
+v_wemoc_14	宽容	花瓶 花 孩子 水 难过 温柔	奶奶|对|孩子|很|宽容	Oma ist nachsichtig mit dem Kind.	Бабушка снисходительна к ребёнку.	
+v_wemoc_10	崇拜	足球 球 运动员	弟弟|崇拜|这位|足球|运动员	Der kleine Bruder bewundert diesen Fußballer.	Младший брат восхищается этим футболистом.	
+v_wemoc_12	羞愧	窗户 足球 球 玻璃 草 害羞 尴尬	弟弟|打破|了|窗户|很|羞愧	Der kleine Bruder hat das Fenster zerbrochen und schämt sich.	Младший брат разбил окно, и ему стыдно.	
+v_wemoc_15	懊悔	衬衫 熨斗 衣服 懊恼	哥哥|烫|坏|了|衬衫|很|懊悔	Der große Bruder hat das Hemd verbrannt und bereut es.	Старший брат прожёг рубашку и жалеет об этом.	
+v_wemoc_16	沮丧	纸 地板 墙 难过 坐 失望 悲伤 失落	姐姐|坐|在|地上|很|沮丧	Die große Schwester sitzt niedergeschlagen am Boden.	Старшая сестра подавленно сидит на полу.	
+v_wemoc_17	懊恼	钥匙 汽车 车 生气 眼镜 懊悔	钥匙|在|车|里|爸爸|很|懊恼	Der Schlüssel liegt im Auto, Papa ärgert sich über sich selbst.	Ключ остался в машине, папа досадует на себя.	
+v_wemoc_18	欣慰	自行车 孩子 骑 高兴 满意	孩子|会|骑|自行车|了|爷爷|很|欣慰	Das Kind kann Fahrrad fahren, Opa ist froh darüber.	Ребёнок научился ездить на велосипеде, дедушка рад.	
+v_wemoc_19	失落	火车 花 火车站 失望 难过 沮丧	火车|开|走|了|他|很|失落	Der Zug ist abgefahren, er fühlt sich verloren.	Поезд ушёл, он чувствует себя потерянным.	
+v_wemoc_20	期盼	窗户 蛋糕 花园 等 路	妹妹|期盼|客人|来	Die kleine Schwester wartet sehnsüchtig auf die Gäste.	Младшая сестра с нетерпением ждёт гостей.	
+v_sym_head	头痛	头 眼镜 疼	爸爸|头痛	Papa hat Kopfschmerzen.	У папы болит голова.	
+v_sym_cough	咳嗽	感冒	弟弟|在|咳嗽	Der kleine Bruder hustet.	Младший брат кашляет.	
+v_sym_fever	发烧	床 枕头 毛巾 生病 被子 热 流感	妹妹|发烧|了	Die kleine Schwester hat Fieber.	У младшей сестры температура.	
+v_sym_tooth	牙痛	疼 脸	哥哥|牙痛	Der große Bruder hat Zahnschmerzen.	У старшего брата болит зуб.	
+v_sym_belly	胃痛	疼 肚子 腹痛	姐姐|胃痛	Die große Schwester hat Magenschmerzen.	У старшей сестры болит желудок.	
+v_whealthc_11	腹痛	疼 肚子 胃痛	她|腹痛|得|很|厉害	Sie hat starke Bauchschmerzen.	У неё сильно болит живот.	
+v_sym_throat	喉咙痛	围巾 疼 喉咙 感冒 咽炎	妈妈|喉咙痛	Mama hat Halsschmerzen.	У мамы болит горло.	
+v_sym_cold	感冒	纸巾 被子 鼻子 生病 鼻塞 流感	爷爷|感冒|了	Opa ist erkältet.	Дедушка простудился.	
+v_whealthb_6	流感	床 水 药 杯子 生病 发烧 感冒 枕头 被子 眼镜	爸爸|得|了|流感	Papa hat die Grippe.	У папы грипп.	
+v_sym_sleep	失眠	床 月亮 窗户 晚上 被子 枕头	妈妈|晚上|失眠	Mama kann nachts nicht schlafen.	Ночью у мамы бессонница.	
+v_sym_faint	晕倒	摔倒 帮忙 跌倒	奶奶|晕倒|了	Oma ist ohnmächtig geworden.	Бабушка упала в обморок.	
+v_sym_allergy	过敏	花 纸巾 皮疹 感冒	姐姐|对|花|过敏	Die große Schwester ist gegen Blumen allergisch.	У старшей сестры аллергия на цветы.	
+v_sym_break	骨折	腿 床 医院 脚	弟弟|的|腿|骨折|了	Der kleine Bruder hat sich das Bein gebrochen.	Младший брат сломал ногу.	
+v_sym_ankle	扭伤	脚 脚踝 疼 草 拉伤	哥哥|扭伤|了|脚	Der große Bruder hat sich den Fuß verstaucht.	Старший брат подвернул ногу.	
+v_sym_heat	中暑	太阳 长椅 树 毛巾 热 椅子 眼镜	天气|太|热|爸爸|中暑|了	Es ist zu heiß, Papa hat einen Hitzschlag.	Слишком жарко, у папы тепловой удар.	
+v_sym_shot	打针	护士 凳子 医院 疫苗	护士|给|弟弟|打针	Die Krankenschwester gibt dem kleinen Bruder eine Spritze.	Медсестра делает младшему брату укол.	
+v_hp_vomit	呕吐	桶 胃痛 肚子 生病 腹痛	哥哥|想|呕吐	Dem großen Bruder ist übel, er muss sich übergeben.	Старшего брата тошнит.	
+v_hp_stuffy	鼻塞	鼻子 纸巾 感冒 生病	妹妹|感冒|了|鼻塞	Die kleine Schwester ist erkältet und hat eine verstopfte Nase.	Младшая сестра простудилась, у неё заложен нос.	
+v_hp_rash	皮疹	手臂 手 过敏	姐姐|手臂|上|有|皮疹	Die große Schwester hat Hautausschlag am Arm.	У старшей сестры сыпь на руке.	
+v_hp_blood	抽血	护士 椅子 手臂 医院 打针 眼镜	护士|给|爸爸|抽血	Die Krankenschwester nimmt Papa Blut ab.	Медсестра берёт у папы кровь.	
+v_hp_pull	拔牙	牙医 牙齿 钳子 椅子 牙痛 疼	牙医|给|哥哥|拔牙	Der Zahnarzt zieht dem großen Bruder einen Zahn.	Стоматолог удаляет старшему брату зуб.	
+v_whealthc_6	补牙	牙医 灯 牙齿 椅子 嘴 嘴巴 检查	牙医|在|给|妈妈|补牙	Der Zahnarzt füllt Mama einen Zahn.	Стоматолог ставит маме пломбу.	
+v_whealthb_3	洗牙	- 牙齿 嘴 嘴巴 舌头 手套 牙医	牙医|在|给|他|洗牙	Der Zahnarzt macht bei ihm eine Zahnreinigung.	Стоматолог чистит ему зубы.	
+v_hp_rinse	漱口	杯子 水 水龙头 洗手池 眼镜	爸爸|刷牙|以后|漱口	Nach dem Zähneputzen spült Papa den Mund aus.	После чистки зубов папа полощет рот.	
+v_hp_surgery	手术	医生 灯 口罩 病人 护士 医院	医生|在|做|手术	Die Ärzte machen eine Operation.	Врачи делают операцию.	
+v_hp_vaccine	疫苗	- 瓶子 打针 药 桌子 免疫力	这|是|新|的|疫苗	Das ist der neue Impfstoff.	Это новая вакцина.	
+v_whealthc_15	免疫力	- 瓶子 打针 药 桌子 疫苗	打|疫苗|可以|提高|免疫力	Eine Impfung stärkt die Abwehrkräfte.	Прививка укрепляет иммунитет.	
+v_hp_checkup	体检	医生 秤 检查 医院 眼镜	医生|给|爸爸|做|体检	Der Arzt macht bei Papa einen Gesundheitscheck.	Врач проводит папе медосмотр.	
+v_hp_breath	深呼吸	草 山	妈妈|在|山|上|深呼吸	Mama atmet auf dem Hügel tief durch.	Мама глубоко дышит на холме.	
+v_hp_er	急诊室	救护车 病人 门 医院 推	他们|把|病人|送|到|急诊室	Sie bringen den Patienten in die Notaufnahme.	Они везут пациента в приёмный покой.	
+v_whealthb_2	心脏病	手机 打电话 疼 帮忙 心脏 胸	爷爷|有|心脏病	Opa hat eine Herzkrankheit.	У дедушки болезнь сердца.	
+v_whealthc_18	高血压	医生 凳子 医院 体检 检查 手臂	爷爷|有|高血压	Opa hat Bluthochdruck.	У дедушки высокое давление.	
+v_whealthb_15	低血压	医生 凳子 医院 体检 检查 累 手臂 贫血	姐姐|有|低血压	Die große Schwester hat niedrigen Blutdruck.	У старшей сестры низкое давление.	
+v_whealthc_19	糖尿病	糖 桌子 椅子 手指	奶奶|有|糖尿病	Oma hat Diabetes.	У бабушки диабет.	
+v_whealthc_21	贫血	医生 椅子 累 医院 检查 低血压 抽血	医生|说|姐姐|贫血	Der Arzt sagt, die große Schwester hat Blutarmut.	Врач говорит, что у старшей сестры малокровие.	
+v_whealthc_10	腹泻	厕所 马桶 门 跑步 肚子 胃痛 腹痛 上厕所 眼镜 洗手间 卫生间	爸爸|腹泻|了	Papa hat Durchfall.	У папы понос.	
+v_whealthc_12	气喘	楼梯 累 心脏病 胸	爷爷|上|楼梯|的|时候|气喘	Beim Treppensteigen keucht Opa.	Поднимаясь по лестнице, дедушка задыхается.	
+v_whealthc_13	食物中毒	鱼 盘子 桌子 椅子 胃痛 腹痛 肚子 呕吐 中毒 鱼肉	哥哥|吃|了|坏|的|鱼|食物中毒|了	Der große Bruder hat verdorbenen Fisch gegessen und eine Lebensmittelvergiftung.	Старший брат съел испорченную рыбу, у него пищевое отравление.	
+v_whomec_3	中毒	鱼 盘子 桌子 椅子 胃痛 腹痛 肚子 呕吐 食物中毒 鱼肉	他|吃|了|坏|的|鱼|中毒|了	Er hat verdorbenen Fisch gegessen und eine Vergiftung.	Он съел испорченную рыбу и отравился.	
+v_whealthc_14	肚子胀	盘子 桌子 椅子 肚子 饱 胃痛	弟弟|吃|得|太|多|肚子胀	Der kleine Bruder hat zu viel gegessen und hat einen Blähbauch.	Младший брат объелся, у него вздулся живот.	
+v_whealthc_22	咽炎	医生 嘴 嘴巴 喉咙 检查 凳子 喉咙痛 舌头	医生|说|妹妹|得|了|咽炎	Der Arzt sagt, die kleine Schwester hat eine Rachenentzündung.	Врач говорит, что у младшей сестры фарингит.	
+v_whealthc_7	传染病	巴士 咳嗽 感冒 爸爸 妈妈 流感 眼镜 感染	流感|是|一|种|传染病	Die Grippe ist eine Infektionskrankheit.	Грипп — инфекционная болезнь.	
+v_whealthc_8	防控措施	肥皂 戴 瓶子	戴|口罩|是|一|种|防控措施	Maske tragen gehört zu den Schutzmaßnahmen.	Ношение маски — одна из мер защиты.	
+v_whealthc_25	隔离	门 窗户 妈妈 饭 碗 杯子 房间 生病	哥哥|生病|了|在|房间|里|隔离	Der große Bruder ist krank und bleibt im Zimmer in Quarantäne.	Старший брат заболел и сидит в комнате на карантине.	
+v_whealthc_26	疫情	街道 商店 戴 防控措施 传染病	疫情|的|时候|大家|都|戴|口罩	In der Epidemielage tragen alle eine Maske.	Во время эпидемии все носят маски.	
+v_whealthc_5	感染	- 手指 指甲 割伤	伤口|感染|了	Die Wunde hat eine Infektion.	В рану попала инфекция.	
+v_whomeb_15	烧伤	炉子 火 手 疼 被水烫伤	弟弟|的|手|烧伤|了	Der kleine Bruder hat eine Verbrennung an der Hand.	Младший брат обжёг руку.	
+v_whomec_25	被水烫伤	水壶 水 炉子 手 疼 烧伤 眼镜 抽油烟机	爸爸|的|手|被水烫伤|了	Papa hat sich mit heißem Wasser verbrüht.	Папа ошпарился горячей водой.	
+v_whomec_22	割伤	刀子 菜刀 胡萝卜 砧板 手指 切 疼 橱柜	妈妈|切|菜|的|时候|割伤|了|手指	Mama hat sich beim Gemüseschneiden eine Schnittwunde am Finger geholt.	Мама порезала палец, когда резала овощи.	
+v_whomeb_17	拉伤	腿 跑步 疼 扭伤	哥哥|跑步|的|时候|拉伤|了|腿	Der große Bruder hat sich beim Laufen eine Zerrung am Bein geholt.	Старший брат потянул ногу во время бега.	
+v_whomec_5	撞头	头 木头 疼 撞到 磕碰 眼镜	爸爸|撞头|了	Papa hat sich den Kopf gestoßen.	Папа ударился головой.	
+v_whomeb_16	撞到	头 木头 疼 撞头 磕碰 眼镜	爸爸|的|头|撞到|了|木头	Papa ist mit dem Kopf gegen den Balken gestoßen.	Папа ударился головой о балку.	
+v_whomec_23	磕碰	桌子 膝盖 腿 疼 撞到	妹妹|的|膝盖|磕碰|到|桌子|了	Die kleine Schwester hat sich das Knie am Tisch gestoßen.	Младшая сестра ударилась коленом о стол.	
+v_whomec_4	被门夹到	门 手 手指 哭 疼	弟弟|的|手|被门夹到|了	Der kleine Bruder hat sich die Hand in der Tür eingeklemmt.	Младший брат прищемил руку дверью.	
+v_whomec_2	触电	危险 头发	哥哥|摸|电线|触电|了	Der große Bruder fasst das Kabel an und bekommt einen Stromschlag.	Старший брат тронул провод, и его ударило током.	
+v_whomec_24	被绊倒	摔倒 杯子 滑倒 跌倒	姐姐|被绊倒|了	Die große Schwester stolpert über das Kabel.	Старшая сестра споткнулась о провод.	
+v_whomec_26	误吞	盒子 妈妈 钱 喉咙 害怕	妹妹|误吞|了|一|个|硬币	Die kleine Schwester hat versehentlich eine Münze verschluckt.	Младшая сестра случайно проглотила монету.	
+v_whealthb_1	阳光	- 猫 窗户 睡觉 地板 太阳	猫|在|阳光|下|睡觉	Die Katze schläft im Sonnenschein.	Кошка спит на солнце.	
+v_whealthb_7	营养	- 盘子 鱼 蔬菜 水果 水 杯子 桌子 胡萝卜 草莓 西兰花 平衡饮食 饭 鱼肉 米饭 葡萄	这|顿|饭|很|有|营养	Dieses Essen hat viele Nährstoffe.	В этой еде много питательных веществ.	
+v_whealthb_12	平衡饮食	- 盘子 鱼 蔬菜 水果 水 杯子 桌子 胡萝卜 草莓 西兰花 营养 饭 鱼肉 米饭 葡萄	平衡饮食|对|身体|好	Eine ausgewogene Ernährung ist gut für den Körper.	Сбалансированное питание полезно для организма.	
+v_whsk3a_156	健康	自行车 苹果 太阳 树 骑	奶奶|每天|骑|车|身体|很|健康	Oma fährt jeden Tag Rad und ist gesund.	Бабушка каждый день ездит на велосипеде и здорова.	
+v_wadja_2	生病	床 茶 杯子 妈妈 发烧 感冒 椅子 照顾 枕头 被子 流感	弟弟|生病|了|妈妈|照顾|他	Der kleine Bruder ist krank, Mama kümmert sich um ihn.	Младший брат заболел, мама ухаживает за ним.	
+v_whealthb_9	体力	袋子 山 草 重 搬 强 眼镜	爸爸|的|体力|很|好	Papa hat viel Körperkraft.	У папы много сил.	
+v_whealthb_10	精力	爷爷 长椅 椅子 累 跑步 跳 弟弟 妹妹 孩子 疲惫 玩 体力	孩子们|的|精力|很|好	Die Kinder haben viel Energie.	У детей много энергии.	
+v_whealthb_11	乐观	伞 雨 雨衣 云 下雨 笑 高兴 开心 雨天	下雨|了|姐姐|还是|很|乐观	Es regnet, aber die große Schwester bleibt optimistisch.	Идёт дождь, но старшая сестра не теряет оптимизма.	
+v_whealthb_13	睡眠	床 月亮 窗户 睡觉 枕头 被子 晚上	哥哥|的|睡眠|很|好	Der große Bruder hat einen guten Schlaf.	У старшего брата крепкий сон.	
+v_whealthb_14	自律	床 鞋 运动鞋 睡觉 孩子 早上 起床	姐姐|很|自律|每天|早上|跑步	Die große Schwester hat viel Selbstdisziplin und joggt jeden Morgen.	Старшая сестра очень дисциплинированна и бегает каждое утро.	
+v_whealthc_2	长寿	蛋糕 蜡烛 生日 爷爷 妈妈 弟弟 妹妹 孩子 老人 高兴 奶奶	她|很|长寿|今天|过|生日	Sie hat ein langes Leben und feiert heute Geburtstag.	Она долгожительница, сегодня у неё день рождения.	
+v_whealthc_4	减压	浴缸 蜡烛 洗澡 舒服 舒适	妈妈|洗澡|减压	Mama nimmt ein Bad, um Stress abzubauen.	Мама принимает ванну, чтобы снять стресс.	
+v_whealthc_16	柔韧性	垫子 体操 锻炼 锻炼身体	姐姐|的|柔韧性|很|好	Die große Schwester hat eine gute Beweglichkeit.	У старшей сестры хорошая гибкость.	
+v_whealthb_8	舒适	沙发 椅子 凳子 睡觉 休息 舒服 爸爸 满足 眼镜	这|把|椅子|很|舒适	Dieser Sessel ist sehr bequem.	Это кресло очень удобное.	
+v_whsk3a_25	舒服	沙发 椅子 凳子 睡觉 休息 舒适 满足 眼镜	爸爸|坐|得|很|舒服	Papa sitzt sehr bequem.	Папе очень удобно сидеть.	
+v_whealthc_23	药方	医生 纸 医院	医生|给|奶奶|开|了|药方	Der Arzt stellt Oma ein Rezept aus.	Врач выписал бабушке рецепт.	
+v_whealthb_5	健康教育	护士 牙刷 牙齿 孩子 学生 刷牙	护士|在|给|孩子们|上|健康教育|课	Die Krankenschwester gibt den Kindern Gesundheitserziehung.	Медсестра проводит для детей урок здоровья.	
+v_whealthb_4	公共卫生	工人 垃圾桶 垃圾 水 街道 打扫	工人|打扫|街道|保护|公共卫生	Die Arbeiter reinigen die Straße für die öffentliche Gesundheit.	Рабочие убирают улицу ради общественного здоровья.	
+v_hp_drip	打点滴	床 医院 枕头 被子 生病	奶奶|在|医院|打点滴	Oma bekommt im Krankenhaus eine Infusion.	Бабушке в больнице ставят капельницу.	

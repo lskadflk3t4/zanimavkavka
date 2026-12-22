@@ -11,5 +11,8 @@ var APC=/*@@APC@@*/{},APB=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/
     var w=WORDS[a.w],old=s.sent;s.sent=a.z;s.tiles=a.t.slice();s.de=a.d;
     if(w&&w.x&&w.x.length===1&&old&&w.x[0][0]===old)w.x[0]=[a.z,a.t.map(function(t){return tilePy(t)}).join(' '),a.d]});
   SCENES.forEach(function(sc){if(sc.id==='daily')sc.slots.forEach(function(sl){pool.forEach(function(k){if(sl.pool.indexOf(k)<0)sl.pool.push(k)})})})})();
-function apPic(k){return function(){if(typeof vNoteZ==='function')vNoteZ(['人'].concat(APC[k].v));var id='apc'+(++APN);
-  return '<clipPath id="'+id+'"><rect x="-118" y="-288" width="236" height="282" rx="16"/></clipPath><g clip-path="url(#'+id+')"><image href="'+APB+k.slice(2)+'.webp" x="-118" y="-288" width="236" height="282" preserveAspectRatio="xMidYMid slice"/></g>'}}
+function apFile(k){return APB+k.replace(/^v_/,'')+'.webp'}
+/* a list of visible things that starts with "-": no person in the picture. A card of the page 表情 (face_…) fills its white box there:
+   200 × 231 at the size the page draws it */
+function apPic(k){var B=SP[k]&&SP[k].face?[-100,-227,200,231,13]:[-118,-288,236,282,16];return function(){var v=APC[k].v;if(typeof vNoteZ==='function')vNoteZ(v[0]==='-'?v.slice(1):['人'].concat(v));var id='apc'+(++APN);
+  return '<clipPath id="'+id+'"><rect x="'+B[0]+'" y="'+B[1]+'" width="'+B[2]+'" height="'+B[3]+'" rx="'+B[4]+'"/></clipPath><g clip-path="url(#'+id+')"><image href="'+apFile(k)+'" x="'+B[0]+'" y="'+B[1]+'" width="'+B[2]+'" height="'+B[3]+'" preserveAspectRatio="xMidYMid slice"/></g>'}}
