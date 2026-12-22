@@ -22,9 +22,15 @@ PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', 
       '学过': 'xué guò', '弄湿': 'nòng shī', '弹': 'tán', '恐龙': 'kǒng lóng', '打翻': 'dǎ fān', '收拾': 'shōu shi', '歌': 'gē', '去世': 'qù shì', '水波': 'shuǐ bō',
       '漏水': 'lòu shuǐ', '澳大利亚': 'ào dà lì yà', '的时候': 'de shí hou', '矿': 'kuàng', '终点': 'zhōng diǎn', '美洲': 'měi zhōu', '质量': 'zhì liàng', '踩': 'cǎi', '进': 'jìn',
       '队长': 'duì zhǎng', '雪球': 'xuě qiú', '非洲': 'fēi zhōu', '香水': 'xiāng shuǐ', '首': 'shǒu', '还抱': 'hái bào', '推倒': 'tuī dǎo', '倒下': 'dǎo xià', '一块': 'yí kuài',
-      '种树': 'zhòng shù'}
+      '种树': 'zhòng shù',
+      '签': 'qiān', '部分': 'bù fen', '还有': 'hái yǒu', '电话费': 'diàn huà fèi', '土地': 'tǔ dì', '两边': 'liǎng biān', '结': 'jié', '面': 'miàn', '滴水': 'dī shuǐ',
+      '趟': 'tàng', '游泳池': 'yóu yǒng chí', '加油': 'jiā yóu', '运': 'yùn', '冒烟': 'mào yān', '古老': 'gǔ lǎo', '还没': 'hái méi', '等车': 'děng chē', '充电': 'chōng diàn',
+      '圆': 'yuán', '演': 'yǎn', '干了': 'gān le'}
 # pinyin of a tile that is wrong in the app itself (replaced, not only added)
-PYFIX = {'滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
+PYFIX = {'继子': 'jì zǐ', '子宫': 'zǐ gōng', '滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
+# loose pieces of the page 相似的东西 · 交通 (look_ride), not cards: pic/zhv/c/s_<key>.webp has no background and is drawn in the size of the
+# old piece: key -> (width, height) in the units of the piece, standing on the ground line
+CUT = {'bus': [270, 113.0], 'truck': [200, 100.9], 'bicycle': [96, 59.9], 'motorbike': [110, 60.3], 'train': [520, 142.1], 'boat': [126.0, 115.6]}
 def block(t, b): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (t, b, t)
 def strip(s, t): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (t, t), '', s, flags=re.S)
 def main():
@@ -43,7 +49,7 @@ def main():
     s = strip(strip(s, 'zhv-actpic1'), 'zhv-actpic2'); assert s.count(A1) == 1 and s.count(END) == 1
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
-    s = s.replace(A1, block('zhv-actpic1', rd('actpic1.js').replace('/*@@APC@@*/{}', j(C)).replace('/*@@APPY@@*/{}', j(PY)).replace('/*@@APPX@@*/{}', j(PYFIX))) + A1)
+    s = s.replace(A1, block('zhv-actpic1', rd('actpic1.js').replace('/*@@APC@@*/{}', j(C)).replace('/*@@APPY@@*/{}', j(PY)).replace('/*@@APPX@@*/{}', j(PYFIX)).replace('/*@@APCUT@@*/{}', j(CUT))) + A1)
     s = s.replace(END, block('zhv-actpic2', rd('actpic2.js')) + END)
     open(p, 'w', encoding='utf-8').write(s)
     f = os.path.join(ROOT, 'tools', 'rubild', 'sentences.txt'); t = open(f, encoding='utf-8').read(); have = {l.split('\t')[0] for l in t.split('\n')}

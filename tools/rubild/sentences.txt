@@ -2790,3 +2790,128 @@ Er prüft die Qualität des Spielzeugs.	Он проверяет качество
 Papa konnte nasse Schuhe nicht vermeiden.	Папа не смог избежать мокрых ботинок.
 Die große Schwester meldet sich ab.	Старшая сестра выходит из системы.
 Der kleine Bruder freut sich auf den Kuchen.	Младший брат ждёт пирог с нетерпением.
+Sie schließen ein Termingeschäft über Mais ab.	Они заключают фьючерс на кукурузу.
+Gold kann den Wert erhalten.	Золото может сохранять стоимость.
+Der orange Teil ist die Geld-Brief-Spanne.	Оранжевая часть — это спред.
+Der Cashflow ist wie Wasser: Das Geld fließt.	Денежный поток похож на воду.
+Das ist eine alte Anleihe.	Это старая облигация.
+Das Wertpapier ist sehr alt.	Эта ценная бумага очень старая.
+Er stellt Papa ein Finanzprodukt vor.	Он предлагает папе финансовый продукт.
+Die Vermögensaufteilung ist wie das Teilen eines Kuchens.	Распределение активов — как делёж торта.
+Nach dem Einkauf hat Mama noch einen Überschuss.	После покупок у мамы остался излишек.
+Die große Schwester macht einen Finanzplan.	Старшая сестра составляет финансовый план.
+Ich habe bei der Bank ein Sparkonto eröffnet.	Я открыл в банке сберегательный счёт.
+Miete und Telefon sind Fixkosten.	Аренда и телефон — это постоянные расходы.
+Dieses Geld ist das verfügbare Einkommen.	Эти деньги — располагаемый доход.
+Beim Verkauf von Land zahlt man die Bodenwertzuwachssteuer.	При продаже земли платят налог на прирост стоимости земли.
+Beim Autokauf zahlt man die Kfz-Erwerbsteuer.	При покупке машины платят налог на покупку автомобиля.
+Beim Hauskauf zahlt man die Grunderwerbsteuer.	При покупке дома платят налог на покупку недвижимости.
+Die Fabrik zahlt die Umweltsteuer.	Фабрика платит экологический налог.
+Auf Tabakblätter gibt es die Tabaksteuer.	На табачные листья есть табачный акциз.
+Der blaue Stapel ist der Standardwert.	Синяя стопка — это голубая фишка.
+In der Bilanz sind beide Seiten gleich.	В балансе обе стороны равны.
+Das orange Stück ist eine Beteiligung an der Firma.	Оранжевый кусок — это доля участия в фирме.
+Das Kurs-Gewinn-Verhältnis ist sehr hoch.	Соотношение цена/прибыль очень высокое.
+Die rote Linie ist das Ausgabenlimit.	Красная линия — это лимит расходов.
+Mama hat geheiratet, er ist mein Stiefvater.	Мама вышла замуж, он мой отчим.
+Papa hat geheiratet, sie ist meine Stiefmutter.	Папа женился, она моя мачеха.
+Dieser Junge ist sein Stiefsohn.	Этот мальчик — его пасынок.
+Dieses Mädchen ist seine Stieftochter.	Эта девочка — его падчерица.
+Rosa ist die Gebärmutter.	Розовым показана матка.
+Orange ist der Eierstock.	Оранжевым показан яичник.
+Orange ist der Mastdarm.	Оранжевым показана прямая кишка.
+Die Straße ist gesperrt, hier geht es nicht weiter.	Дорога перекрыта, дальше не проехать.
+Bei Regen ist die Straße glatt, fahr vorsichtig.	В дождь дорога скользкая, веди осторожно.
+Der kleine Bruder hat den Bus verpasst.	Младший брат опоздал на автобус.
+Er hat seinen Bus verpasst.	Он пропустил свой автобус.
+Mit viel Gepäck ist das Umsteigen umständlich.	С багажом пересадка — это неудобно.
+Der große Bruder hat sich im Wald verlaufen.	Старший брат заблудился в лесу.
+Mama geht durch den Park nach Hause.	Мама идёт через парк домой.
+Mama geht den Weg durch den Park.	Мама идёт по дорожке через парк.
+Der linke Mann ist sehr dünn.	Левый мужчина очень худой.
+Er ist sehr alt.	Он очень старый.
+Sie ist jung.	Она молодая.
+Dieser Ort ist wirklich schön.	Это место очень красивое.
+Die kleine Schwester ist mutig und schützt das Kätzchen.	Младшая сестра смелая и защищает котёнка.
+Diese Aufgabe ist sehr schwierig.	Это очень трудная задача.
+Dieser Knoten ist zu schwierig.	Этот узел слишком трудный.
+Das Dach ist orange.	Крыша оранжевая.
+Die Wand ist orange.	Стена оранжевая.
+Der Fußboden ist orange.	Пол оранжевый.
+Die Zimmerdecke ist orange.	Потолок оранжевый.
+In der Garage steht ein Auto.	В гараже стоит машина.
+Im Keller stehen Regale.	В подвале стоят полки.
+Auf dem Dachboden sind viele Kartons.	На чердаке много коробок.
+Im Garten blühen Blumen.	В саду растут цветы.
+Von der Dachtraufe tropft Wasser.	С карниза капает вода.
+Die Kinder fahren mit dem Schulbus zur Schule.	Дети едут в школу на школьном автобусе.
+Auf dem Lastenrad sind drei Kartons.	На грузовом велосипеде три коробки.
+Auf dem Fahrplan stehen vier Züge.	В расписании четыре поезда.
+Die Villa hat einen Pool.	У виллы есть бассейн.
+Das Wohnhaus hat ein rotes Dach.	У жилого дома красная крыша.
+Sie wohnen in diesem alten Wohnhaus.	Они живут в этом старом жилом доме.
+Hier steht mehr als ein Gebäude.	Здесь не одно здание, а три.
+Sie stehen vor der Botschaft an.	Они стоят в очереди у посольства.
+Sie heiraten im Rathaus.	Они женятся в ратуше.
+Die Patienten warten in der Ambulanz.	Пациенты ждут в поликлинике.
+Opa geht am Fluss entlang.	Дедушка идёт вдоль реки.
+Oma geht am Laden vorbei.	Бабушка проходит мимо магазина.
+Oma kommt an einem Laden vorbei.	Бабушка идёт мимо одного магазина.
+Das Auto tankt an der Tankstelle.	Машина заправляется на заправке.
+Diese Kirche ist sehr schön.	Эта церковь очень красивая.
+Im Hafen liegen viele Boote.	В порту стоит много лодок.
+Im Lager sind viele Kartons.	На складе много коробок.
+Er prüft den Lagerbestand.	Он проверяет запас на складе.
+Das ist ein Kraftwerk.	Это электростанция.
+In der Chemiefabrik gibt es viele Rohre.	На химическом заводе много труб.
+Der Lastwagen holt Öl aus der Raffinerie.	Грузовик везёт топливо с нефтеперерабатывающего завода.
+Die Lebensmittelfabrik stellt Brot her.	Пищевая фабрика делает хлеб.
+Auf der Straße ist es zu laut.	Улица слишком шумная.
+Mama ist heute sehr beschäftigt.	Мама сегодня очень занята.
+Papa hat heute frei.	Папа сегодня свободен.
+Die Kleidung des großen Bruders ist nass.	Одежда старшего брата мокрая.
+Die Wäsche ist trocken.	Бельё сухое.
+Die Luft ist sehr trocken.	Воздух очень сухой.
+Das Taxi hält vor dem Hotel.	Такси стоит у гостиницы.
+Vor der Polizeiwache stehen Polizeiautos.	У полицейского участка стоят полицейские машины.
+Aus der Fabrik kommt Rauch.	Из фабрики идёт дым.
+Im Industriegebiet gibt es viele Fabriken.	В промзоне много фабрик.
+Viele Leute kaufen im Einkaufszentrum ein.	Много людей делает покупки в торговом центре.
+Vor der Post steht ein Briefkasten.	У почты стоит почтовый ящик.
+Alle stehen vor dem Kino an.	Все стоят в очереди у кинотеатра.
+Im Museum gibt es einen Dinosaurier.	В музее есть динозавр.
+Alle sehen sich in der Ausstellungshalle Bilder an.	Все смотрят картины в выставочном зале.
+Das Stadion ist voll.	Стадион полон.
+Der Friseursalon ist noch geschlossen.	Парикмахерская ещё закрыта.
+Die Kinder spielen im Kindergarten.	Дети играют в детском саду.
+Alle warten in der U-Bahn-Station.	Все ждут на станции метро.
+Am Fähranleger fahren Autos auf das Schiff.	На паромной пристани машины заезжают на корабль.
+Sie wohnen in einer Wohnung.	Они живут в квартире.
+Auf dem Markt gibt es Gemüse und Fisch.	На рынке есть овощи и рыба.
+Die große Schwester hat sehr lange Haare.	У старшей сестры очень длинные волосы.
+Der orange Bleistift ist kurz.	Оранжевый карандаш короткий.
+Das Haus ist weit von hier.	Дом далеко отсюда.
+Oma ist ganz nah an der Tür.	Бабушка совсем близко к двери.
+In der Nähe meines Hauses sind ein Laden und eine Haltestelle.	Поблизости от моего дома есть магазин и остановка.
+Dieses Kissen ist wirklich weich.	Эта подушка очень мягкая.
+Der E-Roller wird geladen.	Электросамокат заряжается.
+Die Straßenbahn ist gelb.	Трамвай жёлтый.
+Der Hubschrauber fliegt.	Вертолёт летит.
+Der Krankenwagen kommt.	Едет скорая помощь.
+Auf dem Feuerwehrauto ist eine Leiter.	На пожарной машине есть лестница.
+Am Fahrkartenautomaten kauft man Karten.	В билетном автомате покупают билеты.
+Das ist blau und rund.	Это синее и круглое.
+Das Dreieck hat drei Seiten.	У треугольника три стороны.
+Das Rechteck hat vier Seiten.	У прямоугольника четыре стороны.
+Der Würfel hat sechs Flächen.	У куба шесть граней.
+Die Kugel ist rund.	Шар круглый.
+Das Auto biegt an der Kreuzung links ab.	Машина поворачивает налево на перекрёстке.
+An der Kreuzung nach links gehen.	На перекрёстке идти налево.
+Das Auto biegt an der Kreuzung rechts ab.	Машина поворачивает направо на перекрёстке.
+An der Kreuzung nach rechts gehen.	На перекрёстке идти направо.
+An beiden Seiten der Straße stehen Bäume.	По обеим сторонам улицы растут деревья.
+Die Studenten sitzen auf der Wiese der Universität.	Студенты сидят на траве у университета.
+Viele Leute arbeiten im Bürogebäude.	Много людей работает в офисном здании.
+Im Theater gibt es viele Sitzplätze.	В театре много мест.
+Sie spielen Theater.	Они показывают театр на сцене.
+Der Bungalow hat nur ein Stockwerk.	В одноэтажном доме только один этаж.

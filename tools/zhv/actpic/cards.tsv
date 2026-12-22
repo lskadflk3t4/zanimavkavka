@@ -590,3 +590,134 @@ v_wverbc_31	审核	测试 男人 汽车 玩具 桌子 工程师 科学家 检查
 v_wverbb_99	避免	爸爸 水 水坑 湿 眼镜 走 走路 跨步 滑倒 路 街道 鞋 小心 跳 男人	爸爸|没|能|避免|弄湿|鞋	Papa konnte nasse Schuhe nicht vermeiden.	Папа не смог избежать мокрых ботинок.	both
 v_wshopb_17	退出	姐姐 电脑 笔记本 桌子 椅子 键盘 女孩儿 上网 办公室 工作 下班 登录 注册 账户 毛衣 查询	姐姐|退出|了|账户	Die große Schwester meldet sich ab.	Старшая сестра выходит из системы.	both
 v_wverbb_89	期待	弟弟 蛋糕 烤箱 厨房 凳子 等 坐 男孩儿 孩子 无聊 做饭 烹饪 饿 橱柜 看 点心 椅子 失望 观察 担心	弟弟|期待|蛋糕|快|做好	Der kleine Bruder freut sich auf den Kuchen.	Младший брат ждёт пирог с нетерпением.	both
+v_wmoneyb_9	期货	农民 男人 植物 苗 种田 草帽 西装 种植 合同 农场 土豆 商人 靴子 同意 领带 帽子 谈话 见面 投资 买卖价差	他们|签|了|期货|合同	Sie schließen ein Termingeschäft über Mais ab.	Они заключают фьючерс на кукурузу.	both
+v_wmoneyb_12	保值	- 汽车 马 金色 黄色 路 过去 以前 照片 旧 财富 资产 增值 投资 现在	黄金|可以|保值	Gold kann den Wert erhalten.	Золото может сохранять стоимость.	both
+v_wmoneyb_13	买卖价差	- 硬币 钱 橙色 灰色 比较 增加 收益 高 铜板 增值 金钱 存款 差 多 少	橙色|的|部分|是|买卖价差	Der orange Teil ist die Geld-Brief-Spanne.	Оранжевая часть — это спред.	both
+v_wmoneyb_15	现金流	- 硬币 钱 水 管子 铜板 收入 支出 金钱 金属 倒	现金流|像|水|一样	Der Cashflow ist wie Wasser: Das Geld fließt.	Денежный поток похож на воду.	both
+v_wmoneyc_49	债券	- 证券 股票 纸 船 旧 文件 合同 投资 理财产品 股权 棕色	这|是|一|张|老|债券	Das ist eine alte Anleihe.	Это старая облигация.	both
+v_wmoneyc_55	证券	- 债券 股票 纸 船 旧 文件 合同 投资 理财产品 股权 棕色 蓝筹股	这|张|证券|很|旧	Das Wertpapier ist sehr alt.	Эта ценная бумага очень старая.	both
+v_wmoneyc_51	理财产品	爸爸 男人 西装 花盆 硬币 托盘 投资 眼镜 介绍 推销 基金 理财 推荐 资产管理 投资组合 资产配置 植物 领带 提供 基金经理	他|给|爸爸|介绍|理财产品	Er stellt Papa ein Finanzprodukt vor.	Он предлагает папе финансовый продукт.	both
+v_wmoneyc_56	资产配置	- 蛋糕 房子 硬币 盘子 投资组合 资产 分配 财产 财富 钱 金色 投资 股票 分 点心 证券	资产配置|像|分|蛋糕	Die Vermögensaufteilung ist wie das Teilen eines Kuchens.	Распределение активов — как делёж торта.	both
+v_wmoneyc_21	结余	妈妈 钱包 购物袋 面包 购物 硬币 门 高兴 钱 蔬菜 女人 商店 零钱 包 超市 水果 牛奶 节省 苹果 微笑 铜板	妈妈|买|了|菜|还有|结余	Nach dem Einkauf hat Mama noch einen Überschuss.	После покупок у мамы остался излишек.	both
+v_wmoneyc_22	理财计划	姐姐 铅笔 纸 桌子 硬币 房子 画 画画 计划 预算 写 储蓄 椅子 存钱 女孩儿 理财 钱 增加 黄色 坐 投资 预算表 财富	姐姐|在|做|理财计划	Die große Schwester macht einen Finanzplan.	Старшая сестра составляет финансовый план.	both
+v_wmoneyc_23	储蓄账户	- 猪 银行 存钱 储蓄 存款 柜台 粉色 蓝色 动物 笔记本 账户 桌子	我|在|银行|开|了|储蓄账户	Ich habe bei der Bank ein Sparkonto eröffnet.	Я открыл в банке сберегательный счёт.	both
+v_wmoneyc_24	固定支出	- 硬币 钱 电话 桌子 车票 火车票 支出 房租 铜板 预算 账单 三 金钱 花费	房租|和|电话费|是|固定支出	Miete und Telefon sind Fixkosten.	Аренда и телефон — это постоянные расходы.	both
+v_wmoneyc_25	可支配收入	手 硬币 钱 栅栏 收入 铜板 拿 金钱 分开 手指 结余 储蓄	这些|钱|是|可支配收入	Dieses Geld ist das verfügbare Einkommen.	Эти деньги — располагаемый доход.	both
+v_wmoneyc_37	土地增值税	税 税收 钱 硬币 男人 帽子 警察 金钱 铜板 领带 绳子 草地 房产税 财产税 契税	卖|土地|要|交|土地增值税	Beim Verkauf von Land zahlt man die Bodenwertzuwachssteuer.	При продаже земли платят налог на прирост стоимости земли.	both
+v_wmoneyc_40	车辆购置税	税 税收 钱 硬币 男人 帽子 警察 金钱 铜板 领带 汽车 红色 礼物 消费税 财产税 黄色	买|新|车|要|交|车辆购置税	Beim Autokauf zahlt man die Kfz-Erwerbsteuer.	При покупке машины платят налог на покупку автомобиля.	both
+v_wmoneyc_54	契税	税 税收 钱 硬币 男人 帽子 警察 金钱 铜板 领带 合同 纸 文件 房产税 印花税 财产税 绿色	买|房子|要|交|契税	Beim Hauskauf zahlt man die Grunderwerbsteuer.	При покупке дома платят налог на покупку недвижимости.	both
+v_wmoneyb_7	环境保护税	税 税收 钱 硬币 男人 帽子 警察 金钱 铜板 领带 工厂 环境 灰色 资源税 发电厂	工厂|要|交|环境保护税	Die Fabrik zahlt die Umweltsteuer.	Фабрика платит экологический налог.	both
+v_wmoneyb_8	烟叶税	税 税收 钱 硬币 男人 帽子 警察 金钱 铜板 领带 树叶 植物 消费税 棕色 枯	烟叶|要|交|烟叶税	Auf Tabakblätter gibt es die Tabaksteuer.	На табачные листья есть табачный акциз.	both
+v_wmoneyc_57	蓝筹股	- 股票 蓝色 硬币 高 灰色 投资 证券 财富 五 多	蓝色|的|是|蓝筹股	Der blaue Stapel ist der Standardwert.	Синяя стопка — это голубая фишка.	both
+v_wmoneyc_59	资产负债表	- 秤 房子 钱 钞票 纸币 资产 负债 债务 财产 一样 比较 财富 金色 重 称 金钱	资产负债表|两边|一样|多	In der Bilanz sind beide Seiten gleich.	В балансе обе стороны равны.	both
+v_wmoneyc_60	股权	- 蛋糕 工厂 橙色 盘子 股票 分 股东 分红 点心 投资 灰色	橙色|的|一块|是|股权	Das orange Stück ist eine Beteiligung an der Firma.	Оранжевый кусок — это доля участия в фирме.	both
+v_wmoneyc_61	市盈率	- 硬币 钱 苹果树 树 苹果 投资 铜板 水果 比较 高 价格 收益 财富 金钱 股票	这|个|公司|的|市盈率|很|高	Das Kurs-Gewinn-Verhältnis ist sehr hoch.	Соотношение цена/прибыль очень высокое.	both
+v_wmoneyc_63	支出上限	手 硬币 钱 红色 铜板 支出 增加 预算 高 手指 存钱 金钱 预算表 节省	红|线|是|支出上限	Die rote Linie ist das Ausgabenlimit.	Красная линия — это лимит расходов.	both
+v_wfamc_6	继父	爸爸 新郎 男人 结婚 西装 丈夫 老公 领带 蓝色	妈妈|结婚|了|他|是|我|的|继父	Mama hat geheiratet, er ist mein Stiefvater.	Мама вышла замуж, он мой отчим.	both
+v_wfamc_7	继母	妈妈 新娘 女人 结婚 裙子 花 妻子 老婆 白色 长裙	爸爸|结婚|了|她|是|我|的|继母	Papa hat geheiratet, sie ist meine Stiefmutter.	Папа женился, она моя мачеха.	both
+v_wfamb_6	继子	儿子 男孩儿 孩子 结婚 西装 颜色	这|个|男孩儿|是|他|的|继子	Dieser Junge ist sein Stiefsohn.	Этот мальчик — его пасынок.	both
+v_wfamb_7	继女	女儿 女孩儿 孩子 结婚 裙子 花 颜色 粉色 连衣裙	这|个|女孩儿|是|他|的|继女	Dieses Mädchen ist seine Stieftochter.	Эта девочка — его падчерица.	both
+v_wbodyc_18	子宫	- 粉色 身体 灰色	粉色|的|是|子宫	Rosa ist die Gebärmutter.	Розовым показана матка.	
+v_wbodyc_17	卵巢	- 橙色 身体 灰色 二 两	橙色|的|是|卵巢	Orange ist der Eierstock.	Оранжевым показан яичник.	
+v_wbodyc_19	直肠	身体 橙色 腹部 肛门	橙色|的|是|直肠	Orange ist der Mastdarm.	Оранжевым показана прямая кишка.	
+v_wtransb_2	路封了	- 汽车 路 红色 树 草 停车 马路 街道 直走 掉头 草地	前面|路封了|不能|走	Die Straße ist gesperrt, hier geht es nicht weiter.	Дорога перекрыта, дальше не проехать.	
+v_wtransc_1	下雨天路滑	- 汽车 雨 下雨 水 路 树 雨天 湿 水坑 蓝色 危险 草 马路 滑 天气 开车	下雨天路滑|开车|要|小心	Bei Regen ist die Straße glatt, fahr vorsichtig.	В дождь дорога скользкая, веди осторожно.	
+v_wtransb_1	错过班车	错过 巴士 公交车 弟弟 跑步 迟到 树 男孩儿 路 着急 孩子 街道 街上 马路 蓝色 公交车站	弟弟|错过班车|了	Der kleine Bruder hat den Bus verpasst.	Младший брат опоздал на автобус.	
+v_wverbb_42	错过	错过班车 巴士 公交车 弟弟 跑步 迟到 树 男孩儿 路 着急 孩子 街道 街上 马路 蓝色 失败	他|错过|了|公共汽车	Er hat seinen Bus verpasst.	Он пропустил свой автобус.	
+v_wtransb_7	转车麻烦	姐姐 火车 行李 站台 包 火车站 换乘 着急 跑步 背包 地铁 女孩儿 重 地铁站 车站 担心 黄色 运动鞋	行李|太|多|转车麻烦	Mit viel Gepäck ist das Umsteigen umständlich.	С багажом пересадка — это неудобно.	both
+v_dir_lost	迷路	哥哥 地图 森林 树 看地图 路 男孩儿 小路 路口 担心 松树 草 问路 怀疑	哥哥|在|森林|里|迷路|了	Der große Bruder hat sich im Wald verlaufen.	Старший брат заблудился в лесу.	
+v_dir_park	穿过公园	妈妈 公园 树 走路 散步 小路 路 湖 大衣 草 草地 大门 栅栏 女人 直走 往前走 走 风衣 花园 走这条路	妈妈|穿过公园|回家	Mama geht durch den Park nach Hause.	Мама идёт через парк домой.	
+v_wverbb_34	通过	妈妈 公园 树 走路 散步 小路 路 湖 大衣 草 草地 大门 栅栏 女人 走 风衣 花园 穿过公园 直走	妈妈|通过|公园|的|小路	Mama geht den Weg durch den Park.	Мама идёт по дорожке через парк.	zh both
+v_bd_thin	瘦	男人 高 毛衣 橙色 比较 站 裤子 个子	左边|的|人|很|瘦	Der linke Mann ist sehr dünn.	Левый мужчина очень худой.	
+v_whsk3a_65	老	老人 爷爷 拐杖 男人 胡子 走路 弱 慢 灰色 累 走	他|很|老|了	Er ist sehr alt.	Он очень старый.	
+v_whsk3a_135	年轻	女人 裙子 短裙 比较 高兴 站 黄色 美丽 微笑	她|很|年轻	Sie ist jung.	Она молодая.	
+v_wadjb_2	美丽	彩虹 妈妈 山 湖 花 高兴 树 水 女人 草地 山脉 颜色 鸟 动物 雪 感动 鹅 草	这|个|地方|真|美丽	Dieser Ort ist wirklich schön.	Это место очень красивое.	
+v_wadjb_3	勇敢	妹妹 狗 猫 动物 害怕 危险 女孩儿 孩子 手 保护 面对 生气 停止	妹妹|很|勇敢|保护|小猫	Die kleine Schwester ist mutig und schützt das Kätzchen.	Младшая сестра смелая и защищает котёнка.	
+v_wadjb_6	困难	难 弟弟 复杂 烦恼 坐 男孩儿 孩子 乱 想 毛线 打结 绳子 圆形 懊恼	这|件|事|很|困难	Diese Aufgabe ist sehr schwierig.	Это очень трудная задача.	both
+v_whsk3a_83	难	困难 弟弟 复杂 烦恼 坐 男孩儿 孩子 乱 想 毛线 打结 绳子 圆形 我不清楚 懊恼 着急	这|个|结|太|难|了	Dieser Knoten ist zu schwierig.	Этот узел слишком трудный.	both
+v_hs_roof	屋顶	- 房子 门 窗户 橙色 房屋 建筑物 顶上	这|个|屋顶|是|橙色|的	Das Dach ist orange.	Крыша оранжевая.	
+v_hs_wall	墙	- 房子 门 窗户 橙色 房屋 建筑物	这|面|墙|是|橙色|的	Die Wand ist orange.	Стена оранжевая.	
+v_hs_floor	地板	- 房间 窗户 橙色 下面 底下	这|个|地板|是|橙色|的	Der Fußboden ist orange.	Пол оранжевый.	
+v_hs_ceiling	天花板	- 房间 窗户 橙色 上面 顶上	这|个|天花板|是|橙色|的	Die Zimmerdecke ist orange.	Потолок оранжевый.	
+v_hs_balcony	阳台	- 房子 花 门 窗户 橙色 房屋 建筑物 植物	阳台|上|有|花	Auf dem Balkon sind Blumen.	На балконе цветы.	
+v_hs_garage	车库	- 房子 汽车 窗户 房屋 建筑物 架子 颜色	车库|里|有|一|辆|汽车	In der Garage steht ein Auto.	В гараже стоит машина.	
+v_hs_basement	地下室	- 房子 架子 窗户 储物架 房间 房屋 储藏室 下面 底下 门 棕色 建筑物	地下室|里|有|架子	Im Keller stehen Regale.	В подвале стоят полки.	
+v_hs_attic	阁楼	- 房子 纸箱 箱子 窗户 房间 顶上 储藏室 房屋 上面 棕色 建筑物	阁楼|里|有|很多|纸箱	Auf dem Dachboden sind viele Kartons.	На чердаке много коробок.	
+v_hs_garden	花园	- 房子 花 草 草地 门 窗户 植物 房屋 建筑物 颜色	花园|里|有|花	Im Garten blühen Blumen.	В саду растут цветы.	
+v_wcityc_13	屋檐	- 房子 门 窗户 水 橙色 房屋 建筑物 雨	屋檐|在|滴水	Von der Dachtraufe tropft Wasser.	С карниза капает вода.	
+v_vh_schoolbus	校车	- 巴士 公交车 学生 孩子 黄色 汽车 上学 学校	孩子们|坐|校车|上学	Die Kinder fahren mit dem Schulbus zur Schule.	Дети едут в школу на школьном автобусе.	
+v_vh_tricycle	三轮车	- 自行车 纸箱 箱子 包裹 三 快递 送货 手推车 推车	三轮车|上|有|三|个|纸箱	Auf dem Lastenrad sind drei Kartons.	На грузовом велосипеде три коробки.	zh
+v_tv_timetable	列车时刻表	- 钟 火车 火车站 屏幕 颜色 站台 候车室 车站 机场	列车时刻表|上|有|四|趟|火车	Auf dem Fahrplan stehen vier Züge.	В расписании четыре поезда.	
+v_wcityc_14	别墅	- 房子 花园 树 大门 栅栏 草 房屋 建筑物 宅 阳台 屋顶 窗户 水 墙 草地 住所 门	这|个|别墅|有|游泳池	Die Villa hat einen Pool.	У виллы есть бассейн.	
+v_wcityb_6	房屋	- 房子 宅 花园 草地 门 窗户 屋顶 草 建筑物 住所 平房 栅栏 墙 石头 小路 树 花 别墅 红色	这|个|房屋|有|红色的|屋顶	Das Wohnhaus hat ein rotes Dach.	У жилого дома красная крыша.	
+v_wcityc_6	宅	- 房子 房屋 花园 草地 门 窗户 屋顶 草 建筑物 住所 平房 栅栏 墙 石头 小路 树 花 别墅 红色	他们|住|在|这|个|老|宅|里	Sie wohnen in diesem alten Wohnhaus.	Они живут в этом старом жилом доме.	
+v_wcityc_5	建筑物	- 房子 城堡 高楼 石头 房屋 三 灯塔 宅 窗户 门 屋顶 墙 高	这儿|有|三|个|建筑物	Hier steht mehr als ein Gebäude.	Здесь не одно здание, а три.	
+v_wcityb_5	大使馆	警察 护照 排队 大门 栅栏 建筑物 保安 签证 签证申请表 窗户 树 男人 女人 等 花园 门 别墅 草	他们|在|大使馆|门口|排队	Sie stehen vor der Botschaft an.	Они стоят в очереди у посольства.	
+v_wcityc_2	市政厅	结婚 新娘 新郎 钟 建筑物 楼梯 窗户 大门 屋顶 男人 女人 城市 城堡 博物馆 教堂 高 房子	他们|在|市政厅|结婚	Sie heiraten im Rathaus.	Они женятся в ратуше.	
+v_wcityc_1	医院门诊部	护士 病人 椅子 医院 等 门 骨折 男人 女人 坐 候车室 候机室 急诊室 手臂 叫	病人|在|医院门诊部|等	Die Patienten warten in der Ambulanz.	Пациенты ждут в поликлинике.	
+v_wtransc_6	沿着…走	爷爷 河 散步 走路 树 小路 公园 大衣 草 水 老人 草地 男人 河流 溪流 走 路 直走 往前走 胡子	爷爷|沿着|河|走	Opa geht am Fluss entlang.	Дедушка идёт вдоль реки.	
+v_whsk3a_3	过	经过 奶奶 商店 蛋糕 走路 散步 窗户 老人 点心 走 大衣 街上 女人 街道 玻璃 看	奶奶|走|过|商店	Oma geht am Laden vorbei.	Бабушка проходит мимо магазина.	
+v_whsk3a_154	经过	过 奶奶 商店 蛋糕 走路 散步 窗户 老人 点心 走 大衣 街上 女人 街道 玻璃 看 一般	奶奶|经过|一|家|商店	Oma kommt an einem Laden vorbei.	Бабушка идёт мимо одного магазина.	
+v_ct_gas	加油站	- 汽车 窗户 停车 商店 路 油 草	汽车|在|加油站|加油	Das Auto tankt an der Tankstelle.	Машина заправляется на заправке.	
+v_ct_church	教堂	- 树 窗户 门 草 建筑物 屋顶 大门 颜色 房子 钟 高 草地 玻璃	这|个|教堂|很|漂亮	Diese Kirche ist sehr schön.	Эта церковь очень красивая.	
+v_ct_pier	码头	- 船 水 海 木头 箱子 绳子 湖 河 蓝色 轮渡码头 桥 划船 海边	码头|旁边|有|很多|船	Im Hafen liegen viele Boote.	В порту стоит много лодок.	
+v_ct_city	城市	- 高楼 桥 汽车 河 建筑物 路 办公楼 街道 堵车 马路 房子 水 楼 高 商场 酒店	这|个|城市|有|很多|高楼	In dieser Stadt gibt es viele Hochhäuser.	В этом городе много высоких домов.	
+v_wcityc_7	仓库	纸箱 箱子 工人 架子 头盔 库存 男人 储物架 黄色 货架 工厂 高 装卸工 货车	仓库|里|有|很多|纸箱	Im Lager sind viele Kartons.	На складе много коробок.	
+v_wshopc_5	库存	仓库 纸箱 箱子 工人 架子 男人 储物架 货架 检查 指 灰色 商品 进货 工作 记录 发货 订单	他|在|检查|库存	Er prüft den Lagerbestand.	Он проверяет запас на складе.	
+v_wcityb_8	发电厂	- 工厂 云 草地 电线 建筑物 化工厂 炼油厂 路 高 草 机械厂	这|是|一个|发电厂	Das ist ein Kraftwerk.	Это электростанция.	
+v_wcityb_10	化工厂	工厂 管子 工人 颜色 炼油厂 黄色 红色 蓝色 梯子 机械厂 栅栏 建筑物	化工厂|里|有|很多|管子	In der Chemiefabrik gibt es viele Rohre.	На химическом заводе много труб.	
+v_wcityb_11	炼油厂	- 工厂 货车 火 路 化工厂 油 马路 汽车 发电厂 建筑物 高	货车|从|炼油厂|运|油	Der Lastwagen holt Öl aus der Raffinerie.	Грузовик везёт топливо с нефтеперерабатывающего завода.	
+v_wcityb_12	食品厂	工人 面包 工厂 男人 女人 机械厂 帽子 工作 制药厂 厨师 检查 生产	食品厂|做|面包	Die Lebensmittelfabrik stellt Brot her.	Пищевая фабрика делает хлеб.	
+v_a_loud	吵	吵闹 爸爸 狗 工人 头盔 声音 耳朵 路 眼镜 街上 男人 烦恼 听 生气 动物 工作 头痛 手	路|上|太|吵|了	Auf der Straße ist es zu laut.	Улица слишком шумная.	
+v_whomec_10	吵闹	吵 爸爸 狗 工人 头盔 声音 耳朵 路 眼镜 街上 男人 烦恼 听 生气 动物 工作 头痛 手 街道	外面|很|吵闹	Draußen ist es sehr laut.	На улице очень шумно.	
+v_a_quiet	安静	奶奶 图书馆 书 看书 读书 书架 桌子 椅子 老人 手指 坐 读 学习 男人 女人 指	图书馆|里|很|安静	In der Bibliothek ist es ruhig.	В библиотеке тихо.	
+v_a_busy	忙	妈妈 打电话 电话 键盘 纸 桌子 文件 办公室 工作 着急 累 加班 办公桌 女人 同事 疲惫 手 紧张 上班 椅子 整理文件 秘书	妈妈|今天|很|忙	Mama ist heute sehr beschäftigt.	Мама сегодня очень занята.	
+v_wadjb_9	闲	爸爸 睡觉 树 休息 草帽 躺 公园 眼镜 舒服 草地 帽子 舒适 男人 夏天 草 周末 安静	爸爸|今天|很|闲	Papa hat heute frei.	Папа сегодня свободен.	
+v_a_wet	湿	哥哥 水 水坑 难过 湿透 男孩儿 雨 冷 站 牛仔裤 潮湿 T恤衫 蓝色 衣服	哥哥|的|衣服|很|湿	Die Kleidung des großen Bruders ist nass.	Одежда старшего брата мокрая.	
+v_wadja_5	干	- 干燥 衣服 太阳 T恤衫 袜子 牛仔裤 裤子 干旱 沙漠 热 晴天 洗衣服 短袖T恤 天气 裂 晾衣架 颜色 挂	衣服|干了	Die Wäsche ist trocken.	Бельё сухое.	
+v_whomec_9	干燥	- 干 衣服 太阳 T恤衫 袜子 牛仔裤 裤子 干旱 沙漠 热 晴天 洗衣服 短袖T恤 天气 裂 晾衣架 颜色 挂	天气|很|干燥	Die Luft ist sehr trocken.	Воздух очень сухой.	
+v_ct_hotel	酒店	出租车 行李 行李箱 地毯 男人 门 窗户 街道 建筑物 汽车 高楼 入口 服务员 植物 黄色 红色 公寓 路 保安	出租车|停|在|酒店|门口	Das Taxi hält vor dem Hotel.	Такси стоит у гостиницы.	
+v_ct_police	警察局	- 警车 门 窗户 汽车 灯 路 建筑物 大门 蓝色 入口 警察 停车	警察局|门口|有|警车	Vor der Polizeiwache stehen Polizeiautos.	У полицейского участка стоят полицейские машины.	
+v_ct_factory	工厂	- 云 门 建筑物 窗户 管子 工厂区 机械厂 发电厂 灰色 环境 仓库 高	工厂|在|冒烟	Aus der Fabrik kommt Rauch.	Из фабрики идёт дым.	
+v_wcityb_7	工厂区	- 工厂 货车 铁路 火车 仓库 机械厂 屋顶 建筑物 路 灰色 棕色 造船厂	工厂区|有|很多|工厂	Im Industriegebiet gibt es viele Fabriken.	В промзоне много фабрик.	
+v_ct_temple	寺庙	- 屋顶 建筑物 门 红色 绿色 旅游景点 楼梯 大门 屋檐 树 历史 房子	这|个|寺庙|很|古老	Dieser Tempel ist sehr alt.	Этот храм очень старый.	
+v_ct_mall	商场	商店 衣服 购物 购物袋 电梯 顾客 楼层 专卖店 鞋 商品 楼 层 购买 颜色 包 专柜 陈列 促销 消费 花钱 灯	很多|人|在|商场|购物	Viele Leute kaufen im Einkaufszentrum ein.	Много людей делает покупки в торговом центре.	
+v_ct_post	邮局	- 信 邮筒 汽车 门 窗户 屋顶 路 货车 建筑物 寄 红色 信箱 黄色 送信 栅栏 商店	邮局|门口|有|邮筒	Vor der Post steht ein Briefkasten.	У почты стоит почтовый ящик.	
+v_ct_cinema	电影院	排队 海报 晚上 灯 门 看电影 门票 剧院 男人 女人 入口 等 入场 建筑物 朋友	大家|在|电影院|门口|排队	Alle stehen vor dem Kino an.	Все стоят в очереди у кинотеатра.	
+v_ct_museum	博物馆	- 楼梯 建筑物 动物 大门 石头 历史 门 展览馆 参观 旅游景点 图书馆 大学	博物馆|里|有|恐龙	Im Museum gibt es einen Dinosaurier.	В музее есть динозавр.	
+v_wcityc_3	展览馆	画 雕像 参观 博物馆 墙 灯 美术 男人 女人 颜色 看 观看 海报 展示 陈列 文化 走廊 大厅	大家|在|展览馆|看|画	Alle sehen sich in der Ausstellungshalle Bilder an.	Все смотрят картины в выставочном зале.	
+v_ct_gym	体育馆	- 篮球 地板 长椅 窗户 体育 门 屋顶 学校 体育场 墙 木头 天花板	我们|在|体育馆|打|篮球	Wir spielen in der Sporthalle Basketball.	Мы играем в баскетбол в спортзале.	
+v_ct_stadium	体育场	足球 草地 球门 椅子 座位 建筑物 体育 草 观看 比赛 体育馆 绿色 椭圆 圆形 椭圆形 屋顶	体育场|里|坐|满|了|人	Das Stadion ist voll.	Стадион полон.	
+v_ct_barber	理发店	- 镜子 椅子 门 窗户 玻璃 商店 剪发 洗发水 沙发 条纹 桌子	理发店|还没|开门	Der Friseursalon ist noch geschlossen.	Парикмахерская ещё закрыта.	
+v_ct_kinder	幼儿园	孩子 滑梯 栅栏 房子 花园 玩 草地 颜色 学校 屋顶 门 窗户 草 建筑物 男孩儿 女孩儿 朋友	孩子们|在|幼儿园|玩	Die Kinder spielen im Kindergarten.	Дети играют в детском саду.	
+v_ct_metro	地铁站	地铁 楼梯 站台 长椅 等 火车 铁路 排队 车站 火车站 轻轨 乘客 男人 女人 地图 拥挤 换乘	大家|在|地铁站|等车	Alle warten in der U-Bahn-Station.	Все ждут на станции метро.	
+v_wcityc_18	轮渡码头	码头 船 轮船 汽车 海 水 海边 孩子 游船 男人 女人 出发 海岸 走路 上车	汽车|在|轮渡码头|上|船	Am Fähranleger fahren Autos auf das Schiff.	На паромной пристани машины заезжают на корабль.	
+v_ct_apartment	公寓	- 阳台 窗户 建筑物 窗帘 高楼 楼层 灯 房子 楼 层 晚上 墙 酒店 房间 屋顶 办公楼 住所	他们|住|在|公寓|里	Sie wohnen in einer Wohnung.	Они живут в квартире.	
+v_ct_market	市场	蔬菜 鱼 篮子 买 卖 女人 男人 遮阳伞 购物 水果 西红柿 条纹 顾客 售货员 颜色 桌子 白菜 零售 帐篷 商店 购买	市场|里|有|很多|蔬菜|和|鱼	Auf dem Markt gibt es Gemüse und Fisch.	На рынке есть овощи и рыба.	
+v_a_long	长	姐姐 头发 梳子 梳头发 女孩儿 黄色 黑色 门 裤子 毛衣 站	姐姐|的|头发|很|长	Die große Schwester hat sehr lange Haare.	У старшей сестры очень длинные волосы.	
+v_a_shortlen	短	- 铅笔 桌子 橙色 小 比较 二 两 笔 木头 白色	橙色|的|铅笔|很|短	Der orange Bleistift ist kurz.	Оранжевый карандаш короткий.	
+v_a_far	远	哥哥 望远镜 山 房子 路 看 小路 男孩儿 弯曲 高 观察 小 弯 草地 牛仔裤 寻找	房子|离|这儿|很|远	Das Haus ist weit von hier.	Дом далеко отсюда.	
+v_a_near	近	奶奶 门 房子 开 打开 窗户 老人 回家 裙子 女人 进来 到达 附近 毛衣 关	奶奶|离|门|很|近	Oma ist ganz nah an der Tür.	Бабушка совсем близко к двери.	both
+v_whsk3a_142	附近	- 房子 商店 长椅 滑梯 秋千 公交车站 花园 树 草地 门 窗户 屋顶 邻居 车站 房屋 草 路 街道 公园 颜色 周围 近 地方 旁边	我|家|附近|有|商店|和|车站	In der Nähe meines Hauses sind ein Laden und eine Haltestelle.	Поблизости от моего дома есть магазин и остановка.	
+v_a_soft	软	妹妹 枕头 白色 女孩儿 孩子 按压 手 睡觉 舒服 坐 羽绒 粉色 大	这|个|枕头|真|软	Dieses Kissen ist wirklich weich.	Эта подушка очень мягкая.	
+v_vh_ebike	电动车	- 滑板车 自行车 摩托车 蓝色 电线	电动车|在|充电	Der E-Roller wird geladen.	Электросамокат заряжается.	zh
+v_vh_tram	有轨电车	- 巴士 火车 黄色 公交车 地铁 轻轨 电车站 电线	有轨电车|是|黄色|的	Die Straßenbahn ist gelb.	Трамвай жёлтый.	
+v_vh_heli	直升机	- 飞机 飞 蓝色	直升机|在|飞	Der Hubschrauber fliegt.	Вертолёт летит.	
+v_vh_ambulance	救护车	- 汽车 货车 白色 红色 消防车 灯 医院	救护车|来|了	Der Krankenwagen kommt.	Едет скорая помощь.	
+v_vh_firetruck	消防车	- 梯子 货车 汽车 红色 救护车 灯 绳子	消防车|上|有|梯子	Auf dem Feuerwehrauto ist eine Leiter.	На пожарной машине есть лестница.	
+v_tv_ticketmachine	自动售票机	- 车票 屏幕 火车票 取款机 收据 纸 颜色 售票处	在|自动售票机|买|票	Am Fahrkartenautomaten kauft man Karten.	В билетном автомате покупают билеты.	
+v_sh_circle	圆形	- 蓝色 球体 球 圆点 蓝 椭圆形	这|个|圆形|是|蓝色|的	Das ist blau und rund.	Это синее и круглое.	
+v_sh_tri	三角形	- 蓝色 蓝 锥形	三角形|有|三|条|边	Das Dreieck hat drei Seiten.	У треугольника три стороны.	
+v_sh_rect	长方形	- 蓝色 蓝 方形 正方形	长方形|有|四|条|边	Das Rechteck hat vier Seiten.	У прямоугольника четыре стороны.	
+v_sh_cube	立方体	- 蓝色 蓝 方形 正方形 积木 菱形	立方体|有|六|个|面	Der Würfel hat sechs Flächen.	У куба шесть граней.	
+v_sh_ball	球体	- 蓝色 球 圆形 蓝	球体|是|圆|的	Die Kugel ist rund.	Шар круглый.	
+v_dir_left	左转	- 往左走 拐弯 汽车 路口 路 马路 红色 草地 开车 街道 靠左 左边 转	汽车|在|路口|左转	Das Auto biegt an der Kreuzung links ab.	Машина поворачивает налево на перекрёстке.	
+v_wtransa_1	往左走	- 左转 拐弯 汽车 路口 路 马路 红色 草地 开车 街道 靠左 左边 转	在|路口|往左走	An der Kreuzung nach links gehen.	На перекрёстке идти налево.	both
+v_dir_right	右转	- 往右走 拐弯 汽车 路口 路 马路 红色 草地 开车 街道 靠右 右边 转	汽车|在|路口|右转	Das Auto biegt an der Kreuzung rechts ab.	Машина поворачивает направо на перекрёстке.	
+v_wtransa_6	往右走	- 右转 拐弯 汽车 路口 路 马路 红色 草地 开车 街道 靠右 右边 转	在|路口|往右走	An der Kreuzung nach rechts gehen.	На перекрёстке идти направо.	both
+v_whsk3b_3	街道	- 房子 树 汽车 门 窗户 路 路灯 房屋 城市 马路 屋顶 街上 颜色 红色 停车 建筑物	街道|两边|有|树	An beiden Seiten der Straße stehen Bäume.	По обеим сторонам улицы растут деревья.	
+v_wschoola_1	大学	学生 草地 建筑物 楼梯 坐 学校 书 看书 男人 女人 同学 博物馆 图书馆 窗户 朋友 学习 草 教堂	学生|坐|在|大学|的|草地|上	Die Studenten sitzen auf der Wiese der Universität.	Студенты сидят на траве у университета.	
+v_wcityb_1	办公楼	高楼 建筑物 办公室 电脑 工作 桌子 窗户 玻璃 楼层 上班 办公桌 职员 蓝色 绿色 楼 层	很多|人|在|办公楼|里|工作	Viele Leute arbeiten im Bürogebäude.	Много людей работает в офисном здании.	
+v_wcityb_2	剧院	- 舞台 椅子 座位 红色 窗帘 戏剧 电影院 灯 阳台 金色 表演 建筑物 软座	剧院|里|有|很多|座位	Im Theater gibt es viele Sitzplätze.	В театре много мест.	
+v_wschoolb_14	戏剧	演员 舞台 城堡 剧院 男人 树 表演 帽子 窗帘 红色 历史 文学 文化	他们|在|演|戏剧	Sie spielen Theater.	Они показывают театр на сцене.	
+v_wcityb_4	平房	- 房子 草地 花园 房屋 窗户 门 花 屋顶 草 建筑物 住所 墙 小路 别墅 宅	平房|只有|一|层	Der Bungalow hat nur ein Stockwerk.	В одноэтажном доме только один этаж.	

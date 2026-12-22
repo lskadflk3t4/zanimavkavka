@@ -14,7 +14,10 @@ var apTurn=function(){};
     s._new=L==='z'?{sent:a.z,tiles:a.t.slice(),de:a.d,say:s.say}:{sent:a[L],tiles:tl(a[L]),de:'',say:0};if(!s._old.sent)s._old=s._new;s.pic=1;
     s.d=function(){var x=d0.apply(this,arguments),y=d1();return s._t?y:x};set(k)});
   apTurn=function(){if(!S)return;S.apt=((S.apt||0)+1)%2;B.forEach(set)};
-  var all0=ftAll;ftAll=function(){return all0().concat(Object.keys(APC).filter(function(k){return !(APC[k].o&&L!=='z')}).map(apFile))}})();
+  /* loose pieces (not cards): the picture without background instead of the drawing */
+  Object.keys(APCUT).forEach(function(k){var s=SP[k],b=APCUT[k],d0=s&&s.d;if(!s)return;s.pic=1;if(b[1]>s.bh)s.bh=b[1];s.d=function(){d0.apply(this,arguments);
+    return '<image href="'+apFile('s_'+k)+'" x="'+(-b[0]/2)+'" y="'+(-b[1])+'" width="'+b[0]+'" height="'+b[1]+'"/>'}});
+  var all0=ftAll;ftAll=function(){return all0().concat(Object.keys(APC).filter(function(k){return !(APC[k].o&&L!=='z')}).map(apFile),Object.keys(APCUT).map(function(k){return apFile('s_'+k)}))}})();
 var openSceneAp=openScene;openScene=function(id,m,t,seed){var i=CUR&&CUR.view==='scene'&&CUR.inst;if(!(i&&i.scene.id===id&&(seed==null||seed===i.seed)))apTurn();return openSceneAp.apply(this,arguments)};
 var teachPictureAp=teachPicture;teachPicture=function(){apTurn();return teachPictureAp.apply(this,arguments)};
 /* the cards of the page 表情 keep the size of the drawn faces for laying out the page (so the fixed pictures stay as they were);

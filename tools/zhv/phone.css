@@ -44,7 +44,7 @@ body.zvs .fb{margin-top:8px;font-size:.98rem;line-height:1.4}body.zvs .fb.ok,bod
 body.zvs .tiles{gap:7px;margin-top:8px}body.zvs .tile{font-size:1.2rem;padding:4px 12px;min-height:46px}
 body.zvs .build{min-height:46px;padding:5px 9px;font-size:1.25rem}
 body.zvs .row{margin-top:8px}body.zvs .dsel{margin:3px 0}body.zvs .dsel>span{display:none}body.zvs .dsel button{min-height:36px}
-body.zvs .chips.mt{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px}body.zvs .chip.big{font-size:1.1rem;padding:5px 6px;min-height:50px}
+body.zvs .chips.mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}body.zvs .chip.big{font-size:1.1rem;padding:5px 6px;min-height:50px}
 body.zvs .chip{min-height:42px}
 body.zvs .sbody .wcard .big{font-size:1.75rem;gap:8px}body.zvs .wcard .pyl{font-size:1.05rem}body.zvs .wcard .mn{font-size:1rem;margin:0 0 6px}body.zvs .sent{font-size:1.12rem;padding:6px 10px}body.zvs .sub{margin:6px 0 0}body.zvs .wcard .spk{flex:none;width:40px;height:40px}
 body.zvs .hint{font-size:.88rem;margin:0 0 4px}

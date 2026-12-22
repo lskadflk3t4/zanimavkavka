@@ -3,7 +3,7 @@
    picture (pic/zhv/c/…) and has a sentence about exactly that picture. Part 1 runs before the words are renamed for the
    German and Russian drills, so its German sentences are translated like all others; part 2 (last) puts the picture in,
    because some cards are drawn again further down. */
-var APC=/*@@APC@@*/{},APB=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/c/':'pic/zhv/c/',APN=0;
+var APC=/*@@APC@@*/{},APB=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/c/':'pic/zhv/c/',APN=0,APCUT=/*@@APCUT@@*/{};
 (function(){var py=/*@@APPY@@*/{};Object.keys(py).forEach(function(t){if(!TILEPY[t])TILEPY[t]=py[t]});
   var px=/*@@APPX@@*/{};Object.keys(px).forEach(function(t){TILEPY[t]=px[t]});
   var pool=[];Object.keys(APC).forEach(function(k){var a=APC[k],s=SP[k];
