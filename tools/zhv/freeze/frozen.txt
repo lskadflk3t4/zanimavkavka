@@ -93,6 +93,7 @@ landscape 0 104732 17mlw4e
 landscape 0 1989854 1pkthwc
 landscape 0 314190 5ve3vp
 landscape 0 209461 1tmebh1
+landscape 0 1047293 9wznur
 disaster 0 104732 17mlw4e
 disaster 0 209461 1tmebh1
 disaster 0 314190 5ve3vp
@@ -105,10 +106,16 @@ fruitveg 0 104732 17mlw4e
 fruitveg 0 942564 1fho0t7
 fruitveg 0 733106 9jcqd4
 fruitveg 0 209461 1tmebh1
+fruitveg 0 1989854 1pkthwc
+fruitveg 0 314190 5ve3vp
+fruitveg 0 1570938 1h9y3o1
 meatdrink 0 104732 17mlw4e
 meatdrink 0 9111426 ubh625
 meatdrink 0 4608079 1kosbbo
 meatdrink 0 209461 1tmebh1
+meatdrink 0 4922266 1dc8c12
+meatdrink 0 8587781 6hisjx
+meatdrink 0 837835 1x744kq
 clothes2 0 104732 17mlw4e
 clothes2 0 4398621 1wqs7ca
 clothes2 0 314190 5ve3vp
@@ -118,6 +125,8 @@ kitchen2 0 104732 17mlw4e
 kitchen2 0 10577632 rc2v6x
 kitchen2 0 209461 1tmebh1
 kitchen2 0 314190 5ve3vp
+kitchen2 0 16128269 16kzibj
+kitchen2 0 1256751 ytzg95
 home2 0 104732 17mlw4e
 home2 0 4608079 1kosbbo
 home2 0 523648 1yxof6r
@@ -197,6 +206,10 @@ w_verba 0 523648 1yxof6r
 w_verba 0 2199312 xcn8sh
 w_verba 0 3456060 6rrq3q
 w_verba 0 942564 1fho0t7
+w_verba 0 1361480 n49b98
+w_verba 0 3979705 14r0nz3
+w_verba 0 4608079 1kosbbo
+w_verba 0 1256751 ytzg95
 w_hsk3a 0 104732 17mlw4e
 w_hsk3a 0 209461 1tmebh1
 w_hsk3a 0 418919 flpiyn
@@ -239,6 +252,19 @@ w_hsk3a 0 4817537 imctqz
 w_hsk3a 0 8168865 fwekkj
 w_hsk3a 0 8692510 lcfsm5
 w_hsk3a 0 17280288 1cfxi5u
+w_hsk3a 0 7749949 ai16hg
+w_hsk3a 0 18746494 ddoopn
+w_hsk3a 0 1047293 m4anig
+w_hsk3a 0 2513499 19zhaqd
+w_hsk3a 0 17070830 1mgulj0
+w_hsk3a 0 3037144 a7ex9m
+w_hsk3a 0 6074285 8ffiog
+w_hsk3a 0 6702659 fnppnd
+w_hsk3a 0 9425613 1ps4cv2
+w_hsk3a 0 13300586 13ob05k
+w_hsk3a 0 942564 1fho0t7
+w_hsk3a 0 3874976 tfoo12
+w_hsk3a 0 8483052 1eox1mc
 w_moneya 0 104732 sspbnc
 w_moneya 0 209461 zs7qe1
 w_moneya 0 314190 19dh2c8
@@ -275,6 +301,7 @@ w_naturea 0 104732 17mlw4e
 w_naturea 0 628377 31e4aw
 w_naturea 0 209461 1tmebh1
 w_naturea 0 314190 5ve3vp
+w_naturea 0 7435762 ybuk88
 w_travela 0 104732 pqmbrj
 w_travela 0 209461 1irg4ax
 w_travela 0 314190 1qu7hyb
@@ -326,6 +353,17 @@ w_verbb 0 9739800 al1ft7
 w_verbb 0 1675667 19eblsc
 w_verbb 0 2618228 1bytthg
 w_verbb 0 6388472 oxphzf
+w_verbb 0 14871521 m7qyyx
+w_verbb 0 3037144 a7ex9m
+w_verbb 0 7854678 n536iy
+w_verbb 0 4712808 1etq09b
+w_verbb 0 8064136 18xjwdc
+w_verbb 0 1047293 m4anig
+w_verbb 0 5550640 1pbkzv7
+w_verbb 0 7645220 1464zfh
+w_verbb 0 15395166 1qnxklh
+w_verbb 0 16442456 1x32lay
+w_verbb 0 8797239 skbkfh
 w_hsk3b 0 104732 129i8r0
 w_hsk3b 0 209461 10nd3gm
 w_hsk3b 0 314190 1cuckqx
@@ -343,6 +381,7 @@ w_workb 0 104732 17mlw4e
 w_workb 0 733106 9jcqd4
 w_workb 0 209461 1tmebh1
 w_workb 0 314190 5ve3vp
+w_workb 0 628377 31e4aw
 w_clothb 0 104732 17mlw4e
 w_clothb 0 2618228 1bytthg
 w_clothb 0 209461 1tmebh1
@@ -356,6 +395,7 @@ w_schoolb 0 1675667 19eblsc
 w_schoolb 0 16966101 1h46ib8
 w_schoolb 0 2094583 dpxn7i
 w_schoolb 0 1256751 ytzg95
+w_schoolb 0 1885125 12qtl4r
 w_shopb 0 104732 17mlw4e
 w_shopb 0 4398621 1wqs7ca
 w_shopb 0 1047293 m4anig
@@ -364,6 +404,7 @@ w_cityb 0 104732 17mlw4e
 w_cityb 0 942564 1fho0t7
 w_cityb 0 209461 1tmebh1
 w_cityb 0 314190 5ve3vp
+w_cityb 0 628377 31e4aw
 w_famb 0 104732 17mlw4e
 w_famb 0 209461 1tmebh1
 w_famb 0 314190 5ve3vp
@@ -418,6 +459,9 @@ w_verbc 0 6702659 fnppnd
 w_verbc 0 12776941 16nbgp3
 w_verbc 0 418919 flpiyn
 w_verbc 0 2722957 1srb6nr
+w_verbc 0 314190 5ve3vp
+w_verbc 0 1256751 ytzg95
+w_verbc 0 1361480 n49b98
 w_moneyc 0 104732 17mlw4e
 w_moneyc 0 209461 1tmebh1
 w_moneyc 0 837835 1x744kq
@@ -443,6 +487,8 @@ w_workc 0 9006697 1uv8zr1
 w_workc 0 1466209 1lx3ldb
 w_workc 0 1885125 12qtl4r
 w_workc 0 6702659 fnppnd
+w_workc 0 5445911 p24wol
+w_workc 0 2408770 1t8q8in
 w_clothc 0 104732 17mlw4e
 w_clothc 0 1675667 19eblsc
 w_clothc 0 9006697 1uv8zr1
@@ -472,6 +518,8 @@ w_naturec 0 104732 17mlw4e
 w_naturec 0 4398621 1wqs7ca
 w_naturec 0 4817537 imctqz
 w_naturec 0 209461 1tmebh1
+w_naturec 0 15499895 1h7uynq
+w_naturec 0 314190 5ve3vp
 w_emoc 0 104732 17mlw4e
 w_emoc 0 1675667 19eblsc
 w_emoc 0 2722957 1srb6nr
@@ -557,10 +605,10 @@ in_fridge 3 2956172 o5v76o
 in_fridge 3 13219614 y2hsvp
 in_fridge 3 1594695 r07qk2
 in_fridge 3 6726416 13ufxv4
-in_cupboard 0 5445911 17lt57x chopsticks@838,718:size=1.60
+in_cupboard 0 5445911 12uyixr chopsticks@841,718:size=1.60
 in_cupboard 0 13510044 okssqe chopsticks@758,718:size=1.60
 in_cupboard 0 6493201 1isxsw1 chopsticks@837,718:size=1.60
-in_cupboard 0 16337727 1usdjda chopsticks@837,718:size=1.60
+in_cupboard 0 16337727 1avjy4h chopsticks@839,718:size=1.60
 in_cupboard 1 10061906 1m5p433 chopsticks@557,718:size=1.60
 in_cupboard 1 15193627 mc8kys chopsticks@358,718:size=1.60
 in_cupboard 1 7862597 xjdpw0 chopsticks@558,718:size=1.60

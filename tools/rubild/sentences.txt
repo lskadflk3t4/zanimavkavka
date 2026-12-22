@@ -3226,3 +3226,166 @@ Der Kürbis ist orange.	Тыква оранжевая.
 Die grünen Bohnen sind lang und dünn.	Стручковая фасоль длинная и тонкая.
 Der Knoblauch ist frisch.	Чеснок свежий.
 Der Chinakohl ist frisch.	Китайская капуста свежая.
+Opa sitzt auf dem Sofa und sieht fern.	Дедушка сидит на диване и смотрит телевизор.
+Papa duscht gerade.	Папа принимает душ.
+Die kleine Schwester schläft mit ihrem Teddy.	Младшая сестра спит с мишкой.
+Der große Bruder schiebt eine schwere Kiste.	Старший брат толкает тяжёлый ящик.
+Die kleine Schwester zieht einen Wagen.	Младшая сестра тянет тележку.
+Mama wirft die Bananenschale in den Müll.	Мама бросает кожуру банана в мусор.
+Der kleine Bruder will das rote Auto haben.	Младший брат хочет красную машину.
+Der Lauf fängt gerade an.	Забег сейчас начинается.
+Die kleine Schwester hofft auf einen Hund.	Младшая сестра надеется, что ей подарят собаку.
+Mama stellt Papa ihre Freundin vor.	Мама представляет папе свою подругу.
+Die große Schwester bereitet ihren Rucksack für die Reise vor.	Старшая сестра готовится к поездке.
+Oma erkennt den Mann vom Foto.	Бабушка узнаёт человека с фотографии.
+Mit dem Foto kann Oma den Mann erkennen.	Бабушка распознаёт человека по фотографии.
+Opa trinkt jeden Tag Kaffee.	Дедушка пьёт кофе каждый день.
+Der Kaffee am Morgen ist Opas Gewohnheit.	Кофе по утрам — это привычка дедушки.
+Mama kocht und telefoniert gleichzeitig.	Мама одновременно готовит и говорит по телефону.
+Sie pflegt alte Menschen.	Она ухаживает за пожилыми.
+Das Auto ist voll, jetzt geht es los.	Машина полная, мы отправляемся.
+Papa begegnet einem alten Freund.	Папа повстречал старого друга.
+Papa trifft an der Ecke einen Freund.	Папа встретил на углу друга.
+Die kleine Schwester bekommt eine Medaille.	Младшая сестра получает медаль.
+Die kleine Schwester erhält eine Medaille für den ersten Platz.	Младшая сестра приобретает медаль.
+Mama kauft auf dem Markt Äpfel.	Мама покупает на рынке яблоки.
+Oma verkauft auf dem Markt Gemüse.	Бабушка продаёт на рынке овощи.
+Papa geht zu Fuß.	Папа идёт пешком.
+Der kleine Bruder mag seinen Hund sehr.	Младшему брату очень нравится его собака.
+Die kleine Schwester sagt ihm etwas ins Ohr.	Младшая сестра сообщает ему секрет.
+Opa kehrt mit dem Korb nach Hause zurück.	Дедушка возвращается домой с корзиной.
+Papa und Mama wandern in den Bergen.	Папа и мама ходят в поход в горы.
+Papa macht das Licht aus.	Папа выключает свет.
+Der große Bruder trinkt ein Glas Wasser.	Старший брат пьёт воду.
+Die kleine Schwester isst ein belegtes Brot.	Младшая сестра ест бутерброд.
+Die große Schwester springt hoch, sie mag den Volleyball.	Старшая сестра играет в волейбол.
+Opa spielt gut, Badminton hält ihn jung.	Дедушка играет в бадминтон.
+Die Arbeiter gießen Beton in die Form.	Рабочие отливают бетонную плиту.
+Er schmiedet das heiße Eisen.	Он куёт горячее железо.
+Der Butler bringt den Tee.	Дворецкий несёт чай.
+Der Bauer bestellt im Frühling seine Felder.	Крестьянин обрабатывает поля весной.
+Der Bauer baut hier Reis an.	Крестьянин выращивает здесь рис.
+Sie näht mit der Maschine.	Она шьёт на машинке.
+Oma flickt die alte Hose.	Бабушка латает старые брюки.
+Der Geschäftsmann gibt seinem Partner die Hand.	Бизнесмен жмёт руку партнёру.
+Er repariert die Waschmaschine.	Он ремонтирует стиральную машину.
+Sie führt ein Blumengeschäft.	Она ведёт дело: у неё цветочный магазин.
+Der Glaser setzt eine neue Scheibe ein.	Стекольщик вставляет новое стекло.
+Der Glasbläser bläst in das lange Rohr.	Стеклодув дует в длинную трубку.
+Der Stahlarbeiter trägt einen Schutzanzug.	Сталевар носит защитный костюм.
+Das Stahlwerk ist innen sehr heiß.	Это сталелитейный завод, внутри очень жарко.
+Der Schlosser feilt an einem Stück Metall.	Слесарь работает напильником.
+Der Maler steht auf der Leiter.	Маляр стоит на лестнице.
+Er streicht die Wand gelb.	Он красит стену в жёлтый цвет.
+Der Schlüsseldienst öffnet die Tür.	Мастер по замкам открывает дверь.
+Der Lagerarbeiter trägt eine schwere Kiste.	Грузчик несёт тяжёлый ящик.
+Der Monteur vergleicht das neue Zahnrad mit dem alten.	Монтажник сравнивает новую шестерню со старой.
+Der Schuster repariert einen Lederschuh.	Сапожник чинит ботинок.
+Sie vermessen das Grundstück genau.	Они делают замеры на участке.
+Der Dachdecker bessert das Dach aus.	Кровельщик подправляет крышу.
+Der Praktikant trägt Ordner und Kaffee.	Практикант несёт папки и кофе.
+Das Praktikum im Büro ist anstrengend.	Практика в офисе бывает трудной.
+Der Vorgesetzte spricht mit seinen Mitarbeitern.	Начальник говорит с сотрудниками.
+Der Feuerwehrmann löscht das Feuer.	Пожарный тушит огонь.
+Der Fotograf fotografiert das Brautpaar.	Фотограф снимает жениха и невесту.
+Der Kellner bedient Mama.	Официант обслуживает маму.
+Der kleine Bruder trennt die roten und die blauen Kugeln.	Младший брат разъединяет красные и синие шарики.
+Die roten Kugeln werden von den blauen getrennt.	Младший брат разделяет шарики по цвету.
+Die große Schwester hält trotz Regen durch.	Идёт дождь, но старшая сестра не сдаётся.
+Der kleine Bruder führt auf der Bühne ein Kunststück auf.	Младший брат исполняет на сцене свой номер.
+Die kleine Schwester steht vom Boden auf.	Младшая сестра встаёт с пола.
+Die große Schwester merkt sich, wo der Schlüssel liegt.	Старшая сестра запоминает, где лежит ключ.
+Die große Schwester erinnert sich, wo der Schlüssel ist.	Старшая сестра помнит, где ключ.
+Die Cola ist kalt, mit viel Eis.	Кола холодная, в ней много льда.
+Der Saft ist frisch gepresst.	Сок свежий, из апельсинов.
+Die Milch ist in der Flasche und im Glas.	Молоко в бутылке и в стакане.
+Der Tee kommt heiß aus der Kanne.	Горячий чай льётся из чайника.
+Der Kaffee ist heiß und stark.	Кофе горячий и крепкий.
+Der Wein ist rot.	Это красное вино.
+Such dir ein Getränk aus.	Выбери себе напиток.
+Die Tasse ist rot und leer.	Эта чашка красная и пустая.
+Die Schüssel hat ein blaues Muster.	Миска с синим узором.
+Der Teller ist weiß und rund.	Тарелка белая и круглая.
+Die Flasche ist aus grünem Glas.	Бутылка из зелёного стекла.
+Der Wasserkocher ist aus Metall.	Чайник сделан из металла.
+Die Spülmaschine ist voll mit Geschirr.	Посудомоечная машина полна посуды.
+Die Dunstabzugshaube hängt über dem Herd.	Вытяжка висит над плитой.
+Der Kühlschrank ist offen und gut gefüllt.	Холодильник открыт, в нём много еды.
+Der Schrank ist offen, darin stehen Teller und Tassen.	Шкаф открыт, в нём тарелки и чашки.
+Der Löffel ist für die Suppe.	Это ложка для супа.
+Die Gabel hat vier Zinken.	Это вилка с четырьмя зубцами.
+Das Messer ist nicht sehr scharf.	Этот нож не очень острый.
+Die Essstäbchen sind aus Holz.	Палочки для еды сделаны из дерева.
+Der Topf ist rot und hat einen Deckel.	Красная кастрюля с крышкой.
+Die Pfanne ist schwarz und noch leer.	Чёрная сковорода пока пустая.
+Das Küchenmesser ist groß und breit.	Кухонный нож большой и широкий.
+Das Schneidebrett liegt voll mit klein geschnittenem Gemüse.	Разделочная доска, на ней нарезанные овощи.
+Der Flaschenöffner macht die Flasche auf.	Открывалка открывает бутылку.
+Der Mixer ist voll mit Obst.	Блендер полон фруктов и ягод.
+Der Messbecher ist halb voll mit Wasser.	Мерный стакан наполовину полон воды.
+Der Backofen ist heiß, der Kuchen ist fast fertig.	Духовка горячая, пирог почти готов.
+Der Strom ist breit, große Schiffe fahren darauf.	Это большая река, по ней плывут корабли.
+Der See liegt mitten im Wald.	Озеро лежит среди леса.
+Der Stausee ist voll, das Wasser fließt durch die Mauer.	Водохранилище полное, вода идёт через плотину.
+Die Quelle liegt zwischen den Steinen im Wald.	Родник бьёт из камней в лесу.
+Die Klippe fällt steil ins Meer ab.	Крутой утёс стоит над морем.
+Die Küste hat einen Leuchtturm.	Побережье с маяком очень красивое.
+Die Meerenge ist schmal, ein Schiff fährt hindurch.	Пролив узкий, по нему идёт корабль.
+Das Gebirge hat viele weiße Gipfel.	Высокие горы покрыты снегом.
+Die Hochebene liegt über den Wolken.	Плоскогорье лежит выше облаков.
+Die Ebene ist flach und voller Felder.	Равнина плоская, на ней много полей.
+Das Hügelland ist grün, so weit man sieht.	Зелёная холмистая местность тянется до горизонта.
+Der Sumpf ist voller Frösche.	В этом месте болото, здесь живут лягушки.
+Das Moor ist nass und gefährlich.	Торфяник мокрый и опасный.
+Das Fischfanggebiet ist voller Boote.	Рыбный промысел: в море много лодок.
+Der Nordpol ist die Heimat der Eisbären.	Северный полюс — дом белых медведей.
+Der Südpol ist weit weg, dort leben Pinguine.	Южный полюс далеко, там живут пингвины.
+Der Wind biegt den Baum.	Ветер гнёт дерево.
+Der Hagel beschädigt das Auto.	Град повредил машину.
+Das Erdbeben hat die Straße aufgerissen.	Землетрясение разрушило дорогу.
+Der Tornado reißt ein Haus mit.	Торнадо уносит дом.
+Der Hurrikan ist aus dem Weltall zu sehen.	Ураган виден из космоса.
+Die Überschwemmung reicht bis zu den Dächern.	Наводнение: вода дошла до крыш.
+Der Brand hat das ganze Haus erfasst.	Сильный пожар охватил весь дом.
+Die Lawine rollt ins Tal.	Лавина катится в долину.
+Die Dürre hat den Fluss ausgetrocknet.	Засуха высушила реку.
+Der Regentag ist grau, nur ein Schirm ist gelb.	Дождливая погода: все идут с зонтами.
+Der Schneetag macht Papa viel Arbeit.	Снежная погода: папа чистит дорожку.
+Bei so windigem Wetter hält Opa seinen Hut fest.	Ветреная погода: дедушка держит шляпу.
+Draußen ist es windig, Opa hält seinen Hut fest.	Сегодня ветрено, дедушка держит шляпу.
+Das Gewitter kommt, der große Bruder rennt nach Hause.	Началась гроза, старший брат бежит домой.
+Die Gezeiten sieht man gut im Hafen.	Прилив и отлив хорошо видны в гавани.
+Die Umwelt braucht unsere Hilfe, wir sammeln Müll.	Окружающая среда важна: мы собираем мусор.
+Die Tomate ist rot und saftig.	Помидор красный и сочный.
+Die Gurke ist lang und grün.	Огурец длинный и зелёный.
+Die Karotte ist orange.	Морковь оранжевая и хрустящая.
+Der Pilz hat einen braunen Hut.	Гриб с коричневой шляпкой.
+Die Aubergine ist violett.	Баклажан фиолетовый и блестящий.
+Die Chili ist rot und sehr scharf.	Красный перец чили очень острый.
+Die Ananas hat grüne Blätter.	Ананас с зелёными листьями.
+Die Zitrone ist gelb und sauer.	Лимон жёлтый и кислый.
+Die Erdbeere ist rot und süß.	Клубника красная и сладкая.
+Die Weintraube ist dunkel und süß.	Виноград тёмный и сладкий.
+Das Rindfleisch liegt auf dem Brett.	Говядина лежит на доске.
+Das Hähnchenfleisch ist knusprig gebraten.	Курятина хорошо прожарена.
+Das Fischfleisch ist ganz frisch.	Рыбное мясо совсем свежее.
+Die Garnele hat lange Fühler.	Креветка с длинными усами.
+Die Krabbe hat zwei große Scheren.	Краб с большими клешнями.
+Der Schinken ist schon angeschnitten.	Ветчина уже нарезана.
+Die Wurst schmeckt gut vom Grill.	Колбаса с гриля очень вкусная.
+Die Butter ist weich und gelb.	Сливочное масло мягкое и жёлтое.
+Der Joghurt schmeckt nach Erdbeeren.	Йогурт с клубникой очень вкусный.
+Das Ei ist aufgeschlagen.	Одно яйцо разбито.
+Der Kuchen ist schon angeschnitten.	Торт уже нарезан.
+Die Nudeln sind noch ganz heiß.	Лапша в миске ещё горячая.
+Das Wasser ist klar und kalt.	Вода в стакане чистая и холодная.
+Das Mineralwasser ist in der Flasche.	Минеральная вода в бутылке.
+Der Elektriker prüft die Kabel.	Электрик проверяет провода.
+Der Tischler hobelt ein Brett.	Столяр строгает доску.
+Der Klempner repariert den Abfluss.	Сантехник чинит трубу.
+Der Schneider näht eine Jacke.	Портной шьёт пиджак.
+Der Wissenschaftler arbeitet mit dem Mikroskop.	Учёный работает с микроскопом.
+Der Journalist stellt ihm Fragen.	Журналист задаёт ему вопросы.
+Sie läuft auf dem Eis Schlittschuh.	Она катается на коньках по льду.
+Er stolpert über einen Stein und fällt hin.	Он споткнулся о камень и упал.
+Opa spielt Golf auf dem grünen Rasen.	Дедушка играет в гольф на траве.

@@ -7,7 +7,9 @@ var APC=/*@@APC@@*/{},APC2=/*@@APC2@@*/{},APB=/\/apps\/[^\/]*$/.test(location.pa
 (function(){var py=/*@@APPY@@*/{};Object.keys(py).forEach(function(t){if(!TILEPY[t])TILEPY[t]=py[t]});
   var px=/*@@APPX@@*/{};Object.keys(px).forEach(function(t){TILEPY[t]=px[t]});
   /* new cards (words that had only a tap zone or a loose small drawing) go to the page of their beginning, all others to 日常动作 */
-  var PG={zb:'body2',zp:'plants',zf:'fruitveg',zn:'w_naturea'},add={w_naturea:['v_ss_spring','v_ss_summer','v_ss_autumn','v_ss_winter']};
+  var PG={zb:'body2',zp:'plants',zf:'fruitveg',zn:'w_naturea',zk:'kitchen2',zm:'meatdrink'},add={w_naturea:['v_ss_spring','v_ss_summer','v_ss_autumn','v_ss_winter']};
+  /* look-alike words of the new cards: never together, never each other's wrong answer */
+  [['雨','雨天','下雨','雷阵雨'],['闪电','雷阵雨'],['雪','雪天','下雪'],['风','风天','刮风']].forEach(function(g){var i=CONFG.length;CONFG.push(g);g.forEach(function(w){(CONFM[w]=CONFM[w]||[]).push(i)})});
   Object.keys(APC).forEach(function(k){var a=APC[k],s=SP[k];
     if(!s){vcard(k,a.w,function(){return ''},{});s=SP[k];var g=PG[k.slice(2,4)]||'daily';(add[g]=add[g]||[]).push(k)}
     if(a.o||a.b)return;   /* Chinese only, or drawing and picture in turn: changed in part 2 */

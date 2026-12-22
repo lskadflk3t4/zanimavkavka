@@ -1071,3 +1071,167 @@ v_fv_pumpkin	南瓜	- 橙色 蔬菜 圆形	南瓜|是|橙色|的	Der Kürbis ist
 v_fv_beans	豆角	- 绿色 蔬菜	豆角|又|长|又|细	Die grünen Bohnen sind lang und dünn.	Стручковая фасоль длинная и тонкая.	
 v_fv_garlic	蒜	- 白色 蔬菜	这些|蒜|很|新鲜	Der Knoblauch ist frisch.	Чеснок свежий.	
 v_zf_cabbage	白菜	- 蔬菜 黄色	这|颗|白菜|很|新鲜	Der Chinakohl ist frisch.	Китайская капуста свежая.	
+v_day_tv	看电视	爷爷 沙发 电视 坐 男人 老 客厅 棕色 看	爷爷|坐|在|沙发|上|看电视	Opa sitzt auf dem Sofa und sieht fern.	Дедушка сидит на диване и смотрит телевизор.	
+v_day_shower	洗澡	爸爸 淋浴 浴帘 眼镜 水 男人 洗发水 浴室 蓝色 头发	爸爸|在|洗澡|呢	Papa duscht gerade.	Папа принимает душ.	
+v_day_sleep	睡觉	妹妹 床 枕头 晚上 女孩儿 孩子 毯子 卧室 躺	妹妹|抱|着|小熊|睡觉	Die kleine Schwester schläft mit ihrem Teddy.	Младшая сестра спит с мишкой.	
+v_x_push	推	哥哥 箱子 重 男人	哥哥|在|推|一个|大|箱子	Der große Bruder schiebt eine schwere Kiste.	Старший брат толкает тяжёлый ящик.	
+v_x_pull	拉	妹妹 推车 女孩儿 孩子 粉色	妹妹|在|拉|她|的|小|车	Die kleine Schwester zieht einen Wagen.	Младшая сестра тянет тележку.	
+v_x_throw	扔	妈妈 垃圾桶 香蕉 垃圾 女人 绿色	妈妈|把|香蕉皮|扔|了	Mama wirft die Bananenschale in den Müll.	Мама бросает кожуру банана в мусор.	
+v_ba_throw	扔	妈妈 垃圾桶 香蕉 垃圾 女人 绿色	妈妈|把|香蕉皮|扔|了	Mama wirft die Bananenschale in den Müll.	Мама бросает кожуру банана в мусор.	
+v_wverba_28	想要	弟弟 汽车 商店 看 希望 窗户 男孩儿 孩子 红色 喜欢 玩具	弟弟|想要|红色|的|汽车	Der kleine Bruder will das rote Auto haben.	Младший брат хочет красную машину.	
+v_wverba_29	开始	姐姐 跑步 比赛 赛跑 女人 黄色	比赛|开始|了	Der Lauf fängt gerade an.	Забег сейчас начинается.	
+v_wverba_30	希望	妹妹 蛋糕 蜡烛 想要 想 女孩儿 孩子 粉色	妹妹|希望|有|一|只|小狗	Die kleine Schwester hofft auf einen Hund.	Младшая сестра надеется, что ей подарят собаку.	
+v_wverba_31	介绍	爸爸 妈妈 阿姨 朋友 说 眼镜 女人 男人 绿色 见 遇见 认出	妈妈|给|爸爸|介绍|她|的|朋友	Mama stellt Papa ihre Freundin vor.	Мама представляет папе свою подругу.	
+v_wverba_32	准备	姐姐 背包 书包 地图 衣服 水 瓶子 旅行 女人 女孩儿 黄色 晚上 出发	姐姐|在|准备|她|的|背包	Die große Schwester bereitet ihren Rucksack für die Reise vor.	Старшая сестра готовится к поездке.	
+v_wverba_33	认出	奶奶 照片 识别 老人 男人 见 看 说 遇见 遇到 找到 紫色 知道	奶奶|认出|了|照片|里|的|人	Oma erkennt den Mann vom Foto.	Бабушка узнаёт человека с фотографии.	
+v_wverbc_9	识别	奶奶 照片 认出 老人 男人 见 看 说 遇见 遇到 找到 紫色 发现	奶奶|用|照片|识别|这个|人	Mit dem Foto kann Oma den Mann erkennen.	Бабушка распознаёт человека по фотографии.	
+v_wverba_38	每天	爷爷 日历 咖啡 喝 杯子 桌子 椅子 老人 男人 坐 棕色 习惯 常常 经常 总是 笑	爷爷|每天|都|喝|咖啡	Opa trinkt jeden Tag Kaffee.	Дедушка пьёт кофе каждый день.	
+v_whsk3a_155	习惯	爷爷 日历 咖啡 喝 杯子 桌子 椅子 老人 男人 坐 棕色 每天 常常 经常 总是 笑	喝|咖啡|是|爷爷|的|习惯	Der Kaffee am Morgen ist Opas Gewohnheit.	Кофе по утрам — это привычка дедушки.	
+v_wverba_39	一边...一边...	妈妈 电话 手机 打电话 做饭 锅 厨房 女人 绿色 说 做 打	妈妈|一边|做饭|一边|打电话	Mama kocht und telefoniert gleichzeitig.	Мама одновременно готовит и говорит по телефону.	
+v_wverba_42	照顾老人	奶奶 轮椅 护士 女人 老人 帮助 帮忙 推 紫色 照顾 服务 坐	护士|在|照顾老人	Sie pflegt alte Menschen.	Она ухаживает за пожилыми.	
+v_wverba_44	出发	奶奶 汽车 行李 房子 挥手 行李箱 再见 旅行 离开 走 开车	我们|出发|了	Das Auto ist voll, jetzt geht es los.	Машина полная, мы отправляемся.	
+v_wverba_45	遇见	爸爸 朋友 男人 笑 高兴 开心 眼镜 见 遇到 见面 惊讶 挥手 蓝色 说	爸爸|遇见|了|他|的|老|朋友	Papa begegnet einem alten Freund.	Папа повстречал старого друга.	
+v_whsk3a_138	遇到	爸爸 朋友 男人 笑 高兴 开心 眼镜 见 遇见 见面 惊讶 挥手 蓝色 说	爸爸|今天|遇到|一个|朋友	Papa trifft an der Ecke einen Freund.	Папа встретил на углу друга.	
+v_wverba_47	得到	妹妹 奖牌 女孩儿 孩子 粉色 获得 赢 给 比赛 成功	妹妹|得到|了|一个|奖牌	Die kleine Schwester bekommt eine Medaille.	Младшая сестра получает медаль.	
+v_wverbb_55	获得	妹妹 奖牌 女孩儿 孩子 粉色 得到 赢 给 比赛 成功	妹妹|获得|了|第一|名	Die kleine Schwester erhält eine Medaille für den ersten Platz.	Младшая сестра приобретает медаль.	zh
+v_wverba_10	买	妈妈 苹果 钱 硬币 市场 商店 女人 男人 绿色 给 购物 水果 红色	妈妈|在|市场|买|苹果	Mama kauft auf dem Markt Äpfel.	Мама покупает на рынке яблоки.	
+v_wverba_11	卖	奶奶 蔬菜 白菜 市场 桌子 胡萝卜 钱 硬币 女人 老人 给 生菜 紫色	奶奶|在|市场|卖|蔬菜	Oma verkauft auf dem Markt Gemüse.	Бабушка продаёт на рынке овощи.	
+v_wverba_12	走	爸爸 树 眼镜 男人 走路 散步 街道 蓝色 回	爸爸|在|路上|走	Papa geht zu Fuß.	Папа идёт пешком.	
+v_wverba_14	喜欢	弟弟 狗 男孩儿 孩子 草地 爱 高兴 开心 坐 红色 抱 笑	弟弟|很|喜欢|这|只|小狗	Der kleine Bruder mag seinen Hund sehr.	Младшему брату очень нравится его собака.	
+v_wverba_15	告诉	妹妹 孩子 女孩儿 男孩儿 滑梯 秋千 说 听 惊讶 公园 粉色 知道 叫	妹妹|告诉|他|一件|事情	Die kleine Schwester sagt ihm etwas ins Ohr.	Младшая сестра сообщает ему секрет.	
+v_wverba_16	回	爷爷 篮子 狗 门 男人 老人 棕色 回家 走 房子	爷爷|买|完|菜|回|家	Opa kehrt mit dem Korb nach Hause zurück.	Дедушка возвращается домой с корзиной.	
+v_x_climb	爬山	爸爸 妈妈 山 背包 登山杖 眼镜 男人 女人 走路 路 爬 旅行 走	爸爸|和|妈妈|一起|爬山	Papa und Mama wandern in den Bergen.	Папа и мама ходят в поход в горы.	
+v_ba_off	关	爸爸 灯 晚上 眼镜 窗帘 床 男人 卧室 墙 蓝色 昏暗	爸爸|把|灯|关|了	Papa macht das Licht aus.	Папа выключает свет.	zh
+v_ba_drink	喝	哥哥 水 杯子 男人 渴 厨房 男孩儿 蓝色	哥哥|在|喝|水	Der große Bruder trinkt ein Glas Wasser.	Старший брат пьёт воду.	
+v_ba_eat	吃	妹妹 面包 女孩儿 孩子 桌子 椅子 厨房 粉色 坐 饿	妹妹|在|吃|面包	Die kleine Schwester isst ein belegtes Brot.	Младшая сестра ест бутерброд.	
+v_spt_volley	排球	姐姐 球 跳 网 女人 女孩儿 黄色	姐姐|排球|打|得|很|好	Die große Schwester springt hoch, sie mag den Volleyball.	Старшая сестра играет в волейбол.	
+v_spt_badminton	羽毛球	爷爷 网 男人 老人 棕色 打	爷爷|喜欢|打|羽毛球	Opa spielt gut, Badminton hält ihn jung.	Дедушка играет в бадминтон.	
+v_wworkc_8	浇注	工人 男人 橙色 头盔 建造 铺设 工厂	工人|在|浇注|地基	Die Arbeiter gießen Beton in die Form.	Рабочие отливают бетонную плиту.	
+v_wworkc_9	锻造	工人 火 锤子 男人 铸造 打 棕色 铸工	他|用|锤子|锻造|铁	Er schmiedet das heiße Eisen.	Он куёт горячее железо.	
+v_wworkc_10	管家	男人 服务员 茶 茶壶 盘子 杯子 窗户 植物 西装 走 黑色 服务	管家|来|送|茶|了	Der Butler bringt den Tee.	Дворецкий несёт чай.	zh
+v_wworkc_11	种田	水 草帽 山 树 种植 男人 农民 工人 帽子 草 绿色 农场 蓝色	他|在|水|里|种田	Der Bauer bestellt im Frühling seine Felder.	Крестьянин обрабатывает поля весной.	
+v_wverbb_121	种植	水 草帽 山 树 种田 男人 农民 工人 帽子 草 绿色 农场 蓝色 植物	农民|在|种植|水稻	Der Bauer baut hier Reis an.	Крестьянин выращивает здесь рис.	
+v_wworkc_12	缝纫	缝补 衣服 手 蓝色 裁缝 做手工	她|用|机器|缝纫	Sie näht mit der Maschine.	Она шьёт на машинке.	
+v_wworkc_36	缝补	奶奶 椅子 裤子 篮子 坐 缝纫 老人 女人 紫色 衣服 拖鞋 裁缝 修补 做手工	奶奶|在|缝补|旧|裤子	Oma flickt die alte Hose.	Бабушка латает старые брюки.	
+v_wworkb_7	商人	男人 西装 领带 办公楼 见面 见 蓝色 灰色 客户	两个|商人|见面|了	Der Geschäftsmann gibt seinem Partner die Hand.	Бизнесмен жмёт руку партнёру.	
+v_wworkb_8	维修	洗衣机 男人 工人 扳手 锤子 螺丝刀 修理 蓝色 安装	他|在|维修|洗衣机	Er repariert die Waschmaschine.	Он ремонтирует стиральную машину.	
+v_wworkb_9	经营	花 商店 女人 植物 门 绿色 笑 卖家 花盆 开	她|经营|一|家|花|店	Sie führt ein Blumengeschäft.	Она ведёт дело: у неё цветочный магазин.	both
+v_wworkb_10	玻璃工	窗户 玻璃 男人 工人 安装 黑色 墙 搬	玻璃工|在|安装|玻璃	Der Glaser setzt eine neue Scheibe ein.	Стекольщик вставляет новое стекло.	
+v_wworkc_5	玻璃吹制工	玻璃 男人 工人 橙色 火 热 黑色 眼镜 吹 手套	玻璃吹制工|在|吹|玻璃	Der Glasbläser bläst in das lange Rohr.	Стеклодув дует в длинную трубку.	
+v_wworkb_11	钢铁工人	炼钢厂 工厂 热 火 橙色 工人 男人 危险 头盔 灰色 手套	钢铁工人|的|工作|很|热	Der Stahlarbeiter trägt einen Schutzanzug.	Сталевар носит защитный костюм.	
+v_wcityb_9	炼钢厂	钢铁工人 工厂 热 火 橙色 工人 男人 危险 头盔 灰色 手套	炼钢厂|里面|非常|热	Das Stahlwerk ist innen sehr heiß.	Это сталелитейный завод, внутри очень жарко.	
+v_wworkc_18	钳工	男人 工人 桌子 眼镜 锤子 钳子 蓝色 打磨 螺丝刀	钳工|在|桌子|旁边|工作	Der Schlosser feilt an einem Stück Metall.	Слесарь работает напильником.	
+v_wworkc_20	油漆工	梯子 墙 黄色 男人 工人 油漆 刷子 白色 油漆桶 站	油漆工|站|在|梯子|上	Der Maler steht auf der Leiter.	Маляр стоит на лестнице.	
+v_wworkc_28	油漆	梯子 墙 黄色 男人 工人 油漆工 刷子 白色 油漆桶 站	他|把|墙|油漆|成|黄色	Er streicht die Wand gelb.	Он красит стену в жёлтый цвет.	
+v_wworkc_21	锁匠	门 工具箱 男人 工人 棕色 修理 红色 维修 蓝色	锁匠|在|开门	Der Schlüsseldienst öffnet die Tür.	Мастер по замкам открывает дверь.	
+v_wworkc_23	装卸工	货车 箱子 男人 工人 帽子 推车 搬 重 灰色 送货	装卸工|在|搬|箱子	Der Lagerarbeiter trägt eine schwere Kiste.	Грузчик несёт тяжёлый ящик.	
+v_wworkc_24	配件工	男人 工人 架子 仓库 蓝色 工厂 比较 换 库存	配件工|手|里|有|新|的|和|旧|的	Der Monteur vergleicht das neue Zahnrad mit dem alten.	Монтажник сравнивает новую шестерню со старой.	
+v_wworkc_26	鞋匠	鞋 锤子 皮鞋 男人 工人 棕色 修理 桌子 修补 维修	鞋匠|在|修理|皮鞋	Der Schuster repariert einen Lederschuh.	Сапожник чинит ботинок.	
+v_wworkc_38	测绘	男人 工人 草地 测量 红色 工程师 看	他们|在|测绘|这|块|草地	Sie vermessen das Grundstück genau.	Они делают замеры на участке.	
+v_wworkc_39	修补	屋顶 男人 工人 棕色 修理 铺设 危险 维修	工人|在|修补|屋顶	Der Dachdecker bessert das Dach aus.	Кровельщик подправляет крышу.	
+v_wschoolb_7	实习生	咖啡 文件 办公室 男人 女人 工作 忙 实习 椅子 拿 桌子 上司 加班 兼职	实习生|今天|很|忙	Der Praktikant trägt Ordner und Kaffee.	Практикант несёт папки и кофе.	
+v_wschoolb_21	实习	咖啡 文件 办公室 男人 女人 工作 忙 实习生 椅子 拿 桌子 上司 加班 兼职	他|在|公司|实习	Das Praktikum im Büro ist anstrengend.	Практика в офисе бывает трудной.	
+v_wfamc_4	上司	西装 办公室 会议 男人 女人 椅子 桌子 同事 开会 领带 站 经理 坐	我|的|上司|在|说话	Der Vorgesetzte spricht mit seinen Mitarbeitern.	Начальник говорит с сотрудниками.	
+v_job_fire	消防员	火 火灾 窗户 水 男人 消防车 黄色 帽子 头盔 房子 橙色	消防员|在|灭火	Der Feuerwehrmann löscht das Feuer.	Пожарный тушит огонь.	
+v_job_photog	摄影师	新郎 新娘 照相机 拍照 男人 女人 结婚 裙子 西装 拍 摄影	摄影师|给|他们|拍照	Der Fotograf fotografiert das Brautpaar.	Фотограф снимает жениха и невесту.	
+v_wverba_50	服务	服务员 妈妈 桌子 餐厅 饭馆 盘子 女人 男人 椅子 坐 绿色 给 吃 帮助	服务员|在|为|妈妈|服务	Der Kellner bedient Mama.	Официант обслуживает маму.	
+v_wverba_51	分开	弟弟 球 红色 蓝色 桌子 男孩儿 孩子 分离 分类	弟弟|把|红|球|和|蓝|球|分开	Der kleine Bruder trennt die roten und die blauen Kugeln.	Младший брат разъединяет красные и синие шарики.	
+v_wverbb_96	分离	弟弟 球 红色 蓝色 桌子 男孩儿 孩子 分开 分类	红|球|和|蓝|球|分离|了	Die roten Kugeln werden von den blauen getrennt.	Младший брат разделяет шарики по цвету.	
+v_wverba_52	坚持	姐姐 跑步 下雨 雨 累 女人 黄色 努力 雨天 疲惫 坐 难过	姐姐|坚持|跑|到|终点	Die große Schwester hält trotz Regen durch.	Идёт дождь, но старшая сестра не сдаётся.	
+v_wverba_53	表演	弟弟 舞台 球 孩子 男孩儿 红色 鼓掌 坐 看 演员 观看 高兴	弟弟|在|台|上|表演	Der kleine Bruder führt auf der Bühne ein Kunststück auf.	Младший брат исполняет на сцене свой номер.	
+v_whsk3a_7	起来	妹妹 爬 女孩儿 孩子 粉色 摔倒 地上	妹妹|自己|从|地上|起来	Die kleine Schwester steht vom Boden auf.	Младшая сестра встаёт с пола.	both
+v_wverba_49	记住	姐姐 花 花盆 想 女人 女孩儿 黄色 记得 知道 忘记 想知道 找到	姐姐|记住|了|钥匙|在|哪里	Die große Schwester merkt sich, wo der Schlüssel liegt.	Старшая сестра запоминает, где лежит ключ.	
+v_whsk3a_11	记得	姐姐 花 花盆 想 女人 女孩儿 黄色 记住 知道 忘记 想象 考虑 找到	姐姐|记得|钥匙|在|花盆|下面	Die große Schwester erinnert sich, wo der Schlüssel ist.	Старшая сестра помнит, где ключ.	
+v_fd_cola	可乐	- 饮料 杯子 冰 红色 棕色	我|要|一|杯|可乐	Die Cola ist kalt, mit viel Eis.	Кола холодная, в ней много льда.	
+v_zm_juice	果汁	- 饮料 杯子 橙子 橙色 水果	这|杯|果汁|是|橙色|的	Der Saft ist frisch gepresst.	Сок свежий, из апельсинов.	
+v_zm_milk	牛奶	- 饮料 杯子 白色 羊奶 全脂牛奶 脱脂牛奶	我|每天|早上|喝|牛奶	Die Milch ist in der Flasche und im Glas.	Молоко в бутылке и в стакане.	
+v_zm_tea	茶	- 饮料 茶壶 热	这|杯|茶|很|热	Der Tee kommt heiß aus der Kanne.	Горячий чай льётся из чайника.	
+v_zm_coffee	咖啡	- 饮料 热 棕色 白色 热巧克力	这|杯|咖啡|很|香	Der Kaffee ist heiß und stark.	Кофе горячий и крепкий.	
+v_zm_wine	葡萄酒	- 饮料 杯子 红色	晚上|他们|喝|葡萄酒	Der Wein ist rot.	Это красное вино.	
+v_whsk3a_175	饮料	- 杯子 果汁 可乐 牛奶 水 五 柠檬 汽水	这里|有|五|杯|饮料	Such dir ein Getränk aus.	Выбери себе напиток.	
+v_zk_cup	杯子	- 红色	这个|杯子|是|红色|的	Die Tasse ist rot und leer.	Эта чашка красная и пустая.	
+v_zk_bowl	碗	- 蓝色 白色	这个|碗|很|漂亮	Die Schüssel hat ein blaues Muster.	Миска с синим узором.	
+v_zk_plate	盘子	- 白色 圆形	盘子|是|白色|的	Der Teller ist weiß und rund.	Тарелка белая и круглая.	
+v_zk_bottle	瓶子	- 绿色	这个|瓶子|是|绿色|的	Die Flasche ist aus grünem Glas.	Бутылка из зелёного стекла.	
+v_zk_kettle	水壶	- 灰色 茶壶	我|用|水壶|烧水	Der Wasserkocher ist aus Metall.	Чайник сделан из металла.	
+v_kt_dishwasher	洗碗机	- 盘子 杯子 碗 灰色 橱柜 冰箱	洗碗机|里|有|很多|盘子	Die Spülmaschine ist voll mit Geschirr.	Посудомоечная машина полна посуды.	
+v_kt_hood	抽油烟机	- 锅 炉子 烤箱 厨房 灰色	抽油烟机|在|锅|上面	Die Dunstabzugshaube hängt über dem Herd.	Вытяжка висит над плитой.	
+v_zk_fridge	冰箱	- 苹果 碗 橙子 红色 水果 肉 门	冰箱|里|有|很多|吃|的	Der Kühlschrank ist offen und gut gefüllt.	Холодильник открыт, в нём много еды.	
+v_zk_cupboard	橱柜	- 棕色 架子 衣柜	橱柜|里|有|盘子|和|杯子	Der Schrank ist offen, darin stehen Teller und Tassen.	Шкаф открыт, в нём тарелки и чашки.	
+v_zk_spoon	勺子	- 灰色	我|用|勺子|喝|汤	Der Löffel ist für die Suppe.	Это ложка для супа.	
+v_zk_fork	叉子	- 灰色	我|用|叉子|吃|蛋糕	Die Gabel hat vier Zinken.	Это вилка с четырьмя зубцами.	
+v_zk_knife	刀子	- 灰色	我|用|刀子|切|面包	Das Messer ist nicht sehr scharf.	Этот нож не очень острый.	
+v_zk_chopsticks	筷子	- 棕色 二	我|会|用|筷子|吃饭	Die Essstäbchen sind aus Holz.	Палочки для еды сделаны из дерева.	
+v_zk_pot	锅	- 红色	红色|的|锅|很|大	Der Topf ist rot und hat einen Deckel.	Красная кастрюля с крышкой.	
+v_zk_pan	平底锅	- 黑色	我|用|平底锅|做|鸡蛋	Die Pfanne ist schwarz und noch leer.	Чёрная сковорода пока пустая.	
+v_kt_cleaver	菜刀	- 灰色 棕色 切	菜刀|又|大|又|重	Das Küchenmesser ist groß und breit.	Кухонный нож большой и широкий.	
+v_kt_board	砧板	- 蔬菜 胡萝卜 切 棕色 橙色 绿色	砧板|上|有|切|好|的|蔬菜	Das Schneidebrett liegt voll mit klein geschnittenem Gemüse.	Разделочная доска, на ней нарезанные овощи.	
+v_kt_opener	开瓶器	- 瓶子 饮料 可乐 棕色 打开 开	我|用|开瓶器|打开|瓶子	Der Flaschenöffner macht die Flasche auf.	Открывалка открывает бутылку.	
+v_kt_blender	搅拌机	- 水果 香蕉 红色 草莓 果汁 蓝莓	搅拌机|里|有|很多|水果	Der Mixer ist voll mit Obst.	Блендер полон фруктов и ягод.	
+v_kt_measure	量杯	- 水 蓝色	量杯|里|有|一半|水	Der Messbecher ist halb voll mit Wasser.	Мерный стакан наполовину полон воды.	
+v_kt_oven	烤箱	- 蛋糕 热 橙色 面包 灰色 炉子	蛋糕|在|烤箱|里	Der Backofen ist heiß, der Kuchen ist fast fertig.	Духовка горячая, пирог почти готов.	
+v_wnatureb_1	江	- 桥 船 水 河 河流 蓝色 海 轮船 大	这|条|江|很|宽	Der Strom ist breit, große Schiffe fahren darauf.	Это большая река, по ней плывут корабли.	
+v_wnaturec_8	湖泊	- 树 水 山 森林 湖 草地 蓝色 绿色 丘陵 水库 平原	湖泊|周围|有|很多|树	Der See liegt mitten im Wald.	Озеро лежит среди леса.	
+v_wnaturec_2	水库	- 水 河 湖 瀑布 江 蓝色 绿色 湖泊 灰色 洪水	水库|里|有|很多|水	Der Stausee ist voll, das Wasser fließt durch die Mauer.	Водохранилище полное, вода идёт через плотину.	
+v_wnatureb_2	泉水	- 石头 树 森林 水 瀑布 溪流 河 绿色 河流	森林|里|有|泉水	Die Quelle liegt zwischen den Steinen im Wald.	Родник бьёт из камней в лесу.	
+v_na_cliff	悬崖	- 海 石头 草 草地 海洋 海岸 水 高 蓝色 危险 棕色 山	悬崖|下面|是|大海	Die Klippe fällt steil ins Meer ab.	Крутой утёс стоит над морем.	
+v_na_coast	海岸	- 海 沙滩 灯塔 石头 海边 海洋 水 蓝色 半岛 悬崖 岛屿	海岸|上|有|一座|灯塔	Die Küste hat einen Leuchtturm.	Побережье с маяком очень красивое.	
+v_wnaturec_14	海峡	- 海 船 水 蓝色 绿色 半岛 岛屿 江 海洋 渔场	船|在|海峡|中间	Die Meerenge ist schmal, ein Schiff fährt hindurch.	Пролив узкий, по нему идёт корабль.	
+v_na_range	山脉	- 山 雪 白色 灰色 冷 高 冰川 冬天	山脉|上|都|是|雪	Das Gebirge hat viele weiße Gipfel.	Высокие горы покрыты снегом.	
+v_wnaturec_1	高原	- 牛 云 草地 草 绿色 高 悬崖 山 草原 白色	高原|上|有|三|头|牛	Die Hochebene liegt über den Wolken.	Плоскогорье лежит выше облаков.	
+v_wnaturec_5	平原	- 绿色 黄色 农场 草地 棕色 草原	这|片|平原|很|大	Die Ebene ist flach und voller Felder.	Равнина плоская, на ней много полей.	
+v_wnaturec_6	丘陵	- 绿色 草地 山 草原 平原 山脉	丘陵|都|是|绿色|的	Das Hügelland ist grün, so weit man sieht.	Зелёная холмистая местность тянется до горизонта.	
+v_wnaturec_7	沼泽	- 树 水 草 沼泽地 植物 棕色 绿色 森林 湖泊 木头	沼泽|里|有|三|只|青蛙	Der Sumpf ist voller Frösche.	В этом месте болото, здесь живут лягушки.	
+v_wnaturec_16	沼泽地	- 树 水 草 沼泽 植物 棕色 绿色 森林 湖泊 木头	这|片|沼泽地|很|危险	Das Moor ist nass und gefährlich.	Торфяник мокрый и опасный.	
+v_wnaturec_17	渔场	- 海 船 鱼 网 水 海洋 蓝色 红色 钓鱼	渔场|里|有|很多|鱼	Das Fischfanggebiet ist voller Boote.	Рыбный промысел: в море много лодок.	
+v_spc_north	北极	- 冰 熊 海 雪 冷 晚上 白色 动物 冰川 绿色 北冰洋 星星	北极|非常|冷	Der Nordpol ist die Heimat der Eisbären.	Северный полюс — дом белых медведей.	
+v_spc_south	南极	- 冰 企鹅 海 雪 冷 白色 动物 冰川 南冰洋 鸟	南极|有|很多|企鹅	Der Südpol ist weit weg, dort leben Pinguine.	Южный полюс далеко, там живут пингвины.	
+v_zn_wind	风	- 树 树叶 风天 刮风 绿色 灰色 阴天	今天|的|风|很|大	Der Wind biegt den Baum.	Ветер гнёт дерево.	
+v_dis_hail	冰雹	- 汽车 云 冰 蓝色 坏 危险 车坏了	冰雹|打破|了|车窗	Der Hagel beschädigt das Auto.	Град повредил машину.	
+v_dis_quake	地震	- 房子 街道 路 危险 坏	地震|以后|路|坏|了	Das Erdbeben hat die Straße aufgerissen.	Землетрясение разрушило дорогу.	
+v_dis_tornado	龙卷风	- 房子 云 风 危险 灰色 农场	龙卷风|非常|危险	Der Tornado reißt ein Haus mit.	Торнадо уносит дом.	
+v_wnaturec_11	飓风	- 地球 云 蓝色 白色 海 行星 海洋	飓风|从|太空|看|很|大	Der Hurrikan ist aus dem Weltall zu sehen.	Ураган виден из космоса.	
+v_dis_flood	洪水	房子 水 屋顶 坐 蓝色 危险 海 男人 海啸 难过	洪水|来|的|时候|他|在|屋顶|上	Die Überschwemmung reicht bis zu den Dächern.	Наводнение: вода дошла до крыш.	
+v_dis_fire	火灾	- 火 房子 红色 危险 热 橙色 屋顶 窗户	这|家|发生|了|火灾	Der Brand hat das ganze Haus erfasst.	Сильный пожар охватил весь дом.	
+v_dis_avalanche	雪崩	- 雪 山 白色 冷 危险 山脉 冬天 泥石流 山体滑坡	山|上|发生|了|雪崩	Die Lawine rollt ins Tal.	Лавина катится в долину.	
+v_dis_drought	干旱	- 树 沙漠 棕色 热 河 路 干燥 干	干旱|的|时候|河|里|没有|水	Die Dürre hat den Fluss ausgetrocknet.	Засуха высушила реку.	
+v_zn_rainday	雨天	姐姐 伞 雨 下雨 水坑 黄色 雨衣 雨鞋 雷阵雨 阴天 灰色 女人 走路	雨天|出门|要|带|伞	Der Regentag ist grau, nur ein Schirm ist gelb.	Дождливая погода: все идут с зонтами.	
+v_zn_snowday	雪天	爸爸 雪 下雪 冬天 冬 房子 冷 眼镜 男人 蓝色 白色	雪天|爸爸|在|门口|铲|雪	Der Schneetag macht Papa viel Arbeit.	Снежная погода: папа чистит дорожку.	
+v_wnaturea_2	风天	爷爷 帽子 树 风 刮风 树叶 男人 老人 草地 外套 棕色 风衣	风天|爷爷|的|帽子|要|飞|了	Bei so windigem Wetter hält Opa seinen Hut fest.	Ветреная погода: дедушка держит шляпу.	
+v_zn_windy	刮风	爷爷 帽子 树 风 风天 树叶 男人 老人 草地 外套 棕色 风衣	外面|在|刮风	Draußen ist es windig, Opa hält seinen Hut fest.	Сегодня ветрено, дедушка держит шляпу.	
+v_zn_storm	雷阵雨	哥哥 雨 下雨 闪电 云 晚上 跑步 阴天 雨天 男人 天气	哥哥|遇到|了|雷阵雨	Das Gewitter kommt, der große Bruder rennt nach Hause.	Началась гроза, старший брат бежит домой.	
+v_wnaturec_15	潮汐	- 海 船 码头 水 蓝色 海岸 渔场 棕色	这里|每天|都|有|潮汐	Die Gezeiten sieht man gut im Hafen.	Прилив и отлив хорошо видны в гавани.	
+v_whsk3a_170	环境	姐姐 垃圾 树 河 森林 孩子 草地 保护 河流 山 帮忙 绿色 黄色 公园 鸟	我们|一起|保护|环境	Die Umwelt braucht unsere Hilfe, wir sammeln Müll.	Окружающая среда важна: мы собираем мусор.	both
+v_zf_tomato	西红柿	- 红色 水果	我|喜欢|吃|西红柿	Die Tomate ist rot und saftig.	Помидор красный и сочный.	
+v_zf_cucumber	黄瓜	- 绿色	黄瓜|是|绿色|的	Die Gurke ist lang und grün.	Огурец длинный и зелёный.	
+v_zf_carrot	胡萝卜	- 橙色 绿色	胡萝卜|是|橙色|的	Die Karotte ist orange.	Морковь оранжевая и хрустящая.	
+v_zf_mushroom	蘑菇	- 棕色 四	这里|有|四|个|蘑菇	Der Pilz hat einen braunen Hut.	Гриб с коричневой шляпкой.	
+v_zf_eggplant	茄子	- 紫色	茄子|是|紫色|的	Die Aubergine ist violett.	Баклажан фиолетовый и блестящий.	
+v_zf_pepper	辣椒	- 红色 辣	辣椒|非常|辣	Die Chili ist rot und sehr scharf.	Красный перец чили очень острый.	
+v_fv_pineapple	菠萝	- 水果 黄色 橙色 绿色	菠萝|又|酸|又|甜	Die Ananas hat grüne Blätter.	Ананас с зелёными листьями.	
+v_zf_lemon	柠檬	- 水果 黄色 酸 柚子	柠檬|很|酸	Die Zitrone ist gelb und sauer.	Лимон жёлтый и кислый.	
+v_zf_strawberry	草莓	- 水果 红色	草莓|很|甜	Die Erdbeere ist rot und süß.	Клубника красная и сладкая.	
+v_zf_grapes	葡萄	- 水果 紫色	葡萄|是|紫色|的	Die Weintraube ist dunkel und süß.	Виноград тёмный и сладкий.	
+v_fd_beef	牛肉	- 肉 牛 红色 砧板 羊肉	我|买|了|一块|牛肉	Das Rindfleisch liegt auf dem Brett.	Говядина лежит на доске.	
+v_fd_chicken	鸡肉	- 肉 鸡 盘子 棕色 鸭肉 鹅肉	盘子|里|有|鸡肉	Das Hähnchenfleisch ist knusprig gebraten.	Курятина хорошо прожарена.	
+v_fd_fishmeat	鱼肉	- 鱼 肉 砧板 橙色 粉色	鱼肉|很|新鲜	Das Fischfleisch ist ganz frisch.	Рыбное мясо совсем свежее.	
+v_fd_shrimp	虾	- 橙色 动物	这|只|虾|很|大	Die Garnele hat lange Fühler.	Креветка с длинными усами.	
+v_fd_crab	蟹	- 红色 动物	蟹|是|红色|的	Die Krabbe hat zwei große Scheren.	Краб с большими клешнями.	
+v_fd_ham	火腿	- 肉 粉色	早饭|我|吃|面包|和|火腿	Der Schinken ist schon angeschnitten.	Ветчина уже нарезана.	
+v_fd_sausage	香肠	- 肉 棕色 三	这里|有|三|根|香肠	Die Wurst schmeckt gut vom Grill.	Колбаса с гриля очень вкусная.	
+v_fd_butter	黄油	- 刀子 黄色 盘子	我|切|一块|黄油	Die Butter ist weich und gelb.	Сливочное масло мягкое и жёлтое.	
+v_fd_yogurt	酸奶	- 勺子 白色 奶油	这个|酸奶|里|有|草莓	Der Joghurt schmeckt nach Erdbeeren.	Йогурт с клубникой очень вкусный.	
+v_zm_egg	鸡蛋	- 黄色 棕色 白色	我|早上|吃|两个|鸡蛋	Das Ei ist aufgeschlagen.	Одно яйцо разбито.	
+v_zm_cake	蛋糕	- 盘子 点心 奶油 白色	我|吃|一块|蛋糕	Der Kuchen ist schon angeschnitten.	Торт уже нарезан.	
+v_zm_noodles	面条	- 热 汤 午饭 晚饭	这|碗|面条|很|热	Die Nudeln sind noch ganz heiß.	Лапша в миске ещё горячая.	
+v_zm_water	水	- 杯子 蓝色 饮料 苏打水	我|每天|喝|很多|水	Das Wasser ist klar und kalt.	Вода в стакане чистая и холодная.	
+v_fd_mineral	矿泉水	- 饮料 蓝色 山 苏打水	我|买|了|一|瓶|矿泉水	Das Mineralwasser ist in der Flasche.	Минеральная вода в бутылке.	
+v_job_electric	电工	男人 工人 螺丝刀 电线 蓝色 手套 修理 工程师	电工|在|修理|电线	Der Elektriker prüft die Kabel.	Электрик проверяет провода.	
+v_job_carpenter	木匠	桌子 椅子 木头 男人 工人 蓝色 棕色	木匠|做|了|一|把|椅子	Der Tischler hobelt ein Brett.	Столяр строгает доску.	
+v_job_plumber	水管工	水槽 厨房 水 男人 工人 扳手 蓝色 修理 躺	水管工|躺|在|水槽|下面	Der Klempner repariert den Abfluss.	Сантехник чинит трубу.	
+v_job_tailor	裁缝	外套 西装 男人 衣服 缝纫 绿色	裁缝|在|做|一件|西装	Der Schneider näht eine Jacke.	Портной шьёт пиджак.	
+v_job_scientist	科学家	女人 桌子 眼镜 手套 白色 蓝色 医生 研究 化学	科学家|在|做|研究	Der Wissenschaftler arbeitet mit dem Mikroskop.	Учёный работает с микроскопом.	
+v_job_reporter	记者	男人 照相机 摄影师 灰色 紫色 新闻 面试	记者|在|问|他|问题	Der Journalist stellt ihm Fragen.	Журналист задаёт ему вопросы.	
+v_wverbc_37	溜冰	冰 滑冰 冬天	她|在|冰|上|溜冰	Sie läuft auf dem Eis Schlittschuh.	Она катается на коньках по льду.	
+v_wverbc_42	跌倒	石头 摔倒 滑倒 被绊倒	他|跌倒|了	Er stolpert über einen Stein und fällt hin.	Он споткнулся о камень и упал.	
+v_whobbyb_1	高尔夫	球 草 高尔夫球 爷爷	爷爷|在|打|高尔夫	Opa spielt Golf auf dem grünen Rasen.	Дедушка играет в гольф на траве.	
