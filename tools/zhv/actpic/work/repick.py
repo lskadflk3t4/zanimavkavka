@@ -13,7 +13,12 @@ with sync_playwright() as pw:
         for l in cur:
             p=l.split();r=pg.evaluate(WJS,[sid,band,int(p[2])])
             if r['f']==p[3] and not r['bad']: kept.append(l);ws|=set(r['w'])
-        C=pg.evaluate(pick.JS,[sid,band,180]);poolw=set(w for c in C for w in c['w']);new=[];seen=set(ws);fps={l.split()[3] for l in kept}
+        C=pg.evaluate(pick.JS,[sid,band,180])
+        EW="""a=>{const [id,b,l]=a,sc=FZT.SCENES.find(x=>x.id===id),S0=FZT.S.set.band;FZT.raw(true);FZT.S.set.band=b;const r=l.map(s=>FZT.vis(FZT.gen(sc,s,[])).els.map(e=>e.word||e.role).filter(Boolean));FZT.S.set.band=S0;FZT.raw(false);return r}"""
+        if not any(c['w'] for c in C):   # 表情: the check reports no words, take the words of the cards
+            for c,w in zip(C,pg.evaluate(EW,[sid,band,[c['s'] for c in C]])): c['w']=w
+            ws=set(w for l in pg.evaluate(EW,[sid,band,[int(l.split()[2]) for l in kept]]) for w in l)
+        poolw=set(w for c in C for w in c['w']);new=[];seen=set(ws);fps={l.split()[3] for l in kept}
         while True:
             best=None;bs=0
             for c in C:

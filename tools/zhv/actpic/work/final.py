@@ -12,7 +12,10 @@ with sync_playwright() as p:
             if not x: bad.append((r[0],'no card'));continue
             want=r[c] if c else ''.join(r[3].split('|'))+'。';both='both' in r[6]
             if 'zh' in r[6] and c: continue
-            if both:
+            if r[6]=='alt':   # two pictures in turn
+                n[1]+=r[0] in on;q=[x[1][0],x[2][0]]
+                if not(x[1][1] and x[2][1] and want in q and q[0]!=q[1] and all(q)): bad.append((r[1],x))
+            elif both:
                 n[1]+=r[0] in on;new=[y for y in x[1:3] if y[1]];old=[y for y in x[1:3] if not y[1]]
                 if len(new)!=1 or len(old)!=1 or new[0][0]!=want or old[0][0]==want or not old[0][0]: bad.append((r[1],x))
             else:

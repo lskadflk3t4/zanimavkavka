@@ -102,7 +102,7 @@ face_7	惊讶	盒子 箱子 玩具 纸箱	爷爷|打开|盒子|很|惊讶	Opa ö
 face_9	疲惫	椅子 累 困 睡觉 眼镜	爸爸|下班|以后|很|疲惫	Nach der Arbeit ist Papa erschöpft.	После работы папа измотан.	
 face_16	困	睡衣 玩具 门 疲惫 累	弟弟|困|了|想|睡觉	Der kleine Bruder ist müde und will schlafen.	Младший брат сонный и хочет спать.	
 face_10	害羞	客人 门 妈妈 挥手	妹妹|见到|客人|很|害羞	Die kleine Schwester ist vor dem Gast schüchtern.	Младшая сестра стесняется гостя.	
-face_11	兴奋	跳 高兴 开心 快乐	弟弟|兴奋|地|跳|起来	Der kleine Bruder springt aufgeregt in die Luft.	Младший брат прыгает от восторга.	
+face_11	兴奋	跳 高兴 开心 快乐	弟弟|兴奋地|跳|起来	Der kleine Bruder springt aufgeregt in die Luft.	Младший брат прыгает от восторга.	
 face_14	饿	鸡肉 鸡 窗户 商店	哥哥|很|饿|想|吃|鸡肉	Der große Bruder ist hungrig und möchte Hähnchen essen.	Старший брат голоден и хочет курицу.	
 face_15	渴	水 杯子 桌子 热 累	姐姐|跑步|以后|很|渴	Nach dem Joggen ist die große Schwester durstig.	После пробежки старшая сестра хочет пить.	
 v_wemob_1	怀疑	盘子 巧克力 桌子 蛋糕 笑 椅子 弟弟	妈妈|怀疑|弟弟|吃|了|蛋糕	Mama ist misstrauisch und schaut den kleinen Bruder an.	Мама с подозрением смотрит на младшего брата.	
@@ -721,3 +721,143 @@ v_wcityb_1	办公楼	高楼 建筑物 办公室 电脑 工作 桌子 窗户 玻�
 v_wcityb_2	剧院	- 舞台 椅子 座位 红色 窗帘 戏剧 电影院 灯 阳台 金色 表演 建筑物 软座	剧院|里|有|很多|座位	Im Theater gibt es viele Sitzplätze.	В театре много мест.	
 v_wschoolb_14	戏剧	演员 舞台 城堡 剧院 男人 树 表演 帽子 窗帘 红色 历史 文学 文化	他们|在|演|戏剧	Sie spielen Theater.	Они показывают театр на сцене.	
 v_wcityb_4	平房	- 房子 草地 花园 房屋 窗户 门 花 屋顶 草 建筑物 住所 墙 小路 别墅 宅	平房|只有|一|层	Der Bungalow hat nur ein Stockwerk.	В одноэтажном доме только один этаж.	
+v_whomec_8	潮湿	- 墙 发霉 水 湿 脏 破旧 水坑 角 黑色 湿透	墙|很|潮湿|都|发霉|了	Die Wand ist feucht und schimmelig.	Стена влажная, и на ней плесень.	
+v_a_danger	危险	弟弟 悬崖 石头 害怕 担心 高 男孩儿 站 红色 孩子 难过 山	站|在|悬崖|上|很|危险	Es ist gefährlich, auf der Klippe zu stehen.	Стоять на краю обрыва опасно.	
+v_wadja_4	安全	爸爸 妹妹 汽车 座位 坐 照顾 照顾孩子 女孩儿 眼镜 孩子 帮忙 帮助 女儿 高兴 保护	坐|在|儿童座椅|上|很|安全	Im Kindersitz sitzt die kleine Schwester sicher.	В детском кресле младшая сестра в безопасности.	
+v_wadjb_4	强	男人 弯 弯曲 棍子 灰色 生气 体力 愤怒 拉 努力	他|很|强|能|弄弯|铁棍	Er ist so stark, dass er eine Eisenstange verbiegt.	Он такой сильный, что гнёт железный прут.	
+v_wadjb_8	弱	哥哥 哑铃 重 举重 累 锻炼 疲惫 男孩儿 举起 拿 热 努力 锻炼身体	哥哥|太|弱|了|举不起|哑铃	Der große Bruder ist zu schwach für die Hantel.	Старший брат слишком слабый для этой гантели.	
+v_bd_fat	胖	男人 毛衣 橙色 站 矮 肥 大	穿|橙色|毛衣|的|男人|很|胖	Der Mann im orangen Pullover ist dick.	Мужчина в оранжевом свитере толстый.	
+v_whomec_7	明亮	- 餐厅 桌子 椅子 餐桌 窗户 窗帘 植物 阳光 亮 房间 花瓶 花盆 晴天 宽敞 温馨 花 家具 光滑	餐厅|里|很|明亮	Das Esszimmer ist sehr hell.	Столовая очень светлая.	
+v_whomec_28	昏暗	- 灯 台灯 椅子 书架 桌子 床头柜 晚上 房间 黑色 暗 半夜 沙发 家具 恐惧	房间|里|很|昏暗|只有|灯|亮|着	Das Zimmer ist dunkel, nur eine Lampe brennt.	Комната тёмная, горит только лампа.	
+v_whomec_27	宽敞	妹妹 大 空 房间 窗户 地毯 沙发 高 女孩儿 跑步 跳舞 墙 灰色 客厅 粉色 大厅 孩子	这|个|房间|真|宽敞	Dieses Zimmer ist wirklich geräumig.	Эта комната очень просторная.	
+v_whomec_6	拥挤	爸爸 车太挤 公交车 巴士 乘客 多 站 眼镜 座位 男人 女人 满 灰色 坐 汽车 站台 地铁 没地方停车	爸爸|坐|的|公共汽车|很|拥挤	Papa fährt in einem überfüllten Bus.	Папа едет в переполненном автобусе.	
+v_wtransc_2	车太挤	爸爸 拥挤 公交车 巴士 乘客 多 站 眼镜 座位 男人 女人 满 灰色 坐 汽车 地铁	车太挤|爸爸|没有|座位	Der Bus ist zu voll, Papa hat keinen Sitzplatz.	В автобусе слишком тесно, папа едет стоя.	
+v_whomec_11	通风	- 窗户 窗帘 风 植物 花盆 开 打开 刮风 凉快 白色 房间 风天 吹	打开|窗户|房间|很|通风	Mit offenem Fenster ist das Zimmer gut belüftet.	С открытым окном комната хорошо проветриваемая.	
+v_whomec_29	闷热	妈妈 扇子 窗户 热 太阳 椅子 雨 坐 湿 女人 夏天 夏 潮湿 绿色 累 担心 下雨	天气|很|闷热|妈妈|在|扇扇子	Der Tag ist schwül, Mama fächelt sich Luft zu.	День душный, мама обмахивается веером.	
+v_a_clean	干净	弟弟 手 白色 洗 高兴 手指 男孩儿 笑 开心 T恤衫 新 裤子 红色 十 微笑	弟弟|的|手|很|干净	Die Hände des kleinen Bruders sind sauber.	Руки у младшего брата чистые.	
+v_a_heavy	重	爸爸 石头 搬 举重 累 举起 眼镜 灰色 硬 拿 箱子 大 抱 弱 移动	石头|太|重|了|爸爸|搬不动	Der Stein ist so schwer, dass Papa ihn kaum tragen kann.	Камень такой тяжёлый, что папа еле его несёт.	
+v_a_light	轻	妹妹 枕头 白色 手指 女孩儿 举起 软 高兴 笑 粉色 连衣裙 指 举重	这|个|枕头|真|轻	Das Kissen ist ganz leicht.	Подушка очень лёгкая.	
+v_a_fast	快	- 动物 跑步 草地 草 猫 老虎 黄色 赛跑 草原 圆点	猎豹|跑|得|很|快	Der Gepard ist sehr schnell.	Гепард очень быстрый.	
+v_a_slow	慢	- 动物 路 草 小路 爬 棕色 绿色	蜗牛|和|乌龟|都|很|慢	Die Schnecke und die Schildkröte sind langsam.	Улитка и черепаха медленные.	
+v_a_tall	高	男人 孩子 矮 看 橙色 毛衣 男孩儿 小 站 大 爸爸 儿子	这|个|男人|很|高	Dieser Mann ist sehr groß.	Этот мужчина очень высокий.	zh
+v_whomec_30	温馨	- 客厅 狗 沙发 火 蜡烛 茶 桌子 地毯 杯子 毯子 暖和 睡觉 砖 舒服 舒适 咖啡 房间 照片 安静 动物 热 棕色	客厅|很|温馨|狗|在|睡觉	Das Wohnzimmer ist gemütlich, der Hund schläft.	Гостиная очень уютная, собака спит.	
+v_whomec_31	简陋	- 灯 床 箱子 纸箱 房间 毯子 空 墙 地板 脏 破旧 旧 亮	这|个|房间|很|简陋|只有|一张|床垫	Das Zimmer ist einfach, es gibt nur eine Matratze.	Комната простая, в ней только матрас.	
+v_whsk3a_174	方便	奶奶 车站 公交车站 商店 长椅 邮筒 门 走 走路 老人 紫色 街道 出去 房子 离开 近 街上 附近 旁边 路边	奶奶|住|在|这里|很|方便	Oma wohnt praktisch: Laden und Bus sind gleich nebenan.	Бабушка живёт в удобном месте: магазин и автобус рядом.	zh both
+v_whsk3a_14	坏	- 手机 破 裂 黑色 碎 差 屏幕 断 旧 破旧	手机|坏|了|屏幕|也|碎|了	Das Handy ist kaputt, das Display hat Risse.	Телефон сломан, экран разбит.	zh
+v_whsk3a_146	差	- 手机 破 裂 黑色 碎 坏 屏幕 断 旧 破旧	这|个|手机|的|质量|很|差	Die Qualität dieses Handys ist schlecht.	Качество этого телефона плохое.	both
+v_whsk3a_187	有名	男人 纸 拍照 墨镜 照相机 手机 笔记本 笑 多 演员 歌手 高兴 女人 喜欢 崇拜 欢迎 西装 拥挤 热闹 兴奋 摄影 眼镜 拍 要求	他|很|有名|大家|都|想|要|签名	Er ist berühmt, alle wollen ein Autogramm.	Он знаменитый, все хотят автограф.	
+v_whsk3a_72	重要	保安 警察 玻璃 保护 站 金色 安全 帽子 男人 红色 博物馆 灰色 贵 展示 陈列 展览馆 枕头	这|把|钥匙|非常|重要	Dieser Schlüssel ist sehr wichtig.	Этот ключ очень важный.	both
+v_whomeb_9	楼层	- 层 楼 建筑物 高楼 办公楼 橙色 窗户 灰色 公寓 高	橙色|的|楼层|在|中间	Das orange Stockwerk ist in der Mitte.	Оранжевый этаж находится посередине.	
+v_dir_straight	直走	- 往前走 一直 汽车 路口 路 马路 红色 开车 街道 前面 向 走	汽车|在|路口|直走	Das Auto fährt an der Kreuzung geradeaus.	Машина едет через перекрёсток прямо.	
+v_wtransa_4	往前走	- 直走 一直 汽车 路口 路 马路 红色 开车 街道 前面 向 走	到|了|路口|往前走	An der Kreuzung nach vorne gehen.	На перекрёстке идти вперёд.	both
+v_whsk3a_55	一直	- 直走 往前走 汽车 路口 路 马路 红色 开车 街道 前面 向 走	汽车|一直|往前|开	Das Auto fährt die ganze Zeit geradeaus.	Машина всё время едет прямо.	zh both
+v_dir_uturn	掉头	- 汽车 路 马路 红色 开车 转 拐弯 倒退 左转 弯 街道 往后走 回	汽车|在|路|上|掉头	Das Auto wendet auf der Straße.	Машина разворачивается на дороге.	
+v_wtransa_5	往后走	- 倒退 汽车 红色 停车 停车场 开车 路 马路 向 后面	汽车|往后走|了|一点儿	Das Auto fährt ein Stück zurück.	Машина немного отъехала обратно.	zh both
+v_wverbc_2	倒退	- 往后走 汽车 红色 停车 停车场 开车 路 马路 向 后面	红色|的|汽车|在|倒退	Das rote Auto fährt rückwärts.	Красная машина едет назад.	
+v_wtransc_3	拐弯	自行车 骑自行车 骑 路 弯曲 头盔 山 丘陵 草 草地 转 弯 男人 锻炼 马路 自行车头盔 小路 左转 右转 快 锻炼身体	他|骑|着|自行车|拐弯	Er fährt mit dem Rad um die Kurve.	Он едет на велосипеде по повороту.	zh
+v_wverbb_26	转	自行车 骑自行车 骑 路 弯曲 头盔 山 丘陵 草 草地 拐弯 弯 男人 锻炼 马路 自行车头盔 小路 左转 右转 快 锻炼身体	前面|的|路|要|转弯	Vorne macht die Straße eine Kurve.	Впереди дорога поворачивает.	zh both
+v_wtransc_4	靠右	- 汽车 路 马路 红色 右边 开车 草地 直走 往前走 街道 一直	汽车|靠右|行驶	Das Auto hält sich rechts.	Машина держится правой стороны.	
+v_wtransc_5	靠左	- 汽车 路 马路 红色 左边 开车 草地 直走 往前走 街道 一直	汽车|靠左|行驶	Das Auto hält sich links.	Машина держится левой стороны.	
+v_dir_north	北方	- 指南针 橙色 圆形 灰色 指 星形	橙色|的|箭头|指|着|北方	Der orange Pfeil zeigt nach Norden.	Оранжевая стрелка показывает на север.	
+v_dir_south	南	- 指南针 橙色 圆形 灰色 指 星形	橙色|的|箭头|指|着|南边	Der orange Pfeil zeigt nach Süden.	Оранжевая стрелка показывает на юг.	
+v_dir_east	东	- 指南针 橙色 圆形 灰色 指 星形	橙色|的|箭头|指|着|东边	Der orange Pfeil zeigt nach Osten.	Оранжевая стрелка показывает на восток.	
+v_dir_west	西	- 指南针 橙色 圆形 灰色 指 星形	橙色|的|箭头|指|着|西边	Der orange Pfeil zeigt nach Westen.	Оранжевая стрелка показывает на запад.	
+v_wtransa_7	走这条路	- 森林 树 小路 路 脚印 松树 草 右转 往右走 拐弯 走路 靠右 绿色 路口 选择	去|森林|里|走这条路	Wir nehmen diesen Weg in den Wald.	В лес мы идём этой дорогой.	
+v_wcolb_1	粗的	- 树 棕色 树皮 木头	这|棵|棕色|的|树|是|粗的	Der braune Baum ist dick.	Коричневое дерево толстое.	
+v_wcolb_2	细的	- 树 棕色 木头 树皮	这|棵|棕色|的|树|是|细的	Der braune Baum ist dünn.	Коричневое дерево тонкое.	
+v_wcolc_1	弯曲	- 路 山 丘陵 草地 绿色 马路 小路 弯 远 草 长 拐弯 草原	山|里|的|路|很|弯曲	Die Straße in den Bergen ist stark gebogen.	В горах дорога изогнутая.	
+v_wcolc_2	尖的	- 铅笔 黄色 笔 长 细的 灰色 银色 扎手	铅笔|和|针|都|是|尖的	Der Bleistift und die Nadel sind spitz.	Карандаш и игла острые.	
+v_wcolc_3	扁平	- 盘子 扁 平 面包 蛋糕 圆形 棕色 点心 早餐 早饭 椭圆形 椭圆	盘子|里|的|饼|很|扁平	Der Pfannkuchen ist sehr flach.	Блин очень плоский.	
+v_wcolc_4	光滑	- 球 黑色 圆形 球体 亮 滑 硬 玻璃	黑色|的|球|很|光滑	Die schwarze Kugel ist sehr glatt.	Чёрный шар очень гладкий.	
+v_wcolc_5	粗糙	- 树皮 树 棕色 木头 裂 干 干燥 旧 皱	树皮|很|粗糙	Die Baumrinde ist sehr rau.	Кора дерева очень шершавая.	
+v_whsk3a_32	绿	- 绿色 树叶 T恤衫 衣服 动物 深绿 浅绿色 植物 短袖T恤	青蛙|和|树叶|都|是|绿|的	Der Frosch und das Blatt sind grün.	Лягушка и лист зелёные.	
+v_whsk3a_163	蓝	- 蓝色 鸟 球 T恤衫 衣服 动物 深蓝色 短袖T恤 天蓝色	小鸟|和|球|都|是|蓝|的	Der Vogel und der Ball sind blau.	Птица и мяч синие.	
+v_wcola_1	雪白	- 兔子 树 雪 冬天 白色 雪天 动物 冬 冷 下雪 可爱	兔子|和|树|都|是|雪白|的	Der Hase und der Baum sind schneeweiß.	Заяц и дерево белоснежные.	
+v_sh_square	方形	- 正方形 蓝色 蓝 长方形	这|个|方形|是|蓝色|的	Die blaue Form ist quadratisch.	Эта синяя фигура — квадратная.	
+v_sh_oval	椭圆形	- 椭圆 蓝色 蓝 圆形	椭圆形|像|一个|鸡蛋	Das Oval sieht aus wie ein Ei.	Овал похож на яйцо.	
+v_whsk3a_123	容易	妹妹 玩具 箱子 玩 玩游戏 游戏 简单 放 球 女孩儿 木头 坐 积木 粉色 圆形 合适 孩子	这|个|游戏|很|容易	Dieses Spiel ist leicht.	Это лёгкая игра.	both
+v_whsk3a_124	简单	妹妹 玩具 箱子 玩 玩游戏 游戏 容易 放 球 女孩儿 木头 坐 积木 粉色 圆形 合适 孩子	这|个|玩具|很|简单	Dieses Spielzeug ist ganz einfach.	Эта игрушка очень простая.	both
+v_wadjb_7	复杂	- 管子 电线 颜色 乱 工厂 圆形 困难 难 机械厂	这|台|机器|很|复杂	Diese Maschine ist sehr kompliziert.	Этот механизм очень сложный.	
+v_whsk3a_111	奇怪	哥哥 猫 帽子 靴子 惊讶 街上 怀疑 走路 街道 问 男孩儿 看 动物 走	哥哥|觉得|这|只|猫|很|奇怪	Der große Bruder findet die Katze seltsam.	Эта странная кошка удивила старшего брата.	
+v_whsk3a_119	可爱	- 猫 杯子 盘子 小 动物 咖啡 茶 颜色 眼睛 毛茸茸 里面	杯子|里|的|小猫|真|可爱	Das Kätzchen in der Tasse ist wirklich süß.	Котёнок в чашке очень милый.	
+v_whsk3a_128	聪明	妹妹 拼图 惊讶 玩 桌子 高兴 玩游戏 女孩儿 粉色 笑 男人 女人 开心 游戏 羡慕 孩子	妹妹|真|聪明|拼图|快|拼好|了	Die kleine Schwester ist klug, das Puzzle ist fast fertig.	Младшая сестра умная, пазл почти готов.	
+v_whsk3a_171	新鲜	- 苹果 水果 烂 红色 枯 皱 树叶 旧 坏 比较	左边|的|苹果|很|新鲜	Der linke Apfel ist frisch.	Левое яблоко свежее.	
+face_0	高兴	开心 快乐 满意 笑 微笑 女孩儿	妹妹|高兴地|笑|了	Die kleine Schwester ist froh und lächelt.	Младшая сестра радостная и улыбается.	alt
+face_1	开心	高兴 快乐 笑 男孩儿	弟弟|开心地|大笑	Der kleine Bruder ist fröhlich und lacht laut.	Младший брат весёлый и громко смеётся.	alt
+face_19	满意	高兴 开心 微笑 笑 满足 困 疲惫 老人	奶奶|满意地|笑|了	Oma ist zufrieden und lächelt.	Бабушка довольна и улыбается.	alt
+face_2	难过	哭 悲伤 失望 担心 女孩儿	姐姐|难过地|哭|了	Die große Schwester ist traurig, ihr kommen die Tränen.	Старшей сестре грустно, у неё слёзы на глазах.	alt
+face_3	悲伤	哭 难过 女人	妈妈|悲伤地|大哭	Mama ist sehr traurig und weint laut.	Мама очень грустная и громко плачет.	alt
+face_12	失望	眼镜 疲惫 困 累 难过 无聊	爸爸|失望地|叹气	Papa ist enttäuscht und seufzt.	Папа разочарован и вздыхает.	alt
+face_4	生气	愤怒 女人	妈妈|生气地|看|着|我们	Mama ärgert sich und schaut uns streng an.	Мама сердится и строго смотрит на нас.	alt
+face_5	愤怒	生气 喊叫 胡子 红色 老人	爷爷|愤怒地|大喊	Opa ist wütend und schreit.	Дедушка очень злой и кричит.	alt
+face_6	害怕	恐惧 惊讶 担心 紧张 喊叫 女孩儿	妹妹|害怕|得|大叫	Die kleine Schwester hat Angst und schreit.	Младшая сестра боится и кричит.	alt
+face_7	惊讶	嘴巴 嘴 口 男孩儿	弟弟|惊讶地|张开|嘴	Der kleine Bruder ist überrascht, sein Mund steht offen.	Младший брат удивлён и открыл рот.	alt
+face_8	紧张	担心 害怕 指甲 手 男孩儿	哥哥|很|紧张|咬|着|指甲	Der große Bruder ist nervös und kaut an den Nägeln.	Старший брат нервничает и грызёт ногти.	alt
+face_13	担心	害怕 紧张 牙痛 老人 疼	奶奶|很|担心|爷爷	Oma macht sich Sorgen um Opa.	Бабушка беспокоится о дедушке.	alt
+v_a_hot	热	爸爸 眼镜 毛巾 布 累 红色 手 蓝色 疲惫 擦	爸爸|热|得|出汗|了	Papa ist es zu heiß, er schwitzt.	Папе жарко, он вспотел.	zh
+face_18	热	爸爸 眼镜 毛巾 布 累 红色 手 蓝色 疲惫 擦	爸爸|热|得|出汗|了	Papa ist es zu heiß, er schwitzt.	Папе жарко, он вспотел.	zh
+v_a_cold	冷	妹妹 帽子 围巾 冬天 冬 害怕 粉色 女孩儿 紧张	妹妹|冷|得|发抖	Der kleinen Schwester ist kalt, sie zittert.	Младшей сестре холодно, она дрожит.	zh
+face_17	冷	妹妹 帽子 围巾 冬天 冬 害怕 粉色 女孩儿 紧张	妹妹|冷|得|发抖	Der kleinen Schwester ist kalt, sie zittert.	Младшей сестре холодно, она дрожит.	zh
+v_wemob_1	怀疑	生气 愤怒 女人	妈妈|怀疑|这|不|是|真|的	Mama zweifelt, ob das stimmt.	Мама сомневается, что это правда.	alt
+v_wemoc_1	尴尬	害羞 羞愧 头发 笑 男孩儿	哥哥|尴尬地|笑|了	Dem großen Bruder ist es peinlich, er lächelt verlegen.	Старшему брату неловко, он смущённо улыбается.	alt
+v_wemoc_2	自豪	奖牌 高兴 笑 开心 胡子 老人 满意 微笑 快乐	爷爷|为|他|的|奖牌|感到|自豪	Opa ist stolz auf seine Medaille.	Дедушка гордится своей медалью.	alt
+v_wemoc_12	羞愧	难过 害羞 尴尬 失望 懊悔 男孩儿	弟弟|觉得|很|羞愧	Der kleine Bruder ist beschämt und schaut nach unten.	Младшему брату стыдно, он опустил голову.	alt
+v_zb_tongue	舌头		他|伸出|舌头	Er streckt die Zunge heraus.	Он показывает язык.	
+v_zb_chin	下巴	橙色	橙色|的|地方|是|下巴	Orange markiert ist hier das Kinn.	Оранжевым отмечен подбородок.	
+v_zb_ear	耳朵	橙色	橙色|的|地方|是|耳朵	Orange markiert ist hier das Ohr.	Оранжевым отмечено ухо.	
+v_bd_beard	胡子	男人 棕色	他|有|棕色|的|胡子	Er hat einen braunen Bart.	У него каштановая борода.	
+v_wbodyc_4	鬓角	男人 棕色	他|的|鬓角|是|棕色|的	Seine Koteletten sind braun.	У него каштановые бакенбарды.	
+v_wbodyc_5	太阳穴	指 橙色	他|指|着|太阳穴	Er zeigt auf die Schläfe.	Он показывает на висок.	
+v_bd_face	脸	男人 眼睛 鼻子 嘴巴 眉毛 口 嘴	这|是|他|的|脸	Das ist sein Gesicht.	Это его лицо.	
+v_zb_neck	脖子	橙色	橙色|的|地方|是|脖子	Orange markiert ist hier der Hals.	Оранжевым отмечена шея.	
+v_zb_shoulder	肩膀	橙色	橙色|的|地方|是|肩膀	Orange markiert sind hier die Schultern.	Оранжевым отмечены плечи.	
+v_zb_chest	胸	橙色	橙色|的|地方|是|胸	Orange markiert ist hier die Brust.	Оранжевым отмечена грудь.	
+v_bd_back	背	橙色	橙色|的|地方|是|背	Orange markiert ist hier der Rücken.	Оранжевым отмечена спина.	
+v_zb_belly	腹部	橙色	橙色|的|地方|是|腹部	Orange markiert ist hier der Bauch.	Оранжевым отмечен живот.	
+v_pos_right	右边	- 旁边 猫 箱子 纸箱 橙色 动物 空 开	猫|坐|在|箱子|的|右边	Die Katze sitzt rechts neben der Kiste.	Кошка сидит справа от коробки.	
+v_pos_inside	里面	- 猫 箱子 纸箱 橙色 动物 中间	猫|坐|在|箱子|里面	Die Katze sitzt drinnen in der Kiste.	Кошка сидит внутри коробки.	
+v_pos_outside	外面	- 猫 房子 门 窗户 花园 草地 树 橙色 动物 花 房屋 前面 小路 屋顶 住所 宅 平房	猫|坐|在|房子|外面	Die Katze sitzt draußen vor dem Haus.	Кошка сидит снаружи, перед домом.	
+v_pos_beside	旁边	- 猫 椅子 左边 橙色 动物 木头 家具	猫|坐|在|椅子|旁边	Die Katze sitzt neben dem Stuhl.	Кошка сидит рядом со стулом.	
+v_pos_opposite	对面	- 猫 狗 房子 门 路 窗户 动物 邻居 街道 房屋 马路 旁边 屋顶 住所	狗|住|在|猫|的|对面	Der Hund wohnt gegenüber der Katze.	Собака живёт напротив кошки.	
+v_pos_middle	中间	- 之间 猫 狗 动物 橙色 灰色 旁边	猫|坐|在|中间	Die Katze sitzt in der Mitte.	Кошка сидит в середине.	
+v_whomeb_10	之间	- 中间 猫 狗 动物 橙色 灰色 旁边	猫|坐|在|两|只|狗|之间	Die Katze sitzt zwischen zwei Hunden.	Кошка сидит между двумя собаками.	
+v_pos_around	周围	- 猫 鱼 碗 中间 动物 橙色 六 多 坐	碗|的|周围|都|是|猫	Die Katzen sitzen rundherum um die Schüssel.	Кошки сидят вокруг миски.	
+v_whsk3a_167	角	- 猫 墙 里面 橙色 房间 动物 地板	猫|坐|在|房间|的|角|里	Die Katze sitzt in der Ecke des Zimmers.	Кошка сидит в углу комнаты.	
+v_whomec_34	顶上	- 山 房子 上面 雪 高 山脉 红色 小 火山	山|顶上|有|一座|小|房子	Ganz oben auf dem Berg steht ein kleines Haus.	На самом верху горы стоит домик.	
+v_whsk3a_152	一边	- 路 河 马路 旁边 水 河流 江 溪流 蓝色 直 路边 一半	路|的|一边|是|河	Auf der einen Seite der Straße ist ein Fluss.	С одной стороны дороги течёт река.	
+v_whsk3a_161	层	- 蛋糕 橙色 中间 圆形 点心 甜	蛋糕|中间|有|一层|橙色|的|奶油	Die mittlere Schicht der Torte ist orange.	Средний слой торта оранжевый.	zh
+v_whsk3a_21	楼	- 建筑物 高楼 公寓 阳台 窗户 楼层 层 高 办公楼 房屋 住所 房子 宿舍	这|座|楼|很|高	Dieses Gebäude ist sehr hoch.	Это здание очень высокое.	
+v_a_new	新	- 鞋 白色 箱子 纸箱 运动鞋 干净 纸 帆布鞋 礼物	盒子|里|是|一双|新|鞋	In der Schachtel sind neue Schuhe.	В коробке новые кроссовки.	
+v_a_old	旧	- 鞋 破 脏 破旧 运动鞋 帆布鞋 坏 洞 磨损 灰色 裂	这|双|鞋|又|旧|又|破	Diese Schuhe sind alt und kaputt.	Эти кроссовки старые и рваные.	
+v_a_big	大	- 大象 灰色 动物 重	大象|真|大	Der Elefant ist wirklich groß.	Слон очень большой.	
+v_a_small	小	- 鼠 棕色 动物	和|大象|比|老鼠|很|小	Neben dem Elefanten ist die Maus klein.	Рядом со слоном мышь маленькая.	
+v_a_hard	硬	哥哥 牙痛 疼 手 桌子 吃 牙齿 坐 男孩儿	这|个|核桃|太|硬|了	Diese Nuss ist zu hart.	Этот орех слишком твёрдый.	
+v_whsk3a_130	甜	弟弟 糖 蜂蜜 吃 罐子 桌子 高兴 尝 男孩儿 舌头 舒服 开心 享受 颜色	弟弟|觉得|糖|很|甜	Der kleine Bruder findet den Lutscher süß.	Леденец у младшего брата очень сладкий.	
+v_sh_diamond	菱形	- 蓝色 蓝 方形	菱形|有|四|条|边	Die Raute hat vier Seiten.	У ромба четыре стороны.	
+v_sh_star	星形	- 星星 蓝色 蓝	星形|有|五|个|角	Der Stern hat fünf Zacken.	У звезды пять лучей.	
+v_sh_heart	心形	- 蓝色 蓝 心脏 爱	这|个|心形|是|蓝色|的	Das Herz ist blau.	Это сердце синее.	
+v_sh_ring	环形	- 圆形 蓝色 蓝	环形|的|中间|是|空|的	Der Ring ist in der Mitte leer.	Кольцо в середине пустое.	
+v_sh_cone	锥形	- 三角形 蓝色 蓝 尖的	锥形|的|上面|是|尖的	Der Kegel ist oben spitz.	Конус сверху острый.	
+v_sh_cyl	柱形	- 蓝色 蓝 圆形 长方形 罐子	柱形|的|上面|是|圆|的	Der Zylinder ist oben rund.	Цилиндр сверху круглый.	
+v_whsk3a_17	半	- 一半 苹果 水果 红色 切 新鲜	这|是|半|个|苹果	Das ist ein halber Apfel.	Это половина яблока.	
+v_pos_on	上面	- 猫 箱子 纸箱 橙色 动物 顶上	猫|坐|在|箱子|上面	Die Katze sitzt oben auf der Kiste.	Кошка сидит наверху, на коробке.	
+v_pos_under	下面	- 底下 猫 桌子 橙色 动物 睡觉 家具 木头 躺	猫|在|桌子|下面|睡觉	Die Katze schläft unten unter dem Tisch.	Кошка спит внизу, под столом.	
+v_whomeb_11	底下	- 下面 猫 桌子 橙色 动物 睡觉 家具 木头 躺	猫|躺|在|桌子|底下	Die Katze liegt ganz unten, unter dem Tisch.	Кошка лежит в самом низу, под столом.	
+v_pos_front	前面	- 猫 箱子 纸箱 橙色 动物 外面	猫|坐|在|箱子|前面	Die Katze sitzt vorne, vor der Kiste.	Кошка сидит впереди, перед коробкой.	
+v_pos_behind	后面	- 猫 箱子 纸箱 橙色 动物 隐藏	猫|藏|在|箱子|后面	Die Katze versteckt sich hinten, hinter der Kiste.	Кошка прячется сзади, за коробкой.	
+v_pos_left	左边	- 旁边 猫 箱子 纸箱 橙色 动物	猫|坐|在|箱子|的|左边	Die Katze sitzt links neben der Kiste.	Кошка сидит слева от коробки.	
+v_wfama_1	丈夫	老公 西装 新郎 男人 结婚 领带 挥手 蓝色	她|的|丈夫|穿|着|蓝色|的|西装	Ihr Ehemann trägt einen blauen Anzug.	Её муж одет в синий костюм.	
+v_wfamb_8	老公	丈夫 西装 新郎 男人 结婚 领带 挥手 蓝色	老公|向|大家|挥手	Der Ehemann winkt allen zu.	Муж машет всем рукой.	
+v_wfama_2	妻子	老婆 新娘 花 女人 结婚 连衣裙 挥手 白色 拿 美丽	妻子|拿|着|花	Die Ehefrau hält Blumen in der Hand.	Жена держит букет цветов.	
+v_wfamb_9	老婆	妻子 新娘 花 女人 结婚 连衣裙 挥手 白色 拿 美丽	老婆|今天|真|美丽	Die Ehefrau ist heute wunderschön.	Жена сегодня очень красивая.	
+v_wfama_5	男朋友	男人 红色 公园 散步 树 走路 牛仔裤 恋人 伴侣 草地 朋友 男孩儿 帆布鞋 爱 年轻 运动鞋	她|的|男朋友|穿|着|红色|的|衣服	Ihr fester Freund trägt einen roten Pullover.	Её парень одет в красную толстовку.	
+v_wfama_6	女朋友	女人 黄色 公园 散步 树 走路 牛仔裤 恋人 伴侣 草地 朋友 女孩儿 帆布鞋 爱 年轻 运动鞋 毛衣	他|和|女朋友|在|公园|散步	Er geht mit seiner festen Freundin im Park spazieren.	Он гуляет с девушкой в парке.	
+v_wfamc_1	恋人	伴侣 长椅 日落 男朋友 女朋友 爱 坐 抱 太阳 男人 女人 公园 丈夫 妻子 老公 老婆 温柔 两 橙色	恋人|坐|在|长椅|上|看|日落	Das Liebespaar schaut auf der Bank dem Sonnenuntergang zu.	Влюблённые смотрят на закат на скамейке.	zh
+v_wfamc_5	伴侣	恋人 长椅 日落 男朋友 女朋友 爱 坐 抱 太阳 男人 女人 公园 丈夫 妻子 老公 老婆 温柔 两 橙色	他|是|她|的|伴侣	Er ist ihr Partner.	Он её партнёр.	
+v_wfamc_2	未婚夫	男人 礼物 给 西装 爱 结婚 男朋友 蓝色 送 惊讶	她|的|未婚夫|送|她|戒指	Ihr Verlobter schenkt ihr einen Ring.	Её жених дарит ей кольцо.	
+v_wfama_4	女儿	女孩儿 裙子 孩子 妹妹 颜色 连衣裙 笑	他们|的|女儿|穿|着|裙子	Ihre Tochter trägt einen bunten Rock.	Их дочь одета в пёструю юбку.	
+v_wfamb_1	孙子	男孩儿 绿色 孩子 坐 牛仔裤 儿子 弟弟	孙子|坐|在|爷爷|的|腿|上	Der Enkel sitzt bei Opa auf dem Schoß.	Внук сидит у дедушки на коленях.	
+v_wfama_7	同学	学生 男孩儿 书 红色 坐 桌子 教室 上课 学校 弟弟 毛衣 学习 上学	他|是|我|的|同学	Er ist mein Mitschüler.	Он мой одноклассник.	
+v_whealthc_3	适度	爷爷 葡萄酒 杯子 拒绝 桌子 服务员 老人 瓶子 胡子 椅子 否认 停止 饮料 坐 避免 棕色 阻止	爷爷|喝|葡萄酒|很|适度	Opa trinkt nur maßvoll Wein.	Дедушка пьёт вино в умеренном количестве.	both
+v_whealthc_9	传播途径	手 门 传染病 传播 感染 摸 手指 开 打开 疫情 脏 绿色 接触者追踪 公共卫生	门把手|是|病毒|的|传播途径	Die Türklinke ist ein Übertragungsweg für Viren.	Дверная ручка — это путь передачи вирусов.	both
+v_whealthc_27	接触者追踪	医生 白板 照片 指 关系 连接 解释 说明 疫情 红色 男人 研究 传播途径 传染病 科学家 公共卫生	医生|在|做|接触者追踪	Der Arzt kümmert sich um die Kontaktverfolgung.	Врач занимается отслеживанием контактов.	

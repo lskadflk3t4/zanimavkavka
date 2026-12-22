@@ -18,6 +18,8 @@ A1 = 'var SCENEWORDS={},PICT={};'
 END = '/*</zhv-frozen>*/'
 RELS = ('on', 'in', 'under', 'next', 'front'); BARE = ('wall', 'sky', 'road', 'lake', 'grass')
 PLACES = 'kitchen bedroom bathroom living street park farm market restaurant clothes classroom hospital bank office station airport outdoors seasons room things hotel post beach field zoopark garden library'.split()
+# generated pages that keep their drawn version and show the big pictures in turn with it (photos.txt: @ body-01, @ in_wardrobe-01)
+MIX = 'body in_fridge in_cupboard in_wardrobe in_suitcase in_toolbox'.split(); PLACES += MIX
 
 # feelings a person may show (f:…): the moods of the drill (WMOOD) and those added for the real pictures (FTMOODX in photo2.js)
 FEEL = set('高兴 开心 快乐 满意 兴奋 自豪 难过 悲伤 失望 沮丧 孤独 生气 愤怒 害怕 恐惧 紧张 担心 着急 困 疲惫 害羞 尴尬 惊讶 感动 饿 渴 累 无聊 冷 热 疼'.split())
@@ -151,7 +153,7 @@ def strip(s, tag): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (tag, tag), '',
 def main():
     fz = os.path.join(HERE, '..', 'freeze', 'frozen.txt')
     gen = {l.split()[0] for l in open(fz, encoding='utf-8') if l.strip() and not l.startswith('#')} if os.path.exists(fz) else set()
-    if gen & set(PLACES): sys.exit('photo.py: %s is the name of a generated place; give the picture place another id' % ', '.join(sorted(gen & set(PLACES))))
+    if gen & (set(PLACES) - set(MIX)): sys.exit('photo.py: %s is the name of a generated place; give the picture place another id' % ', '.join(sorted(gen & (set(PLACES) - set(MIX)))))
     data = parse(os.path.join(HERE, 'photos.txt'))
     n = sum(len(v) for v in data.values()); things = sum(len(p['t']) for v in data.values() for p in v); ppl = sum(len(p['p']) for v in data.values() for p in v)
     size = sum(os.path.getsize(os.path.join(ROOT, 'pic', 'zhv', sub, f)) for sub in ('', 't') for f in os.listdir(os.path.join(ROOT, 'pic', 'zhv', sub)) if f.endswith('.webp'))

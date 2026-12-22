@@ -25,22 +25,32 @@ PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', 
       '种树': 'zhòng shù',
       '签': 'qiān', '部分': 'bù fen', '还有': 'hái yǒu', '电话费': 'diàn huà fèi', '土地': 'tǔ dì', '两边': 'liǎng biān', '结': 'jié', '面': 'miàn', '滴水': 'dī shuǐ',
       '趟': 'tàng', '游泳池': 'yóu yǒng chí', '加油': 'jiā yóu', '运': 'yùn', '冒烟': 'mào yān', '古老': 'gǔ lǎo', '还没': 'hái méi', '等车': 'děng chē', '充电': 'chōng diàn',
-      '圆': 'yuán', '演': 'yǎn', '干了': 'gān le'}
+      '圆': 'yuán', '演': 'yǎn', '干了': 'gān le',
+      '儿童座椅': 'ér tóng zuò yǐ', '弄弯': 'nòng wān', '铁棍': 'tiě gùn', '举不起': 'jǔ bu qǐ', '扇扇子': 'shān shàn zi', '搬不动': 'bān bu dòng', '猎豹': 'liè bào', '乌龟': 'wū guī',
+      '床垫': 'chuáng diàn', '签名': 'qiān míng', '转弯': 'zhuǎn wān', '行驶': 'xíng shǐ', '箭头': 'jiàn tóu', '针': 'zhēn', '青蛙': 'qīng wā', '台': 'tái', '拼好': 'pīn hǎo', '大笑': 'dà xiào',
+      '大哭': 'dà kū', '叹气': 'tàn qì', '大喊': 'dà hǎn', '大叫': 'dà jiào', '咬': 'yǎo', '出汗': 'chū hàn', '发抖': 'fā dǒu', '伸出': 'shēn chū', '一座': 'yí zuò', '一层': 'yì céng', '一双': 'yì shuāng',
+      '核桃': 'hé tao', '门把手': 'mén bǎ shou',
+      '兴奋地': 'xīng fèn de', '高兴地': 'gāo xìng de', '开心地': 'kāi xīn de', '满意地': 'mǎn yì de', '难过地': 'nán guò de', '悲伤地': 'bēi shāng de', '失望地': 'shī wàng de', '生气地': 'shēng qì de', '愤怒地': 'fèn nù de',
+      '惊讶地': 'jīng yà de', '尴尬地': 'gān gà de'}
 # pinyin of a tile that is wrong in the app itself (replaced, not only added)
-PYFIX = {'继子': 'jì zǐ', '子宫': 'zǐ gōng', '滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
+PYFIX = {'戒指': 'jiè zhi', '继子': 'jì zǐ', '子宫': 'zǐ gōng', '滑倒': 'huá dǎo', '教': 'jiāo', '一会儿': 'yí huìr', '照片': 'zhào piàn', '我没有照片': 'wǒ méi yǒu zhào piàn'}
 # loose pieces of the page 相似的东西 · 交通 (look_ride), not cards: pic/zhv/c/s_<key>.webp has no background and is drawn in the size of the
 # old piece: key -> (width, height) in the units of the piece, standing on the ground line
 CUT = {'bus': [270, 113.0], 'truck': [200, 100.9], 'bicycle': [96, 59.9], 'motorbike': [110, 60.3], 'train': [520, 142.1], 'boat': [126.0, 115.6]}
 def block(t, b): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (t, b, t)
 def strip(s, t): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (t, t), '', s, flags=re.S)
 def main():
-    C = {}; ru = {}
+    C = {}; C2 = {}; ru = {}
     for n, l in enumerate(open(os.path.join(HERE, 'cards.tsv'), encoding='utf-8'), 1):
         if l.startswith('#') or not l.strip(): continue
         r = l.rstrip('\n').split('\t'); assert len(r) == 7, 'cards.tsv line %d: %d columns' % (n, len(r))
         k, w, v, t, d, rs, only = r; t = t.split('|')
-        assert os.path.exists(os.path.join(ROOT, 'pic', 'zhv', 'c', re.sub('^v_', '', k) + '.webp')), 'no picture for ' + k
-        C[k] = {'w': w, 'v': v.split(), 't': t, 'z': ''.join(t) + '。', 'd': d, 'r': rs}
+        alt = only == 'alt'   # a second picture for a card of the table: the two pictures take turns
+        assert os.path.exists(os.path.join(ROOT, 'pic', 'zhv', 'c', re.sub('^v_', '', k) + ('_2' if alt else '') + '.webp')), 'no picture for ' + k
+        if alt: assert k in C and k not in C2 and not {'o', 'b'} & set(C[k]), 'cards.tsv line %d: alt needs a plain line of the same card above it' % n
+        else: assert k not in C, 'cards.tsv line %d: card twice' % n
+        (C2 if alt else C)[k] = {'w': w, 'v': v.split(), 't': t, 'z': ''.join(t) + '。', 'd': d, 'r': rs}
+        if alt: ru[d] = rs; continue
         assert set(only.split()) <= {'zh', 'both'}, 'cards.tsv line %d: %s' % (n, only)
         if 'zh' in only: C[k]['o'] = 1
         if 'both' in only: C[k]['b'] = 1   # drawing and picture in turn
@@ -49,7 +59,7 @@ def main():
     s = strip(strip(s, 'zhv-actpic1'), 'zhv-actpic2'); assert s.count(A1) == 1 and s.count(END) == 1
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
-    s = s.replace(A1, block('zhv-actpic1', rd('actpic1.js').replace('/*@@APC@@*/{}', j(C)).replace('/*@@APPY@@*/{}', j(PY)).replace('/*@@APPX@@*/{}', j(PYFIX)).replace('/*@@APCUT@@*/{}', j(CUT))) + A1)
+    s = s.replace(A1, block('zhv-actpic1', rd('actpic1.js').replace('/*@@APC@@*/{}', j(C)).replace('/*@@APC2@@*/{}', j(C2)).replace('/*@@APPY@@*/{}', j(PY)).replace('/*@@APPX@@*/{}', j(PYFIX)).replace('/*@@APCUT@@*/{}', j(CUT))) + A1)
     s = s.replace(END, block('zhv-actpic2', rd('actpic2.js')) + END)
     open(p, 'w', encoding='utf-8').write(s)
     f = os.path.join(ROOT, 'tools', 'rubild', 'sentences.txt'); t = open(f, encoding='utf-8').read(); have = {l.split('\t')[0] for l in t.split('\n')}

@@ -2915,3 +2915,141 @@ Viele Leute arbeiten im Bürogebäude.	Много людей работает в
 Im Theater gibt es viele Sitzplätze.	В театре много мест.
 Sie spielen Theater.	Они показывают театр на сцене.
 Der Bungalow hat nur ein Stockwerk.	В одноэтажном доме только один этаж.
+Die Wand ist feucht und schimmelig.	Стена влажная, и на ней плесень.
+Es ist gefährlich, auf der Klippe zu stehen.	Стоять на краю обрыва опасно.
+Im Kindersitz sitzt die kleine Schwester sicher.	В детском кресле младшая сестра в безопасности.
+Er ist so stark, dass er eine Eisenstange verbiegt.	Он такой сильный, что гнёт железный прут.
+Der große Bruder ist zu schwach für die Hantel.	Старший брат слишком слабый для этой гантели.
+Der Mann im orangen Pullover ist dick.	Мужчина в оранжевом свитере толстый.
+Das Esszimmer ist sehr hell.	Столовая очень светлая.
+Das Zimmer ist dunkel, nur eine Lampe brennt.	Комната тёмная, горит только лампа.
+Dieses Zimmer ist wirklich geräumig.	Эта комната очень просторная.
+Papa fährt in einem überfüllten Bus.	Папа едет в переполненном автобусе.
+Der Bus ist zu voll, Papa hat keinen Sitzplatz.	В автобусе слишком тесно, папа едет стоя.
+Mit offenem Fenster ist das Zimmer gut belüftet.	С открытым окном комната хорошо проветриваемая.
+Der Tag ist schwül, Mama fächelt sich Luft zu.	День душный, мама обмахивается веером.
+Die Hände des kleinen Bruders sind sauber.	Руки у младшего брата чистые.
+Der Stein ist so schwer, dass Papa ihn kaum tragen kann.	Камень такой тяжёлый, что папа еле его несёт.
+Das Kissen ist ganz leicht.	Подушка очень лёгкая.
+Der Gepard ist sehr schnell.	Гепард очень быстрый.
+Die Schnecke und die Schildkröte sind langsam.	Улитка и черепаха медленные.
+Dieser Mann ist sehr groß.	Этот мужчина очень высокий.
+Das Wohnzimmer ist gemütlich, der Hund schläft.	Гостиная очень уютная, собака спит.
+Das Zimmer ist einfach, es gibt nur eine Matratze.	Комната простая, в ней только матрас.
+Oma wohnt praktisch: Laden und Bus sind gleich nebenan.	Бабушка живёт в удобном месте: магазин и автобус рядом.
+Das Handy ist kaputt, das Display hat Risse.	Телефон сломан, экран разбит.
+Die Qualität dieses Handys ist schlecht.	Качество этого телефона плохое.
+Er ist berühmt, alle wollen ein Autogramm.	Он знаменитый, все хотят автограф.
+Dieser Schlüssel ist sehr wichtig.	Этот ключ очень важный.
+Das orange Stockwerk ist in der Mitte.	Оранжевый этаж находится посередине.
+Das Auto fährt an der Kreuzung geradeaus.	Машина едет через перекрёсток прямо.
+An der Kreuzung nach vorne gehen.	На перекрёстке идти вперёд.
+Das Auto fährt die ganze Zeit geradeaus.	Машина всё время едет прямо.
+Das Auto wendet auf der Straße.	Машина разворачивается на дороге.
+Das Auto fährt ein Stück zurück.	Машина немного отъехала обратно.
+Das rote Auto fährt rückwärts.	Красная машина едет назад.
+Er fährt mit dem Rad um die Kurve.	Он едет на велосипеде по повороту.
+Vorne macht die Straße eine Kurve.	Впереди дорога поворачивает.
+Das Auto hält sich rechts.	Машина держится правой стороны.
+Das Auto hält sich links.	Машина держится левой стороны.
+Der orange Pfeil zeigt nach Norden.	Оранжевая стрелка показывает на север.
+Der orange Pfeil zeigt nach Süden.	Оранжевая стрелка показывает на юг.
+Der orange Pfeil zeigt nach Osten.	Оранжевая стрелка показывает на восток.
+Der orange Pfeil zeigt nach Westen.	Оранжевая стрелка показывает на запад.
+Wir nehmen diesen Weg in den Wald.	В лес мы идём этой дорогой.
+Der braune Baum ist dick.	Коричневое дерево толстое.
+Der braune Baum ist dünn.	Коричневое дерево тонкое.
+Die Straße in den Bergen ist stark gebogen.	В горах дорога изогнутая.
+Der Bleistift und die Nadel sind spitz.	Карандаш и игла острые.
+Der Pfannkuchen ist sehr flach.	Блин очень плоский.
+Die schwarze Kugel ist sehr glatt.	Чёрный шар очень гладкий.
+Die Baumrinde ist sehr rau.	Кора дерева очень шершавая.
+Der Frosch und das Blatt sind grün.	Лягушка и лист зелёные.
+Der Vogel und der Ball sind blau.	Птица и мяч синие.
+Der Hase und der Baum sind schneeweiß.	Заяц и дерево белоснежные.
+Die blaue Form ist quadratisch.	Эта синяя фигура — квадратная.
+Das Oval sieht aus wie ein Ei.	Овал похож на яйцо.
+Dieses Spiel ist leicht.	Это лёгкая игра.
+Dieses Spielzeug ist ganz einfach.	Эта игрушка очень простая.
+Diese Maschine ist sehr kompliziert.	Этот механизм очень сложный.
+Der große Bruder findet die Katze seltsam.	Эта странная кошка удивила старшего брата.
+Das Kätzchen in der Tasse ist wirklich süß.	Котёнок в чашке очень милый.
+Die kleine Schwester ist klug, das Puzzle ist fast fertig.	Младшая сестра умная, пазл почти готов.
+Der linke Apfel ist frisch.	Левое яблоко свежее.
+Die kleine Schwester ist froh und lächelt.	Младшая сестра радостная и улыбается.
+Der kleine Bruder ist fröhlich und lacht laut.	Младший брат весёлый и громко смеётся.
+Oma ist zufrieden und lächelt.	Бабушка довольна и улыбается.
+Die große Schwester ist traurig, ihr kommen die Tränen.	Старшей сестре грустно, у неё слёзы на глазах.
+Mama ist sehr traurig und weint laut.	Мама очень грустная и громко плачет.
+Papa ist enttäuscht und seufzt.	Папа разочарован и вздыхает.
+Mama ärgert sich und schaut uns streng an.	Мама сердится и строго смотрит на нас.
+Opa ist wütend und schreit.	Дедушка очень злой и кричит.
+Die kleine Schwester hat Angst und schreit.	Младшая сестра боится и кричит.
+Der kleine Bruder ist überrascht, sein Mund steht offen.	Младший брат удивлён и открыл рот.
+Der große Bruder ist nervös und kaut an den Nägeln.	Старший брат нервничает и грызёт ногти.
+Oma macht sich Sorgen um Opa.	Бабушка беспокоится о дедушке.
+Papa ist es zu heiß, er schwitzt.	Папе жарко, он вспотел.
+Der kleinen Schwester ist kalt, sie zittert.	Младшей сестре холодно, она дрожит.
+Mama zweifelt, ob das stimmt.	Мама сомневается, что это правда.
+Dem großen Bruder ist es peinlich, er lächelt verlegen.	Старшему брату неловко, он смущённо улыбается.
+Opa ist stolz auf seine Medaille.	Дедушка гордится своей медалью.
+Der kleine Bruder ist beschämt und schaut nach unten.	Младшему брату стыдно, он опустил голову.
+Er streckt die Zunge heraus.	Он показывает язык.
+Orange markiert ist hier das Kinn.	Оранжевым отмечен подбородок.
+Orange markiert ist hier das Ohr.	Оранжевым отмечено ухо.
+Er hat einen braunen Bart.	У него каштановая борода.
+Seine Koteletten sind braun.	У него каштановые бакенбарды.
+Er zeigt auf die Schläfe.	Он показывает на висок.
+Das ist sein Gesicht.	Это его лицо.
+Orange markiert ist hier der Hals.	Оранжевым отмечена шея.
+Orange markiert sind hier die Schultern.	Оранжевым отмечены плечи.
+Orange markiert ist hier die Brust.	Оранжевым отмечена грудь.
+Orange markiert ist hier der Rücken.	Оранжевым отмечена спина.
+Orange markiert ist hier der Bauch.	Оранжевым отмечен живот.
+Die Katze sitzt rechts neben der Kiste.	Кошка сидит справа от коробки.
+Die Katze sitzt drinnen in der Kiste.	Кошка сидит внутри коробки.
+Die Katze sitzt draußen vor dem Haus.	Кошка сидит снаружи, перед домом.
+Die Katze sitzt neben dem Stuhl.	Кошка сидит рядом со стулом.
+Der Hund wohnt gegenüber der Katze.	Собака живёт напротив кошки.
+Die Katze sitzt in der Mitte.	Кошка сидит в середине.
+Die Katze sitzt zwischen zwei Hunden.	Кошка сидит между двумя собаками.
+Die Katzen sitzen rundherum um die Schüssel.	Кошки сидят вокруг миски.
+Die Katze sitzt in der Ecke des Zimmers.	Кошка сидит в углу комнаты.
+Ganz oben auf dem Berg steht ein kleines Haus.	На самом верху горы стоит домик.
+Auf der einen Seite der Straße ist ein Fluss.	С одной стороны дороги течёт река.
+Die mittlere Schicht der Torte ist orange.	Средний слой торта оранжевый.
+Dieses Gebäude ist sehr hoch.	Это здание очень высокое.
+In der Schachtel sind neue Schuhe.	В коробке новые кроссовки.
+Diese Schuhe sind alt und kaputt.	Эти кроссовки старые и рваные.
+Der Elefant ist wirklich groß.	Слон очень большой.
+Neben dem Elefanten ist die Maus klein.	Рядом со слоном мышь маленькая.
+Diese Nuss ist zu hart.	Этот орех слишком твёрдый.
+Der kleine Bruder findet den Lutscher süß.	Леденец у младшего брата очень сладкий.
+Die Raute hat vier Seiten.	У ромба четыре стороны.
+Der Stern hat fünf Zacken.	У звезды пять лучей.
+Das Herz ist blau.	Это сердце синее.
+Der Ring ist in der Mitte leer.	Кольцо в середине пустое.
+Der Kegel ist oben spitz.	Конус сверху острый.
+Der Zylinder ist oben rund.	Цилиндр сверху круглый.
+Das ist ein halber Apfel.	Это половина яблока.
+Die Katze sitzt oben auf der Kiste.	Кошка сидит наверху, на коробке.
+Die Katze schläft unten unter dem Tisch.	Кошка спит внизу, под столом.
+Die Katze liegt ganz unten, unter dem Tisch.	Кошка лежит в самом низу, под столом.
+Die Katze sitzt vorne, vor der Kiste.	Кошка сидит впереди, перед коробкой.
+Die Katze versteckt sich hinten, hinter der Kiste.	Кошка прячется сзади, за коробкой.
+Die Katze sitzt links neben der Kiste.	Кошка сидит слева от коробки.
+Ihr Ehemann trägt einen blauen Anzug.	Её муж одет в синий костюм.
+Der Ehemann winkt allen zu.	Муж машет всем рукой.
+Die Ehefrau hält Blumen in der Hand.	Жена держит букет цветов.
+Die Ehefrau ist heute wunderschön.	Жена сегодня очень красивая.
+Ihr fester Freund trägt einen roten Pullover.	Её парень одет в красную толстовку.
+Er geht mit seiner festen Freundin im Park spazieren.	Он гуляет с девушкой в парке.
+Das Liebespaar schaut auf der Bank dem Sonnenuntergang zu.	Влюблённые смотрят на закат на скамейке.
+Er ist ihr Partner.	Он её партнёр.
+Ihr Verlobter schenkt ihr einen Ring.	Её жених дарит ей кольцо.
+Ihre Tochter trägt einen bunten Rock.	Их дочь одета в пёструю юбку.
+Der Enkel sitzt bei Opa auf dem Schoß.	Внук сидит у дедушки на коленях.
+Er ist mein Mitschüler.	Он мой одноклассник.
+Opa trinkt nur maßvoll Wein.	Дедушка пьёт вино в умеренном количестве.
+Die Türklinke ist ein Übertragungsweg für Viren.	Дверная ручка — это путь передачи вирусов.
+Der Arzt kümmert sich um die Kontaktverfolgung.	Врач занимается отслеживанием контактов.

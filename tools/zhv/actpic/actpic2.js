@@ -13,11 +13,14 @@ var apTurn=function(){};
   B.forEach(function(k){var a=APC[k],s=SP[k],d0=s.d,d1=apPic(k),h=0,i;for(i=0;i<k.length;i++)h+=k.charCodeAt(i);s._h=h;s._old={};F.forEach(function(f){s._old[f]=s[f]});
     s._new=L==='z'?{sent:a.z,tiles:a.t.slice(),de:a.d,say:s.say}:{sent:a[L],tiles:tl(a[L]),de:'',say:0};if(!s._old.sent)s._old=s._new;s.pic=1;
     s.d=function(){var x=d0.apply(this,arguments),y=d1();return s._t?y:x};set(k)});
+  /* "alt" in the table: a card with two finished pictures (a scene and a portrait on 表情); they take turns in the same way */
+  Object.keys(APC2).forEach(function(k){var a=APC2[k],s=SP[k];if(!s)return;var d0=s.d,d1=apPic(k,2),h=0,i;for(i=0;i<k.length;i++)h+=k.charCodeAt(i);s._h=h;s._old={};F.forEach(function(f){s._old[f]=s[f]});
+    s._new=L==='z'?{sent:a.z,tiles:a.t.slice(),de:a.d,say:s.say}:{sent:a[L],tiles:tl(a[L]),de:'',say:0};s.d=function(){var x=d0.apply(this,arguments),y=d1();return s._t?y:x};B.push(k);set(k)});
   apTurn=function(){if(!S)return;S.apt=((S.apt||0)+1)%2;B.forEach(set)};
   /* loose pieces (not cards): the picture without background instead of the drawing */
   Object.keys(APCUT).forEach(function(k){var s=SP[k],b=APCUT[k],d0=s&&s.d;if(!s)return;s.pic=1;if(b[1]>s.bh)s.bh=b[1];s.d=function(){d0.apply(this,arguments);
     return '<image href="'+apFile('s_'+k)+'" x="'+(-b[0]/2)+'" y="'+(-b[1])+'" width="'+b[0]+'" height="'+b[1]+'"/>'}});
-  var all0=ftAll;ftAll=function(){return all0().concat(Object.keys(APC).filter(function(k){return !(APC[k].o&&L!=='z')}).map(apFile),Object.keys(APCUT).map(function(k){return apFile('s_'+k)}))}})();
+  var all0=ftAll;ftAll=function(){return all0().concat(Object.keys(APC).filter(function(k){return !(APC[k].o&&L!=='z')}).map(function(k){return apFile(k)}),Object.keys(APC2).map(function(k){return apFile(k,2)}),Object.keys(APCUT).map(function(k){return apFile('s_'+k)}))}})();
 var openSceneAp=openScene;openScene=function(id,m,t,seed){var i=CUR&&CUR.view==='scene'&&CUR.inst;if(!(i&&i.scene.id===id&&(seed==null||seed===i.seed)))apTurn();return openSceneAp.apply(this,arguments)};
 var teachPictureAp=teachPicture;teachPicture=function(){apTurn();return teachPictureAp.apply(this,arguments)};
 /* the cards of the page 表情 keep the size of the drawn faces for laying out the page (so the fixed pictures stay as they were);
