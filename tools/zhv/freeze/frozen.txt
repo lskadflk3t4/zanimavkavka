@@ -26,11 +26,11 @@ faces 0 314190 1c9vkx9
 faces 0 418919 1d46by9
 faces 0 523648 1c62637
 faces 0 628377 17lhj7p
-faces 1 112651 zvrjk2
-faces 1 217380 1x4et1t
-faces 1 322109 1sj8dou
-faces 1 426838 1hn1rxk
-faces 1 531567 1d8jj3v
+faces 1 112651 1h52084
+faces 1 217380 jmk64x
+faces 1 322109 cn0z0d
+faces 1 426838 zclbpk
+faces 1 531567 6w13bn
 faces 2 120570 5xiq4k
 faces 2 225299 fakwcq
 faces 2 330028 1xzpvhy

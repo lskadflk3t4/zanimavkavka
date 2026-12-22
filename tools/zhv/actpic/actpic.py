@@ -9,7 +9,9 @@ A1 = 'var SCENEWORDS={},PICT={};'
 END = "upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');"
 PY = {'一个人': 'yí gè rén', '站着': 'zhàn zhe', '草地': 'cǎo dì', '洗干净': 'xǐ gān jìng', '走路': 'zǒu lù', '举起来': 'jǔ qǐ lái', '东西': 'dōng xi', '红色的': 'hóng sè de', '天上': 'tiān shàng', '大声': 'dà shēng',
       '认真': 'rèn zhēn', '热气球': 'rè qì qiú', '他们': 'tā men', '公共汽车': 'gōng gòng qì chē', '客人': 'kè rén', '公司': 'gōng sī', '前进': 'qián jìn', '后面': 'hòu miàn', '慢慢': 'màn màn', '下去': 'xià qù',
-      '今天': 'jīn tiān', '晚上': 'wǎn shang', '每天': 'měi tiān', '练习': 'liàn xí', '爱好': 'ài hào', '喜欢': 'xǐ huan', '比赛': 'bǐ sài', '问题': 'wèn tí', '一个': 'yí gè', '按钮': 'àn niǔ', '瓶子': 'píng zi'}
+      '今天': 'jīn tiān', '晚上': 'wǎn shang', '每天': 'měi tiān', '练习': 'liàn xí', '爱好': 'ài hào', '喜欢': 'xǐ huan', '比赛': 'bǐ sài', '问题': 'wèn tí', '一个': 'yí gè', '按钮': 'àn niǔ', '瓶子': 'píng zi',
+      '收到': 'shōu dào', '掉': 'diào', '蜘蛛': 'zhī zhū', '盒子': 'hé zi', '见到': 'jiàn dào', '找不到': 'zhǎo bu dào', '这位': 'zhè wèi', '运动员': 'yùn dòng yuán', '打破': 'dǎ pò', '烫': 'tàng',
+      '厉害': 'lì hai', '顿': 'dùn', '孩子们': 'hái zi men'}
 def block(t, b): return '/*<%s>*/\n%s\n/*</%s>*/\n' % (t, b, t)
 def strip(s, t): return re.sub(r'/\*<%s>\*/.*?/\*</%s>\*/\n' % (t, t), '', s, flags=re.S)
 def main():
@@ -18,7 +20,7 @@ def main():
         if l.startswith('#') or not l.strip(): continue
         r = l.rstrip('\n').split('\t'); assert len(r) == 7, 'cards.tsv line %d: %d columns' % (n, len(r))
         k, w, v, t, d, rs, only = r; t = t.split('|')
-        assert os.path.exists(os.path.join(ROOT, 'pic', 'zhv', 'c', k[2:] + '.webp')), 'no picture for ' + k
+        assert os.path.exists(os.path.join(ROOT, 'pic', 'zhv', 'c', re.sub('^v_', '', k) + '.webp')), 'no picture for ' + k
         C[k] = {'w': w, 'v': v.split(), 't': t, 'z': ''.join(t) + '。', 'd': d, 'r': rs}
         if only: C[k]['o'] = 1
         ru[d] = rs

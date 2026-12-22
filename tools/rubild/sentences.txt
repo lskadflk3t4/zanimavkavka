@@ -2288,3 +2288,124 @@ Mama spielt Tischtennis.	Мама играет в настольный тенн�
 Das Auto hält an.	Машина останавливается.
 Papa hat in der Firma eine Besprechung.	У папы совещание в компании.
 Sie spielt Rugby.	Она играет в регби.
+Die kleine Schwester freut sich über das Geschenk.	Младшая сестра рада подарку.
+Die kleine Schwester ist heute glücklich.	Сегодня младшая сестра счастлива.
+Der kleine Bruder lacht fröhlich.	Младший брат весело смеётся.
+Mama ist mit dem Regal zufrieden.	Мама довольна полкой.
+Opa ist rundum zufrieden.	Дедушка всем доволен.
+Das Spielzeug ist kaputt, die kleine Schwester ist traurig.	Игрушка сломалась, младшая сестра грустит.
+Oma ist sehr traurig.	Бабушка очень печальна.
+Das Eis ist heruntergefallen, der kleine Bruder ist enttäuscht.	Мороженое упало, младший брат разочарован.
+Der Boden ist schmutzig, Mama ärgert sich.	Пол грязный, мама сердится.
+Papa ist sehr wütend.	Папа в ярости.
+Die kleine Schwester hat nachts Angst.	Ночью младшая сестра боится.
+Er hat große Angst vor Spinnen.	Он панически боится пауков.
+Vor dem Auftritt ist die große Schwester nervös.	Перед выступлением старшая сестра нервничает.
+Mama macht sich Sorgen um ihr Kind.	Мама беспокоится о ребёнке.
+Opa öffnet die Schachtel und ist überrascht.	Дедушка открывает коробку и удивляется.
+Nach der Arbeit ist Papa erschöpft.	После работы папа измотан.
+Der kleine Bruder ist müde und will schlafen.	Младший брат сонный и хочет спать.
+Die kleine Schwester ist vor dem Gast schüchtern.	Младшая сестра стесняется гостя.
+Der kleine Bruder springt aufgeregt in die Luft.	Младший брат прыгает от восторга.
+Der große Bruder ist hungrig und möchte Hähnchen essen.	Старший брат голоден и хочет курицу.
+Nach dem Joggen ist die große Schwester durstig.	После пробежки старшая сестра хочет пить.
+Mama ist misstrauisch und schaut den kleinen Bruder an.	Мама с подозрением смотрит на младшего брата.
+Der kleine Bruder beneidet den anderen um das neue Fahrrad.	Младший брат завидует чужому новому велосипеду.
+Mama hält das Baby, die kleine Schwester ist eifersüchtig.	Мама держит малыша, младшая сестра ревнует.
+Oma bekommt ein Bild und ist gerührt.	Бабушка получила рисунок и растрогана.
+Oma ist ihm für die Hilfe dankbar.	Бабушка благодарна ему за помощь.
+Papa hat viel Kummer.	У папы много забот.
+Die kleine Schwester findet Mama nicht und ist hilflos.	Младшая сестра не может найти маму и чувствует себя беспомощной.
+Die große Schwester vermisst Oma.	Старшая сестра скучает по бабушке.
+Sie betrachtet das Foto und sehnt sich nach Oma.	Она смотрит на фотографию и тоскует по бабушке.
+Opa denkt gern an seine Jugend zurück.	Дедушка с теплом вспоминает молодость.
+Die Hose ist gerissen, dem großen Bruder ist das peinlich.	Брюки порвались, старшему брату неловко.
+Die kleine Schwester ist stolz auf sich.	Младшая сестра гордится собой.
+Opa isst allein und fühlt sich einsam.	Дедушка ест один, и ему одиноко.
+Mama ist sehr sanft zu dem Baby.	Мама очень нежна с малышом.
+Mama umarmt den kleinen Bruder, und er fühlt sich getröstet.	Мама обняла младшего брата, и он утешился.
+Die Katze ist wieder da, die große Schwester ist beruhigt.	Кошка нашлась, старшая сестра успокоилась.
+Oma ist nachsichtig mit dem Kind.	Бабушка снисходительна к ребёнку.
+Der kleine Bruder bewundert diesen Fußballer.	Младший брат восхищается этим футболистом.
+Der kleine Bruder hat das Fenster zerbrochen und schämt sich.	Младший брат разбил окно, и ему стыдно.
+Der große Bruder hat das Hemd verbrannt und bereut es.	Старший брат прожёг рубашку и жалеет об этом.
+Die große Schwester sitzt niedergeschlagen am Boden.	Старшая сестра подавленно сидит на полу.
+Der Schlüssel liegt im Auto, Papa ärgert sich über sich selbst.	Ключ остался в машине, папа досадует на себя.
+Das Kind kann Fahrrad fahren, Opa ist froh darüber.	Ребёнок научился ездить на велосипеде, дедушка рад.
+Der Zug ist abgefahren, er fühlt sich verloren.	Поезд ушёл, он чувствует себя потерянным.
+Die kleine Schwester wartet sehnsüchtig auf die Gäste.	Младшая сестра с нетерпением ждёт гостей.
+Papa hat Kopfschmerzen.	У папы болит голова.
+Der kleine Bruder hustet.	Младший брат кашляет.
+Die kleine Schwester hat Fieber.	У младшей сестры температура.
+Der große Bruder hat Zahnschmerzen.	У старшего брата болит зуб.
+Die große Schwester hat Magenschmerzen.	У старшей сестры болит желудок.
+Sie hat starke Bauchschmerzen.	У неё сильно болит живот.
+Mama hat Halsschmerzen.	У мамы болит горло.
+Opa ist erkältet.	Дедушка простудился.
+Papa hat die Grippe.	У папы грипп.
+Mama kann nachts nicht schlafen.	Ночью у мамы бессонница.
+Oma ist ohnmächtig geworden.	Бабушка упала в обморок.
+Die große Schwester ist gegen Blumen allergisch.	У старшей сестры аллергия на цветы.
+Der kleine Bruder hat sich das Bein gebrochen.	Младший брат сломал ногу.
+Der große Bruder hat sich den Fuß verstaucht.	Старший брат подвернул ногу.
+Es ist zu heiß, Papa hat einen Hitzschlag.	Слишком жарко, у папы тепловой удар.
+Die Krankenschwester gibt dem kleinen Bruder eine Spritze.	Медсестра делает младшему брату укол.
+Dem großen Bruder ist übel, er muss sich übergeben.	Старшего брата тошнит.
+Die kleine Schwester ist erkältet und hat eine verstopfte Nase.	Младшая сестра простудилась, у неё заложен нос.
+Die große Schwester hat Hautausschlag am Arm.	У старшей сестры сыпь на руке.
+Die Krankenschwester nimmt Papa Blut ab.	Медсестра берёт у папы кровь.
+Der Zahnarzt zieht dem großen Bruder einen Zahn.	Стоматолог удаляет старшему брату зуб.
+Der Zahnarzt füllt Mama einen Zahn.	Стоматолог ставит маме пломбу.
+Der Zahnarzt macht bei ihm eine Zahnreinigung.	Стоматолог чистит ему зубы.
+Nach dem Zähneputzen spült Papa den Mund aus.	После чистки зубов папа полощет рот.
+Die Ärzte machen eine Operation.	Врачи делают операцию.
+Das ist der neue Impfstoff.	Это новая вакцина.
+Eine Impfung stärkt die Abwehrkräfte.	Прививка укрепляет иммунитет.
+Der Arzt macht bei Papa einen Gesundheitscheck.	Врач проводит папе медосмотр.
+Mama atmet auf dem Hügel tief durch.	Мама глубоко дышит на холме.
+Sie bringen den Patienten in die Notaufnahme.	Они везут пациента в приёмный покой.
+Opa hat eine Herzkrankheit.	У дедушки болезнь сердца.
+Die große Schwester hat niedrigen Blutdruck.	У старшей сестры низкое давление.
+Oma hat Diabetes.	У бабушки диабет.
+Der Arzt sagt, die große Schwester hat Blutarmut.	Врач говорит, что у старшей сестры малокровие.
+Papa hat Durchfall.	У папы понос.
+Beim Treppensteigen keucht Opa.	Поднимаясь по лестнице, дедушка задыхается.
+Der große Bruder hat verdorbenen Fisch gegessen und eine Lebensmittelvergiftung.	Старший брат съел испорченную рыбу, у него пищевое отравление.
+Er hat verdorbenen Fisch gegessen und eine Vergiftung.	Он съел испорченную рыбу и отравился.
+Der kleine Bruder hat zu viel gegessen und hat einen Blähbauch.	Младший брат объелся, у него вздулся живот.
+Der Arzt sagt, die kleine Schwester hat eine Rachenentzündung.	Врач говорит, что у младшей сестры фарингит.
+Die Grippe ist eine Infektionskrankheit.	Грипп — инфекционная болезнь.
+Maske tragen gehört zu den Schutzmaßnahmen.	Ношение маски — одна из мер защиты.
+Der große Bruder ist krank und bleibt im Zimmer in Quarantäne.	Старший брат заболел и сидит в комнате на карантине.
+In der Epidemielage tragen alle eine Maske.	Во время эпидемии все носят маски.
+Die Wunde hat eine Infektion.	В рану попала инфекция.
+Der kleine Bruder hat eine Verbrennung an der Hand.	Младший брат обжёг руку.
+Papa hat sich mit heißem Wasser verbrüht.	Папа ошпарился горячей водой.
+Mama hat sich beim Gemüseschneiden eine Schnittwunde am Finger geholt.	Мама порезала палец, когда резала овощи.
+Der große Bruder hat sich beim Laufen eine Zerrung am Bein geholt.	Старший брат потянул ногу во время бега.
+Papa hat sich den Kopf gestoßen.	Папа ударился головой.
+Papa ist mit dem Kopf gegen den Balken gestoßen.	Папа ударился головой о балку.
+Die kleine Schwester hat sich das Knie am Tisch gestoßen.	Младшая сестра ударилась коленом о стол.
+Der kleine Bruder hat sich die Hand in der Tür eingeklemmt.	Младший брат прищемил руку дверью.
+Der große Bruder fasst das Kabel an und bekommt einen Stromschlag.	Старший брат тронул провод, и его ударило током.
+Die große Schwester stolpert über das Kabel.	Старшая сестра споткнулась о провод.
+Die kleine Schwester hat versehentlich eine Münze verschluckt.	Младшая сестра случайно проглотила монету.
+Die Katze schläft im Sonnenschein.	Кошка спит на солнце.
+Dieses Essen hat viele Nährstoffe.	В этой еде много питательных веществ.
+Eine ausgewogene Ernährung ist gut für den Körper.	Сбалансированное питание полезно для организма.
+Oma fährt jeden Tag Rad und ist gesund.	Бабушка каждый день ездит на велосипеде и здорова.
+Der kleine Bruder ist krank, Mama kümmert sich um ihn.	Младший брат заболел, мама ухаживает за ним.
+Papa hat viel Körperkraft.	У папы много сил.
+Die Kinder haben viel Energie.	У детей много энергии.
+Es regnet, aber die große Schwester bleibt optimistisch.	Идёт дождь, но старшая сестра не теряет оптимизма.
+Der große Bruder hat einen guten Schlaf.	У старшего брата крепкий сон.
+Die große Schwester hat viel Selbstdisziplin und joggt jeden Morgen.	Старшая сестра очень дисциплинированна и бегает каждое утро.
+Sie hat ein langes Leben und feiert heute Geburtstag.	Она долгожительница, сегодня у неё день рождения.
+Mama nimmt ein Bad, um Stress abzubauen.	Мама принимает ванну, чтобы снять стресс.
+Die große Schwester hat eine gute Beweglichkeit.	У старшей сестры хорошая гибкость.
+Dieser Sessel ist sehr bequem.	Это кресло очень удобное.
+Papa sitzt sehr bequem.	Папе очень удобно сидеть.
+Der Arzt stellt Oma ein Rezept aus.	Врач выписал бабушке рецепт.
+Die Krankenschwester gibt den Kindern Gesundheitserziehung.	Медсестра проводит для детей урок здоровья.
+Die Arbeiter reinigen die Straße für die öffentliche Gesundheit.	Рабочие убирают улицу ради общественного здоровья.
+Oma bekommt im Krankenhaus eine Infusion.	Бабушке в больнице ставят капельницу.
