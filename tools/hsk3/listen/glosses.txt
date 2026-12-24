@@ -78,3 +78,65 @@
 @阿勒泰 | Ālètài | Altay, in northern Xinjiang
 @亚布力 | Yàbùlì | Yabuli, ski resort in Heilongjiang
 @崇礼 | Chónglǐ | Chongli, ski district of Zhangjiakou
+# better meanings for words whose dictionary entry starts with the wrong sense
+以 | yǐ | with; by means of; in order to
+杂 | zá | mixed; cluttered
+收获 | shōuhuò | to harvest; harvest; gains
+因 | yīn | because (of)
+温泉 | wēnquán | hot spring
+安宁 | ānníng | peaceful; peace
+系统 | xìtǒng | system
+于 | yú | at; in; to; than (written)
+咽 | yàn | to swallow
+布 | bù | cloth
+闺女 | guīnü | daughter (colloquial)
+险 | xiǎn | insurance (short for 保险); danger
+环节 | huánjié | stage, step, part (of a process)
+辐射 | fúshè | to radiate; to reach out to
+举措 | jǔcuò | measure, step
+重量级 | zhòngliàngjí | heavyweight; major
+粉丝 | fěnsī | fan (admirer)
+共鸣 | gòngmíng | resonance; to strike a chord
+界 | jiè | world, circles (科幻界: the science-fiction world)
+开放 | kāifàng | to open (to the public); open
+小程序 | xiǎochéngxù | mini programme (a small app inside WeChat)
+投 | tóu | to throw; to send in (投简历: to send one's CV)
+热捧 | rèpěng | to be wildly popular
+卒中 | cùzhòng | stroke (medical)
+水体 | shuǐtǐ | body of water
+应用 | yìngyòng | to apply, to put to use; application
+加油 | jiāyóu | to fill up with petrol; (as a cheer) come on!
+打印 | dǎyìn | to print
+单位 | dānwèi | workplace, employer; unit
+同不同意 | tóng bu tóngyì | to agree or not (同意 as a yes–no question)
+合不合适 | hé bu héshì | to fit or not (合适 as a yes–no question)
+习惯性 | xíguànxìng | habitual; out of habit
+相对于 | xiāngduì yú | relative to, compared with
+该项目 | gāi xiàngmù | this project
+# cut differently: "/ word = parts" (the word is cut into these parts wherever it turns up in the papers)
+/ 都会 = 都 会
+/ 中等 = 中 等
+/ 体能 = 体 能
+/ 放水 = 放 水
+/ 才能 = 才 能
+/ 也好 = 也 好
+/ 人种 = 人 种
+/ 分会 = 分 会
+/ 花被 = 花 被
+/ 上送 = 上 送
+/ 到场 = 到 场
+/ 时说 = 时 说
+/ 本书 = 本 书
+/ 人成 = 人 成
+/ 上下 = 上 下
+# never in a word list: "- word"
+- 合
+- 同
+- 足
+- 成
+- 应
+- 微
+- 非
+- 捧
+- 上
+- 下

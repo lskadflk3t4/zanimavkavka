@@ -211,7 +211,7 @@ function stats(){let pr=0,kn=0,ms=0;CH.forEach(e=>{const ids=idsOf(e);if(ids.som
   $('sDue').textContent=pr;$('sKnown').textContent=kn;$('sMiss').textContent=ms}
 function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
 function dpMark(id,ok,x){try{const lg=dpLog();if(!lg)return;const f=window.__dpFID||'zhzi',k=String(id);if(ok){lg.right({f,k});return}const e=BY[id.slice(2)];if(!e)return;
-  const r={f,k,a:x.a,acc:[x.a],loose:[x.a],sub:x.sub||null,ex:[e.c+' '+e.py,e.en].filter(Boolean).join(' — '),tl:'写字 Character writing',src:lvName(e.lv)};
+  const r={f,k,a:x.a,acc:x.alt?[x.a,x.alt]:[x.a],loose:x.alt?[x.a,x.alt]:[x.a],sub:x.sub||null,ex:[e.c+' '+e.py,e.en].filter(Boolean).join(' — '),tl:'写字 Character writing',src:lvName(e.lv)};
   if(x.pre!=null){r.pre=x.pre;r.post=x.post}else r.q=x.q;lg.wrong(r)}catch(err){}}
 function grade(id,ok,x){dpMark(id,ok,x||{});const s=st(id);s.n++;if(ok){s.b=Math.min(s.b+1,5);s.d=addDays(GAPS[s.b]);s.m=0}else{s.b=0;s.d=today();s.w++;s.m=1}
   const t=today();S.log[t]=S.log[t]||[0,0];S.log[t][ok?0:1]++;const ks=Object.keys(S.log);if(ks.length>120)delete S.log[ks.sort()[0]];save();stats()}
@@ -289,7 +289,7 @@ function viewComp(v){const re=()=>go('comp');lvChips(v,re,'c');
       '<div class="wordbox"><div class="py big">'+esc(w[1])+'</div><div class="cells">'+cells+'</div><div class="en">'+esc(w[2]||e.en)+'</div></div>'+
       '<div class="copts">'+opts.map((o,j)=>'<button type="button" class="copt" data-k="'+j+'"><span class="k">'+(j+1)+'</span>'+compSVG(o)+'</button>').join('')+'</div><div id="fb"></div></div>';
     box.querySelectorAll('.copt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const o=opts[+b.dataset.k],good=o===g;if(good)ok++;
-      grade('c:'+e.c,good,{a:g,q:w[0].replace(e.c,'□')+' '+w[1]+' — which part is missing?',sub:w[2]||e.en});
+      grade('c:'+e.c,good,{a:e.c,alt:g,q:w[0].replace(e.c,'□')+' '+w[1]+' — write the character',sub:w[2]||e.en});
       box.querySelectorAll('.copt').forEach((x,j)=>{x.disabled=true;if(opts[j]===g)x.classList.add('good');else if(x===b)x.classList.add('bad')});
       const me=box.querySelector('.cell.me');if(me)me.innerHTML=ziSVG(e,{hi:k});
       $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+(good?'Right!':'Not quite.')+'</b>'+reveal(e,{hi:k,py:w[4]||e.py})+(e.s[0]?sentH(e.s[0],e.c):'')+'</div>'+nextBtn(e);
@@ -320,7 +320,7 @@ function viewPin(v){const re=()=>go('pin');lvChips(v,re,'p');
     if(mode==='choose')box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const o=opts[+b.dataset.k],good=o===e.c;
       box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j]===e.c)x.classList.add('good');else if(x===b)x.classList.add('bad')});fin(good,good?'':'You chose '+o+'.')});
     else if(mode==='type'){const a=$('ans');a.focus({preventScroll:true});
-      const chk=()=>{if(done)return;const val=a.value.replace(/[\s（）()]/g,'');if(!val)return;const good=val===e.c||val===s[0]+e.c+s[1];a.disabled=true;$('chk').disabled=$('idk').disabled=true;fin(good,good?'':'You wrote '+esc(val.slice(0,4))+'.')};
+      const chk=()=>{if(done)return;const val=a.value.replace(/[\s（）()]/g,'');if(!val)return;const same=val.length===1&&(e.eq||'').includes(val),good=val===e.c||val===s[0]+e.c+s[1]||same;a.disabled=true;$('chk').disabled=$('idk').disabled=true;fin(good,same?esc(val)+' sounds the same and is counted; this sentence has '+esc(e.c)+'.':good?'':'You wrote '+esc(val.slice(0,4))+'.')};
       $('chk').onclick=chk;$('idk').onclick=()=>{if(done)return;a.disabled=true;$('chk').disabled=$('idk').disabled=true;fin(false,'')};
       a.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();ev.stopPropagation();chk()}})}
     else $('chk').onclick=()=>{if(done)return;done=true;$('chk').disabled=true;
