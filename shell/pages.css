@@ -134,3 +134,12 @@ html.dp-eink .pg-in *,.dp-eink .pg-in *{animation:none!important}
 @media (max-width:640px){.fw-h{grid-template-columns:auto minmax(0,1fr) auto}.fw-h span{grid-column:1/-1;grid-row:2}.fw-h em{justify-self:start}.fw-h small{grid-column:3;grid-row:1}.fw-w.open{padding:2px 12px 12px}}
 .snd svg{width:23px;height:23px}
 .td-look{margin:0;color:var(--muted);font-weight:600}
+
+/* ---------- Sync (Settings) ---------- */
+.bk .sy-last{margin:6px 0 10px;color:var(--muted);font-size:.9rem;line-height:1.45}
+.sy-old{list-style:none;margin:6px 0 0;padding:0}.sy-old li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:.9rem}.sy-old li span{min-width:0}.sy-old .b{flex:none;min-height:38px;padding:0 12px}
+#qrBox{background:#fff;border-radius:12px;padding:6px;display:inline-block;margin:4px 0 8px}#qrBox[hidden]{display:none}#qrCv{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.qr-ov{position:fixed;inset:0;z-index:2147483400;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;font:600 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+.qr-ov video{width:min(100%,520px);max-height:62vh;border-radius:14px;background:#111;object-fit:cover}.qr-ov p{margin:0;max-width:34em}.qr-ov .b{min-height:46px;padding:0 22px;border-radius:12px;border:1.5px solid #fff;background:none;color:#fff;font:inherit;cursor:pointer}
+.sy-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translateX(-50%);z-index:2147483200;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 24px));background:#24302b;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.28)}
+.sy-toast[hidden]{display:none}.sy-toast button{appearance:none;border:1.5px solid #fff;background:none;color:#fff;border-radius:8px;min-height:32px;padding:0 10px;font:inherit;cursor:pointer}.sy-toast .x{border:0;font-size:18px;padding:0 6px}

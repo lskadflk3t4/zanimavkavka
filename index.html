@@ -32,13 +32,20 @@
   <h2 id="bkTitle" class="bk-t">Settings</h2>
   <section class="bk-sec"><h3>Sync</h3>
   <p class="sy-line"><span class="sy-dot" id="syDot2" aria-hidden="true"></span><span id="syState">Checking sync…</span></p>
-  <div class="row"><button class="b g" type="button" id="syNow">Sync now</button></div>
+  <p class="sy-last" id="syLast" hidden></p>
+  <div class="row"><button class="b" type="button" id="syNow">Sync now</button></div>
+  <details class="gh-how"><summary>How it works, and other ways to sync</summary><p>Nothing is sent or fetched by itself. <b>Sync now</b> combines this device with the synced copy card by card: each card comes from the device that practised it later, and nothing practised on only one device is lost. Press it before you leave a device and when you pick one up.</p>
+  <p>If you would rather not combine the drills that both sides changed:</p>
+  <div class="row"><button class="b g" type="button" id="sySend">Keep this device’s version</button><button class="b g" type="button" id="syGet">Keep the synced version</button></div></details>
+  <details class="gh-how" id="syOld" hidden><summary>Earlier copies (kept 14 days)</summary><p>Whenever a sync changes a drill on this device, the copy from before is kept here.</p><ul class="sy-old" id="syOldList"></ul></details>
   <div id="ghBox" hidden>
-  <div id="ghOff"><details class="gh-how"><summary>Connect this device with GitHub</summary><p>Your progress syncs through a private gist in your GitHub account. Do this once on each device, using the same token:</p>
+  <div id="ghOff"><details class="gh-how"><summary>Connect this device with GitHub</summary><p>Your progress syncs through a private gist in your GitHub account. If another device is already connected, scan its code:</p>
+  <div class="row"><button class="b g" type="button" id="qrScan" hidden>Scan the code from a connected device</button></div>
+  <p>Otherwise do this once, and use the same token on every device:</p>
   <ol class="gh-steps"><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained GitHub token</a>. Name it “Language Drills sync”, set an expiration (for example 90 days or a year — GitHub reminds you before it runs out), and under <i>Account permissions</i> set only <b>Gists</b> to <i>Read and write</i>. Leave everything else at <i>No access</i>, tap <i>Generate token</i> and copy it.</li><li>Paste it here and tap Connect. The token gives access to your gists and nothing else; you can revoke it on GitHub at any time.</li></ol>
   <input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste token (github_pat_…)">
   <div class="row"><button class="b" type="button" id="ghGo">Connect GitHub sync</button></div></details></div>
-  <div id="ghOn" hidden><p id="ghWho"></p><details class="gh-how"><summary>Disconnect</summary><div class="row"><button class="b w" type="button" id="ghOut">Disconnect this device</button></div></details></div>
+  <div id="ghOn" hidden><p id="ghWho"></p><details class="gh-how"><summary>Connect another device with a QR code</summary><p>On the other device open Settings → Sync → <i>Connect this device with GitHub</i> → <i>Scan the code</i>. The code contains your sync token: anyone who scans it can read and change the gists of your GitHub account, so show it only to your own devices. It hides itself after a minute.</p><div class="row"><button class="b g" type="button" id="qrShow">Show the code</button></div><div id="qrBox" hidden><canvas id="qrCv" width="10" height="10" role="img" aria-label="QR code with the sync token"></canvas></div></details><details class="gh-how"><summary>Disconnect</summary><div class="row"><button class="b w" type="button" id="ghOut">Disconnect this device</button></div></details></div>
   <p class="msg" id="ghMsg" role="status"></p>
   </div></section>
   <section class="bk-sec"><h3>Display</h3>
