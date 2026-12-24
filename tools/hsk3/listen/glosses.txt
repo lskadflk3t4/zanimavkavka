@@ -1,0 +1,27 @@
+# word | pinyin | English — words the bundle's dictionaries do not have yet (they get a tap-a-word card and can enter the word lists)
+匹配 | pǐpèi | to match; to fit
+晴天 | qíngtiān | sunny day
+踢 | tī | to kick; to play (football)
+大熊猫 | dàxióngmāo | giant panda
+游泳 | yóuyǒng | to swim; swimming
+东北虎 | dōngběihǔ | Siberian tiger (north-east China tiger)
+甜水面 | tiánshuǐmiàn | sweet-water noodles (a Chengdu snack)
+视力日 | shìlìrì | Sight Day
+说话人 | shuōhuàrén | the speaker
+周末夫妻 | zhōumò fūqī | “weekend couple” (they live apart in the week)
+上门取件 | shàngmén qǔjiàn | to collect a parcel from the home
+快递员 | kuàidìyuán | courier
+# names: a line that starts with @ gets a card but never enters a word list
+@小张 | Xiǎo Zhāng | Xiao Zhang (a name)
+@小周 | Xiǎo Zhōu | Xiao Zhou (a name)
+@小方 | Xiǎo Fāng | Xiao Fang (a name)
+@小马 | Xiǎo Mǎ | Xiao Ma (a name)
+@小雪 | Xiǎo Xuě | Xiao Xue (a name)
+@老李 | Lǎo Lǐ | Lao Li (a name)
+@王月 | Wáng Yuè | Wang Yue (a name)
+@黄阿姨 | Huáng āyí | Auntie Huang
+@黄叔叔 | Huáng shūshu | Uncle Huang
+@李师傅 | Lǐ shīfu | Mr Li (a skilled worker)
+@张经理 | Zhāng jīnglǐ | Mr Zhang, the manager
+@张先生 | Zhāng xiānsheng | Mr Zhang
+@东方宾馆 | Dōngfāng Bīnguǎn | the Dongfang (“Orient”) Hotel

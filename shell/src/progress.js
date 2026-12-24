@@ -32,7 +32,7 @@ var ZW=['zhl','zhl2','zhmy','zhpod','zhfog','zhalien'];
 var SRC=[
  ['g-zh','zhkarten','zhkarten:wk-srs',deck('zhkarten',ZW.map(function(f){return f+':zhl-words'})),1],['g-zh','phr','phrases:zh',phr],['g-zh','zhv','zhv:zhv-v1',sm2],
  ['g-zh','hsk','hsk:zh-hsk4-trainer-v1',function(o,add){var w=o&&o.w||{};Object.keys(w).forEach(function(k){add(w[k]>=4?30:w[k]>=2?7:0)})}],
- ['g-zh','zhpat','zhpat:state-v1',tasks],['g-zh','zhkou','zhkou:state-v1',tasks],['g-zh','zhprep','zhprep:state-v1',tasks],['g-zh','zhff','zhff:zhff-v1',tasks],['g-zh','zhconn','zhconn:conn-zh-v1',conn],
+ ['g-zh','zhpat','zhpat:state-v1',tasks],['g-zh','zhzi','zhzi:zhzi-v1',tasks],['g-zh','zhkou','zhkou:state-v1',tasks],['g-zh','zhprep','zhprep:state-v1',tasks],['g-zh','zhff','zhff:zhff-v1',tasks],['g-zh','zhconn','zhconn:conn-zh-v1',conn],
  ['g-zh','zhan','zhan:analiz-zh-v1',boxes],['g-zh','zhwr','zhwr:write-zh-v1',function(o,add){(o&&o.log||[]).forEach(function(c){add(G[(c.srs||{}).b]||0)})}],
  ['g-zh','zhret','zhret:zhret-v1',function(o,add){vals(o&&o.t).forEach(function(r){if(r.last)add([1,1,2,4,7,14,30][r.lv]||0)})}],
  ['g-ru','rul','rul:ruLearn.vocab.v1',function(o,add){(Array.isArray(o)?o:[]).forEach(function(r){add(r&&r.box?[0,1,3,7,14,30][Math.min(5,r.box)]:-1)})}],['g-ru','phr','phrases:ru',phr],['g-ru','rubild','rubild:rubild-v1',sm2],
@@ -46,7 +46,7 @@ var SRC=[
 /* answers per day: [language, key, field, answered, right] (right: null when the drill only counts answers) */
 function ac(d){return d&&typeof d==='object'?[+d.a||+d.n||0,+d.c||0]:[+d||0,null]}
 function wr(d){return Array.isArray(d)?[(+d[0]||0)+(+d[1]||0),+d[0]||0]:[0,null]}
-var LOGS=[['g-zh','hsk:zh-hsk4-trainer-v1','days',ac],['g-zh','zhv:zhv-v1','days',ac],['g-zh','zhpat:state-v1','log',wr],['g-zh','zhkou:state-v1','log',wr],['g-zh','zhprep:state-v1','log',wr],['g-zh','zhff:zhff-v1','log',wr],
+var LOGS=[['g-zh','hsk:zh-hsk4-trainer-v1','days',ac],['g-zh','zhv:zhv-v1','days',ac],['g-zh','zhpat:state-v1','log',wr],['g-zh','zhkou:state-v1','log',wr],['g-zh','zhprep:state-v1','log',wr],['g-zh','zhff:zhff-v1','log',wr],['g-zh','zhzi:zhzi-v1','log',wr],
  ['g-ru','ru:rgd-progress-v1','days',ac],['g-ru','rubild:rubild-v1','days',ac],['g-ru','ruth:ruth-v1','log',wr],['g-ru','motion:motion-v1','log',wr],['g-ru','ruff:ruff-v1','log',wr],['g-ru','prep-rude:v1','log',wr],
  ['g-de','de:dgd-progress','days',ac],['g-de','satz:de-satzbau-progress-v1','days',ac],['g-de','debild:debild-v1','days',ac],['g-de','deirr:irr-v1','days',ac],['g-de','derek:rek-v1','days',ac],['g-de','denat:denat-v1','log',wr],['g-de','deff:deff-v1','log',wr],
  ['g-fr','frnat:frnat-v1','log',wr],['g-en','ennat:ennat-v1','log',wr],['cu','cu:ocs-progress-v1','days',ac]];

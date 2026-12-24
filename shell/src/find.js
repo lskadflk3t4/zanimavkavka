@@ -17,7 +17,11 @@ var CACHE={};function load(f){return CACHE[f]||(CACHE[f]=fetch(f).then(function(
 
 /* ---------- words ---------- */
 var VOC={};
-function vocab(l){return VOC[l]?Promise.resolve(VOC[l]):load('real-'+l+'-vocab.json').then(function(v){var W=v.w.map(function(w,i){return {l:l,i:i,w:w[0],g:w[1]||'',n:w[2],k:w[3],p:w[4]||'',a:low(w[0]),b:l==='zh'?bare(w[4]).replace(/[\s'’-]/g,''):bare(w[0]),t:bare(w[1])}});return VOC[l]={v:v,W:W}})}
+/* official HSK level of a Chinese word (hsk-official.json; 7 = levels 7–9), shown beside the word */
+var HSKO=null,HSKP=null;function hsk(){return HSKP||(HSKP=load('hsk-official.json').then(function(d){var m={};Object.keys(d.w).forEach(function(l){d.w[l].split('\n').forEach(function(r){var w=r.split('|')[0];if(!m[w]||+l<m[w])m[w]=+l})});HSKO=m},function(){HSKP=null}))}
+function hskTxt(x){var l=x&&x.l==='zh'&&HSKO&&HSKO[x.w];return l?'HSK '+(l>=7?'7–9':l):''}
+function vocab(l){return l==='zh'&&!HSKO?hsk().then(function(){return vocab0(l)}):vocab0(l)}
+function vocab0(l){return VOC[l]?Promise.resolve(VOC[l]):load('real-'+l+'-vocab.json').then(function(v){var W=v.w.map(function(w,i){return {l:l,i:i,w:w[0],g:w[1]||'',n:w[2],k:w[3],p:w[4]||'',a:low(w[0]),b:l==='zh'?bare(w[4]).replace(/[\s'’-]/g,''):bare(w[0]),t:bare(w[1])}});return VOC[l]={v:v,W:W}})}
 /* word form → dictionary form */
 var FORMS={};
 function forms(l){if(FORMS[l])return Promise.resolve(FORMS[l]);
@@ -78,12 +82,12 @@ function play(x,b){var same=btn===b;stop();if(same)return;if(!au){au=new Audio()
 /* ---------- the page ---------- */
 var ST={q:'',l:''},RUN=0,HITS=[],OPEN=null,SHOWN=[];
 function wordHTML(x,j,open){var c=myCard(x.l,x.w);
-  return '<article class="fw-w'+(open?' open':'')+'" data-l="'+x.l+'" data-j="'+j+'"><button type="button" class="fw-h" data-fw="'+j+'" aria-expanded="'+!!open+'"><b lang="'+x.l+'">'+esc(x.w)+'</b>'+(x.p?'<em>'+esc(x.p)+'</em>':'')+'<span>'+esc(x.g)+'</span><small>'+LN[x.l]+(c?' ✓':'')+'</small></button>'+(open?'<div class="fw-b" id="fwB"></div>':'')+'</article>'}
+  return '<article class="fw-w'+(open?' open':'')+'" data-l="'+x.l+'" data-j="'+j+'"><button type="button" class="fw-h" data-fw="'+j+'" aria-expanded="'+!!open+'"><b lang="'+x.l+'">'+esc(x.w)+'</b>'+(x.p?'<em>'+esc(x.p)+'</em>':'')+'<span>'+esc(x.g)+'</span><small>'+LN[x.l]+(hskTxt(x)?' · '+hskTxt(x):'')+(c?' ✓':'')+'</small></button>'+(open?'<div class="fw-b" id="fwB"></div>':'')+'</article>'}
 function countIn(x){return VOC[x.l].v.recs.length}
 function openWord(j){OPEN=j;var pg=D.getElementById('today'),x=HITS[j];if(!x)return;stop();
   [].forEach.call(pg.querySelectorAll('.fw-w'),function(a){var i=+a.dataset.j,on=i===j;if(on!==a.classList.contains('open')){var t=D.createElement('div');t.innerHTML=wordHTML(HITS[i],i,on);a.replaceWith(t.firstChild)}});
   var b=pg.querySelector('#fwB');if(!b)return;var c=myCard(x.l,x.w);
-  b.innerHTML='<p class="fw-m">In '+x.n+' of '+countIn(x)+' recordings, '+x.k.toLocaleString('en-GB')+' time'+(x.k===1?'':'s')+'</p><p class="fw-a">'+(c?'<span class="fw-c">✓ '+cardTxt(c)+'</span>':'<button type="button" class="td-btn" data-fwadd="'+j+'">＋ Add to my cards</button>')+
+  b.innerHTML='<p class="fw-m">In '+x.n+' of '+countIn(x)+' recordings, '+x.k.toLocaleString('en-GB')+' time'+(x.k===1?'':'s')+(x.l==='zh'&&HSKO?' · '+(hskTxt(x)?hskTxt(x)+' in the official word list':'not in the official HSK word list'):'')+'</p><p class="fw-a">'+(c?'<span class="fw-c">✓ '+cardTxt(c)+'</span>':'<button type="button" class="td-btn" data-fwadd="'+j+'">＋ Add to my cards</button>')+
     (x.p||x.l?' <button type="button" class="td-btn g" data-fwsay="'+j+'" aria-label="Hear the word">🔊 Hear it</button>':'')+'</p><div id="fwS"></div>';
   sentences(D.getElementById('fwS'),x.l,x.a,x.a)}
 /* sentences: chunk by chunk, so the first ones are there at once */

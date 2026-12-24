@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>写字 Character writing</title>
+<style>
+:root{
+  --bg:#F4F2EE;--surface:#FFFFFF;--ink:#221F1C;--muted:#6A635B;--line:#DEDAD3;
+  --jade:#8A3B2E;--jade-soft:#F5E6E2;--seal:#B5442F;--seal-soft:#F7E5E0;--gold:#8C6512;--gold-soft:#F6ECD6;--ok:#2B7A5E;--ok-soft:#E1EFE9;--blue:#2B6F8F;--blue-soft:#E2EEF4;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#E8947F;--jade-soft:#3A2520;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#E8947F;--jade-soft:#3A2520;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 90px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+h1 .han{font-family:var(--f-han)}
+.lede{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button .han{font-family:var(--f-han);margin-right:4px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.chip small{color:var(--muted);font-weight:400}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prog .pbar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.sub{font-size:12.5px;color:var(--muted)}
+.han{font-family:var(--f-han)}
+.sent{font-family:var(--f-han);font-size:24px;line-height:1.9;letter-spacing:.02em}
+.sent .gap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:0 3px;line-height:1.1}
+.sent .gap .box{min-width:1.3em;height:1.25em;border-bottom:3px solid var(--jade)}
+.sent .gap .box.w2{min-width:2.4em}
+.sent .gap .hint{font:600 12.5px/1.2 var(--f-ui);color:var(--jade);margin-top:2px}
+.sent b{color:var(--jade);font-weight:700}
+.py{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:.01em}
+.en{font-family:var(--f-read);font-size:14.5px;color:var(--muted)}
+.list-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:56px}
+.opt .k{flex:none;font:600 12px/22px var(--f-ui);width:22px;height:22px;border-radius:6px;border:1px solid var(--line);text-align:center;color:var(--muted)}
+.opt .w{font-family:var(--f-han);font-size:24px;line-height:1.1}
+.opt .m{font-size:12.5px;color:var(--muted);line-height:1.3}
+.opt:hover{border-color:var(--jade)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--seal);background:var(--seal-soft)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.fb.good{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.fb b.v{display:block;margin-bottom:4px}
+.fb .sent{font-size:21px}
+input.txt{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-family:var(--f-han);font-size:20px}
+input.txt.q{font-family:var(--f-ui);font-size:15px}
+.grp{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.grp td{padding:5px 8px;border-top:1px solid var(--line);vertical-align:baseline}
+.grp td.w{font-family:var(--f-han);font-size:21px;white-space:nowrap}
+.grp td.p{white-space:nowrap;color:var(--jade);font-weight:600}
+.grp tr.me td{background:var(--ok-soft)}
+.grp tr.wr td{background:var(--seal-soft)}
+.note{font-size:13px;color:var(--gold);line-height:1.45}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin:22px 0 6px;font-weight:700}
+.g{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.g .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.g .gh .sy{font-weight:700;font-size:17px;letter-spacing:.02em}
+.g .gh .ws{font-family:var(--f-han);font-size:20px;letter-spacing:.08em}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+.tag.same{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+.tag.tone{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.it:first-of-type{border-top:0}
+.it .w{font-family:var(--f-han);font-size:26px;line-height:1.15;min-width:1.6em}
+.it .d .p{color:var(--jade);font-weight:700}
+.it .d .x{font-family:var(--f-han);font-size:16.5px;margin-top:3px}
+.it .d .x b{color:var(--jade)}
+.spk{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:36px;min-height:34px;cursor:pointer;font-size:14px}
+.typo{font-family:var(--f-han);font-size:26px;line-height:2;display:flex;flex-wrap:wrap}
+.typo button{border:0;background:none;font:inherit;padding:0 1px;cursor:pointer;border-radius:6px;color:inherit;min-width:1.05em}
+.typo button:hover{background:var(--jade-soft)}
+.typo button.punct{cursor:default;pointer-events:none}
+.typo button.bad{background:var(--seal-soft);color:var(--seal);text-decoration:line-through}
+.typo button.miss{background:var(--gold-soft);outline:2px dashed var(--gold)}
+.typo button.tap{background:var(--seal-soft);color:var(--seal);outline:2px solid var(--seal)}
+.big{font-size:44px;font-family:var(--f-han);text-align:center}
+.ear{display:flex;justify-content:center}
+.ear .btn{font-size:20px;min-width:120px;min-height:64px;border-radius:16px}
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.match .col{display:grid;gap:8px;align-content:start}
+.match button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;cursor:pointer;text-align:left;min-height:48px;font-size:13.5px;line-height:1.3}
+.match button.w{font-family:var(--f-han);font-size:24px;text-align:center}
+.match button.sel{border-color:var(--jade);background:var(--jade-soft)}
+.match button.done{border-color:var(--ok);background:var(--ok-soft);opacity:.7;cursor:default}
+.match button.no{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.sum{font-size:28px;font-family:var(--f-read);color:var(--jade)}
+.kbh{font-size:12px;color:var(--muted);margin:18px 0 0}
+@media (hover:none){.kbh{display:none}}
+@media (max-width:640px){.wrap{padding-bottom:110px}.stat{min-width:54px}.sent{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.match button.no{animation:none}}
+
+/* ---- 写字 ---- */
+.zi{width:100%;height:100%;display:block}
+.zi path{fill:var(--ink)}
+.zi path.hi{fill:var(--jade)}
+.zi path.grid{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:8 8}
+.zi .hole{fill:var(--jade-soft);stroke:var(--jade);stroke-width:6;stroke-dasharray:18 12}
+.zi text.q{font:700 110px var(--f-ui);fill:var(--jade)}.zi text.q.sm{font-size:64px}
+.cp{width:100%;height:100%;display:block}.cp path{fill:var(--ink)}
+.zitxt{font-family:var(--f-han);font-size:72px;line-height:1}
+.wordbox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0}
+.cells{display:flex;gap:10px;justify-content:center}
+.cell{width:112px;height:112px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:6px}
+.cell.me{border:2px solid var(--jade)}
+.py.big{font-size:17px;color:var(--jade);font-weight:600;letter-spacing:.02em}
+.copts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.copt{position:relative;aspect-ratio:1;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:center}
+.copt .k{position:absolute;left:5px;top:5px;font:600 11px/18px var(--f-ui);width:18px;height:18px;border-radius:5px;border:1px solid var(--line);color:var(--muted);text-align:center}
+.copt:hover{border-color:var(--jade)}.copt.good{border-color:var(--ok);background:var(--ok-soft)}.copt.bad{border-color:var(--seal);background:var(--seal-soft)}
+.copt[disabled]{cursor:default}.copt .zitxt{font-size:40px}
+.pyg{font:600 .78em var(--f-ui);color:var(--jade);border-bottom:3px solid var(--jade);padding:0 1px;white-space:nowrap}
+.sent.sm{font-size:20px;line-height:1.7}
+.list-opts.six{grid-template-columns:repeat(6,1fr)}
+.list-opts.six .opt{justify-content:center;min-height:64px;padding:10px 6px}.list-opts.six .opt .w{font-size:30px}
+@media (max-width:560px){.copts,.list-opts.six{grid-template-columns:repeat(3,1fr)}.cell{width:104px;height:104px}}
+.rv{display:flex;gap:14px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
+.rvz{flex:none;width:132px;display:flex;flex-direction:column;gap:6px}
+.rvz .zi{width:132px;height:132px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.rvz .zitxt{font-size:96px;text-align:center}
+.rvz .zi path{transition:opacity .25s}
+.rvt{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.rvh{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn.sm{min-height:36px;padding:5px 10px;font-size:13px}
+.parts{display:flex;gap:8px;flex-wrap:wrap}
+.pt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:12.5px;color:var(--muted);background:var(--surface)}
+.pt.on{border-color:var(--jade);color:var(--jade)}
+.pt .cp{width:30px;height:30px;flex:none}.pt.on .cp path{fill:var(--jade)}
+.words{display:flex;flex-direction:column;gap:2px}.wd{font-size:14px}.wd .han{font-size:18px;font-weight:600}
+.srcx{font-family:var(--f-ui);font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.gc{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 2px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:58px}
+.gc .han{font-size:26px;line-height:1.15}.gc small{font-size:10.5px;color:var(--muted)}
+.gc.k1,.dotk.k1{border-color:var(--gold);background:var(--gold-soft)}.gc.k2,.dotk.k2{border-color:var(--ok);background:var(--ok-soft)}.gc.k3,.dotk.k3{border-color:var(--seal);background:var(--seal-soft)}
+.dotk{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line);background:var(--surface);margin:0 3px 0 8px;vertical-align:-1px}
+.legend{margin:0 0 8px}
+.lvh{font:600 15px var(--f-ui);margin:14px 0 8px}.lvh small{color:var(--muted);font-weight:400}
+.det{margin-top:14px}.sx{border-top:1px solid var(--line);padding-top:8px}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow">中文 · 汉字 · characters</div><h1><span class="han">写字</span> Character writing</h1>
+  <p class="lede">The two writing tasks of the HSK papers, on the official writing list: 100 characters for levels 1–2 and 150 more for level 3. Find the missing part of a character, and write the character that is given as pinyin in a sentence.</p></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span>Practised</span></div><div class="stat"><b id="sKnown">0</b><span>Mastered</span></div><div class="stat"><b id="sMiss">0</b><span>Mistakes</span></div></div>
+</header>
+<nav class="seg" role="tablist" id="tabs"></nav>
+<main id="app"></main>
+<p class="kbh">Keys: 1–6 choose · Enter check / next · S show the answer · Space stroke order</p>
+</div>
+<script>
+/* ===== 写字 Character writing — data in zhzi-data.json (tools/zhzi/build.py), levels from hsk-official.json =====
+   Progress: zhzi-v1 = {it:{'c:字'|'p:字':{b box 0–5, d due day, n answers, w wrong, m in mistakes, si next sentence}}, log:{yyyymmdd:[right,wrong]}, o:{…}} */
+const LSK='zhzi-v1';
+let D=null,S=null,CH=[],BY={},KEYH=null,SLOT={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const toneless=p=>String(p).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ü/g,'v').toLowerCase();
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+const lvName=l=>l===2?'HSK 1–2':'HSK 3';
+
+/* ---------- speech ---------- */
+let VOICE=null;
+function voices(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
+try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(VOICE)u.voice=VOICE;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const canSpeak=()=>'speechSynthesis' in window;
+
+/* ---------- schedule, stats, mistakes log ---------- */
+const GAPS=[0,1,3,7,16,35];
+function today(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+const st=id=>S.it[id]||(S.it[id]={b:0,d:0,n:0,w:0,m:0});
+const isDue=id=>{const s=S.it[id];return !!(s&&s.n&&s.d<=today())};
+const isMiss=id=>!!(S.it[id]&&S.it[id].m);
+const known=id=>!!(S.it[id]&&S.it[id].b>=2);
+const idsOf=e=>(e.ask?['c:'+e.c]:[]).concat(e.s.length?['p:'+e.c]:[]);
+function stats(){let pr=0,kn=0,ms=0;CH.forEach(e=>{const ids=idsOf(e);if(ids.some(i=>S.it[i]&&S.it[i].n))pr++;if(ids.length&&ids.every(known))kn++;ms+=ids.filter(isMiss).length});
+  $('sDue').textContent=pr;$('sKnown').textContent=kn;$('sMiss').textContent=ms}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpMark(id,ok,x){try{const lg=dpLog();if(!lg)return;const f=window.__dpFID||'zhzi',k=String(id);if(ok){lg.right({f,k});return}const e=BY[id.slice(2)];if(!e)return;
+  const r={f,k,a:x.a,acc:[x.a],loose:[x.a],sub:x.sub||null,ex:[e.c+' '+e.py,e.en].filter(Boolean).join(' — '),tl:'写字 Character writing',src:lvName(e.lv)};
+  if(x.pre!=null){r.pre=x.pre;r.post=x.post}else r.q=x.q;lg.wrong(r)}catch(err){}}
+function grade(id,ok,x){dpMark(id,ok,x||{});const s=st(id);s.n++;if(ok){s.b=Math.min(s.b+1,5);s.d=addDays(GAPS[s.b]);s.m=0}else{s.b=0;s.d=today();s.w++;s.m=1}
+  const t=today();S.log[t]=S.log[t]||[0,0];S.log[t][ok?0:1]++;const ks=Object.keys(S.log);if(ks.length>120)delete S.log[ks.sort()[0]];save();stats()}
+window.__dpDue=()=>D?CH.reduce((n,e)=>n+idsOf(e).filter(isDue).length,0):null;
+
+/* ---------- drawings (strokes from Make Me a Hanzi; y is flipped, as in 部首) ---------- */
+const FL='<g transform="scale(1,-1) translate(0,-450)">';
+function ziSVG(e,o){o=o||{};if(!e.st)return '<span class="zitxt">'+esc(e.c)+'</span>';const m=e.m||'';
+  let h='<svg class="zi'+(o.cls?' '+o.cls:'')+'" viewBox="0 0 512 512" role="img" aria-label="'+(o.hide!=null?'character with one part missing':esc(e.c))+'">'+(o.grid?'<path class="grid" d="M0 0L512 512M512 0L0 512M256 0V512M0 256H512"/>':'');
+  let hole='';
+  if(o.hide!=null&&e.bb){const b=e.bb[o.hide],p=14,x=Math.max(4,b[0]-p),y=Math.max(4,b[1]-p),w=Math.min(508-x,b[2]+2*p),hh=Math.min(508-y,b[3]+2*p),cx=x+w/2,cy=y+hh/2;
+    /* the question mark goes in the middle of the gap, or into its corner when another part sits there (国 without 囗) */
+    const inside=e.bb.some((q,j)=>j!==o.hide&&cx>q[0]-10&&cx<q[0]+q[2]+10&&cy>q[1]-10&&cy<q[1]+q[3]+10);
+    h+='<rect class="hole" x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="18"/>';
+    hole=inside?'<text class="q sm" x="'+(x+34)+'" y="'+(y+44)+'" text-anchor="middle" dominant-baseline="central">?</text>':'<text class="q" x="'+cx+'" y="'+cy+'" text-anchor="middle" dominant-baseline="central">?</text>'}
+  h+=FL;
+  e.st.forEach((d,i)=>{const k=m?+m[i]:-1;if(o.hide===k)return;h+='<path d="'+d+'"'+(o.hi===k?' class="hi"':'')+(o.anim?' data-i="'+i+'"':'')+'/>'});h+='</g>'+hole;
+  return h+'</svg>'}
+/* a component drawn from the character it was taken from, enlarged to fill its tile */
+function compSVG(g,cls){const c=D.comp[g],e=c&&BY[c[2]];if(!e||!e.st)return '<span class="zitxt">'+esc(g)+'</span>';const k=c[3],b=e.bb[k];
+  const side=Math.max(b[2],b[3],190)*1.28,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;
+  return '<svg class="cp'+(cls?' '+cls:'')+'" viewBox="'+[cx-side/2,cy-side/2,side,side].map(Math.round).join(' ')+'" role="img" aria-label="'+esc(g)+'">'+FL+e.st.filter((d,i)=>+e.m[i]===k).map(d=>'<path d="'+d+'"/>').join('')+'</g></svg>'}
+function playStrokes(svg){if(!svg)return;const ps=[...svg.querySelectorAll('path[data-i]')];ps.forEach(p=>p.style.opacity=.12);let i=0;clearInterval(svg._t);
+  svg._t=setInterval(()=>{if(i>=ps.length||!svg.isConnected){clearInterval(svg._t);return}ps[i].style.opacity=1;i++},380)}
+
+/* ---------- filters & picking ---------- */
+function lvOk(e){return S.o.lv==='all'||String(e.lv)===S.o.lv}
+function chips(label,list,cur,on){const d=document.createElement('div');d.className='opts';
+  d.innerHTML=(label?'<span class="lab">'+esc(label)+'</span>':'')+list.map(x=>'<button type="button" class="chip" data-v="'+esc(x[0])+'" aria-pressed="'+(x[0]===cur)+'">'+x[1]+'</button>').join('');
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)on(b.dataset.v)});return d}
+function lvChips(v,re,kind){const has=e=>kind==='c'?e.ask:kind==='p'?e.s.length:true,L=CH.filter(has);
+  const nm=L.filter(e=>(kind?[kind+':'+e.c]:idsOf(e)).some(isMiss)).length;
+  const list=[['all','All <small>'+L.length+'</small>'],['2','HSK 1–2 <small>'+L.filter(e=>e.lv===2).length+'</small>'],['3','HSK 3 <small>'+L.filter(e=>e.lv===3).length+'</small>']];
+  if(nm)list.push(['miss','⚑ Mistakes <small>'+nm+'</small>']);if(S.o.lv==='miss'&&!nm)S.o.lv='all';
+  v.appendChild(chips('Level',list,S.o.lv,x=>{S.o.lv=x;save();re()}))}
+/* mistakes and due first, then new characters, then the rest */
+function pickN(kind,n){const L=CH.filter(e=>(kind==='c'?e.ask:e.s.length)&&(S.o.lv==='miss'?isMiss(kind+':'+e.c):lvOk(e))),id=e=>kind+':'+e.c;
+  const a=shuffle(L.filter(e=>isMiss(id(e)))),b=shuffle(L.filter(e=>!isMiss(id(e))&&isDue(id(e)))),c=shuffle(L.filter(e=>!S.it[id(e)]||!S.it[id(e)].n)),d=shuffle(L.filter(e=>S.it[id(e)]&&S.it[id(e)].n&&!isMiss(id(e))&&!isDue(id(e))));
+  return a.concat(b,c,d).slice(0,n)}
+function head(i,n,tag){return '<div class="prog"><span>'+(i+1)+' / '+n+'</span><span class="pbar"><i style="width:'+Math.round(i/n*100)+'%"></i></span><span>'+esc(tag||'')+'</span></div>'}
+function endCard(box,ok,n,again){box.innerHTML='<div class="card"><div class="sum">'+ok+' / '+n+'</div><p>Round finished. Mistakes come back first; a character you got right returns after 1, 3, 7, 16 and 35 days.</p><div class="row"><button class="btn pri" id="nr" type="button">New round</button></div></div>';
+  $('nr').onclick=again;$('nr').focus({preventScroll:true});KEYH=e=>{if(e.key==='Enter'){e.preventDefault();again()}}}
+
+/* ---------- what is shown after an answer, and on a character's card ---------- */
+function wordsH(e){return e.w.length?'<div class="words">'+e.w.map(w=>'<span class="wd"><b class="han">'+esc(w[0])+'</b> <span class="py">'+esc(w[1])+'</span>'+(w[2]?' <span class="en">'+esc(w[2])+'</span>':'')+'</span>').join('')+'</div>':''}
+function sentH(s,c){return '<div class="sent sm">'+esc(s[0])+'<b>'+esc(c)+'</b>'+esc(s[1])+'</div>'+(s[3]?'<div class="py">'+esc(s[3])+'</div>':'')+'<div class="en">'+esc(s[4])+(s[5]?' <span class="srcx">· '+esc(s[5])+'</span>':'')+'</div>'}
+function reveal(e,o){o=o||{};return '<div class="rv"><div class="rvz">'+ziSVG(e,{grid:1,anim:1,hi:o.hi,cls:'big'})+(e.st?'<button class="btn sm" type="button" data-play>▶ Stroke order</button>':'')+'</div><div class="rvt"><div class="rvh"><span class="py big">'+esc(o.py||e.py)+'</span> <span class="tag">'+lvName(e.lv)+'</span> <span class="tag">'+(e.st?e.st.length+' strokes':'')+'</span></div><div class="en">'+esc(e.en)+'</div>'+
+  (e.parts&&e.parts.some(p=>p[0])?'<div class="parts">'+e.parts.map((p,k)=>p[0]?'<span class="pt'+(k===o.hi?' on':'')+'">'+compSVG(p[0])+'<span>'+esc([D.comp[p[0]][0],D.comp[p[0]][1]].filter(Boolean).join(' · ')||'part')+'</span></span>':'').join('')+'</div>':'')+wordsH(e)+'</div></div>'}
+function wire(box){box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playStrokes(b.closest('.rvz').querySelector('svg')))}
+function nextBtn(e,sayT){return '<div class="row" style="margin-top:10px"><button class="btn pri" id="nx" type="button">Next →</button>'+(canSpeak()?'<button class="btn" id="spk2" type="button" aria-label="Listen">🔊</button>':'')+'</div>'}
+function afterBtns(e,sayT,next){$('nx').onclick=next;if($('spk2'))$('spk2').onclick=()=>say(sayT);
+  $('nx').focus({preventScroll:true})}
+
+/* ---------- tabs ---------- */
+const TABS=[['comp','部件','Missing part'],['pin','拼音','Pinyin → 字'],['list','字表','All 250']];
+function tabs(){$('tabs').innerHTML=TABS.map(t=>'<button type="button" role="tab" data-t="'+t[0]+'"><span class="han">'+t[1]+'</span> '+esc(t[2])+'</button>').join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)}}
+function go(t){S.tab=t;save();KEYH=null;try{speechSynthesis.cancel()}catch(e){}
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+  const v=$('app');v.innerHTML='';({comp:viewComp,pin:viewPin,list:viewList})[t](v);scrollTo(0,0)}
+
+/* =================== (a) the missing part =================== */
+function choices(e,k){const g=e.parts[k][0],bad=new Set([...(e.bad&&e.bad[k]||'')]);bad.add(g);
+  const slot=shuffle((SLOT[e.op+k]||[]).filter(x=>!bad.has(x))),rest=shuffle(Object.keys(D.comp).filter(x=>!bad.has(x)&&slot.indexOf(x)<0));
+  return shuffle([g].concat(slot.slice(0,3),rest).slice(0,6))}
+function viewComp(v){const re=()=>go('comp');lvChips(v,re,'c');
+  const box=document.createElement('div');v.appendChild(box);
+  const items=pickN('c',10);if(!items.length){box.innerHTML='<p class="sub">Nothing here yet.</p>';return}
+  let i=0,ok=0,done=false;
+  function draw(){done=false;if(i>=items.length)return endCard(box,ok,items.length,re);
+    const e=items[i],ks=e.parts.map((p,k)=>p[0]?k:-1).filter(k=>k>=0),k=ks[Math.floor(Math.random()*ks.length)],g=e.parts[k][0],opts=choices(e,k);
+    const w=e.w.find(x=>x[0].length===2)||e.w[0]||[e.c,e.py,e.en,e.lv,e.py],syl=w[1].split(/\s+/);
+    const cells=[...w[0]].map(ch=>'<span class="cell'+(ch===e.c?' me':'')+'">'+(ch===e.c?ziSVG(e,{hide:k}):'<span class="zitxt">'+esc(ch)+'</span>')+'</span>').join('');
+    box.innerHTML='<div class="card">'+head(i,items.length,lvName(e.lv))+'<div class="sub">One part of the character is missing. Which one completes it?</div>'+
+      '<div class="wordbox"><div class="py big">'+esc(w[1])+'</div><div class="cells">'+cells+'</div><div class="en">'+esc(w[2]||e.en)+'</div></div>'+
+      '<div class="copts">'+opts.map((o,j)=>'<button type="button" class="copt" data-k="'+j+'"><span class="k">'+(j+1)+'</span>'+compSVG(o)+'</button>').join('')+'</div><div id="fb"></div></div>';
+    box.querySelectorAll('.copt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const o=opts[+b.dataset.k],good=o===g;if(good)ok++;
+      grade('c:'+e.c,good,{a:g,q:w[0].replace(e.c,'□')+' '+w[1]+' — which part is missing?',sub:w[2]||e.en});
+      box.querySelectorAll('.copt').forEach((x,j)=>{x.disabled=true;if(opts[j]===g)x.classList.add('good');else if(x===b)x.classList.add('bad')});
+      const me=box.querySelector('.cell.me');if(me)me.innerHTML=ziSVG(e,{hi:k});
+      $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+(good?'Right!':'Not quite.')+'</b>'+reveal(e,{hi:k,py:w[4]||e.py})+(e.s[0]?sentH(e.s[0],e.c):'')+'</div>'+nextBtn(e);
+      wire(box);afterBtns(e,w[0],()=>{i++;draw()})})}
+  KEYH=e=>{if(e.key==='Enter'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}return}
+    if(e.key===' '){const p=box.querySelector('[data-play]');if(p){e.preventDefault();p.click()}return}
+    const d=+e.key;if(d&&!done){const b=box.querySelectorAll('.copt')[d-1];if(b){e.preventDefault();b.click()}}};
+  draw()}
+
+/* =================== (b) pinyin → character =================== */
+function viewPin(v){const re=()=>go('pin');lvChips(v,re,'p');
+  v.appendChild(chips('Answer',[['type','Type it'],['choose','Choose'],['hand','On paper']],S.o.am,x=>{S.o.am=x;save();re()}));
+  v.appendChild(chips('English',[['1','Shown'],['0','After the answer']],String(S.o.en),x=>{S.o.en=+x;save();re()}));
+  const box=document.createElement('div');v.appendChild(box);
+  const items=pickN('p',10);if(!items.length){box.innerHTML='<p class="sub">Nothing here yet.</p>';return}
+  let i=0,ok=0,done=false;
+  function draw(){done=false;if(i>=items.length)return endCard(box,ok,items.length,re);
+    const e=items[i],id='p:'+e.c,r=st(id),s=e.s[(r.si||0)%e.s.length],mode=S.o.am;
+    const opts=mode==='choose'?shuffle([e.c].concat(shuffle([...(e.d||'')].slice(0,4)).concat([...(e.d||'')].slice(4)).filter(x=>x!==e.c).slice(0,5))):null;
+    box.innerHTML='<div class="card">'+head(i,items.length,lvName(e.lv))+'<div class="sub">'+(mode==='hand'?'Write the missing character on paper, then compare.':mode==='type'?'Write the character for the pinyin.':'Which character is it?')+'</div>'+
+      '<div class="sent">'+esc(s[0])+'<span class="gap"><span class="pyg">（'+esc(s[2])+'）</span></span>'+esc(s[1])+'</div>'+(S.o.en?'<div class="en">'+esc(s[4])+'</div>':'')+
+      (mode==='choose'?'<div class="list-opts six">'+opts.map((o,j)=>'<button type="button" class="opt" data-k="'+j+'"><span class="k">'+(j+1)+'</span><span class="w">'+esc(o)+'</span></button>').join('')+'</div>'
+       :mode==='type'?'<input class="txt" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" lang="zh-CN" inputmode="text" placeholder="Type the character"><div class="row"><button class="btn pri" id="chk" type="button">Check</button><button class="btn" id="idk" type="button">Show</button></div>'
+       :'<div class="row"><button class="btn pri" id="chk" type="button">Show the character</button></div>')+'<div id="fb"></div></div>';
+    const fin=(good,note)=>{done=true;if(good)ok++;r.si=((r.si||0)+1)%e.s.length;grade(id,good,{a:e.c,pre:s[0],post:s[1],sub:s[4]});
+      $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+(good?'Right!':'Not quite.')+(note?' '+note:'')+'</b>'+sentH(s,e.c)+reveal(e,{py:s[2]})+'</div>'+nextBtn(e);
+      wire(box);afterBtns(e,s[0]+e.c+s[1],()=>{i++;draw()})};
+    if(mode==='choose')box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const o=opts[+b.dataset.k],good=o===e.c;
+      box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j]===e.c)x.classList.add('good');else if(x===b)x.classList.add('bad')});fin(good,good?'':'You chose '+o+'.')});
+    else if(mode==='type'){const a=$('ans');a.focus({preventScroll:true});
+      const chk=()=>{if(done)return;const val=a.value.replace(/[\s（）()]/g,'');if(!val)return;const good=val===e.c||val===s[0]+e.c+s[1];a.disabled=true;$('chk').disabled=$('idk').disabled=true;fin(good,good?'':'You wrote '+esc(val.slice(0,4))+'.')};
+      $('chk').onclick=chk;$('idk').onclick=()=>{if(done)return;a.disabled=true;$('chk').disabled=$('idk').disabled=true;fin(false,'')};
+      a.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();ev.stopPropagation();chk()}})}
+    else $('chk').onclick=()=>{if(done)return;done=true;$('chk').disabled=true;
+      $('fb').innerHTML='<div class="fb"><b class="v">Compare with what you wrote.</b>'+sentH(s,e.c)+reveal(e,{py:s[2]})+'</div><div class="row" style="margin-top:10px"><button class="btn pri" id="yes" type="button">✓ I wrote it right</button><button class="btn" id="no" type="button">✗ Not yet</button></div>';
+      wire(box);const p=box.querySelector('[data-play]');if(p)p.click();
+      const fin2=g=>{if(g)ok++;r.si=((r.si||0)+1)%e.s.length;grade(id,g,{a:e.c,pre:s[0],post:s[1],sub:s[4]});i++;draw()};$('yes').onclick=()=>fin2(true);$('no').onclick=()=>fin2(false);$('yes').focus({preventScroll:true})}}
+  KEYH=e=>{if(e.target&&e.target.id==='ans')return;
+    if(e.key==='Enter'){const nx=$('nx')||(!done&&S.o.am==='hand'&&$('chk'))||$('yes');if(nx){e.preventDefault();nx.click()}return}
+    if(e.key===' '){const p=box.querySelector('[data-play]');if(p){e.preventDefault();p.click()}return}
+    if((e.key==='s'||e.key==='S')&&$('idk')&&!done){e.preventDefault();$('idk').click();return}
+    if(e.key==='1'&&$('yes')){e.preventDefault();$('yes').click();return}if(e.key==='2'&&$('no')){e.preventDefault();$('no').click();return}
+    const d=+e.key;if(d&&!done){const b=box.querySelectorAll('.opt')[d-1];if(b){e.preventDefault();b.click()}}};
+  draw()}
+
+/* =================== all 250 =================== */
+function viewList(v){const re=()=>go('list');lvChips(v,re);
+  v.insertAdjacentHTML('beforeend','<div class="row" style="margin-bottom:10px"><input class="txt q" id="q" placeholder="Search: character, pinyin (da, dǎ) or English" autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="sub legend"><span class="dotk k0"></span> new <span class="dotk k1"></span> practised <span class="dotk k2"></span> mastered <span class="dotk k3"></span> mistake</p><div id="gl"></div><div id="det"></div>');
+  const cls=e=>{const ids=idsOf(e);return ids.some(isMiss)?'k3':ids.length&&ids.every(known)?'k2':ids.some(i=>S.it[i]&&S.it[i].n)?'k1':'k0'};
+  const draw=()=>{const q=($('q').value||'').trim().toLowerCase(),qt=toneless(q).replace(/[^a-z]/g,'');let h='';
+    [2,3].forEach(l=>{if(S.o.lv!=='all'&&S.o.lv!=='miss'&&String(l)!==S.o.lv)return;
+      const L=CH.filter(e=>e.lv===l&&(S.o.lv!=='miss'||idsOf(e).some(isMiss))&&(!q||e.c===q||q.includes(e.c)||e.py.toLowerCase().includes(q)||(qt&&toneless(e.py).replace(/[^a-z]/g,'').startsWith(qt))||(q.length>1&&e.en.toLowerCase().includes(q))));
+      if(L.length)h+='<h2 class="lvh">'+lvName(l)+' <small>'+L.length+(l===2?' of 100':' of 150')+'</small></h2><div class="grid">'+L.map(e=>'<button type="button" class="gc '+cls(e)+'" data-c="'+esc(e.c)+'"><span class="han">'+esc(e.c)+'</span><small>'+esc(e.py.split(/[ /]/)[0])+'</small></button>').join('')+'</div>'});
+    $('gl').innerHTML=h||'<p class="sub">Nothing found.</p>'};
+  $('q').addEventListener('input',draw);draw();
+  $('gl').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;const e=BY[b.dataset.c];
+    $('det').innerHTML='<div class="card det">'+reveal(e)+e.s.map(s=>'<div class="sx">'+sentH(s,e.c)+'</div>').join('')+'<div class="row">'+(canSpeak()?'<button class="btn" id="spk2" type="button">🔊</button>':'')+'<button class="btn" id="cls" type="button">Close</button></div></div>';
+    wire($('det'));if($('spk2'))$('spk2').onclick=()=>say(e.w[0]?e.w[0][0]:e.c);$('cls').onclick=()=>{$('det').innerHTML=''};$('det').scrollIntoView({block:'start',behavior:'smooth'})});
+  KEYH=e=>{if(e.key==='Escape')$('det').innerHTML=''}}
+
+/* ---------- keys & boot ---------- */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&tg.tagName==='INPUT'&&tg.id!=='ans')return;if(KEYH)KEYH(e)});
+function boot(){CH=D.chars;CH.forEach(e=>{BY[e.c]=e;e.ask=!!(e.parts&&e.parts.some(p=>p[0]));if(e.parts)e.parts.forEach((p,k)=>{if(p[0])(SLOT[e.op+k]=SLOT[e.op+k]||[]).indexOf(p[0])<0&&SLOT[e.op+k].push(p[0])})});
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();
+  S.it=S.it||{};S.log=S.log||{};S.o=Object.assign({lv:'all',am:'type',en:1},S.o||{});S.tab=S.tab||'comp';
+  tabs();stats();go(TABS.some(t=>t[0]===S.tab)?S.tab:'comp')}
+function get(u){return fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
+get('zhzi-data.json').catch(()=>get('../zhzi-data.json')).then(d=>{D=d;boot()},()=>{$('app').innerHTML='<p class="fb bad">zhzi-data.json could not be loaded.</p>'});
+</script>
+</body></html>
