@@ -63,3 +63,14 @@ STN={'new':'neu',learning:'am Lernen',known:'gekonnt',mastered:'sicher'}	STN={'n
 <div><small>Es kommt bald wieder, bis du es dreimal hintereinander richtig hast.</small></div>	<div><small>Оно скоро вернётся – пока ты не ответишь правильно три раза подряд.</small></div>
 +' neue':'')+' · ca. '+fc.min+' Min.</small>'	+' новых':'')+' · около '+fc.min+' мин.</small>'
 ⬇ Bilder offline speichern (	⬇ Сохранить картинки для работы без интернета (
+1 · Wörter erkennen	1 · Узнавать слова
+ erkannt</span>	 узнано</span>
+ erkannt</p>	 узнано</p>
+>Überspringen</button>	>Пропустить</button>
+Noch einmal: die Wörter, die nicht geklappt haben.	Ещё раз: слова, которые не получились.
+Tippe jedes Wort im Bild an. Die anderen Übungen kommen, wenn du alle erkannt hast.	Нажимай на каждое слово на картинке. Остальные упражнения откроются, когда узнаешь все.
+2 · Andere Übungen	2 · Остальные упражнения
+↺ Wörter erkennen	↺ Узнавать слова
+Alle Wörter dieses Bildes erkannt ✓	Все слова этой картинки узнаны ✓
+Jetzt die anderen Übungen →	Теперь остальные упражнения →
+Zuerst alle Wörter des Bildes erkennen (练习 Üben)	Сначала узнай все слова картинки (Упражнения)

@@ -41,6 +41,9 @@ def main():
     s = s.replace('HSK ', 'Stufe ')
     assert s.count(A1) == 1 and s.count(A2) == 1
     s = s.replace(A1, '/*<debild>*/\n' + d1 + '\n/*</debild>*/\n' + A1).replace(A2, '/*<debild2>*/\n' + rd('de2.js') + '\n/*</debild2>*/\n' + A2)
+    # the recognise-first order (tools/zhv/order) has to wrap this drill's own question engine: move its block behind ours
+    mo = re.search(r'/\*<zhv-order>\*/.*?/\*</zhv-order>\*/\n', s, flags=re.S)
+    if mo: s = s.replace(mo.group(0), '').replace(A2, mo.group(0) + A2)
     open(os.path.join(ROOT, 'apps', 'debild.html'), 'w', encoding='utf-8').write(s)
     print('apps/debild.html:', len(s) // 1024, 'KB ·', len(en), 'of', len(keys), 'words with an English meaning ·', len(pl), 'plurals')
 if __name__ == '__main__':
