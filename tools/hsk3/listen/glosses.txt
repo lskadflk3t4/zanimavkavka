@@ -25,3 +25,56 @@
 @张经理 | Zhāng jīnglǐ | Mr Zhang, the manager
 @张先生 | Zhāng xiānsheng | Mr Zhang
 @东方宾馆 | Dōngfāng Bīnguǎn | the Dongfang (“Orient”) Hotel
+# levels 5 – 9
+一砖一瓦 | yì zhuān yì wǎ | every brick and tile
+十筐 | shí kuāng | ten baskets
+夫妇俩 | fūfù liǎ | the couple, husband and wife
+戒掉 | jièdiào | to give up (a habit), to quit
+浙大 | Zhè Dà | Zhejiang University (short form)
+评优 | píngyōu | to be chosen for an award (as an outstanding pupil)
+一番 | yì fān | a bout of, a good deal of (effort, fuss)
+古董铺 | gǔdǒngpù | antique shop
+戏瘾 | xìyǐn | craving for opera (过足戏瘾: to enjoy opera to the full)
+琉璃厂 | Liúlichǎng | Liulichang, the street of antique and book shops in Beijing
+一届 | yí jiè | one session (of a forum, conference)
+受益权 | shòuyìquán | the right to benefit
+扩大开放 | kuòdà kāifàng | to open up further
+斩获 | zhǎnhuò | to win, to carry off (a prize)
+第三届 | dì sān jiè | the third (session, edition)
+第四届 | dì sì jiè | the fourth (session, edition)
+第十二届 | dì shí'èr jiè | the twelfth (session, edition)
+热干面 | règānmiàn | hot dry noodles (the Wuhan breakfast)
+过早 | guòzǎo | (Wuhan) to have breakfast
+捡秋 | jiǎnqiū | “gleaning the autumn”: picking up what the harvest left; now collecting leaves and fruit outdoors
+留白 | liúbái | blank space left on purpose (in painting, photography)
+微专业 | wēi zhuānyè | micro-major: a small set of courses beside the main degree
+海菜花 | hǎicàihuā | Ottelia acuminata, a submerged water plant found only in China
+耳温枪 | ěrwēnqiāng | ear thermometer
+民辅警 | mín-fǔjǐng | police officers and auxiliary police
+增材制造 | zēngcái zhìzào | additive manufacturing
+减材制造 | jiǎncái zhìzào | subtractive manufacturing
+金属砖 | jīnshǔzhuān | metal brick (the small unit of metal additive forging)
+进博会 | Jìnbóhuì | the China International Import Expo (short form)
+广大教化主 | guǎngdà jiàohuà zhǔ | “host of broad moral teaching” (Zhang Wei's title for Bai Juyi)
+@苏洵 | Sū Xún | Su Xun (1009–1066), Song writer, father of Su Shi and Su Zhe
+@苏辙 | Sū Zhé | Su Zhe (1039–1112), Song writer, younger brother of Su Shi
+@王春城 | Wáng Chūnchéng | Wang Chuncheng (a name)
+@徐振 | Xú Zhèn | Xu Zhen (a name, written by ear)
+@曹先生 | Cáo xiānsheng | Mr Cao
+@毛毛 | Máomao | Maomao (the dog's name)
+@全红婵 | Quán Hóngchán | Quan Hongchan, Chinese Olympic diving champion
+@乐羊子 | Yuè Yángzǐ | Yue Yangzi, a man of the Eastern Han
+@李娟 | Lǐ Juān | Li Juan, the author of “My Altay”
+@滕丛丛 | Téng Cóngcóng | Teng Congcong, director and screenwriter
+@沈从文 | Shěn Cóngwén | Shen Congwen (1902–1988), writer and historian of costume
+@沈先生 | Shěn xiānsheng | Mr Shen
+@王老师 | Wáng lǎoshī | Professor Wang
+@葛清 | Gě Qīng | Ge Qing, a Tang reader who had Bai Juyi's poems tattooed on him
+@张为 | Zhāng Wéi | Zhang Wei, late Tang author of the “Chart of Poets as Hosts and Guests”
+@刘慈欣 | Liú Cíxīn | Liu Cixin, science-fiction writer
+@张大千 | Zhāng Dàqiān | Zhang Daqian (1899–1983), painter
+@李娜 | Lǐ Nà | Li Na, tennis champion
+@东坡井 | Dōngpō Jǐng | Dongpo Well
+@阿勒泰 | Ālètài | Altay, in northern Xinjiang
+@亚布力 | Yàbùlì | Yabuli, ski resort in Heilongjiang
+@崇礼 | Chónglǐ | Chongli, ski district of Zhangjiakou
