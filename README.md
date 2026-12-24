@@ -521,6 +521,12 @@ The listening tests of the official sample papers for levels 1, 2, 3, 4, 5, 6 an
 - Not added: the speaking recordings of levels 3–6 and the levels 7–9 interpreting recording (the plan has no speaking section).
 - These recordings are not in 语料 · Real speech or 句子, so the exam announcements do not turn up in those drills.
 
+**Check pass, v222.** `tools/hsk3/listen/glosses.txt` now also holds word cuts (`/ 都会 = 都 会`) and words kept out of the
+vocabulary lists (`- 合 同 …`); official multi-character words keep their pinyin in one piece (tōngguò, dāngdì). Rebuild the
+sample papers with `python3 tools/hsk3/listen/build.py --all`. In 写字, look-alike parts (口/囗, 月/⺼, 日/曰) are never offered
+together, and 他/她/它 count as right for each other when typing, with a note. A wrong part answer goes to the Mistakes log as
+"write the character". 生词卡 redraws its list once the official levels have loaded.
+
 ## 同音字 Homophones (中文 → 同音字)
 
 67 groups of words with the same pinyin, written with different characters: some sound exactly alike (他 / 她 / 它, 的 / 得 / 地, 权利 / 权力, 必须 / 必需), others differ only in tone (买 / 卖, 水饺 / 睡觉, 请问 / 亲吻, 汤 / 糖 / 躺 / 烫). 40 groups are HSK 1–3 and 27 are HSK 4+, 197 words in all, each with an example sentence, pinyin and English.

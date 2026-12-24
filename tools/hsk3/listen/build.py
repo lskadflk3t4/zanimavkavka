@@ -45,11 +45,13 @@ for w in ['说话人', '不知道', '样卷', '第一部分', '第二部分', '�
 hs = open(os.path.join(ROOT, 'apps/hsk.html'), encoding='utf-8').read()
 GL = {v[0]: v[2] for v in json.JSONDecoder().raw_decode(hs[hs.index('const ND=') + 9:])[0]['V']}
 LEX = J('podcast-lex.json')
-GLOSS = {}; NAMES = set()
+GLOSS = {}; NAMES = set(); SPLIT = {}; NOVOCAB = set()
 gp = os.path.join(HERE, 'glosses.txt')                  # word | pinyin | English : words the two dictionaries do not have, or have badly
 if os.path.exists(gp):
     for line in open(gp, encoding='utf-8'):
         if line.strip() and not line.startswith('#'):
+            if line.startswith('/ '): a, b = line[2:].split('='); SPLIT[a.strip()] = b.split(); continue
+            if line.startswith('- '): NOVOCAB.add(line[2:].strip()); continue
             w, py, en = [x.strip() for x in line.split('|')]
             if w.startswith('@'): w = w[1:]; NAMES.add(w)
             GLOSS[w] = (py, en); jieba.add_word(w, 300000)
@@ -73,9 +75,17 @@ def ced(w):
         if len(out) + len(x) > 70 and out: break
         out = (out + '; ' + x) if out else x
     return out
+# the pinyin keeps official words and our own words whole (通过 tōngguò, 当地 dāngdì)
+PG.KEEP |= set(w for w in WLV if len(w) > 1 and w not in SPLIT) | set(w for w in GLOSS if ' ' not in GLOSS[w][0])
+def cut(zh):
+    """the words of a line: jieba without guessing, then the cuts of glosses.txt"""
+    out = []
+    for w in jieba.cut(zh, HMM=False): out += SPLIT.get(w, [w])
+    return out
 def bare(s): return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn').replace(' ', '')
 def short(t, n=44):
     t = re.sub(r'\s*\((?:CL|classifier|also|pr\.|see|variant|abbr|Tw|coll|old|literary|fig|bound form)[^)]*\)', '', t or ''); t = re.sub(r'\[[^\]]*\]', '', t)
+    t = re.sub(r';?\s*CL:[^;]*', '', t)
     out = ''
     for p in [p.strip() for p in t.split(';') if p.strip()]:
         if len(out) + len(p) > n and out: break
@@ -89,7 +99,8 @@ def gloss(w):
     if w in GL: return py, GL[w]
     e = LEX.get(w)
     if e and e.get('r'):
-        r = sorted(e['r'], key=lambda x: (bare(x[0]) != bare(py), x[0][:1].isupper()))
+        r = [x for x in e['r'] if not re.match(r'(old )?variant of|surname |see |abbr\. for', x[1])] or e['r']
+        r = sorted(r, key=lambda x: (bare(x[0]) != bare(py), x[0][:1].isupper(), bool(re.search(r'District|County|Prefecture|Township|Nahiyisi|\bCity\b', x[1]))))
         return r[0][0].replace(' ', '') if bare(r[0][0]) == bare(py) else py, short(r[0][1])
     return py, ced(w)
 
@@ -252,6 +263,7 @@ def align(lines, segs):
     return weak
 
 # ---------- pinyin, words ----------
+TONES = {'a': '[aāáǎà]', 'e': '[eēéěè]', 'i': '[iīíǐì]', 'o': '[oōóǒò]', 'u': '[uūúǔùüǖǘǚǜ]', 'ü': '[üǖǘǚǜ]'}
 def py_line(zh):
     if re.fullmatch(r'\d+\.', zh): return ''
     # 第二十九到三十题: the numbers as one word each
@@ -264,16 +276,18 @@ def py_line(zh):
     p = re.sub(r'([.!?:]["»]?\s+)([a-zà-ǜü])', lambda m: m.group(1) + m.group(2).upper(), p)
     p = p.replace('«', '“').replace('»', '”').replace('Hsk', 'HSK').replace('bùzhī dào', 'bù zhīdào').replace('Bùzhī dào', 'Bù zhīdào')
     p = re.sub(r'\s*〇\s*', ' líng ', p).replace('  ', ' ').strip()
-    for w in NAMES:                                      # names as they are written in glosses.txt
-        if w in zh:
-            want = GLOSS[w][0]; pat = re.compile(r'\s*'.join(re.escape(c) for c in want.replace(' ', '')), re.I)
+    p = re.sub(r'(HSK|hsk) yì jí', r'\1 yī jí', p)
+    for w in GLOSS:                                      # names and phrases as they are written in glosses.txt
+        if w in zh and (w in NAMES or ' ' in GLOSS[w][0]):
+            want = GLOSS[w][0]
+            pat = re.compile(r'\s*'.join(TONES.get(c, re.escape(c)) for c in bare(want).replace("'", '')), re.I)
             p = pat.sub(want, p)
     return p[:1].upper() + p[1:]
 def fnum(x):
     x = round(float(x), 2); s = ('%.2f' % x).rstrip('0').rstrip('.'); return s or '0'
 def toks(l):
     out = []; zh = l['zh']; s, e = l['s'], l['e']; n = max(1, sum(1 for c in zh if HAN.match(c) or c.isalnum())); k = 0
-    for w in jieba.cut(zh, HMM=False):
+    for w in cut(zh):
         if not w.strip(): continue
         if HAN.search(w) or re.search(r'[A-Za-z0-9]', w):
             out.append([w, round(s + (e - s) * k / n, 2)]); k += sum(1 for c in w if HAN.match(c) or c.isalnum())
@@ -315,17 +329,17 @@ def build(script):
     vocab = []; seen = set(); gaps = []
     for l in lines:
         if l['kind'] not in ('line', 'q') or not l.get('first'): continue
-        for w in jieba.cut(l['zh'], HMM=False):
+        for w in cut(l['zh']):
             if not HAN.search(w) or w in seen: continue
             seen.add(w); wl = WLV.get(w)
-            if w in NAMES or (wl is None and w not in GLOSS): continue
+            if w in NAMES or w in NOVOCAB or (wl is None and w not in GLOSS): continue
             if wl is not None and wl < max(L, 2 if L > 1 else 1): continue
             py, en = gloss(w)
             if not en: continue
             vocab.append([w, py, en, l['b']])
             if l['kind'] == 'line' and len(l['zh']) >= 6 and (wl or 9) >= L and len(w) >= 2:
                 i = l['zh'].index(w); gaps.append([l['zh'][:i], w, l['zh'][i + len(w):], bare(py), l['b']])
-    vocab = vocab[:150]
+    vocab = vocab[:260]
     if len(gaps) > 20: gaps = [gaps[round(i * (len(gaps) - 1) / 19)] for i in range(20)]       # spread over the whole paper
     nq = len(mc) + len(opn) + len(tf); np_ = sum(1 for k, it in items.items() if not it.get('eg') and not it['opts'] and not it.get('w'))
     note = ('The listening test of the official HSK %s sample paper (new HSK, 2025), with every announcement, as it is played in the exam%s. '

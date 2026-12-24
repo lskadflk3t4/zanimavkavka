@@ -91,6 +91,13 @@ def char_py_in(zh, py, i):
     c = ctx_py(zh, i)
     if py and c and bare(c) not in bare(py): return None
     return c or None
+def char_py_ok(zh, py, i):
+    """char_py_in, but only a reading the character really has (女儿 written nǚ'ér must not give 女 = nǚé)"""
+    r = char_py_in(zh, py, i)
+    can = set(bare(x) for x in pypinyin.pinyin(zh[i], style=pypinyin.Style.TONE, heteronym=True)[0])
+    if r and bare(r) in can: return r
+    c = ctx_py(zh, i)
+    return c if c and bare(c) in can else None
 
 # ---------- English ----------
 hs = open(os.path.join(ROOT, 'apps/hsk.html'), encoding='utf-8').read()
@@ -159,6 +166,9 @@ for r in RADS:
     for g in grp: FAMILY.setdefault(g, set()).update(grp)
     RNAME.setdefault(r['k'], [r.get('nm') or '', r.get('m') or '']); RNAME.setdefault(r['s'], [r.get('nm') or '', r.get('m') or ''])
     for f in (r.get('f') or []): RNAME[f[0]] = [f[2] if len(f) > 2 else '', r.get('m') or '']
+# parts that look the same once they are drawn alone in a choice tile: never offered beside each other
+for grp in ('口囗', '月⺼', '日曰'):
+    for g in grp: FAMILY.setdefault(g, set()).update(grp)
 SH = {}
 def strokes(c):
     i = ord(c) % 128
@@ -211,7 +221,7 @@ def pick_sentences(c, cap, own, main):
             if any(c in w.word and w.flag[:2] in ('nr', 'ns', 'nz') for w in posseg.cut(s)): continue
         if c == '儿' and tk not in ('儿子', '女儿', '儿童'): continue      # 这儿, 一会儿: the 儿 is only an r at the end of the syllable
         i = s.index(c)
-        r = char_py_in(s, py, i)
+        r = char_py_ok(s, py, i)
         if not r: continue
         n = len(HAN.findall(s))
         ends = len(re.findall(r'[。？！]', s))
@@ -276,13 +286,15 @@ KIDS = {}
 for c in RCL:
     op, kids = top((MMH.get(c) or {}).get('decomposition') or '')
     KIDS[c] = set(g for g in (glyph(k) for k in kids) if g and len((strokes(g) or [0, 0])) > 1)
+# characters that sound alike and fit the same sentences: either is accepted when typed, and they are not offered as wrong choices
+SAME = {'他': '她它', '她': '他它', '它': '他她'}
 def distract(c, lv, reads):
     rnd = random.Random(ord(c)); cap = 3 if lv == 2 else 4
     cand = [x for x in RCL if x != c and RC[x] <= cap]
     snd = [x for x in cand if CPY[x] in reads]; rnd.shuffle(snd)
     look = [x for x in cand if x not in snd and KIDS.get(c) and KIDS[x] & KIDS[c]]; rnd.shuffle(look)
     rest = [x for x in cand if x not in snd and x not in look and RC[x] <= max(2, lv)]; rnd.shuffle(rest)
-    return ''.join((snd[:4] + look[:4] + rest)[:9])
+    return ''.join(x for x in (snd[:5] + look[:4] + rest) if x not in SAME.get(c, ''))[:9]
 
 def tone_marked(p): return bare(p) != p or p in ('de', 'le', 'ma', 'ne', 'ba', 'zi', 'me', 'men', 'ge', 'zhe', 'guo')
 
@@ -326,6 +338,7 @@ for c, lv in WRITE:
     if seen and tone_marked(seen.most_common(1)[0][0]): rd = seen.most_common(1)[0][0]
     e = {'c': c, 'lv': lv, 'py': rd, 'en': en, 'w': wl, 's': sents[:5]}
     if st: e['st'] = st
+    if c in SAME: e['eq'] = SAME[c]
     e['d'] = distract(c, lv, set([bare(x) for x in re.findall(r"[a-zü\u00e0-\u01dc]+", rd.lower())] + [bare(x[2]) for x in sents] + [bare(w[4]) for w in wl if w[4]]))
     if parts:
         e['op'] = op; e['parts'] = parts; e['m'] = ''.join(str(i) for i in idx); e['bb'] = part_boxes(st, idx, len(parts))
