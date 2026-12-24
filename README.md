@@ -137,7 +137,7 @@ Every flashcard section has a **⬇ Export for Anki (CSV)** button: 听力, 听�
 
 ## Progress, Find a word, sound (24 December 2026)
 
-- **🌱 Progress** (side menu, phone drill list, button on Today): *What you know* is a garden with one plant per language. Cards that come back within a week are leaves, 1 to 3 weeks buds, 3 weeks or more flowers, never answered seeds; tap a plant for the numbers per drill. Below: practice days (time or answers, per language, streaks, a table by month), the share of right answers week by week, hours heard per language, and what trips you up this week. Answers and practice days go back as far as the drills kept them; time per language and the *known cards* line are counted from 24 December 2026. Listening with the screen off counts as practice time too. Code: `shell/src/progress.js` (a new drill with a review schedule needs one line in `SRC`, one that logs answers per day one in `LOGS`), styles: `shell/pages.css`.
+- **🌃 Progress** (side menu, phone drill list, button on Today): *What you know* is a neon city with one tower per language. Every card is a window: booting (comes back within a week), charging (1 to 3 weeks), online (3 weeks or more), dark (never answered); tap a tower for the numbers per drill. Below: practice days (time or answers, per language, streaks, a table by month), the share of right answers week by week, hours heard per language, and what trips you up this week. Answers and practice days go back as far as the drills kept them; time per language and the *known cards* line are counted from 24 December 2026. Listening with the screen off counts as practice time too. Code: `shell/src/progress.js` (a new drill with a review schedule needs one line in `SRC`, one that logs answers per day one in `LOGS`), styles: `shell/pages.css`.
 - **🔎 Find a word** (same places, and the last line of Ctrl+K): type 环境, *huanjing*, *Entscheidung*, *поехали*, *environment* or *je … desto*. It shows the word with its meaning, how many recordings use it, whether it is in your cards (or *＋ Add to my cards*), every sentence with ▶ and the recording it comes from, matching 💡 grammar cards, and phrases from Мосты in five languages. Works offline; ▶ needs the internet or a saved recording. Code: `shell/src/find.js`. After adding a Russian recording run `python3 tools/find_index.py` (it writes `find-ru.json`).
 - **🔊 Sound on / off** (speaker button in the bar, Alt+M): one switch for every recording, clip, effect and the device's voice, in all drills. Recordings keep running silently so the transcript still follows. Remembered on each device. Code: `shell/src/sound.js` (also injected into every drill) and `sound-button.js`.
 - **Moved progress:** Теория, Движение, Natürlich / Naturel / Natural English and the three *Find & fix* drills used to save outside the synced store, so they were in neither the sync nor the backup file. Their progress is moved over by itself (`shell/store.js`); two devices that both have some are combined task by task.
@@ -598,6 +598,16 @@ The write-and-compare task texts of the shared engine are now configurable (`met
 
 `shell/src/back.js` writes one step per screen: Today, Listening library, Mistakes log → drill → its Word formation / Prep. + phrase page. Back returns to the screen before, and the app closes only from the first one. Word formation and Prep. + phrase also have a **‹ drill name** button at the top.
 
+## Word formation (Русский · Deutsch · Français · English · Беларуская)
+
+One page, `apps/wf.html`, opened from each language's grammar drill; every language keeps its own progress. Since December 2026:
+
+- **Nine types, the same in every language:** Noun → Adjective, Verb → Adjective, Adjective → Noun, Verb → Noun, Noun → Noun, Adverbs, Verbs from nouns & adjectives, Opposites, People (doers and inhabitants). The former *Abstract noun* and *Quality · state · result* were sorted into these by the class of the given word; saved type choices are translated automatically.
+- **Rounds of 20:** up to six words from your mistakes, then words you have not seen yet, then the ones seen longest ago. The result screen says how many words of the bank you have practised.
+- **Hint:** when typing, the first letters; when choosing from four, two wrong options are removed.
+- **Reloading** after an answer goes on with the next question (the answered one is not asked and counted again).
+- **Editing the items:** they are in `D.<language>` at the top of the page's script, one line each: `c` type, `b` given word, `s` sentence with `___`, `a` accepted answers (the first is shown), `d` three wrong options, `t:1` trap, `e` explanation. Progress is kept by the item's number, so **never delete or reorder lines**: to drop an item replace its line with `{off:1}`, and add new items at the end. Run `node tools/wf/check.js`, then `python3 tools/release.py`.
+
 ## Беларуская: the same drill types as Russian
 
 The Belarusian drill (`apps/by.html`) has every exercise type of the Russian grammar drill, in the same order. Added in December 2026:
@@ -605,7 +615,7 @@ The Belarusian drill (`apps/by.html`) has every exercise type of the Russian gra
 - **Numerals:** ten kinds (cardinals, ordinals, collectives, numeral + noun, number + adjective + noun, compound cardinals, двое / абодва / паўтара in context, years and dates, decimals and percentages, arithmetic aloud).
 - **Pronouns** (17), **Pron. + Adj. + Noun**, **Prep. + full phrase**, **Verb government** (148 verbs; write the preposition or choose the case; a switch leaves only the verbs where Russian differs).
 - **Verbs:** imperative, verbal adverb, passive participle. **Pairs:** 14 pairs of motion verbs.
-- **Word formation:** 141 items in the ten categories of `apps/wf.html` (`D.by`).
+- **Word formation:** 141 items in the nine types of `apps/wf.html` (`D.by`).
 
 The forms follow the official orthography of 2008 and were checked against the [Belarusian Grammar Database](https://github.com/Belarus/GrammarDB) (CC BY-SA 4.0). Wrong answers go to the Mistakes tab like in the older tabs.
 

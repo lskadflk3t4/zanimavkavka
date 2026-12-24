@@ -330,7 +330,7 @@ function renderToday(){if(todayOn)pageTick();if(EXT){window.__dpPages[EXT].rende
   var due=data.filter(function(x){return x.o.d>0||x.o.n>0}).sort(function(a,b){return (b.o.d||0)-(a.o.d||0)||(b.o.n||0)-(a.o.n||0)}),
       mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td td7">';
-  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-quick"><button type="button" data-ext="prog"><span aria-hidden="true">🌱</span> Progress</button><button type="button" data-ext="find"><span aria-hidden="true">🔎</span> Find a word</button></p></div>';
+  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-quick"><button type="button" data-ext="prog"><span aria-hidden="true">🌃</span> Progress</button><button type="button" data-ext="find"><span aria-hidden="true">🔎</span> Find a word</button></p></div>';
   /* the front page has two things only: your pinned drills, and what is waiting to be reviewed */
   h+=pinHTML(data);
   if(SES)h+=sesHTML();else h+=revHTML(mis,due);
