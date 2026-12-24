@@ -1094,7 +1094,9 @@ function gBuild(p){
       h('button',{class:'chip',type:'button','aria-pressed':String(k===sec),onclick:()=>{if(k===sec)return;setOpt('bsec',k);delete S.run.build;save();renderTabs();renderPanel()}},t))));
   const score=h('div',{class:'rscore','aria-live':'polite'});
   const rb=h('div');const card=h('section',{class:'card'});
-  const legend=h('div',{class:'legend'},Object.entries(ROLES).map(([k,v])=>h('span',null,h('i',{style:`background:var(--r-${k})`}),v)));
+  /* phone: the nine colours fold behind one "?" line (Dec 2026); on a computer the legend shows as before */
+  const legend=h('details',{class:'legd'},h('summary',null,h('span',{class:'q','aria-hidden':'true'},'?'),'What the colours mean'),h('div',{class:'legend'},Object.entries(ROLES).map(([k,v])=>h('span',null,h('i',{style:`background:var(--r-${k})`}),v))));
+  if(!matchMedia('(max-width:700px)').matches)legend.open=true;
   const tg=dispToggles([toggle('hint','Colour hints',true,v=>{$('#panel').classList.toggle('nohints',!v)}),toggle('typeB','Type answer',false,v=>{if(ACTIVE&&ACTIVE.setTyping)ACTIVE.setTyping(v)}),
     toggle('pat','Formula hint',false,v=>{$('#panel').classList.toggle('showpat',v)}),toggle('readB','Read the answer aloud',true),
     toggle('hardB','Single-word tiles',false,()=>{const R=S.run.build;if(R&&R.st!==1)load()})]);
@@ -2064,5 +2066,22 @@ html.snd-off .spk,html.snd-off .btn.play{opacity:.45}
 .cpy{margin-top:2px}.cbox .en{margin:6px 0 0;color:var(--muted)}
 .mctl{margin:10px 0 4px}
 .lvsub{margin:-4px 0 8px}
+</style>
+<style id="dp-hsk-phone2">
+/* Dec 2026 — phone: Clear / Show answer (and Skip) sit in the card under the tiles instead of in a second fixed row;
+   the main button (Check / Next) stays the one fixed button at the bottom. The colour legend folds behind "?". */
+.legd>summary{display:none}
+.typing .legd,.nohint .legd,.nohints .legd{display:none}
+@media (max-width:700px){
+  .actions{position:static!important;left:auto;right:auto;bottom:auto!important;z-index:auto;padding:0!important;margin-top:14px;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:0!important;box-shadow:none!important}
+  .actions .btn{min-height:46px}
+  body{padding-bottom:calc(var(--bnav-h,0px) + 28px + env(safe-area-inset-bottom,0px))!important}
+  .feedback{scroll-margin-bottom:calc(var(--bnav-h,0px) + 24px + env(safe-area-inset-bottom,0px))!important}
+  .legd{margin-top:12px}
+  .legd>summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.84rem;font-weight:600;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+  .legd>summary::-webkit-details-marker{display:none}
+  .legd>summary .q{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink,inherit);font-weight:800;font-size:.8rem}
+  .legd[open]>summary{margin-bottom:8px}
+}
 </style>
 </body></html>

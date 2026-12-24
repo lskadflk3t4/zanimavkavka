@@ -49,6 +49,7 @@
     if(typeof DP_UP==='string')html+='<script>'+DP_UP+'<\/script>';
     if(typeof DP_THEME==='string')html+='<script>'+DP_THEME+'<\/script>';
     if(typeof DP_V3==='string'&&!/^(by|cu)$/.test(fid))html+='<script>'+DP_V3+'<\/script>';
+    if(typeof DP_POLISH==='string')html+='<script>'+DP_POLISH.replace('__FID__',JSON.stringify(fid))+'<\/script>';
     if(fid==='dekarten'||fid==='zhkarten')html+='<script>window.PHR_APP='+JSON.stringify(fid==='dekarten'?'dehoer':'zhl')+'<\/script><script src="phrases.js"><\/script>';
     if(NOTEJS[fid])html+='<script>'+NOTEJS[fid]+'<\/script>';
     if(/^(zhl|zhl2|zhmy|zhpod|zhfog|zhalien|dehoer|rul)$/.test(fid))html+='<script>window.PHR_APP='+JSON.stringify(fid)+'<\/script><script src="phrases.js"><\/script>';   /* phrases: save constructions from the listenings */

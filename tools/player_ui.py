@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Adds one shared block to every listening player (Deutsch → Hören and the six 中文 listenings):
 
-  phone   · labelled Mistakes / My words buttons under the part picker
-          · the list of parts is open the first time you open a player
+  phone   · the part picker is one row: the list of parts and a ⋯ button. Done, Mistakes, My words, Save this recording
+            and “All parts” open under it when you tap ⋯ (and close again when you choose something), so the text starts
+            near the top of the screen. The ‹ › beside the picker are gone on phones: the player bar has them.
           · the view options (汉字 / Pinyin / EN / Follow …, Transkript / Mitlesen …) live in one “Aa” sheet
             in the player bar, so the strip of chips above the text is gone
   computer · on a wide screen the transcript stays on the left and the exercises sit on the right,
@@ -19,13 +20,22 @@ BLOCK = r'''<!-- dp-pui -->
 /* phone: words on the buttons under the part picker */
 @media (max-width:640px){
   .picker{flex-wrap:wrap!important;row-gap:8px!important}
-  .picker select{flex:1 1 100%!important;order:-1;width:auto!important}
+  .picker select,html .picker>#psel{flex:1 1 0!important;min-width:0!important;order:-2!important;width:auto!important;min-height:46px}
   .picker .nbtn{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-  .picker #prevTop,.picker #nextTop{flex:0 0 52px}
+  /* one row: the part list and ⋯ — the other buttons wait behind ⋯; ‹ › are in the player bar */
+  .picker #prevTop,.picker #nextTop{display:none!important}
+  .picker .dpm-more{display:inline-flex!important;flex:0 0 52px!important;order:-1;min-height:46px;font-size:22px;line-height:1;position:relative;padding:0!important}
+  .picker .dpm-more[aria-expanded="true"]{border-color:var(--jade,var(--accent,#2f7a5f))!important;color:var(--jade,var(--accent,#2f7a5f))!important}
+  .picker .dpm-more.dpm-dot::after{content:"";position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--seal,var(--red,#b4442f))}
+  .picker .dpm-br{display:block;flex:0 0 100%;height:0;order:-1}
+  html:not(.dpm-open) .picker .nbtn:not(.dpm-more),html:not(.dpm-open) .picker .dpm-br,html:not(.dpm-open) #dpSave,html:not(.dpm-open) #allparts{display:none!important}
+  html:not(.dpm-open) .picker{margin-bottom:10px}
+  .top .eyebrow{display:none!important}
   .picker .missbtn .ml,.picker .lg{display:inline!important}
   /* the chips moved into the Aa sheet: no strip above the text */
   html.dpv-on .bar{position:static!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important}
 }
+.dpm-more,.dpm-br{display:none}
 .dpv-aa{display:none;font-weight:700;letter-spacing:-.02em;min-width:44px}
 @media (max-width:640px){html.dpv-on .player .dpv-aa{display:inline-flex;align-items:center;justify-content:center}}
 .dpv-back{position:fixed;inset:0;z-index:60;background:rgba(10,16,14,.42);display:flex;align-items:flex-end;justify-content:center}
@@ -63,10 +73,23 @@ function fileKey(){return String(window.__dpFID||D.title||'player')}
 var PH=matchMedia('(max-width:640px)'),WIDE=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
 function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
-/* ---------- phone: the list of parts is open the first time ---------- */
-(function(){if(!PH.matches)return;var n=0,k;
-  (function wait(){k='dpui:seen:'+fileKey();if(lsg(k))return;var p=$('parts'),ap=$('allparts');if(p&&ap&&p.children.length){var y=scrollY;ap.open=true;lss(k,'1');[60,400,900].forEach(function(t){setTimeout(function(){if(scrollY>y+40)scrollTo(0,y)},t)});setTimeout(function(){if(!ap.open&&!ap._dpu)ap.open=true},700);ap.addEventListener('toggle',function(){ap._dpu=1},{once:true});return}
-    if(++n<120)setTimeout(wait,150)})()})();
+/* ---------- phone: one row under the title (part list + ⋯); the rest opens from ⋯ ---------- */
+(function(){var pk=D.querySelector('.picker'),ps=$('psel');if(!pk||!ps)return;var H=D.documentElement;
+  var mb=D.createElement('button');mb.type='button';mb.className='nbtn dpm-more';mb.textContent='⋯';mb.setAttribute('aria-expanded','false');
+  mb.setAttribute('aria-label',DE?'Mehr: erledigt, Fehler, Meine Wörter, speichern, alle Teile':'More: done, mistakes, my words, save, all parts');mb.title=mb.getAttribute('aria-label');
+  var br=D.createElement('span');br.className='dpm-br';br.setAttribute('aria-hidden','true');
+  pk.insertBefore(mb,ps.nextSibling);pk.insertBefore(br,mb.nextSibling);
+  function set(on){H.classList.toggle('dpm-open',!!on);mb.setAttribute('aria-expanded',String(!!on));
+    if(on&&PH.matches){var ap=$('allparts');if(ap&&!ap.open&&!lsg('dpui:seen:'+fileKey())){ap.open=true;lss('dpui:seen:'+fileKey(),'1')}}}
+  mb.addEventListener('click',function(){set(!H.classList.contains('dpm-open'))});
+  /* choosing a part, or opening Mistakes / My words, folds it again */
+  D.addEventListener('click',function(e){if(!H.classList.contains('dpm-open')||!PH.matches||!e.target.closest)return;
+    if(e.target.closest('#parts a,#parts button,#missBtn,#wordsBtn,.picker .dp-cont'))setTimeout(function(){set(false)},0)},true);
+  addEventListener('hashchange',function(){if(PH.matches)set(false)});
+  /* a dot on ⋯ while there are mistakes to redo */
+  var mn=$('missN');function dot(){mb.classList.toggle('dpm-dot',!!(mn&&/[1-9]/.test(mn.textContent)))}
+  if(mn){new MutationObserver(dot).observe(mn,{childList:true,characterData:true,subtree:true});dot()}
+})();
 
 /* ---------- phone: view options in one sheet ---------- */
 var tg=D.querySelector('.bar .toggles'),pl=D.querySelector('.bar .player');

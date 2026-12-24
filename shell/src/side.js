@@ -41,7 +41,7 @@ function recentIds(){var o={};try{o=JSON.parse(lg(UK)||'{}')||{}}catch(e){}var P
   return Object.keys(o).filter(function(k){return ids[k]&&P.indexOf(k)<0&&o[k]&&o[k].t}).sort(function(a,b){return o[b].t-o[a].t}).slice(0,3)}
 function nameOf(id){return window.__dpNameOf?window.__dpNameOf(id):id}
 function viewSw(cls){var v=view();return '<div class="v3view '+(cls||'')+'" role="group" aria-label="Arrange the menu"><button type="button" data-view="lang" aria-pressed="'+(v==='lang')+'">By language</button><button type="button" data-view="type" aria-pressed="'+(v==='type')+'">By drill type</button></div>'}
-function searchBox(cls){return '<input type="search" class="v3q '+(cls||'')+'" data-q="1" placeholder="Find a drill · #tag" aria-label="Find a drill by name or #tag" value="'+esc(QS)+'">'}
+function searchBox(cls){return '<input type="search" class="v3q '+(cls||'')+'" data-q="1" enterkeyhint="search" placeholder="Find a drill · #tag" aria-label="Find a drill by name or #tag" value="'+esc(QS)+'">'}
 function go(id){if(/^ext:/.test(id)){if(window.__dpExt)window.__dpExt(id.slice(4));return}if(id==='mlog'){if(window.__dpMlog)window.__dpMlog();return}if(/^lib:/.test(id)){if(window.__dpLib)window.__dpLib(id.slice(4));return}var t=T(id);if(t)t.click()}
 /* ---------- v6: a star on every drill (pin from anywhere), the Listen library per language ---------- */
 function pinsNow(){return window.__dpPins?window.__dpPins():[]}
@@ -122,8 +122,9 @@ function dirHTML(openId,cls){var h='<div class="v3dir'+(cls?' '+cls:'')+'">';
   var P=pinsNow(),R=recentIds(),by={};allDrills().forEach(function(d){by[d.id]=d});
   if(R.length)h+='<div class="v3dl v3rec"><div class="v3dr"><b>Recent</b><div class="v3rows">'+R.map(function(id){var d=by[id];return '<div class="v3r"><button type="button" class="v3c" data-go="'+esc(id)+'">'+esc(d.name)+(d.lang?' <small class="v3lg">'+esc(d.lang)+'</small>':'')+'</button>'+star(id,d.name)+'</div>'}).join('')+'</div></div></div>';
   h+='<div class="v3dl"><button type="button" class="v3one v3libtop" data-go="lib:"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span><small>中文 · Deutsch · Русский ›</small></button></div>'+
-    '<div class="v3two"><button type="button" data-go="ext:prog"><span aria-hidden="true">🌃</span> Progress</button><button type="button" data-go="ext:find"><span aria-hidden="true">🔎</span> Find a word</button></div>';
-  h+=viewSw('v3view-m')+searchBox('v3q-m')+'<div class="v3dres">'+dirList(openId)+'</div>';
+    '';
+  /* Dec 2026: the list comes first — Progress and Find a word live on Today, and the search field opens from the 🔍 button */
+  h+='<div class="v7tools'+(QS.trim()?' v7q':'')+'">'+viewSw('v3view-m')+'<button type="button" class="v7sb" data-qopen="1" aria-label="Find a drill by name or #tag" title="Find a drill" aria-expanded="'+!!QS.trim()+'"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></button>'+searchBox('v3q-m')+'</div><div class="v3dres">'+dirList(openId)+'</div>';
   return h+'</div>'}
 var back=D.getElementById('lpkBack');
 function closeSheetThen(fn){if(back&&!back.hidden){back.hidden=true;var hs=null;try{hs=history.state}catch(e){}if(hs&&hs.lpk){try{history.back()}catch(e){}setTimeout(fn,260);return}}fn()}
@@ -131,6 +132,12 @@ if(back)new MutationObserver(function(){if(back.hidden)return;var g=back.querySe
   var box=D.createElement('div');box.innerHTML=dirHTML(curLang());var dir=box.firstChild;g.parentNode.insertBefore(dir,g);g.classList.add('v3hide');
   var hh=g.previousElementSibling;if(hh&&hh.tagName==='H2'&&!hh.dataset.v3){hh.dataset.v3='1';hh.textContent='Languages · tap a drill'}
   dir.addEventListener('input',function(e){if(!e.target.classList.contains('v3q'))return;QS=e.target.value;dir.querySelector('.v3dres').innerHTML=dirList(curLang())});
-  dir.addEventListener('click',function(e){var vw=e.target.closest('[data-view]');if(vw){ls(VK,vw.dataset.view);dir.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===vw))});dir.querySelector('.v3dres').innerHTML=dirList(curLang());lastSide='';paintSide();return}var st=e.target.closest('[data-star]');if(st){e.preventDefault();starClick(st);return}var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();var id=b.dataset.go;closeSheetThen(function(){go(id)})})}).observe(back,{attributes:true,attributeFilter:['hidden']});
+  var tapT=0;dir.addEventListener('click',function(e){if(e.target.closest('summary'))tapT=Date.now()},true);
+  dir.addEventListener('toggle',function(e){var d=e.target;if(!d.open||!d.classList||!d.classList.contains('v3dl'))return;
+    [].forEach.call(dir.querySelectorAll('details.v3dl[open]'),function(o){if(o!==d)o.open=false});
+    var sh=dir.closest('.lpk');if(!sh||Date.now()-tapT>800)return;requestAnimationFrame(function(){var top=d.getBoundingClientRect().top-sh.getBoundingClientRect().top+sh.scrollTop-8;try{sh.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}catch(x){sh.scrollTop=Math.max(0,top)}})},true);
+  dir.addEventListener('click',function(e){var qo=e.target.closest('[data-qopen]');if(qo){var tl=qo.parentNode,q=tl.querySelector('.v3q'),on=!tl.classList.contains('v7q');tl.classList.toggle('v7q',on);qo.setAttribute('aria-expanded',String(on));
+      if(on){try{q.focus()}catch(x){}}else if(QS){QS='';q.value='';dir.querySelector('.v3dres').innerHTML=dirList(curLang())}return}
+    var vw=e.target.closest('[data-view]');if(vw){ls(VK,vw.dataset.view);dir.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===vw))});dir.querySelector('.v3dres').innerHTML=dirList(curLang());lastSide='';paintSide();return}var st=e.target.closest('[data-star]');if(st){e.preventDefault();starClick(st);return}var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();var id=b.dataset.go;closeSheetThen(function(){go(id)})})}).observe(back,{attributes:true,attributeFilter:['hidden']});
 
 })();
