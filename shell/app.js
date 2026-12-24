@@ -953,7 +953,7 @@ window.__dpTags={TAGS:TAGS,HINT:HINT,LAB:LAB,KIND:KIND,DRILL:OF,of:of,sel:sel,se
     /* tags: #grammar, #connectors, #quick … list the drills; the 🏷 entry filters the menu */
     if(TG)TG.TAGS.forEach(function(t){E.push({l:'🏷 '+t[1]+' — filter the menu',s:'Tag · '+({skill:'skill',topic:'topic',session:'session'})[t[2]],k:'#'+t[0]+' #'+norm0(t[1])+' tag filter '+(TG.HINT[t[0]]||''),tagOf:t[0],run:function(){TG.set([t[0]]);showMenu()}})});
     E.push({l:'Today',s:'Tool · Alt+0',k:'today home due review streak continue',run:function(){if(window.__dpToday)window.__dpToday()}});
-    E.push({l:'Progress',s:'Tool',k:'progress statistics stats streak minutes calendar garden',run:function(){window.__dpExt('prog')}},{l:'Find a word',s:'Tool',k:'find a word search dictionary recordings',run:function(){window.__dpExt('find')}},{l:'Sound on / off',s:'Tool · Alt+M',k:'sound mute silent audio volume',run:function(){if(window.__dpSoundToggle)window.__dpSoundToggle()}});
+    E.push({l:'Progress',s:'Tool',k:'progress statistics stats streak minutes calendar city towers skyline',run:function(){window.__dpExt('prog')}},{l:'Find a word',s:'Tool',k:'find a word search dictionary recordings',run:function(){window.__dpExt('find')}},{l:'Sound on / off',s:'Tool · Alt+M',k:'sound mute silent audio volume',run:function(){if(window.__dpSoundToggle)window.__dpSoundToggle()}});
     E.push({l:'Overview of all languages',s:'Tool',k:'overview dashboard progress',run:dash});
     E.push({l:'Keyboard shortcuts',s:'Tool · ?',k:'keyboard shortcuts help keys',run:function(){var w=curWin();if(w)w.postMessage({dp:'sheet'},'*')}});
     E.push({l:'Bigger text',s:'Tool',k:'text size zoom bigger larger',run:function(){setZoom(1)}},{l:'Smaller text',s:'Tool',k:'text size zoom smaller',run:function(){setZoom(-1)}},{l:'Normal text size',s:'Tool',k:'text size zoom reset normal',run:function(){setZoom(0)}});
@@ -1383,7 +1383,7 @@ function renderToday(){if(todayOn)pageTick();if(EXT){window.__dpPages[EXT].rende
   var due=data.filter(function(x){return x.o.d>0||x.o.n>0}).sort(function(a,b){return (b.o.d||0)-(a.o.d||0)||(b.o.n||0)-(a.o.n||0)}),
       mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td td7">';
-  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-quick"><button type="button" data-ext="prog"><span aria-hidden="true">🌱</span> Progress</button><button type="button" data-ext="find"><span aria-hidden="true">🔎</span> Find a word</button></p></div>';
+  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-quick"><button type="button" data-ext="prog"><span aria-hidden="true">🌃</span> Progress</button><button type="button" data-ext="find"><span aria-hidden="true">🔎</span> Find a word</button></p></div>';
   /* the front page has two things only: your pinned drills, and what is waiting to be reviewed */
   h+=pinHTML(data);
   if(SES)h+=sesHTML();else h+=revHTML(mis,due);
@@ -2270,7 +2270,7 @@ var TICON={grammar:'📐',preps:'🔗',conn:'🧩',words:'🗂',listen:'🎧',re
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
   var tb=T('today'),pg=window.__dpPage?window.__dpPage():'today';h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&pg==='today')+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog" aria-current="'+(!c&&pg==='mlog')+'"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button>'+
     '<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&pg==='lib')+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button>'+
-    ['prog','find'].map(function(x){return '<button type="button" class="v3a v3x-'+x+'" data-go="ext:'+x+'" aria-current="'+(!c&&pg===x)+'"><span class="ic" aria-hidden="true">'+(x==='prog'?'🌱':'🔎')+'</span><span>'+(x==='prog'?'Progress':'Find a word')+'</span></button>'}).join('')+'<div class="v3sep"></div>';
+    ['prog','find'].map(function(x){return '<button type="button" class="v3a v3x-'+x+'" data-go="ext:'+x+'" aria-current="'+(!c&&pg===x)+'"><span class="ic" aria-hidden="true">'+(x==='prog'?'🌃':'🔎')+'</span><span>'+(x==='prog'?'Progress':'Find a word')+'</span></button>'}).join('')+'<div class="v3sep"></div>';
   var P=pinsNow(),R=recentIds(),by={};allDrills().forEach(function(d){by[d.id]=d});
   if(P.length)h+='<p class="v3h v3ph">Pinned</p>'+P.map(function(id){var d=by[id]||{id:id,name:nameOf(id),lang:''};return rowD(d,c,false)}).join('');
   if(R.length)h+='<p class="v3h">Recent</p>'+R.map(function(id){return rowD(by[id],c,false)}).join('');
@@ -2308,7 +2308,7 @@ function dirHTML(openId,cls){var h='<div class="v3dir'+(cls?' '+cls:'')+'">';
   var P=pinsNow(),R=recentIds(),by={};allDrills().forEach(function(d){by[d.id]=d});
   if(R.length)h+='<div class="v3dl v3rec"><div class="v3dr"><b>Recent</b><div class="v3rows">'+R.map(function(id){var d=by[id];return '<div class="v3r"><button type="button" class="v3c" data-go="'+esc(id)+'">'+esc(d.name)+(d.lang?' <small class="v3lg">'+esc(d.lang)+'</small>':'')+'</button>'+star(id,d.name)+'</div>'}).join('')+'</div></div></div>';
   h+='<div class="v3dl"><button type="button" class="v3one v3libtop" data-go="lib:"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span><small>中文 · Deutsch · Русский ›</small></button></div>'+
-    '<div class="v3two"><button type="button" data-go="ext:prog"><span aria-hidden="true">🌱</span> Progress</button><button type="button" data-go="ext:find"><span aria-hidden="true">🔎</span> Find a word</button></div>';
+    '<div class="v3two"><button type="button" data-go="ext:prog"><span aria-hidden="true">🌃</span> Progress</button><button type="button" data-go="ext:find"><span aria-hidden="true">🔎</span> Find a word</button></div>';
   h+=viewSw('v3view-m')+searchBox('v3q-m')+'<div class="v3dres">'+dirList(openId)+'</div>';
   return h+'</div>'}
 var back=D.getElementById('lpkBack');
@@ -2800,8 +2800,8 @@ m.parentNode.insertBefore(b,m);
 /* ======================= progress.js — the Progress page ======================= */
 /* Progress (side menu, phone drill list, Today): what you know, when you practised, whether your answers get better, how much you have heard.
    Everything is read from the progress the drills already keep; nothing is sent anywhere. The styles are in shell/pages.css.
-   - The garden: one plant per language. Every card or task you have practised is a leaf, a bud or a flower, by how long you can already wait
-     before it comes back (under a week, 1 to 3 weeks, 3 weeks or more). Cards never answered lie in the soil as seeds.
+   - The city: one neon tower per language. Every card or task you have practised is a window, lit by how long you can already wait
+     before it comes back (booting: under a week, charging: 1 to 3 weeks, online: 3 weeks or more). Cards never answered are dark windows on top.
    - A new drill with spaced repetition needs one line in SRC below. */
 (function(){
 var D=document;
@@ -2872,37 +2872,33 @@ function snap(){var o=get(SN)||{},t=key(new Date()),c=cards(),x={};Object.keys(c
 (window.__dpStore?window.__dpStore.ready:Promise.resolve()).then(function(){setTimeout(function(){try{if(!(get(SN)||{})[key(new Date())])snap()}catch(e){}},20000)});
 function known(x,l){x=x||{};return l?(x[l]||[0,0,0,0])[3]:Object.keys(x).reduce(function(s,k){return s+x[k][3]},0)}
 
-/* ---------- the garden ---------- */
-var ST=[['new','Seeds','never answered yet'],['learn','Leaves','come back within a week'],['grow','Buds','1 to 3 weeks'],['know','Flowers','known: 3 weeks or more']];
-/* petals: how many, length, width, whether there is a second ring – every language has its own flower */
-var FL={'g-zh':[5,8.2,7.4],'g-ru':[11,9.2,3.2],'g-de':[8,9,4.4],'g-fr':[3,10,7],'g-en':[6,7.4,7],by:[5,8,5.6],cu:[4,8.6,6.4]};
-function flower(l,x,y,r){var f=FL[l]||FL['g-zh'],h='',i;for(i=0;i<f[0];i++)h+='<ellipse cx="0" cy="'+(-f[1]*.62)+'" rx="'+f[2]/2+'" ry="'+f[1]*.62+'" transform="rotate('+(360/f[0]*i+r)+')"/>';
-  return '<g class="pg-fl" transform="translate('+x+' '+y+')"><g class="pg-n"><g class="pg-pt">'+h+'</g><circle r="2.7" class="pg-ct"/></g></g>'}
-function bud(x,y,r){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><g class="pg-n"><path class="pg-pt" d="M0-9.5C4-6 4-1.5 0 1.5C-4-1.5-4-6 0-9.5z"/><path class="pg-lf" d="M-3.4-3.4C-3 .8-1.4 2.4 0 2.6C1.4 2.4 3 .8 3.4-3.4C1.8-1.8.9-1.2 0-1.2S-1.8-1.8-3.4-3.4z"/></g></g>'}
-function leaf(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+' 1)"><g class="pg-n"><path class="pg-lf" d="M0 0C3-7 10-9 16-7C14-1 7 3 0 0z"/><path class="pg-vn" d="M1-.4C5-3 9-5 13-6"/></g></g>'}
-var UN=[1,2,5,10,20,25,50,100,200,250,500,1000];
-function unitOf(c){var m=1;LANGS.forEach(function(l){var v=c[l[0]].c;m=Math.max(m,v[1]+v[2]+v[3])});for(var i=0;i<UN.length;i++)if(m/UN[i]<=26)return UN[i];return 2000}
-function plant(l,v,u){
-  var n=v.map(function(x){return x?Math.max(1,Math.round(x/u)):0}),N=n[1]+n[2]+n[3],i,h='';
-  var kinds=[];for(i=0;i<n[1];i++)kinds.push(1);for(i=0;i<n[2];i++)kinds.push(2);for(i=0;i<n[3];i++)kinds.push(3);
-  var sp=Math.min(11,200/Math.max(1,N)),H=N?16+N*sp:0,g=236,sway=function(t){return 50+Math.sin(t*2.6)*5*(l.length%2?1:-1)*Math.min(1,N/6)};
-  if(N){var d='M50 '+g;for(i=1;i<=12;i++){var t=i/12;d+=' L'+sway(t).toFixed(1)+' '+(g-H*t).toFixed(1)}h+='<path class="pg-st" pathLength="1" d="'+d+'"/>'}
-  kinds.forEach(function(k,j){var top=j===N-1,t=N===1?1:(j+1)/N,y=g-H*t,x=sway(t),s=j%2?1:-1,w='<g style="--d:'+(j*32)+'ms">';
-    if(k===1)h+=w+leaf(x.toFixed(1),(y+4).toFixed(1),s*(top?.8:1))+'</g>';
-    else{var bx=top?x:x+s*(15+(j*7)%9),by=top?y-2:y-7;h+=w+(top?'':'<path class="pg-st pg-br" d="M'+x.toFixed(1)+' '+(y+5).toFixed(1)+'Q'+(x+s*4).toFixed(1)+' '+(y-3).toFixed(1)+' '+bx.toFixed(1)+' '+by.toFixed(1)+'"/>')+
-      (k===2?bud(bx.toFixed(1),by.toFixed(1),top?0:s*24):flower(l,bx.toFixed(1),by.toFixed(1),(j*37)%60))+'</g>'}});
-  h+='<path class="pg-so" d="M14 '+g+'Q50 '+(g-9)+' 86 '+g+'Q84 '+(g+19)+' 50 '+(g+20)+'T14 '+g+'z"/>';
-  for(i=0;i<Math.min(n[0],12);i++)h+='<ellipse class="pg-sd" cx="'+(27+(i%6)*9+(i>5?4:0))+'" cy="'+(g+5+(i>5?6:0))+'" rx="2" ry="1.5"/>';
-  var top0=Math.min(190,g-H-16);return '<svg viewBox="0 '+top0.toFixed(0)+' 100 '+(258-top0).toFixed(0)+'" aria-hidden="true">'+h+'</svg>'}
-function gardenHTML(c,sel,u){
-  return '<div class="pg-garden" role="group" aria-label="What you know, by language">'+LANGS.map(function(l){var v=c[l[0]].c,t=v[1]+v[2]+v[3],any=t+v[0];
-    return '<button type="button" class="pg-pl'+(any?'':' none')+'" data-pgl="'+l[0]+'" data-l="'+l[2]+'" aria-pressed="'+(sel===l[0])+'" aria-label="'+esc(l[1]+': '+(any?v[3]+' known, '+v[2]+' growing, '+v[1]+' learning, '+v[0]+' new':'no cards yet'))+'">'+
-      plant(l[0],v,u)+'<b>'+esc(l[1])+'</b><small>'+(any?nf(v[3])+' known':/^(by|cu)$/.test(l[0])?'no cards':'not planted')+'</small></button>'}).join('')+'</div>'+
-    '<p class="pg-key">'+['<svg viewBox="-4 -5 24 12"><ellipse class="pg-sd" cx="8" cy="1" rx="3" ry="2.3"/></svg>','<svg viewBox="-3 -11 24 15">'+leaf(0,1,1)+'</svg>','<svg viewBox="-9 -11 18 15">'+bud(0,0,0)+'</svg>','<svg viewBox="-11 -11 22 22">'+flower('g-zh',0,0,0)+'</svg>'].map(function(s,i){return '<span>'+s+'<b>'+ST[i][1]+'</b> '+ST[i][2]+'</span>'}).join('')+
-    (u>1?'<span class="pg-un">Each one stands for about '+nf(u)+' cards.</span>':'')+'</p>'}
+/* ---------- the city ---------- */
+var ST=[['new','Dark','never answered yet'],['learn','Booting','come back within a week'],['grow','Charging','1 to 3 weeks'],['know','Online','known: 3 weeks or more']];
+var UN=[1,2,5,10,20,25,50,100,200,250,500,1000],COLS=4,MAXC=72;
+function unitOf(c){var m=1;LANGS.forEach(function(l){var v=c[l[0]].c;m=Math.max(m,v[1]+v[2]+v[3])});for(var i=0;i<UN.length;i++)if(m/UN[i]<=MAXC)return UN[i];return 2000}
+function cell(k,x,y,r){return '<rect class="pg-c k'+k+'" x="'+x+'" y="'+y+'" width="14" height="7" rx="1" style="--d:'+(r*45)+'ms"/>'}
+/* one tower: windows fill from the ground up, four to a floor: online, charging, booting, then up to two dark floors still to be wired */
+function tower(l,v,u,ix){
+  var n=v.map(function(x){return x?Math.max(1,Math.round(x/u)):0}),kinds=[],i,g=236,cw=14,ch=7,gx=3,gy=4,W=COLS*cw+(COLS-1)*gx,x0=(100-W)/2;
+  [3,2,1].forEach(function(k){for(i=0;i<n[k];i++)kinds.push(k)});var lit=kinds.length;for(i=0;i<Math.min(n[0],COLS*2);i++)kinds.push(0);
+  var N=kinds.length,rows=Math.ceil(N/COLS),H=rows?10+ch+(rows-1)*(ch+gy):12,top=g-H,h='',on='',rest='';
+  h+='<rect class="pg-bd'+(lit?'':' off')+'" x="'+(x0-5)+'" y="'+top+'" width="'+(W+10)+'" height="'+H+'"/>';
+  kinds.forEach(function(k,j){var r=Math.floor(j/COLS),c=cell(k,x0+(j%COLS)*(cw+gx),g-5-ch-r*(ch+gy),r);if(k===3)on+=c;else rest+=c});
+  h+=rest+(on?'<g class="pg-glow">'+on+'</g>':'');
+  if(lit){var ax=ix%3===1?x0+4:ix%3===2?x0+W-4:50,ah=10+(ix*5)%9;   /* every tower has its own roof */
+    h+='<path class="pg-an" d="M'+ax+' '+top+'v-'+ah+(ix%2?'M'+(ax-4)+' '+(top-ah+4)+'h8':'')+'"/><circle class="pg-bl" cx="'+ax+'" cy="'+(top-ah)+'" r="1.6" style="--d:'+(ix*230)+'ms"/>';
+    if(ix%3===0)h+='<rect class="pg-bd" x="'+(x0+W-16)+'" y="'+(top-5)+'" width="14" height="5"/>'}
+  h+='<path class="pg-gr" d="M0 '+g+'H100"/>';
+  var top0=Math.min(190,top-24);return '<svg viewBox="0 '+top0+' 100 '+(240-top0)+'" aria-hidden="true">'+h+'</svg>'}
+function cityHTML(c,sel,u){
+  return '<div class="pg-city"><div class="pg-sky" role="group" aria-label="What you know, by language">'+LANGS.map(function(l,ix){var v=c[l[0]].c,t=v[1]+v[2]+v[3],any=t+v[0];
+    return '<button type="button" class="pg-tw'+(any?'':' none')+'" data-pgl="'+l[0]+'" data-l="'+l[2]+'" aria-pressed="'+(sel===l[0])+'" aria-label="'+esc(l[1]+': '+(any?v[3]+' known, '+v[2]+' growing, '+v[1]+' learning, '+v[0]+' new':'no cards yet'))+'">'+
+      tower(l[0],v,u,ix)+'<b>'+esc(l[1])+'</b><small>'+(any?nf(v[3])+' known':/^(by|cu)$/.test(l[0])?'no cards':'offline')+'</small></button>'}).join('')+'</div>'+
+    '<p class="pg-key">'+[0,1,2,3].map(function(i){return '<span><svg viewBox="-2 -2 18 11"><g'+(i===3?' class="pg-glow"':'')+'><rect class="pg-c k'+i+'" width="14" height="7" rx="1"/></g></svg><b>'+ST[i][1]+'</b> '+ST[i][2]+'</span>'}).join('')+
+    '<span class="pg-un">One window = '+(u>1?'about '+nf(u)+' cards':'one card')+'.</span></p></div>'}
 function bar(c,big){var t=c[0]+c[1]+c[2]+c[3]||1;return '<span class="pg-bar'+(big?' big':'')+'">'+[3,2,1,0].map(function(i){return c[i]?'<i class="s'+i+'" style="flex-grow:'+(c[i]/t)+'" title="'+esc(ST[i][1]+': '+c[i])+'"></i>':''}).join('')+'</span>'}
 function detHTML(c,l,sn){var v=c[l].c,L=LANGS.filter(function(x){return x[0]===l})[0],any=v[0]+v[1]+v[2]+v[3];
-  if(!any)return '<div class="pg-det" data-l="'+L[2]+'"><h3>'+esc(L[1])+'</h3><p class="pg-mut">'+(/^(by|cu)$/.test(l)?'This drill has no word cards; its practice counts in the calendar below.':'Practise a drill with cards here, and the first leaves appear.')+'</p></div>';
+  if(!any)return '<div class="pg-det" data-l="'+L[2]+'"><h3>'+esc(L[1])+'</h3><p class="pg-mut">'+(/^(by|cu)$/.test(l)?'This drill has no word cards; its practice counts in the calendar below.':'Practise a drill with cards here, and the first windows light up.')+'</p></div>';
   var ks=Object.keys(sn).sort(),old=null,w=key(back(7));ks.forEach(function(k){if(k<=w)old=k});if(!old&&ks[0]&&ks[0]<=key(back(2)))old=ks[0];
   var df=old?v[3]-known(sn[old],l):0;
   return '<div class="pg-det" data-l="'+L[2]+'"><div class="pg-dh"><h3>'+esc(L[1])+'</h3>'+(df>0?'<span class="pg-up">'+nf(df)+' more known since '+new Date(old+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'</span>':'')+'</div>'+bar(v,1)+
@@ -2976,7 +2972,7 @@ function draw(pg,grow){snap();var c=cards(),P=perDay(),sn=get(SN)||{},u=unitOf(c
   if(!V.sel||!LN[V.sel]){var best=null,m=-1;LANGS.forEach(function(l){var v=c[l[0]].c,t=v[3]*3+v[2]*2+v[1];if(t>m){m=t;best=l[0]}});V.sel=best}
   var weak=window.__dpWeak?window.__dpWeak().slice(0,4):[];
   pg.innerHTML='<div class="td pg'+(grow?' pg-in':'')+'"><div class="td-top"><div><p class="td-date"><button type="button" class="td6-link" data-home="1">‹ Today</button></p><h1>Progress</h1><p class="pg-lead">'+lead(P)+'</p></div></div>'+
-    '<section class="pg-g"><h2>What you know</h2>'+gardenHTML(c,V.sel,u)+'<div id="pgDet">'+detHTML(c,V.sel,sn)+'</div></section>'+growHTML(sn)+
+    '<section class="pg-g"><h2>What you know</h2>'+cityHTML(c,V.sel,u)+'<div id="pgDet">'+detHTML(c,V.sel,sn)+'</div></section>'+growHTML(sn)+
     '<section id="pgCal"></section>'+accHTML(P)+listenHTML()+
     (weak.length?'<section><h2>What trips you up this week</h2><ul class="pg-weak">'+weak.map(function(w){return '<li><span>'+esc(w.k)+'</span><b>'+pl(w.n,'mistake')+'</b><small>'+(w.p?w.n>w.p?(w.n-w.p)+' more than last week':w.n<w.p?(w.p-w.n)+' fewer than last week':'same as last week':'new this week')+'</small></li>'}).join('')+'</ul><button type="button" class="td-btn g" data-pgml="1">Open the mistakes log</button></section>':'')+
     '</div>';
