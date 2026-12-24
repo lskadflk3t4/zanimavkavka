@@ -61,3 +61,6 @@ for x in L:
 
 json.dump({'v': 1, 'items': items}, open('listen-index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(items), 'recordings,', round(sum(i['d'] for i in items) / 3600, 1), 'hours')
+# official HSK levels: the share of each Chinese recording's words within level 1 … 6 (see tools/hsk3/grade.py)
+import os, subprocess, sys
+if os.path.exists('hsk-official.json'): subprocess.run([sys.executable, 'tools/hsk3/grade.py'], check=False)

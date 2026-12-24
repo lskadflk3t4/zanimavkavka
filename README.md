@@ -6,7 +6,7 @@ An installable web app (PWA) with Russian, German, Chinese (HSK), French and Eng
 
 1. Create a new **public** repository on GitHub (for example `language-drills`).
 2. Click **Add file → Upload files** and upload the contents of this folder in three goes, because GitHub's web uploader takes at most 100 files at a time:
-   - all the loose files at the top (`index.html`, `listen-index.json`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `alien-data.json`, `alien-lex.json`, `zh-gram.json`, `de-gram.json`, `ru-gram.json`, `find-ru.json`, `core-hash.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder and the `shell` folder (the program's own code and styles);
+   - all the loose files at the top (`index.html`, `listen-index.json`, `listening-data.json`, `listening2-data.json`, `listening2-lex.json`, `story-data.json`, `story-lex.json`, `dehoer-data.json`, `podcast-data.json`, `podcast-lex.json`, `fog-data.json`, `fog-lex.json`, `alien-data.json`, `alien-lex.json`, `zh-gram.json`, `de-gram.json`, `ru-gram.json`, `find-ru.json`, `hsk-official.json`, `zhzi-data.json`, `core-hash.json`, `phrases.js`, `sw.js`, `manifest.webmanifest`, `README.md`, `.nojekyll`) together with the `icons` folder and the `shell` folder (the program's own code and styles);
    - the `apps` folder (one page per drill) and the `fonts` folder;
    - the `audio-1` … `audio-8` folders: only their `dips.json` files (all recordings and videos are on the audio site, see below).
    Commit after each upload. (With git you can push everything in one go.)
@@ -482,6 +482,43 @@ The trainer now practises grammar, sentence structure and vocabulary at the same
 - **Dictionary**: 143 meanings corrected (后 “after, behind”, not “empress”; 年 “year”; 里 “inside” …).
 
 Made by `tools/hsk/build.py` (run it again after changing the data; it only adds to apps/hsk.html): the sentences are in `tools/hsk/sent_*.py` (one line each: word | section | tiles with their role letter | English), the confusable words, word partners and measure words in `tools/hsk/extra_data.py`, the meaning fixes in `tools/hsk/gloss_fixes.py`, the code in `tools/hsk/hx.js`. `python3 tools/hsk/check.py` lists sentences whose other words are above HSK 3.
+
+## New HSK: official levels, 写字 Character writing, sample-paper listenings (24 December 2026)
+
+The first two steps of the HSK plan (`tools/hsk3/PLAN.md`), plus the listening tests of the sample papers. Nothing that was there before was removed.
+
+### Official levels as shared data (`hsk-official.json`)
+
+One file with the official lists of the new HSK (syllabus of November 2025, in force from July 2026): all 11,000 words with level, pinyin and part of speech (300 / 200 / 500 / 1,000 / 1,600 / 1,800 for levels 1–6 and 5,600 for 7–9), the characters to recognise per level (3,088) and the characters to write per level (1,200). It is made by `python3 tools/hsk3/build.py` from `tools/hsk3/src/` and saved for offline use. It is used in five places:
+
+- **看图 · Picture words:** a word that is in the official list takes its level from there (level pills, the level filter in Wörter, *Wörter in den Bildern*, new words in ▶ Heute). 1,450 of the 2,371 words of the deck and the pictures are in the list, and 147 of them moved to their official level; the others keep the level they had and show it with ≈. The word data itself is unchanged: the block comes from `python3 tools/hsk3/zhv.py` and sits between `/*<hsk3-official>*/` markers.
+- **生词卡 · Word cards:** one more automatic category, *HSK level (official)*: group by it, *Only these*, ▶ Learn, and it goes into the export with categories (`python3 tools/hsk3/zhkarten.py`).
+- **Find a word:** a Chinese word shows its official level beside the language (*中文 · HSK 3*) and in the line under it.
+- **Listening library (中文):** every recording says how much of it is above your level, e.g. *12 % above HSK 2* (green up to 12 %, amber up to 22 %, red beyond). Open a category, choose **My level · HSK 1–6** (kept on each device, HSK 2 at first), and **Easiest first** sorts the list by it. The numbers are the share of running words within each level, counted from the words every recording is already cut into (`python3 tools/hsk3/grade.py`, run by `tools/listen_index.py`; stored as `h` in `listen-index.json`). A word counts as within a level when it is in the list at that level or below, or can be cut into such words (八点 = 八 + 点); names and rarer words count as above.
+- **写字** (below) takes its characters and words from it.
+
+### 写字 Character writing (中文 → Words)
+
+The two tasks of the writing part of the level 2 and level 3 papers, limited to the official writing list: 100 characters for levels 1–2 and 150 more for level 3.
+
+- **部件 Missing part:** a word is shown with its pinyin; one character has a part missing (drawn with a dashed box). Choose the part from six. Wrong choices never make another real character with the rest, and are taken first from parts that stand in the same place. 182 of the 250 characters can be asked this way (a single stroke is never asked for).
+- **拼音 Pinyin → 字:** a sentence with one character given as pinyin, 我们一会儿（dǎ）车回家. *Type it* (your Chinese keyboard), *Choose* (six characters: the same sound first, then look-alikes) or *On paper* (write it by hand, then compare with the stroke order and mark yourself). Each character has up to five sentences and takes the next one every time: the items of the official sample papers come first, then lines from your recordings whose other words are within the level, then a few written for characters that had none.
+- **字表 All 250:** every character with its state (new, practised, mastered, mistake), search by character, pinyin or English, and a card with its parts, stroke order, words and sentences.
+- After every answer: the character drawn with the part marked, ▶ stroke order, its parts with their names (单人旁 · person), words of the level and the sentence with pinyin and English.
+- A right answer comes back after 1, 3, 7, 16 and 35 days; mistakes come first and go to the Mistakes log; due reviews count on Today and the characters show on the Progress page.
+- Keys: 1–6 choose, Enter check / next, S show, Space stroke order.
+
+Data: `python3 tools/zhzi/build.py` writes `zhzi-data.json` (needs `pip install jieba pypinyin`). Parts and stroke drawings come from Make Me a Hanzi (see 部首 below), words and levels from `hsk-official.json`, English from the HSK 1–4 trainer's dictionary; `tools/zhzi/sentences.txt` holds the official and hand-written sentences.
+
+### HSK 样卷 · Sample papers (中文 → 播客, recordings 078–081)
+
+The listening tests of the official sample papers for levels 1, 2, 3 and 4, complete with the announcements, as a new group at the end of 播客 and as a category in the Listening library. They work like every other recording: text that follows the audio, pinyin and English, tap-a-word cards, word list (the paper's words of its own level and above), gap-fill.
+
+- **Questions** are the printed choices of the paper with the answers of the official key: 10 for level 1, 10 for level 2, 20 for level 3 and all 32 for level 4. The items that ask for a picture (it is only in the printed paper) have no question.
+- The text is the machine transcript of the audio, corrected against the printed paper and the answer key by reading, not by ear. A name or a small word may differ from what is said, and who speaks is not marked. The source files are `tools/hsk3/listen/hskN.txt` (one line per sentence: Chinese | English, the choices below); `python3 tools/hsk3/listen/build.py` puts the times on them and writes the episodes. Correct a line there and run it again.
+- The audio is `audio-6/078.webm` … `081.webm` in zanimavkavka-audio2.
+- Not added: the listening audio of levels 5, 6 and 7–9 and the speaking recordings (the plan covers levels 1–4 and has no speaking section).
+- These four recordings are not in 语料 · Real speech or 句子, so the exam announcements do not turn up in those drills.
 
 ## 同音字 Homophones (中文 → 同音字)
 

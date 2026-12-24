@@ -401,3 +401,7 @@
 .lib-svall .p{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
 .lib-svall.on{border-color:var(--accent)}.lib-svall.sure{border-color:#b3402c}.lib-svall:disabled{opacity:.6;cursor:default}
 .lib-svall:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* Listening library: official HSK level of a recording (tools/hsk3/grade.py) */
+.lib-row .nm small .hk{font-weight:600}.lib-row .nm small .hk0{color:#2b7a5e}.lib-row .nm small .hk1{color:#9a6a12}.lib-row .nm small .hk2{color:#b4442f}
+.lib-hk{align-items:center;flex-wrap:wrap}.lib-hk .lib-hkl{padding:0 10px;font:600 .78rem system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+.lib-hk button{flex:1 1 0;padding:0 6px;min-width:30px}.lib-hk .lib-hks{flex:1 1 100%;border-left:0;border-top:1px solid var(--line);white-space:nowrap}

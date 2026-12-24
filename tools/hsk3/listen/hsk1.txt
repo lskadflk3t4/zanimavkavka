@@ -1,0 +1,135 @@
+= 078 | 1 | HSK 一级样卷 · 听力 | HSK 1 sample paper · listening
+## 开始 · Introduction
+> 大家好！欢迎参加HSK一级考试。
+> 大家好！欢迎参加HSK一级考试。
+> 大家好！欢迎参加HSK一级考试。
+> HSK一级听力考试分四部分，共二十题。
+> 请大家注意，听力考试现在开始。
+## 第一部分 · Part 1 (1–5) · a phrase → choose the picture
+> 第一部分
+> 第一到五题。
+> 听短语，选择正确图片。 | Listen to the phrase and choose the right picture.
+> 每题听两次。
+> 例如：
+x2
+eg
+三个苹果。 | Three apples.
+> 现在开始第一题。
+#1
+坐飞机。 | To go by plane.
+#2
+不想听。 | (She) doesn't want to listen.
+#3
+在椅子上。 | On the chair.
+#4
+一杯茶。 | A cup of tea.
+#5
+很高兴。 | Very happy.
+## 第二部分 · Part 2 (6–10) · a question → choose the reply
+> 第二部分
+> 第六到十题。
+> 听问题，选择正确回答。 | Listen to the question and choose the right reply.
+> 每题听两次。
+> 例如：
+eg
+? 今天天气怎么样？ | What's the weather like today?
+A 在学习 | (I'm) studying.
+B 很好听 | It sounds lovely.
+C 非常热 * | Very hot.
+> 现在开始第六题。
+#6
+? 你家有几口人？ | How many people are there in your family?
+A 星期四 | Thursday.
+B 三块钱 | Three yuan.
+C 五口人 * | Five people.
+#7
+? 你坐哪儿？ | Where are you sitting?
+A 前边 * | At the front.
+B 做饭 | Cooking.
+C 不客气 | You're welcome.
+#8
+? 你会开车吗？ | Can you drive?
+A 不会 * | No, I can't.
+B 写字 | Writing.
+C 昨天晚上 | Last night.
+#9
+? 儿子在做什么呢？ | What is our son doing?
+A 好玩儿 | It's fun.
+B 玩电脑 * | Playing on the computer.
+C 上大学了 | He has started university.
+#10
+? 这个汉字怎么读？ | How do you read this character?
+A 汉语课 | Chinese class.
+B 男学生 | A male student.
+C 我也不认识 * | I don't know it either.
+## 第三部分 · Part 3 (11–15) · a dialogue → choose the picture
+> 第三部分
+> 第十一到十五题。
+> 听对话，选择最匹配的图片。 | Listen to the dialogue and choose the picture that fits best.
+> 每题听两次。
+> 例如：
+eg
+你好！ | Hello!
+你好！很高兴认识你。 | Hello! Nice to meet you.
+> 现在开始第十一题。
+#11
+这家超市的东西很便宜。 | Things are very cheap in this supermarket.
+对，东西也很多。 | Yes, and there's a lot to choose from.
+#12
+七点了，起床吧。 | It's seven o'clock, time to get up.
+我还想睡呢，我们今天不上课。 | I want to sleep some more. We have no class today.
+#13
+你喜欢吗？ | Do you like it?
+喜欢，谢谢！ | I do, thank you!
+#14
+这里有一只猫。 | There's a cat here.
+我看见了，它真小。 | I can see it. It's really small.
+#15
+老师，我有一个问题。 | Teacher, I have a question.
+好的，你请说。 | All right, go ahead.
+## 第四部分 · Part 4 (16–20) · a sentence and a question
+> 第四部分
+> 第十六到二十题。
+> 听句子和问题，选择正确答案。 | Listen to the sentence and the question and choose the right answer.
+> 每题听两次。
+> 例如：
+eg
+下午我去超市，我想买一些水果。 | This afternoon I'm going to the supermarket. I want to buy some fruit.
+? 说话人下午去哪里？ | Where is the speaker going this afternoon?
+A 超市 * | The supermarket.
+B 医院 | The hospital.
+C 学校 | The school.
+> 现在开始第十六题。
+#16
+小张生病了，今天没来公司。 | Xiao Zhang is ill and didn't come to the office today.
+? 小张怎么了？ | What's the matter with Xiao Zhang?
+A 病了 * | He's ill.
+B 没来上学 | He didn't come to school.
+C 不想睡觉 | He doesn't want to sleep.
+#17
+喂，您好，是王月女士吗？ | Hello, is that Ms Wang Yue?
+? 说话人正在做什么？ | What is the speaker doing?
+A 卖车 | Selling a car.
+B 打电话 * | Making a phone call.
+C 找手机 | Looking for a phone.
+#18
+这件衣服不好看。 | This piece of clothing doesn't look good.
+? 那件衣服怎么样？ | What is that piece of clothing like?
+A 很新 | Very new.
+B 太贵了 | Too expensive.
+C 不好看 * | Not good-looking.
+#19
+那家饺子店在学校里边。 | That dumpling shop is inside the school.
+? 那家店在哪儿？ | Where is that shop?
+A 学校里边 * | Inside the school.
+B 医院后边 | Behind the hospital.
+C 超市后面 | Behind the supermarket.
+#20
+哥哥去中国学习半年了，我很想他。 | My brother has been studying in China for half a year. I miss him a lot.
+? 哥哥去中国几个月了？ | How many months has the brother been in China?
+A 一个月 | One month.
+B 三个月 | Three months.
+C 六个月 * | Six months.
+x1
+## 结束 · End
+> 听力考试现在结束。

@@ -1,0 +1,45 @@
+# 写字: sentences that come first for a character.   字 | sentence (the character once) | English | source
+# A reading can be given by hand right after the character: 还是{shi}
+# --- official sample papers (levels 2 and 3, writing part) ---
+是 | 你想喝茶还是{shi}喝咖啡？ | Would you like tea or coffee? | HSK 2 样卷
+的 | 我还在路上，我的车坏了。 | I'm still on the way; my car has broken down. | HSK 2 样卷
+可 | 你可以在网上买机票。 | You can buy plane tickets online. | HSK 2 样卷
+好 | 我不好意思让朋友帮忙。 | I feel awkward asking a friend for help. | HSK 2 样卷
+学 | 开学后的第一个星期就要考试。 | There's an exam in the very first week of term. | HSK 2 样卷
+洗 | 儿子，洗完手再吃苹果吧。 | Son, wash your hands before you eat the apple. | HSK 2 样卷
+打 | 咱们一会儿打车回家。 | We'll take a taxi home in a moment. | HSK 3 样卷
+方 | 听说这些鸟是从北方飞过来的。 | I hear these birds flew here from the north. | HSK 3 样卷
+该 | 没有经过我的同意，你不该动我的东西。 | You shouldn't touch my things without my permission. | HSK 3 样卷
+毛 | 这里一个鸡蛋只要八毛钱。 | An egg costs only eight mao here. | HSK 3 样卷
+成 | 小东这次中文考试考了第一，成绩比上次高十分。 | Xiao Dong came first in this Chinese exam; his mark is ten points higher than last time. | HSK 3 样卷
+法 | 牛先生认为这个办法不能解决问题。 | Mr Niu thinks this method can't solve the problem. | HSK 3 样卷
+# --- characters without a fitting line in the recordings ---
+语 | 他的汉语说得很好。 | He speaks Chinese very well. | 写字
+语 | 这个词语是什么意思？ | What does this word mean? | 写字
+板 | 老师在黑板上写了三个字。 | The teacher wrote three characters on the blackboard. | 写字
+板 | 请大家看黑板。 | Everyone, please look at the blackboard. | 写字
+报 | 爸爸每天早上看报纸。 | Dad reads the newspaper every morning. | 写字
+报 | 我想报名参加这次比赛。 | I'd like to sign up for this competition. | 写字
+层 | 我家住在五层。 | We live on the fifth floor. | 写字
+层 | 这个楼一共有二十层。 | This building has twenty floors in all. | 写字
+典 | 我想买一本汉语词典。 | I'd like to buy a Chinese dictionary. | 写字
+典 | 不认识的字可以查词典。 | You can look up characters you don't know in a dictionary. | 写字
+角 | 一共三块五角钱。 | That's three yuan fifty in all. | 写字
+角 | 桌子的角上放着一杯水。 | There's a glass of water on the corner of the table. | 写字
+斤 | 苹果多少钱一斤？ | How much is half a kilo of apples? | 写字
+斤 | 我买了两斤香蕉。 | I bought a kilo of bananas. | 写字
+刻 | 现在是三点一刻。 | It's a quarter past three. | 写字
+刻 | 我们差一刻八点见面吧。 | Let's meet at a quarter to eight. | 写字
+凉 | 今天天气很凉快。 | It's nice and cool today. | 写字
+凉 | 饭菜都凉了，快吃吧。 | The food's gone cold — eat up. | 写字
+汽 | 他每天开汽车上班。 | He drives to work every day. | 写字
+汽 | 我们坐公共汽车去吧。 | Let's take the bus. | 写字
+羊 | 我喜欢吃羊肉。 | I like eating mutton. | 写字
+羊 | 山上有很多羊。 | There are lots of sheep on the hill. | 写字
+纸 | 请给我一张纸。 | Please give me a sheet of paper. | 写字
+纸 | 桌子上有一些纸和笔。 | There are some paper and pens on the table. | 写字
+爸 | 我爸在医院工作。 | My dad works at a hospital. | 写字
+哥 | 大哥今年三十岁了。 | My eldest brother is thirty this year. | 写字
+妈 | 我妈做的菜很好吃。 | My mum's cooking is delicious. | 写字
+秋 | 北京的秋天不冷也不热。 | Autumn in Beijing is neither cold nor hot. | 写字
+秋 | 我最喜欢秋天。 | I like autumn best. | 写字
