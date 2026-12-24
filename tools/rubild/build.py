@@ -97,6 +97,9 @@ def main():
     s = '\n'.join(lines)
     assert s.count(A1) == 1 and s.count(A2) == 1
     s = s.replace(A1, '/*<rubild>*/\n' + d1 + '\n/*</rubild>*/\n' + A1).replace(A2, '/*<rubild2>*/\n' + rd('ru2.js') + '\n/*</rubild2>*/\n' + A2)
+    # the recognise-first order (tools/zhv/order) has to wrap this drill's own question engine: move its block behind ours
+    mo = re.search(r'/\*<zhv-order>\*/.*?/\*</zhv-order>\*/\n', s, flags=re.S)
+    if mo: s = s.replace(mo.group(0), '').replace(A2, mo.group(0) + A2)
     open(os.path.join(ROOT, 'apps', 'rubild.html'), 'w', encoding='utf-8').write(s)
     print('apps/rubild.html:', len(s) // 1024, 'KB ·', len(ru), 'words ·', len(gen), 'nouns ·', len(sent), 'sentences ·', len(pl), 'plurals ·', n_ui, 'interface texts', '· MISSING ' + ', '.join(miss) if miss else '')
 if __name__ == '__main__':
