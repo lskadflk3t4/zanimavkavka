@@ -36,20 +36,19 @@ if(look){var z=D.createElement('div');z.className='v4zoom';z.innerHTML='<b>Text 
 
 /* ---------- 8. gestures: shown once on the phone, and again from ⋮ ---------- */
 var gb=D.createElement('div');gb.className='v4g-back';gb.hidden=true;
-gb.innerHTML='<div class="v4g" role="dialog" aria-modal="true" aria-label="Gestures"><h2>Gestures on the phone</h2><ul>'+
-  '<li><i>←</i><span>Swipe the exercise to the left<small>next question, or skip</small></span></li>'+
-  '<li><i>→</i><span>Swipe the exercise to the right<small>jump back to the explanation</small></span></li>'+
-  '<li><i>⇆</i><span>Swipe the bottom bar sideways<small>next or previous section of the drill (Nouns, Verbs, Mistakes …)</small></span></li>'+
-  '<li><i>▾</i><span>Tap the drill name in the bottom bar<small>the list of every drill, opened at this language (Learn · Words · Listen · Write) — tap ☆ to pin one to Today</small></span></li>'+
-  '<li><i>🏳</i><span>Tap the flag<small>every language and drill in one list</small></span></li>'+
-  '<li><i>▴</i><span>Tap ▴ or swipe up on the bottom row<small>while you work, the bar folds to one row; this brings the whole menu back (so does Android Back)</small></span></li>'+'<li><i>˅</i><span>Full screen<small>hides the bar; tap <b>Menu</b> at the bottom to bring it back</small></span></li>'+
+/* Dec 2026: everything has a button now; the swipes are shortcuts and sit in one last line */
+gb.innerHTML='<div class="v4g" role="dialog" aria-modal="true" aria-label="Getting around on the phone"><h2>Getting around on the phone</h2><ul>'+
+  '<li><i>▴</i><span>Tap ▴ at the bottom<small>while you work, the bar folds to one row. ▴ opens the menu: the sections of the drill (Nouns, Verbs, Mistakes …) as a row of buttons, the list of drills, sound and settings. Android Back does the same.</small></span></li>'+
+  '<li><i>🏳</i><span>Tap the flag or the drill name<small>every language and drill in one list — tap ☆ to pin a drill to Today</small></span></li>'+
+  '<li><i>˅</i><span>Full screen<small>hides the bar; tap <b>Menu</b> at the bottom to bring it back</small></span></li>'+
+  '<li><i>⇆</i><span>Shortcuts, if you like swiping<small>exercise to the left: next question or skip · to the right: back to the explanation · bottom bar sideways: next or previous section</small></span></li>'+
   '</ul><p style="margin:0 0 12px;color:var(--muted);font-size:.85rem">Swipes on the player and on the main button never count as exercise swipes.</p><button type="button" class="ok">Got it</button></div>';
 body.appendChild(gb);
 function gOpen(){gb.hidden=false;try{gb.querySelector('.ok').focus()}catch(e){}}
 function gClose(){gb.hidden=true;ls('drillpack:shell:gest','1')}
 gb.addEventListener('click',function(e){if(e.target===gb||e.target.closest('.ok'))gClose()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!gb.hidden)gClose()});
-if(look){var gbtn=D.createElement('button');gbtn.type='button';gbtn.className='b g';gbtn.textContent='Gestures on the phone';gbtn.style.marginBottom='10px';
+if(look){var gbtn=D.createElement('button');gbtn.type='button';gbtn.className='b g';gbtn.textContent='Getting around on the phone';gbtn.style.marginBottom='10px';
   var row=D.createElement('div');row.className='row';row.style.margin='0 0 10px';row.appendChild(gbtn);var zz=D.querySelector('.v4zoom');(zz||look).parentNode.insertBefore(row,(zz||look).nextSibling);
   gbtn.addEventListener('click',function(){var bk=D.getElementById('bkBack');if(bk&&!bk.hidden){bk.click();if(!bk.hidden)bk.hidden=true}setTimeout(gOpen,200)})}
 addEventListener('drillpack:switch',function(){if(PHONE.matches&&!lg('drillpack:shell:gest')&&curF())setTimeout(function(){if(!lg('drillpack:shell:gest')&&curF())gOpen()},900)});

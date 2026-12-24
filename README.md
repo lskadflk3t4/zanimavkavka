@@ -67,6 +67,23 @@ Nothing is downloaded by itself: a recording plays over the internet unless you 
 - **Other apps on the same address:** all your GitHub Pages projects share one web address (`<username>.github.io`), so they share the browser's offline storage. This app only touches its own offline files (named `drills-…`). The sync key is stored separately from your progress, is not in backups, and the page only talks to this site and GitHub (a Content-Security-Policy blocks everything else). For full separation, give each app its own address, for example a custom domain per project.
 - `.nojekyll` tells GitHub to serve the files exactly as they are, so keep it.
 
+## On the phone (Dec 2026)
+
+Laid out with a Samsung Galaxy S25 (360 × 780) as the reference.
+
+- **Sections as buttons:** tap ▴ at the bottom of a drill and its sections (Nouns · Adjectives · Mistakes …) are a row of buttons above the bar. The bar then reads flag · drill name · full screen · sound · settings, with **Check** on its own row underneath, where it also sits while you work. Swiping still works, as a shortcut (⚙ → *Getting around on the phone*). Code: the `v7secs` row in `shell/src/today.js`.
+- **The bar names the page:** on Progress, Listening library and Find a word the pill says so instead of “Today”.
+- **The slim strip** (▴ drill · section, shown when a drill has no main button) is 46 px tall.
+- **Drill list:** it starts with the languages. Progress and Find a word are on Today; the search field opens from the 🔍 button beside *By language / By drill type*. One language is open at a time and slides to the top when you open it. Code: `shell/src/side.js`.
+- **Today:** a **Continue** card with the drill you had open last, at the section, part and minute where you left it (it follows the sync). *Focus* is one row you slide, with full-size chips.
+- **Listenings (中文 and Deutsch):** under the title there is one row — the list of parts and **⋯**. Done, Mistakes, My words, *Save this recording* and *All parts* open from ⋯ and fold again when you choose something; a dot on ⋯ means there are mistakes to redo. The ‹ › next to the list are gone on phones (the player bar has them). Edit the block in `tools/player_ui.py` and run it again.
+- **Lock screen and headset:** a recording that is playing shows its title on the lock screen and answers to play / pause, ±10 seconds and previous / next part — in every drill with recordings (the Russian course already had this).
+- **HSK 1–4 trainer:** *Clear* and *Show answer* (and *Skip*) sit in the card under the tiles; **Check** is the only fixed button. The nine colours fold behind *? What the colours mean*.
+- **Writing boxes** grow with your text, and the big ones (dictogloss, summary, analysis) fill the screen above the keyboard while you write, leaving the line with **Listen** in view.
+- **Enter key:** in every drill the keyboard's Enter key shows ✓ in answer fields and 🔍 in search fields.
+
+The lock-screen controls, the growing writing boxes and the Enter-key label are in `shell/src/drill-polish.js`, which runs inside every drill; the styles for the bar, the drill list and Today are at the end of `shell/shell-b.css`.
+
 ## 💡 Quick explanations (every 中文, Deutsch and Русский drill)
 
 In every Chinese, German and Russian drill a round **💡** button sits at the bottom right (on a phone just above the bottom bar). Tap it — or press **Alt+G** — to open a sheet with the grammar of that language. It's the same idea as 💡 Бързи обяснения in Инглишко на шиш. Explanations are in English.

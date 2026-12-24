@@ -2,10 +2,10 @@
 """Builds shell/app.js from the source files in shell/src (in this order) — the program's code outside the drills.
 One bundle on purpose: the parts run back to back exactly as before, with no timers firing in between.
 Edit the files in shell/src, then run:  python3 tools/build_shell.py   (and raise VERSION in sw.js)"""
-ORDER = ['media', 'sound', 'drill-code', 'merge', 'core', 'sync-qr', 'tags', 'desk', 'mobile', 'today', 'save', 'theme', 'side', 'phone-bar', 'phone-fold', 'display', 'gram', 'sound-button', 'progress', 'find', 'back']
+ORDER = ['media', 'sound', 'drill-code', 'drill-polish', 'merge', 'core', 'sync-qr', 'tags', 'desk', 'mobile', 'today', 'save', 'theme', 'side', 'phone-bar', 'phone-fold', 'display', 'gram', 'sound-button', 'progress', 'find', 'back']
 DESC = {'merge': 'combining two copies of a drill’s progress entry by entry (for the sync)', 'sync-qr': 'QR code to connect a second device',
         'media': 'audio and video come from the audio site (zanimavkavka-audio)', 'sound': 'one sound on/off switch for everything (also injected into every drill)',
-        'sound-button': 'the speaker button in the bar', 'progress': 'the Progress page', 'find': 'the Find a word page', 'drill-code': 'code and fonts injected into every drill', 'core': 'flags, tab groups, app shortcuts, keyboard mode, sync, language picker, storage, offline',
+        'sound-button': 'the speaker button in the bar', 'progress': 'the Progress page', 'find': 'the Find a word page', 'drill-code': 'code and fonts injected into every drill', 'drill-polish': 'inside every drill: Enter key label, lock-screen controls for recordings, writing boxes that grow', 'core': 'flags, tab groups, app shortcuts, keyboard mode, sync, language picker, storage, offline',
         'tags': 'tags on every drill (skill, topic, session) for the filter chips',
         'desk': 'computer: Ctrl+K palette, keys, text size', 'mobile': 'phone: bars', 'today': 'navigation bar, Today, sessions, mistakes, pins, Listen library',
         'save': '"Save this recording" buttons',

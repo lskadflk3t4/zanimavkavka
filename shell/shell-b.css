@@ -405,3 +405,57 @@
 .lib-row .nm small .hk{font-weight:600}.lib-row .nm small .hk0{color:#2b7a5e}.lib-row .nm small .hk1{color:#9a6a12}.lib-row .nm small .hk2{color:#b4442f}
 .lib-hk{align-items:center;flex-wrap:wrap}.lib-hk .lib-hkl{padding:0 10px;font:600 .78rem system-ui,sans-serif;color:var(--muted);white-space:nowrap}
 .lib-hk button{flex:1 1 0;padding:0 6px;min-width:30px}.lib-hk .lib-hks{flex:1 1 100%;border-left:0;border-top:1px solid var(--line);white-space:nowrap}
+/* ===== phone polish (Dec 2026): section chips, a bar that names its page, a taller folded strip, a list-first drill sheet, Continue ===== */
+.v7secs{display:none}
+.td7-cont{appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 18px;padding:12px 14px;min-height:64px;border:1.5px solid var(--accent);border-radius:16px;background:var(--accent-soft);color:var(--fg);cursor:pointer;font:500 .9rem/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.td7-cont:active{filter:brightness(.96)}
+.td7-cont .ic{flex:none;position:relative;width:34px;height:23px;display:block}
+.td7-cont .ic svg{display:block;width:34px;height:23px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.td7-cont .ic .bdg{position:absolute;right:-6px;bottom:-6px;width:15px;height:15px;border-radius:50%;background:var(--accent);color:var(--bar);font:800 8.5px/15px system-ui,sans-serif;text-align:center}
+.td7-cont .tx{flex:1;min-width:0;display:grid;gap:1px}
+.td7-cont .tx small{font:700 .7rem/1.3 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.td7-cont .tx b{font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td7-cont .tx span{color:var(--muted);font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td7-cont .go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--bar);display:grid;place-items:center;font-size:1rem}
+.v7tools{display:flex;gap:8px;align-items:center}
+.v7tools .v3view{flex:1;min-width:0}
+.v7tools .v3q{display:none}
+.v7tools.v7q{flex-wrap:wrap}.v7tools.v7q .v3q{display:block;flex:0 0 100%;order:3}
+.v7sb{appearance:none;flex:none;width:48px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.v7sb svg{width:20px;height:20px}
+.v7sb[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+@media (max-width:640px){
+  /* sections of the open drill: one row of chips above the bar's buttons */
+  body.v7c header.bar{flex-wrap:wrap;row-gap:6px;padding-top:6px}
+  body.v7c .v7secs:not([hidden]){display:flex;order:-9;flex:0 0 100%;min-width:0;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 2px 1px;touch-action:pan-x}
+  .v7secs::-webkit-scrollbar{display:none}
+  .v7secs button{appearance:none;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:600 .86rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .v7secs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bar)}
+  .v7secs button b{font:700 .7rem/18px system-ui,sans-serif;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-align:center}
+  .v7secs button b.bad{background:#c0392b;color:#fff}
+  .v7secs button[aria-pressed="true"] b{background:var(--bar);color:var(--accent)}
+  body.v7c #nav2 .n2p{display:none!important}
+  /* inside a drill the bar has room for the drill's name: the main button takes its own row below, where it also sits while you work */
+  body.v4a header.bar{flex-wrap:wrap;row-gap:6px}
+  body.v4a .v4act{order:9;flex:0 0 100%;height:46px}
+  body.v4a #nav2{flex:1 1 0!important}
+  body.v4a #nav2 .n2d{max-width:100%;flex:0 1 auto}
+  /* the folded strip (▴ drill · section) is a full-size target above the phone's gesture area */
+  .v5f.v5n .v5up{height:46px;gap:10px;padding:0 8px;font-size:.88rem}
+  .v5f.v5n .v5up b{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;flex:none}
+  .v5f.v5n{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom,0px))}
+  /* Today: Focus is one row you slide, with chips you can hit */
+  .td-focus{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;align-items:center;gap:6px;margin-left:-16px;margin-right:-16px;padding:2px 16px 4px;touch-action:pan-x pan-y}
+  .td-focus::-webkit-scrollbar{display:none}
+  .td-focus .tg-k{width:auto;flex:none;margin:0 2px 0 0;font-size:.75rem}
+  .td-focus .tg-c{flex:none;min-height:40px;padding:0 14px;font-size:.86rem}
+}
+@media (max-width:640px){
+  /* inside a drill: flag · drill name (takes the room) · full screen · sound · settings */
+  body:not(.dp-today) header.bar #nav2{order:1}
+  body:not(.dp-today) header.bar #fcsHide{order:2}
+  body:not(.dp-today) header.bar #snd{order:3}
+  body:not(.dp-today) header.bar #menu{order:4}
+  header.bar #nav2 .n2d{max-width:100%;flex:0 1 auto;min-width:0}
+  header.bar #nav2 .n2d>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+}

@@ -44,13 +44,23 @@ function fade(){var m=sc.scrollWidth-sc.clientWidth;sc.classList.toggle('dp-more
 function reveal(){if(!PHONE.matches)return;var a=sc.querySelector('.n2x[aria-pressed="true"]')||sc.querySelector('.n2d[aria-current="page"]');if(!a)return;
   var sr=sc.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<sr.left+8||ar.right>sr.right-8)sc.scrollLeft+=ar.left-sr.left-(sr.width-ar.width)/2;fade()}
 sc.addEventListener('scroll',fade,{passive:true});
+/* phone: the sections of the open drill as a row of chips above the bar (Dec 2026) — what swiping the bar does, in plain sight */
+var chips=D.createElement('div');chips.className='v7secs';chips.hidden=true;chips.setAttribute('role','group');chips.setAttribute('aria-label','Sections of this drill');bar.insertBefore(chips,bar.firstChild);
+var lastChips='';
+function chipsPaint(secs){var on=!!(secs&&secs.length>1);D.body.classList.toggle('v7c',on);if(!on){chips.hidden=true;lastChips='';return}
+  var h=secs.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(s.on?'true':'false')+'">'+esc(s.l)+(s.n?'<b'+(s.bad?' class="bad"':'')+'>'+esc(s.n)+'</b>':'')+'</button>'}).join('');
+  chips.hidden=false;if(h===lastChips)return;var keep=chips.scrollLeft;chips.innerHTML=h;lastChips=h;chips.scrollLeft=keep;
+  var a=chips.querySelector('[aria-pressed="true"]');if(a){var cr=chips.getBoundingClientRect(),ar=a.getBoundingClientRect();if(cr.width&&(ar.left<cr.left+8||ar.right>cr.right-8))chips.scrollLeft+=ar.left-cr.left-(cr.width-ar.width)/2}}
+chips.addEventListener('click',function(e){var x=e.target.closest('button[data-i]');if(!x)return;var b=curTabs[+x.dataset.i];if(!b)return;
+  [].forEach.call(chips.querySelectorAll('button'),function(c){c.setAttribute('aria-pressed',String(c===x))});
+  b.click();setTimeout(function(){lastHtml=null;lastChips='';render()},60)});
 function render(){place();crumbs();
-  var f=curFrame();if(todayOn||!f||!PHONE.matches){wrap.hidden=true;return}
-  var fid=f.dataset.id,L=langOf(fid);if(!L){wrap.hidden=true;return}
-  var narrow=PHONE.matches,secs=sections(f),html='';
+  var f=curFrame();if(todayOn||!f||!PHONE.matches){wrap.hidden=true;chipsPaint(null);return}
+  var fid=f.dataset.id,L=langOf(fid);if(!L){wrap.hidden=true;chipsPaint(sections(f));return}
+  var narrow=PHONE.matches,secs=sections(f),html='';chipsPaint(secs);
   var cm=L.ms.filter(function(m){return m[0]===baseOf(fid)})[0]||L.ms[0];
   if(L.ms.length>1)html+='<button type="button" class="n2d" aria-haspopup="menu" aria-expanded="'+(!menu.hidden)+'" title="'+esc(cm[1])+' — switch to another '+esc(L.label)+' drill (Alt+[ / Alt+])">'+
-    '<span>'+esc(narrow?cm[2]:cm[1])+'</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>';
+    '<span>'+esc(cm[1])+'</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>';
   else if(secs.length)html+='<span class="n2t">'+esc(cm[1])+'</span>';
   if(secs.length&&narrow){var ci=Math.max(0,secs.findIndex(function(s){return s.on})),cs=secs[ci];
     html+='<button type="button" class="n2x n2p" aria-haspopup="menu" aria-pressed="true" title="Sections of '+esc(cm[1])+' — or swipe this bar sideways">'+'<span class="n2l">'+esc(cs.l)+'</span>'+(cs.n?'<b'+(cs.bad?' class="bad"':'')+'>'+esc(cs.n)+'</b>':'')+
@@ -331,11 +341,17 @@ function renderToday(){if(todayOn)pageTick();if(EXT){window.__dpPages[EXT].rende
       mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td td7">';
   h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-quick"><button type="button" data-ext="prog"><span aria-hidden="true">🌃</span> Progress</button><button type="button" data-ext="find"><span aria-hidden="true">🔎</span> Find a word</button></p></div>';
+  h+=contHTML();
   /* the front page has two things only: your pinned drills, and what is waiting to be reviewed */
   h+=pinHTML(data);
   if(SES)h+=sesHTML();else h+=revHTML(mis,due);
   h+='<p class="td-note"><span id="tdScan" hidden></span></p></div>';
   pg.innerHTML=h;scanNote();if(!scanning)setTimeout(scanNext,500)}
+/* ---------- Continue (Dec 2026): the drill you had open last, at the place you left it (drillpack:where, so it follows the sync) ---------- */
+function contW(){var W=jget(WK,null);if(!W||!W.f||!T(baseOf(W.f)))return null;return W}
+function contHTML(){var W=contW();if(!W)return '';var b=baseOf(W.f),L=langOf(W.f),nm=nameOf(b),sub=[L&&L.label!==nm?L.label:'',W.l||'',W.x||''].filter(Boolean).join(' · ');
+  return '<button type="button" class="td7-cont" data-cont="1"><span class="ic" aria-hidden="true">'+iconOf(b)+'</span><span class="tx"><small>Continue</small><b>'+esc(nm)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span><span class="go" aria-hidden="true">▸</span></button>'}
+pg.addEventListener('click',function(e){if(!e.target.closest('[data-cont]'))return;var W=contW();if(W)goTo(W.f,W.r)});
 /* ---------- focus: one tag (Grammar, Listening, ⏱ Quick …) whose drills come first in the lists and in sessions ---------- */
 var FOCUS=lg('drillpack:shell:focus')||'',FOCN=['grammar','usage','words','listening','pron','writing','quick','silent'];
 function fOk(f){var TG=window.__dpTags;return !FOCUS||!TG||TG.match(f,[FOCUS])}
@@ -619,7 +635,10 @@ pg.addEventListener('click',function(e){var g=e.target.closest('[data-go]'),nw=e
 /* which page of the home screen is open: the bar at the top, the side menu and the window title all say the same */
 var lastPage='';
 function pageTick(){var p=page();if(p===lastPage)return;lastPage=p;D.title=PAGEN[p]+' · Language Drills';crumbs();pageEv();setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}
-function pageEv(){try{dispatchEvent(new Event('drillpack:page'))}catch(e){}}   /* back.js notes the step */
+function pageEv(){pillName();try{dispatchEvent(new Event('drillpack:page'))}catch(e){}}
+/* phone: the pill in the bar names the page you are on (Progress, Listening library …), not always "Today" (Dec 2026) */
+function pillName(){if(!todayOn)return;var s=D.querySelector('#lp .lpt'),n=PAGEN[page()];if(s&&n&&s.textContent!==n)s.textContent=n}
+(function(){var s=D.querySelector('#lp .lpt');if(s)new MutationObserver(pillName).observe(s,{childList:true,characterData:true,subtree:true})})();   /* back.js notes the step */
 function setToday(on){lastPage='';todayOn=!!on;pg.hidden=!on;D.body.classList.toggle('dp-today',todayOn);tb.setAttribute('aria-pressed',String(todayOn));
   if(on){renderToday();pg.scrollTop=0;try{pg.focus({preventScroll:true})}catch(e){}}
   else{var f=curFrame();if(f)D.title=f.title}
@@ -733,7 +752,7 @@ addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='n2r'){lastHtml
 /* ---------- 9. phones: swipe the bottom bar sideways to step through the open drill's sections
    (swiping the exercise itself keeps its own meaning: next question / explanation) ---------- */
 (function(){var x0=0,y0=0,t0=0,ok=false;
-  bar.addEventListener('touchstart',function(e){ok=false;if(!PHONE.matches||e.touches.length!==1||todayOn)return;if(e.target.closest('.n2m'))return;
+  bar.addEventListener('touchstart',function(e){ok=false;if(!PHONE.matches||e.touches.length!==1||todayOn)return;if(e.target.closest('.n2m,.v7secs'))return;
     if(sc.scrollWidth>sc.clientWidth+4&&sc.contains(e.target))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();ok=true},{passive:true});
   bar.addEventListener('touchend',function(e){if(!ok)return;ok=false;var c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;
     if(Date.now()-t0>700||Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;var f=curFrame();if(!f)return;
