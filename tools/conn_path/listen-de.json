@@ -690,6 +690,26 @@
 "srcl": "Hören · Bulgarien: Teures Benzin"
 },
 {
+"c": "auch_wenn",
+"s": "{Auch} {wenn} das in der vierten Woche zwangsläufig noch mal ein Thema wird.",
+"clip": [
+"audio-de/v26.webm",
+588.48,
+591.68
+],
+"srcl": "Hören · Das passiert mit deinem Gehirn (ohne schlechte Nachrichten)"
+},
+{
+"c": "auch_wenn",
+"s": "Kunst macht mich glücklich, {selbst} {wenn} sie verstörend ist.",
+"clip": [
+"audio-de/v26.webm",
+667.64,
+670.56
+],
+"srcl": "Hören · Das passiert mit deinem Gehirn (ohne schlechte Nachrichten)"
+},
+{
 "c": "ohne_dass",
 "s": "Man kann sein eigenes Leben führen, {ohne} auf einen Partner Rücksicht nehmen {zu} müssen.",
 "clip": [
@@ -728,6 +748,16 @@
 17.46
 ],
 "srcl": "Hören · Die Eisfläche vor der Haustür"
+},
+{
+"c": "ohne_dass",
+"s": "Die meisten von euch werden das auch sein, vermutlich {ohne} es {zu} merken.",
+"clip": [
+"audio-de/v26.webm",
+246.26,
+249.96
+],
+"srcl": "Hören · Das passiert mit deinem Gehirn (ohne schlechte Nachrichten)"
 },
 {
 "c": "denn",
@@ -838,6 +868,16 @@
 1020.55
 ],
 "srcl": "Hören · Gewaltige Explosion in Serbien: Was wir wissen"
+},
+{
+"c": "denn",
+"s": "Ich hätte vor negativen Nachrichten nicht dauerhaft fliehen können, {denn} das schränkt meinen Medienkonsum komplett ein.",
+"clip": [
+"audio-de/v26.webm",
+625.32,
+630.68
+],
+"srcl": "Hören · Das passiert mit deinem Gehirn (ohne schlechte Nachrichten)"
 },
 {
 "c": "weil",
@@ -2120,6 +2160,16 @@
 "srcl": "Hören · Warum gerade jeder aus diesem EU-Land flieht"
 },
 {
+"c": "zwar_aber",
+"s": "Ist {zwar} nur die erste Woche, {aber} der Fortschritt ist kaum spürbar.",
+"clip": [
+"audio-de/v26.webm",
+367.6,
+371.23
+],
+"srcl": "Hören · Das passiert mit deinem Gehirn (ohne schlechte Nachrichten)"
+},
+{
 "c": "indem",
 "s": "Es wird kein Land geben, {indem} es keine Drogen gibt.",
 "clip": [
@@ -2590,6 +2640,16 @@
 "srcl": "Hören · Wie verteidigen die Eurofighter-Piloten Österreich?"
 },
 {
+"c": "solange",
+"s": "Ich bin also nur beschränkt handlungsfähig, {solange} ich in negativen Denkmustern und Weltbildern festhänge.",
+"clip": [
+"audio-de/v26.webm",
+283.74,
+289.32
+],
+"srcl": "Hören · Das passiert mit deinem Gehirn (ohne schlechte Nachrichten)"
+},
+{
 "c": "bis",
 "s": "Ist es der Mann, der im Wald wartet, {bis} jemand kommt?",
 "clip": [
@@ -2748,6 +2808,16 @@
 863.76
 ],
 "srcl": "Hören · Er putzt die öffentlichen Klos in Stuttgart"
+},
+{
+"c": "daher",
+"s": "{Daher} habe ich Probleme, mich nur noch mit guten Nachrichten zu beschäftigen.",
+"clip": [
+"audio-de/v26.webm",
+230.48,
+233.9
+],
+"srcl": "Hören · Das passiert mit deinem Gehirn (ohne schlechte Nachrichten)"
 },
 {
 "c": "sodass",

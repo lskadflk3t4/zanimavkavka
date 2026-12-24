@@ -285,5 +285,359 @@
 "заробитчанин",
 "travailleur émigré (de l'ukr. заробітчанин)",
 "nom, nominatif, masculin, singulier"
+],
+"нусинова": [
+"Нусинова",
+"Noussinova (Elena, journaliste de Kommersant-Weekend)",
+"nom propre, nominatif, féminin, singulier"
+],
+"сизо": [
+"СИЗО",
+"maison d’arrêt (следственный изолятор)",
+"nom indéclinable, neutre"
+],
+"токаев": [
+"Токаев",
+"Tokaïev (président du Kazakhstan)",
+"nom propre, nominatif, masculin, singulier"
+],
+"касым-жомарт": [
+"Касым-Жомарт",
+"Kassym-Jomart (prénom)",
+"nom propre, nominatif, masculin, singulier"
+],
+"проканали": [
+"проканать",
+"passer, marcher (argot)",
+"verbe, perfectif, passé, pluriel"
+],
+"фонбет": [
+"Фонбет",
+"Fonbet (bookmaker russe)",
+"nom propre, nominatif, masculin, singulier"
+],
+"совфеда": [
+"Совфед",
+"Conseil de la Fédération (Совет Федерации)",
+"nom, génitif, masculin, singulier"
+],
+"загуглил": [
+"загуглить",
+"chercher sur Google (fam.)",
+"verbe, perfectif, passé, masculin, singulier"
+],
+"макрон-то": [
+"Макрон",
+"Macron (+ particule -то)",
+"nom propre, nominatif, masculin, singulier"
+],
+"коммерсантъ": [
+"Коммерсантъ",
+"Kommersant (« Le Commerçant », quotidien russe)",
+"nom propre, nominatif, masculin, singulier"
+],
+"weekend": [
+"Weekend",
+"« Kommersant-Weekend », supplément culturel",
+"nom propre"
+],
+"z-каналы": [
+"Z-канал",
+"chaîne Telegram pro-guerre (« Z »)",
+"nom, accusatif, masculin, pluriel"
+],
+"russia": [
+"Russia Today",
+"RT, chaîne d’État russe",
+"nom propre"
+],
+"today": [
+"Russia Today",
+"RT, chaîne d’État russe",
+"nom propre"
+],
+"2015-м": [
+"2015-й",
+"(l’année) 2015",
+"numéral ordinal, prépositionnel"
+],
+"2019-м": [
+"2019-й",
+"(l’année) 2019",
+"numéral ordinal, prépositionnel"
+],
+"2020-м": [
+"2020-й",
+"(l’année) 2020",
+"numéral ordinal, prépositionnel"
+],
+"2021-го": [
+"2021-й",
+"(l’année) 2021",
+"numéral ordinal, génitif"
+],
+"2022-го": [
+"2022-й",
+"(l’année) 2022",
+"numéral ordinal, génitif"
+],
+"2024-м": [
+"2024-й",
+"(l’année) 2024",
+"numéral ordinal, prépositionnel"
+],
+"92-м": [
+"92-й",
+"(l’année) 1992",
+"numéral ordinal, prépositionnel"
+],
+"вгтрк": [
+"ВГТРК",
+"VGTRK (radio-télévision d’État)",
+"sigle"
+],
+"чвк": [
+"ЧВК",
+"société militaire privée (частная военная компания)",
+"sigle"
+],
+"тасс": [
+"ТАСС",
+"TASS (agence de presse d’État)",
+"sigle"
+],
+"втб": [
+"ВТБ",
+"VTB (banque publique)",
+"sigle"
+],
+"днр": [
+"ДНР",
+"« République populaire de Donetsk »",
+"sigle"
+],
+"лнр": [
+"ЛНР",
+"« République populaire de Lougansk »",
+"sigle"
+],
+"мида": [
+"МИД",
+"ministère des Affaires étrangères",
+"sigle, génitif"
+],
+"мидом": [
+"МИД",
+"ministère des Affaires étrangères",
+"sigle, instrumental"
+],
+"сми": [
+"СМИ",
+"médias (средства массовой информации)",
+"sigle, pluriel"
+],
+"2023-й": [
+"2023-й",
+"(l’année) 2023",
+"numéral ordinal, nominatif"
+],
+"ангеле": [
+"Ангела",
+"Angela (Merkel)",
+"nom propre, datif, féminin, singulier"
+],
+"веничка": [
+"Веничка",
+"Venitchka, héros et narrateur de « Moscou-Pétouchki »",
+"nom propre, nominatif, masculin, singulier"
+],
+"даллеса": [
+"Даллес",
+"Dulles ; план Даллеса = prétendu plan américain de destruction de l’URSS",
+"nom propre, génitif, masculin, singulier"
+],
+"два-три-четыре": [
+"два-три-четыре",
+"deux, trois, quatre",
+"numéral, accusatif"
+],
+"двумя-тремя": [
+"два-три",
+"deux ou trois",
+"numéral, instrumental"
+],
+"тысяче-другой": [
+"тысяча-другая",
+"mille ou deux mille",
+"numéral, datif"
+],
+"девочек-татарок": [
+"девочка-татарка",
+"fille tatare",
+"nom, génitif, féminin, pluriel"
+],
+"ефремов": [
+"Ефремов",
+"Efremov (Mikhaïl, acteur)",
+"nom propre, nominatif, masculin, singulier"
+],
+"лобковым": [
+"Лобков",
+"Lobkov (Pavel, journaliste de Dojd)",
+"nom propre, instrumental, masculin, singulier"
+],
+"монгайт": [
+"Монгайт",
+"Mongaït (Anna, journaliste de Dojd)",
+"nom propre, indéclinable, féminin"
+],
+"могли-то": [
+"мочь",
+"pouvoir (+ particule -то)",
+"verbe, imperfectif, passé, pluriel"
+],
+"парфенона": [
+"Парфенон",
+"Parthénon",
+"nom propre, génitif, masculin, singulier"
+],
+"пругавин": [
+"Пругавин",
+"Prougavine (Alexandre, ethnographe)",
+"nom propre, nominatif, masculin, singulier"
+],
+"слёзкина": [
+"Слёзкин",
+"Slezkine (Yuri, historien, « La Maison éternelle »)",
+"nom propre, génitif, masculin, singulier"
+],
+"соловки": [
+"Соловки",
+"les Solovki (îles et monastère de la mer Blanche)",
+"nom propre, accusatif, pluriel"
+],
+"сююмбике": [
+"Сююмбике",
+"Süyümbike (reine de Kazan, XVIᵉ s.)",
+"nom propre, datif, féminin, singulier"
+],
+"юрятина": [
+"Юрятин",
+"Iouriatine (ville fictive du « Docteur Jivago »)",
+"nom propre, génitif, masculin, singulier"
+],
+"юрятин": [
+"Юрятин",
+"Iouriatine (ville fictive du « Docteur Jivago »)",
+"nom propre, nominatif, masculin, singulier"
+],
+"ютуба": [
+"ютуб",
+"YouTube",
+"nom, génitif, masculin, singulier"
+],
+"рен": [
+"РЕН ТВ",
+"REN TV (chaîne de télévision)",
+"sigle"
+],
+"рпц": [
+"РПЦ",
+"Église orthodoxe russe (Русская православная церковь)",
+"sigle"
+],
+"цкр": [
+"ЦКР",
+"Centre de développement culturel (Центр культурного развития)",
+"sigle"
+],
+"cbgb": [
+"CBGB",
+"club new-yorkais, berceau du punk",
+"nom propre"
+],
+"qanon": [
+"QAnon",
+"mouvance complotiste américaine",
+"nom propre"
+],
+"лимитчиками": [
+"лимитчик",
+"« limitchik » : provincial venu travailler à Moscou sur quota (URSS)",
+"nom, instrumental, masculin, pluriel"
+],
+"касимов": [
+"Касимов",
+"Kassimov (ville de la région de Riazan)",
+"nom propre, nominatif, masculin, singulier"
+],
+"касимова": [
+"Касимов",
+"Kassimov (ville de la région de Riazan)",
+"nom propre, génitif, masculin, singulier"
+],
+"касимове": [
+"Касимов",
+"Kassimov (ville de la région de Riazan)",
+"nom propre, prépositionnel, masculin, singulier"
+],
+"собчак": [
+"Собчак",
+"Sobtchak (Ksenia, journaliste ; fille d’Anatoli Sobtchak, ancien maire de Saint-Pétersbourg)",
+"nom propre, indéclinable au féminin"
+],
+"дождь": [
+"дождь",
+"pluie ; « Дождь » = Dojd (TV Rain), chaîne indépendante",
+"nom, nominatif, masculin, singulier",
+[
+"дождя",
+"дождю",
+"дождём",
+"дожде",
+"дожди",
+"дождей"
+]
+],
+"дождя": [
+"дождь",
+"pluie ; « Дождь » = Dojd (TV Rain), chaîne indépendante",
+"nom, génitif, masculin, singulier",
+[
+"дождь",
+"дождю",
+"дождём",
+"дожде",
+"дожди",
+"дождей"
+]
+],
+"надежда": [
+"надежда",
+"espoir ; Надежда = Nadejda (prénom)",
+"nom, nominatif, féminin, singulier",
+[
+"надежды",
+"надежде",
+"надежду",
+"надеждой",
+"надежд",
+"надеждам"
+]
+],
+"тёмному": [
+"тёмный",
+"sombre ; Василий Тёмный = Vassili II l’Aveugle",
+"adjectif, datif, masculin, singulier"
+],
+"грозный": [
+"грозный",
+"redoutable ; Иван Грозный = Ivan le Terrible",
+"adjectif, nominatif, masculin, singulier"
+],
+"нижнего": [
+"нижний",
+"inférieur ; Нижний Новгород = Nijni Novgorod",
+"adjectif, génitif, masculin, singulier"
 ]
 }

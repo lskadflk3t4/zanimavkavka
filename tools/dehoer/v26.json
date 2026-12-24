@@ -1,0 +1,1295 @@
+{
+ "id": "v26",
+ "ex": "Podcasts",
+ "group": "Gesellschaft",
+ "title": "Das passiert mit deinem Gehirn (ohne schlechte Nachrichten)",
+ "sub": "YouTube-Selbstexperiment: ein Monat nur gute Nachrichten – Negativitätsverzerrung, Daueralarm im Gehirn, konstruktiver Journalismus und was sich in vier Wochen verändert",
+ "note": "Ein Selbstexperiment eines deutschen YouTubers (12 Minuten). Ein Sprecher, klar und in mittlerem Tempo; er duzt sein Publikum, und zwischen dem vorgelesenen Text stehen spontane, umgangssprachliche Tagebuch-Aufnahmen („Experiment für die Tonne“, „der hat es in sich“, „krass“). Wortschatz: Medien und Psychologie – Schlagzeile, Berichterstattung, Alarmzustand, Denkmuster, handlungsfähig, Lösungsansatz, Wohlbefinden, Entzug. Zitiert werden der Medienpsychologe Tobias Rothmund, die Neurowissenschaftlerin Maren Urner und der Ökonom Max Roser. Der Abschnitt „Zwei Buchtipps“ endet mit Werbung für einen Hörbuchdienst (als Werbung markiert). Die Namen der vier YouTube-Kanäle am Ende sind nach Gehör geschrieben. Zahlen und Einschätzungen sind die des Videos und hier nicht geprüft.",
+ "qnote": "Lesen Sie die Aufgaben eines Abschnitts und hören Sie dann den Abschnitt ohne Transkript. Achten Sie auf die Reihenfolge der vier Wochen: Was passiert in welcher Woche? Viele Aussagen unterscheiden sich nur in einem Detail (wer sagt es, welche Zahl, welche Woche). Mit ▶ Stelle anhören springen Sie zur passenden Stelle. Am Ende: zwei Schreibaufgaben.",
+ "q": [
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Der Sprecher fühlt sich am Anfang müde und lustlos, obwohl er noch nie versucht hat, etwas in seinem Leben zu verbessern.",
+   "why": "„Ich habe so viel in meinem Leben schon versucht zu verbessern, und trotzdem …“",
+   "at": "immer wieder am gleichen Punkt"
+  },
+  {
+   "t": "mc",
+   "q": "Womit vergleicht der Sprecher sein Gefühl während des Experiments?",
+   "a": 2,
+   "o": [
+    "mit einer strengen Diät",
+    "mit einem langen Urlaub ohne Handy",
+    "mit dem Aufhören mit einer Droge",
+    "mit einer schweren Prüfung"
+   ],
+   "why": "„… als würde ich gerade mit irgendeiner Droge aufhören.“",
+   "at": "mit irgendeiner Droge aufhören"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Der Sprecher hat einen Monat lang überhaupt keine Nachrichten konsumiert.",
+   "why": "Er hat „nur positive Nachrichten konsumiert“ – nicht gar keine.",
+   "at": "nur positive Nachrichten konsumiert"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Laut dem Video war unser Medienkonsum noch nie so hoch wie heute.",
+   "why": "„Unser Medienkonsum ist auf einem Allzeithoch.“",
+   "at": "auf einem Allzeithoch"
+  },
+  {
+   "t": "mc",
+   "q": "Warum beeinflussen uns Nachrichten laut dem Sprecher so stark?",
+   "a": 1,
+   "o": [
+    "Weil sie uns von den Plattformen aufgezwungen werden.",
+    "Weil wir uns jeden Tag mehrmals selbst dafür entscheiden.",
+    "Weil sie länger sind als Filme und Podcasts.",
+    "Weil sie früher verboten waren."
+   ],
+   "why": "„Weil wir uns täglich mehrfach dafür entscheiden.“",
+   "at": "täglich mehrfach dafür entscheiden"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Früher brauchte eine Nachricht eine gewisse Zeit, bis sie bei den Menschen zu Hause ankam.",
+   "why": "„… dauerte es einen Moment, bis es unsere Wohnzimmer erreichte.“",
+   "at": "bis es unsere Wohnzimmer erreichte"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Unser Gehirn reagiert auf positive und negative Nachrichten ungefähr gleich stark.",
+   "why": "„… reagiert viel stärker auf Negatives als Positives.“",
+   "at": "viel stärker auf Negatives"
+  },
+  {
+   "t": "mc",
+   "q": "Welche Folge des Daueralarms im Gehirn nennt der Sprecher NICHT?",
+   "a": 3,
+   "o": [
+    "Angstzustände",
+    "eine höhere Aggressionsbereitschaft",
+    "eine verzerrte Wahrnehmung der Realität",
+    "Gedächtnisverlust"
+   ],
+   "why": "Genannt werden Angstzustände, Aggressionsbereitschaft und eine verzerrte Wahrnehmung; schlechte Nachrichten bleiben sogar länger im Gedächtnis.",
+   "at": "erhöht unsere Aggressionsbereitschaft"
+  },
+  {
+   "t": "rfn",
+   "a": "n",
+   "s": "Der Sprecher liest seinen Newsfeed vor allem abends vor dem Schlafen.",
+   "why": "Wann er den Newsfeed liest, sagt er nicht.",
+   "at": "mit meinem Newsfeed beschäftigt habe"
+  },
+  {
+   "t": "gap",
+   "q": "Ergänzen Sie die Lücken.",
+   "x": "Nachrichten, so wie wir sie {konsumieren}, machen uns krank, {verzerren} unsere Wahrnehmung der Realität und {überfordern} uns jeden Tag.",
+   "why": "",
+   "at": "verzerren unsere Wahrnehmung"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Forschende bemängeln seit Längerem, dass über Schlechtes mehr berichtet wird als über Gutes.",
+   "why": "„Forschende kritisieren schon länger, dass viel mehr über Schlechtes berichtet wird als Gutes.“",
+   "at": "Forschende kritisieren schon länger"
+  },
+  {
+   "t": "mc",
+   "q": "Was sagt der Medienpsychologe Tobias Rothmund?",
+   "a": 0,
+   "o": [
+    "Zu viel Kriminalität und Terror in der Berichterstattung beeinflusst die politische Meinung.",
+    "Kriminalität und Terror nehmen in Deutschland stark zu.",
+    "Journalisten sollten nicht mehr über Terror berichten.",
+    "Politische Meinungen entstehen unabhängig von den Medien."
+   ],
+   "why": "„Wenn Kriminalität und Terror in der Berichterstattung überrepräsentiert sind, beeinflusst das die politische Meinung.“",
+   "at": "Kriminalität und Terror in der Berichterstattung"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Der Sprecher gibt allein den Journalistinnen und Journalisten die Schuld an den vielen schlechten Nachrichten.",
+   "why": "Auch sie „leiden darunter“: Sie haben Zeit- und Leistungsdruck.",
+   "at": "leiden darunter"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Oft ist der Inhalt eines Artikels viel harmloser als seine Schlagzeile.",
+   "why": "„… alarmierende Schlagzeilen formuliert, deren Inhalt weitaus harmloser ist.“",
+   "at": "deren Inhalt weitaus harmloser ist"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Der Sprecher hält jeden Alarmismus in den Medien für überflüssig.",
+   "why": "„Mancher Alarmismus ist allerdings auch nötig“ – nur in den meisten Fällen nicht.",
+   "at": "Mancher Alarmismus ist allerdings auch nötig"
+  },
+  {
+   "t": "gap",
+   "q": "Ergänzen Sie die Lücken.",
+   "x": "Oft steht das {Verkaufen} und Klickbarmachen mehr im {Vordergrund} als die Information an {sich}.",
+   "why": "",
+   "at": "Klickbarmachen mehr im Vordergrund"
+  },
+  {
+   "t": "mc",
+   "q": "Wie misst der Sprecher, ob sich sein Wohlbefinden verändert?",
+   "a": 2,
+   "o": [
+    "mit einer Smartwatch",
+    "durch Gespräche mit einer Psychologin",
+    "mit einem einfachen Fragebogen",
+    "mit einem täglichen Videotagebuch"
+   ],
+   "why": "„Und das checke ich über einen simplen Fragebogen.“",
+   "at": "über einen simplen Fragebogen"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Der Sprecher will im Experiment einen Monat lang gar keine journalistischen Angebote mehr nutzen.",
+   "why": "Er konzentriert sich auf gute Nachrichten und journalistische Angebote mit einem „hoffnungsvollen und lösungsorientierten Blick“.",
+   "at": "fokussiere mich einen Monat lang"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Schon nach wenigen Tagen fühlt sich der Sprecher ausgeschlossen und allein.",
+   "why": "„Schon nach wenigen Tagen fühle ich mich ausgeschlossen und allein.“",
+   "at": "ausgeschlossen und allein"
+  },
+  {
+   "t": "mc",
+   "q": "Was bemerkt der Sprecher in den ersten Tagen an sich selbst?",
+   "a": 1,
+   "o": [
+    "Er schläft deutlich besser.",
+    "Er sucht sich unbewusst andere Dramen, zum Beispiel in den sozialen Medien.",
+    "Er liest heimlich wieder klassische Nachrichten.",
+    "Er verliert das Interesse an sozialen Medien."
+   ],
+   "why": "„Ich habe angefangen, mir unbewusst andere Dramen zu suchen.“ – Social-Media-Dramen, die ihn früher nie interessiert hätten.",
+   "at": "unbewusst andere Dramen zu suchen"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Dass er unterbewusst nach Negativität sucht, merkt der Sprecher erst am Ende des Experiments.",
+   "why": "„Zum Glück habe ich das früh genug gemerkt.“",
+   "at": "früh genug gemerkt"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Der Sprecher erklärt seine Schwierigkeiten damit, dass sein Kopf an Drama und Angst gewöhnt ist.",
+   "why": "„Es ist eine Gewohnheit. Mein Kopf ist Drama und die tägliche Dosis schlechter Nachrichten und Angst gewöhnt.“",
+   "at": "die tägliche Dosis schlechter Nachrichten"
+  },
+  {
+   "t": "mc",
+   "q": "Wie entscheiden gestresste und hoffnungslose Menschen laut dem Video?",
+   "a": 3,
+   "o": [
+    "besonders vorsichtig und langfristig",
+    "gar nicht mehr",
+    "nur noch gemeinsam mit anderen",
+    "kurzfristig, mit Blick auf das reine Überleben"
+   ],
+   "why": "„… entscheiden mit einem kurzfristigen Blick auf das reine Überleben.“",
+   "at": "das reine Überleben"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Maren Urner ist Medienpsychologin und fordert, dass Journalismus keine Probleme mehr zeigt.",
+   "why": "Sie ist Neurowissenschaftlerin; konstruktiver Journalismus zeigt „nicht ständig“ Probleme, sondern vor allem Lösungsansätze.",
+   "at": "konstruktiven Journalismus"
+  },
+  {
+   "t": "err",
+   "q": "In dieser Zusammenfassung stecken Fehler. Tippen Sie auf die falschen Wörter.",
+   "x": "Das Gehirn muss Routinen und Denkmuster komplett {vergessen=>umlernen}. Das kostet {Zeit=>Kraft} und Energie, und unser Gehirn geht immer lieber den {schnelleren=>leichteren} Weg.",
+   "why": "umlernen; Kraft; leichteren.",
+   "at": "komplett umlernen"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Der Sprecher sagt, dass er sich schlechter um sich selbst kümmert, wenn er gestresst und hoffnungslos ist.",
+   "why": "„… fühle ich mich schlechter und kümmere mich auch schlechter um mich.“",
+   "at": "kümmere mich auch schlechter um mich"
+  },
+  {
+   "t": "mc",
+   "q": "Was sagt der Ökonom Max Roser über die drei Aussagen „Die Welt ist schlecht“, „Die Welt ist viel besser“, „Die Welt kann besser werden“?",
+   "a": 2,
+   "o": [
+    "Nur die erste ist richtig.",
+    "Nur die letzte ist richtig.",
+    "Alle drei sind richtig.",
+    "Keine davon lässt sich mit Daten belegen."
+   ],
+   "why": "„Alle drei Aussagen sind richtig.“",
+   "at": "Alle drei Aussagen sind richtig"
+  },
+  {
+   "t": "mc",
+   "q": "Wie viele Kinder sterben laut dem Video pro Jahr, bevor sie 15 Jahre alt sind?",
+   "a": 1,
+   "o": [
+    "rund 4,3 Millionen",
+    "fast 6 Millionen",
+    "etwa 16 Millionen",
+    "rund 50 Millionen"
+   ],
+   "why": "4,3 % aller Kinder – das sind fast 6 Millionen im Jahr, 16.000 am Tag, 11 pro Minute.",
+   "at": "fast 6 Millionen Kinder"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Früher starb etwa jedes zwanzigste Kind.",
+   "why": "„Früher starben fast 50 % aller Kinder“ – also fast jedes zweite.",
+   "at": "Früher starben fast 50"
+  },
+  {
+   "t": "rfn",
+   "a": "n",
+   "s": "Max Roser hat seine Daten an der Universität Oxford erhoben.",
+   "why": "Wo Roser arbeitet, wird nicht gesagt.",
+   "at": "sagt der Ökonom"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Der Sprecher findet es vor allem langweilig, nur noch gute Nachrichten zu lesen.",
+   "why": "„… ist vor allem eins: super langweilig.“",
+   "at": "super langweilig"
+  },
+  {
+   "t": "mc",
+   "q": "Welche Art von Text liest unser Gehirn laut dem Sprecher besonders gern?",
+   "a": 0,
+   "o": [
+    "Warnungen vor etwas, wovor man sich schützen kann",
+    "lange Hintergrundberichte",
+    "Erfolgsgeschichten anderer Menschen",
+    "Texte, die es schon kennt"
+   ],
+   "why": "„Wenn ich etwas lese, wovor ich mich schützen kann – das liebt unser Gehirn. Unser Gehirn liebt es, Warnungen zu lesen.“",
+   "at": "wovor ich mich schützen kann"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Nach der ersten Woche geht es dem Sprecher schon richtig gut.",
+   "why": "Das „würde ich jetzt gerne behaupten, ist leider aber nicht so gewesen“.",
+   "at": "würde ich jetzt gerne behaupten"
+  },
+  {
+   "t": "mc",
+   "q": "Was meint der Sprecher mit „ein Experiment für die Tonne“?",
+   "a": 3,
+   "o": [
+    "ein Experiment über Müll",
+    "ein besonders teures Experiment",
+    "ein Experiment, das man wiederholen muss",
+    "ein nutzloses, gescheitertes Experiment"
+   ],
+   "why": "„für die Tonne“ (umgangssprachlich) = wertlos, zum Wegwerfen. Er hält den Fortschritt für „kaum spürbar“.",
+   "at": "ein Experiment für die Tonne"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Der Umschwung kommt in der zweiten Woche, mitten am Tag.",
+   "why": "„In der zweiten Woche kommt mitten am Tag der Wechsel.“",
+   "at": "mitten am Tag der Wechsel"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Nach dem Umschwung ist sich der Sprecher sicher, dass es ihm von nun an immer besser gehen wird.",
+   "why": "Er fragt: „Wird es dabei bleiben, oder stürze ich als Nächstes brutal ab?“",
+   "at": "stürze ich als Nächstes brutal ab"
+  },
+  {
+   "t": "gap",
+   "q": "Ergänzen Sie die Lücken.",
+   "x": "Ich fühle mich {hoffnungsvoller} mit Blick auf alles, auf mein Leben, {dankbarer} für das, was ich habe, und insgesamt {glücklicher}.",
+   "why": "",
+   "at": "dankbarer für das, was ich habe"
+  },
+  {
+   "t": "mc",
+   "q": "Was sagt der Sprecher über das Buch „Good News“?",
+   "a": 1,
+   "o": [
+    "Er hat es selbst geschrieben.",
+    "Es hat ihm bei der Recherche geholfen und das Experiment inspiriert.",
+    "Er fand es zu optimistisch.",
+    "Es stammt von einem schwedischen Gesundheitsforscher."
+   ],
+   "why": "„Dieses Buch hat mir sehr bei der Recherche geholfen und dieses Experiment stark inspiriert.“ Der schwedische Forscher ist Hans Rosling („Factfulness“).",
+   "at": "bei der Recherche geholfen"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "In „Good News“ steht am Ende jedes Kapitels eine Zusammenfassung des Wichtigsten.",
+   "why": "„Am Ende jedes Kapitels werden die wichtigsten Informationen noch mal zusammengefasst.“",
+   "at": "Am Ende jedes Kapitels"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Der Promocode ermöglicht es, den Hörbuchdienst zwei Wochen lang kostenlos zu testen.",
+   "why": "„… zwei Monate lang kostenlos testen.“",
+   "at": "zwei Monate lang kostenlos testen"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Maren Urner bestätigt, dass das Experiment eine Realitätsverzerrung ist.",
+   "why": "„Nein, sagt die Neurowissenschaftlerin Maren Urner. Es geht nicht ums Ausblenden …“",
+   "at": "Nein, sagt die Neurowissenschaftlerin"
+  },
+  {
+   "t": "mc",
+   "q": "Was ist laut aktuellem Forschungsstand „erschreckend hoch“?",
+   "a": 2,
+   "o": [
+    "die Zahl der falschen Nachrichten im Netz",
+    "der tägliche Medienkonsum junger Menschen",
+    "die Chance, dass man die Welt schlechter einschätzt, als sie ist, und dass einen das hemmt",
+    "der Anteil der Menschen, die gar keine Nachrichten mehr lesen"
+   ],
+   "why": "„Die Chance, dass du die Welt schlechter einschätzt, als sie tatsächlich ist, und genau das dich hemmt, ist … erschreckend hoch.“",
+   "at": "erschreckend hoch"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Zu viele schlechte Nachrichten führen dazu, dass sich Menschen nicht mehr beteiligen.",
+   "why": "„Wenn man das Gefühl hat, dass man eh nichts ändern kann, fängt man gar nicht erst an.“",
+   "at": "sich nicht mehr beteiligen"
+  },
+  {
+   "t": "mc",
+   "q": "Was kritisiert der Sprecher an dem Artikel über eine nukleare Explosion vor allem?",
+   "a": 0,
+   "o": [
+    "die Schlagzeile, die den Gedanken an eine Katastrophe im Kopf verankert",
+    "die falschen Zahlen im Text",
+    "dass der Artikel zu lang ist",
+    "dass der Artikel hinter einer Bezahlschranke steht"
+   ],
+   "why": "„Der Inhalt des Artikels ist weniger ein Problem als die Schlagzeile.“",
+   "at": "weniger ein Problem als die Schlagzeile"
+  },
+  {
+   "t": "rfn",
+   "a": "n",
+   "s": "Der Artikel über die Explosion erschien in einer großen deutschen Tageszeitung.",
+   "why": "Wo der Artikel erschienen ist, wird nicht gesagt.",
+   "at": "Der Artikel endet damit"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Nach drei Wochen kommt sich der Sprecher wie manipuliert vor, weil er so motiviert ist wie seit Jahren nicht.",
+   "why": "„Ich komme mir vor wie manipuliert. Ich war seit Jahren … nicht mehr so motiviert.“",
+   "at": "wie manipuliert"
+  },
+  {
+   "t": "mc",
+   "q": "Worin besteht nach drei Wochen das „Problem“?",
+   "a": 3,
+   "o": [
+    "Er hat wichtige Ereignisse verpasst.",
+    "Seine Freunde finden ihn naiv.",
+    "Er fühlt sich wieder müde und lustlos.",
+    "Er will nicht mehr zu den klassischen Nachrichten zurück – jedenfalls nicht so wie vorher."
+   ],
+   "why": "„Ich will nicht mehr zurück zu den klassischen Nachrichten. Also nicht so wie vorher.“",
+   "at": "nicht mehr zurück zu den klassischen Nachrichten"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Plattformen wie Perspective Daily berichten nicht über Themen wie Klimawandel, Armut oder Krieg.",
+   "why": "Doch – aber „verantwortungsbewusst und immer mit dem Blick auf mögliche Lösungen“.",
+   "at": "Perspective Daily"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Der Sprecher meint, dass inzwischen die meisten Medienseiten konstruktiv berichten.",
+   "why": "Man fängt langsam an, etwas zu verändern, „aber der Großteil ist immer noch sehr dramatisch“.",
+   "at": "der Großteil ist immer noch sehr dramatisch"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Der Sprecher will negativen Nachrichten in Zukunft vollständig aus dem Weg gehen.",
+   "why": "Das ginge nicht dauerhaft; er will sich nur „so gut wie möglich einschränken“.",
+   "at": "nicht dauerhaft fliehen können"
+  },
+  {
+   "t": "mc",
+   "q": "Welchen Rat gibt der Sprecher zu den empfohlenen Kanälen?",
+   "a": 1,
+   "o": [
+    "sie nur am Wochenende zu schauen",
+    "sie nicht in doppelter Geschwindigkeit zu schauen",
+    "sie ohne Ton zu schauen",
+    "sie zu abonnieren, bevor man sie schaut"
+   ],
+   "why": "„Und auf keinen Fall solltet ihr diese Kanäle in doppelter Geschwindigkeit schauen. Die machen Kunst.“",
+   "at": "in doppelter Geschwindigkeit"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Kunst macht den Sprecher auch dann glücklich, wenn sie verstörend ist.",
+   "why": "„Kunst macht mich glücklich, selbst wenn sie verstörend ist.“",
+   "at": "selbst wenn sie verstörend ist"
+  },
+  {
+   "t": "mc",
+   "q": "Was erzählt der Sprecher seinem Freund Dominik in der Sprachnachricht?",
+   "a": 2,
+   "o": [
+    "dass er das Experiment abbrechen will",
+    "dass er für das Experiment mit dem Joggen angefangen hat",
+    "dass er besser isst und wieder joggen geht – ganz nebenbei, nicht wegen des Experiments",
+    "dass er wieder klassische Nachrichten liest"
+   ],
+   "why": "„Ich esse besser, ich gehe wieder joggen, und das alles passiert automatisch nebenbei. … ich habe das nicht für dieses Experiment gemacht.“",
+   "at": "ich gehe wieder joggen"
+  },
+  {
+   "t": "rfn",
+   "a": "r",
+   "s": "Am Ende der vierten Woche passieren im Privatleben des Sprechers Dinge, die ihn unglücklich machen.",
+   "why": "„… kommt dann das Leben ein bisschen dazwischen. Persönliche Dinge, die unglücklich machen, passieren.“",
+   "at": "kommt dann das Leben ein bisschen dazwischen"
+  },
+  {
+   "t": "rfn",
+   "a": "f",
+   "s": "Wegen dieser persönlichen Dinge ist der Sprecher am Ende unzufriedener als in der ersten Woche.",
+   "why": "Er ist „im Vergleich zur ersten Woche auch deutlich zufriedener“.",
+   "at": "deutlich zufriedener"
+  },
+  {
+   "t": "err",
+   "q": "In dieser Zusammenfassung stecken Fehler. Tippen Sie auf die falschen Wörter.",
+   "x": "Am Ende sagt der Sprecher: Seine Sicht auf die Welt und Probleme hat sich {kaum=>grundlegend} verändert. Er ist insgesamt {problemorientierter=>lösungsorientierter}. Zum Schluss fordert er die Zuschauer auf, YouTube {zu abonnieren=>zuzumachen}.",
+   "why": "grundlegend; lösungsorientierter; „Mach YouTube zu.“",
+   "at": "hat sich grundlegend verändert"
+  },
+  {
+   "t": "open",
+   "q": "Erklären Sie mit eigenen Worten, warum schlechte Nachrichten unser Gehirn laut dem Video überfordern und was die Folgen sind.",
+   "m": "Unser Gehirn reagiert viel stärker auf Negatives als auf Positives: Schlechte Nachrichten erzeugen mehr Aufmerksamkeit und bleiben länger im Gedächtnis. Heute erreichen sie uns außerdem sehr schnell und in großer Masse über das Handy. Dadurch glauben wir, die Welt sei schlechter, als sie ist, und das Gehirn ist dauerhaft im Alarmzustand. Die Folgen sind Stress, Angstzustände und mehr Aggressionsbereitschaft; gestresste Menschen sind weniger handlungsfähig und entscheiden kurzfristig.",
+   "k": [
+    [
+     "Gehirn reagiert stärker auf Negatives",
+     "negativ|stärker|aufmerksam|gedächtnis"
+    ],
+    [
+     "Schnelligkeit / Masse",
+     "schnell|masse|viel|handy|sekunde"
+    ],
+    [
+     "Alarmzustand / Stress / Angst",
+     "alarm|stress|angst|aggress"
+    ],
+    [
+     "Folge: weniger handlungsfähig / verzerrtes Weltbild",
+     "handlungs|entscheid|schlechter|verzerr"
+    ]
+   ],
+   "at": "überfordern unser Gehirn"
+  },
+  {
+   "t": "op",
+   "q": "Würden Sie selbst einen Monat lang nur gute Nachrichten lesen? Begründen Sie Ihre Meinung mit Argumenten aus dem Video (80–120 Wörter).",
+   "m": "Ich würde das Experiment gern ausprobieren, aber nicht genau so. Der Sprecher zeigt überzeugend, dass zu viele schlechte Nachrichten Stress und Angst erzeugen und dass man die Welt dann schlechter einschätzt, als sie ist. Nach zwei Wochen war er hoffnungsvoller und motivierter. Andererseits möchte ich wissen, was in der Welt passiert. Deshalb finde ich konstruktiven Journalismus sinnvoller als reines Ausblenden: Er berichtet auch über Krieg und Klimawandel, aber mit Blick auf Lösungen. Ich würde also weniger Schlagzeilen anklicken und bewusster auswählen, was ich lese.",
+   "k": [
+    [
+     "Position",
+     "würde|ja|nein|finde|glaube|meine"
+    ],
+    [
+     "Argument: Stress / Angst / Wohlbefinden",
+     "stress|angst|wohlbefinden|hoffnung|motiv|glücklich"
+    ],
+    [
+     "Argument: informiert bleiben / konstruktiver Journalismus / Lösungen",
+     "informier|konstruktiv|lösung|ausblend|wissen"
+    ]
+   ],
+   "at": "Aber meine Sicht auf die Welt"
+  }
+ ],
+ "lex": {
+  "f": {
+   "müder": "müde",
+   "lebensveränderndes": "lebensverändernd",
+   "Podcasts": "Podcast",
+   "klassische": "klassisch",
+   "klassischen": "klassisch",
+   "Nachrichtenquellen": "Nachrichtenquelle",
+   "reisten": "reisen",
+   "passierte": "passieren",
+   "dauerte": "dauern",
+   "nachhaltiger": "nachhaltig",
+   "deutliches": "deutlich",
+   "Journalistinnen": "Journalistin",
+   "alarmierende": "alarmierend",
+   "harmloser": "harmlos",
+   "verlasse": "verlassen",
+   "fokussiere": "fokussieren",
+   "journalistische": "journalistisch",
+   "hoffnungsvollen": "hoffnungsvoll",
+   "hoffnungsvoller": "hoffnungsvoll",
+   "lösungsorientierten": "lösungsorientiert",
+   "lösungsorientierter": "lösungsorientiert",
+   "checke": "checken",
+   "simplen": "simpel",
+   "Experiments": "Experiment",
+   "Dramen": "Drama",
+   "Social-Media-Dramen": "Social-Media-Drama",
+   "gestolpert": "stolpern",
+   "klarzukommen": "klarkommen",
+   "leichteren": "leicht",
+   "Gestresste": "gestresst",
+   "hoffnungslose": "hoffnungslos",
+   "kurzfristigen": "kurzfristig",
+   "konstruktiven": "konstruktiv",
+   "Lösungsansätzen": "Lösungsansatz",
+   "Lösungsansätze": "Lösungsansatz",
+   "Denkmustern": "Denkmuster",
+   "Weltbildern": "Weltbild",
+   "festhänge": "festhängen",
+   "starben": "sterben",
+   "konkreten": "konkret",
+   "Dopaminkicks": "Dopaminkick",
+   "liebt": "lieben",
+   "positiver": "positiv",
+   "positivem": "positiv",
+   "stärkste": "stark",
+   "wahrnehme": "wahrnehmen",
+   "dankbarer": "dankbar",
+   "anzupacken": "anpacken",
+   "euphorischer": "euphorisch",
+   "euphorische": "euphorisch",
+   "stürze": "abstürzen",
+   "inspiriert": "inspirieren",
+   "Kapitels": "Kapitel",
+   "zusammengefasst": "zusammenfassen",
+   "Roslings": "Rosling",
+   "schwedische": "schwedisch",
+   "Gefühlte": "gefühlt",
+   "eingesprochen": "einsprechen",
+   "freut": "freuen",
+   "Hörspielen": "Hörspiel",
+   "ausruhe": "ausruhen",
+   "parallelen": "parallel",
+   "ausblende": "ausblenden",
+   "ausgeblendet": "ausblenden",
+   "hemmt": "hemmen",
+   "aktuellem": "aktuell",
+   "draufklicke": "draufklicken",
+   "Artikels": "Artikel",
+   "klarmacht": "klarmachen",
+   "manipuliert": "manipulieren",
+   "motivierter": "motiviert",
+   "vierten": "vierte",
+   "Nachrichtenplattformen": "Nachrichtenplattform",
+   "drängende": "drängend",
+   "angstmachende": "angstmachend",
+   "angstmachenden": "angstmachend",
+   "Medienseiten": "Medienseite",
+   "schränkt": "einschränken",
+   "spontane": "spontan",
+   "Deutschlands": "Deutschland",
+   "schönster": "schön",
+   "solltet": "sollen",
+   "Kanäle": "Kanal",
+   "verlinkt": "verlinken",
+   "schicke": "schicken"
+  },
+  "g": {
+   "lustlos": [
+    "lustlos",
+    "listless, unmotivated"
+   ],
+   "lebensverändernd": [
+    "lebensverändernd",
+    "life-changing"
+   ],
+   "Medienkonsum": [
+    "der Medienkonsum",
+    "media consumption"
+   ],
+   "Allzeithoch": [
+    "das Allzeithoch, -s",
+    "all-time high"
+   ],
+   "Podcast": [
+    "der Podcast, -s",
+    "podcast"
+   ],
+   "allgegenwärtig": [
+    "allgegenwärtig",
+    "omnipresent, ubiquitous"
+   ],
+   "Twitter": [
+    "Twitter",
+    "Twitter (social network, now X)"
+   ],
+   "Instagram": [
+    "Instagram",
+    "Instagram"
+   ],
+   "klassisch": [
+    "klassisch",
+    "classic, traditional"
+   ],
+   "Nachrichtenquelle": [
+    "die Nachrichtenquelle, -n",
+    "news source"
+   ],
+   "reisen": [
+    "reisen (reiste, ist gereist)",
+    "to travel"
+   ],
+   "Hosentasche": [
+    "die Hosentasche, -n",
+    "trouser pocket"
+   ],
+   "Schnelligkeit": [
+    "die Schnelligkeit",
+    "speed, rapidity"
+   ],
+   "Negatives": [
+    "das Negative (etwas Negatives)",
+    "negative things, the negative"
+   ],
+   "nachhaltig": [
+    "nachhaltig",
+    "lasting; sustainable"
+   ],
+   "Alarmzustand": [
+    "der Alarmzustand, ¨-e",
+    "state of alarm, alert"
+   ],
+   "Aggressionsbereitschaft": [
+    "die Aggressionsbereitschaft",
+    "readiness to be aggressive"
+   ],
+   "verzerren": [
+    "verzerren",
+    "to distort"
+   ],
+   "Wahrnehmung": [
+    "die Wahrnehmung, -en",
+    "perception"
+   ],
+   "Newsfeed": [
+    "der Newsfeed, -s",
+    "news feed"
+   ],
+   "zwangsläufig": [
+    "zwangsläufig",
+    "inevitably, necessarily"
+   ],
+   "Forschende": [
+    "die Forschenden (Pl.)",
+    "researchers"
+   ],
+   "Ungleichgewicht": [
+    "das Ungleichgewicht, -e",
+    "imbalance"
+   ],
+   "überrepräsentiert": [
+    "überrepräsentiert",
+    "over-represented"
+   ],
+   "Medienpsychologe": [
+    "der Medienpsychologe, -n",
+    "media psychologist"
+   ],
+   "Tobias": [
+    "Tobias",
+    "Tobias (first name)"
+   ],
+   "Rothmund": [
+    "Tobias Rothmund",
+    "German media psychologist (professor in Jena)"
+   ],
+   "Journalismus": [
+    "der Journalismus",
+    "journalism"
+   ],
+   "Leistungsdruck": [
+    "der Leistungsdruck",
+    "pressure to perform"
+   ],
+   "Klickbarmachen": [
+    "das Klickbarmachen",
+    "making sth. clickable (clickbait)"
+   ],
+   "Vordergrund": [
+    "der Vordergrund; im Vordergrund stehen",
+    "foreground; to be the main thing"
+   ],
+   "alarmierend": [
+    "alarmierend",
+    "alarming"
+   ],
+   "weitaus": [
+    "weitaus",
+    "by far, much"
+   ],
+   "Alarmismus": [
+    "der Alarmismus",
+    "alarmism"
+   ],
+   "Nachrichtenwelt": [
+    "die Nachrichtenwelt",
+    "world of news"
+   ],
+   "fokussieren": [
+    "sich fokussieren auf (+ Akk.)",
+    "to focus on"
+   ],
+   "journalistisch": [
+    "journalistisch",
+    "journalistic"
+   ],
+   "hoffnungsvoll": [
+    "hoffnungsvoll",
+    "hopeful"
+   ],
+   "lösungsorientiert": [
+    "lösungsorientiert",
+    "solution-oriented"
+   ],
+   "checken": [
+    "checken",
+    "(colloq.) to check"
+   ],
+   "simpel": [
+    "simpel",
+    "simple"
+   ],
+   "Fragebogen": [
+    "der Fragebogen, ¨-",
+    "questionnaire"
+   ],
+   "unbewusst": [
+    "unbewusst",
+    "unconsciously, without realising"
+   ],
+   "Drama": [
+    "das Drama, Dramen",
+    "drama"
+   ],
+   "Social-Media-Drama": [
+    "das Social-Media-Drama, -Dramen",
+    "social-media drama"
+   ],
+   "stolpern": [
+    "stolpern über (+ Akk.)",
+    "to stumble across"
+   ],
+   "unterbewusst": [
+    "unterbewusst",
+    "subconsciously"
+   ],
+   "klarkommen": [
+    "klarkommen mit (kam klar, ist klargekommen)",
+    "(colloq.) to cope with, to manage"
+   ],
+   "Dosis": [
+    "die Dosis, Dosen",
+    "dose"
+   ],
+   "Routine": [
+    "die Routine, -n",
+    "routine"
+   ],
+   "Denkmuster": [
+    "das Denkmuster, -",
+    "thought pattern"
+   ],
+   "umlernen": [
+    "umlernen (lernt um)",
+    "to relearn, to retrain"
+   ],
+   "Daueralarmzustand": [
+    "der Daueralarmzustand",
+    "state of permanent alarm"
+   ],
+   "hoffnungslos": [
+    "hoffnungslos",
+    "hopeless"
+   ],
+   "handlungsfähig": [
+    "handlungsfähig",
+    "able to act"
+   ],
+   "kurzfristig": [
+    "kurzfristig",
+    "short-term"
+   ],
+   "Psychologie": [
+    "die Psychologie",
+    "psychology"
+   ],
+   "Neurowissenschaftlerin": [
+    "die Neurowissenschaftlerin, -nen",
+    "neuroscientist (female)"
+   ],
+   "Maren": [
+    "Maren",
+    "Maren (first name)"
+   ],
+   "Urner": [
+    "Maren Urner",
+    "German neuroscientist, co-founder of Perspective Daily"
+   ],
+   "konstruktiv": [
+    "konstruktiv",
+    "constructive"
+   ],
+   "Lösungsansatz": [
+    "der Lösungsansatz, ¨-e",
+    "approach to a solution"
+   ],
+   "Weltbild": [
+    "das Weltbild, -er",
+    "world view"
+   ],
+   "festhängen": [
+    "festhängen in (hing fest, festgehangen)",
+    "to be stuck in"
+   ],
+   "Ökonom": [
+    "der Ökonom, -en",
+    "economist"
+   ],
+   "Max": [
+    "Max",
+    "Max (first name)"
+   ],
+   "Roser": [
+    "Max Roser",
+    "economist, founder of Our World in Data"
+   ],
+   "Kindersterblichkeit": [
+    "die Kindersterblichkeit",
+    "child mortality"
+   ],
+   "konkret": [
+    "konkret",
+    "concrete, specific"
+   ],
+   "Dopaminkick": [
+    "der Dopaminkick, -s",
+    "dopamine kick"
+   ],
+   "wovor": [
+    "wovor",
+    "from what, of what (sich schützen vor)"
+   ],
+   "unmotiviert": [
+    "unmotiviert",
+    "unmotivated"
+   ],
+   "Durchbruch": [
+    "der Durchbruch, ¨-e",
+    "breakthrough"
+   ],
+   "wahrnehmen": [
+    "wahrnehmen (nimmt wahr, nahm wahr, wahrgenommen)",
+    "to perceive, to notice"
+   ],
+   "dankbar": [
+    "dankbar",
+    "grateful"
+   ],
+   "anpacken": [
+    "anpacken (packt an)",
+    "to tackle, to get down to"
+   ],
+   "euphorisch": [
+    "euphorisch",
+    "euphoric"
+   ],
+   "Besserung": [
+    "die Besserung",
+    "improvement, recovery"
+   ],
+   "abstürzen": [
+    "abstürzen (stürzt ab, ist abgestürzt)",
+    "to crash, to plummet"
+   ],
+   "Good": [
+    "Good News",
+    "(English) good news; title of a book and of news sites"
+   ],
+   "News": [
+    "die News (Pl.)",
+    "news"
+   ],
+   "Florian": [
+    "Florian",
+    "Florian (first name)"
+   ],
+   "Vitello": [
+    "Florian Vitello",
+    "author of “Good News”, founder of Good News Magazin"
+   ],
+   "inspirieren": [
+    "inspirieren",
+    "to inspire"
+   ],
+   "zusammenfassen": [
+    "zusammenfassen (fasst zusammen)",
+    "to summarise"
+   ],
+   "Hans": [
+    "Hans",
+    "Hans (first name)"
+   ],
+   "Rosling": [
+    "Hans Rosling",
+    "Swedish physician and health researcher (1948–2017), author of “Factfulness”"
+   ],
+   "Factfulness": [
+    "Factfulness",
+    "book by Hans Rosling (2018)"
+   ],
+   "schwedisch": [
+    "schwedisch",
+    "Swedish"
+   ],
+   "Gesundheitsforscher": [
+    "der Gesundheitsforscher, -",
+    "health researcher"
+   ],
+   "gefühlt": [
+    "gefühlt; gefühlte Wahrheit",
+    "felt, perceived; a “felt truth”"
+   ],
+   "BookBeat": [
+    "BookBeat",
+    "audiobook streaming service (sponsor)"
+   ],
+   "einsprechen": [
+    "einsprechen (spricht ein, sprach ein, eingesprochen)",
+    "to record (as a narrator)"
+   ],
+   "Klang": [
+    "der Klang, ¨-e",
+    "sound"
+   ],
+   "freuen": [
+    "freuen; das freut mich",
+    "to please; I am glad about that"
+   ],
+   "Hörspiel": [
+    "das Hörspiel, -e",
+    "audio drama, radio play"
+   ],
+   "ausruhen": [
+    "ausruhen (ruht aus)",
+    "to rest"
+   ],
+   "Promocode": [
+    "der Promocode, -s",
+    "promo code"
+   ],
+   "JOSEPH": [
+    "JOSEPH",
+    "promo code (the YouTuber’s first name)"
+   ],
+   "Realitätsverzerrung": [
+    "die Realitätsverzerrung, -en",
+    "distortion of reality"
+   ],
+   "parallel": [
+    "parallel",
+    "parallel"
+   ],
+   "ausblenden": [
+    "ausblenden (blendet aus)",
+    "to block out, to ignore"
+   ],
+   "Ausblenden": [
+    "das Ausblenden",
+    "blocking out, ignoring"
+   ],
+   "hemmen": [
+    "hemmen",
+    "to inhibit, to hold back"
+   ],
+   "aktuell": [
+    "aktuell",
+    "current"
+   ],
+   "Forschungsstand": [
+    "der Forschungsstand",
+    "state of research"
+   ],
+   "erschreckend": [
+    "erschreckend",
+    "alarmingly, frighteningly"
+   ],
+   "draufklicken": [
+    "draufklicken (klickt drauf)",
+    "(colloq.) to click on it"
+   ],
+   "klarmachen": [
+    "klarmachen (macht klar)",
+    "to make clear"
+   ],
+   "Nuklearkatastrophe": [
+    "die Nuklearkatastrophe, -n",
+    "nuclear disaster"
+   ],
+   "Hinterkopf": [
+    "der Hinterkopf; im Hinterkopf",
+    "back of the head; at the back of one’s mind"
+   ],
+   "manipulieren": [
+    "manipulieren",
+    "to manipulate"
+   ],
+   "motiviert": [
+    "motiviert",
+    "motivated"
+   ],
+   "Schlechte-Nachrichten-Detox": [
+    "der/das Schlechte-Nachrichten-Detox",
+    "bad-news detox"
+   ],
+   "ohnmächtig": [
+    "ohnmächtig",
+    "powerless; unconscious"
+   ],
+   "vierte": [
+    "vierte",
+    "fourth"
+   ],
+   "Nachrichtenplattform": [
+    "die Nachrichtenplattform, -en",
+    "news platform"
+   ],
+   "Perspective": [
+    "Perspective Daily",
+    "German online magazine for constructive journalism"
+   ],
+   "Daily": [
+    "Perspective Daily",
+    "German online magazine for constructive journalism"
+   ],
+   "drängend": [
+    "drängend",
+    "pressing, urgent"
+   ],
+   "angstmachend": [
+    "angstmachend",
+    "frightening"
+   ],
+   "verantwortungsbewusst": [
+    "verantwortungsbewusst",
+    "responsible, responsibly"
+   ],
+   "Magazin": [
+    "das Magazin, -e",
+    "magazine"
+   ],
+   "positiv": [
+    "positiv",
+    "positive"
+   ],
+   "Medienseite": [
+    "die Medienseite, -n",
+    "media website"
+   ],
+   "einschränken": [
+    "einschränken (schränkt ein)",
+    "to restrict, to limit"
+   ],
+   "anklicken": [
+    "anklicken (klickt an)",
+    "to click on"
+   ],
+   "spontan": [
+    "spontan",
+    "spontaneous"
+   ],
+   "Ryan": [
+    "Ryan Ng Films",
+    "YouTube channel (name written by ear)"
+   ],
+   "Ng": [
+    "Ryan Ng Films",
+    "YouTube channel (name written by ear)"
+   ],
+   "Films": [
+    "Ryan Ng Films",
+    "YouTube channel (name written by ear)"
+   ],
+   "Storytelling": [
+    "das Storytelling",
+    "storytelling"
+   ],
+   "Erwachsenwerden": [
+    "das Erwachsenwerden",
+    "growing up, coming of age"
+   ],
+   "Megan": [
+    "Megan Tan",
+    "YouTube channel (name written by ear)"
+   ],
+   "Tan": [
+    "Megan Tan",
+    "YouTube channel (name written by ear)"
+   ],
+   "Elizabeth": [
+    "Elizabeth Filips",
+    "YouTube channel (name written by ear)"
+   ],
+   "Filips": [
+    "Elizabeth Filips",
+    "YouTube channel (name written by ear)"
+   ],
+   "Kanal": [
+    "der Kanal, ¨-e",
+    "channel"
+   ],
+   "verlinken": [
+    "verlinken",
+    "to link"
+   ],
+   "verstörend": [
+    "verstörend",
+    "disturbing"
+   ],
+   "Sprachnachricht": [
+    "die Sprachnachricht, -en",
+    "voice message"
+   ],
+   "war's": [
+    "das war's (das war es)",
+    "that's it, that was all"
+   ],
+   "Besseres": [
+    "etwas Besseres",
+    "something better"
+   ],
+   "gewohnt": [
+    "gewohnt; etw. gewohnt sein",
+    "used to sth.; (also Partizip II of wohnen: lived)"
+   ],
+   "Experiment": [
+    "das Experiment, -e",
+    "experiment"
+   ],
+   "Kapitel": [
+    "das Kapitel, -",
+    "chapter"
+   ],
+   "Artikel": [
+    "der Artikel, -",
+    "article"
+   ],
+   "Journalistin": [
+    "die Journalistin, -nen",
+    "journalist (female)"
+   ],
+   "müde": [
+    "müde",
+    "tired"
+   ],
+   "deutlich": [
+    "deutlich",
+    "clear, distinct; clearly, considerably"
+   ],
+   "harmlos": [
+    "harmlos",
+    "harmless"
+   ],
+   "verlassen": [
+    "verlassen (verlässt, verließ, verlassen)",
+    "to leave"
+   ],
+   "passieren": [
+    "passieren (ist passiert)",
+    "to happen"
+   ],
+   "dauern": [
+    "dauern",
+    "to last, to take (time)"
+   ],
+   "leicht": [
+    "leicht",
+    "easy; light"
+   ],
+   "gestresst": [
+    "gestresst",
+    "stressed"
+   ],
+   "sterben": [
+    "sterben (stirbt, starb, ist gestorben)",
+    "to die"
+   ],
+   "lieben": [
+    "lieben",
+    "to love"
+   ],
+   "stark": [
+    "stark",
+    "strong"
+   ],
+   "schicken": [
+    "schicken",
+    "to send"
+   ],
+   "schön": [
+    "schön",
+    "beautiful, nice"
+   ],
+   "Deutschland": [
+    "Deutschland",
+    "Germany"
+   ],
+   "sollen": [
+    "sollen (soll, sollte)",
+    "should, to be supposed to"
+   ]
+  }
+ },
+ "fset": {
+  "gewohnt": "gewohnt"
+ }
+}
