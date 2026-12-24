@@ -62,6 +62,7 @@
     /* tags: #grammar, #connectors, #quick … list the drills; the 🏷 entry filters the menu */
     if(TG)TG.TAGS.forEach(function(t){E.push({l:'🏷 '+t[1]+' — filter the menu',s:'Tag · '+({skill:'skill',topic:'topic',session:'session'})[t[2]],k:'#'+t[0]+' #'+norm0(t[1])+' tag filter '+(TG.HINT[t[0]]||''),tagOf:t[0],run:function(){TG.set([t[0]]);showMenu()}})});
     E.push({l:'Today',s:'Tool · Alt+0',k:'today home due review streak continue',run:function(){if(window.__dpToday)window.__dpToday()}});
+    E.push({l:'Progress',s:'Tool',k:'progress statistics stats streak minutes calendar garden',run:function(){window.__dpExt('prog')}},{l:'Find a word',s:'Tool',k:'find a word search dictionary recordings',run:function(){window.__dpExt('find')}},{l:'Sound on / off',s:'Tool · Alt+M',k:'sound mute silent audio volume',run:function(){if(window.__dpSoundToggle)window.__dpSoundToggle()}});
     E.push({l:'Overview of all languages',s:'Tool',k:'overview dashboard progress',run:dash});
     E.push({l:'Keyboard shortcuts',s:'Tool · ?',k:'keyboard shortcuts help keys',run:function(){var w=curWin();if(w)w.postMessage({dp:'sheet'},'*')}});
     E.push({l:'Bigger text',s:'Tool',k:'text size zoom bigger larger',run:function(){setZoom(1)}},{l:'Smaller text',s:'Tool',k:'text size zoom smaller',run:function(){setZoom(-1)}},{l:'Normal text size',s:'Tool',k:'text size zoom reset normal',run:function(){setZoom(0)}});
@@ -82,7 +83,7 @@
     if(pat){var n=0;(function f(){var c=w.document.querySelector('.patb[data-pat="'+pat+'"]');if(c){c.click();setTimeout(function(){var h=w.document.getElementById('build');if(h)h.scrollIntoView({block:'start'})},60);return}if(++n<60)setTimeout(f,100)})()}
     else setTimeout(function(){var h=w.document.getElementById('build');if(h)h.scrollIntoView({block:'start'})},200)},150)})}
   function openPal(){if(pal){closePal();return}closeDash();var E=entries(),sel=0,shown=[];
-    var d=document.createElement('div');d.className='dpo-back';d.innerHTML='<div class="dpo" role="dialog" aria-modal="true" aria-label="Jump to"><input type="text" placeholder="Jump to… a drill, section, part (091), grammar point — or #tag (#grammar, #connectors, #quick)" aria-label="Jump to" autocomplete="off" spellcheck="false"><ul role="listbox"></ul><div class="foot"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go · <kbd>Esc</kbd> close</div></div>';
+    var d=document.createElement('div');d.className='dpo-back';d.innerHTML='<div class="dpo" role="dialog" aria-modal="true" aria-label="Jump to"><input type="text" placeholder="Jump to… a drill, section, part (091), any word — or #tag (#grammar, #connectors, #quick)" aria-label="Jump to" autocomplete="off" spellcheck="false"><ul role="listbox"></ul><div class="foot"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go · <kbd>Esc</kbd> close</div></div>';
     document.body.appendChild(d);pal=d;var inp=d.querySelector('input'),ul=d.querySelector('ul');
     function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
     function tagTok(t){var TG=window.__dpTags,w=t.slice(1);if(!TG||!w)return null;var hit=TG.TAGS.filter(function(x){return x[0].indexOf(w)===0||norm0(x[1]).indexOf(w)===0});return hit.length?hit.map(function(x){return x[0]}):[]}
@@ -97,7 +98,8 @@
       var m=q.match(/^(?:part\s*|p)?(\d{1,3})$/);if(m&&+m[1]>=1&&+m[1]<=136){var pid=String(+m[1]).padStart(3,'0');shown.push({l:'听力 part '+pid,s:'Listening part',run:function(){goPart(pid)}})}
       E.forEach(function(x){var hay=norm(x.l+' '+(x.k||'')+' '+(x.s||''));if(toks.every(function(t){return hay.indexOf(t)>=0}))shown.push(x)});
       if(!q)shown=shown.filter(function(x){return x.s&&(/^(Language|Drill)/.test(x.s)||x.s==='Tool'||x.s==='Mistakes'||x.s==='Pinned')});
-      shown=shown.slice(0,60);if(sel>=shown.length)sel=0;
+      shown=shown.slice(0,60);var raw=inp.value.trim();if(raw&&!/^\d+$/.test(raw)&&raw.charAt(0)!=='#')shown.push({l:'🔎 Find “'+raw+'” in your words and recordings',s:'Word search',run:function(){window.__dpFindQ=raw;window.__dpExt('find')}});
+      if(sel>=shown.length)sel=0;
       ul.innerHTML=shown.length?shown.map(function(x,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i===sel)+'"><span>'+esc(x.l)+'</span><small>'+esc(x.s||'')+'</small></li>'}).join(''):'<li class="empty">Nothing found. Try a language, “mistakes”, a part number or a grammar word.</li>';
       var a=ul.querySelector('[aria-selected="true"]');if(a)a.scrollIntoView({block:'nearest'})}
     function go(i){var x=shown[i];closePal();if(x&&x.run)setTimeout(x.run,10)}

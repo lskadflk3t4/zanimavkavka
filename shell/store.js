@@ -9,7 +9,7 @@
    in backups or in the list of saved keys. */
 (function(){
 var RL;try{RL=window.localStorage}catch(e){RL=null}
-var PFX='drillpack:',MIRROR=/^drillpack:(shell|dp):/,SECRET={'dpsync:gh':1},DEL={},FLAG='drillpack:shell:idb';
+var PFX='drillpack:',MIRROR=/^drillpack:(shell|dp):/,SECRET={'dpsync:gh':1},DEL={},FLAG='drillpack:shell:idb',OLDNAMES=['ruth','motion','denat','frnat','ennat','deff','ruff','zhff'];
 var mem=new Map(),queue=new Map(),secrets={},keyCache=null,db=null,mode='ls',timer=0,failing=false,lastErr='',migrating=false,fails=0,reopening=null;
 function isP(k){return typeof k==='string'&&k.indexOf(PFX)===0}
 function rlGet(k){try{return RL?RL.getItem(k):null}catch(e){return null}}
@@ -67,7 +67,9 @@ var ready=(async function(){
   /* the GitHub key moves out of localStorage */
   Object.keys(SECRET).forEach(function(k){var v=rlGet(k);if(v!=null){if(secrets[k]==null)secrets[k]=v;putSecret(k,secrets[k]).then(function(){rlDel(k)})}});
   migrating=!all.migrated;keyCache=null;
-  await flush();
+  /* eight drills used to save under a name without "drillpack:", so their progress was never synced or backed up: move it (Dec 2026) */
+  var moved=OLDNAMES.filter(function(f){var o=rlGet(f+'-v1'),k=PFX+f+':'+f+'-v1';if(o==null)return false;if(!mem.has(k)){mem.set(k,o);queue.set(k,o)}return true});
+  if(await flush())moved.forEach(function(f){rlDel(f+'-v1')});
   return true})();
 
 /* the connection can be closed by the browser (app in the background, low memory, storage settings): forget it, open a new one */

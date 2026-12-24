@@ -72,8 +72,12 @@ var srch=D.createElement('button');srch.type='button';srch.id='srch';srch.classN
 srch.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Search</span><kbd>Ctrl K</kbd>';
 srch.addEventListener('click',function(){try{window.postMessage({dp:'palette'},'*')}catch(e){}});
 (function(){var m=D.getElementById('menu');bar.insertBefore(srch,m&&m.nextSibling);bar.insertBefore(crumb,srch)})();
-var lastCr=null,PAGEN={today:'Today',mlog:'Mistakes log',lib:'Listening library'};
-function page(){return MLV?'mlog':LIB?'lib':'today'}window.__dpPage=page;
+var lastCr=null,PAGEN={today:'Today',mlog:'Mistakes log',lib:'Listening library',prog:'Progress',find:'Find a word'};
+/* pages with their own file (progress.js, find.js): window.__dpPages[id]={render:function(section){…}} */
+var EXT=null;window.__dpPages=window.__dpPages||{};
+function openExt(id){if(!window.__dpPages[id])return;LIB=null;MLV=null;var same=todayOn&&EXT===id;EXT=id;if(!same)pg.innerHTML='';setToday(true)}
+window.__dpExt=openExt;
+function page(){return EXT?EXT:MLV?'mlog':LIB?'lib':'today'}window.__dpPage=page;
 function partOf(f){try{var d=f.contentDocument,ps=d&&d.getElementById('psel'),o=ps&&ps.selectedOptions&&ps.selectedOptions[0];return o?o.text.replace(/\s+/g,' ').trim():''}catch(e){return ''}}
 function crumbs(){if(PHONE.matches){crumb.hidden=srch.hidden=true;return}srch.hidden=false;crumb.hidden=false;
   var f=curFrame(),bits=[];
@@ -262,15 +266,13 @@ PHONE.addEventListener&&PHONE.addEventListener('change',function(){lastHtml=null
 /* ---------- Today ---------- */
 var HOUSE='<svg class="hm" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 12 2l6.5 5.5"/><path d="M7.5 6.3V14h9V6.3"/><path d="M10.5 14v-4h3v4"/></svg>';
 var tb=D.createElement('button');tb.type='button';tb.className='t t-today';tb.id='t-today';tb.setAttribute('aria-pressed','false');
-tb.title='Today — reviews due, mistakes to redo, streak · Alt+0';tb.innerHTML='<span class="ic" aria-hidden="true">'+HOUSE+'</span><span class="lb">Today</span>';
+tb.title='Today — pinned drills, reviews due and mistakes to redo · Alt+0';tb.innerHTML='<span class="ic" aria-hidden="true">'+HOUSE+'</span><span class="lb">Today</span>';
 tabs.insertBefore(tb,tabs.firstChild);
 var pg=D.createElement('section');pg.id='today';pg.hidden=true;pg.tabIndex=-1;pg.setAttribute('aria-label','Today');stage.appendChild(pg);
 function rel(t){if(!t)return 'not yet';var m=Math.round((Date.now()-t)/60000);if(m<2)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+' h ago';var d=Math.round(h/24);return d===1?'yesterday':d+' days ago'}
 function sumOf(fid){var o=null;try{o=JSON.parse(lg('drillpack:shell:sum:'+fid)||'null')}catch(e){}
   var f=frameOf(fid);if(f){try{var w=f.contentWindow;if(w.__mgate){o=o||{};o.m=w.__mgate.count()}if(typeof w.__dpDue==='function'){o=o||{};o.d=w.__dpDue()}}catch(e){}}return o}
 function dayKey(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
-function streak(){var days=[];try{days=JSON.parse(lg('drillpack:shell:days')||'[]')}catch(e){}var set={};days.forEach(function(d){set[d]=1});
-  var n=0,d=new Date();if(!set[dayKey(d)])d.setDate(d.getDate()-1);while(set[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return {n:n,total:days.length,today:!!set[dayKey(new Date())]}}
 function appIds(){return [].slice.call(tabs.querySelectorAll('[role=tab][id^="t-"]')).map(function(b){return b.id.slice(2)})}
 function allFids(){var a=appIds(),out=a.slice();a.forEach(function(id){['wf','case'].forEach(function(k){if(lg('drillpack:shell:sum:'+k+'-'+id))out.push(k+'-'+id)})});return out}
 function langs(){return [].slice.call(tabs.querySelectorAll('.t')).filter(function(b){return b!==tb&&!b.classList.contains('tm')&&!b.hidden})}
@@ -286,16 +288,16 @@ var actIn=0,actSave={},actDom=0;
 if(ST&&ST.setItem&&!ST.__dpAct){var _set=ST.setItem;ST.__dpAct=1;ST.setItem=function(k,v){_set.apply(ST,arguments);var m=/^drillpack:([^:]+):(?!__dp_)/.exec(String(k));if(m&&!/^(shell|dp|where|mins)$/.test(m[1]))actSave[m[1]]=Date.now()}}
 function playing(f){try{return [].some.call(f.contentDocument.querySelectorAll('audio,video'),function(a){return !a.paused&&!a.ended})}catch(e){return false}}
 function hookInput(f){try{var d=f.contentDocument;if(!d||d._dpIn)return;d._dpIn=1;['pointerdown','keydown','touchstart'].forEach(function(ev){d.addEventListener(ev,function(){actIn=Date.now()},{capture:true,passive:true})})}catch(e){}}
-function active(){if(D.visibilityState!=='visible'||todayOn)return false;var f=curFrame(),now=Date.now();if(!f)return false;hookInput(f);
+function active(){if(todayOn)return false;var f=curFrame(),now=Date.now();if(!f)return false;
+  if(D.visibilityState!=='visible')return playing(f);   /* listening with the screen off counts too */
+  hookInput(f);
   return now-actIn<120000||now-(actSave[baseOf(f.dataset.id)]||0)<120000||playing(f)||(now-actDom<20000&&now-actIn<1800000)}
 /* minutes practised, per device (synced, so every device shows the total) */
-var MK='drillpack:mins:'+devId();
+var MK='drillpack:mins:'+devId(),LMK='drillpack:lmins:'+devId();
 setInterval(function(){if(!active())return;var o=jget(MK,{}),k=dayKey(new Date());o[k]=(o[k]||0)+1;var dd=jget('drillpack:shell:days',[]);if(Array.isArray(dd)&&dd.indexOf(k)<0){dd.push(k);jset('drillpack:shell:days',dd.slice(-400))}
-  var ks=Object.keys(o).sort();while(ks.length>70)delete o[ks.shift()];jset(MK,o)},60000);
-function minutes(){var tot={},keys=[];try{keys=ST&&ST.keys?ST.keys('drillpack:mins:'):[]}catch(e){}
-  keys.forEach(function(k){var o=jget(k,{});Object.keys(o).forEach(function(d){tot[d]=(tot[d]||0)+(+o[d]||0)})});
-  var t=new Date(),today=tot[dayKey(t)]||0,week=0;for(var i=0;i<7;i++){var d=new Date(t);d.setDate(t.getDate()-i);week+=tot[dayKey(d)]||0}return {today:today,week:week}}
-function fmtMin(m){if(m<60)return m+' min';var h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
+  var ks=Object.keys(o).sort();while(ks.length>400)delete o[ks.shift()];jset(MK,o);
+  /* the same minute for the language of the open drill (since 24 Dec 2026) */
+  var f=curFrame(),L=f&&langOf(f.dataset.id);if(L){var q=jget(LMK,{}),t=q[k]||(q[k]={});t[L.id]=(t[L.id]||0)+1;ks=Object.keys(q).sort();while(ks.length>400)delete q[ks.shift()];jset(LMK,q)}},60000);
 /* where you are in the open drill (synced: Continue works from any device) */
 var WK='drillpack:where';
 function q1(d,sel){var e=d.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():''}
@@ -324,11 +326,11 @@ function startedItem(fid,id){var W=jget(WK,null);if(W&&W.f===fid&&W.r&&(W.r.h===
   if(fid==='dehoer'){var S=jget('drillpack:dehoer:dh-state',{});return !!(S.ans&&S.ans[id]&&Object.keys(S.ans[id]).length)||S.last===id}
   var P=jget('drillpack:'+fid+':dp-parts',{});return !!(P&&P[id])}
 function itemGo(it){if(it.f==='rul')goTo('rul',{h:'#l/'+it.id});else if(it.f==='dehoer')goTo('dehoer',{dh:it.id,ex:it.g});else goTo(it.f,{h:'#p'+it.id})}
-function renderToday(){if(todayOn)pageTick();if(!LIB&&window.__dpLibOn){window.__dpLibOn=0;setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}if(MLV){if(!MLV.rv)mlRender();return}if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
-  var due=data.filter(function(x){return x.o.d>0}).sort(function(a,b){return b.o.d-a.o.d}),
+function renderToday(){if(todayOn)pageTick();if(EXT){window.__dpPages[EXT].render(pg);return}if(!LIB&&window.__dpLibOn){window.__dpLibOn=0;setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}if(MLV){if(!MLV.rv)mlRender();return}if(LIB){libRender();return}var F=allFids(),data=F.map(function(f){return {f:f,o:sumOf(f)||{}}});
+  var due=data.filter(function(x){return x.o.d>0||x.o.n>0}).sort(function(a,b){return (b.o.d||0)-(a.o.d||0)||(b.o.n||0)-(a.o.n||0)}),
       mis=data.filter(function(x){return x.o.m>0}).sort(function(a,b){return b.o.m-a.o.m});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),h='<div class="td td7">';
-  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1></div>';
+  h+='<div class="td-top"><p class="td-date">'+esc(date)+'</p><h1>Today</h1><p class="td-quick"><button type="button" data-ext="prog"><span aria-hidden="true">🌱</span> Progress</button><button type="button" data-ext="find"><span aria-hidden="true">🔎</span> Find a word</button></p></div>';
   /* the front page has two things only: your pinned drills, and what is waiting to be reviewed */
   h+=pinHTML(data);
   if(SES)h+=sesHTML();else h+=revHTML(mis,due);
@@ -343,20 +345,20 @@ function focusHTML(){var TG=window.__dpTags;if(!TG)return '';
     FOCN.map(function(t){return '<button type="button" class="tg-c" data-focus="'+t+'" aria-pressed="'+(FOCUS===t)+'" title="'+esc(TG.HINT[t]||'')+'">'+esc(TG.label(t))+'</button>'}).join('')+'</div>'}
 pg.addEventListener('click',function(e){var b=e.target.closest('[data-focus]');if(!b)return;FOCUS=b.dataset.focus;try{localStorage.setItem('drillpack:shell:focus',FOCUS)}catch(x){}renderToday()});
 function fMark(f){return FOCUS&&fOk(f)?'<span class="tg-mark">'+esc(window.__dpTags.label(FOCUS))+'</span>':''}
-function revHTML(mis0,due){mis0=fFirst(mis0);due=fFirst(due);var mis=mis0.filter(function(x){return misPass(x.f)}),sum=function(a,k){return a.reduce(function(s,x){return s+x.o[k]},0)},
-    totM0=sum(mis0,'m'),totM=sum(mis,'m'),totD=sum(due,'d'),filt=!!(MISF.l||(MISF.a!==''&&MISF.a!=null));
+function revHTML(mis0,due){mis0=fFirst(mis0);due=fFirst(due);var mis=mis0.filter(function(x){return misPass(x.f)}),sum=function(a,k){return a.reduce(function(s,x){return s+(+x.o[k]||0)},0)},
+    totM0=sum(mis0,'m'),totM=sum(mis,'m'),totD=sum(due,'d'),totN=sum(due,'n'),filt=!!(MISF.l||(MISF.a!==''&&MISF.a!=null));
   var h='<section class="td7-rev"><h2 class="sec">To review</h2>'+focusHTML()+mlTodayHTML(),mlNow=mlStats(mlLoad()).now;
-  if(!totM0&&!totD)return h+(mlNow?'':'<div class="td-rev td6-ok"><p>Nothing waiting — no mistakes and nothing due ✓</p></div>')+'</section>';
+  if(!totM0&&!totD&&!totN)return h+(mlNow?'':scanList().some(function(x){return x.n===2})?'<div class="td-rev"><p class="td-look">Looking through your drills for reviews…</p></div>':'<div class="td-rev td6-ok"><p>Nothing waiting — no mistakes and nothing due ✓</p></div>')+'</section>';
   var list=function(arr,fn){var top=arr.slice(0,4),rest=arr.slice(4);return '<ul class="td-list">'+top.map(fn).join('')+'</ul>'+(rest.length?'<details class="rv-by"><summary>'+plural(rest.length,'more drill')+'</summary><ul class="td-list">'+rest.map(fn).join('')+'</ul></details>':'')};
   if(totM0)h+='<div class="td-rev td6-mis"><div class="rv-top"><div class="tx"><h2>Mistakes</h2><p>'+plural(totM,'mistake')+' in '+plural(mis.length,'drill')+(filt?' · filtered':'')+'</p></div>'+
     '<button type="button" class="td6-link" data-mfo="1" aria-expanded="'+!!(MISF.open||filt)+'">Filter</button><button type="button" class="td-btn" data-ses="redo"'+(totM?'':' disabled')+'>Redo ▸</button></div>'+
     (MISF.open||filt?misChips(mis0):'')+(totM?list(mis,function(x){return row(x.f,plural(x.o.m,'mistake'),'redo','Redo')}):'<p class="mf-none">No mistakes in this filter.</p>')+'</div>';
-  if(totD)h+='<div class="td-rev td7-due"><div class="rv-top"><div class="tx"><h2>Due for review</h2><p>'+plural(totD,'card')+' in '+plural(due.length,'drill')+'</p></div>'+
-    '<button type="button" class="td-btn" data-ses="due">Review ▸</button></div>'+list(due,function(x){return row(x.f,x.o.d+' due','open','Review')})+'</div>';
+  if(totD||totN)h+='<div class="td-rev td7-due"><div class="rv-top"><div class="tx"><h2>'+(totD?'Due for review':'New cards waiting')+'</h2><p>'+[totD?plural(totD,'card')+' due':'',totN?totN+' new':''].filter(Boolean).join(' · ')+' in '+plural(due.length,'drill')+'</p></div>'+
+    (totD?'<button type="button" class="td-btn" data-ses="due">Review ▸</button>':'')+'</div>'+list(due,function(x){return row(x.f,[x.o.d>0?x.o.d+' due':'',x.o.n>0?x.o.n+' new':''].filter(Boolean).join(' · '),'due',x.o.d>0?'Review':'Learn')})+'</div>';
   return h+'</section>'}
 pg.addEventListener('click',function(e){var b=e.target.closest('[data-mfo]');if(!b)return;MISF.open=!MISF.open;if(!MISF.open){MISF.l='';MISF.a=''}jset('drillpack:shell:misf',MISF);renderToday()});
 function row(fid,n,act,lab){var L=langOf(fid);
-  return '<li><span class="ic" aria-hidden="true">'+iconOf(fid)+'</span><span class="nm"><b>'+esc(nameOf(fid))+fMark(fid)+'</b><small>'+esc(L?L.label:'')+' · '+esc(n)+'</small></span>'+
+  return '<li><span class="ic" aria-hidden="true">'+iconOf(fid)+'</span><span class="nm"><b>'+esc(nameOf(fid))+fMark(fid)+'</b><small>'+(L&&L.label!==nameOf(fid)?esc(L.label)+' · ':'')+esc(n)+'</small></span>'+
     '<button type="button" class="td-btn g" data-'+act+'="'+esc(fid)+'">'+lab+'</button></li>'}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 /* ===== Today (Dec 2026 v3): mistakes first, then your pinned drills ===== */
@@ -482,7 +484,7 @@ function plPaint(){if(!PLAY){if(plBar){plBar.hidden=true;D.body.classList.remove
     '<button type="button" data-plb="prev" aria-label="Previous recording"'+(PLAY.i?'':' disabled')+'>⏮</button><button type="button" data-plb="next" aria-label="Next recording">⏭</button><button type="button" data-plb="stop" aria-label="Stop the playlist">✕</button>';
   plBar.hidden=false;D.body.classList.add('pl-on')}
 window.__dpPlay=function(){return PLAY};
-function libOpenLang(lang){var last=jget('drillpack:shell:liblang',null);LIB={lang:lang||last||'g-zh',cat:null,q:'',st:''};MLV=null;setToday(true)}
+function libOpenLang(lang){var last=jget('drillpack:shell:liblang',null);LIB={lang:lang||last||'g-zh',cat:null,q:'',st:''};MLV=null;EXT=null;setToday(true)}
 window.__dpLib=libOpenLang;
 function flagOf(L){return L&&L.btn&&L.btn.querySelector('.ic')?L.btn.querySelector('.ic').innerHTML:''}
 function libRender(){if(!window.__dpLibOn){window.__dpLibOn=1;setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}
@@ -597,12 +599,16 @@ pg.addEventListener('click',function(e){if(!LIB)return;
   var r=e.target.closest('[data-lp]');if(r){var a=r.dataset.lp.split('|');libOpen(a[0],a.slice(1).join('|'))}});
 function whenReady(id,test,fn){var n=0;(function poll(){var f=frameOf(id),w=null,ok=false;try{w=f&&f.contentWindow;ok=!!(w&&w.document.readyState==='complete'&&test(w))}catch(e){}
   if(ok){setTimeout(function(){fn(w)},80);return}if(++n<120)setTimeout(poll,100)})()}
+pg.addEventListener('click',function(e){var x=e.target.closest('[data-ext]');if(x){openExt(x.dataset.ext);return}if(e.target.closest('[data-home]'))window.__dpToday()});
+/* open a drill and start its review (or its new cards) right away */
+function startDue(fid){openFid(fid,false);if(!/^(wf|case)-/.test(fid))whenReady(baseOf(fid),function(w){return typeof w.__dpStartDue==='function'},function(w){try{w.__dpStartDue()}catch(e){}})}
 function openFid(fid,redo){var b=baseOf(fid),k=fid!==b?String(fid).split('-')[0]:null,t=T(b);if(!t)return;t.click();
   if(k)whenReady(b,function(w){return w.document.querySelector('[data-dp-alt="'+k+'"]')},function(w){var x=w.document.querySelector('[data-dp-alt="'+k+'"]');if(x)x.click()});
   else if(redo)whenReady(b,function(w){return w.__mgate},function(w){try{w.__mgate.start()}catch(e){}})}
 pg.addEventListener('click',function(e){var g=e.target.closest('[data-go]'),nw=e.target.closest('[data-new]');if(g&&pg._w){goTo(pg._w.f,pg._w.r);return}if(nw&&pg._new){var it=pg._new[+nw.dataset.new];if(it)itemGo(it);return}
   var o=e.target.closest('[data-open]'),r=e.target.closest('[data-redo]'),l=e.target.closest('[data-lang]');
-  if(o)openFid(o.dataset.open,false);else if(r)openFid(r.dataset.redo,true);else if(l){var b=T(l.dataset.lang);if(b){if(b.getAttribute('aria-selected')==='true')setToday(false);else b.click()}}});
+  var du=e.target.closest('[data-due]');
+  if(du)startDue(du.dataset.due);else if(o)openFid(o.dataset.open,false);else if(r)openFid(r.dataset.redo,true);else if(l){var b=T(l.dataset.lang);if(b){if(b.getAttribute('aria-selected')==='true')setToday(false);else b.click()}}});
 /* which page of the home screen is open: the bar at the top, the side menu and the window title all say the same */
 var lastPage='';
 function pageTick(){var p=page();if(p===lastPage)return;lastPage=p;D.title=PAGEN[p]+' · Language Drills';crumbs();pageEv();setTimeout(function(){if(window.__dpSidePaint)window.__dpSidePaint()},0)}
@@ -619,11 +625,13 @@ var scanBox=D.createElement('div');scanBox.setAttribute('aria-hidden','true');sc
 scanBox.style.cssText='position:fixed;left:-30000px;top:0;width:1100px;height:800px;opacity:0;pointer-events:none;overflow:hidden';D.body.appendChild(scanBox);
 var scanning=null,scanned={},scanLeft=0;
 function sumRaw(fid){try{return JSON.parse(lg('drillpack:shell:sum:'+fid)||'null')}catch(e){return null}}
-function hasProgress(fid){var S=window.__dpStore;try{if(S&&S.keys)return S.keys('drillpack:'+fid+':').length>0}catch(e){}
+/* drills whose cards (also) live in another drill's storage: words marked in the listenings, saved phrases, shared preposition progress */
+var ALSO={rudeprep:['prep-rude:'],zhkarten:['zhl:zhl-words','zhl2:zhl-words','zhmy:zhl-words','zhpod:zhl-words','zhfog:zhl-words','zhalien:zhl-words','phrases:zh'],dekarten:['dehoer:dh-words','phrases:de'],rul:['phrases:ru']};
+function hasProgress(fid){var S=window.__dpStore;try{if(S&&S.keys)return S.keys('drillpack:'+fid+':').length>0||(ALSO[fid]||[]).some(function(k){return S.keys('drillpack:'+k).length>0})}catch(e){}
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('drillpack:'+fid+':')===0)return true}}catch(e){}return false}
 function scanFids(){var a=appIds(),out=a.slice();a.forEach(function(id){['wf','case'].forEach(function(k){var f=k+'-'+id;if(hasProgress(f))out.push(f)})});return out}
 function needs(fid){if(scanned[fid]||frameOf(fid))return false;  var o=sumRaw(fid),now=Date.now();
-  if(hasProgress(fid)&&(!o||!o.u||dayKey(new Date(o.u))!==dayKey(new Date())||now-o.u>6*36e5))return 2;
+  if(hasProgress(fid)&&(!o||!o.u||o.v!==2||dayKey(new Date(o.u))!==dayKey(new Date())||now-o.u>6*36e5))return 2;
   if(!/^(wf|case)-/.test(fid)&&!lg('drillpack:shell:idx:'+fid)){var c=navigator.connection;if(c&&c.saveData)return false;return 1}
   return false}
 function scanList(){return scanFids().map(function(f){return {f:f,n:needs(f)}}).filter(function(x){return x.n}).sort(function(a,b){return b.n-a.n})}
@@ -637,6 +645,8 @@ function scanNext(){if(scanning||!todayOn||!window.__dpMake)return;var L=scanLis
     if((okS&&okI)||Date.now()-t0>14000){end();return}setTimeout(poll,300)})()}
 /* progress for these drills just arrived from another device: count their reviews and mistakes again */
 window.__dpRescan=function(fids){(fids||[]).forEach(function(f){delete scanned[f];['wf','case'].forEach(function(k){delete scanned[k+'-'+f]})});if(todayOn){renderToday();setTimeout(scanNext,300)}};
+/* words or phrases marked in a listening: the word-card drills count again the next time Today is open */
+addEventListener('dp-marks',function(e){var k=String(e.detail||'');[['zhkarten',/zhl-words|phrases:zh/],['dekarten',/dh-words|phrases:de/],['rul',/phrases:ru/]].forEach(function(r){if(!r[1].test(k))return;delete scanned[r[0]];var o=sumRaw(r[0]);if(o){o.u=0;jset('drillpack:shell:sum:'+r[0],o)}})});
 function scanNote(){var n=D.getElementById('tdScan');if(!n)return;n.textContent=scanLeft?'Checking '+scanLeft+' drill'+(scanLeft>1?'s':'')+' for reviews…':'';n.hidden=!scanLeft}
 
 /* ---------- 2b. one button: today's session — reviews and mistakes from every language, mixed, about 15 minutes ---------- */
@@ -775,8 +785,10 @@ function mlWeekly(ev){var now=Date.now(),wk=6048e5,start=now-8*wk,B=[];for(var i
 function mlWeak(ev){var now=Date.now(),wk=6048e5,A={},P={};ev.forEach(function(e){if(e[3]||!e[2])return;var L=langOf(e[1]),k=(L?L.label+' · ':'')+e[2];if(e[0]>now-wk)A[k]=(A[k]||0)+1;else if(e[0]>now-2*wk)P[k]=(P[k]||0)+1});
   return Object.keys(A).map(function(k){return {k:k,n:A[k],p:P[k]||0}}).sort(function(a,b){return b.n-a.n}).slice(0,6)}
 var MLC={'中文':'#d0463b','Русский':'#3b6fd0','Deutsch':'#d9a520','Français':'#6a4fc4','English C2':'#2f9a7a'};
-function mlOpen(){LIB=null;MLV=MLV||{f:'now',l:'',ty:''};setToday(true)}
+function mlOpen(){LIB=null;EXT=null;MLV=MLV||{f:'now',l:'',ty:''};setToday(true)}
 window.__dpMlog=mlOpen;
+/* for the Progress page: what goes wrong most, last 7 days against the 7 before */
+window.__dpWeak=function(){return mlWeak(jget(MLE,[])||[])};
 function mlRender(){var o=mlLoad(),S=mlStats(o),ev=jget(MLE,[])||[],td=dayN(Date.now());var all=Object.keys(o).map(function(k){var x=o[k];x.id=k;return x});
   var h='<div class="td ml"><div class="td-top"><div><p class="td-date"><button type="button" class="td6-link" data-mlx="1">‹ Today</button></p><h1>Mistakes log</h1>'+
     '<p class="td-line">'+S.now+' to redo now · '+S.back+' coming back · '+S.done+' learned</p></div>'+(function(){var TG=window.__dpTags,tg=MLV&&MLV.tg,n=S.now;if(tg&&TG){n=0;for(var k in o){var x=o[k];if(!x.gone&&(x.due||0)<=td&&TG.match(x.f,[tg]))n++}}
@@ -869,10 +881,10 @@ function mlTodayHTML(){var o=mlLoad(),S=mlStats(o);if(!S.now&&!S.back&&!S.done)r
   return '<button type="button" class="td-rev ml-card" data-mlopen="1"><span class="ml-ic" aria-hidden="true">📒</span><span class="tx"><b>Mistakes log</b><small>'+S.now+' to redo now · '+S.back+' coming back'+(S.flag?' · ⚑ '+S.flag+' repeat':'')+' · '+S.done+' learned</small></span><span class="go" aria-hidden="true">›</span></button>'+(S.now?'<p class="ml-quick"><button type="button" class="td-btn" data-mlgo="1">Review '+S.now+' now ▸</button></p>':'')}
 pg.addEventListener('click',function(e){if(e.target.closest('[data-mlopen]'))mlOpen();else if(e.target.closest('[data-mlgo]')){mlOpen();setTimeout(mlReview,30)}});
 
-window.__dpToday=function(){LIB=null;MLV=null;setToday(true)};
-tb.addEventListener('click',function(){LIB=null;MLV=null;setToday(true)});
-addEventListener('keydown',function(e){if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='Digit0'){e.preventDefault();LIB=null;MLV=null;setToday(true)}});
-addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='today'){LIB=null;MLV=null;setToday(true)}});
+window.__dpToday=function(){LIB=null;MLV=null;EXT=null;setToday(true)};
+tb.addEventListener('click',function(){LIB=null;MLV=null;EXT=null;setToday(true)});
+addEventListener('keydown',function(e){if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='Digit0'){e.preventDefault();LIB=null;MLV=null;EXT=null;setToday(true)}});
+addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='today'){LIB=null;MLV=null;EXT=null;setToday(true)}});
 addEventListener('storage',function(){if(todayOn)renderToday()});
 /* the app opens on Today, unless it was opened from an app shortcut (?open=…) */
 var viaShortcut=false;try{var nv=performance.getEntriesByType('navigation')[0];viaShortcut=!!(nv&&/[?&]open=/.test(nv.name))}catch(e){}

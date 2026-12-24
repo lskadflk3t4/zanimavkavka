@@ -108,8 +108,8 @@ if(M.ui)for(var k in M.ui)T[k]=M.ui[k];
 var IT=CFG.items,BYID={};IT.forEach(function(x){BYID[x.id]=x});
 var SECS=CFG.secs,SEC={};SECS.forEach(function(s){SEC[s.id]=s});
 var STORE=(function(){try{for(var w=window;;w=w.parent){if(w.__dpShell)return w.localStorage;if(w===w.parent)break}}catch(e){}return window.localStorage})();
-var KEY=M.key||'ruth-v1',S;var FID=M.f||'ruth';
-function load(){try{S=JSON.parse(STORE.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S!=='object')S={};S.it=S.it||{};S.o=S.o||{};S.log=S.log||{}}
+var FID=M.f||'ruth',OLDKEY=M.key||'ruth-v1',KEY='drillpack:'+FID+':'+OLDKEY,S;   /* under "drillpack:" like every drill, so it is synced, backed up and counted by Today */
+function load(){try{var raw=STORE.getItem(KEY);if(raw==null)raw=STORE.getItem(OLDKEY);S=JSON.parse(raw||'null')}catch(e){S=null}if(!S||typeof S!=='object')S={};S.it=S.it||{};S.o=S.o||{};S.log=S.log||{}}
 function save(){try{STORE.setItem(KEY,JSON.stringify(S))}catch(e){}}
 load();var O=S.o;if(!O.secs)O.secs=SECS.map(function(s){return s.id});if(!O.n)O.n=12;if(!O.lang)O.lang='both';if(O.nt==null)O.nt=1;if(O.tm==null)O.tm=0;
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

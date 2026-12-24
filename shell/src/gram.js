@@ -30,7 +30,8 @@ var LEVEL_ORDER={'1':1,'2':2,'3':3,'4':4,'5':5,'6':6,A1:1,A2:2,B1:3,B2:4,C1:5,C2
 
 /* which language is on screen: the open language group, else the drill's own id */
 function curF(){return body.classList.contains('dp-today')?null:stage.querySelector('iframe:not([hidden])')}
-function curLang(){var f=curF();if(!f)return null;
+var FORCE=null;   /* a card opened from "Find a word": no drill is open, the language comes with the card */
+function curLang(){if(FORCE)return FORCE;var f=curF();if(!f)return null;
   var g=(window.__dpGroups||[]).filter(function(x){return x.btn&&x.btn.getAttribute('aria-selected')==='true'})[0];
   if(g)for(var k in L)if(L[k].group===g.id)return k;
   var id=String(f.dataset.id||'');
@@ -306,11 +307,11 @@ function openG(){if(open)return;var lang=curLang();if(!lang)return;open=true;las
   else{fillSec(c);draw(!!sel)}
   setTimeout(function(){if(!open)return;if(matchMedia('(pointer:fine)').matches||sel)Q.focus();else $('#zgX').focus()},60)}
 function fillSec(d){SEC.innerHTML='<option value="">All topics ('+d.items.length+' cards)</option>'+d.data.s.map(function(s,i){return '<option value="'+i+'">'+(L[LANG].num?(i+1)+'. ':'')+esc(s.t)+' · '+s.i.length+'</option>'}).join('');SEC.value=S.sec}
-function closeG(fromPop){if(!open)return;open=false;ttsStop();back.hidden=true;
+function closeG(fromPop){if(!open)return;open=false;FORCE=null;ttsStop();back.hidden=true;
   if(fromPop!==true){try{if(history.state&&history.state.zg)history.back()}catch(e){}}
   fab.setAttribute('aria-expanded','false');fab.firstChild.textContent='💡';
   try{if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}catch(e){}}
-window.__dpGram={open:openG,close:closeG,go:function(id){openG();load(LANG).then(function(){setTimeout(function(){goTo(id)},50)})}};
+window.__dpGram={open:openG,close:closeG,go:function(id,lang){FORCE=lang||null;openG();load(LANG).then(function(){setTimeout(function(){goTo(id)},50)})}};
 window.__dpZhGram=window.__dpGram;
 /* keys: Alt+G (here and, forwarded, from inside a drill), Esc, / to search */
 function key(e){var alt=e.altKey&&!e.ctrlKey&&!e.metaKey;

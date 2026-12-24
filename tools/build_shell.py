@@ -2,8 +2,9 @@
 """Builds shell/app.js from the source files in shell/src (in this order) — the program's code outside the drills.
 One bundle on purpose: the parts run back to back exactly as before, with no timers firing in between.
 Edit the files in shell/src, then run:  python3 tools/build_shell.py   (and raise VERSION in sw.js)"""
-ORDER = ['media', 'drill-code', 'core', 'tags', 'desk', 'mobile', 'today', 'save', 'theme', 'side', 'phone-bar', 'phone-fold', 'display', 'gram', 'back']
-DESC = {'media': 'audio and video come from the audio site (zanimavkavka-audio)', 'drill-code': 'code and fonts injected into every drill', 'core': 'flags, tab groups, app shortcuts, keyboard mode, sync, language picker, storage, offline',
+ORDER = ['media', 'sound', 'drill-code', 'core', 'tags', 'desk', 'mobile', 'today', 'save', 'theme', 'side', 'phone-bar', 'phone-fold', 'display', 'gram', 'sound-button', 'progress', 'find', 'back']
+DESC = {'media': 'audio and video come from the audio site (zanimavkavka-audio)', 'sound': 'one sound on/off switch for everything (also injected into every drill)',
+        'sound-button': 'the speaker button in the bar', 'progress': 'the Progress page', 'find': 'the Find a word page', 'drill-code': 'code and fonts injected into every drill', 'core': 'flags, tab groups, app shortcuts, keyboard mode, sync, language picker, storage, offline',
         'tags': 'tags on every drill (skill, topic, session) for the filter chips',
         'desk': 'computer: Ctrl+K palette, keys, text size', 'mobile': 'phone: bars', 'today': 'navigation bar, Today, sessions, mistakes, pins, Listen library',
         'save': '"Save this recording" buttons',
@@ -19,11 +20,13 @@ MEDIA2 = json.dumps({'base': re.search(r"const MEDIA2_BASE='([^']+)'", _sw).grou
                      'files': json.loads(re.search(r'const MEDIA2_FILES=(\[.*?\]);', _sw, re.S).group(1))}, ensure_ascii=False)
 MEDIA2_PH = "/*@@MEDIA2@@*/{base:'',files:[]}"
 MEDIA = open('shell/src/media.js', encoding='utf-8').read().strip().replace(MEDIA2_PH, MEDIA2)
+# every drill gets the media routing and the sound switch first
+MEDIA_IN_DRILLS = MEDIA + '\n;\n' + open('shell/src/sound.js', encoding='utf-8').read().strip()
 out = ['/* Language Drills — shell code. Built by tools/build_shell.py from shell/src/*.js; do not edit by hand. */']
 for n in ORDER:
     src = open(f'shell/src/{n}.js', encoding='utf-8').read().strip()
     # the theme engine is one source, used by the shell and (as a string) by every drill
-    src = src.replace('/*@@THEME_ENGINE@@*/', ENGINE).replace('/*@@THEME_ENGINE_STRING@@*/""', json.dumps(ENGINE)).replace('/*@@MEDIA_STRING@@*/""', json.dumps(MEDIA)).replace(MEDIA2_PH, MEDIA2)
+    src = src.replace('/*@@THEME_ENGINE@@*/', ENGINE).replace('/*@@THEME_ENGINE_STRING@@*/""', json.dumps(ENGINE)).replace('/*@@MEDIA_STRING@@*/""', json.dumps(MEDIA_IN_DRILLS)).replace(MEDIA2_PH, MEDIA2)
     out.append(f'\n/* ======================= {n}.js — {DESC[n]} ======================= */\n{src}\n;')
 open('shell/app.js', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('shell/app.js', sum(len(x) for x in out), 'chars')

@@ -309,7 +309,8 @@ function addCard(c){c.id='c'+Date.now().toString(36)+Math.random().toString(36).
   if(cards().some(x=>x.w===c.w&&x.r===c.r&&x.k===c.k))return false;cards().unshift(c);save();stats();return true}
 function dueCards(){const t=today();return cards().filter(c=>(c.srs||{}).d<=t)}
 function stats(){$('sDue').textContent=dueCards().length;$('sKnown').textContent=cards().filter(c=>(c.srs||{}).b>=3).length;$('sMiss').textContent=cards().length}
-window.__dpDue=()=>S?dueCards().length:0;
+window.__dpDue=()=>S?dueCards().length:null;
+window.__dpStartDue=()=>{if(!S||!dueCards().length)return false;go('log','rev');return true};
 function sentOf(text,frag){if(!text||!frag)return '';const i=text.indexOf(frag);if(i<0)return '';
   const re=L==='zh'?/[。！？!?\n]/:/[.!?\n]/;let a=i,b=i+frag.length;while(a>0&&!re.test(text[a-1]))a--;while(b<text.length&&!re.test(text[b]))b++;return text.slice(a,Math.min(text.length,b+1)).trim()}
 function tagType(s){s=String(s||'').toLowerCase();

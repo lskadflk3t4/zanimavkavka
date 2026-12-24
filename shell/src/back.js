@@ -30,7 +30,7 @@ addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='overlay')lamp(
   if(m.on){if(!st().dpOv)push(Object.assign({},st(),{dpOv:1}))}else if(st().dpOv)history.back()});
 /* Back or Forward: show the screen of that step */
 addEventListener('popstate',function(e){var s=e.state;if(!s||!ready)return;
-  if(s.dpHome){if(home()!==s.dpHome){var go=s.dpHome==='mlog'?window.__dpMlog:s.dpHome==='lib'?window.__dpLib:window.__dpToday;if(go)go()}return}
+  if(s.dpHome){if(home()!==s.dpHome){var h=s.dpHome;if(window.__dpPages&&window.__dpPages[h])window.__dpExt(h);else{var go=h==='mlog'?window.__dpMlog:h==='lib'?window.__dpLib:window.__dpToday;if(go)go()}}return}
   if(!s.dpTab||!D.getElementById('t-'+s.dpTab))return;
   if((home()||fid()!==s.dpTab)&&window.__dpOpenSec)window.__dpOpenSec(s.dpTab);
   try{var o=frame().contentWindow;if(!s.dpOv&&o.__dpOvClose)o.__dpOvClose()}catch(x){}

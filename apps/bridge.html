@@ -559,6 +559,16 @@ function askHeard(){var it=Q.items[Q.i],h=hitsOf(it)[0],lang=HEARD.recs[h[0]][0]
   Q.key=function(e){if(/^[1-4]$/.test(e.key)&&!done){choose(+e.key-1);return true}if(e.key===' '&&!done){playClip(h);return true}}}
 
 /* ---------- 8 · opened from Deutsch (Redemittel) or English C2 (phrasal verbs, collocations), or by a link ---------- */
+/* Today: reviews due (seen before, back now), new cards, and starting the review from there */
+var MINE={deredem:'rm',enpv:'pv',encol:'col'};
+/* Мосты itself counts the books whose own drill (Redemittel, Phrasal verbs, Collocations) has never been used, so nothing is counted twice */
+function dueSrc(){if(MINE[FID])return [MINE[FID]];var T=null;try{T=window.top.__dpStore}catch(e){}
+  return SOURCES.map(function(x){return x.id}).filter(function(id){if(!T||!T.keys)return true;for(var f in MINE)if(MINE[f]===id)return !T.keys('drillpack:'+f+':').length;return true})}
+function dueKeysOf(seen){var t=today(),A=dueSrc(),P=null;try{P=PST.get()}catch(e){}var R=P&&P.srs||S.srs;return Object.keys(R).filter(function(k){var r=R[k];return A.indexOf(k.split(':')[0])>=0&&!!r.r===seen&&r.d<=t})}
+window.__dpDue=function(){return dueKeysOf(true).length};
+window.__dpNew=function(){return dueKeysOf(false).length};
+window.__dpStartDue=function(){var k=dueKeysOf(true)[0],src=k?k.split(':')[0]:S.src,go=function(n){var b=document.getElementById('go');if(S.src===src&&S.mode==='cards'&&b&&CUR&&CUR.id===src){if(!b.disabled)b.click();return}if(n>0)setTimeout(function(){go(n-1)},150)};
+  S.sec='*';window.__dpJump(src+':cards');go(30);return true};
 window.__dpJump=function(sec){var p=String(sec||'').split(':');if(p[0]&&SOURCES.some(function(s){return s.id===p[0]})){if(p[1])S.mode=p[1];if(S.src!==p[0]){S.newSrc=0;S.src=p[0];save();pickSrc(p[0])}else{save();render()}}else if(p[0]){S.mode=p[0];save();render()}};
 
 /* ---------- router ---------- */
