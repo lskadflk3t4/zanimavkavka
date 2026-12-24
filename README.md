@@ -510,15 +510,16 @@ The two tasks of the writing part of the level 2 and level 3 papers, limited to 
 
 Data: `python3 tools/zhzi/build.py` writes `zhzi-data.json` (needs `pip install jieba pypinyin`). Parts and stroke drawings come from Make Me a Hanzi (see 部首 below), words and levels from `hsk-official.json`, English from the HSK 1–4 trainer's dictionary; `tools/zhzi/sentences.txt` holds the official and hand-written sentences.
 
-### HSK 样卷 · Sample papers (中文 → 播客, recordings 078–081)
+### HSK 样卷 · Sample papers (中文 → 播客, recordings 078–084)
 
-The listening tests of the official sample papers for levels 1, 2, 3 and 4, complete with the announcements, as a new group at the end of 播客 and as a category in the Listening library. They work like every other recording: text that follows the audio, pinyin and English, tap-a-word cards, word list (the paper's words of its own level and above), gap-fill.
+The listening tests of the official sample papers for levels 1, 2, 3, 4, 5, 6 and 7–9 (082–084 added later on 24 December 2026), complete with the announcements, as a new group at the end of 播客 and as a category in the Listening library. They work like every other recording: text that follows the audio, pinyin and English, tap-a-word cards, word list (the paper's words of its own level and above), gap-fill.
 
-- **Questions** are the printed choices of the paper with the answers of the official key: 10 for level 1, 10 for level 2, 20 for level 3 and all 32 for level 4. The items that ask for a picture (it is only in the printed paper) have no question.
+- **Questions** are the printed choices of the paper with the answers of the official key: 10 for level 1, 10 for level 2, 20 for level 3, all 32 for level 4, all 35 for level 5 and all 40 for levels 6 and 7–9. The items that ask for a picture (it is only in the printed paper) have no question. In the levels 7–9 paper the ten sentences to judge are true / false / not mentioned questions, and the six answers written by hand are open questions with the key's answer.
 - The text is the machine transcript of the audio, corrected against the printed paper and the answer key by reading, not by ear. A name or a small word may differ from what is said, and who speaks is not marked. The source files are `tools/hsk3/listen/hskN.txt` (one line per sentence: Chinese | English, the choices below); `python3 tools/hsk3/listen/build.py` puts the times on them and writes the episodes. Correct a line there and run it again.
-- The audio is `audio-6/078.webm` … `081.webm` in zanimavkavka-audio2.
-- Not added: the listening audio of levels 5, 6 and 7–9 and the speaking recordings (the plan covers levels 1–4 and has no speaking section).
-- These four recordings are not in 语料 · Real speech or 句子, so the exam announcements do not turn up in those drills.
+- The audio is `audio-6/078.webm` … `084.webm` in zanimavkavka-audio2.
+- Words the bundle's dictionaries did not have (about 740 for levels 5–9) take their card from CC-CEDICT (`pip install pinyin` brings the file) or from `tools/hsk3/listen/glosses.txt`. An episode that already exists is not rebuilt unless you name it: `python3 tools/hsk3/listen/build.py 080`.
+- Not added: the speaking recordings of levels 3–6 and the levels 7–9 interpreting recording (the plan has no speaking section).
+- These recordings are not in 语料 · Real speech or 句子, so the exam announcements do not turn up in those drills.
 
 ## 同音字 Homophones (中文 → 同音字)
 

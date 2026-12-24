@@ -15,12 +15,16 @@ For each paper there are two files here:
       text | English              a spoken line of the item
       ? text | English            the spoken question (or, in level 1 part 2, the question to reply to)
       A text * | English          a printed choice; * marks the answer of the key
+      ?? text | English           a question that is only printed, not spoken (level 6 part 1)
+      W answer | English          the key's answer to a question that is answered in writing (levels 7–9)
+      S 3 〇 text | English | why  a printed sentence to judge: √ agrees, × does not, 〇 not mentioned (levels 7–9 part 1)
       { … }                       a passage with its questions, repeated as a whole when items are played twice
 The script puts the times of the machine transcript onto the proofread lines (the two texts are lined up character by character),
 adds pinyin and the word cut for the tap-a-word cards, takes each paper's words of its own level and above as its word list
 (by hsk-official.json), and turns the printed choices into the Questions of the recording. Items that need the paper's pictures
 have no question. It then writes the episodes into podcast-data.json / podcast-lex.json and lists them in apps/zhpod.html.
-Only episodes with the ids given in the hskN.txt files are written; every other episode is left exactly as it is."""
+Only new episodes are written: one that is already in podcast-data.json is left exactly as it is, unless its id is given
+(python3 tools/hsk3/listen/build.py 080) or --all is passed. Every other 播客 episode is never touched."""
 import json, os, re, sys, unicodedata
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -49,6 +53,26 @@ if os.path.exists(gp):
             w, py, en = [x.strip() for x in line.split('|')]
             if w.startswith('@'): w = w[1:]; NAMES.add(w)
             GLOSS[w] = (py, en); jieba.add_word(w, 300000)
+# CC-CEDICT, for the words the bundle's own dictionaries do not have yet (pip install pinyin brings the file along)
+CED = {}
+try:
+    import gzip, pinyin as _pk
+    for line in gzip.open(os.path.join(os.path.dirname(_pk.__file__), 'cedict.txt.gz'), 'rt', encoding='utf-8'):
+        m = re.match(r'^(\S+) (\S+) \[(.*?)\] /(.+)/', line)
+        if not m: continue
+        g = [x for x in m.group(4).split('/') if x and not x.startswith(('CL:', 'variant of', 'old variant', 'see ', 'surname '))]
+        g = [re.sub(r'\S+\|(\S+?)\[[^\]]*\]', r'\1', re.sub(r'\[[A-Za-z0-9: ]+\]', '', x)).strip() for x in g]
+        if g: CED.setdefault(m.group(2), []).extend(g[:3])
+except Exception as e:
+    print('CC-CEDICT not found (pip install pinyin): new words will need tools/hsk3/listen/glosses.txt')
+def ced(w):
+    g = CED.get(w)
+    if not g: return ''
+    out = ''
+    for x in g[:3]:
+        if len(out) + len(x) > 70 and out: break
+        out = (out + '; ' + x) if out else x
+    return out
 def bare(s): return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn').replace(' ', '')
 def short(t, n=44):
     t = re.sub(r'\s*\((?:CL|classifier|also|pr\.|see|variant|abbr|Tw|coll|old|literary|fig|bound form)[^)]*\)', '', t or ''); t = re.sub(r'\[[^\]]*\]', '', t)
@@ -67,7 +91,7 @@ def gloss(w):
     if e and e.get('r'):
         r = sorted(e['r'], key=lambda x: (bare(x[0]) != bare(py), x[0][:1].isupper()))
         return r[0][0].replace(' ', '') if bare(r[0][0]) == bare(py) else py, short(r[0][1])
-    return py, ''
+    return py, ced(w)
 
 # ---------- standard announcements ----------
 NUM = {'一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10}
@@ -98,7 +122,7 @@ def auto_en(zh):
 # ---------- the proofread script → the lines as they are heard ----------
 def parse(path):
     meta = None; blocks = []; items = {}; out = []            # out: spoken lines in order
-    twice = False; grp = None; brace = False; cur = None; egn = 0
+    twice = False; grp = None; brace = False; cur = None; egn = 0; gid = 0; tfs = []
     def emit(d): d['b'] = len(blocks) - 1; out.append(d)
     def flush():
         nonlocal grp, brace
@@ -115,7 +139,7 @@ def parse(path):
         if s.startswith('## '):
             flush(); cur = None; blocks.append(s[3:].strip()); continue
         if s in ('x2', 'x1'): flush(); twice = s == 'x2'; continue
-        if s == '{': flush(); grp = []; brace = True; continue
+        if s == '{': flush(); grp = []; brace = True; gid += 1; continue
         if s == '}': flush(); cur = None; continue
         if s == 'eg':
             flush(); egn += 1; cur = 'eg%d' % egn; items[cur] = {'lines': [], 'opts': [], 'eg': 1}; grp = []; continue
@@ -125,12 +149,20 @@ def parse(path):
                 flush(); emit({'zh': k + '.', 'en': '', 'kind': 'num', 'item': k, 'first': True}); grp = []
             else: grp.append({'zh': k + '.', 'en': '', 'kind': 'num', 'item': k})
             cur = k; items[cur] = {'lines': [], 'opts': []}
-            if brace: items[cur]['passage'] = 1
+            if brace: items[cur]['passage'] = 1; items[cur]['g'] = gid
             continue
         if s.startswith('> '):
             flush(); cur = None; a = [x.strip() for x in s[2:].split('|')]
             en = a[1] if len(a) > 1 else auto_en(a[0]); assert en, '%s:%d no English for %s' % (path, n, a[0])
             emit({'zh': a[0], 'en': en, 'kind': 'say', 'item': None, 'first': True}); continue
+        m = re.match(r'^S (\d+) ([√×〇]) (.+)$', s)
+        if m:
+            a = [x.strip() for x in m.group(3).split('|')]
+            tfs.append({'n': m.group(1), 'a': {'√': 'T', '×': 'F', '〇': 'NM'}[m.group(2)], 'zh': a[0], 'en': a[1], 'why': a[2] if len(a) > 2 else '', 'g': gid}); continue
+        if s.startswith('?? ') and cur:
+            items[cur]['q'] = [x.strip() for x in s[3:].split('|')]; continue
+        if s.startswith('W ') and cur and '|' in s:
+            items[cur]['w'] = [x.strip() for x in s[2:].split('|')]; continue
         m = re.match(r'^([A-D]) (.+)$', s)
         if m and cur and '|' in s:
             a = [x.strip() for x in m.group(2).split('|')]; ok = a[0].endswith('*'); t = a[0].rstrip('*').strip()
@@ -139,13 +171,14 @@ def parse(path):
         a = [x.strip() for x in (s[2:] if q else s).split('|')]
         assert len(a) == 2 and a[1], '%s:%d needs "text | English": %s' % (path, n, s)
         d = {'zh': a[0], 'en': a[1], 'kind': 'q' if q else 'line', 'item': cur}
+        if brace: d['g'] = gid
         if grp is None: grp = []
         grp.append(d)
         if cur:
             if q: items[cur]['q'] = a
             else: items[cur]['lines'].append(a[0])
     flush()
-    return meta, blocks, items, out
+    return meta, blocks, items, out, tfs
 
 # ---------- times: line the proofread text up with the machine transcript, character by character ----------
 DIG = dict(zip('0123456789', '〇一二三四五六七八九'))
@@ -248,7 +281,7 @@ def toks(l):
     return out
 
 def build(script):
-    meta, heads, items, lines = parse(os.path.join(HERE, script))
+    meta, heads, items, lines, tfs = parse(os.path.join(HERE, script))
     lv = meta['level']; asr = os.path.join(HERE, 'HSK_%s_listening.txt' % lv)
     weak = align(lines, read_asr(asr))
     L = int(lv[0])
@@ -263,15 +296,21 @@ def build(script):
             if t is not None and HAN.search(w): lexneed.add(w)
         if l.get('first') and l['item'] and l['kind'] in ('line', 'q') and l['item'] not in pos: pos[l['item']] = l['at']
         if l.get('first') and l['kind'] == 'q': pos['q' + l['item']] = l['at']
+        if l.get('first') and l.get('g') and ('g', l['g']) not in pos: pos[('g', l['g'])] = l['at']
     # questions from the printed choices
-    mc = []
+    mc = []; opn = []
+    tf = [{'q': [None, None, t['zh'], py_line(t['zh']), '%s (item %s)' % (t['en'], t['n'])], 'a': t['a'], 'why': t['why'], 'at': pos.get(('g', t['g'])) or [0, 0]} for t in tfs]
     for k, it in items.items():
+        if it.get('w') and 'q' in it:
+            opn.append({'q': [None, None, it['q'][0], py_line(it['q'][0]), '%s (item %s)' % (it['q'][1], k)], 'ans': [it['w'][0], py_line(it['w'][0]).rstrip('.'), it['w'][1]],
+                        'at': pos.get(('g', it.get('g'))) or pos.get('q' + k) or [0, 0]})
+            continue
         if it.get('eg') or not it['opts'] or 'q' not in it: continue
         ans = [i for i, o in enumerate(it['opts']) if o[2]]; assert len(ans) == 1, (script, k, 'one answer needed')
         why = ''.join(it['lines']); why = why if 0 < len(why) <= 64 else ''
         mc.append({'q': [None, None, it['q'][0], py_line(it['q'][0]), '%s (item %s)' % (it['q'][1], k)],
                    'o': [[None, None, o[0], '' if re.fullmatch(r'[\d:年]+', o[0]) and not HAN.search(o[0].replace('年', '')) else py_line(o[0]).rstrip('.'), o[1]] for o in it['opts']],
-                   'a': ans[0], 'why': why, 'at': pos.get(k) or pos.get('q' + k) or [0, 0]})
+                   'a': ans[0], 'why': why, 'at': pos.get(('g', it.get('g'))) or pos.get(k) or pos.get('q' + k) or [0, 0]})
     # word list: the paper's own level and above, in the order heard (announcements left out)
     vocab = []; seen = set(); gaps = []
     for l in lines:
@@ -288,27 +327,34 @@ def build(script):
                 i = l['zh'].index(w); gaps.append([l['zh'][:i], w, l['zh'][i + len(w):], bare(py), l['b']])
     vocab = vocab[:150]
     if len(gaps) > 20: gaps = [gaps[round(i * (len(gaps) - 1) / 19)] for i in range(20)]       # spread over the whole paper
-    nq = len(mc); np_ = sum(1 for k, it in items.items() if not it.get('eg') and not it['opts'])
+    nq = len(mc) + len(opn) + len(tf); np_ = sum(1 for k, it in items.items() if not it.get('eg') and not it['opts'] and not it.get('w'))
     note = ('The listening test of the official HSK %s sample paper (new HSK, 2025), with every announcement, as it is played in the exam%s. '
-            'The questions under Questions are the printed choices of the paper with the answers of the official key%s. '
+            'The questions under Questions are the printed choices of the paper with the answers of the official key%s%s. '
             'The text is a machine transcript checked against the printed paper and the answer key, not against the ear, so a name or a small word may differ from what is said; '
             'who speaks is not marked. Times follow the machine transcript.') % (
         {'1': 'Level 1', '2': 'Level 2', '3': 'Level 3', '4': 'Level 4', '5': 'Level 5', '6': 'Level 6', '7-9': 'Levels 7–9'}[lv],
         '; every item is heard twice' if any(l.get('first') is False for l in lines) else '; every item is heard once',
-        ' (%d of the %d items; the other %d ask you to choose a picture, which is only in the paper)' % (nq, nq + np_, np_) if np_ else '')
+        ' (%d of the %d items; the other %d ask you to choose a picture, which is only in the paper)' % (nq, nq + np_, np_) if np_ else '',
+        '; the sentences to judge (true, false, not mentioned) and the questions answered in writing are there too' if tf or opn else '')
     ep = {'id': meta['id'], 'zh': meta['zh'], 'title': meta['title'], 'sub': 'HSK 样卷 · official sample paper · listening test · HSK %s' % lv.replace('-', '–'),
-          'kind': 'full', 'transcriptNote': note, 'blocks': blocks, 'vocab': vocab, 'gaps': gaps, 'quiz': {'tf': [], 'mc': mc, 'open': []}}
+          'kind': 'full', 'transcriptNote': note, 'blocks': blocks, 'vocab': vocab, 'gaps': gaps, 'quiz': {'tf': tf, 'mc': mc, 'open': opn}}
     return meta, ep, T, lexneed, weak, lines
 
 # ---------- write ----------
 scripts = sorted(f for f in os.listdir(HERE) if re.fullmatch(r'hsk[\d-]+\.txt', f))
 DATA = J('podcast-data.json'); new = []; report = []
+ONLY = [a for a in sys.argv[1:] if not a.startswith('-')]      # ids to build again, e.g. 080; --all builds every one
 for sc in scripts:
+    head = open(os.path.join(HERE, sc), encoding='utf-8').readline()[2:].split('|')
+    mid = head[0].strip()
+    if mid in DATA['p'] and '--all' not in sys.argv and mid not in ONLY:        # an episode that is already there stays exactly as it is
+        new.append({'id': mid, 'level': head[1].strip(), 'zh': head[2].strip(), 'title': head[3].strip()}); print(mid, ' kept as it is'); continue
     meta, ep, T, lexneed, weak, lines = build(sc)
     DATA['p'][meta['id']] = ep; DATA['t'][meta['id']] = T; new.append(meta)
     for w in sorted(lexneed):
         if w in LEX: continue
         if w in GLOSS: LEX[w] = {'r': [[GLOSS[w][0], GLOSS[w][1]]]}; continue
+        if ced(w): LEX[w] = {'r': [[gloss(w)[0], ced(w)]]}; continue
         parts = []; i = 0                                # cut into pieces the word cards know
         while i < len(w):
             for n in range(min(4, len(w) - i), 0, -1):
@@ -317,7 +363,7 @@ for sc in scripts:
         if parts and len(parts) > 1: LEX[w] = {'s': parts}
         else: report.append(w)
     dur = max(l['e'] for l in lines)
-    print('%s  %s  %d lines, %d questions, %d words, %d gaps, %.0f s%s' % (meta['id'], meta['zh'], len(lines), len(ep['quiz']['mc']), len(ep['vocab']), len(ep['gaps']), dur,
+    print('%s  %s  %d lines, %d questions, %d words, %d gaps, %.0f s%s' % (meta['id'], meta['zh'], len(lines), len(ep['quiz']['mc']) + len(ep['quiz']['tf']) + len(ep['quiz']['open']), len(ep['vocab']), len(ep['gaps']), dur,
           ('  · placed between neighbours: ' + ' / '.join(lines[k]['zh'][:14] for k in weak[:6]) + (' …' if len(weak) > 6 else '')) if weak else ''))
 if report: print('words without a card (add them to glosses.txt):', ' '.join(report))
 json.dump(DATA, open(os.path.join(ROOT, 'podcast-data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

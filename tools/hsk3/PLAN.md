@@ -14,12 +14,11 @@ what is there; keep Learn · Words · Listen · Write; phone (Samsung S25) and c
 | 5 | Mock exam, levels 2–4, timed, real section order | open: needs the paper PDFs (the picture items) |
 | 6 | Grammar coverage line on the Progress page; gaps filled for levels 2–4 | open |
 
-Also done on 24 Dec 2026: the listening tests of the sample papers for levels 1–4 are recordings 078–081 in 播客
-(group “HSK 样卷 · Sample papers”), made by `tools/hsk3/listen/build.py`.
+Also done on 24 Dec 2026: the listening tests of all seven sample papers (levels 1–6 and 7–9) are recordings 078–084
+in 播客 (group “HSK 样卷 · Sample papers”), made by `tools/hsk3/listen/build.py`.
 
-Not added, on purpose (levels 1–4 are the target, and there is no separate speaking section): the listening audio of
-levels 5, 6 and 7–9, the four speaking recordings (levels 3–6) and the levels 7–9 interpreting recording. To add a
-listening paper later: put its machine transcript (`HSK_n_listening.txt`) and a proofread `hskN.txt` into
+Not added, on purpose (there is no separate speaking section): the four speaking recordings (levels 3–6) and the
+levels 7–9 interpreting recording. To add another listening paper: put its machine transcript (`HSK_n_listening.txt`) and a proofread `hskN.txt` into
 `tools/hsk3/listen/`, the audio as `audio-6/0NN.webm` into zanimavkavka-audio2, and run the build.
 
 ## Files
