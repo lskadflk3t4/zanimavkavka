@@ -4,7 +4,7 @@
    closes only from the first one. On the phone the folded menu (phone-fold.js, v5f) is a step of its own. */
 (function(){
 if(!history.pushState)return;
-var D=document,stage=D.getElementById('stage'),ready=false,tm=0;if(!stage)return;
+var D=document,stage=D.getElementById('stage'),ready=false,tm=0,leaving=false,again=false;if(!stage)return;
 function st(){try{return history.state||{}}catch(e){return {}}}
 function home(){return D.body.classList.contains('dp-today')?(window.__dpPage?window.__dpPage():'today'):null}
 function frame(){return stage.querySelector('iframe:not([hidden])')}
@@ -27,9 +27,12 @@ addEventListener('message',function(e){var m=e.data;if(!m||m.dp!=='alt'||home()|
   if(m.kind)soon();else if(st().dpAlt&&st().dpTab===m.fid)history.back()});   /* left by its button or the menu: take its step away */
 /* a game or another full-screen layer inside a drill: Back closes it first */
 addEventListener('message',function(e){var m=e.data;if(m&&m.dp==='overlay')lamp();if(!m||m.dp!=='overlay'||home()||m.fid!==fid())return;
-  if(m.on){if(!st().dpOv)push(Object.assign({},st(),{dpOv:1}))}else if(st().dpOv)history.back()});
+  if(m.on){if(leaving)again=true;else if(!st().dpOv)push(Object.assign({},st(),{dpOv:1}))}else if(st().dpOv&&!leaving){leaving=true;again=false;history.back();setTimeout(function(){leaving=false},700)}});
 /* Back or Forward: show the screen of that step */
+/* a layer was closed by its own button and its step is being taken away (leaving): that Back must not close the next layer, which may
+   already be open (after the 59-second game "practise these words" opens a picture at once – it was closed again) */
 addEventListener('popstate',function(e){var s=e.state;if(!s||!ready)return;
+  if(leaving){leaving=false;if(again){again=false;try{if(frame().contentWindow.__dpOvClose&&!st().dpOv)push(Object.assign({},st(),{dpOv:1}))}catch(x){}}lamp();return}
   if(s.dpHome){if(home()!==s.dpHome){var h=s.dpHome;if(window.__dpPages&&window.__dpPages[h])window.__dpExt(h);else{var go=h==='mlog'?window.__dpMlog:h==='lib'?window.__dpLib:window.__dpToday;if(go)go()}}return}
   if(!s.dpTab||!D.getElementById('t-'+s.dpTab))return;
   if((home()||fid()!==s.dpTab)&&window.__dpOpenSec)window.__dpOpenSec(s.dpTab);

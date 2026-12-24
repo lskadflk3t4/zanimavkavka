@@ -74,3 +74,24 @@ Tippe jedes Wort im Bild an. Die anderen Übungen kommen, wenn du alle erkannt h
 Alle Wörter dieses Bildes erkannt ✓	Все слова этой картинки узнаны ✓
 Jetzt die anderen Übungen →	Теперь остальные упражнения →
 Zuerst alle Wörter des Bildes erkennen (练习 Üben)	Сначала узнай все слова картинки (Упражнения)
+'Dieses Bild hat kaum Wörter für '	'В этой картинке почти нет слов для '
+' – es zeigt alle seine Wörter.'	' – показаны все её слова.'
+'Gezeigt und gefragt: nur '	'Показываются и спрашиваются только: '
+' andere Dinge ohne Namen'	' других вещей без названия'
+'keine Wörter dieser Stufe'	'нет слов этого уровня'
+ Bildern haben Wörter dieser Stufe. Im Bild werden nur sie gezeigt und gefragt.</p>	 картинок есть слова этого уровня. На картинке показываются и спрашиваются только они.</p>
+': '+have+' von '	': в '+have+' из '
+['place','Orte'],['theme','Themen']	['place','Места'],['theme','Темы']
+['pair','Verwechselbar'],['in','Innen']	['pair','Похожие'],['in','Внутри']
+'</p><p class="muted">Wörter '+r(wl)+' · Sätze '	'</p><p class="muted">Слова '+r(wl)+' · Предложения '
+' · längste Serie 🔥'	' · лучшая серия 🔥'
+' Wörter gesehen · '+k+' gekonnt'	' слов увидено · '+k+' знаю'
+Abwechselnd ein Wort (mit Ton) und ein Satz mit Ort oder Hinweis: Tippe das Richtige im Bild an.	По очереди слово (со звуком) и предложение с местом или подсказкой: нажми на нужное на картинке.
+' Bestwert: '	' Рекорд: '
+Neues Bild erzeugen	Сделать новую картинку
+Welche Wörter das Bild zeigt	Какие слова показывает картинка
+' Wörter und Sätze im Bild antippen'	' нажимай слова и предложения на картинке'
+Vollbild und Zoom	Во весь экран и увеличение
+Probier 🔄 Neues Bild oder ein anderes Bild.	Попробуй 🔄 новую картинку или другое место.
+Probier 🔄 Neues Bild.	Попробуй 🔄 новую картинку.
+'Neues Bild'	'Новая картинка'

@@ -3671,7 +3671,7 @@ function memHelp(h){var parts=h.split('').filter(function(ch){return /[\u4e00-\u
     (ex?'<div class="hz" style="margin-top:4px">'+esc(ex[0])+'</div><small>'+toneHTML(ex[1]||'')+'<br>'+esc(ex[2]||'')+'</small>':'')+'<div><small>Оно скоро вернётся – пока ты не ответишь правильно три раза подряд.</small></div></div>'}
 /* ===== picture component (tap areas, full screen, pinch zoom) ===== */
 function Pic(host,inst,opt){opt=opt||{};var vb=inst.scene.vb||[0,0,1200,760];
-  host.innerHTML='<div class="picw"><svg class="pic" viewBox="'+vb.join(' ')+'" role="img" aria-label="'+esc(inst.scene.en)+'">'+renderScene(inst)+'<g class="lab"></g><g class="hl"></g><g class="hs"></g></svg><button class="fsb" type="button" title="Vollbild und Zoom" aria-label="Vollbild und Zoom">⛶</button></div>';
+  host.innerHTML='<div class="picw"><svg class="pic" viewBox="'+vb.join(' ')+'" role="img" aria-label="'+esc(inst.scene.en)+'">'+renderScene(inst)+'<g class="lab"></g><g class="hl"></g><g class="hs"></g></svg><button class="fsb" type="button" title="Во весь экран и увеличение" aria-label="Во весь экран и увеличение">⛶</button></div>';
   var wrap=$('.picw',host),svg=$('svg',host),hs=$('.hs',svg),hl=$('.hl',svg),lab=$('.lab',svg);
   var spots=inst.els.filter(function(e){return e.word&&!e.nohs&&e.box&&WORDS[e.word]}).sort(function(a,b){return b.box[2]*b.box[3]-a.box[2]*a.box[3]});
   /* small things get a bigger invisible tap area */
@@ -3839,7 +3839,7 @@ function openScene(id,mode,targets,seed){var sc=sceneById(id);var st=S.sc[id]=S.
 function renderSceneView(){var v=$('#v-scenes'),c=CUR,sc=c.inst.scene;
   v.innerHTML='<div class="shead"><button class="ghost" id="back">← Картинки</button><h2>'+esc(sc.place)+' '+py(sc.place)+' <small>'+esc(sc.en)+'</small></h2>'+
    '<div class="seg" role="group"><button data-m="explore">Смотреть</button><button data-m="quiz">Упражнения</button><button data-m="match">Пары</button><button data-m="say">说 Sprechen</button><button data-m="desc">描述 Beschreiben</button><button data-m="hear">听 Hören</button></div>'+
-   '<button class="ghost" id="newpic" title="Neues Bild erzeugen">🔄 Новая картинка</button></div><div class="sbody"><div id="picHost"></div><div id="panel" class="panel"></div></div>';
+   '<button class="ghost" id="newpic" title="Сделать новую картинку">🔄 Новая картинка</button></div><div class="sbody"><div id="picHost"></div><div id="panel" class="panel"></div></div>';
   $$('.seg button',v).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.m===c.mode));b.addEventListener('click',function(){c.mode=b.dataset.m;renderSceneView()})});
   $('#back',v).addEventListener('click',function(){CUR=null;drawScenes()});
   $('#newpic',v).addEventListener('click',function(){openScene(sc.id,c.mode,c.targets,Math.floor(Math.random()*1e9))});
@@ -4049,7 +4049,7 @@ function descRound(){var c=CUR,panel=$('#panel'),pic,i=0,log=[];
   pic=Pic($('#picHost'),c.inst,{onTap:function(){}});pic.labels(false);
   function mode(){return S.set.descMode||'auto'}
   function next(){pic.clear();if(pic.isFS())pic.exit();if(i>=q.length){pic.labels(true);return roundDone(panel,log,function(){openScene(c.inst.scene.id,'desc',c.targets,newSeed())},'Следующая картинка →',function(){c.mode='explore';renderSceneView()},'Dieses Bild erkunden')}show(q[i],null)}
-  if(!q.length){panel.innerHTML='<p class="hint">Zu diesem Bild gibt es keine Sätze zum Beschreiben. Probier 🔄 Neues Bild oder ein anderes Bild.</p>';return}
+  if(!q.length){panel.innerHTML='<p class="hint">Zu diesem Bild gibt es keine Sätze zum Beschreiben. Попробуй 🔄 новую картинку или другое место.</p>';return}
   function show(B,force){var typed=force?force==='type':mode()==='type'||(mode()==='auto'&&(status(B.h)==='known'||status(B.h)==='mastered')),helped=force==='tiles';
     var ans=B.tiles.join(''),bpy=B.tiles.map(tp).join(' '),canPy=B.tiles.every(function(t){return !!tp(t)});
     pic.clear();pic.mark(B.e);if(B.e2)pic.add(B.e2,'refr');if(B.e3)pic.add(B.e3,'refr');
@@ -4107,7 +4107,7 @@ function hearRound(){var c=CUR,panel=$('#panel'),pic,i=0,log=[],cur=null,voice=c
   var q=hearTasks(c.inst,c.targets);
   pic=Pic($('#picHost'),c.inst,{onTap:function(x,p){if(cur&&cur.tap)cur.tap(x,p)}});pic.labels(false);
   function next(){pic.clear();if(pic.isFS())pic.exit();cur=null;if(i>=q.length){pic.labels(true);return roundDone(panel,log,function(){openScene(c.inst.scene.id,'hear',c.targets,newSeed())},'Следующая картинка →',function(){c.mode='explore';renderSceneView()},'Dieses Bild erkunden')}show(q[i])}
-  if(!q.length){panel.innerHTML='<p class="hint">Zu diesem Bild gibt es keine Höraufgaben. Probier 🔄 Neues Bild.</p>';return}
+  if(!q.length){panel.innerHTML='<p class="hint">Zu diesem Bild gibt es keine Höraufgaben. Попробуй 🔄 новую картинку.</p>';return}
   function show(t){if(pic.want)pic.want({type:'hear',t:t});var text=sentOf(t.parts),pyt=pyOf(t.parts),k=0,peek=false,lock=false;
     panel.innerHTML='<div class="qh"><span class="qn">'+(i+1)+' / '+q.length+'</span><span class="qt">听一听 · Hören</span></div>'+
       '<div class="qp">'+(voice?spkB(text,true)+' <button class="ghost" id="slow">🐢 медленно</button>':'<span class="pybig">'+esc(pyt)+'</span>')+'</div>'+
@@ -4888,7 +4888,7 @@ function startGame(id){if(GAME)GAME.close();var one=id!=='all',app=$('#app'),sy=
     S.game=S.game||{};S.game.best=S.game.best||{};var old=gBest(id),rec=timed&&score>old;if(rec)S.game.best[id]=score;S.game.n=(S.game.n||0)+1;save();upd();
     var bad=log.filter(function(x){return !x.ok}),ws=uniqWords(bad.filter(function(x){return x.h&&PICT[x.h]}).map(function(x){return x.h})),wl=log.filter(function(x){return x.kind==='word'}),pl=log.filter(function(x){return x.kind==='phrase'});
     function r(a){return a.filter(function(x){return x.ok}).length+' / '+a.length}
-    msg.innerHTML='<div class="gbox gend"><h3>'+(!timed?'Раунд окончен':rec&&old?'Новый рекорд!':'Время вышло!')+'</h3><div class="gbig">'+score+'</div><p>'+(timed?'правильно за '+GSEC+' секунд · рекорд '+Math.max(score,old):'von '+log.length+' правильно · без времени')+'</p><p class="muted">Wörter '+r(wl)+' · Sätze '+r(pl)+(maxCo>2?' · längste Serie 🔥'+maxCo:'')+'</p>'+
+    msg.innerHTML='<div class="gbox gend"><h3>'+(!timed?'Раунд окончен':rec&&old?'Новый рекорд!':'Время вышло!')+'</h3><div class="gbig">'+score+'</div><p>'+(timed?'правильно за '+GSEC+' секунд · рекорд '+Math.max(score,old):'von '+log.length+' правильно · без времени')+'</p><p class="muted">Слова '+r(wl)+' · Предложения '+r(pl)+(maxCo>2?' · лучшая серия 🔥'+maxCo:'')+'</p>'+
       '<div class="row"><button type="button" class="pri" id="gagain">Сыграть ещё раз</button>'+(ws.length?'<button type="button" class="ghost" id="gprac">Fehler üben ('+ws.length+')</button>':'')+'<button type="button" class="ghost" id="gend">Готово</button></div>'+
       (bad.length?'<h4>Это было трудно</h4><ul class="grev">'+bad.map(function(x){return '<li>'+(canSpeak()?spkB(x.t):'')+'<div><span class="hz">'+esc(x.t)+'</span> <small>'+toneHTML(x.p)+'</small><br><small class="muted">'+esc(x.de)+(x.kind==='phrase'?' → <span class="hz">'+esc(x.a)+'</span> '+esc(WORDS[x.a]?W(x.a).p:''):'')+'</small></div></li>'}).join('')+'</ul>'+(wl.some(function(x){return !x.ok})?'<p class="muted">Die falschen Wörter stehen jetzt in deiner Fehlerliste. Dein Wiederholungsplan bleibt, wie er ist.</p>':''):(log.length?'<p>Всё правильно.</p>':''))+'</div>';
     msg.hidden=false;bindSpk(msg);$('#gagain',ov).addEventListener('click',begin);$('#gend',ov).addEventListener('click',close);var gp=$('#gprac',ov);if(gp)gp.addEventListener('click',function(){close();var tg={};ws.forEach(function(h){tg[h]=1});var sc=bestScene(tg);if(sc)openScene(sc.id,'quiz',tg,newSeed())});
@@ -4903,11 +4903,11 @@ function startGame(id){if(GAME)GAME.close();var one=id!=='all',app=$('#app'),sy=
 /* ---------- where it starts: a card above the pictures, a button on every picture ---------- */
 var drawScenes1=drawScenes;drawScenes=function(){drawScenes1();drawGameCard()};
 function drawGameCard(){var v=$('#v-scenes');if(!v||(CUR&&CUR.view==='scene')||$('.gcard',v))return;var g=$('.phgr',v)||$('.grid',v);if(!g)return;var b=gBest('all');
-  g.insertAdjacentHTML('beforebegin','<button type="button" class="gcard" id="gstart"><span class="gci" aria-hidden="true">⏱</span><span><b>'+(gTimed()?'Игра на 59 секунд':'Игра без времени')+'</b><small>Abwechselnd ein Wort (mit Ton) und ein Satz mit Ort oder Hinweis: Tippe das Richtige im Bild an.'+(!gTimed()?' Времени сколько угодно.':b?' Bestwert: '+b:'')+'</small></span><span class="gcp" aria-hidden="true">▶</span></button>');$('#gstart',v).insertAdjacentHTML('afterend','<button type="button" class="gtime" id="gtog" role="switch" aria-checked="'+gTimed()+'"><span>⏱ Игра на время <small>'+(gTimed()?'вкл. · 59 секунд':'выкл. · без отсчёта')+'</small></span><i></i></button>');
+  g.insertAdjacentHTML('beforebegin','<button type="button" class="gcard" id="gstart"><span class="gci" aria-hidden="true">⏱</span><span><b>'+(gTimed()?'Игра на 59 секунд':'Игра без времени')+'</b><small>По очереди слово (со звуком) и предложение с местом или подсказкой: нажми на нужное на картинке.'+(!gTimed()?' Времени сколько угодно.':b?' Рекорд: '+b:'')+'</small></span><span class="gcp" aria-hidden="true">▶</span></button>');$('#gstart',v).insertAdjacentHTML('afterend','<button type="button" class="gtime" id="gtog" role="switch" aria-checked="'+gTimed()+'"><span>⏱ Игра на время <small>'+(gTimed()?'вкл. · 59 секунд':'выкл. · без отсчёта')+'</small></span><i></i></button>');
   $('#gstart',v).addEventListener('click',function(){startGame('all')});$('#gtog',v).addEventListener('click',function(){gSetTime(!gTimed());$('#gtog',v).remove();$('#gstart',v).remove();drawGameCard();var g=$('#gtog',v);if(g)g.focus({preventScroll:true})})};
 var renderSceneView1=renderSceneView;renderSceneView=function(){renderSceneView1();var n=$('#newpic'),c=CUR;if(!n||!c||$('#gone'))return;if(gNamed(c.inst).length<3)return;n.insertAdjacentHTML('afterend','<button class="ghost" id="gone" title="59 Sekunden: abwechselnd Wörter und Sätze im Bild antippen">⏱ Игра на 59 секунд</button>');var go1=$('#gone');go1.addEventListener('click',function(){startGame(c.inst.scene.id)});
   go1.insertAdjacentHTML('afterend','<button class="ghost" id="gtog" aria-pressed="true"></button>');var t=$('#gtog');
-  function paint(){go1.textContent=(gTimed()?'⏱ ':'🎯 ')+gTitle();go1.title=(gTimed()?'59 секунд: по очереди':'Без времени: по очереди')+' Wörter und Sätze im Bild antippen';t.textContent='Время: '+(gTimed()?'вкл.':'выкл.');t.setAttribute('aria-pressed',String(gTimed()));t.title='Играть с обратным отсчётом или без него'}
+  function paint(){go1.textContent=(gTimed()?'⏱ ':'🎯 ')+gTitle();go1.title=(gTimed()?'59 секунд: по очереди':'Без времени: по очереди')+' нажимай слова и предложения на картинке';t.textContent='Время: '+(gTimed()?'вкл.':'выкл.');t.setAttribute('aria-pressed',String(gTimed()));t.title='Играть с обратным отсчётом или без него'}
   t.addEventListener('click',function(){gSetTime(!gTimed());paint()});paint()};
 (function(){var s=document.createElement('style');s.textContent=
  '.gcard{appearance:none;width:100%;display:flex;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:16px;padding:14px 16px;margin:0 0 14px;cursor:pointer;font:inherit}.gcard>span:nth-child(2){flex:1;min-width:0}.gcard b{display:block;font-size:1.08rem}.gcard small{color:var(--muted);font-size:.88rem;line-height:1.35;display:block;margin-top:2px}.gci{font-size:1.9rem;line-height:1}.gcp{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;flex:none}'+
@@ -4945,7 +4945,7 @@ var wordCardW=wordCard;wordCard=function(h,e,inst){var s=wordCardW(h,e,inst);
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-inside]');if(!b||!CUR||!CUR.inst)return;var from=CUR.inst.scene.id;openScene(b.dataset.inside,'explore');CUR.from=from;renderSceneView()});
 var renderSceneViewX=renderSceneView;renderSceneView=function(){renderSceneViewX();var c=CUR;if(!c||!c.inst)return;var sc=c.inst.scene,v=$('#v-scenes'),b=$('#back',v);
   if(sc.inside&&b){var par=sceneById(c.from||sc.parent),n=b.cloneNode(true);b.replaceWith(n);n.textContent='← '+par.place;n.title='Zurück: '+par.en;n.addEventListener('click',function(){openScene(par.id,'explore')})}
-  var np=$('#newpic',v);if(np&&!$('#wbandS',v)&&!sc.static&&!sc.ft){np.insertAdjacentHTML('afterend','<select id="wbandS" class="ghost" title="Welche Wörter das Bild zeigt" aria-label="Wörter im Bild">'+WBANDS.map(function(x,i){return '<option value="'+i+'"'+(i===wBand()?' selected':'')+'>'+x+'</option>'}).join('')+'</select>');
+  var np=$('#newpic',v);if(np&&!$('#wbandS',v)&&!sc.static&&!sc.ft){np.insertAdjacentHTML('afterend','<select id="wbandS" class="ghost" title="Какие слова показывает картинка" aria-label="Wörter im Bild">'+WBANDS.map(function(x,i){return '<option value="'+i+'"'+(i===wBand()?' selected':'')+'>'+x+'</option>'}).join('')+'</select>');
     $('#wbandS',v).addEventListener('change',function(){wSetBand(+this.value)})}};
 var WBANDS=['Все слова','Уровень 1–3','Уровень 4–5','Уровень 6–9'];
 function wSetBand(b){S.set.band=b;save();var c=CUR;if(c&&c.view==='scene'&&c.inst&&!TODAY){var from=c.from;openScene(c.inst.scene.id,c.mode,c.targets,newSeed());CUR.from=from;if(from)renderSceneView()}else if(!c)drawScenes()}
@@ -5107,7 +5107,7 @@ Pic=function(host,inst,opt){if(!PH())return PicWide(host,inst,opt);opt=opt||{};
 function phIc(id,ic,lb,cls){return '<button type="button" class="phi '+(cls||'')+'" id="'+id+'" aria-label="'+lb+'" title="'+lb+'">'+ic+'</button>'}
 function phBar(){if(!PH()||!CUR||CUR.view!=='scene')return;var v=$('#v-scenes'),sh=$('.shead',v),td=$('.todaybar',v);
   if(sh&&!$('.phb',v)){var sc=CUR.inst.scene,m=PHMODES.filter(function(x){return x[0]===CUR.mode})[0]||PHMODES[0];
-    sh.insertAdjacentHTML('beforebegin','<div class="phb">'+phIc('phBack',ICB,'Назад к картинкам')+'<div class="pht"><b class="hz">'+esc(sc.place)+'</b><small>'+(S.set.py&&WORDS[sc.place]&&W(sc.place).p?toneHTML(W(sc.place).p)+' · ':'')+esc(sc.en)+'</small></div>'+phIc('phZoom',ICZ,'Увеличить картинку')+phIc('phNew',ICN,'Neues Bild')+
+    sh.insertAdjacentHTML('beforebegin','<div class="phb">'+phIc('phBack',ICB,'Назад к картинкам')+'<div class="pht"><b class="hz">'+esc(sc.place)+'</b><small>'+(S.set.py&&WORDS[sc.place]&&W(sc.place).p?toneHTML(W(sc.place).p)+' · ':'')+esc(sc.en)+'</small></div>'+phIc('phZoom',ICZ,'Увеличить картинку')+phIc('phNew',ICN,'Новая картинка')+
       '<button type="button" class="phm" id="phMode" aria-haspopup="dialog"><span class="hz">'+m[1]+'</span> '+m[2]+ICD+'</button></div>');
     $('#phBack').onclick=function(){$('#back').click()};$('#phNew').onclick=function(){$('#newpic').click()};$('#phMode').onclick=phSheet}
   else if(td&&!$('.phi',td)&&!td.closest('#panel')){td.classList.add('phd');$('#tstop',td).insertAdjacentHTML('beforebegin',($('#picHost',v)?phIc('phZoom',ICZ,'Увеличить картинку'):'')+phIc('phMore','⋯','Einstellungen'));$('#phMore').onclick=phSheet}
@@ -5147,7 +5147,7 @@ var openSceneW=openScene;openScene=function(a,b,c,d){if(!(CUR&&CUR.view==='scene
 var startGameW=startGame;startGame=function(id){PHO=false;startGameW(id);if(!PH())return;var iv=setInterval(function(){if(!GAME){clearInterval(iv);setTimeout(phSync,350)}},200)};
 PHQ.addEventListener&&PHQ.addEventListener('change',function(){if(PH()&&CUR&&CUR.view==='scene'&&$('#v-scenes .shead')&&!TODAY)renderSceneView();phSync()});
 /* ---------- the picture list: groups, two columns ---------- */
-var PHG=[['place','Orte'],['theme','Themen'],['a','Уровень 1–3'],['b','Уровень 4–5'],['c','Уровень 6–9'],['pair','Verwechselbar'],['in','Innen']];
+var PHG=[['place','Места'],['theme','Темы'],['a','Уровень 1–3'],['b','Уровень 4–5'],['c','Уровень 6–9'],['pair','Похожие'],['in','Внутри']];
 function phGroup(id){if(/^in_/.test(id))return 'in';if(/^w_/.test(id))return id.slice(-1);if(/^(look_|sound|familytree)/.test(id))return 'pair';return id==='weather'||(GROOMS.indexOf(id)>=0&&id!=='body')?'place':'theme'}
 var drawScenesW=drawScenes;drawScenes=function(){if(!PH()||(CUR&&CUR.view==='scene')){drawScenesW();return}
   var all=SCENES,g=S.set.phGrp||'place';SCENES=all.filter(function(s){return phGroup(s.id)===g});try{drawScenesW()}finally{SCENES=all}
@@ -5811,6 +5811,56 @@ var FNAMB=[['没','没有','不','别'],['常','经常','总是','一直','有�
     show()}
 })();
 /*</zhv-func>*/
+/*<zhv-level>*/
+/* ===== The word level and the real pictures (December 2026) =====
+   The buttons "Wörter in den Bildern: Alle · Уровень 1–3 · Уровень 4–5 · Уровень 6–9" were made for the drawn rooms, which are drawn again with
+   other things. Since the places show real pictures, the buttons changed nothing there. Now, with a level chosen:
+   - a real picture shows and asks only its words of that level (the other things stay in the picture, without a name);
+     words being reviewed on purpose always stay. A picture with fewer than three words of the level shows all its words and says so;
+   - "Neues Bild" prefers the pictures of the place with most words of the level;
+   - the list counts each place by the words of the level, and places without such words are greyed and moved to the end;
+   - the level can be changed inside a real picture too (computer: the select beside "Neues Bild"; phone: the menu of the picture). */
+(function(){
+if(typeof generate!=='function'||generate._lv||typeof wInB!=='function')return;
+function lvWords(e){return [e.word,e.t==='person'?e.actW:null].filter(function(w){return w&&WORDS[w]})}
+function lvCut(inst,band,foc){if(!inst||!inst.ftp||!band||inst._lv)return inst;inst._lv=1;var out=[],keep=0;
+  inst.els.forEach(function(e){if(e.nohs||!(e.t==='sp'||e.t==='person'))return;var ws=lvWords(e);if(!ws.length)return;
+    if(ws.some(function(w){return wInB(w,band)||foc[w]}))keep++;else out.push(e)});
+  if(keep<3){inst.lvNone=1;return inst}
+  out.forEach(function(e){e.nohs=1;e.offband=1});inst.lvCut=out.length;
+  var c={};inst.els.forEach(function(e){if(e.t==='sp'&&e.word&&!e.nohs)c[e.word]=(c[e.word]||0)+1});
+  inst.els.forEach(function(e){if(e.t==='sp'&&!e.nohs&&e.word&&c[e.word]===1&&!e.amb&&!e.uniq)e.uniq=true});return inst}
+var generateLv=generate;
+generate=function(scene,seed,focus){var band=wBand(),foc={};(focus||[]).forEach(function(w){foc[w]=1});
+  if(!band||!scene.ft||!scene.ft.length||(typeof TODAY!=='undefined'&&TODAY))return generateLv(scene,seed,focus);
+  var f2=focus&&focus.length?focus:(SCENEWORDS[scene.id]||[]).filter(function(w){return wInB(w,band)});
+  return lvCut(generateLv(scene,seed,f2),band,foc)};
+generate._lv=1;
+/* inside a picture: the level select for real pictures too, and a line when the picture has no words of the level */
+var renderSceneViewLv=renderSceneView;
+renderSceneView=function(){renderSceneViewLv();var c=CUR,v=$('#v-scenes');if(!c||!c.inst||!v||TODAY)return;var sc=c.inst.scene,np=$('#newpic',v);
+  if(np&&!$('#wbandS',v)&&sc.ft&&sc.ft.length){np.insertAdjacentHTML('afterend','<select id="wbandS" class="ghost" title="Какие слова показывает картинка" aria-label="Wörter im Bild">'+WBANDS.map(function(x,i){return '<option value="'+i+'"'+(i===wBand()?' selected':'')+'>'+x+'</option>'}).join('')+'</select>');
+    $('#wbandS',v).addEventListener('change',function(){wSetBand(+this.value)})}
+  var old=$('.lvnote',v);if(old)old.remove();var band=wBand();if(!band||!c.inst.ftp)return;var host=$('#panel',v),row=np&&np.parentNode,wide=!document.body.classList.contains('zvs')&&row&&row!==v;if(!host)return;
+  (wide?row:host).insertAdjacentHTML(wide?'afterend':'beforebegin','<p class="lvnote">'+(c.inst.lvNone?'В этой картинке почти нет слов для '+esc(WBANDS[band])+' – показаны все её слова.':'Показываются и спрашиваются только: '+esc(WBANDS[band])+(c.inst.lvCut?' · '+c.inst.lvCut+' других вещей без названия':''))+'</p>')};
+if(typeof phSheet==='function'){var phSheetLv=phSheet;
+  phSheet=function(){phSheetLv();var c=CUR;if(typeof PHS==='undefined'||!PHS||!c||!c.inst||TODAY||$('.wband',PHS)||!$('#v-scenes .shead'))return;var sc=c.inst.scene;if(!sc.ft||!sc.ft.length)return;var a=$('.phacts',PHS);if(!a)return;
+    a.insertAdjacentHTML('beforebegin','<div class="wband"><span>Слова на картинке</span>'+WBANDS.map(function(x,i){return '<button type="button" data-b="'+i+'" aria-pressed="'+(i===wBand())+'">'+(i?x:'Все')+'</button>'}).join('')+'</div>')}}
+/* the list: count by the level, grey what has nothing of it */
+function lvList(){var v=$('#v-scenes');if(!v||(CUR&&CUR.view==='scene'))return;var band=wBand(),wb=$('.wband',v),old=$('.lvsum',v);if(old)old.remove();
+  var cards=$$('.scard',v);if(!band){cards.forEach(function(b){b.classList.remove('lvoff')});return}
+  var have=0,tot=0,grid=null,off=[];
+  cards.forEach(function(b){var ws=(SCENEWORDS[b.dataset.id]||[]).filter(function(w){return wInB(w,band)}),s=0,k=0;ws.forEach(function(h){var st=status(h);if(st!=='new')s++;if(st==='known'||st==='mastered')k++});
+    var pc=$('.pc',b),bars=$$('.bar i',b);b.classList.toggle('lvoff',!ws.length);if(ws.length){have++;tot+=ws.length}else off.push(b);
+    if(pc)pc.textContent=ws.length?s+' / '+ws.length+' слов увидено · '+k+' знаю':'нет слов этого уровня';
+    if(bars[0])bars[0].style.width=(ws.length?Math.round(s/ws.length*100):0)+'%';if(bars[1])bars[1].style.width=(ws.length?Math.round(k/ws.length*100):0)+'%'});
+  off.forEach(function(b){if(b.parentNode)b.parentNode.appendChild(b)});
+  if(wb)wb.insertAdjacentHTML('afterend','<p class="lvsum">'+esc(WBANDS[band])+': в '+have+' из '+cards.length+' картинок есть слова этого уровня. На картинке показываются и спрашиваются только они.</p>')}
+var drawScenesLv=drawScenes;drawScenes=function(){drawScenesLv();try{lvList()}catch(e){}};
+var st=document.createElement('style');st.textContent='.lvsum,.lvnote{margin:-4px 0 12px;font-size:.85rem;color:var(--muted);line-height:1.4}.lvnote{margin:0 0 8px}.scard.lvoff{opacity:.45}body.zvs .lvnote{margin:4px 10px;font-size:.8rem}';
+document.head.appendChild(st);
+})();
+/*</zhv-level>*/
 /*<rubild2>*/
 /* ===== Русский · Картинки, part 2: Russian questions (gender, plural, where, what are they doing …), Russian voice ===== */
 voices=function(){try{var vs=speechSynthesis.getVoices();VOICE=vs.filter(function(v){return /ru[-_]RU/i.test(v.lang)})[0]||vs.filter(function(v){return /^ru/i.test(v.lang)})[0]||null}catch(e){}};
