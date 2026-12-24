@@ -2434,6 +2434,7 @@ function pAnswer(mode,key,rec,ok,val){
 }
 function pLog(mode,c,n){PG.log.push({d:pDay(),ts:Date.now(),m:mode,c,n});if(PG.log.length>200)PG.log=PG.log.slice(-200);pSave();updBadge();}
 const dueKeys=()=>{const tn=pToday();return Object.keys(PG.sr).filter(k=>PG.sr[k].due<=tn&&PG.items[k]).sort((a,b)=>PG.sr[a].due-PG.sr[b].due);};
+window.__dpStartDue=()=>{const ks=dueKeys().slice(0,15);if(!ks.length)return false;S.mode='miss';save();renderTabs();renderSettings();newItem();mqStart(ks);return true};   /* Today → Review */
 const missKeys=()=>Object.keys(PG.miss).filter(k=>PG.items[k]);
 function missBadge(){
   const d=dueKeys().length,n=missKeys().length;

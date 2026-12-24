@@ -785,6 +785,7 @@ function renderMiss(){
   s2.appendChild(ml);
   p.replaceChildren(...parts);
 }
+window.__dpStartDue=()=>{const ks=dueKeys().slice(0,15);if(!ks.length)return false;const tb=document.getElementById('tab-miss');if(tb)tb.click();startReview(ks);return true};   /* Today → Review */
 function startReview(ids){
   if(!ids.length)return;
   newRound(ids);renderMiss();

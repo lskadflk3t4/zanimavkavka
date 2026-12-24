@@ -148,6 +148,9 @@ const isDue=id=>{const r=got(id);return r.due>0&&r.due<=today()};
 const known=id=>got(id).lv>=2;
 const get=u=>fetch(BASE+u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 function shell(){try{for(let w=window;;w=w.parent){if(w.__dpOpenRec)return w;if(w===w.parent)break}}catch(e){}return null}
+/* Today: reviews due (seen before, back now), new cards, and starting the review from there */
+window.__dpDue=()=>D?D.t.filter(t=>isDue(t.id)).length:null;
+window.__dpStartDue=()=>{const nx=D&&nextUp();if(!nx||!nx.due)return false;openT(nx.t,nx.s);return true};
 function stats(){const k=D.t.map(t=>t.id);$('sDue').textContent=k.filter(isDue).length;$('sKnown').textContent=k.filter(known).length;$('sMiss').textContent=k.reduce((n,i)=>n+got(i).weak.length,0)}
 
 /* ---------- the device's Chinese voice (for the short versions; the main texts have real audio) ---------- */

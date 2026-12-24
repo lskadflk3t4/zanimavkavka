@@ -400,5 +400,8 @@ addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey&&e.key
   if(e.key==='['||e.key===']'){if(inBox)return;const i=TABS.findIndex(t=>t[0]===S.tab);const j=(i+(e.key===']'?1:-1)+TABS.length)%TABS.length;e.preventDefault();go(TABS[j][0]);return}
   if(KEYH){if(inBox&&!(e.key==='Enter'))return;KEYH(e)}});
 stats();go(S.tab);
+/* Today: reviews due (seen before, back now), new cards, and starting the review from there */
+window.__dpDue=srsDue;
+window.__dpStartDue=()=>{S.o.pm='cards';S.o.pc='all';save();go('phr');return true};
 </script>
 </body></html>

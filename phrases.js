@@ -635,5 +635,8 @@ addEventListener('storage',()=>{refreshBadge();markSaved()});
 addEventListener('dp-marks',()=>{refreshBadge();markSaved()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshBadge()});
 refreshBadge();markSaved();
-window.__phr={open:openDeck,mode:setMode,search,all,load,exp:exportCSV};
+window.__phr={open:openDeck,mode:setMode,search,all,load,exp:exportCSV,
+  due:()=>all().filter(r=>r.srs&&r.srs.n&&isDue(r)).length,fresh:()=>all().filter(r=>!r.srs||!r.srs.n).length};
+/* Аудирование has no word-card drill of its own: Today counts its saved phrases here */
+if(APP==='rul'&&!window.__dpDue){window.__dpDue=window.__phr.due;window.__dpNew=window.__phr.fresh;window.__dpStartDue=()=>{openDeck('review');return true}}
 })();

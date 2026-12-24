@@ -682,5 +682,12 @@ function sync(){const g=sig();if(g===lastSig)return;lastSig=g;const before=new S
 addEventListener('storage',sync);addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,2500);
 TAGS.setOnChange(v=>{if(v==='list'){if(VIEW==='list')list();return}build(v==='learn'?'all':'due');show('learn')});
 lastSig=sig();build('due');show('learn');
+/* Today: reviews due (seen before, back now), new cards, and starting the review from there */
+const phrN=n=>{try{return window.__phr&&window.__phr[n]?window.__phr[n]():0}catch(e){return 0}};
+function seenDue(){refresh();return Object.keys(W).filter(k=>st(k).n&&isDue(k)).sort((a,b)=>st(a).d-st(b).d)}
+window.__dpDue=()=>seenDue().length+phrN('due');
+window.__dpNew=()=>Object.keys(W).filter(k=>{const s=st(k);return !s.a&&!s.n}).length+phrN('fresh');
+window.__dpStartDue=()=>{const ks=seenDue();if(!ks.length&&phrN('due')){window.__phr.open('review');return true}
+  show('learn');if(ks.length){mode='due';Q=FCS.cut(ks);qi=0;shown=false;hintOn=OPT.hint;sess={ok:0,no:0}}else build('due');learn();return true};
 </script>
 </body></html>

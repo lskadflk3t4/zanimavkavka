@@ -42,7 +42,7 @@ function recentIds(){var o={};try{o=JSON.parse(lg(UK)||'{}')||{}}catch(e){}var P
 function nameOf(id){return window.__dpNameOf?window.__dpNameOf(id):id}
 function viewSw(cls){var v=view();return '<div class="v3view '+(cls||'')+'" role="group" aria-label="Arrange the menu"><button type="button" data-view="lang" aria-pressed="'+(v==='lang')+'">By language</button><button type="button" data-view="type" aria-pressed="'+(v==='type')+'">By drill type</button></div>'}
 function searchBox(cls){return '<input type="search" class="v3q '+(cls||'')+'" data-q="1" placeholder="Find a drill · #tag" aria-label="Find a drill by name or #tag" value="'+esc(QS)+'">'}
-function go(id){if(id==='mlog'){if(window.__dpMlog)window.__dpMlog();return}if(/^lib:/.test(id)){if(window.__dpLib)window.__dpLib(id.slice(4));return}var t=T(id);if(t)t.click()}
+function go(id){if(/^ext:/.test(id)){if(window.__dpExt)window.__dpExt(id.slice(4));return}if(id==='mlog'){if(window.__dpMlog)window.__dpMlog();return}if(/^lib:/.test(id)){if(window.__dpLib)window.__dpLib(id.slice(4));return}var t=T(id);if(t)t.click()}
 /* ---------- v6: a star on every drill (pin from anywhere), the Listen library per language ---------- */
 function pinsNow(){return window.__dpPins?window.__dpPins():[]}
 function star(id,nm){var on=pinsNow().indexOf(id)>=0;return '<button type="button" class="v3st" data-star="'+esc(id)+'" aria-pressed="'+on+'" title="'+(on?'Unpin':'Pin to Today')+'" aria-label="'+(on?'Unpin ':'Pin ')+esc(nm||id)+'">'+(on?'★':'☆')+'</button>'}
@@ -83,7 +83,8 @@ function listHTML(c,cl){var h='';
 var TICON={grammar:'📐',preps:'🔗',conn:'🧩',words:'🗂',listen:'🎧',real:'🎙',write:'✍',natural:'🗣',findfix:'🔍',cross:'🌉',other:'•'};
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
   var tb=T('today'),pg=window.__dpPage?window.__dpPage():'today';h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&pg==='today')+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog" aria-current="'+(!c&&pg==='mlog')+'"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button>'+
-    '<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&pg==='lib')+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button><div class="v3sep"></div>';
+    '<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&pg==='lib')+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button>'+
+    ['prog','find'].map(function(x){return '<button type="button" class="v3a v3x-'+x+'" data-go="ext:'+x+'" aria-current="'+(!c&&pg===x)+'"><span class="ic" aria-hidden="true">'+(x==='prog'?'🌱':'🔎')+'</span><span>'+(x==='prog'?'Progress':'Find a word')+'</span></button>'}).join('')+'<div class="v3sep"></div>';
   var P=pinsNow(),R=recentIds(),by={};allDrills().forEach(function(d){by[d.id]=d});
   if(P.length)h+='<p class="v3h v3ph">Pinned</p>'+P.map(function(id){var d=by[id]||{id:id,name:nameOf(id),lang:''};return rowD(d,c,false)}).join('');
   if(R.length)h+='<p class="v3h">Recent</p>'+R.map(function(id){return rowD(by[id],c,false)}).join('');
@@ -120,7 +121,8 @@ function dirList(openId){var c=cur(),h='';
 function dirHTML(openId,cls){var h='<div class="v3dir'+(cls?' '+cls:'')+'">';
   var P=pinsNow(),R=recentIds(),by={};allDrills().forEach(function(d){by[d.id]=d});
   if(R.length)h+='<div class="v3dl v3rec"><div class="v3dr"><b>Recent</b><div class="v3rows">'+R.map(function(id){var d=by[id];return '<div class="v3r"><button type="button" class="v3c" data-go="'+esc(id)+'">'+esc(d.name)+(d.lang?' <small class="v3lg">'+esc(d.lang)+'</small>':'')+'</button>'+star(id,d.name)+'</div>'}).join('')+'</div></div></div>';
-  h+='<div class="v3dl"><button type="button" class="v3one v3libtop" data-go="lib:"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span><small>中文 · Deutsch · Русский ›</small></button></div>';
+  h+='<div class="v3dl"><button type="button" class="v3one v3libtop" data-go="lib:"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span><small>中文 · Deutsch · Русский ›</small></button></div>'+
+    '<div class="v3two"><button type="button" data-go="ext:prog"><span aria-hidden="true">🌱</span> Progress</button><button type="button" data-go="ext:find"><span aria-hidden="true">🔎</span> Find a word</button></div>';
   h+=viewSw('v3view-m')+searchBox('v3q-m')+'<div class="v3dres">'+dirList(openId)+'</div>';
   return h+'</div>'}
 var back=D.getElementById('lpkBack');

@@ -2875,6 +2875,8 @@ check=function(){
 };
 /* tab badge: items due for review today */
 const pgDue=()=>{const tn=pgTn();return Object.keys(PG.items).filter(k=>PG.items[k].due<=tn).sort((a,b)=>PG.items[a].due-PG.items[b].due);};
+window.__dpDue=()=>pgDue().length;   /* Today counts these and starts the review */
+window.__dpStartDue=()=>{const ks=pgDue().slice(0,15);if(!ks.length)return false;S.mode='miss';save();renderTabs();renderSettings();rvStart(ks,'Today’s review');return true};
 function pgTabs(){const b=document.querySelector('.tab[data-mode="miss"]');if(!b)return;
   const old=b.querySelector('.cnt');if(old)old.remove();const n=pgDue().length;
   if(n){const s=document.createElement('span');s.className='cnt';s.textContent=n;s.title=n+' due for review today';b.firstChild.after(s);}}
