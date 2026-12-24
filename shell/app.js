@@ -106,6 +106,72 @@ const DP_UP="(function(){\n/* ===== interface upgrade (Nov 2026), inside every d
 const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH(){try{for(var w=window;;w=w.parent){if(w.__dpShell)return w;if(w===w.parent)break}}catch(e){}return null}\nvar sh=SH(),touch=matchMedia('(pointer:coarse)').matches;\n/* --- 3. compact score panels on phones (French / English drills) --- */\nvar css='@media (max-width:640px){header.top.wrap{flex-wrap:nowrap!important;align-items:center!important;gap:8px 12px!important;padding-top:10px!important;padding-bottom:10px!important;margin-bottom:12px!important}'+\n 'header.top.wrap .eyebrow,header.top.wrap .sub{display:none!important}header.top.wrap>div:first-child{min-width:0;flex:1}'+\n 'header.top.wrap h1{font-size:1.1rem!important;line-height:1.2!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+\n 'header.top.wrap .stats{flex-wrap:nowrap!important;gap:10px!important}header.top.wrap .stat{min-width:0!important;text-align:center}'+\n 'header.top.wrap .stat b{font-size:.95rem!important}header.top.wrap .stat span{font-size:8.5px!important;letter-spacing:.03em!important}}'+\n/* 6. keyboard action row */\n '.dp-kbrow{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(250,251,250,.97);border-top:1px solid rgba(0,0,0,.12);box-shadow:0 -6px 14px -10px rgba(0,0,0,.35)}'+\n '.dp-kbrow[hidden]{display:none}.dp-kbrow button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid #2f7a5f;background:#fff;color:#2f7a5f;font:700 15px system-ui,sans-serif;touch-action:manipulation}'+\n '.dp-kbrow button.pri{background:#2f7a5f;color:#fff}'+\n '@media (prefers-color-scheme:dark){.dp-kbrow{background:rgba(28,36,34,.97)}.dp-kbrow button{background:#1c2422;color:#6cc4a0;border-color:#6cc4a0}.dp-kbrow button.pri{background:#6cc4a0;color:#0f1a15}}'+\n/* 13. e-ink */\n 'html.dp-eink{filter:grayscale(1) contrast(1.1)!important;--line:#555;--rule:#555;--rule-strong:#000;--muted:#2a2a2a;--stick:#ddd}'+'html.dp-eink body{background:#fff!important}'+'html.dp-eink [aria-pressed=\"true\"],html.dp-eink [aria-selected=\"true\"],html.dp-eink [aria-current=\"page\"]{border:2px solid #000!important;font-weight:800!important}'+'html.dp-eink input:not([type=checkbox]):not([type=radio]):not([type=range]),html.dp-eink textarea,html.dp-eink select{border:2px solid #000!important;background:#fff!important;color:#000!important}'+'html.dp-eink button,html.dp-eink .chip,html.dp-eink .tile,html.dp-eink .btn{border-color:#000!important}'+'html.dp-eink details,html.dp-eink .sheet,html.dp-eink .card,html.dp-eink .panel,html.dp-eink .answer{border-color:#444!important}'+'html.dp-einkhtml.dp-eink *,html.dp-eink *::before,html.dp-eink *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;text-shadow:none!important}'+\n 'html.dp-eink .ok,html.dp-eink .correct,html.dp-eink [class*=\"ok\"]{font-weight:700}html.dp-eink .bad,html.dp-eink .mark-bad{text-decoration:line-through}';\n/* phones: everything 10% smaller so more of the task fits on screen */\ncss='@media (max-width:640px){html{zoom:.9}}'+css;\nvar st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).appendChild(st);\n/* 13. e-ink: follow the shell's setting */\nfunction eink(on){var r=document.documentElement;r.classList.toggle('dp-eink',!!on);if(on)r.setAttribute('data-theme','light');else if(r.getAttribute('data-theme')==='light'&&r.dataset.dpEinkSet)r.removeAttribute('data-theme');if(on)r.dataset.dpEinkSet='1'}\ntry{if(sh&&sh.__dpEink)eink(true)}catch(e){}\naddEventListener('message',function(e){var m=e.data;if(m&&m.dp==='eink'){eink(m.on);[].forEach.call(document.querySelectorAll('iframe'),function(f){try{f.contentWindow.postMessage(m,'*')}catch(x){}})}});\n/* 6. action row above the on-screen keyboard (only when the drill's own Check button is out of view) */\nif(touch){\n var CHECK=/^(check( all)?|corriger|prüfen|vérifier|проверить|检查)/i,HINT=/^(hint|indice|tipp|подсказка|提示)/i,NEXT=/^(next|weiter|suivant|далее|下一|skip|passer|überspringen|пропуст|new one|nouvelle)/i;\n function vis(b){if(!b||b.disabled||b.closest('.dp-kbrow'))return false;var r=b.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(b).visibility!=='hidden'}\n function inView(b){var r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}\n function find(re){var bs=document.querySelectorAll('button,[role=button]');for(var i=0;i<bs.length;i++){var t=(bs[i].textContent||'').replace(/\\s+/g,' ').trim();if(t.length<30&&re.test(t)&&vis(bs[i]))return bs[i]}return null}\n var row=document.createElement('div');row.className='dp-kbrow';row.hidden=true;\n function mk(label,re,pri){var b=document.createElement('button');b.type='button';b.textContent=label;if(pri)b.className='pri';\n  b.addEventListener('mousedown',function(e){e.preventDefault()});b.addEventListener('touchstart',function(e){},{passive:true});\n  b.addEventListener('click',function(e){e.preventDefault();var t=find(re);if(t)t.click();if(window.__dpAct)window.__dpAct();setTimeout(upd,60)});b._re=re;return b}\n var bH=mk('Hint',HINT),bN=mk('Next ›',NEXT),bC=mk('Check',CHECK,true);row.append(bH,bN,bC);\n function field(el){return !!el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|range|color|file)$/i.test(el.type)))}\n function upd(){var f=field(document.activeElement);if(!f){row.hidden=true;return}\n  var c=find(CHECK);var needed=!c||!inView(c);\n  bC.hidden=!c;bH.hidden=!find(HINT);bN.hidden=!find(NEXT);\n  row.hidden=!needed||(bC.hidden&&bH.hidden&&bN.hidden);}\n function attach(){if(!row.isConnected&&document.body)document.body.appendChild(row)}\n addEventListener('focusin',function(){attach();setTimeout(upd,350)});addEventListener('focusout',function(){setTimeout(upd,200)});\n addEventListener('resize',function(){setTimeout(upd,120)});addEventListener('scroll',function(){if(!row.hidden||field(document.activeElement))upd()},{passive:true});\n}\n\n/* --- calm typing on phones: while a text field has focus, only the browser itself moves the page.\n   The drill's and the bundle's own \"bring the box into view\" scrolls fight with the keyboard and make the page jump. --- */\nif(touch){\n var root=document.documentElement,typingNow=false;\n function isF(el){return !!el&&(el.tagName==='TEXTAREA'||el.isContentEditable||(el.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|range|color|file)$/i.test(el.type)))}\n document.addEventListener('focusin',function(e){if(isF(e.target)){typingNow=true;root.classList.add('dp-typing')}},true);\n ['touchstart','pointerdown'].forEach(function(t){document.addEventListener(t,function(e){var x=e.target&&e.target.closest?e.target.closest('input,textarea,[contenteditable]'):null;if(isF(x)){typingNow=true;root.classList.add('dp-typing')}},{capture:true,passive:true})});\n document.addEventListener('focusout',function(e){typingNow=isF(e.relatedTarget);if(!typingNow)setTimeout(function(){if(!isF(document.activeElement)){typingNow=false;root.classList.remove('dp-typing')}},120)},true);\n var oSIV=Element.prototype.scrollIntoView,oSB=window.scrollBy,oST=window.scrollTo,holdUntil=0;\n function blocked(){return (typingNow&&isF(document.activeElement))||Date.now()<holdUntil}\n Element.prototype.scrollIntoView=function(){if(blocked())return;return oSIV.apply(this,arguments)};\n window.scrollBy=function(){if(blocked())return;return oSB.apply(window,arguments)};\n window.scrollTo=function(){if(blocked())return;return oST.apply(window,arguments)};\n /* keep the exercise card in one place: after Check / Next / Skip the card's top sits at the top of the screen,\n    and the drill's own \"jump to the feedback\" scrolls are skipped for that moment */\n var ANCH=['#sheet','#card','#panel .card','.sheet','.card'];\n function anchorEl(){for(var i=0;i<ANCH.length;i++){var c=document.querySelector(ANCH[i]);if(c){var r=c.getBoundingClientRect();if(r.width&&r.height)return c}}return null}\n var ACT=/^(check( all)?|corriger|prüfen|vérifier|проверить|检查|next|weiter|suivant|phrase suivante|next sentence|see results|voir les résultats|skip|passer|überspringen|пропустить|new one|nouvelle|show answer|answer|réponse|i don.t know)/i;\n function pin(){var c=anchorEl();if(!c)return;var t=c.getBoundingClientRect().top;if(Math.abs(t-8)>6){try{oSB.call(window,{top:Math.round(t-8),behavior:'auto'})}catch(x){oSB.call(window,0,Math.round(t-8))}}}\n function act(){if(!matchMedia('(max-width:820px)').matches||!anchorEl())return;holdUntil=Date.now()+1200;[60,250,600,1000].forEach(function(ms){setTimeout(pin,ms)})}\n document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,[role=button]');if(!b||b.closest('.dp-kbrow'))return;\n   var t=(b.textContent||'').replace(/\\s+/g,' ').trim();if(t.length<40&&ACT.test(t))act()},true);\n document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&isF(e.target))act()},true);\n window.__dpAct=act;\n /* instant green (tiles, der/die/das): when a tap completes the answer, anchor too */\n var DONE='.answer.ok,.feedback.ok,#fb .mark.ok,#fb .mark,.fb .mark,.feedback:not([hidden])';\n document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.chip[data-ci],.tile,#bank button,.bank button');if(!b)return;\n   var before=document.querySelectorAll(DONE).length;holdUntil=Date.now()+700;\n   setTimeout(function(){if(document.querySelectorAll(DONE).length>before)act()},320)},true);\n /* one small, final nudge if the box ended up hidden once the keyboard has settled */\n var settleT=0;function settle(){clearTimeout(settleT);settleT=setTimeout(function(){var el=document.activeElement;if(!typingNow||!isF(el))return;\n   var r=el.getBoundingClientRect(),vh=innerHeight;if(r.bottom>vh-90||r.top<0){try{oSB.call(window,0,Math.round(r.top-vh*0.35))}catch(x){}}},450)}\n addEventListener('resize',settle);document.addEventListener('focusin',function(e){if(isF(e.target))settle()},true);\n var tcss=document.createElement('style');\n tcss.textContent='@media (max-width:820px){html.dp-typing .bnav,html.dp-typing .player,html.dp-typing .log,html.dp-typing .helpbtn{display:none!important}html.dp-typing{scroll-behavior:auto!important}}';\n (document.head||document.documentElement).appendChild(tcss);\n}\n})();\n\n/* ===== desktop & keyboard layer (added): number keys for tiles, shared shortcuts, [ ] tabs, Alt+1…7 / Ctrl+K forwarding,\n   shortcut sheet, cursor placement, two-column layout on wide screens, text size, summary for the overview ===== */\n(function(){\nvar FID=window.__dpFID,KIND=String(FID||'').split('-')[0];\nfunction SH(){try{for(var w=window;;w=w.parent){if(w.__dpShell)return w;if(w===w.parent)break}}catch(e){}return null}\nvar sh=SH(),root=document.documentElement,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;\nfunction RLS(){try{return sh?sh.localStorage:null}catch(e){return null}}\nif(fine)root.classList.add('dp-kbd');\naddEventListener('keydown',function(e){if(!e.ctrlKey&&!e.metaKey)root.classList.add('dp-kbd')},true);\n/* ---------- styles ---------- */\nvar TWO={ru:[['#sheet','#fb']],de:[['#sheet','#fb']],fr:[['#sheet','#fb']],en:[['#sheet','#fb']],satz:[['#card','#fb']],\n  hsk:[['#panel .card .bw','.feedback'],['#panel .card .cw','.feedback']],wf:[['#card','#fb']],case:[['#card','#fb']],zhl:[['#bcard','.bld-res'],['#zr','.bld-res']]};\nvar WIDE={ru:'.wrap',de:'.wrap',fr:'.wrap',en:'.wrap',satz:'#app',hsk:'#app',wf:'.wrap',case:'.wrap',zhl:'.wrap:has(#bcard:not(:empty)) ,.wrap:has(#zr)'};\nvar css='html.dp-kbd [data-kn]{position:relative}'+\n 'html.dp-kbd [data-kn]::after{content:attr(data-kn);position:absolute;top:-8px;left:-8px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#2b7a5e;color:#fff;font:700 11px/18px system-ui,-apple-system,sans-serif;text-align:center;pointer-events:none;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.3);letter-spacing:0;text-transform:none}'+\n 'html.dp-kbd .used[data-kn]::after,html.dp-kbd [data-kn][disabled]::after,html.dp-kbd [data-kn][hidden]::after{display:none}'+\n 'html.dp-kbd :focus-visible{outline:3px solid #2b7a5e!important;outline-offset:2px!important}'+\n '.dp-sheet h3{margin:14px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2b7a5e}'+'html.dp-kused [data-kh]::after{content:attr(data-kh);position:absolute;right:-6px;bottom:-9px;padding:0 5px;height:16px;border-radius:5px;background:#fff;color:#4b5a54;border:1px solid #c9d2cd;font:600 10px/15px ui-monospace,Menlo,monospace;pointer-events:none;z-index:3;white-space:nowrap;letter-spacing:0;text-transform:none}'+'@media (hover:none),(pointer:coarse){html.dp-kused [data-kh]::after{display:none}}'+'.dp-cand{outline:3px solid #b5442f!important;outline-offset:2px}'+'#dp-buf{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:2147483100;background:#1b2421;color:#fff;border-radius:10px;padding:6px 14px;font:600 16px ui-monospace,Menlo,monospace;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}'+'.dp-ktoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483100;background:rgba(28,36,33,.9);color:#fff;border-radius:999px;padding:7px 15px;font:600 14px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .18s}'+'html.dp-tr input:focus,html.dp-tr textarea:focus{box-shadow:0 0 0 3px #3d5a99!important}'+'.dp-sheet-back{position:fixed;inset:0;z-index:2147483000;background:rgba(15,20,18,.5);display:grid;place-items:center;padding:16px}'+\n '.dp-sheet{width:min(560px,100%);max-height:88vh;overflow:auto;background:#fff;color:#1b2421;border-radius:16px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.3);font:14.5px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}'+\n '.dp-sheet h2{margin:0 0 4px;font-size:19px;text-transform:none;letter-spacing:0;color:inherit}.dp-sheet p{margin:0 0 10px;color:#5a6762}'+\n '.dp-sheet table{width:100%;border-collapse:collapse}.dp-sheet td{padding:5px 0;border-top:1px solid #e3e8e5;vertical-align:top}.dp-sheet td:first-child{width:42%;padding-right:10px;white-space:nowrap}'+\n '.dp-sheet kbd{display:inline-block;min-width:1.5em;text-align:center;font:600 12px/1.6 ui-monospace,Menlo,monospace;border:1px solid #c9d2cd;border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#f6f8f7;margin:0 1px}'+\n '.dp-sheet .x{float:right;border:1px solid #c9d2cd;background:#fff;border-radius:8px;min-height:34px;padding:0 12px;cursor:pointer;font:inherit}'+\n '@media (prefers-color-scheme:dark){html:not([data-theme=light]) .dp-sheet{background:#19211f;color:#e3ebe7}html:not([data-theme=light]) .dp-sheet p{color:#a9b8b1}html:not([data-theme=light]) .dp-sheet td{border-color:#2f3b37}html:not([data-theme=light]) .dp-sheet kbd{background:#24302c;border-color:#3d4b46;color:#e3ebe7}html:not([data-theme=light]) .dp-sheet .x{background:#19211f;color:#e3ebe7;border-color:#3d4b46}}';\nvar two='';(TWO[KIND]||[]).forEach(function(p){var C=p[0],F=p[1];\n  two+=C+'{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(300px,38%);column-gap:28px;align-items:start}'+\n   C+'>*{grid-column:1;min-width:0}'+C+'>'+F+'{grid-column:2;grid-row:1/span 60;position:sticky;top:12px;margin-top:0!important;max-height:calc(100vh - 24px);overflow:auto}'+\n   C+'::after{content:\"Feedback and the explanation appear here.\";grid-column:2;grid-row:1/span 60;align-self:start;color:#7a8781;font:14px/1.45 system-ui,sans-serif;border:1.5px dashed rgba(120,135,128,.45);border-radius:12px;padding:16px 18px}'+\n   C+':has(>'+F+':not(:empty):not([hidden]))::after{display:none}'});\nif(two)css+='@media (min-width:1280px) and (hover:hover){'+(WIDE[KIND]?WIDE[KIND]+'{max-width:min(1480px,96vw)!important}':'')+two+'}';\nvar st=document.createElement('style');st.id='dp-desk';st.textContent=css;(document.head||document.documentElement).appendChild(st);\n/* ---------- text size (set in the bundle header) ---------- */\nfunction zoom(){var f=1;try{var L=RLS();f=parseFloat(L&&L.getItem('drillpack:shell:zoom'))||1}catch(e){}\n  var base=innerWidth<=640?0.9:1,z=Math.round(base*f*100)/100;root.style.zoom=(z===base&&f===1)?'':String(z)}\nzoom();addEventListener('resize',zoom);addEventListener('message',function(e){if(e.data&&e.data.dp==='zoom')zoom()});\n/* ---------- helpers ---------- */\nfunction vis(el){if(!el||el.disabled||el.hidden)return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'}\nfunction isF(el){return !!el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||el.isContentEditable||(el.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|range|color|file|reset)$/i.test(el.type)))}\nfunction isText(el){return !!el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|)$/i.test(el.type||'')))}\nfunction first(sels){for(var i=0;i<sels.length;i++){var a=document.querySelectorAll(sels[i]);for(var j=0;j<a.length;j++)if(vis(a[j])&&!a[j].closest('.dp-sheet,.mg-back,.cfg:not([open])'))return a[j]}return null}\nfunction txt(b){return (b.textContent||'').replace(/\\s+/g,' ').trim()}\nfunction byText(res,not){var bs=document.querySelectorAll('button,[role=button]');for(var i=0;i<bs.length;i++){if(!vis(bs[i])||bs[i].closest('.dp-sheet,.mg-back,.dp-kbrow'))continue;var t=txt(bs[i]);if(t.length<40&&res.test(t)&&!(not&&not.test(t)))return bs[i]}return null}\nfunction fold(s){return String(s||'').toLowerCase().replace(/ß/g,'ss').replace(/ё/g,'е').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9\\u0400-\\u04ff\\u3400-\\u9fff]/g,'')}\nvar PLAYERK={zhl:1,zhl2:1,zhmy:1,zhpod:1,zhfog:1,zhalien:1,dehoer:1},CARDK={zhkarten:1,dekarten:1};\nvar LANG=/^(zh|hsk)/.test(KIND)?'zh':/^(de|satz)/.test(KIND)||KIND==='desatz'?'de':/^(ru|by|cu)$/.test(KIND)?KIND:'';\n/* ---------- what is on screen ---------- */\nvar TILES={satz:'#bank .tile',hsk:'#panel .bank .tile',zhl:'#bcard .bld-bank .tile,#zr .bld-bank .tile'};\nvar CHOICE={ru:'#sheet .chip[data-ci]',de:'#sheet .chip[data-ci]',hsk:'#panel .opts4 > button'};\nvar GTILES='#bank .tile,.bank .tile,.bld-bank .tile,.tiles:not(.ans) > .tile';\nvar GPLACED='#ans .tile,.ans .tile,.bld-ans .tile,.tiles.ans .tile';\nvar GCHOICE='.opts:not(.multi) > .opt,.zw-opts > button,.chip[data-ci],.opts4 > button,button[data-v=\"r\"],button[data-v=\"f\"],button[data-v=\"n\"],.rate > button[data-r]';\nfunction tiles(){var sel=TILES[KIND]||GTILES;var a=[].slice.call(document.querySelectorAll(sel)).filter(function(t){return !t.closest('.dp-sheet,.mg-back')});return a.some(vis)?a:null}\nfunction freeTiles(){var a=tiles();return a?a.filter(function(t){return vis(t)&&!t.classList.contains('used')&&!t.disabled}):[]}\nfunction placed(){return [].slice.call(document.querySelectorAll(GPLACED)).filter(vis)}\nfunction choiceGroups(){var sel=CHOICE[KIND]||GCHOICE,els=[].slice.call(document.querySelectorAll(sel)).filter(function(b){return vis(b)&&!b.closest('.dp-sheet,.mg-back,.cfg')});\n  var G=[];els.forEach(function(b){var p=b.closest('.q,.qcard,.card,.zw-card,[data-q]')||b.parentElement;var g=G.filter(function(x){return x.p===p})[0];if(!g){g={p:p,els:[]};G.push(g)}g.els.push(b)});return G}\nfunction curChoices(){var G=choiceGroups();if(!G.length)return null;if(G.length===1)return G[0].els;\n  var a=document.activeElement;for(var i=0;i<G.length;i++)if(a&&G[i].p.contains(a))return G[i].els;\n  /* several questions on the page: the first one on screen that still takes an answer */\n  var on=G.filter(function(g){var r=g.p.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-40});\n  var open=on.filter(function(g){return g.els.some(function(b){return !b.disabled})&&!g.els.some(function(b){return /\\b(ok|bad|correct|wrong|right|picked)\\b/.test(b.className)||b.getAttribute('aria-pressed')==='true'})});\n  return ((open[0]||on[0]||G[0]).els)}\nfunction list(){var t=tiles();if(t)return {kind:'tile',els:t};var c=curChoices();return c?{kind:'choice',els:c}:null}\nfunction player(){return PLAYERK[KIND]&&vis(document.getElementById('pm'))&&!tiles()}\nfunction audioEl(){var a=[].slice.call(document.querySelectorAll('audio'));return a.filter(function(x){return !x.paused})[0]||a.filter(function(x){return x.currentSrc})[0]||a[0]||null}\n/* ---------- buttons by meaning ---------- */\nvar RE={\n check:/^(check( all| answer)?|corriger|prüfen|vérifier|проверить|проверка|праверыць|检查|检查答案)$/i,\n next:/^(next|weiter|nächste|далее|дальше|следующ|suivant|phrase suivante|continuer|下一|继续|finish|fertig|see results|voir les résultats|ergebnis)/i,\n skip:/^(skip|überspringen|пропуст|passer|跳过)/i,\n hint:/^(hint|indice|tipp|подсказка|падказка|提示)/i,\n show:/^(show( answer)?|zeigen|lösung|voir la réponse|показать( ответ)?|паказаць|显示答案|答案)$/i,\n clear:/^(clear|leeren|löschen|effacer|очистить|ачысціць|清除)$/i,\n back:/^(←|‹)\\s|^(back|zurück|назад|retour|返回)$/i\n};\nvar A={\n check:function(){return first(['#b-check','#chk','#ck','#go','#start','#check','#mq-go','#bcard [data-a=\"check\"]','#zr [data-z=\"check\"]','[data-a=\"check\"]'])||byText(RE.check)},\n next:function(){return first(['#nx','#nextBtn','#next','#bcard [data-a=\"next\"]','#zr [data-z=\"next\"]'])||byText(RE.next,RE.skip)},\n skip:function(){return first(['#sk','#skip','#skipBtn','#mq-skip'])||byText(RE.skip)||A.next()},\n clear:function(){return first(['#b-clear','#cl','#clr','#bcard [data-a=\"clear\"]','#zr [data-z=\"clear\"]'])||byText(RE.clear)},\n show:function(){return first(['#b-reveal','#sh','#shw','#showBtn','#show','#bcard [data-a=\"show\"]','#zr [data-z=\"show\"]'])||byText(RE.show)||byText(/^(show answer|voir la réponse|lösung|показать ответ|显示答案)/i)},\n hint:function(){return first(['#hint','#hintBtn','#hintb','#ht','#mq-hint','[data-a=\"hint\"]'])||byText(RE.hint)},\n back:function(){return first(['#bk','#back','#pBack','#quit','#exitrv'])||byText(RE.back)},\n play:function(){return first(['#pl','#bcard .pb','#zr .pb','.card .pb','#panel .card .prompt .spk','#panel .card .spk','#card .spk','#sheet .spk','button.play'])},\n whole:function(){return first(['#whole'])||byText(/^▶?\\s*(ganzen abschnitt|whole (line|section)|整句)/i)},\n flip:function(){return first(['[data-a=\"flip\"]'])},\n no:function(){return first(['.grade [data-a=\"no\"]'])},\n yes:function(){return first(['.grade [data-a=\"yes\"]'])}\n};\nwindow.__dpA=A;window.__dpList=list;\nfunction press(b){if(!b)return false;b.click();return true}\nvar toastEl;function toast(t){if(!toastEl){toastEl=document.createElement('div');toastEl.className='dp-ktoast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl)}\n  toastEl.textContent=t;toastEl.style.opacity='1';clearTimeout(toastEl._t);toastEl._t=setTimeout(function(){toastEl.style.opacity='0'},900)}\nfunction tablist(){var lf=document.querySelector('[role=tablist][data-dp-lifted]'),tl=lf||[].slice.call(document.querySelectorAll('[role=tablist]')).filter(vis)[0];if(!tl)return null;var t=[].slice.call(tl.querySelectorAll('[role=tab]')).filter(lf?function(x){return !x.hidden&&x.style.display!=='none'}:vis);return t.length?t:null}\nfunction stepTab(d){var t=tablist();if(!t)return false;var i=t.findIndex(function(x){return x.getAttribute('aria-selected')==='true'||x.getAttribute('aria-current')==='page'||x.classList.contains('on')});\n  var n=t[(Math.max(0,i)+d+t.length)%t.length];if(n){n.click();try{n.focus({preventScroll:true})}catch(e){}toast(txt(n))}return true}\nfunction toShell(m){try{if(sh&&sh!==window)sh.postMessage(m,'*')}catch(e){}}\n/* ---------- speed ---------- */\nfunction speed(d){var s=document.getElementById('spd');\n  if(s&&s.tagName==='SELECT'){var i=Math.max(0,Math.min(s.options.length-1,s.selectedIndex+d));if(i!==s.selectedIndex){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}));s.dispatchEvent(new Event('input',{bubbles:true}))}toast('Speed '+s.options[i].text);return true}\n  var ch=[].slice.call(document.querySelectorAll('[data-o=\"rate\"]'));if(ch.length){ch.sort(function(a,b){return +a.dataset.v-+b.dataset.v});var k=ch.findIndex(function(b){return b.getAttribute('aria-pressed')==='true'});var n=ch[Math.max(0,Math.min(ch.length-1,(k<0?ch.length-1:k)+d))];n.click();toast('Speed '+txt(n));return true}\n  var a=[].slice.call(document.querySelectorAll('audio'));if(!a.length)return false;var r=Math.round(Math.max(0.5,Math.min(1.5,(a[0].playbackRate||1)+d*0.1))*100)/100;a.forEach(function(x){x.playbackRate=r;x.defaultPlaybackRate=r});toast('Speed '+r+'×');return true}\n/* ---------- listening players: lines ---------- */\nfunction lineStarts(){var s=[];try{if(typeof LINES!=='undefined'&&LINES&&LINES.length)s=LINES.map(function(L){return +L.s})}catch(e){}\n  if(!s.length)[].forEach.call(document.querySelectorAll('.pb[data-s],.ln[data-s]'),function(b){if(vis(b))s.push(+b.dataset.s)});\n  s=s.filter(function(x){return !isNaN(x)}).sort(function(a,b){return a-b});return s.filter(function(x,i){return i===0||x!==s[i-1]})}\nfunction lineBtnAt(t){var best=null,bd=1e9;[].forEach.call(document.querySelectorAll('.pb'),function(b){if(!vis(b))return;var s=b.dataset.s!=null?+b.dataset.s:null;\n  if(s==null){var ln=b.closest('.ln');if(ln&&ln.dataset.k!=null)try{s=+LINES[+ln.dataset.k].s}catch(e){}}if(s==null)return;var d=Math.abs(s-t);if(d<bd){bd=d;best=b}});return bd<0.05?best:null}\nfunction stepLine(d){var au=audioEl();if(!au)return false;var S=lineStarts();if(!S.length)return false;var t=au.currentTime,target=null;\n  if(d>0){for(var i=0;i<S.length;i++)if(S[i]>t+0.3){target=S[i];break}}else{for(var j=S.length-1;j>=0;j--)if(S[j]<t-1.2){target=S[j];break}if(target==null)target=S[0]}\n  if(target==null)return true;\n  if(au.paused){var b=lineBtnAt(target);if(b){b.click();b.scrollIntoView({block:'center',behavior:'smooth'});return true}}\n  try{au.currentTime=Math.max(0,target-0.05)}catch(e){}if(au.paused){var pm=document.getElementById('pm');if(pm)pm.click();else au.play()}return true}\nfunction replayLine(){var au=audioEl();var cur=document.querySelector('.ln.live .pb,.ln.cur .pb,.pb.on');if(cur){cur.click();return true}\n  if(!au)return false;var S=lineStarts(),t=au.currentTime,s=null;for(var i=S.length-1;i>=0;i--)if(S[i]<=t+0.05){s=S[i];break}if(s==null)return false;var b=lineBtnAt(s);if(b){b.click();return true}try{au.currentTime=s}catch(e){}return true}\n/* ---------- tiles: type the start of a word ---------- */\nvar buf='',bufT=0,eat='',lastPlace=0;\nfunction tileKey(t){if(!t._dpk){var py=t.dataset.py||t.getAttribute('data-py')||'';var s=t.querySelector('.py,small,rt');if(!py&&s)py=s.textContent;t._dpk={a:fold(t.textContent),p:fold(py),i:fold(py.split(/[\\s'’-]+/).map(function(x){return x.charAt(0)}).join(''))}}return t._dpk}\nfunction cands(q){return freeTiles().filter(function(t){var k=tileKey(t);return (k.a&&k.a.indexOf(q)===0)||(k.p&&k.p.indexOf(q)===0)||(k.i&&q.length>1&&k.i.indexOf(q)===0)})}\nfunction paintCands(c){[].forEach.call(document.querySelectorAll('.dp-cand'),function(x){x.classList.remove('dp-cand')});(c||[]).forEach(function(x){x.classList.add('dp-cand')});\n  var tip=document.getElementById('dp-buf');if(!buf){if(tip)tip.remove();return}if(!tip){tip=document.createElement('div');tip.id='dp-buf';document.body.appendChild(tip)}tip.textContent=buf+(c&&c.length?'  ·  '+c.length:'  ·  –')}\nfunction resetBuf(){buf='';paintCands(null)}\nfunction placeTile(t){var k=tileKey(t);eat=(k.a.indexOf(buf)===0?k.a:k.p.indexOf(buf)===0?k.p:'').slice(buf.length);lastPlace=Date.now();resetBuf();t.click()}\nfunction typeLetter(ch){clearTimeout(bufT);\n  if(eat&&Date.now()-lastPlace<1500&&fold(ch)===eat.charAt(0)){eat=eat.slice(1);lastPlace=Date.now();return true}eat='';\n  var q=buf+fold(ch);var c=cands(q);if(!c.length&&buf){toast('No block starts with “'+q+'”');return true}\n  buf=q;if(c.length===1){placeTile(c[0]);return true}\n  paintCands(c);bufT=setTimeout(resetBuf,1800);return true}\n/* ---------- typing helpers ---------- */\nfunction setVal(el,start,end,str){el.setRangeText(str,start,end,'end');el.dispatchEvent(new Event('input',{bubbles:true}))}\nvar conv=null;/* last automatic change, undone by Backspace */\nvar UML={a:'ä',o:'ö',u:'ü',A:'Ä',O:'Ö',U:'Ü',s:'ß'};\nvar TONE={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};\nfunction toneSyl(s,n){s=s.replace(/v|u:/g,'ü').replace(/V|U:/g,'Ü');if(n===5||n===0)return s;var low=s.toLowerCase(),i=-1;\n  if(low.indexOf('a')>=0)i=low.indexOf('a');else if(low.indexOf('e')>=0)i=low.indexOf('e');else if(low.indexOf('ou')>=0)i=low.indexOf('o');else{for(var k=low.length-1;k>=0;k--)if('iouü'.indexOf(low[k])>=0){i=k;break}}\n  if(i<0)return s;var c=low[i],m=TONE[c];if(!m)return s;var r=m[n-1];if(s[i]!==c)r=r.toUpperCase();return s.slice(0,i)+r+s.slice(i+1)}\nvar PYF=/^(hsk|zhl|zhl2|zhmy|zhpod|zhfog|zhalien|zhsent|zhprep|zhpat|zhkou|zhv|zhkarten)$/;\nfunction pinyinField(el){var h=((el.placeholder||'')+' '+(el.getAttribute('aria-label')||'')+' '+(el.lang||'')).toLowerCase();return PYF.test(KIND)&&(/pinyin|拼音|zh/.test(h)||KIND==='zhsent')}\ndocument.addEventListener('input',function(e){var el=e.target;if(!isText(el)||e.isComposing||e.inputType!=='insertText'||!e.data)return;var p=el.selectionStart;if(p==null)return;var v=el.value;\n  if(LANG==='de'&&e.data===':'&&p>=2&&UML[v[p-2]]){var ch=v[p-2],to=UML[ch];if(ch==='s'&&!(p>=3&&/[a-zäöü]/i.test(v[p-3])))return;\n    setVal(el,p-2,p,to);conv={el:el,pos:p-1,from:ch+':',to:to};return}\n  if(PYF.test(KIND)&&/^[1-5]$/.test(e.data)&&pinyinField(el)){var m=v.slice(0,p-1).match(/([a-zü:]+)$/i);if(!m||!/[aeiouüv]/i.test(m[1]))return;var syl=toneSyl(m[1],+e.data),st=p-1-m[1].length;setVal(el,st,p,syl);conv={el:el,pos:st+syl.length,from:m[1]+e.data,to:syl};return}\n  conv=null},true);\n/* Cyrillic from Latin keys (Alt+L) */\nvar TRK='drillpack:dp:translit:'+KIND;function trOn(){try{return localStorage.getItem(TRK)==='1'}catch(e){return false}}\nfunction trSet(on){try{localStorage.setItem(TRK,on?'1':'0')}catch(e){}root.classList.toggle('dp-tr',on);toast(on?'Latin keys → Cyrillic: on (Alt+L)':'Latin keys → Cyrillic: off')}\nif(trOn())root.classList.add('dp-tr');\nvar TR1={a:'а',b:'б',v:'в',g:'г',d:'д',e:'е',z:'з',i:'и',j:'й',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',r:'р',s:'с',t:'т',u:'у',f:'ф',h:'х',x:'х',c:'ц',y:'ы',w:'ш',q:'я',\"'\":'ь','#':'ъ'};\nvar TR2={'зh':'ж','сh':'ш','цh':'ч','шh':'щ','кh':'х','йa':'я','йu':'ю','йo':'ё','йe':'э','ыa':'я','ыu':'ю','ыo':'ё','ыe':'э',\"е'\":'э'};\nif(KIND==='by'){TR1.i='і';TR1.w='ў';TR1['`']='’';TR2['шh']=null}\nif(KIND==='cu'){TR2['е^']='ѣ';TR2['и^']='і';TR2['у^']='ѫ';TR2['я^']='ѧ';TR2['ф^']='ѳ';TR2['ы^']='ѵ';TR2['о^']='ѡ'}\nfunction translit(e){var el=e.target,k=e.key;if(!isText(el)||k.length!==1||e.ctrlKey||e.altKey||e.metaKey)return false;var lk=k.toLowerCase(),up=k!==lk;\n  if(!TR1[lk]&&lk!=='^'&&lk!=='`')return false;var p=el.selectionStart,q=el.selectionEnd,prev=p>0&&p===q?el.value[p-1]:'',pl=prev.toLowerCase(),pu=prev!==pl;\n  var two=TR2[pl+lk];if(two){setVal(el,p-1,p,pu?two.toUpperCase():two);return true}\n  if(lk==='^')return false;var one=TR1[lk];if(!one)return false;setVal(el,p,q,up?one.toUpperCase():one);return true}\n/* ---------- shortcut sheet ---------- */\nvar sheet=null;\nfunction row(k,t){return '<tr><td>'+k+'<\/td><td>'+t+'<\/td><\/tr>'}\nfunction K(s){return s.split('+').map(function(x){return '<kbd>'+x+'<\/kbd>'}).join('+')}\nfunction showSheet(){if(sheet){closeSheet();return}var d=document.createElement('div');d.className='dp-sheet-back';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Keyboard shortcuts');\n  var h='<div class=\"dp-sheet\"><button class=\"x\" type=\"button\">Close<\/button><h2>Keyboard shortcuts<\/h2><p>In a text box (or while you build from blocks), hold <kbd>Alt<\/kbd> with the letter, e.g. <kbd>Alt<\/kbd>+<kbd>H<\/kbd>.<\/p>';\n  h+='<h3>Every drill<\/h3><table>'+row(K('Enter'),'Check, then next')+row(K('Esc'),'Leave the text box · clear the blocks · back to the list')+row(K('Alt')+'+'+K('→')+' / '+K('Alt')+'+'+K('←'),'Skip · back to the list')+\n   row(K('H')+' / '+K('S'),'Hint · show the answer')+row(K('Space')+' or '+K('R'),'Play the audio again')+row(K('Shift')+'+'+K('Space'),'Hear the whole section')+row(K('Alt')+'+'+K('↑')+' '+K('↓'),'Faster / slower audio')+row(K('?'),'This list')+'<\/table>';\n  h+='<h3>Answers<\/h3><table>'+row(K('1')+'…'+K('4')+' or '+K('A')+'…'+K('D'),'Pick an answer option')+row(K('R')+' '+K('F')+' '+K('N'),'True (richtig) · false · not mentioned')+\n   row(K('1')+'…'+K('9')+' '+K('0'),'Place block 1–10 (⇧ for 11–19)')+row('letters','Type the start of a word to pick its block (pinyin for Chinese); '+K('Enter')+' takes the first match')+row(K('⌫')+' · '+K('Ctrl')+'+'+K('⌫'),'Take back the last block · clear all')+row(K('Tab'),'Next gap; '+K('Enter')+' in the last gap checks')+'<\/table>';\n  h+='<h3>Listening (听力 · Hören · 电话)<\/h3><table>'+row(K('Space'),'Play / pause')+row(K('←')+' '+K('→'),'Previous / next line')+row(K('Shift')+'+'+K('←')+' '+K('→'),'Back / forward 5 seconds')+row(K('R'),'Repeat the current line')+row(K('T')+' '+K('E')+' '+K('P'),'Transcript or characters · English · pinyin')+row(K('M'),'My words')+'<\/table>';\n  h+='<h3>Word cards<\/h3><table>'+row(K('Space'),'Flip')+row(K('1')+' or '+K('←'),'Again')+row(K('2')+' or '+K('→'),'Got it')+'<\/table>';\n  h+='<h3>Moving around<\/h3><table>'+row(K('Alt')+'+'+K('1')+'…'+K('9'),'Switch language')+row(K('Alt')+'+'+K('[')+' '+K(']'),'Previous / next sub-tab (e.g. 听力 → 句子)')+row(K('[')+' '+K(']'),'Previous / next tab inside the drill')+row(K('Ctrl')+'+'+K('K'),'Jump anywhere')+row(K('Alt')+'+'+K('K'),'Show / hide the key hints at the bottom')+row(K('Alt')+'+'+K('G'),'💡 Quick grammar explanations (中文, Deutsch, Русский; or tap 💡). Select a word in the drill first to look it up')+(innerWidth<=640?row('swipe the bottom bar ← →','Next / previous section (phones)'):'')+'<\/table>';\n  h+='<h3>Typing<\/h3><table>'+row('<kbd>ni3 hao3<\/kbd>','Chinese: tone numbers turn into tone marks in pinyin boxes')+row('<kbd>a:<\/kbd> <kbd>o:<\/kbd> <kbd>u:<\/kbd> <kbd>s:<\/kbd>','German: ä ö ü ß (⌫ right after undoes it)')+row(K('Alt')+'+'+K('L'),'Russian, Belarusian, Church Slavonic: Latin keys type Cyrillic (zh→ж, ch→ч, sh→ш, ya→я, \\'→ь, #→ъ'+(KIND==='by'?', i→і, w→ў':KIND==='cu'?', e^→ѣ, u^→ѫ, a^/я^→ѧ, i^→і':'')+')')+'<\/table><\/div>';\n  d.innerHTML=h;document.body.appendChild(d);sheet=d;d.querySelector('.x').onclick=closeSheet;d.addEventListener('click',function(e){if(e.target===d)closeSheet()});\n  setTimeout(function(){try{d.querySelector('.x').focus()}catch(e){}},20)}\nfunction closeSheet(){if(sheet){sheet.remove();sheet=null}}\nwindow.__dpSheet=showSheet;\naddEventListener('message',function(e){if(e.data&&e.data.dp==='sheet')showSheet()});\n/* ---------- number labels on blocks and options ---------- */\nvar lt=0;function label(){lt=0;document.querySelectorAll('[data-kn]').forEach(function(e){e.removeAttribute('data-kn')});if(!root.classList.contains('dp-kbd'))return;\n  var L=list();if(L)L.els.forEach(function(e,i){var n=i+1;if(n>19)return;e.setAttribute('data-kn',L.kind==='choice'&&n>9?'':n<=9?String(n):n===10?'0':'⇧'+(n-10))});\n  labelActs()}\nfunction relabel(){if(!lt)lt=setTimeout(label,60)}\n/* small key hints on the action buttons, once a key has been pressed */\nfunction labelActs(){document.querySelectorAll('[data-kh]').forEach(function(e){e.removeAttribute('data-kh')});if(!root.classList.contains('dp-kused'))return;\n  var c=A.check(),n=A.next(),sk=first(['#sk','#skip','#skipBtn'])||byText(RE.skip),pairs=[[c,'↵'],[c?null:n,'↵'],[sk&&sk!==n?sk:null,'Alt →'],[A.hint(),'H'],[A.show(),'S'],[A.back(),'Esc'],[A.play(),'␣'],[A.flip(),'␣'],[A.no(),'1'],[A.yes(),'2']];\n  pairs.forEach(function(p){var b=p[0];if(!b||b.hasAttribute('data-kn')||b.hasAttribute('data-kh'))return;if(getComputedStyle(b).position==='static')b.style.position='relative';b.setAttribute('data-kh',p[1])})}\nvar mo=new MutationObserver(function(m){for(var i=0;i<m.length;i++){var a=m[i].attributeName;if(m[i].type==='attributes'&&(a==='data-kn'||a==='data-kh'||a==='style'))continue;relabel();return}});\nvar changed=new MutationObserver(function(){});\nfunction startMO(){mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','disabled']});\n  changed.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','disabled','aria-pressed','aria-selected','value']});label()}\nif(document.body)startMO();else addEventListener('DOMContentLoaded',startMO);\n/* ---------- the key handler ---------- */\nfunction blocked(t){return document.querySelector('.mg-back,.zw-sheet,.dpo-back')||(t&&t.closest&&t.closest('select,[contenteditable],.dp-sheet'))}\n/* phase 1 (before the drill sees the key): keys this layer owns */\nfunction early(e){\n  var k=e.key,code=e.code||'',t=e.target,inF=isF(t),alt=e.altKey&&!e.ctrlKey&&!e.metaKey;\n  if(sheet){if(k==='Escape'||k==='?'){closeSheet();return true}return false}\n  if((e.ctrlKey||e.metaKey)&&!e.altKey&&(k==='k'||k==='K')){toShell({dp:'palette'});return true}\n  if(alt&&code==='Digit0'){toShell({dp:'today'});return true}if(alt&&/^Digit[1-9]$/.test(code)){toShell({dp:'alttab',n:+code.slice(5)});return true}\n  if(alt&&(code==='BracketLeft'||code==='BracketRight')){toShell({dp:'subtab',d:code==='BracketRight'?1:-1});return true}\n  if(alt&&code==='KeyG'){toShell({dp:'gram'});return true}\n  if(alt&&(k==='ArrowUp'||k==='ArrowDown'))return speed(k==='ArrowUp'?1:-1);\n  if(alt&&k==='ArrowRight')return press(A.skip());\n  if(alt&&k==='ArrowLeft')return press(A.back());\n  if(alt&&!e.shiftKey){\n    if(code==='KeyS')return press(A.show());if(code==='KeyH')return press(A.hint());\n    if(code==='KeyR'){if(player())return replayLine();return press(A.play())}\n    if(code==='KeyL'&&(LANG==='ru'||LANG==='by'||LANG==='cu'||/ru/.test(KIND))){trSet(!trOn());return true}}\n  if(alt&&e.shiftKey&&code==='KeyR')return press(A.whole());\n  if(e.ctrlKey&&!e.altKey&&k==='Backspace'&&!inF){if(placed().length)return press(A.clear());return false}\n  if(e.ctrlKey||e.metaKey||e.altKey)return false;\n  if(inF){if(k==='Escape'){t.blur();resetBuf();return true}\n    if(k==='Backspace'&&conv&&conv.el===t&&t.selectionStart===conv.pos&&t.selectionEnd===conv.pos){var c=conv;conv=null;setVal(t,c.pos-c.to.length,c.pos,c.from);return true}\n    if(root.classList.contains('dp-tr'))return translit(e);\n    return false}\n  if(blocked(t))return false;\n  if(buf&&/^[0-9]$/.test(k)&&!e.shiftKey)return typeLetter(k);\n  /* per-drill numbers that the drill itself doesn't know */\n  if(/^(Digit|Numpad)[0-9]$/.test(code)&&(TILES[KIND]||CHOICE[KIND])&&!(KIND==='wf'||KIND==='case')){var L=list();if(!L)return false;var d=+code.slice(-1),n=d===0?10:d;if(e.shiftKey)n+=10;var el=L.els[n-1];\n    if(el&&!el.classList.contains('used')&&!el.disabled&&vis(el)){el.click();return true}return false}\n  /* letters pick blocks */\n  if(k.length===1&&/\\S/.test(k)&&!/[0-9?\\[\\]]/.test(k)&&freeTiles().length){return typeLetter(k)}\n  if(buf&&k==='Backspace'){buf=buf.slice(0,-1);if(buf)paintCands(cands(buf));else resetBuf();return true}\n  if(buf&&k==='Enter'){var c0=cands(buf)[0];if(c0)placeTile(c0);else resetBuf();return true}\n  if(buf&&k==='Escape'){resetBuf();return true}\n  return false}\n/* phase 2 (after the drill): only if the drill did nothing with the key */\nfunction late(e){\n  var k=e.key,code=e.code||'',t=e.target,inF=isF(t),sh2=e.shiftKey;\n  if(e.ctrlKey||e.metaKey||e.altKey)return false;\n  var onBtn=t&&t.closest&&t.closest('button,a,summary,[role=button],[role=tab],label,input[type=checkbox],input[type=radio]');\n  if(k==='Enter'){if(onBtn)return false;\n    if(inF){if(t.tagName==='TEXTAREA'||t.tagName==='SELECT')return false;\n      var box=t.closest('.q,.card,form,#card,#sheet,#panel,.gx,main')||document.body,ins=[].slice.call(box.querySelectorAll('input[type=text],input:not([type]),textarea')).filter(function(x){return vis(x)&&!x.readOnly&&!x.disabled});\n      var i=ins.indexOf(t);for(var j=i+1;j<ins.length;j++)if(!ins[j].value.trim()){ins[j].focus();return true}\n      return press(A.check())||press(A.next())}\n    if(CARDK[KIND]&&press(A.flip()))return true;\n    return press(A.check())||press(A.next())}\n  if(inF)return false;\n  if(blocked(t))return false;\n  if(k==='Escape'){if(placed().length&&press(A.clear()))return true;return press(A.back())}\n  if(k==='?'){showSheet();return true}\n  if(code==='BracketLeft'||code==='BracketRight'){return stepTab(code==='BracketRight'?1:-1)}\n  /* word cards */\n  if(CARDK[KIND]){if(k===' ')return press(A.flip());if(code==='Digit1'||code==='Numpad1'||k==='ArrowLeft')return press(A.no());if(code==='Digit2'||code==='Numpad2'||k==='ArrowRight')return press(A.yes());if(code==='KeyH')return press(A.hint())}\n  /* blocks and options */\n  if(k==='Backspace'){var P=placed();if(P.length){P[P.length-1].click();return true}return false}\n  if(/^(Digit|Numpad)[0-9]$/.test(code)){var L=list();if(!L)return false;var d=+code.slice(-1),n=d===0?10:d;if(sh2)n+=10;var el=L.els[n-1];if(el&&!el.classList.contains('used')&&!el.disabled&&vis(el)){el.click();return true}return false}\n  var C=curChoices();\n  if(C&&C.length){var lk=k.toLowerCase();\n    var tf={r:/^(richtig|wahr|true|right|对|正确|верно|правда|vrai)$/i,w:/^(richtig|wahr)$/i,f:/^(falsch|false|wrong|错|错误|неверно|ложь|faux)$/i,n:/^(nicht erwähnt|nicht genannt|not mentioned|not given|没提到|没有提到|не упомянуто|non mentionné)$/i};\n    if(tf[lk]){var hit=C.filter(function(b){return tf[lk].test(txt(b))})[0];if(hit){hit.click();return true}}\n    if(/^[a-d]$/.test(lk)){var o=C['abcd'.indexOf(lk)];if(o&&!o.disabled){o.click();return true}}}\n  /* listening players */\n  if(player()){\n    if(k===' '){return press(document.getElementById('pm'))}\n    if(k==='ArrowRight'||k==='ArrowLeft'){var au=audioEl();if(sh2){if(!au)return false;try{au.currentTime=Math.max(0,au.currentTime+(k==='ArrowRight'?5:-5))}catch(x){}toast((k==='ArrowRight'?'+':'−')+'5 s');return true}return stepLine(k==='ArrowRight'?1:-1)}\n    if(code==='KeyR')return replayLine();\n    if(code==='KeyT')return press(first(['#t-tr','#t-han']));\n    if(code==='KeyE')return press(first(['#t-en']));\n    if(code==='KeyP')return press(first(['#t-py']));\n    if(code==='KeyM')return press(first(['#wordsBtn']));\n  }\n  if(sh2&&k===' ')return press(A.whole());\n  if(code==='KeyS'&&!sh2)return press(A.show());\n  if(code==='KeyH'&&!sh2)return press(A.hint());\n  if((k===' '||code==='KeyR')&&!sh2&&!onBtn){var p=A.play();if(p){p.click();return true}return false}\n  return false}\nfunction handle(e,forwarded){if(e.isComposing||e.keyCode===229)return false;if(!forwarded&&e.defaultPrevented)return false;\n  if(e.key&&e.key.length&&!e.ctrlKey&&!e.metaKey&&e.key!=='Shift'&&e.key!=='Alt'&&e.key!=='Control')root.classList.add('dp-kused');\n  if(early(e))return true;if(forwarded)return late(e);return false}\naddEventListener('keydown',function(e){changed.takeRecords();if(handle(e)){e.preventDefault();e.stopPropagation()}},true);\naddEventListener('keydown',function(e){if(e.defaultPrevented||e.isComposing||e.keyCode===229)return;\n  /* the drill reacted to the key itself (changed the page): leave it */\n  if(changed.takeRecords().length)return;\n  if(late(e))e.preventDefault()});\n/* keys pressed while the bundle's own bar has focus arrive here */\nwindow.__dpKey=function(o){var ev={key:o.key,code:o.code,shiftKey:o.shiftKey,altKey:o.altKey,ctrlKey:o.ctrlKey,metaKey:o.metaKey,isComposing:false,keyCode:0,target:document.activeElement&&document.activeElement!==document.documentElement?document.activeElement:document.body,defaultPrevented:false,preventDefault:function(){}};\n  var r=handle(ev,true);if(r)setTimeout(relabel,30);return r};\naddEventListener('keydown',function(){setTimeout(relabel,0)},true);\ndocument.addEventListener('click',function(){setTimeout(relabel,30)},true);\n/* ---------- cursor goes to the answer box after Next (keyboard / mouse devices) ---------- */\nvar NEXTRE=/^(next|weiter|suivant|далее|下一|see results|voir les résultats|skip|passer|überspringen|пропуст|new round|nouvelle|another round|start again|commencer|start|nächste)/i;\nvar CARD=['#sheet','#card','#panel .card','#bcard','#zr','#app .card','#main .card','.card'];\nfunction focusAnswer(){if(!root.classList.contains('dp-kbd')||matchMedia('(pointer:coarse)').matches)return;var a=document.activeElement;if(isF(a))return;\n  for(var i=0;i<CARD.length;i++){var c=document.querySelector(CARD[i]);if(!c||!vis(c))continue;var f=[].slice.call(c.querySelectorAll('input:not([type]),input[type=text],input[type=search],textarea')).filter(function(x){return vis(x)&&!x.readOnly&&!x.disabled})[0];\n    if(f){try{f.focus({preventScroll:true})}catch(x){}return}}}\ndocument.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,[role=button]');if(!b)return;var t=txt(b);\n  if(t.length<40&&NEXTRE.test(t)){setTimeout(focusAnswer,90);setTimeout(focusAnswer,380)}},true);\ndocument.addEventListener('keydown',function(e){if(e.key==='Enter'){setTimeout(focusAnswer,120);setTimeout(focusAnswer,420)}});\n/* ---------- summary for the bundle's overview ---------- */\nvar ACTRE=/^(check|corriger|prüfen|vérifier|проверить|检查|next|weiter|suivant|show answer|voir|skip|passer)/i;\nfunction today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}\nvar late=0;function summary(active){var L=RLS();if(!L||!FID)return;var o={};try{o=JSON.parse(L.getItem('drillpack:shell:sum:'+FID)||'{}')||{}}catch(e){o={}}\n  try{if(window.__mgate)o.m=window.__mgate.count()}catch(e){}\n  try{if(typeof window.__dpDue==='function'){o.d=window.__dpDue();if(o.d===null&&(late=late+1||1)<12){clearTimeout(sT);sT=setTimeout(function(){summary(active)},900);return}   /* the drill is still loading its words: count again in a moment */\n    if(typeof window.__dpNew==='function')o.n=window.__dpNew()}else if(typeof dueKeys==='function'){var dk=dueKeys();o.d=Array.isArray(dk)?dk.length:null}}catch(e){}\n  if(active){o.t=Date.now();try{var days=JSON.parse(L.getItem('drillpack:shell:days')||'[]');var t=today();if(days[days.length-1]!==t){days.push(t);if(days.length>400)days=days.slice(-400);L.setItem('drillpack:shell:days',JSON.stringify(days))}}catch(e){}}\n  o.u=Date.now();o.v=2;try{L.setItem('drillpack:shell:sum:'+FID,JSON.stringify(o))}catch(e){}}\nvar sT=0;function soon(a){clearTimeout(sT);sT=setTimeout(function(){summary(a)},700)}\nsetTimeout(function(){summary(false)},1800);setInterval(function(){if(document.visibilityState==='visible')summary(false)},30000);\ndocument.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,[role=button],.tile');if(!b)return;var t=(b.textContent||'').replace(/\\s+/g,' ').trim();\n  if(b.classList.contains('tile')||(t.length<40&&ACTRE.test(t)))soon(true)},true);\ndocument.addEventListener('keydown',function(e){if(e.key==='Enter')soon(true)});\n})();\n";
 ;
 
+/* ======================= merge.js — combining two copies of a drill’s progress entry by entry (for the sync) ======================= */
+/* Combining two copies of a drill's progress, entry by entry (used by the sync in core.js).
+   merge(base, mine, theirs) takes three JSON texts: what both devices had at the last sync (or null), this device's copy and the synced copy.
+   - What only one side changed since the last sync is taken from that side, removals included.
+   - What both sides changed is combined one level deeper. A single card or task (an object without objects inside) is never mixed:
+     the copy that was practised later or more often is kept whole.
+   - Settings (o, opt, set …) stay as they are on this device. Counters take the higher number.
+   Returns {v: the combined text, got: how many entries came from the other copy}. */
+(function(W){
+function isObj(x){return !!x&&typeof x==='object'&&!Array.isArray(x)}
+function eq(a,b){return a===b||JSON.stringify(a)===JSON.stringify(b)}
+function has(o,k){return isObj(o)&&Object.prototype.hasOwnProperty.call(o,k)}
+/* one card or task: plain values (it may also carry a short list); a map whose values are all lists (answers per day) is not one */
+function leaf(o){var plain=0,n=0;for(var k in o){n++;if(isObj(o[k])||(Array.isArray(o[k])&&o[k].some(function(x){return x&&typeof x==='object'})))return false;if(!Array.isArray(o[k]))plain++}return !n||plain>0}
+var OPTS={o:1,O:1,opt:1,opts:1,set:1,prefs:1,view:1,settings:1};
+/* which copy of one card was practised later / more: times first, then counters, then the later due date */
+var ORDER=['t','ts','last','at','u','s','n','r','a','due','d'];
+function pick(l,r){for(var i=0;i<ORDER.length;i++){var k=ORDER[i],x=+l[k],y=+r[k];if(isFinite(x)&&isFinite(y)&&x!==y)return y>x?r:l}
+  var sum=function(o){var n=0;for(var k in o)if(typeof o[k]==='number')n+=o[k];return n},a=sum(l),b=sum(r);return b>a?r:l}
+function nums(a){return a.every(function(x){return typeof x==='number'})}
+function ided(a){return a.length>0&&a.every(function(x){return isObj(x)&&x.id!=null})}
+function arr(b,l,r,c){
+  if(nums(l)&&nums(r)){var s=function(a){return a.reduce(function(x,y){return x+y},0)};if(s(r)>s(l)){c.got++;return r}return l}
+  var B=Array.isArray(b)?b:[];
+  if((ided(l)||!l.length)&&(ided(r)||!r.length)&&(l.length||r.length)){   /* a list of records with an id: one record at a time, in this device's order */
+    var by=function(a){var m={};a.forEach(function(x){m[x.id]=x});return m},bl=by(l),br=by(r),bb=ided(B)?by(B):{},out=[];
+    l.forEach(function(x){if(has(br,x.id))out.push(m3(bb[x.id],x,br[x.id],c,''));else if(!(has(bb,x.id)&&eq(bb[x.id],x)))out.push(x);else c.got++});
+    r.forEach(function(x){if(has(bl,x.id))return;if(has(bb,x.id)&&eq(bb[x.id],x))return;out.push(x);c.got++});return out}
+  var key=function(x){return JSON.stringify(x)},inL={},inR={},inB={},o2=[];l.forEach(function(x){inL[key(x)]=1});r.forEach(function(x){inR[key(x)]=1});B.forEach(function(x){inB[key(x)]=1});
+  l.forEach(function(x){var k=key(x);if(inB[k]&&!inR[k]){c.got++;return}o2.push(x)});
+  r.forEach(function(x){var k=key(x);if(inL[k]||inB[k])return;o2.push(x);c.got++});return o2}
+function m3(b,l,r,c,name){
+  if(eq(l,r))return l;
+  if(b!==undefined&&eq(l,b)){c.got++;return r}
+  if(b!==undefined&&eq(r,b))return l;
+  if(OPTS[name])return l;
+  if(isObj(l)&&isObj(r)){
+    if(leaf(l)&&leaf(r)&&name!==null){var p=pick(l,r);if(p===r)c.got++;return p}
+    var out={},k;
+    for(k in l){if(!has(l,k))continue;
+      if(has(r,k))out[k]=m3(has(b,k)?b[k]:undefined,l[k],r[k],c,k);
+      else if(has(b,k)&&eq(b[k],l[k]))c.got++;            /* removed on the other device, untouched here */
+      else out[k]=l[k]}
+    for(k in r){if(!has(r,k)||has(l,k))continue;
+      if(has(b,k)&&eq(b[k],r[k]))continue;                /* removed here, untouched there */
+      out[k]=r[k];c.got++}
+    return out}
+  if(Array.isArray(l)&&Array.isArray(r))return arr(b,l,r,c);
+  if(typeof l==='number'&&typeof r==='number'){if(r>l){c.got++;return r}return l}
+  return l}
+function parse(s){if(s==null)return undefined;try{return JSON.parse(s)}catch(e){return undefined}}
+function merge(base,mine,theirs){
+  if(mine==null)return {v:theirs,got:1};if(theirs==null)return {v:mine,got:0};if(mine===theirs)return {v:mine,got:0};
+  var l=parse(mine),r=parse(theirs),b=parse(base),c={got:0};
+  if(!((isObj(l)&&isObj(r))||(Array.isArray(l)&&Array.isArray(r))))return {v:mine,got:0};       /* a plain value (a flag, a tab name): this device's */
+  var m=m3(b,l,r,c,null);
+  return {v:eq(m,l)?mine:eq(m,r)?theirs:JSON.stringify(m),got:c.got}}
+/* how many entries (cards, tasks, days …) differ between two copies: for the line that says what a sync brought */
+function diffN(a,b){if(eq(a,b))return 0;if(isObj(a)&&isObj(b)&&!(leaf(a)&&leaf(b))){var n=0,k;for(k in a)if(has(a,k))n+=has(b,k)?diffN(a[k],b[k]):1;for(k in b)if(has(b,k)&&!has(a,k))n++;return n}
+  if(Array.isArray(a)&&Array.isArray(b)&&!nums(a))return Math.max(1,Math.abs(a.length-b.length));return 1}
+merge.diff=function(x,y){var a=parse(x),b=parse(y);return a===undefined||b===undefined?1:diffN(a,b)};
+W.__dpMerge3=merge;
+if(typeof module!=='undefined')module.exports=merge;
+})(typeof window!=='undefined'?window:globalThis);
+;
+
 /* ======================= core.js — flags, tab groups, app shortcuts, keyboard mode, sync, language picker, storage, offline ======================= */
 (function(){
   function F(inner){return '<svg class="fl" viewBox="0 0 24 16">'+inner+'</svg>'}
@@ -313,9 +379,9 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
   var back=document.getElementById('bkBack'),msg=document.getElementById('bkMsg'),PFX='drillpack:';
   function say(t,err){msg.textContent=t;msg.className='msg'+(err?' err':'')}
   function keys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0)a.push(k)}}catch(e){}return a}
-  function collect(){var d={};keys().forEach(function(k){try{d[k]=localStorage.getItem(k)}catch(e){}});
+  function collect(){var d={};keys().forEach(function(k){if(/^drillpack:sync(base|old):/.test(k))return;try{d[k]=localStorage.getItem(k)}catch(e){}});
     return JSON.stringify({app:'language-drills',version:1,saved:new Date().toISOString(),count:Object.keys(d).length,data:d})}
-  function info(){var n=keys().length,size=0;keys().forEach(function(k){try{size+=(localStorage.getItem(k)||'').length}catch(e){}});
+  function info(){var mine=keys().filter(function(k){return !/^drillpack:sync(base|old):/.test(k)}),n=mine.length,size=0;mine.forEach(function(k){try{size+=(localStorage.getItem(k)||'').length}catch(e){}});
     document.getElementById('bkInfo').textContent=n?('Saved data on this device: '+n+' entries, about '+Math.max(1,Math.round(size/1024))+' KB.'):'Nothing has been saved on this device yet.'}
   function open(){say('');info();back.hidden=false;var sc=back.querySelector('.bk');if(sc)sc.scrollTop=0;try{document.getElementById('bkSave').focus({preventScroll:true})}catch(e){}}
   function close(){back.hidden=true;pending=null;loadB.textContent='Restore from backup file…';var c=document.getElementById('bkPaste');delete c.dataset.armed;c.textContent='Restore from pasted text'}
@@ -365,9 +431,9 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
 
 ;
 
-/* Account sync: progress follows the viewer's Claude account (private per person), plus full screen. */
+/* Sync between devices (only when you press Sync now), plus full screen. */
 (function(){
-  var PFX='drillpack:',META='dpsync:meta',DEV='dpsync:dev',NULLH='~';
+  var PFX='drillpack:',DEV='dpsync:dev',NULLH='~';
   var st=document.getElementById('syState'),dot=document.getElementById('syDot'),fsB=document.getElementById('fsBtn'),syNow=document.getElementById('syNow');
   function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -390,31 +456,13 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
 
   /* marked words and saved phrases: combined word by word (store.js), so no device can wipe another one's marks */
   var MK=window.__dpStore&&window.__dpStore.marks||null;
-  function docV(d){return d&&d.v!==undefined?d.v:null}
-  /* sending: add this device's words to what the gist holds right now. true = the gist knew something this device does not */
-  function marksOut(o,x){var k=MK.list(x.k),lk=MK.log(k),a=enc(k),b=enc(lk),D=o.docs,v=lsg(k),log=lsg(lk),r=MK.merge(k,v,log,docV(D[a]),docV(D[b]));
-    [[a,k,r.v],[b,lk,r.log]].forEach(function(p){var cur=D[p[0]];if(p[2]==null||(cur&&docV(cur)===p[2]))return;
-      D[p[0]]={k:p[1],v:p[2],t:Math.max(x.b.t,(cur&&+cur.t||0)+1),d:dev}});
-    return r.changed||r.v!==v||r.log!==log}
-  /* receiving */
-  function marksIn(list){var by={};list.forEach(function(r){if(MK.is(r.k))(by[MK.list(r.k)]=by[MK.list(r.k)]||{})[r.k]=r});
-    Object.keys(by).forEach(function(k){var lk=MK.log(k),rv=by[k][k],rl=by[k][lk],v=lsg(k),log=lsg(lk),
-        r=MK.merge(k,v,log,rv?rv.v:null,rl?rl.v:null);
-      MK.save(k,r);
-      [[k,r.v,rv],[lk,r.log,rl]].forEach(function(p){if(p[1]==null)return;
-        if(p[2]&&p[2].v===p[1])meta[p[0]]={t:p[2].t,h:hash(p[1])};
-        else{meta[p[0]]={t:Math.max(Date.now(),(p[2]?p[2].t:0)+1),h:hash(p[1]),p:1};queue[p[0]]=1}})})}
-  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!shSync(k))||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
+  /* daily count of known cards (Progress page): every day from both devices, the fuller count of a day wins */
+  MERGERS[PFX+'shell:psnap']=function(a,b){var A=jp(a,null),B=jp(b,null);if(!A)return b;if(!B)return a;var ch=false,sum=function(o){var n=0;for(var k in o||{})n+=(o[k]||[]).reduce(function(s,x){return s+x},0);return n};
+    Object.keys(A).forEach(function(d){if(sum(A[d])>sum(B[d])){B[d]=A[d];ch=true}});return ch?JSON.stringify(B):b};
+  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!shSync(k))||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)||k.indexOf(PFX+'syncbase:')===0||k.indexOf(PFX+'syncold:')===0}
   function localKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0&&!skip(k))a.push(k)}}catch(e){}return a}
   function enc(k){var b=new TextEncoder().encode(k),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-  var meta={};try{meta=JSON.parse(lsg(META)||'{}')||{}}catch(e){meta={}}
-  function saveMeta(){lss(META,JSON.stringify(meta))}
   var dev=lsg(DEV);if(!dev){dev=Math.random().toString(36).slice(2,10);lss(DEV,dev)}
-  var touched={},state='off',lastOk=0,col=null,ready=false,queue={},busy=false,lastUp={};
-  function setState(s,txt){state=s;if(dot)dot.dataset.s=s;var d2=document.getElementById('syDot2');if(d2)d2.dataset.s=s;if(st)st.textContent=txt;
-    var m=document.getElementById('menu');if(m)m.title='Settings — '+txt}
-  var SRC='your Claude account';
-  function okText(){var d=new Date(lastOk);return 'Synced with '+SRC+' · '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
   /* ---------- GitHub gist storage (for copies hosted outside Claude) ---------- */
   var GHK='dpsync:gh',GHFILE='language-drills-sync.json';
   function ghGet(){var S=window.__dpStore;return S&&S.getSecret?S.getSecret(GHK):lsg(GHK)}
@@ -432,28 +480,6 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     if(r.status===404)throw ghE('not_found');
     if(r.status===422)throw ghE('invalid_argument');
     if(!r.ok)throw ghE('unavailable');return r}
-  function ghCol(cfg){
-    var last='',subs=[],timer=null;
-    async function read(){var j=await (await ghFetch(cfg.token,'/gists/'+cfg.id)).json(),f=j.files&&j.files[GHFILE];if(!f)return {v:1,docs:{}};
-      var txt=f.content;if(f.truncated||txt==null){try{txt=await (await fetch(f.raw_url,{cache:'no-store'})).text()}catch(e){throw ghE('unavailable')}}
-      try{var o=JSON.parse(txt||'{}');if(!o.docs)o.docs={};return o}catch(e){return {v:1,docs:{}}}}
-    function snap(o){return {metadata:{},docs:Object.keys(o.docs).map(function(id){return {id:id,data:function(){return o.docs[id]}}})}}
-    function emit(o){var s=JSON.stringify(o.docs);if(s===last)return;last=s;subs.forEach(function(f){try{f(snap(o))}catch(e){}})}
-    var col={
-      get:async function(){var o=await read();last=JSON.stringify(o.docs);return snap(o)},
-      /* write many entries at once; never overwrite something newer from another device */
-      batch:async function(items){var o=await read(),newer=false;
-        items=items.filter(function(x){return !MK||!MK.is(x.k)||(marksOut(o,x)&&(newer=true),false)});
-        items.forEach(function(x){var cur=o.docs[x.id];if(cur&&(+cur.t||0)>x.b.t){newer=true;return}o.docs[x.id]=x.b;
-          Object.keys(o.docs).forEach(function(id){if(o.docs[id]&&o.docs[id].of===x.id)delete o.docs[id]})});
-        o.v=1;o.saved=new Date().toISOString();
-        var files={};files[GHFILE]={content:JSON.stringify(o)};
-        await ghFetch(cfg.token,'/gists/'+cfg.id,{method:'PATCH',body:JSON.stringify({files:files})});
-        if(newer)emit(o);else last=JSON.stringify(o.docs)},
-      onSnapshot:function(cb,err){subs.push(cb);
-        async function check(){if(document.visibilityState==='hidden'||Date.now()<ghHold)return;try{emit(await read())}catch(e){if(e.code==='not_granted'||e.code==='not_found')err(e)}}
-        timer=setInterval(check,30000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});addEventListener('focus',check);addEventListener('online',check)}
-    };return col}
   /* is the token really refused? (a single 401/403/404 can be a hiccup) */
   async function ghReallyRefused(cfg){try{await ghFetch(cfg.token,'/user');}catch(e){return e&&e.code==='not_granted'?'not_granted':null}
     try{await ghFetch(cfg.token,'/gists/'+cfg.id);return null}catch(e){return e&&(e.code==='not_found'||e.code==='not_granted')?e.code:null}}
@@ -482,145 +508,186 @@ const DP_EXTRA="(function(){\nvar FID=__FID__;window.__dpFID=FID;\nfunction SH()
     toast.hidden=false;clearTimeout(toast._t);if(!btn)toast._t=setTimeout(function(){toast.hidden=true},4000)}
   /* ---------- refresh the drills whose data changed ---------- */
   function fidOf(k){var f=k.slice(PFX.length).split(':')[0];return f.replace(/^(wf|case)-/,'')}
-  function refresh(fids){if(fids.length&&window.__dpRescan)setTimeout(function(){try{window.__dpRescan(fids)}catch(e){}},0);if(!fids.length||!window.__dpRefresh)return;
-    var vis=document.querySelector('#stage iframe:not([hidden])'),visId=vis&&vis.dataset.id,now=[],later=[];
-    fids.forEach(function(f){try{var sk=PFX+'shell:sum:',ks=window.__dpStore?window.__dpStore.keys(sk):[];
-        ks.forEach(function(k){var id=k.slice(sk.length);if(id===f||id.replace(/^(wf|case)-/,'')===f){var o=JSON.parse(localStorage.getItem(k)||'{}')||{};o.u=0;localStorage.setItem(k,JSON.stringify(o))}})}catch(e){}
-      (f===visId?later:now).push(f)});
-    if(now.length)window.__dpRefresh(now);
-    if(later.length){var idle=later.every(function(f){return Date.now()-(touched[f]||0)>45000});
-      if(!ready||idle){window.__dpRefresh(later);if(ready)say('Updated with progress from your other device.')}
-      else say('New progress from your other device. Load it now, or your next answer here will replace it.','Load it',function(){window.__dpRefresh(later)})}}
-  /* ---------- remote -> local ---------- */
-  function assemble(docs){var main={},parts={};
-    docs.forEach(function(d){var o=d.data();if(!o)return;if(o.of)(parts[o.of]=parts[o.of]||{})[o.p]=o;else if(typeof o.k==='string')main[d.id]=o});
-    var out=[];Object.keys(main).forEach(function(id){var o=main[id],v=o.v;
-      if(o.n){var ps=parts[id]||{},s='';for(var i=0;i<o.n;i++){var p=ps[i];if(!p||p.t!==o.t){s=null;break}s+=p.s}if(s===null)return;v=s}
-      out.push({k:o.k,v:v===undefined?null:v,t:+o.t||0})});return out}
-  function apply(r){try{if(r.v==null)localStorage.removeItem(r.k);else localStorage.setItem(r.k,r.v)}catch(e){return false}meta[r.k]={t:r.t,h:hash(r.v)};return true}
+  function refresh(fids){if(!fids.length)return;
+    try{var sk=PFX+'shell:sum:',ks=window.__dpStore?window.__dpStore.keys(sk):[];
+      ks.forEach(function(k){var id=k.slice(sk.length).replace(/^(wf|case)-/,'');if(fids.indexOf(id)>=0){var o=JSON.parse(localStorage.getItem(k)||'{}')||{};o.u=0;localStorage.setItem(k,JSON.stringify(o))}})}catch(e){}
+    if(window.__dpRefresh)window.__dpRefresh(fids);
+    if(window.__dpRescan)setTimeout(function(){try{window.__dpRescan(fids)}catch(e){}},0)}
+
+  /* ====================== Sync: only when you press "Sync now" (24 Dec 2026) ======================
+     Nothing is sent or fetched by itself: not when the app opens, not while you practise, not when you leave.
+     Pressing Sync now reads the synced copy, combines it with this device entry by entry (merge.js; marked words and saved
+     phrases word by word, store.js), writes the result to both sides, and says what it did.
+     - "drillpack:syncbase:<key>" keeps what both sides had after the last sync here, so the next one knows which side changed what
+       (for the lists with their own merger only a fingerprint).
+     - "drillpack:syncold:<time>" keeps this device's copy of everything a sync (or a restore) changed, for 14 days: Settings → Sync → Earlier copies.
+     Neither is synced or put into backup files. */
+  var BASE=PFX+'syncbase:',OLD=PFX+'syncold:',LAST='dpsync:last',KEEP=14*864e5;
   function days(v){try{var a=JSON.parse(v||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-  var shellChanged=false;
-  /* daily count of known cards (Progress page): every day from both devices, the fuller count of a day wins */
-  MERGERS[PFX+'shell:psnap']=function(a,b){var A=jp(a,null),B=jp(b,null);if(!A)return b;if(!B)return a;var ch=false,sum=function(o){var n=0;for(var k in o||{})n+=(o[k]||[]).reduce(function(s,x){return s+x},0);return n};
-    Object.keys(A).forEach(function(d){if(sum(A[d])>sum(B[d])){B[d]=A[d];ch=true}});return ch?JSON.stringify(B):b};
-  /* the eight drills whose progress was not synced before Dec 2026 (see store.js): two devices may both arrive with a full copy, so combine
-     them task by task (the one answered more often wins) instead of keeping only one */
-  ['ruth','motion','denat','frnat','ennat','deff','ruff','zhff'].forEach(function(f){MERGERS[PFX+f+':'+f+'-v1']=function(a,b){
-    var A=jp(a,null),B=jp(b,null);if(!A||!A.it)return b;if(!B||!B.it)return a;var ch=false,L=B.log=B.log||{},sum=function(x){return x?(+x[0]||0)+(+x[1]||0):0};
-    Object.keys(A.it).forEach(function(k){var x=A.it[k],y=B.it[k];if(x&&(!y||(+x.n||0)>(+y.n||0)||(+x.n===+y.n&&(+x.d||0)>(+y.d||0)))){B.it[k]=x;ch=true}});
-    Object.keys(A.log||{}).forEach(function(d){if(sum(A.log[d])>sum(L[d])){L[d]=A.log[d];ch=true}});
-    return ch?JSON.stringify(B):b}});
-  function mergeKey(r){var lv=lsg(r.k),v,now=Date.now();if(lv==null)v=r.v;else if(r.v==null)v=lv;else{try{v=MERGERS[r.k](lv,r.v)}catch(e){v=r.v}}
-    var ch=v!==lv&&v!=null;if(ch){try{localStorage.setItem(r.k,v);if(r.k!==DAYS)shellChanged=true}catch(e){}}
-    if(v!==r.v){meta[r.k]={t:now,h:hash(v),p:1};queue[r.k]=1}else meta[r.k]={t:r.t,h:hash(v)};return ch}
-  function merge(list,initial){var changed={},conflicts=[],remote={};
-    list.forEach(function(r){remote[r.k]=r.t});
-    if(MK){marksIn(list);list=list.filter(function(r){return !MK.is(r.k)})}
-    /* entries this device believes are synced but the gist lost (two devices saved at the same moment): send them again */
-    Object.keys(meta).forEach(function(k){var m=meta[k];if(m.p||skip(k)||k.indexOf(PFX)!==0)return;
-      if(remote[k]===undefined?m.h!==NULLH:remote[k]<m.t){if(hash(lsg(k))===m.h){m.p=1;queue[k]=1}}});
-    list.forEach(function(r){if(skip(r.k)||r.k.indexOf(PFX)!==0)return;if(MERGERS[r.k]){if((hash(lsg(r.k))!==hash(r.v)||!meta[r.k])&&mergeKey(r)&&r.k.indexOf(PFX+'shell:')!==0)changed[fidOf(r.k)]=1;return}var lv=lsg(r.k),lh=hash(lv),rh=hash(r.v),m=meta[r.k];
-      if(lh===rh){if(!m||m.h!==lh||m.t<r.t){meta[r.k]={t:Math.max(r.t,m?m.t:0),h:lh}}return}
-      if(!m){if(lv==null){if(apply(r))changed[fidOf(r.k)]=1}else if(initial)conflicts.push({r:r,lv:lv});else{meta[r.k]={t:Date.now(),h:lh,p:1};queue[r.k]=1}return}
-      var dirty=lh!==m.h||m.p,lt=lh!==m.h?Date.now():m.t;
-      var win=dirty?r.t>lt:r.t>=m.t;
-      if(win){if(apply(r))changed[fidOf(r.k)]=1}else{meta[r.k]={t:lt,h:lh,p:1};queue[r.k]=1}});
-    saveMeta();var shc=shellChanged||Object.keys(changed).indexOf('shell')>=0;shellChanged=false;if(shc&&window.__dpShellSynced)setTimeout(function(){try{window.__dpShellSynced()}catch(e){}},0);
-    return {changed:Object.keys(changed).filter(function(f){return f!=='shell'}),conflicts:conflicts}}
-  /* first sync on a device that already has its own progress */
-  var NAMES={ru:'Русский',de:'Deutsch',satz:'Satzbau',hsk:'HSK 4',fr:'Français',en:'English C2',where:'Today · where you left off',mins:'Progress · minutes practised',lmins:'Progress · minutes per language'};
-  function askConflicts(cs){return new Promise(function(res){
-    var drills={};cs.forEach(function(c){drills[NAMES[fidOf(c.r.k)]||fidOf(c.r.k)]=1});
-    var back=document.createElement('div');back.className='bk-back';back.innerHTML='<div class="bk" role="dialog" aria-modal="true" aria-labelledby="syq"><h2 id="syq">Turn on sync</h2>'+
-      '<p>'+SRC.charAt(0).toUpperCase()+SRC.slice(1)+' already has progress from another device, and this device has different progress for: <b></b>.</p><p>Which should be kept?</p>'+
-      '<div class="row"><button class="b" type="button" data-c="more">Keep whichever has more progress (recommended)</button><button class="b g" type="button" data-c="acc">Use the account’s progress</button><button class="b g" type="button" data-c="dev">Use this device’s progress</button></div></div>';
-    back.querySelector('b').textContent=Object.keys(drills).join(', ');document.body.appendChild(back);
-    back.addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;back.remove();res(b.dataset.c)})})}
-  /* ---------- local -> remote ---------- */
-  function poll(){if(!ready)return;var seen={};
-    localKeys().forEach(function(k){seen[k]=1;var h=hash(lsg(k)),m=meta[k];if(!m||m.h!==h){meta[k]={t:Date.now(),h:h,p:1};queue[k]=1;touched[fidOf(k)]=Date.now()}});
-    Object.keys(meta).forEach(function(k){if(!seen[k]&&meta[k].h!==NULLH&&k.indexOf(PFX)===0&&!skip(k)){meta[k]={t:Date.now(),h:NULLH,p:1};queue[k]=1}});
-    saveMeta();pump(false)}
-  var lastPush=0,pushT=null,backoff=0;
-  function pumpBatch(force){var now=Date.now(),keys=Object.keys(queue);
-    if(!keys.length){if(state!=='err')setState('ok',okText());return}
-    if(Date.now()<ghHold){if(!pushT)pushT=setTimeout(function(){pushT=null;pump(true)},ghHold-Date.now()+500);setState('wait','GitHub asked to slow down — your changes are kept and will sync in '+Math.max(1,Math.round((ghHold-Date.now())/60000))+' min');return}
-    if(!force&&now-lastPush<20000){if(!pushT)pushT=setTimeout(function(){pushT=null;pump(false)},20000-(now-lastPush)+50);if(state!=='wait')setState('busy','Saved here · syncing shortly…');return}
-    busy=true;setState('busy','Syncing…');queue={};lastPush=now;
-    var items=keys.map(function(k){var m=meta[k]||{t:now};return {k:k,t:m.t,id:enc(k),b:{k:k,v:lsg(k),t:m.t,d:dev}}});
-    col.batch(items).then(function(){busy=false;backoff=0;lastOk=Date.now();items.forEach(function(x){if(meta[x.k]&&meta[x.k].t===x.t)delete meta[x.k].p});saveMeta();
-        if(Object.keys(queue).length)pump(false);else setState('ok',okText())},
-      function(e){busy=false;items.forEach(function(x){queue[x.k]=1});var c=e&&e.code;
-        if(c==='not_granted'||c==='not_found'){var cf=ghCfg();setState('wait','Checking the connection to GitHub…');
-          (cf?ghReallyRefused(cf):Promise.resolve(c)).then(function(real){if(real){col=null;setState('off',real==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.')}
-            else{setState('wait','GitHub was busy — trying again shortly');setTimeout(function(){pump(true)},60000)}})}
-        else if(c==='invalid_argument'){setState('err','Sync problem: GitHub would not save the data')}
-        else if(e&&e.slow){pump(true)}
-        else{backoff=Math.min(600000,backoff?backoff*2:20000);setState('wait','Offline — changes are kept and will sync later');setTimeout(function(){pump(true)},backoff+Math.random()*5000)}})}
-  function pump(force){if(busy||!col)return;if(col.batch)return pumpBatch(force);var now=Date.now(),k=null;
-    Object.keys(queue).some(function(x){if(force||!lastUp[x]||now-lastUp[x]>8000){k=x;return true}return false});
-    if(!k){if(!Object.keys(queue).length&&state!=='err')setState('ok',okText());return}
-    busy=true;setState('busy','Syncing…');delete queue[k];lastUp[k]=now;
-    var v=lsg(k),m=meta[k]||{t:now},id=enc(k),t=m.t,body={k:k,v:v,t:t,d:dev},p;
-    var size=v?new TextEncoder().encode(v).length:0;
-    if(size>180000){var n=Math.ceil(v.length/50000),ps=[];for(var i=0;i<n;i++)ps.push({id:id+'~p'+i,b:{of:id,p:i,t:t,s:v.slice(i*50000,(i+1)*50000)}});
-      p=ps.reduce(function(acc,x){return acc.then(function(){return col.doc(x.id).set(x.b)})},Promise.resolve()).then(function(){return col.doc(id).set({k:k,t:t,d:dev,n:n})})}
-    else p=col.doc(id).set(body);
-    p.then(function(){busy=false;lastOk=Date.now();if(meta[k]&&meta[k].t===t){delete meta[k].p;saveMeta()}if(Object.keys(queue).length)setTimeout(function(){pump(force)},150);else setState('ok',okText())},
-      function(e){busy=false;queue[k]=1;var c=e&&e.code;
-        if(c==='quota_exceeded'||c==='invalid_argument'){delete queue[k];setState('err','Sync problem: '+(c==='quota_exceeded'?'account storage for this page is full':'an item could not be saved'))}
-        else if(c==='revoked'||c==='not_granted'){col=null;setState('off','Sync stopped on this page — reload to reconnect')}
-        else{setState('wait','Offline — changes are kept and will sync later');setTimeout(function(){pump(true)},15000+Math.random()*5000)}})}
-  /* ---------- start ---------- */
-  async function start(){
-    ghUI();
+  function baseKey(k){return BASE+k.slice(PFX.length)}
+  function light(k){return !!MERGERS[k]||(MK&&MK.is(k))}                 /* combined without a base: a fingerprint is enough */
+  function baseGet(k){return lsg(baseKey(k))}
+  function baseSet(k,v){try{if(v==null)localStorage.removeItem(baseKey(k));else localStorage.setItem(baseKey(k),light(k)?'#'+hash(v):v)}catch(e){}}
+  function unchanged(k,v){var b=baseGet(k);if(b==null)return v==null;return light(k)?b==='#'+hash(v):b===v}
+  function pending(){var f={};localKeys().forEach(function(k){if(!unchanged(k,lsg(k)))f[fidOf(k)]=1});return Object.keys(f)}
+  var NOISE={shell:1,mins:1,lmins:1,where:1,marklog:1};
+  function nameOf(f){if(f==='phrases')return 'Saved phrases';if(f==='prep-rude')return 'Предлоги · RU↔DE';return window.__dpNameOf?window.__dpNameOf(f):f}
+  function names(fs){fs=fs.filter(function(f){return !NOISE[f]}).map(nameOf).filter(function(x,i,a){return a.indexOf(x)===i});return fs}
+  function listTxt(a,max){return a.slice(0,max).join(', ')+(a.length>max?' and '+(a.length-max)+' more':'')}
+  function clock(t){var d=new Date(t),td=new Date();return (d.toDateString()===td.toDateString()?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', ')+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+
+  var backend=null,busy=false,SRC='GitHub';
+  function setState(s,txt){if(dot)dot.dataset.s=s;var d2=document.getElementById('syDot2');if(d2)d2.dataset.s=s;if(st)st.textContent=txt;
+    var m=document.getElementById('menu');if(m)m.title='Settings — '+txt}
+  function lastInfo(){try{return JSON.parse(lsg(LAST)||'null')}catch(e){return null}}
+  /* the line under the button: what the last sync did */
+  function paintLast(){var el=document.getElementById('syLast'),L=lastInfo();if(!el)return;if(!L){el.hidden=true;return}
+    var b=[];if(L.got.length)b.push('From your other devices: '+listTxt(L.got.map(function(x){return x[0]+(x[1]>1?' ('+x[1]+' entries)':'')}),4)+'.');
+    if(L.sent.length)b.push('Sent from this device: '+listTxt(L.sent,4)+'.');
+    if(!b.length)b.push(L.other?'Only settings and practice time differed.':'Both sides were already the same.');
+    el.textContent='Last sync '+clock(L.t)+'. '+b.join(' ');el.hidden=false}
+  function paintState(){if(busy)return;paintLast();
+    if(!backend){setState('off',window.claude&&window.claude.use?'Sync is unavailable here. Progress is saved on this device.':'Saved on this device only. Connect GitHub below to sync between devices.');return}
+    var p=names(pending()),L=lastInfo();
+    if(!L)setState('busy','Connected to '+SRC+'. Nothing is sent by itself: press Sync now.');
+    else if(p.length)setState('busy',p.length+(p.length===1?' drill has':' drills have')+' progress that is not synced yet: '+listTxt(p,3)+'.');
+    else setState('ok','Everything on this device is synced.')}
+
+  /* ---------- the two places a synced copy can live ---------- */
+  function ghBackend(cfg){
+    async function load(){var j=await (await ghFetch(cfg.token,'/gists/'+cfg.id)).json(),f=j.files&&j.files[GHFILE];if(!f)return {v:1,docs:{}};
+      var txt=f.content;if(f.truncated||txt==null){try{txt=await (await fetch(f.raw_url,{cache:'no-store'})).text()}catch(e){throw ghE('unavailable')}}
+      try{var o=JSON.parse(txt||'{}');if(!o.docs)o.docs={};return o}catch(e){return {v:1,docs:{}}}}
+    return {
+      read:async function(){var o=await load(),out={};Object.keys(o.docs).forEach(function(id){var d=o.docs[id];if(d&&typeof d.k==='string'&&!d.of&&d.v!=null)out[d.k]=String(d.v)});return out},
+      /* written onto the newest copy, so that what another device sent a moment ago for other drills stays */
+      write:async function(ch){var o=await load(),now=Date.now();Object.keys(ch).forEach(function(k){var id=enc(k);o.docs[id]={k:k,v:ch[k],t:now,d:dev};
+          Object.keys(o.docs).forEach(function(x){if(o.docs[x]&&o.docs[x].of===id)delete o.docs[x]})});
+        o.v=1;o.saved=new Date().toISOString();var files={};files[GHFILE]={content:JSON.stringify(o)};
+        await ghFetch(cfg.token,'/gists/'+cfg.id,{method:'PATCH',body:JSON.stringify({files:files})})}}}
+  /* a page opened inside Claude keeps the copy in the viewer's Claude account (long values in parts of 50,000 characters) */
+  function claudeBackend(col){
+    return {
+      read:async function(){var snap=await col.get(),main={},parts={},out={};
+        snap.docs.forEach(function(d){var o=d.data();if(!o)return;if(o.of)(parts[o.of]=parts[o.of]||{})[o.p]=o;else if(typeof o.k==='string')main[d.id]=o});
+        Object.keys(main).forEach(function(id){var o=main[id],v=o.v;
+          if(o.n){var ps=parts[id]||{},s='';for(var i=0;i<o.n;i++){var p=ps[i];if(!p||p.t!==o.t){s=null;break}s+=p.s}if(s===null)return;v=s}
+          if(v!=null)out[o.k]=String(v)});return out},
+      write:async function(ch){var ks=Object.keys(ch),t=Date.now();for(var j=0;j<ks.length;j++){var k=ks[j],v=ch[k],id=enc(k);
+          if(v!=null&&new TextEncoder().encode(v).length>180000){var n=Math.ceil(v.length/50000);
+            for(var i=0;i<n;i++)await col.doc(id+'~p'+i).set({of:id,p:i,t:t,s:v.slice(i*50000,(i+1)*50000)});
+            await col.doc(id).set({k:k,t:t,d:dev,n:n})}
+          else await col.doc(id).set({k:k,v:v,t:t,d:dev})}}}}
+
+  /* ---------- working out what goes where ---------- */
+  function plan(R,mode){var loc={},rem={},base={},got={},sent={},other=false,seen={};
+    function note(k,L,Rv,M,n){var f=fidOf(k);if(M!==L){loc[k]=M;if(NOISE[f])other=true;else got[f]=(got[f]||0)+Math.max(1,n||0)}
+      if(M!==Rv){rem[k]=M;if(NOISE[f])other=true;else sent[f]=1}base[k]=M}
+    var ks=localKeys();Object.keys(R).forEach(function(k){if(k.indexOf(PFX)===0&&!skip(k))ks.push(k)});
+    try{window.__dpStore.keys(BASE).forEach(function(b){ks.push(PFX+b.slice(BASE.length))})}catch(e){}
+    ks.forEach(function(k){if(seen[k])return;seen[k]=1;var L=lsg(k),Rv=has(R,k)?R[k]:null;
+      if(MK&&MK.is(k)){var lk=MK.list(k);if(lk!==k){seen[lk]||ks.push(lk);return}          /* a list's log goes with its list */
+        var g=MK.log(k);seen[g]=1;var Ll=lsg(g),Rl=has(R,g)?R[g]:null,r=MK.merge(k,L,Ll,Rv,Rl);
+        if(r.v!==L||r.log!==Ll)(loc.__marks=loc.__marks||[]).push([k,r,L,Ll]);
+        if(r.v!==L)got[fidOf(k)]=(got[fidOf(k)]||0)+1;
+        if(r.v!=null&&r.v!==Rv){rem[k]=r.v;sent[fidOf(k)]=1}if(r.log!=null&&r.log!==Rl)rem[g]=r.log;
+        base[k]=r.v;base[g]=r.log;return}
+      if(L===Rv){base[k]=L;return}
+      if(L==null){note(k,L,Rv,baseGet(k)!=null&&unchanged(k,Rv)?null:Rv,1);return}                 /* removed here and untouched there: removed for good; otherwise it comes from the other side */
+      var hb=baseGet(k)!=null,M,n=0;
+      if(MERGERS[k]){M=Rv==null?L:MERGERS[k](L,Rv)}
+      else if(Rv==null)M=L;                                 /* gone from the synced copy: this device's copy is sent again, nothing is deleted here */
+      else if(hb&&unchanged(k,L)){M=Rv;n=window.__dpMerge3.diff(L,Rv)}                       /* only the other side changed it */
+      else if(hb&&baseGet(k)===Rv)M=L;                                                        /* only this device changed it */
+      else if(mode==='send')M=L;else if(mode==='get')M=Rv;
+      else{var m=window.__dpMerge3(hb?baseGet(k):null,L,Rv);M=m.v;n=m.got}
+      note(k,L,Rv,M,n)});
+    return {loc:loc,rem:rem,base:base,got:got,sent:sent,other:other}}
+  function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+
+  /* ---------- earlier copies ---------- */
+  function oldKeys(){try{return window.__dpStore.keys(OLD).sort()}catch(e){return []}}
+  function oldPurge(){var now=Date.now();oldKeys().forEach(function(k){if(now-(+k.slice(OLD.length)||0)>KEEP)try{localStorage.removeItem(k)}catch(e){}})}
+  function oldKeep(vals,why){var ks=Object.keys(vals);if(!ks.length)return;var t=Date.now();while(lsg(OLD+t)!=null)t++;
+    try{localStorage.setItem(OLD+t,JSON.stringify({t:t,why:why,k:vals}))}catch(e){}}
+  function oldList(){var out=[];oldKeys().reverse().forEach(function(sk){var o=jp(lsg(sk),null);if(!o||!o.k)return;var by={};
+      Object.keys(o.k).forEach(function(k){var f=fidOf(k);(by[f]=by[f]||[]).push(k)});
+      Object.keys(by).forEach(function(f){if(!NOISE[f])out.push({sk:sk,t:o.t,why:o.why,f:f,keys:by[f]})})});return out}
+  function oldRestore(sk,f){var o=jp(lsg(sk),null);if(!o)return false;var now={},n=0;
+    Object.keys(o.k).forEach(function(k){if(fidOf(k)!==f)return;now[k]=lsg(k);n++});
+    oldKeep(now,'restore');
+    Object.keys(o.k).forEach(function(k){if(fidOf(k)!==f)return;try{if(o.k[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,o.k[k])}catch(e){}});
+    refresh([f]);return n>0}
+  function paintOld(){var box=document.getElementById('syOld'),ul=document.getElementById('syOldList');if(!box||!ul)return;var L=oldList();box.hidden=!L.length;
+    ul.innerHTML='';L.slice(0,40).forEach(function(x){var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');
+      s.textContent=nameOf(x.f)+' — as it was here before the '+(x.why==='restore'?'restore':'sync')+' of '+clock(x.t);b.type='button';b.className='b g';b.textContent='Restore';
+      b.onclick=function(){if(b.dataset.armed){if(oldRestore(x.sk,x.f)){say(nameOf(x.f)+' is back as it was. Press Sync now to send it to your other devices.');paintOld();paintState()}return}
+        b.dataset.armed='1';b.textContent='Tap again to restore';setTimeout(function(){delete b.dataset.armed;b.textContent='Restore'},4000)};
+      li.appendChild(s);li.appendChild(b);ul.appendChild(li)})}
+
+  /* ---------- Sync now ---------- */
+  function errText(e){var c=e&&e.code;
+    if(e&&e.slow)return 'GitHub asked to slow down. Try again in '+Math.max(1,Math.round((ghHold-Date.now())/60000))+' min. Nothing was changed.';
+    if(c==='not_found')return 'The sync gist was deleted. Disconnect and connect again below.';
+    if(c==='not_granted'||c==='revoked')return 'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.';
+    if(c==='quota_exceeded')return 'The account storage for this page is full. Nothing was changed.';
+    if(c==='invalid_argument')return 'The synced copy would not take the data. Nothing was changed on this device.';
+    return 'Could not reach '+SRC+'. Check the internet connection and press Sync now again. Nothing was changed.'}
+  async function syncNow(mode){if(busy)return;
+    if(!backend){await connect();if(!backend){var hw=document.querySelector('#ghOff details');if(hw)hw.open=true;return}}
+    busy=true;setState('busy','Syncing…');var bs=[syNow,document.getElementById('sySend'),document.getElementById('syGet')];bs.forEach(function(b){if(b)b.disabled=true});
+    try{
+      if(window.__dpStore&&window.__dpStore.flush)await window.__dpStore.flush();
+      var R=await backend.read(),P=plan(R,mode||'both'),marks=P.loc.__marks||[];delete P.loc.__marks;
+      if(Object.keys(P.rem).length)await backend.write(P.rem);
+      var old={},fids={};
+      marks.forEach(function(m){old[m[0]]=m[2];MK.save(m[0],m[1]);fids[fidOf(m[0])]=1});
+      Object.keys(P.loc).forEach(function(k){old[k]=lsg(k);fids[fidOf(k)]=1;if(P.loc[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,P.loc[k])});
+      Object.keys(old).forEach(function(k){if(old[k]==null)delete old[k]});oldKeep(old,'sync');oldPurge();
+      Object.keys(P.base).forEach(function(k){baseSet(k,P.base[k])});
+      var nm=function(f){return nameOf(f)},got=Object.keys(P.got).map(function(f){return [nm(f),P.got[f]]}),sent=Object.keys(P.sent).map(nm);
+      lss(LAST,JSON.stringify({t:Date.now(),got:got,sent:sent,other:P.other}));
+      busy=false;var ch=Object.keys(fids);if(ch.indexOf('shell')>=0&&window.__dpShellSynced)setTimeout(function(){try{window.__dpShellSynced()}catch(e){}},0);
+      refresh(ch.filter(function(f){return f!=='shell'}));paintState();paintOld();
+      say(got.length?'Synced. New from your other devices: '+listTxt(got.map(function(x){return x[0]}),3)+'.':sent.length?'Synced. This device’s progress was sent.':'Synced. Nothing was different.')}
+    catch(e){busy=false;var c=e&&e.code,cf=ghCfg();
+      if((c==='not_granted'||c==='not_found')&&cf&&!(await ghReallyRefused(cf)))setState('err','GitHub was busy. Press Sync now again in a moment. Nothing was changed.');
+      else setState('err',errText(e));paintLast()}
+    bs.forEach(function(b){if(b)b.disabled=false})}
+
+  /* ---------- finding the synced copy (no data is read or sent here) ---------- */
+  async function connect(){backend=null;ghUI();
     if(!(window.claude&&window.claude.use)){var cfg=ghCfg();
-      if(!cfg&&window.__dpStore&&window.__dpStore.getSecretAsync){setState('busy','Looking for your sync key…');try{var sv=await window.__dpStore.getSecretAsync(GHK);cfg=sv?JSON.parse(sv):null;if(!(cfg&&cfg.token&&cfg.id))cfg=null}catch(e){cfg=null}}
-      if(!cfg){setState('off','Saved on this device only. Connect GitHub below to sync between devices.');return}
-      SRC='your GitHub ('+(cfg.login||'gist')+')';setState('busy','Connecting to GitHub…');col=ghCol(cfg)}
-    else{
-    setState('busy','Connecting to your Claude account…');
-    var db=null,user=null;try{db=await window.claude.use('db');user=await window.claude.use('user')}catch(e){}
-    var uid=null;try{uid=user?await user.id():null}catch(e){}
-    if(!db||!uid){setState('off','Sync is unavailable here (sign in to Claude and open the page from your account). Progress is saved on this device.');return}
-    col=db.collection('data/users/'+uid);}
-    var snap=null;for(var i=0;i<3&&!snap;i++){try{snap=await col.get()}catch(e){var c=e&&e.code;
-      if(c!=='unavailable'&&col&&col.batch){var real=await ghReallyRefused(ghCfg()||{});if(!real){setState('wait','GitHub was busy — trying again shortly');col=null;setTimeout(start,60000);return}}
-      if(c!=='unavailable'){setState('off',col&&col.batch?(c==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.'):'Sync is unavailable here — progress is saved on this device.');col=null;return}await new Promise(function(r){setTimeout(r,1500)})}}
-    if(!snap){setState('wait','Offline — will try again');setTimeout(start,30000);col=null;return}
-    var res=merge(assemble(snap.docs),true);
-    if(res.conflicts.length){var how=await askConflicts(res.conflicts),ch={};
-      res.conflicts.forEach(function(c){var acc=how==='acc'||(how==='more'&&(c.r.v||'').length>=c.lv.length);
-        if(acc){if(apply(c.r))ch[fidOf(c.r.k)]=1}else{meta[c.r.k]={t:Date.now(),h:hash(c.lv),p:1};queue[c.r.k]=1}});
-      saveMeta();res.changed=res.changed.concat(Object.keys(ch))}
-    refresh(res.changed.filter(function(x,i,a){return a.indexOf(x)===i}));
-    Object.keys(meta).forEach(function(k){if(meta[k].p)queue[k]=1});
-    ready=true;lastOk=Date.now();setState('ok',okText());poll();
-    col.onSnapshot(function(s){if(s.metadata&&s.metadata.hasPendingWrites)return;var r=merge(assemble(s.docs),false);if(r.changed.length)refresh(r.changed);lastOk=Date.now();if(!busy&&!Object.keys(queue).length)setState('ok',okText());pump(false)},
-      function(e){var cf=ghCfg();if(!cf){setState('wait','Live sync paused — reload to reconnect');return}
-        ghReallyRefused(cf).then(function(real){if(real){col=null;setState('off',real==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.')}})});   /* a hiccup: the 30-second check simply goes on */
-    setInterval(poll,2500);
-    function flush(){poll();pump(true)}
-    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
-    addEventListener('pagehide',flush);
-  }
+      if(!cfg&&window.__dpStore&&window.__dpStore.getSecretAsync){try{var sv=await window.__dpStore.getSecretAsync(GHK);cfg=sv?JSON.parse(sv):null;if(!(cfg&&cfg.token&&cfg.id))cfg=null}catch(e){cfg=null}}
+      if(cfg){SRC='your GitHub'+(cfg.login?' ('+cfg.login+')':'');backend=ghBackend(cfg)}ghUI()}
+    else{try{var db=await window.claude.use('db'),user=await window.claude.use('user'),uid=user?await user.id():null;if(db&&uid){SRC='your Claude account';backend=claudeBackend(db.collection('data/users/'+uid))}}catch(e){}}
+    paintState();paintOld()}
   /* ---------- GitHub connect / disconnect ---------- */
   function ghUI(){var box=document.getElementById('ghBox');if(!box)return;
     if(window.claude&&window.claude.use){box.hidden=true;return}
     box.hidden=false;var cfg=ghCfg();document.getElementById('ghOff').hidden=!!cfg;document.getElementById('ghOn').hidden=!cfg;
-    if(cfg)document.getElementById('ghWho').textContent='Connected to GitHub'+(cfg.login?' as '+cfg.login:'')+'. Your progress is kept in a private gist, and every device connected with the same token shares it.'}
+    if(cfg)document.getElementById('ghWho').textContent='Connected to GitHub'+(cfg.login?' as '+cfg.login:'')+'. Your progress is kept in a private gist. Every device connected with the same token shares it when you press Sync now on it.'}
+  function ghMsg(x,err){var m=document.getElementById('ghMsg');if(m){m.textContent=x;m.className='msg'+(err?' err':'')}}
+  async function ghJoin(t){t=(t||'').trim();if(!t){ghMsg('Paste your token first.',1);return false}
+    ghMsg('Connecting…');
+    try{var who=await ghConnect(t);await connect();ghMsg('Connected'+(who?' as '+who:'')+'. Press Sync now to combine this device with the others.');return true}
+    catch(e){var c=e&&e.code;ghMsg(c==='not_granted'?'GitHub did not accept this token. Check that you copied all of it and that “gist” was ticked.':c==='unavailable'?'Could not reach GitHub. Check your connection and try again.':'Something went wrong ('+(c||e.message)+'). Try again.',1);return false}}
   var ghGo=document.getElementById('ghGo'),ghOut=document.getElementById('ghOut');
-  if(ghGo)ghGo.addEventListener('click',async function(){var inp=document.getElementById('ghTok'),m=document.getElementById('ghMsg'),t=(inp.value||'').trim();
-    function msg(x,err){m.textContent=x;m.className='msg'+(err?' err':'')}
-    if(!t){msg('Paste your token first.',1);return}
-    ghGo.disabled=true;msg('Connecting…');
-    try{var who=await ghConnect(t);inp.value='';msg('Connected'+(who?' as '+who:'')+'. Syncing…');ready=false;await start();msg('')}
-    catch(e){var c=e&&e.code;msg(c==='not_granted'?'GitHub did not accept this token. Check that you copied all of it and that “gist” was ticked.':c==='unavailable'?'Could not reach GitHub. Check your connection and try again.':'Something went wrong ('+(c||e.message)+'). Try again.',1)}
-    finally{ghGo.disabled=false}});
+  if(ghGo)ghGo.addEventListener('click',async function(){var inp=document.getElementById('ghTok');ghGo.disabled=true;if(await ghJoin(inp.value))inp.value='';ghGo.disabled=false});
   if(ghOut)ghOut.addEventListener('click',function(){ghSet(null).then(function(){location.reload()})});
-  if(syNow)syNow.addEventListener('click',function(){if(ready){poll();pump(true)}else start()});
-  (window.__dpStore?window.__dpStore.ready:Promise.resolve()).then(start);
+  if(syNow)syNow.addEventListener('click',function(){syncNow('both')});
+  [['sySend','send'],['syGet','get']].forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;var txt=b.textContent;
+    b.addEventListener('click',function(){if(b.dataset.armed){delete b.dataset.armed;b.textContent=txt;syncNow(p[1]);return}
+      b.dataset.armed='1';b.textContent='Tap again to confirm';setTimeout(function(){if(b.dataset.armed){delete b.dataset.armed;b.textContent=txt}},4000)})});
+  /* for the QR code (sync-qr.js): the token of this device, and connecting with a scanned one */
+  window.__dpSync={token:function(){var c=ghCfg();return c?c.token:null},join:ghJoin,now:syncNow,pending:pending};
+  var mb=document.getElementById('menu');if(mb)mb.addEventListener('click',function(){paintState();paintOld()});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')paintState()});
+  setInterval(function(){if(document.visibilityState==='visible')paintState()},20000);
+  try{window.localStorage.removeItem('dpsync:meta')}catch(e){}   /* bookkeeping of the automatic sync (before 24 Dec 2026) */
+  (window.__dpStore?window.__dpStore.ready:Promise.resolve()).then(function(){oldPurge();return connect()});
 })();
+
 
 ;
 
@@ -716,6 +783,43 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
     paint('Checking…');check(true).then(function(){setTimeout(function(){var r=reg;
       if(r&&(r.installing||r.waiting)){paint('Updating…');return}askVer();paint('Up to date'+(ver?' · '+ver:''));setTimeout(function(){paint()},4000)},1500)})});
 })()}
+;
+
+/* ======================= sync-qr.js — QR code to connect a second device ======================= */
+/* Connecting a second device without typing the token: a connected device shows a QR code (Settings → Sync), the new one scans it with its camera.
+   The code holds the GitHub token, so it is drawn only when you ask for it and hidden again after a minute. Nothing goes over the network for this.
+   Libraries (loaded only when needed): shell/vendor/qrcode.js (drawing, MIT) and shell/vendor/jsqr.js (reading, Apache 2.0). */
+(function(){var D=document,S=window.__dpSync,show=D.getElementById('qrShow'),box=D.getElementById('qrBox'),scan=D.getElementById('qrScan'),PRE='LDSYNC1:';
+if(!S||!show||!box||!scan)return;
+function lib(src,ok){return new Promise(function(res,rej){if(ok())return res();var s=D.createElement('script');s.src=src;s.onload=function(){res()};s.onerror=function(){rej(new Error('load'))};D.head.appendChild(s)})}
+function msg(t,err){var m=D.getElementById('ghMsg');if(m){m.textContent=t;m.className='msg'+(err?' err':'')}}
+/* ---------- show ---------- */
+var hideT=0;
+function hide(){clearTimeout(hideT);box.hidden=true;var c=D.getElementById('qrCv');c.width=c.width;show.textContent='Show the code'}
+show.addEventListener('click',function(){if(!box.hidden){hide();return}var t=S.token();if(!t){msg('Connect this device first.',1);return}
+  lib('shell/vendor/qrcode.js',function(){return !!window.qrcode}).then(function(){var q=window.qrcode(0,'M');q.addData(PRE+t);q.make();
+    var n=q.getModuleCount(),cell=Math.max(3,Math.floor(300/(n+8))),c=D.getElementById('qrCv'),x=c.getContext('2d');c.width=c.height=(n+8)*cell;
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+    for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*cell,(r+4)*cell,cell,cell);
+    box.hidden=false;show.textContent='Hide the code';clearTimeout(hideT);hideT=setTimeout(hide,60000)},function(){msg('The code could not be drawn. Paste the token on the other device.',1)})});
+D.addEventListener('visibilitychange',function(){if(D.visibilityState==='hidden'){if(!box.hidden)hide();stop()}});
+var bk=D.getElementById('bkClose');if(bk)bk.addEventListener('click',function(){if(!box.hidden)hide()});
+/* ---------- scan ---------- */
+var ov=null,stream=null,timer=0;
+function stop(){clearInterval(timer);timer=0;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}if(ov){ov.remove();ov=null}}
+if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)scan.hidden=false;
+scan.addEventListener('click',function(){if(ov)return;msg('');
+  ov=D.createElement('div');ov.className='qr-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Scan the sync code');
+  ov.innerHTML='<video playsinline muted></video><p>Point the camera at the code on your connected device (Settings → Sync → Connect another device).</p><button type="button" class="b">Cancel</button>';
+  D.body.appendChild(ov);ov.querySelector('button').onclick=stop;var v=ov.querySelector('video'),note=ov.querySelector('p'),cv=D.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  Promise.all([navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}),lib('shell/vendor/jsqr.js',function(){return !!window.jsQR})]).then(function(a){
+    if(!ov){a[0].getTracks().forEach(function(t){t.stop()});return}stream=a[0];v.srcObject=stream;var p=v.play();if(p)p.catch(function(){});
+    timer=setInterval(function(){if(!v.videoWidth)return;var w=Math.min(640,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);
+      var r=null;try{r=window.jsQR(cx.getImageData(0,0,w,h).data,w,h)}catch(e){}
+      if(!r||!r.data)return;if(r.data.indexOf(PRE)!==0){note.textContent='That is a different QR code. Show the one from Settings → Sync on your connected device.';return}
+      stop();S.join(r.data.slice(PRE.length))},220)},
+    function(e){stop();msg(e&&e.name==='NotAllowedError'?'The camera is blocked for this site. Allow it in the browser, or paste the token instead.':'The camera could not be opened here. Paste the token instead.',1)})});
+})();
 ;
 
 /* ======================= tags.js — tags on every drill (skill, topic, session) for the filter chips ======================= */

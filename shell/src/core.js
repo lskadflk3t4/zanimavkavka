@@ -204,9 +204,9 @@
   var back=document.getElementById('bkBack'),msg=document.getElementById('bkMsg'),PFX='drillpack:';
   function say(t,err){msg.textContent=t;msg.className='msg'+(err?' err':'')}
   function keys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0)a.push(k)}}catch(e){}return a}
-  function collect(){var d={};keys().forEach(function(k){try{d[k]=localStorage.getItem(k)}catch(e){}});
+  function collect(){var d={};keys().forEach(function(k){if(/^drillpack:sync(base|old):/.test(k))return;try{d[k]=localStorage.getItem(k)}catch(e){}});
     return JSON.stringify({app:'language-drills',version:1,saved:new Date().toISOString(),count:Object.keys(d).length,data:d})}
-  function info(){var n=keys().length,size=0;keys().forEach(function(k){try{size+=(localStorage.getItem(k)||'').length}catch(e){}});
+  function info(){var mine=keys().filter(function(k){return !/^drillpack:sync(base|old):/.test(k)}),n=mine.length,size=0;mine.forEach(function(k){try{size+=(localStorage.getItem(k)||'').length}catch(e){}});
     document.getElementById('bkInfo').textContent=n?('Saved data on this device: '+n+' entries, about '+Math.max(1,Math.round(size/1024))+' KB.'):'Nothing has been saved on this device yet.'}
   function open(){say('');info();back.hidden=false;var sc=back.querySelector('.bk');if(sc)sc.scrollTop=0;try{document.getElementById('bkSave').focus({preventScroll:true})}catch(e){}}
   function close(){back.hidden=true;pending=null;loadB.textContent='Restore from backup file…';var c=document.getElementById('bkPaste');delete c.dataset.armed;c.textContent='Restore from pasted text'}
@@ -256,9 +256,9 @@
 
 ;
 
-/* Account sync: progress follows the viewer's Claude account (private per person), plus full screen. */
+/* Sync between devices (only when you press Sync now), plus full screen. */
 (function(){
-  var PFX='drillpack:',META='dpsync:meta',DEV='dpsync:dev',NULLH='~';
+  var PFX='drillpack:',DEV='dpsync:dev',NULLH='~';
   var st=document.getElementById('syState'),dot=document.getElementById('syDot'),fsB=document.getElementById('fsBtn'),syNow=document.getElementById('syNow');
   function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -281,31 +281,13 @@
 
   /* marked words and saved phrases: combined word by word (store.js), so no device can wipe another one's marks */
   var MK=window.__dpStore&&window.__dpStore.marks||null;
-  function docV(d){return d&&d.v!==undefined?d.v:null}
-  /* sending: add this device's words to what the gist holds right now. true = the gist knew something this device does not */
-  function marksOut(o,x){var k=MK.list(x.k),lk=MK.log(k),a=enc(k),b=enc(lk),D=o.docs,v=lsg(k),log=lsg(lk),r=MK.merge(k,v,log,docV(D[a]),docV(D[b]));
-    [[a,k,r.v],[b,lk,r.log]].forEach(function(p){var cur=D[p[0]];if(p[2]==null||(cur&&docV(cur)===p[2]))return;
-      D[p[0]]={k:p[1],v:p[2],t:Math.max(x.b.t,(cur&&+cur.t||0)+1),d:dev}});
-    return r.changed||r.v!==v||r.log!==log}
-  /* receiving */
-  function marksIn(list){var by={};list.forEach(function(r){if(MK.is(r.k))(by[MK.list(r.k)]=by[MK.list(r.k)]||{})[r.k]=r});
-    Object.keys(by).forEach(function(k){var lk=MK.log(k),rv=by[k][k],rl=by[k][lk],v=lsg(k),log=lsg(lk),
-        r=MK.merge(k,v,log,rv?rv.v:null,rl?rl.v:null);
-      MK.save(k,r);
-      [[k,r.v,rv],[lk,r.log,rl]].forEach(function(p){if(p[1]==null)return;
-        if(p[2]&&p[2].v===p[1])meta[p[0]]={t:p[2].t,h:hash(p[1])};
-        else{meta[p[0]]={t:Math.max(Date.now(),(p[2]?p[2].t:0)+1),h:hash(p[1]),p:1};queue[p[0]]=1}})})}
-  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!shSync(k))||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)}
+  /* daily count of known cards (Progress page): every day from both devices, the fuller count of a day wins */
+  MERGERS[PFX+'shell:psnap']=function(a,b){var A=jp(a,null),B=jp(b,null);if(!A)return b;if(!B)return a;var ch=false,sum=function(o){var n=0;for(var k in o||{})n+=(o[k]||[]).reduce(function(s,x){return s+x},0);return n};
+    Object.keys(A).forEach(function(d){if(sum(A[d])>sum(B[d])){B[d]=A[d];ch=true}});return ch?JSON.stringify(B):b};
+  function skip(k){return (k.indexOf(PFX+'shell:')===0&&k!==DAYS&&!shSync(k))||k.indexOf(':__dp_')>0||/:dp-note-open$/.test(k)||k.indexOf(PFX+'syncbase:')===0||k.indexOf(PFX+'syncold:')===0}
   function localKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0&&!skip(k))a.push(k)}}catch(e){}return a}
   function enc(k){var b=new TextEncoder().encode(k),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-  var meta={};try{meta=JSON.parse(lsg(META)||'{}')||{}}catch(e){meta={}}
-  function saveMeta(){lss(META,JSON.stringify(meta))}
   var dev=lsg(DEV);if(!dev){dev=Math.random().toString(36).slice(2,10);lss(DEV,dev)}
-  var touched={},state='off',lastOk=0,col=null,ready=false,queue={},busy=false,lastUp={};
-  function setState(s,txt){state=s;if(dot)dot.dataset.s=s;var d2=document.getElementById('syDot2');if(d2)d2.dataset.s=s;if(st)st.textContent=txt;
-    var m=document.getElementById('menu');if(m)m.title='Settings — '+txt}
-  var SRC='your Claude account';
-  function okText(){var d=new Date(lastOk);return 'Synced with '+SRC+' · '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
   /* ---------- GitHub gist storage (for copies hosted outside Claude) ---------- */
   var GHK='dpsync:gh',GHFILE='language-drills-sync.json';
   function ghGet(){var S=window.__dpStore;return S&&S.getSecret?S.getSecret(GHK):lsg(GHK)}
@@ -323,28 +305,6 @@
     if(r.status===404)throw ghE('not_found');
     if(r.status===422)throw ghE('invalid_argument');
     if(!r.ok)throw ghE('unavailable');return r}
-  function ghCol(cfg){
-    var last='',subs=[],timer=null;
-    async function read(){var j=await (await ghFetch(cfg.token,'/gists/'+cfg.id)).json(),f=j.files&&j.files[GHFILE];if(!f)return {v:1,docs:{}};
-      var txt=f.content;if(f.truncated||txt==null){try{txt=await (await fetch(f.raw_url,{cache:'no-store'})).text()}catch(e){throw ghE('unavailable')}}
-      try{var o=JSON.parse(txt||'{}');if(!o.docs)o.docs={};return o}catch(e){return {v:1,docs:{}}}}
-    function snap(o){return {metadata:{},docs:Object.keys(o.docs).map(function(id){return {id:id,data:function(){return o.docs[id]}}})}}
-    function emit(o){var s=JSON.stringify(o.docs);if(s===last)return;last=s;subs.forEach(function(f){try{f(snap(o))}catch(e){}})}
-    var col={
-      get:async function(){var o=await read();last=JSON.stringify(o.docs);return snap(o)},
-      /* write many entries at once; never overwrite something newer from another device */
-      batch:async function(items){var o=await read(),newer=false;
-        items=items.filter(function(x){return !MK||!MK.is(x.k)||(marksOut(o,x)&&(newer=true),false)});
-        items.forEach(function(x){var cur=o.docs[x.id];if(cur&&(+cur.t||0)>x.b.t){newer=true;return}o.docs[x.id]=x.b;
-          Object.keys(o.docs).forEach(function(id){if(o.docs[id]&&o.docs[id].of===x.id)delete o.docs[id]})});
-        o.v=1;o.saved=new Date().toISOString();
-        var files={};files[GHFILE]={content:JSON.stringify(o)};
-        await ghFetch(cfg.token,'/gists/'+cfg.id,{method:'PATCH',body:JSON.stringify({files:files})});
-        if(newer)emit(o);else last=JSON.stringify(o.docs)},
-      onSnapshot:function(cb,err){subs.push(cb);
-        async function check(){if(document.visibilityState==='hidden'||Date.now()<ghHold)return;try{emit(await read())}catch(e){if(e.code==='not_granted'||e.code==='not_found')err(e)}}
-        timer=setInterval(check,30000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});addEventListener('focus',check);addEventListener('online',check)}
-    };return col}
   /* is the token really refused? (a single 401/403/404 can be a hiccup) */
   async function ghReallyRefused(cfg){try{await ghFetch(cfg.token,'/user');}catch(e){return e&&e.code==='not_granted'?'not_granted':null}
     try{await ghFetch(cfg.token,'/gists/'+cfg.id);return null}catch(e){return e&&(e.code==='not_found'||e.code==='not_granted')?e.code:null}}
@@ -373,145 +333,186 @@
     toast.hidden=false;clearTimeout(toast._t);if(!btn)toast._t=setTimeout(function(){toast.hidden=true},4000)}
   /* ---------- refresh the drills whose data changed ---------- */
   function fidOf(k){var f=k.slice(PFX.length).split(':')[0];return f.replace(/^(wf|case)-/,'')}
-  function refresh(fids){if(fids.length&&window.__dpRescan)setTimeout(function(){try{window.__dpRescan(fids)}catch(e){}},0);if(!fids.length||!window.__dpRefresh)return;
-    var vis=document.querySelector('#stage iframe:not([hidden])'),visId=vis&&vis.dataset.id,now=[],later=[];
-    fids.forEach(function(f){try{var sk=PFX+'shell:sum:',ks=window.__dpStore?window.__dpStore.keys(sk):[];
-        ks.forEach(function(k){var id=k.slice(sk.length);if(id===f||id.replace(/^(wf|case)-/,'')===f){var o=JSON.parse(localStorage.getItem(k)||'{}')||{};o.u=0;localStorage.setItem(k,JSON.stringify(o))}})}catch(e){}
-      (f===visId?later:now).push(f)});
-    if(now.length)window.__dpRefresh(now);
-    if(later.length){var idle=later.every(function(f){return Date.now()-(touched[f]||0)>45000});
-      if(!ready||idle){window.__dpRefresh(later);if(ready)say('Updated with progress from your other device.')}
-      else say('New progress from your other device. Load it now, or your next answer here will replace it.','Load it',function(){window.__dpRefresh(later)})}}
-  /* ---------- remote -> local ---------- */
-  function assemble(docs){var main={},parts={};
-    docs.forEach(function(d){var o=d.data();if(!o)return;if(o.of)(parts[o.of]=parts[o.of]||{})[o.p]=o;else if(typeof o.k==='string')main[d.id]=o});
-    var out=[];Object.keys(main).forEach(function(id){var o=main[id],v=o.v;
-      if(o.n){var ps=parts[id]||{},s='';for(var i=0;i<o.n;i++){var p=ps[i];if(!p||p.t!==o.t){s=null;break}s+=p.s}if(s===null)return;v=s}
-      out.push({k:o.k,v:v===undefined?null:v,t:+o.t||0})});return out}
-  function apply(r){try{if(r.v==null)localStorage.removeItem(r.k);else localStorage.setItem(r.k,r.v)}catch(e){return false}meta[r.k]={t:r.t,h:hash(r.v)};return true}
+  function refresh(fids){if(!fids.length)return;
+    try{var sk=PFX+'shell:sum:',ks=window.__dpStore?window.__dpStore.keys(sk):[];
+      ks.forEach(function(k){var id=k.slice(sk.length).replace(/^(wf|case)-/,'');if(fids.indexOf(id)>=0){var o=JSON.parse(localStorage.getItem(k)||'{}')||{};o.u=0;localStorage.setItem(k,JSON.stringify(o))}})}catch(e){}
+    if(window.__dpRefresh)window.__dpRefresh(fids);
+    if(window.__dpRescan)setTimeout(function(){try{window.__dpRescan(fids)}catch(e){}},0)}
+
+  /* ====================== Sync: only when you press "Sync now" (24 Dec 2026) ======================
+     Nothing is sent or fetched by itself: not when the app opens, not while you practise, not when you leave.
+     Pressing Sync now reads the synced copy, combines it with this device entry by entry (merge.js; marked words and saved
+     phrases word by word, store.js), writes the result to both sides, and says what it did.
+     - "drillpack:syncbase:<key>" keeps what both sides had after the last sync here, so the next one knows which side changed what
+       (for the lists with their own merger only a fingerprint).
+     - "drillpack:syncold:<time>" keeps this device's copy of everything a sync (or a restore) changed, for 14 days: Settings → Sync → Earlier copies.
+     Neither is synced or put into backup files. */
+  var BASE=PFX+'syncbase:',OLD=PFX+'syncold:',LAST='dpsync:last',KEEP=14*864e5;
   function days(v){try{var a=JSON.parse(v||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-  var shellChanged=false;
-  /* daily count of known cards (Progress page): every day from both devices, the fuller count of a day wins */
-  MERGERS[PFX+'shell:psnap']=function(a,b){var A=jp(a,null),B=jp(b,null);if(!A)return b;if(!B)return a;var ch=false,sum=function(o){var n=0;for(var k in o||{})n+=(o[k]||[]).reduce(function(s,x){return s+x},0);return n};
-    Object.keys(A).forEach(function(d){if(sum(A[d])>sum(B[d])){B[d]=A[d];ch=true}});return ch?JSON.stringify(B):b};
-  /* the eight drills whose progress was not synced before Dec 2026 (see store.js): two devices may both arrive with a full copy, so combine
-     them task by task (the one answered more often wins) instead of keeping only one */
-  ['ruth','motion','denat','frnat','ennat','deff','ruff','zhff'].forEach(function(f){MERGERS[PFX+f+':'+f+'-v1']=function(a,b){
-    var A=jp(a,null),B=jp(b,null);if(!A||!A.it)return b;if(!B||!B.it)return a;var ch=false,L=B.log=B.log||{},sum=function(x){return x?(+x[0]||0)+(+x[1]||0):0};
-    Object.keys(A.it).forEach(function(k){var x=A.it[k],y=B.it[k];if(x&&(!y||(+x.n||0)>(+y.n||0)||(+x.n===+y.n&&(+x.d||0)>(+y.d||0)))){B.it[k]=x;ch=true}});
-    Object.keys(A.log||{}).forEach(function(d){if(sum(A.log[d])>sum(L[d])){L[d]=A.log[d];ch=true}});
-    return ch?JSON.stringify(B):b}});
-  function mergeKey(r){var lv=lsg(r.k),v,now=Date.now();if(lv==null)v=r.v;else if(r.v==null)v=lv;else{try{v=MERGERS[r.k](lv,r.v)}catch(e){v=r.v}}
-    var ch=v!==lv&&v!=null;if(ch){try{localStorage.setItem(r.k,v);if(r.k!==DAYS)shellChanged=true}catch(e){}}
-    if(v!==r.v){meta[r.k]={t:now,h:hash(v),p:1};queue[r.k]=1}else meta[r.k]={t:r.t,h:hash(v)};return ch}
-  function merge(list,initial){var changed={},conflicts=[],remote={};
-    list.forEach(function(r){remote[r.k]=r.t});
-    if(MK){marksIn(list);list=list.filter(function(r){return !MK.is(r.k)})}
-    /* entries this device believes are synced but the gist lost (two devices saved at the same moment): send them again */
-    Object.keys(meta).forEach(function(k){var m=meta[k];if(m.p||skip(k)||k.indexOf(PFX)!==0)return;
-      if(remote[k]===undefined?m.h!==NULLH:remote[k]<m.t){if(hash(lsg(k))===m.h){m.p=1;queue[k]=1}}});
-    list.forEach(function(r){if(skip(r.k)||r.k.indexOf(PFX)!==0)return;if(MERGERS[r.k]){if((hash(lsg(r.k))!==hash(r.v)||!meta[r.k])&&mergeKey(r)&&r.k.indexOf(PFX+'shell:')!==0)changed[fidOf(r.k)]=1;return}var lv=lsg(r.k),lh=hash(lv),rh=hash(r.v),m=meta[r.k];
-      if(lh===rh){if(!m||m.h!==lh||m.t<r.t){meta[r.k]={t:Math.max(r.t,m?m.t:0),h:lh}}return}
-      if(!m){if(lv==null){if(apply(r))changed[fidOf(r.k)]=1}else if(initial)conflicts.push({r:r,lv:lv});else{meta[r.k]={t:Date.now(),h:lh,p:1};queue[r.k]=1}return}
-      var dirty=lh!==m.h||m.p,lt=lh!==m.h?Date.now():m.t;
-      var win=dirty?r.t>lt:r.t>=m.t;
-      if(win){if(apply(r))changed[fidOf(r.k)]=1}else{meta[r.k]={t:lt,h:lh,p:1};queue[r.k]=1}});
-    saveMeta();var shc=shellChanged||Object.keys(changed).indexOf('shell')>=0;shellChanged=false;if(shc&&window.__dpShellSynced)setTimeout(function(){try{window.__dpShellSynced()}catch(e){}},0);
-    return {changed:Object.keys(changed).filter(function(f){return f!=='shell'}),conflicts:conflicts}}
-  /* first sync on a device that already has its own progress */
-  var NAMES={ru:'Русский',de:'Deutsch',satz:'Satzbau',hsk:'HSK 4',fr:'Français',en:'English C2',where:'Today · where you left off',mins:'Progress · minutes practised',lmins:'Progress · minutes per language'};
-  function askConflicts(cs){return new Promise(function(res){
-    var drills={};cs.forEach(function(c){drills[NAMES[fidOf(c.r.k)]||fidOf(c.r.k)]=1});
-    var back=document.createElement('div');back.className='bk-back';back.innerHTML='<div class="bk" role="dialog" aria-modal="true" aria-labelledby="syq"><h2 id="syq">Turn on sync</h2>'+
-      '<p>'+SRC.charAt(0).toUpperCase()+SRC.slice(1)+' already has progress from another device, and this device has different progress for: <b></b>.</p><p>Which should be kept?</p>'+
-      '<div class="row"><button class="b" type="button" data-c="more">Keep whichever has more progress (recommended)</button><button class="b g" type="button" data-c="acc">Use the account’s progress</button><button class="b g" type="button" data-c="dev">Use this device’s progress</button></div></div>';
-    back.querySelector('b').textContent=Object.keys(drills).join(', ');document.body.appendChild(back);
-    back.addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;back.remove();res(b.dataset.c)})})}
-  /* ---------- local -> remote ---------- */
-  function poll(){if(!ready)return;var seen={};
-    localKeys().forEach(function(k){seen[k]=1;var h=hash(lsg(k)),m=meta[k];if(!m||m.h!==h){meta[k]={t:Date.now(),h:h,p:1};queue[k]=1;touched[fidOf(k)]=Date.now()}});
-    Object.keys(meta).forEach(function(k){if(!seen[k]&&meta[k].h!==NULLH&&k.indexOf(PFX)===0&&!skip(k)){meta[k]={t:Date.now(),h:NULLH,p:1};queue[k]=1}});
-    saveMeta();pump(false)}
-  var lastPush=0,pushT=null,backoff=0;
-  function pumpBatch(force){var now=Date.now(),keys=Object.keys(queue);
-    if(!keys.length){if(state!=='err')setState('ok',okText());return}
-    if(Date.now()<ghHold){if(!pushT)pushT=setTimeout(function(){pushT=null;pump(true)},ghHold-Date.now()+500);setState('wait','GitHub asked to slow down — your changes are kept and will sync in '+Math.max(1,Math.round((ghHold-Date.now())/60000))+' min');return}
-    if(!force&&now-lastPush<20000){if(!pushT)pushT=setTimeout(function(){pushT=null;pump(false)},20000-(now-lastPush)+50);if(state!=='wait')setState('busy','Saved here · syncing shortly…');return}
-    busy=true;setState('busy','Syncing…');queue={};lastPush=now;
-    var items=keys.map(function(k){var m=meta[k]||{t:now};return {k:k,t:m.t,id:enc(k),b:{k:k,v:lsg(k),t:m.t,d:dev}}});
-    col.batch(items).then(function(){busy=false;backoff=0;lastOk=Date.now();items.forEach(function(x){if(meta[x.k]&&meta[x.k].t===x.t)delete meta[x.k].p});saveMeta();
-        if(Object.keys(queue).length)pump(false);else setState('ok',okText())},
-      function(e){busy=false;items.forEach(function(x){queue[x.k]=1});var c=e&&e.code;
-        if(c==='not_granted'||c==='not_found'){var cf=ghCfg();setState('wait','Checking the connection to GitHub…');
-          (cf?ghReallyRefused(cf):Promise.resolve(c)).then(function(real){if(real){col=null;setState('off',real==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.')}
-            else{setState('wait','GitHub was busy — trying again shortly');setTimeout(function(){pump(true)},60000)}})}
-        else if(c==='invalid_argument'){setState('err','Sync problem: GitHub would not save the data')}
-        else if(e&&e.slow){pump(true)}
-        else{backoff=Math.min(600000,backoff?backoff*2:20000);setState('wait','Offline — changes are kept and will sync later');setTimeout(function(){pump(true)},backoff+Math.random()*5000)}})}
-  function pump(force){if(busy||!col)return;if(col.batch)return pumpBatch(force);var now=Date.now(),k=null;
-    Object.keys(queue).some(function(x){if(force||!lastUp[x]||now-lastUp[x]>8000){k=x;return true}return false});
-    if(!k){if(!Object.keys(queue).length&&state!=='err')setState('ok',okText());return}
-    busy=true;setState('busy','Syncing…');delete queue[k];lastUp[k]=now;
-    var v=lsg(k),m=meta[k]||{t:now},id=enc(k),t=m.t,body={k:k,v:v,t:t,d:dev},p;
-    var size=v?new TextEncoder().encode(v).length:0;
-    if(size>180000){var n=Math.ceil(v.length/50000),ps=[];for(var i=0;i<n;i++)ps.push({id:id+'~p'+i,b:{of:id,p:i,t:t,s:v.slice(i*50000,(i+1)*50000)}});
-      p=ps.reduce(function(acc,x){return acc.then(function(){return col.doc(x.id).set(x.b)})},Promise.resolve()).then(function(){return col.doc(id).set({k:k,t:t,d:dev,n:n})})}
-    else p=col.doc(id).set(body);
-    p.then(function(){busy=false;lastOk=Date.now();if(meta[k]&&meta[k].t===t){delete meta[k].p;saveMeta()}if(Object.keys(queue).length)setTimeout(function(){pump(force)},150);else setState('ok',okText())},
-      function(e){busy=false;queue[k]=1;var c=e&&e.code;
-        if(c==='quota_exceeded'||c==='invalid_argument'){delete queue[k];setState('err','Sync problem: '+(c==='quota_exceeded'?'account storage for this page is full':'an item could not be saved'))}
-        else if(c==='revoked'||c==='not_granted'){col=null;setState('off','Sync stopped on this page — reload to reconnect')}
-        else{setState('wait','Offline — changes are kept and will sync later');setTimeout(function(){pump(true)},15000+Math.random()*5000)}})}
-  /* ---------- start ---------- */
-  async function start(){
-    ghUI();
+  function baseKey(k){return BASE+k.slice(PFX.length)}
+  function light(k){return !!MERGERS[k]||(MK&&MK.is(k))}                 /* combined without a base: a fingerprint is enough */
+  function baseGet(k){return lsg(baseKey(k))}
+  function baseSet(k,v){try{if(v==null)localStorage.removeItem(baseKey(k));else localStorage.setItem(baseKey(k),light(k)?'#'+hash(v):v)}catch(e){}}
+  function unchanged(k,v){var b=baseGet(k);if(b==null)return v==null;return light(k)?b==='#'+hash(v):b===v}
+  function pending(){var f={};localKeys().forEach(function(k){if(!unchanged(k,lsg(k)))f[fidOf(k)]=1});return Object.keys(f)}
+  var NOISE={shell:1,mins:1,lmins:1,where:1,marklog:1};
+  function nameOf(f){if(f==='phrases')return 'Saved phrases';if(f==='prep-rude')return 'Предлоги · RU↔DE';return window.__dpNameOf?window.__dpNameOf(f):f}
+  function names(fs){fs=fs.filter(function(f){return !NOISE[f]}).map(nameOf).filter(function(x,i,a){return a.indexOf(x)===i});return fs}
+  function listTxt(a,max){return a.slice(0,max).join(', ')+(a.length>max?' and '+(a.length-max)+' more':'')}
+  function clock(t){var d=new Date(t),td=new Date();return (d.toDateString()===td.toDateString()?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', ')+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+
+  var backend=null,busy=false,SRC='GitHub';
+  function setState(s,txt){if(dot)dot.dataset.s=s;var d2=document.getElementById('syDot2');if(d2)d2.dataset.s=s;if(st)st.textContent=txt;
+    var m=document.getElementById('menu');if(m)m.title='Settings — '+txt}
+  function lastInfo(){try{return JSON.parse(lsg(LAST)||'null')}catch(e){return null}}
+  /* the line under the button: what the last sync did */
+  function paintLast(){var el=document.getElementById('syLast'),L=lastInfo();if(!el)return;if(!L){el.hidden=true;return}
+    var b=[];if(L.got.length)b.push('From your other devices: '+listTxt(L.got.map(function(x){return x[0]+(x[1]>1?' ('+x[1]+' entries)':'')}),4)+'.');
+    if(L.sent.length)b.push('Sent from this device: '+listTxt(L.sent,4)+'.');
+    if(!b.length)b.push(L.other?'Only settings and practice time differed.':'Both sides were already the same.');
+    el.textContent='Last sync '+clock(L.t)+'. '+b.join(' ');el.hidden=false}
+  function paintState(){if(busy)return;paintLast();
+    if(!backend){setState('off',window.claude&&window.claude.use?'Sync is unavailable here. Progress is saved on this device.':'Saved on this device only. Connect GitHub below to sync between devices.');return}
+    var p=names(pending()),L=lastInfo();
+    if(!L)setState('busy','Connected to '+SRC+'. Nothing is sent by itself: press Sync now.');
+    else if(p.length)setState('busy',p.length+(p.length===1?' drill has':' drills have')+' progress that is not synced yet: '+listTxt(p,3)+'.');
+    else setState('ok','Everything on this device is synced.')}
+
+  /* ---------- the two places a synced copy can live ---------- */
+  function ghBackend(cfg){
+    async function load(){var j=await (await ghFetch(cfg.token,'/gists/'+cfg.id)).json(),f=j.files&&j.files[GHFILE];if(!f)return {v:1,docs:{}};
+      var txt=f.content;if(f.truncated||txt==null){try{txt=await (await fetch(f.raw_url,{cache:'no-store'})).text()}catch(e){throw ghE('unavailable')}}
+      try{var o=JSON.parse(txt||'{}');if(!o.docs)o.docs={};return o}catch(e){return {v:1,docs:{}}}}
+    return {
+      read:async function(){var o=await load(),out={};Object.keys(o.docs).forEach(function(id){var d=o.docs[id];if(d&&typeof d.k==='string'&&!d.of&&d.v!=null)out[d.k]=String(d.v)});return out},
+      /* written onto the newest copy, so that what another device sent a moment ago for other drills stays */
+      write:async function(ch){var o=await load(),now=Date.now();Object.keys(ch).forEach(function(k){var id=enc(k);o.docs[id]={k:k,v:ch[k],t:now,d:dev};
+          Object.keys(o.docs).forEach(function(x){if(o.docs[x]&&o.docs[x].of===id)delete o.docs[x]})});
+        o.v=1;o.saved=new Date().toISOString();var files={};files[GHFILE]={content:JSON.stringify(o)};
+        await ghFetch(cfg.token,'/gists/'+cfg.id,{method:'PATCH',body:JSON.stringify({files:files})})}}}
+  /* a page opened inside Claude keeps the copy in the viewer's Claude account (long values in parts of 50,000 characters) */
+  function claudeBackend(col){
+    return {
+      read:async function(){var snap=await col.get(),main={},parts={},out={};
+        snap.docs.forEach(function(d){var o=d.data();if(!o)return;if(o.of)(parts[o.of]=parts[o.of]||{})[o.p]=o;else if(typeof o.k==='string')main[d.id]=o});
+        Object.keys(main).forEach(function(id){var o=main[id],v=o.v;
+          if(o.n){var ps=parts[id]||{},s='';for(var i=0;i<o.n;i++){var p=ps[i];if(!p||p.t!==o.t){s=null;break}s+=p.s}if(s===null)return;v=s}
+          if(v!=null)out[o.k]=String(v)});return out},
+      write:async function(ch){var ks=Object.keys(ch),t=Date.now();for(var j=0;j<ks.length;j++){var k=ks[j],v=ch[k],id=enc(k);
+          if(v!=null&&new TextEncoder().encode(v).length>180000){var n=Math.ceil(v.length/50000);
+            for(var i=0;i<n;i++)await col.doc(id+'~p'+i).set({of:id,p:i,t:t,s:v.slice(i*50000,(i+1)*50000)});
+            await col.doc(id).set({k:k,t:t,d:dev,n:n})}
+          else await col.doc(id).set({k:k,v:v,t:t,d:dev})}}}}
+
+  /* ---------- working out what goes where ---------- */
+  function plan(R,mode){var loc={},rem={},base={},got={},sent={},other=false,seen={};
+    function note(k,L,Rv,M,n){var f=fidOf(k);if(M!==L){loc[k]=M;if(NOISE[f])other=true;else got[f]=(got[f]||0)+Math.max(1,n||0)}
+      if(M!==Rv){rem[k]=M;if(NOISE[f])other=true;else sent[f]=1}base[k]=M}
+    var ks=localKeys();Object.keys(R).forEach(function(k){if(k.indexOf(PFX)===0&&!skip(k))ks.push(k)});
+    try{window.__dpStore.keys(BASE).forEach(function(b){ks.push(PFX+b.slice(BASE.length))})}catch(e){}
+    ks.forEach(function(k){if(seen[k])return;seen[k]=1;var L=lsg(k),Rv=has(R,k)?R[k]:null;
+      if(MK&&MK.is(k)){var lk=MK.list(k);if(lk!==k){seen[lk]||ks.push(lk);return}          /* a list's log goes with its list */
+        var g=MK.log(k);seen[g]=1;var Ll=lsg(g),Rl=has(R,g)?R[g]:null,r=MK.merge(k,L,Ll,Rv,Rl);
+        if(r.v!==L||r.log!==Ll)(loc.__marks=loc.__marks||[]).push([k,r,L,Ll]);
+        if(r.v!==L)got[fidOf(k)]=(got[fidOf(k)]||0)+1;
+        if(r.v!=null&&r.v!==Rv){rem[k]=r.v;sent[fidOf(k)]=1}if(r.log!=null&&r.log!==Rl)rem[g]=r.log;
+        base[k]=r.v;base[g]=r.log;return}
+      if(L===Rv){base[k]=L;return}
+      if(L==null){note(k,L,Rv,baseGet(k)!=null&&unchanged(k,Rv)?null:Rv,1);return}                 /* removed here and untouched there: removed for good; otherwise it comes from the other side */
+      var hb=baseGet(k)!=null,M,n=0;
+      if(MERGERS[k]){M=Rv==null?L:MERGERS[k](L,Rv)}
+      else if(Rv==null)M=L;                                 /* gone from the synced copy: this device's copy is sent again, nothing is deleted here */
+      else if(hb&&unchanged(k,L)){M=Rv;n=window.__dpMerge3.diff(L,Rv)}                       /* only the other side changed it */
+      else if(hb&&baseGet(k)===Rv)M=L;                                                        /* only this device changed it */
+      else if(mode==='send')M=L;else if(mode==='get')M=Rv;
+      else{var m=window.__dpMerge3(hb?baseGet(k):null,L,Rv);M=m.v;n=m.got}
+      note(k,L,Rv,M,n)});
+    return {loc:loc,rem:rem,base:base,got:got,sent:sent,other:other}}
+  function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+
+  /* ---------- earlier copies ---------- */
+  function oldKeys(){try{return window.__dpStore.keys(OLD).sort()}catch(e){return []}}
+  function oldPurge(){var now=Date.now();oldKeys().forEach(function(k){if(now-(+k.slice(OLD.length)||0)>KEEP)try{localStorage.removeItem(k)}catch(e){}})}
+  function oldKeep(vals,why){var ks=Object.keys(vals);if(!ks.length)return;var t=Date.now();while(lsg(OLD+t)!=null)t++;
+    try{localStorage.setItem(OLD+t,JSON.stringify({t:t,why:why,k:vals}))}catch(e){}}
+  function oldList(){var out=[];oldKeys().reverse().forEach(function(sk){var o=jp(lsg(sk),null);if(!o||!o.k)return;var by={};
+      Object.keys(o.k).forEach(function(k){var f=fidOf(k);(by[f]=by[f]||[]).push(k)});
+      Object.keys(by).forEach(function(f){if(!NOISE[f])out.push({sk:sk,t:o.t,why:o.why,f:f,keys:by[f]})})});return out}
+  function oldRestore(sk,f){var o=jp(lsg(sk),null);if(!o)return false;var now={},n=0;
+    Object.keys(o.k).forEach(function(k){if(fidOf(k)!==f)return;now[k]=lsg(k);n++});
+    oldKeep(now,'restore');
+    Object.keys(o.k).forEach(function(k){if(fidOf(k)!==f)return;try{if(o.k[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,o.k[k])}catch(e){}});
+    refresh([f]);return n>0}
+  function paintOld(){var box=document.getElementById('syOld'),ul=document.getElementById('syOldList');if(!box||!ul)return;var L=oldList();box.hidden=!L.length;
+    ul.innerHTML='';L.slice(0,40).forEach(function(x){var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');
+      s.textContent=nameOf(x.f)+' — as it was here before the '+(x.why==='restore'?'restore':'sync')+' of '+clock(x.t);b.type='button';b.className='b g';b.textContent='Restore';
+      b.onclick=function(){if(b.dataset.armed){if(oldRestore(x.sk,x.f)){say(nameOf(x.f)+' is back as it was. Press Sync now to send it to your other devices.');paintOld();paintState()}return}
+        b.dataset.armed='1';b.textContent='Tap again to restore';setTimeout(function(){delete b.dataset.armed;b.textContent='Restore'},4000)};
+      li.appendChild(s);li.appendChild(b);ul.appendChild(li)})}
+
+  /* ---------- Sync now ---------- */
+  function errText(e){var c=e&&e.code;
+    if(e&&e.slow)return 'GitHub asked to slow down. Try again in '+Math.max(1,Math.round((ghHold-Date.now())/60000))+' min. Nothing was changed.';
+    if(c==='not_found')return 'The sync gist was deleted. Disconnect and connect again below.';
+    if(c==='not_granted'||c==='revoked')return 'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.';
+    if(c==='quota_exceeded')return 'The account storage for this page is full. Nothing was changed.';
+    if(c==='invalid_argument')return 'The synced copy would not take the data. Nothing was changed on this device.';
+    return 'Could not reach '+SRC+'. Check the internet connection and press Sync now again. Nothing was changed.'}
+  async function syncNow(mode){if(busy)return;
+    if(!backend){await connect();if(!backend){var hw=document.querySelector('#ghOff details');if(hw)hw.open=true;return}}
+    busy=true;setState('busy','Syncing…');var bs=[syNow,document.getElementById('sySend'),document.getElementById('syGet')];bs.forEach(function(b){if(b)b.disabled=true});
+    try{
+      if(window.__dpStore&&window.__dpStore.flush)await window.__dpStore.flush();
+      var R=await backend.read(),P=plan(R,mode||'both'),marks=P.loc.__marks||[];delete P.loc.__marks;
+      if(Object.keys(P.rem).length)await backend.write(P.rem);
+      var old={},fids={};
+      marks.forEach(function(m){old[m[0]]=m[2];MK.save(m[0],m[1]);fids[fidOf(m[0])]=1});
+      Object.keys(P.loc).forEach(function(k){old[k]=lsg(k);fids[fidOf(k)]=1;if(P.loc[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,P.loc[k])});
+      Object.keys(old).forEach(function(k){if(old[k]==null)delete old[k]});oldKeep(old,'sync');oldPurge();
+      Object.keys(P.base).forEach(function(k){baseSet(k,P.base[k])});
+      var nm=function(f){return nameOf(f)},got=Object.keys(P.got).map(function(f){return [nm(f),P.got[f]]}),sent=Object.keys(P.sent).map(nm);
+      lss(LAST,JSON.stringify({t:Date.now(),got:got,sent:sent,other:P.other}));
+      busy=false;var ch=Object.keys(fids);if(ch.indexOf('shell')>=0&&window.__dpShellSynced)setTimeout(function(){try{window.__dpShellSynced()}catch(e){}},0);
+      refresh(ch.filter(function(f){return f!=='shell'}));paintState();paintOld();
+      say(got.length?'Synced. New from your other devices: '+listTxt(got.map(function(x){return x[0]}),3)+'.':sent.length?'Synced. This device’s progress was sent.':'Synced. Nothing was different.')}
+    catch(e){busy=false;var c=e&&e.code,cf=ghCfg();
+      if((c==='not_granted'||c==='not_found')&&cf&&!(await ghReallyRefused(cf)))setState('err','GitHub was busy. Press Sync now again in a moment. Nothing was changed.');
+      else setState('err',errText(e));paintLast()}
+    bs.forEach(function(b){if(b)b.disabled=false})}
+
+  /* ---------- finding the synced copy (no data is read or sent here) ---------- */
+  async function connect(){backend=null;ghUI();
     if(!(window.claude&&window.claude.use)){var cfg=ghCfg();
-      if(!cfg&&window.__dpStore&&window.__dpStore.getSecretAsync){setState('busy','Looking for your sync key…');try{var sv=await window.__dpStore.getSecretAsync(GHK);cfg=sv?JSON.parse(sv):null;if(!(cfg&&cfg.token&&cfg.id))cfg=null}catch(e){cfg=null}}
-      if(!cfg){setState('off','Saved on this device only. Connect GitHub below to sync between devices.');return}
-      SRC='your GitHub ('+(cfg.login||'gist')+')';setState('busy','Connecting to GitHub…');col=ghCol(cfg)}
-    else{
-    setState('busy','Connecting to your Claude account…');
-    var db=null,user=null;try{db=await window.claude.use('db');user=await window.claude.use('user')}catch(e){}
-    var uid=null;try{uid=user?await user.id():null}catch(e){}
-    if(!db||!uid){setState('off','Sync is unavailable here (sign in to Claude and open the page from your account). Progress is saved on this device.');return}
-    col=db.collection('data/users/'+uid);}
-    var snap=null;for(var i=0;i<3&&!snap;i++){try{snap=await col.get()}catch(e){var c=e&&e.code;
-      if(c!=='unavailable'&&col&&col.batch){var real=await ghReallyRefused(ghCfg()||{});if(!real){setState('wait','GitHub was busy — trying again shortly');col=null;setTimeout(start,60000);return}}
-      if(c!=='unavailable'){setState('off',col&&col.batch?(c==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.'):'Sync is unavailable here — progress is saved on this device.');col=null;return}await new Promise(function(r){setTimeout(r,1500)})}}
-    if(!snap){setState('wait','Offline — will try again');setTimeout(start,30000);col=null;return}
-    var res=merge(assemble(snap.docs),true);
-    if(res.conflicts.length){var how=await askConflicts(res.conflicts),ch={};
-      res.conflicts.forEach(function(c){var acc=how==='acc'||(how==='more'&&(c.r.v||'').length>=c.lv.length);
-        if(acc){if(apply(c.r))ch[fidOf(c.r.k)]=1}else{meta[c.r.k]={t:Date.now(),h:hash(c.lv),p:1};queue[c.r.k]=1}});
-      saveMeta();res.changed=res.changed.concat(Object.keys(ch))}
-    refresh(res.changed.filter(function(x,i,a){return a.indexOf(x)===i}));
-    Object.keys(meta).forEach(function(k){if(meta[k].p)queue[k]=1});
-    ready=true;lastOk=Date.now();setState('ok',okText());poll();
-    col.onSnapshot(function(s){if(s.metadata&&s.metadata.hasPendingWrites)return;var r=merge(assemble(s.docs),false);if(r.changed.length)refresh(r.changed);lastOk=Date.now();if(!busy&&!Object.keys(queue).length)setState('ok',okText());pump(false)},
-      function(e){var cf=ghCfg();if(!cf){setState('wait','Live sync paused — reload to reconnect');return}
-        ghReallyRefused(cf).then(function(real){if(real){col=null;setState('off',real==='not_found'?'The sync gist was deleted. Disconnect and connect again below.':'GitHub refused the token (expired or missing “gist”). Disconnect and connect again below.')}})});   /* a hiccup: the 30-second check simply goes on */
-    setInterval(poll,2500);
-    function flush(){poll();pump(true)}
-    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
-    addEventListener('pagehide',flush);
-  }
+      if(!cfg&&window.__dpStore&&window.__dpStore.getSecretAsync){try{var sv=await window.__dpStore.getSecretAsync(GHK);cfg=sv?JSON.parse(sv):null;if(!(cfg&&cfg.token&&cfg.id))cfg=null}catch(e){cfg=null}}
+      if(cfg){SRC='your GitHub'+(cfg.login?' ('+cfg.login+')':'');backend=ghBackend(cfg)}ghUI()}
+    else{try{var db=await window.claude.use('db'),user=await window.claude.use('user'),uid=user?await user.id():null;if(db&&uid){SRC='your Claude account';backend=claudeBackend(db.collection('data/users/'+uid))}}catch(e){}}
+    paintState();paintOld()}
   /* ---------- GitHub connect / disconnect ---------- */
   function ghUI(){var box=document.getElementById('ghBox');if(!box)return;
     if(window.claude&&window.claude.use){box.hidden=true;return}
     box.hidden=false;var cfg=ghCfg();document.getElementById('ghOff').hidden=!!cfg;document.getElementById('ghOn').hidden=!cfg;
-    if(cfg)document.getElementById('ghWho').textContent='Connected to GitHub'+(cfg.login?' as '+cfg.login:'')+'. Your progress is kept in a private gist, and every device connected with the same token shares it.'}
+    if(cfg)document.getElementById('ghWho').textContent='Connected to GitHub'+(cfg.login?' as '+cfg.login:'')+'. Your progress is kept in a private gist. Every device connected with the same token shares it when you press Sync now on it.'}
+  function ghMsg(x,err){var m=document.getElementById('ghMsg');if(m){m.textContent=x;m.className='msg'+(err?' err':'')}}
+  async function ghJoin(t){t=(t||'').trim();if(!t){ghMsg('Paste your token first.',1);return false}
+    ghMsg('Connecting…');
+    try{var who=await ghConnect(t);await connect();ghMsg('Connected'+(who?' as '+who:'')+'. Press Sync now to combine this device with the others.');return true}
+    catch(e){var c=e&&e.code;ghMsg(c==='not_granted'?'GitHub did not accept this token. Check that you copied all of it and that “gist” was ticked.':c==='unavailable'?'Could not reach GitHub. Check your connection and try again.':'Something went wrong ('+(c||e.message)+'). Try again.',1);return false}}
   var ghGo=document.getElementById('ghGo'),ghOut=document.getElementById('ghOut');
-  if(ghGo)ghGo.addEventListener('click',async function(){var inp=document.getElementById('ghTok'),m=document.getElementById('ghMsg'),t=(inp.value||'').trim();
-    function msg(x,err){m.textContent=x;m.className='msg'+(err?' err':'')}
-    if(!t){msg('Paste your token first.',1);return}
-    ghGo.disabled=true;msg('Connecting…');
-    try{var who=await ghConnect(t);inp.value='';msg('Connected'+(who?' as '+who:'')+'. Syncing…');ready=false;await start();msg('')}
-    catch(e){var c=e&&e.code;msg(c==='not_granted'?'GitHub did not accept this token. Check that you copied all of it and that “gist” was ticked.':c==='unavailable'?'Could not reach GitHub. Check your connection and try again.':'Something went wrong ('+(c||e.message)+'). Try again.',1)}
-    finally{ghGo.disabled=false}});
+  if(ghGo)ghGo.addEventListener('click',async function(){var inp=document.getElementById('ghTok');ghGo.disabled=true;if(await ghJoin(inp.value))inp.value='';ghGo.disabled=false});
   if(ghOut)ghOut.addEventListener('click',function(){ghSet(null).then(function(){location.reload()})});
-  if(syNow)syNow.addEventListener('click',function(){if(ready){poll();pump(true)}else start()});
-  (window.__dpStore?window.__dpStore.ready:Promise.resolve()).then(start);
+  if(syNow)syNow.addEventListener('click',function(){syncNow('both')});
+  [['sySend','send'],['syGet','get']].forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;var txt=b.textContent;
+    b.addEventListener('click',function(){if(b.dataset.armed){delete b.dataset.armed;b.textContent=txt;syncNow(p[1]);return}
+      b.dataset.armed='1';b.textContent='Tap again to confirm';setTimeout(function(){if(b.dataset.armed){delete b.dataset.armed;b.textContent=txt}},4000)})});
+  /* for the QR code (sync-qr.js): the token of this device, and connecting with a scanned one */
+  window.__dpSync={token:function(){var c=ghCfg();return c?c.token:null},join:ghJoin,now:syncNow,pending:pending};
+  var mb=document.getElementById('menu');if(mb)mb.addEventListener('click',function(){paintState();paintOld()});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')paintState()});
+  setInterval(function(){if(document.visibilityState==='visible')paintState()},20000);
+  try{window.localStorage.removeItem('dpsync:meta')}catch(e){}   /* bookkeeping of the automatic sync (before 24 Dec 2026) */
+  (window.__dpStore?window.__dpStore.ready:Promise.resolve()).then(function(){oldPurge();return connect()});
 })();
+
 
 ;
 

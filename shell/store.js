@@ -107,7 +107,9 @@ function failed(e){fails++;
   if(quota||fails>=3)warn(true,quota?'quota':'');
   retry()}
 var rt=0;function retry(){clearTimeout(rt);rt=setTimeout(flush,Math.min(30000,1000*Math.pow(2,Math.min(fails,5))))}
-function schedule(){if(mode!=='idb')return;clearTimeout(timer);timer=setTimeout(flush,250)}
+/* written a quarter of a second after the first change. (Until 24 Dec 2026 every further change put the write off again, so while drills kept
+   saving, for example during Today's background count, nothing reached the database and closing the app then could lose it.) */
+function schedule(){if(mode!=='idb'||timer)return;timer=setTimeout(function(){timer=0;flush()},250)}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'||queue.size||failing)flush()});   /* back in the app: catch up at once */
 addEventListener('pagehide',function(){flush()});
 
