@@ -11,6 +11,10 @@ photos.txt – one block per picture, coordinates in a 1200 x 800 frame (left to
   P 妈妈 做饭 595 180 775 710 绿色    a person: who, what they do (an action of the drill, or - for none), box, colour of the top
   P 哥哥 擦 630 200 815 570 蓝色 >桌子   … and, after >, the thing they do it to (a thing of this picture): asked as 哥哥在擦什么？
   ~ 书 杯子                          also to be seen (never offered as a wrong answer)
+A thing that is in the picture more than once (a bench in each of four panels, three umbrellas) gets one line per place: a tap on any
+of them is right. Leaving one out makes a tap on it count as a mistake. A thing may also carry two words on the same box (空 and 杯子).
+People: the name is asked for by tapping only when the picture shows who it is (ftAnon in photo1.js) – in a picture where the same
+boy is 哥哥, 朋友 and 邻居 in turn, only their actions are asked.
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -182,6 +186,7 @@ def main():
         ("    if(t==='doing'){var acts=uniqWords(Object.keys(ACTS)", "    if(t==='obj')return ftObjQ(e,c,panel,pic,{head:head,opts:opts,bindOpts:bindOpts,rec:rec,fb:fb,hz:hz});\n    if(t==='doing'&&e){var acts=uniqWords(Object.keys(ACTS)"),
         ('<b>Üben</b>. Jedes Bild wird neu erzeugt. Neue Wörter', '<b>Üben</b>. Mit 🔄 kommt ein anderes Bild. Neue Wörter'),
         ("änderbar).</p><div class=\"grid\">'+SCENES.map(", "änderbar).</p><p class=\"ftoff\"><button type=\"button\" class=\"ghost\" id=\"ftsave\">⬇ Bilder offline speichern (@@MB@@ MB)</button></p>'+ftGoal()+'<div class=\"grid\">'+SCENES.map("),
+        ("var cand=c.inst.els.filter(function(e){return e.uniq&&!e.nohs&&WORDS[e.word]&&e.box});var pickd=", "var cand=c.inst.els.filter(function(e){return e.uniq&&!e.nohs&&!e.anon&&WORDS[e.word]&&e.box});var pickd="),   # Zuordnen: no person whose name the picture does not show (ftAnon)
         ("v.innerHTML='<div class=\"tot\"><div><b>'+ks.length+'</b><span>Wörter gelernt</span>", "v.innerHTML=ftGoal()+'<div class=\"tot\"><div><b>'+ks.length+'</b><span>Wörter gelernt</span>"),
     ]
     s = re.sub(r"(MB\)</button></p>)(<div class=\"grid\">'\+SCENES\.map\()", r"\1'+ftGoal()+'\2", s)   # apps built before the goal bar

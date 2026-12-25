@@ -12,11 +12,11 @@ function ftMake(scene,i,seed){var ph=scene.ft[i],els=[],rnd=rng((seed>>>0)+i*791
   var used={};
   ph.p.forEach(function(p){var role=p.sp.roles[0];if(!role||!WORDS[role]||used[role])return;used[role]=1;var act=p.act||'等',A=ACTS[act],lk=look(role,rnd),b=p.b.slice();
     lk.sc=1;if(p.top){lk.top=p.top;lk.coat=0;lk.apron=0}else lk.top='#d0cbc2';
-    els.push({t:'person',x:b[0]+b[2]/2,y:b[1]+b[3],f:0,z:b[1]+b[3]+2,role:role,act:act,actW:p.act?(A.w||act):'',lk:lk,word:role,box:b,_vd:{},mood:ftMood(p.f),objW:(function(){var oe=p.ob>=0?els.filter(function(x){return x.ftk===ph.t[p.ob]})[0]:null;return oe?oe.word:''})()})});
+    els.push({t:'person',x:b[0]+b[2]/2,y:b[1]+b[3],f:0,z:b[1]+b[3]+2,role:role,act:act,actW:p.act?(A.w||act):'',lk:lk,word:role,box:b,_vd:{},mood:ftMood(p.f),anon:p.anon?1:undefined,objW:(function(){var oe=p.ob>=0?els.filter(function(x){return x.ftk===ph.t[p.ob]})[0]:null;return oe?oe.word:''})()})});
   els.forEach(function(e){delete e.ftk});
   var c={};els.forEach(function(e){if(e.word&&!e.nohs)c[e.word]=(c[e.word]||0)+1});els.forEach(function(e){e.uniq=!!(e.word&&c[e.word]===1&&!e.nohs)});
   return {scene:scene,seed:seed,els:els,ftp:ph,ft:i}}
-function ftWordsOf(scene,i){var k=scene.id+'|'+i;if(!ftWordsC[k]){var o={};ftMake(scene,i,1).els.forEach(function(e){if(e.nohs)return;[e.word,e.actW,e.cw].forEach(function(w){if(w)o[w]=1})});ftWordsC[k]=o}return ftWordsC[k]}
+function ftWordsOf(scene,i){var k=scene.id+'|'+i;if(!ftWordsC[k]){var o={};ftMake(scene,i,1).els.forEach(function(e){if(e.nohs)return;[e.anon?'':e.word,e.actW,e.cw].forEach(function(w){if(w)o[w]=1})});ftWordsC[k]=o}return ftWordsC[k]}
 function ftPick(scene,seed,focus){var n=scene.ft.length,k=scene.id,st=ftLast[k];if(n===1)return 0;if(st&&st.s===seed&&st.i<n)return st.i;st=ftLast[k]=st||{recent:[]};var free=[],i,best=[],bn=-1;
   for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i);if(!free.length){st.recent=st.recent.slice(-1);for(i=0;i<n;i++)if(st.recent.indexOf(i)<0)free.push(i)}if(!free.length)for(i=0;i<n;i++)free.push(i);
   free.forEach(function(j){var c=0;if(focus&&focus.length){var w=ftWordsOf(scene,j);focus.forEach(function(f){if(w[f])c++})}if(c>bn){bn=c;best=[j]}else if(c===bn)best.push(j)});
@@ -128,7 +128,7 @@ if(typeof statements==='function'&&typeof FTST!=='undefined'&&ftLang()==='zh'){v
    near     what is right next to the marked thing? (from the boxes: the nearest thing must be clearly nearer than the next one)
    tapcol   tap something red (any thing of that colour is right)
    odd      which one does not belong? (three things of the picture from one group, one from another) */
-var FTXT={whereis:1,season:1,time:1,weather:1,atmo:1,near:1,tapcol:1,odd:1};
+var FTXT={whereis:1,season:1,time:1,weather:1,atmo:1,near:1,tapcol:1,odd:1,part:1,tapside:1,whatside:1,nearfar:1,onwhat:1};
 var FTLOC={kitchen:'厨房',bedroom:'卧室',bathroom:'浴室',living:'客厅',street:'街道',park:'公园',farm:'农场',market:'市场',restaurant:'饭馆',clothes:'商店',classroom:'教室',hospital:'医院',bank:'银行',
   office:'办公室',station:'火车站',airport:'机场',room:'房间',hotel:'酒店',post:'邮局',beach:'海边',zoopark:'动物园',garden:'花园',library:'图书馆'};
 var FTXS={whereis:{zh:['这是哪儿？','Wo ist das? Wähle den Ort.'],de:['Wo ist das?','Wähle den Ort.'],ru:['Где это?','Выбери место.']},
@@ -138,9 +138,14 @@ var FTXS={whereis:{zh:['这是哪儿？','Wo ist das? Wähle den Ort.'],de:['Wo 
   atmo:{zh:['这儿怎么样？','Wie ist die Stimmung an diesem Ort?'],de:['Wie ist es hier?','Wie wirkt der Ort?'],ru:['Как здесь?','Какая здесь атмосфера?']},
   near:{zh:['旁边有什么？','Was ist direkt neben dem markierten Ding?'],de:['Was ist direkt daneben?','Schau auf das markierte Ding.'],ru:['Что рядом?','Посмотри на отмеченную вещь.']},
   tapcol:{zh:['','Tippe etwas in dieser Farbe an.'],de:['','Irgendein Ding in dieser Farbe ist richtig.'],ru:['','Подойдёт любая вещь этого цвета.']},
+  part:{zh:['','Wo im Bild ist das markierte Ding?'],de:['Wo im Bild ist das markierte Ding?','Links, in der Mitte, rechts – oder oben, unten.'],ru:['Где на картинке отмеченный предмет?','Слева, посередине, справа — или вверху, внизу.']},
+  tapside:{zh:['','Tippe irgendwo in diesen Teil des Bildes.'],de:['','Irgendeine Stelle dort ist richtig.'],ru:['','Подойдёт любое место в этой части.']},
+  whatside:{zh:['','Schau auf das markierte Ding: was ist auf dieser Seite direkt daneben?'],de:['','Schau auf das markierte Ding.'],ru:['','Посмотри на отмеченный предмет.']},
+  nearfar:{zh:['','Vergleiche die beiden gestrichelt markierten Dinge mit dem markierten.'],de:['','Vergleiche die beiden gestrichelt markierten Dinge.'],ru:['','Сравни два предмета в пунктирной рамке.']},
+  onwhat:{zh:['','Schau auf das markierte Ding.'],de:['','Schau auf das markierte Ding.'],ru:['','Посмотри на отмеченный предмет.']},
   odd:{zh:['哪个不一样？','Drei gehören zusammen – welches nicht?'],de:['Was passt nicht dazu?','Drei gehören zu einer Gruppe.'],ru:['Что здесь лишнее?','Три слова из одной группы.']}};
 if(typeof TYPES!=='undefined'){TYPES.howis='Wie ist es?';TYPES.state='Welches ist es?';TYPES.whomood='Wer fühlt sich so?';TYPES.whereis='Wo ist das?';TYPES.season='Jahreszeit';TYPES.time='Tageszeit';
-  TYPES.weather='Wetter';TYPES.atmo='Stimmung';TYPES.near='Was ist daneben?';TYPES.tapcol='Farbe finden';TYPES.odd='Was passt nicht?'}
+  TYPES.weather='Wetter';TYPES.atmo='Stimmung';TYPES.near='Was ist daneben?';TYPES.part='Wo im Bild?';TYPES.tapside='Seite antippen';TYPES.whatside='Was ist auf dieser Seite?';TYPES.nearfar='Näher oder weiter?';TYPES.onwhat='Was ist darauf?';TYPES.tapcol='Farbe finden';TYPES.odd='Was passt nicht?'}
 /* answers that could both be right: never offered against each other */
 var FTTGRP={'冷':'c','下雪':'c','冬天':'c','热':'h','晴天':'h','夏天':'h','阴天':'g','下雨':'g','刮风':'g','热闹':'b','忙':'b','乱':'b','安静':'q','舒服':'q'};
 var FTNEAR={'码头':['海边'],'咖啡馆':['饭馆'],'药店':['商店','医院'],'体育馆':['教室','房间'],'公园':['花园','动物园'],'花园':['公园','农场','动物园'],'农场':['花园'],'动物园':['公园','花园'],
@@ -152,7 +157,79 @@ function ftThings(inst){return inst.els.filter(function(x){return x.t==='sp'&&x.
 function ftColDe(w){w=String(w).replace(/\s*\(.*$/,'');return /^(rosa|lila|orange|beige)$/.test(w)?ftCap(w)+'farbenes':ftCap(w)+'es'}
 function ftColRu(w){return String(w).replace(/о(\u0301?)й$/,'о$1е').replace(/([гкхжшчщ])ий$/,'$1ое').replace(/ий$/,'ее').replace(/ый$/,'ое')}
 /* what a picture can ask: returns a question item or null */
-function ftXPick(t,inst,used,A){var ph=inst.ftp;if(!ph||used['x:'+t])return null;var L=ftLang(),box=[0,0,1200,800];
+/* ===== where in the picture, and where from each other (25 December 2026) =====
+   Five more questions that need no notes beyond the boxes (and the on: / in: / under: notes where there are any):
+     part      where in the picture is the marked thing?  左边 · 中间 · 右边 (or 上面 · 中间 · 下面)
+     tapside   tap the left / right / top / bottom / middle of the picture (any spot there is right)
+     whatside  what is left of / right of the marked thing?  (the one clear neighbour on that side, nothing boxed in between)
+     nearfar   which of two things is nearer to (or farther from) the marked thing?  (one clearly nearer)
+     onwhat    what is on / in / under the marked thing?  (from the notes of photos.txt)
+   A question is only made where the answer is plain: a thing well inside one third of the picture, a neighbour with nothing else
+   between, distances that differ by more than double. In Chinese the position word (左边, 近 …) is the word that is graded where the
+   question is about it; in the German and the Russian pictures, whose decks have no such words, it is the thing. */
+var FTLOCT={part:1,tapside:1,whatside:1,nearfar:1,onwhat:1};
+var FTDIR={'左边':['links','слева'],'右边':['rechts','справа'],'中间':['in der Mitte','посередине'],'上面':['oben','вверху'],'下面':['unten','внизу']};
+var FTZONE={'左边':[0,0,420,800],'右边':[780,0,420,800],'上面':[0,0,1200,280],'下面':[0,520,1200,280],'中间':[380,250,440,300]};
+function ftDirW(d){var L=ftLang();return L==='zh'?d:FTDIR[d][L==='de'?0:1]}
+function ftLocRec(d,alt){return ftLang()==='zh'&&WORDS[d]?d:alt}
+/* which third of the picture a box lies in: [axis, word] or null when it is not plain */
+function ftPartOf(b){var x0=b[0],x1=b[0]+b[2],y0=b[1],y1=b[1]+b[3],cx=(x0+x1)/2,cy=(y0+y1)/2;if(b[2]>520||b[3]>460)return null;
+  if(x1<=470)return ['h','左边'];if(x0>=730)return ['h','右边'];if(x0>=340&&x1<=860&&cx>=480&&cx<=720)return ['h','中间'];
+  if(y1<=290)return ['v','上面'];if(y0>=510)return ['v','下面'];return null}
+/* the things on one side of a: beside it (left, right) or over / under it, nearest first */
+function ftSideOf(a,d,th){var A=a.box,out=[];th.forEach(function(x){if(x===a||!x.box||x.ftq||(x.t==='sp'&&x.word===a.word))return;var B=x.box,g,ov;if(B[2]*B[3]>A[2]*A[3]*12)return;
+    if(d==='左边'||d==='右边'){ov=Math.min(A[1]+A[3],B[1]+B[3])-Math.max(A[1],B[1]);if(ov<0.4*Math.min(A[3],B[3]))return;
+      g=d==='左边'?A[0]-(B[0]+B[2]):B[0]-(A[0]+A[2]);if(g<-0.15*Math.min(A[2],B[2]))return;if((d==='左边')!==(B[0]+B[2]/2<A[0]+A[2]/2))return}
+    else{ov=Math.min(A[0]+A[2],B[0]+B[2])-Math.max(A[0],B[0]);if(ov<0.4*Math.min(A[2],B[2]))return;
+      g=d==='上面'?A[1]-(B[1]+B[3]):B[1]-(A[1]+A[3]);if(g<-0.15*Math.min(A[3],B[3]))return;if((d==='上面')!==(B[1]+B[3]/2<A[1]+A[3]/2))return}
+    out.push([Math.max(0,g),x])});return out.sort(function(p,q){return p[0]-q[0]})}
+function ftLocPick(t,inst,used,A){var ph=inst.ftp;if(!ph||used['x:'+t]||inst.scene.id==='body')return null;var th=ftThings(inst),c=[],box=[0,0,1200,800];
+  function one(L){return L[Math.floor(Math.random()*L.length)]}
+  if(t==='part'){th.forEach(function(e){var z=ftPartOf(e.box);if(z&&!used['p:'+e.word]&&(A(ftLocRec(z[1],e.word))||A(e.word)))c.push([e,z])});if(!c.length)return null;
+    var r=one(c);used['x:'+t]=1;used['p:'+r[0].word]=1;var w=Object.create(r[0]);w._ax=r[1][0];w._v=r[1][1];return w}
+  if(t==='tapside'){var d0=one(Object.keys(FTZONE)),rw=ftLocRec(d0,'');if(!rw||!A(rw))return null;used['x:'+t]=1;return {t:'scene',word:rw,box:box,_v:d0}}
+  if(t==='whatside'){var all=inst.els.filter(function(x){return x.box&&(x.t==='sp'||x.t==='person')});
+    th.forEach(function(e){['左边','右边'].forEach(function(d){var L=ftSideOf(e,d,all),n0=L[0]&&L[0][1];   /* in a flat picture "above" is often "behind": only left and right */
+      if(n0&&th.indexOf(n0)>=0&&L[0][0]<=240&&(L.length<2||L[1][0]>=Math.max(L[0][0]*1.8,L[0][0]+70))&&A(n0.word)&&!used['n:'+n0.word]&&!used['p:'+e.word]){
+        var no=L.map(function(x){return x[1].word||''});if(th.filter(function(x){return x!==e&&no.indexOf(x.word)<0}).length>=3)c.push([e,d,L])}})});
+    if(!c.length)return null;var r2=one(c);used['x:'+t]=1;used['n:'+r2[2][0][1].word]=1;used['p:'+r2[0].word]=1;var w2=Object.create(r2[0]);w2._v=r2[1];w2._n=r2[2][0][1];w2._no=r2[2].map(function(x){return x[1].word||''});return w2}
+  if(t==='nearfar'){th.forEach(function(e){var d=th.filter(function(x){return x!==e&&x.word!==e.word}).map(function(x){return [ftGap(e,x),x]}).sort(function(p,q){return p[0]-q[0]});
+      if(d.length<3||d[0][0]>170)return;var far=d.filter(function(x){return x[0]>=Math.max(320,d[0][0]*2.6)});if(!far.length||(d[1][0]<d[0][0]*1.5&&d[1][0]<d[0][0]+60))return;
+      var f=one(far);if(A(d[0][1].word)||A(f[1].word)||A('近')||A('远'))c.push([e,d[0][1],f[1]])});
+    if(!c.length)return null;var r3=one(c);used['x:'+t]=1;var w3=Object.create(r3[0]);w3._n=r3[1];w3._f=r3[2];w3._v=Math.random()<.5?'近':'远';return w3}
+  if(t==='onwhat'){inst.els.forEach(function(x){if(x.t!=='sp'||!x.uniq||x.nohs||x.ftq||!x.box||!WORDS[x.word]||!x.relOn||!/^(on|in|under)$/.test(x.relKind||'')||!A(x.word)||used['n:'+x.word])return;
+      var R=inst.els.filter(function(y){return y.t==='sp'&&y.word===x.relOn&&y.box&&!y.nohs})[0];if(R&&R.uniq)c.push([R,x])});
+    if(!c.length)return null;var r4=one(c);used['x:'+t]=1;used['n:'+r4[1].word]=1;var w4=Object.create(r4[0]);w4._n=r4[1];w4._v=r4[1].relKind;
+    w4._no=inst.els.filter(function(y){return y.relOn===r4[0].word&&y.relKind===r4[1].relKind}).map(function(y){return y.word});return w4}
+  return null}
+function ftLocQ(t,e,c,panel,pic,U){var L=ftLang(),S1=FTXS[t][L],inst=c.inst,th=ftThings(inst);
+  function wd(o){return L==='zh'?wordChip(o):esc(o)}
+  function four(ans,no){var ds=uniqWords(th.filter(function(x){return x.word!==ans&&x.word!==e.word&&no.indexOf(x.word)<0}).map(function(x){return x.word}));return shuffle(shuffle(ds).slice(0,3).concat([ans]))}
+  if(t==='part'){var v=e._v,os=e._ax==='h'?['左边','中间','右边']:['上面','中间','下面'],rw=ftLocRec(v,e.word),
+      p=L==='zh'?wordChip(e.word,'tgt')+U.hz('在图片的哪儿？'):U.hz(S1[0]),fs=L==='zh'?e.word+'在图片的'+v+'。':L==='de'?ftCap(e.word)+': '+ftDirW(v)+(v==='中间'?' des Bildes.':' im Bild.'):ftCap(e.word)+' — '+ftDirW(v)+'.';
+    return {render:function(){panel.innerHTML=U.head(t,p,S1[1])+U.opts(os,function(o){return L==='zh'?U.hz(o):esc(ftDirW(o))})+'<div id="fb" class="fb"></div>';pic.mark(e);if(S.set.speak)say(L==='zh'?e.word+'在图片的哪儿？':S1[0]);
+      U.bindOpts(v,function(ok){U.rec(rw,ok,1,t);if(L==='zh')say(fs);U.fb(ok,U.hz(fs)+(L==='zh'?' — '+esc(mean(v)):''))})}}}
+  if(t==='tapside'){var d=e._v,Z=FTZONE[d],PZ={zh:'点一下图片的'+d+'。',de:{'左边':'Tippe auf die linke Seite des Bildes.','右边':'Tippe auf die rechte Seite des Bildes.','上面':'Tippe oben ins Bild.','下面':'Tippe unten ins Bild.','中间':'Tippe in die Mitte des Bildes.'}[d],
+        ru:{'左边':'Нажми на левую часть картинки.','右边':'Нажми на правую часть картинки.','上面':'Нажми на верхнюю часть картинки.','下面':'Нажми на нижнюю часть картинки.','中间':'Нажми на середину картинки.'}[d]}[L];
+    return {render:function(){panel.innerHTML=U.head(t,U.hz(PZ),S1[1])+'<div id="fb" class="fb"></div>';if(S.set.speak)say(PZ)},
+      tap:function(x,pt){if(panel.dataset.lock||!pt)return;panel.dataset.lock=1;var ok=pt.x>=Z[0]&&pt.x<=Z[0]+Z[2]&&pt.y>=Z[1]&&pt.y<=Z[1]+Z[3];
+        if(pic.add)pic.add({t:'zone',box:[Z[0]+6,Z[1]+6,Z[2]-12,Z[3]-12]},ok?'good':'refr');U.rec(e.word,ok,1,t);U.fb(ok,U.hz(L==='zh'?'这是图片的'+d+'。':ftCap(ftDirW(d))+'.')+(L==='zh'?' — '+esc(mean(d)):''))}}}
+  if(t==='whatside'){var n=e._n,d2=e._v,k2=['左边','右边','上面','下面'].indexOf(d2),os2=four(n.word,e._no),
+      p2=L==='zh'?wordChip(e.word,'tgt')+U.hz('的'+d2+'是什么？'):U.hz(L==='de'?['Was ist links vom markierten Ding?','Was ist rechts vom markierten Ding?','Was ist über dem markierten Ding?','Was ist unter dem markierten Ding?'][k2]:['Что слева от отмеченного предмета?','Что справа от отмеченного предмета?','Что над отмеченным предметом?','Что под отмеченным предметом?'][k2]),
+      f2=L==='zh'?n.word+'在'+e.word+'的'+d2+'。':L==='de'?ftCap(n.word)+': '+['links davon','rechts davon','darüber','darunter'][k2]+'.':ftCap(n.word)+' — '+['слева','справа','сверху','снизу'][k2]+'.';
+    return {render:function(){panel.innerHTML=U.head(t,p2,S1[1])+U.opts(os2,wd)+'<div id="fb" class="fb"></div>';pic.mark(e);if(S.set.speak&&L==='zh')say(e.word+'的'+d2+'是什么？');
+      U.bindOpts(n.word,function(ok){U.rec(n.word,ok,1,t);pic.add&&pic.add(n,'good');if(L==='zh')say(f2);U.fb(ok,U.hz(f2)+(L==='zh'?' — '+esc(mean(d2)):''))})}}}
+  if(t==='nearfar'){var nr=e._n,fr=e._f,q3=e._v,ans=q3==='近'?nr:fr,os3=shuffle([nr.word,fr.word]),
+      p3=L==='zh'?U.hz('哪个离')+wordChip(e.word,'tgt')+U.hz('更'+q3+'？'):U.hz(L==='de'?(q3==='近'?'Was ist näher am markierten Ding?':'Was ist weiter weg vom markierten Ding?'):(q3==='近'?'Что ближе к отмеченному предмету?':'Что дальше от отмеченного предмета?')),
+      f3=L==='zh'?nr.word+'离'+e.word+'近，'+fr.word+'离'+e.word+'远。':L==='de'?'Näher: '+nr.word+'. Weiter weg: '+fr.word+'.':ftCap(nr.word)+' — ближе, '+fr.word+' — дальше.';
+    return {render:function(){panel.innerHTML=U.head(t,p3,S1[1])+U.opts(os3,wd)+'<div id="fb" class="fb"></div>';pic.mark(e);if(pic.add){pic.add(nr,'refr');pic.add(fr,'refr')}if(S.set.speak&&L==='zh')say('哪个离'+e.word+'更'+q3+'？');
+      U.bindOpts(ans.word,function(ok){U.rec(ftLocRec(q3,ans.word),ok,1,t);pic.add&&pic.add(ans,'good');if(L==='zh')say(f3);U.fb(ok,U.hz(f3))})}}}
+  var x4=e._n,k4=['on','in','under'].indexOf(e._v),os4=four(x4.word,e._no),
+    p4=L==='zh'?wordChip(e.word,'tgt')+U.hz(['上有什么？','里有什么？','下面有什么？'][k4]):U.hz(L==='de'?['Was ist auf dem markierten Ding?','Was ist in dem markierten Ding?','Was ist unter dem markierten Ding?'][k4]:['Что на отмеченном предмете?','Что в отмеченном предмете?','Что под отмеченным предметом?'][k4]),
+    f4=L==='zh'?x4.word+'在'+e.word+['上','里','下面'][k4]+'。':L==='de'?ftCap(x4.word)+': '+['darauf','darin','darunter'][k4]+'.':ftCap(x4.word)+' — '+['сверху','внутри','снизу'][k4]+'.';
+  return {render:function(){panel.innerHTML=U.head(t,p4,S1[1])+U.opts(os4,wd)+'<div id="fb" class="fb"></div>';pic.mark(e);if(S.set.speak&&L==='zh')say(e.word+['上有什么？','里有什么？','下面有什么？'][k4]);
+    U.bindOpts(x4.word,function(ok){U.rec(x4.word,ok,1,t);pic.add&&pic.add(x4,'good');if(L==='zh')say(f4);U.fb(ok,U.hz(f4))})}}}
+function ftXPick(t,inst,used,A){if(FTLOCT[t])return ftLocPick(t,inst,used,A);var ph=inst.ftp;if(!ph||used['x:'+t])return null;var L=ftLang(),box=[0,0,1200,800];
   if(t==='whereis'){var lo=ph.loc||FTLOC[inst.scene.id];if(!lo||lo==='-'||!ftStW(lo)||!A(ftStW(lo)))return null;used['x:'+t]=1;return {t:'scene',word:ftStW(lo),box:box,_v:lo}}
   if(t==='season'||t==='time'||t==='weather'||t==='atmo'){var g=(ph.g||[]).filter(function(w){return FTTAG[w]&&FTTAG[w].k===t&&ftStW(w)&&A(ftStW(w))})[0];if(!g)return null;used['x:'+t]=1;return {t:'scene',word:ftStW(g),box:box,_v:g}}
   var th=ftThings(inst);
@@ -169,7 +246,7 @@ function ftXPick(t,inst,used,A){var ph=inst.ftp;if(!ph||used['x:'+t])return null
     var OK={animal:1,cloth:1,trans:1,body:1,home:1,school:1},FAR={food:'animal',animal:'food'},odd=th.filter(function(x){var c2=cs(x.word);return c2.indexOf(k0)<0&&c2.indexOf(FAR[k0]||'-')<0&&c2.some(function(k){return OK[k]})&&grp[k0].indexOf(x.word)<0}).map(function(x){return x.word});if(!odd.length)return null;
     var ow=odd[Math.floor(Math.random()*odd.length)];if(!A(ow))return null;used['x:'+t]=1;return {t:'scene',word:ow,box:box,_v:ow,_g:shuffle(grp[k0]).slice(0,3),_k:k0}}
   return null}
-function ftXQ(t,e,c,panel,pic,U){var L=ftLang(),S1=FTXS[t][L],inst=c.inst,ph=inst.ftp;
+function ftXQ(t,e,c,panel,pic,U){if(FTLOCT[t])return ftLocQ(t,e,c,panel,pic,U);var L=ftLang(),S1=FTXS[t][L],inst=c.inst,ph=inst.ftp;
   function lab(k){return L==='zh'?k:(t==='whereis'?ftStW(k):(FTTAG[k]&&FTTAG[k][L])||ftStW(k))}
   function fmtK(o){return L==='zh'?wordChip(o):esc(lab(o))}
   function sentT(k){var T=FTTAG[k];return L==='zh'?T.zh:T[L+'s']}
@@ -197,7 +274,10 @@ function ftXQ(t,e,c,panel,pic,U){var L=ftLang(),S1=FTXS[t][L],inst=c.inst,ph=ins
 function ftWrap(e,t,st){var w=Object.create(e);w._ftq=t;if(st)w.st=st;return w}
 function ftStAdd(q,inst,n,allow){if(!inst.ftp)return q;var A=allow||function(){return true},used={},add=[],xs=[];
   ['howis','whomood','state','howis','state'].forEach(function(t){if(!ftOn(t))return;var r=ftStPick(t,inst,used,A);if(r)add.push({type:'obj',e:ftWrap(r[0],t,r[1])})});
-  shuffle(['near','tapcol','odd','whereis','atmo','weather','season','time','near']).forEach(function(t){if(!ftOn(t))return;var e=ftXPick(t,inst,used,A);if(e)xs.push({type:'obj',e:ftWrap(e,t)})});
+  /* where-questions first: up to three of them in a round (whatside may come twice), then the others */
+  var loc=[];shuffle(['part','tapside','whatside','nearfar','onwhat','near','whatside']).forEach(function(t){if(!ftOn(t)||loc.length>=3)return;var e=ftXPick(t,inst,used,A);if(e)loc.push({type:'obj',e:ftWrap(e,t)});if(t==='whatside')delete used['x:'+t]});
+  xs=loc.slice();
+  shuffle(['tapcol','odd','whereis','atmo','weather','season','time','near']).forEach(function(t){if(!ftOn(t))return;var e=ftXPick(t,inst,used,A);if(e)xs.push({type:'obj',e:ftWrap(e,t)})});
   /* at most six new questions: states and feelings first (two of them if there are), then the others */
   var pick=[];while(pick.length<6&&(add.length||xs.length))pick.push(add.length&&(pick.length%2===0||!xs.length)?add.shift():xs.shift());pick.forEach(function(it,k){q.splice(Math.min(q.length,1+k*2),0,it)});return q.slice(0,Math.max(n||10,1))}
 if(typeof buildQuiz==='function'){var buildQuizSt=buildQuiz;buildQuiz=function(inst,targets,n,allow){return ftStAdd(buildQuizSt(inst,targets,n,allow),inst,n,allow)}}
@@ -211,7 +291,7 @@ var FTGRP=[['things',['find','listen','name','type','see','mean'],{de:'Dinge fin
   ['feel',['mood','emo','whomood'],{de:'Gefühle',ru:'Чувства'}],
   ['state',['howis','state'],{de:'Zustand & Oberfläche (schmutzig, nass, kaputt …)',ru:'Состояние и поверхность (грязный, мокрый …)'}],
   ['colour',['color','tapcol'],{de:'Farben',ru:'Цвета'}],
-  ['where',['where','pos','mid','near'],{de:'Wo im Bild? (auf, links, daneben …)',ru:'Где на картинке? (на, слева, рядом …)'}],
+  ['where',['where','pos','mid','near','part','tapside','whatside','nearfar','onwhat'],{de:'Wo im Bild? (auf, links, daneben …)',ru:'Где на картинке? (на, слева, рядом …)'}],
   ['scene',['whereis','season','time','weather','atmo','wx'],{de:'Ort, Wetter, Jahreszeit, Stimmung',ru:'Место, погода, время года, атмосфера'}],
   ['odd',['odd'],{de:'Was passt nicht dazu?',ru:'Что лишнее?'}],
   ['tf',['tf'],{de:'Richtig oder falsch?',ru:'Верно или неверно?'}],
@@ -228,7 +308,7 @@ function ftTogInstall(){if(typeof buildQuiz!=='function'||buildQuiz._tg)return;v
     var all=prev(inst,targets,n*3,allow),seen={},q=all.filter(function(it){var t=ftItemType(it),k=key(it);if(!ftOn(t)||seen[k])return false;seen[k]=1;return true});
     if(q.length<n&&ftOn('mood'))inst.els.forEach(function(e){if(q.length>=n||e.t!=='person'||!e.mood||!e.uniq||!WORDS[e.role])return;var it={type:'mood',e:e},k=key(it);if(!seen[k]){seen[k]=1;q.push(it)}});
     if(q.length<n&&inst.ftp){var A=allow||function(){return true},used={},more=1;
-      while(q.length<n&&more){more=0;['howis','state','whomood','near','tapcol','odd','whereis','atmo','weather','season','time'].forEach(function(t){if(q.length>=n||!ftOn(t))return;
+      while(q.length<n&&more){more=0;['howis','state','whomood','near','part','whatside','nearfar','onwhat','tapside','tapcol','odd','whereis','atmo','weather','season','time'].forEach(function(t){if(q.length>=n||!ftOn(t))return;if(t==='part'||t==='whatside')delete used['x:'+t];
         var r=(t==='howis'||t==='state'||t==='whomood')?ftStPick(t,inst,used,A):ftXPick(t,inst,used,A);if(!r)return;more=1;var it={type:'obj',e:t==='howis'||t==='state'||t==='whomood'?ftWrap(r[0],t,r[1]):ftWrap(r,t)},k=key(it);if(!seen[k]){seen[k]=1;q.push(it)}})}}
     return q.length?q.slice(0,n):prev(inst,targets,n,allow)};buildQuiz._tg=1}
 setTimeout(ftTogInstall,0);if(typeof window!=='undefined')window.addEventListener('load',ftTogInstall);
@@ -371,7 +451,7 @@ function ftFcItems(inst,rem,M){var n={},items=[],got={},want=function(h){return 
   inst.els.forEach(function(e){if(e.t==='person'){if(e.role)n['r'+e.role]=(n['r'+e.role]||0)+1;if(e.actW)n['a'+e.actW]=(n['a'+e.actW]||0)+1}});
   inst.els.forEach(function(e){if(!e.box)return;
     if(e.t==='sp'&&e.word&&want(e.word)&&e.uniq&&!e.nohs&&!isSent(e.word)&&WORDS[e.word]){items.push({type:'find',e:e,m:M});got[e.word]=1;return}
-    if(e.t==='person')[[e.role,'r'],[e.actW,'a']].forEach(function(x){var h=x[0];if(want(h)&&WORDS[h]&&n[x[1]+h]===1){var o=Object.create(e);o.word=h;items.push({type:'find',e:o,m:M});got[h]=1}})});
+    if(e.t==='person')[[e.anon?'':e.role,'r'],[e.actW,'a']].forEach(function(x){var h=x[0];if(want(h)&&WORDS[h]&&n[x[1]+h]===1){var o=Object.create(e);o.word=h;items.push({type:'find',e:o,m:M});got[h]=1}})});
   return items}
 /* every picture the cards can use: each photo of a place and each fixed variant of a drawn picture, with the words you can tap in it */
 var FTFCI=null;
