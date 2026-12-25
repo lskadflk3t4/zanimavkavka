@@ -17,6 +17,20 @@ Object.keys(FTACT).forEach(function(a){if(!ACTS[a])ACTS[a]={pose:FTACT[a]}});
 var FTQW=['玻璃','金属','木头','布','圆点','条纹','格子','一半','颜色','早上','中午','下午','晚上','半夜','春天','夏天','秋天','冬天','海','海边','沙滩','河','卧室','浴室','客厅','厨房','阁楼','地下室','饭馆','快餐','停车场','路口','马路','车站'];
 /* actions too close to tell apart in a picture: never offered as the wrong answer for each other */
 [['听音乐','听'],['看手机','上网','打电话'],['看地图','旅行'],['问路','问','聊天'],['扫','擦','拖地','打扫','刷'],['付款','购物','排队'],['排队','等'],['点菜','指'],['上车','走路'],['脱','戴','穿衣服','试穿'],['停车','开车'],['称','工作'],['修理','工作']].forEach(function(g){var i=CONFG.push(g)-1;g.forEach(function(w){(CONFM[w]=CONFM[w]||[]).push(i)})});
+/* Who can be told from the picture? Every person of a picture needs a name of its own in photos.txt, so in pictures with several
+   small scenes the same boy is 哥哥, 弟弟, 朋友, 同学, 邻居 … in turn. Such a name is fine in a sentence about the marked person, but
+   "找一找：邻居" cannot be answered by looking. A person is asked for by name (tap, picture cards) only if the name shows: a job or a
+   role with its own look (医生, 服务员, 病人 …) always; a family word only if nobody else of the same kind is there (two boys:
+   neither 哥哥 nor 儿子) and nobody with a name that has no look at all (朋友, 同学, 邻居 …); such a name only if its bearer is the
+   one person without a job. Old people (爷爷, 奶奶) are told by their look even beside a 朋友. ftAnon(names of a picture) gives the
+   names not to ask for; those people keep their action (谁在跑步？) and their sentences, and their name is not counted as a word of
+   the place unless another picture shows it fairly. */
+var FTWHO=(function(){var g={};[['哥哥','弟弟','儿子','孙子','男孩儿'],['姐姐','妹妹','女儿','孙女','女孩儿'],['爸爸','叔叔','丈夫','男人'],['妈妈','阿姨','妻子','女人'],['爷爷','老人'],['奶奶'],['孩子']]
+  .forEach(function(L,i){L.forEach(function(w){g[w]=i+1})});'朋友 邻居 客人 同学 学生 同事 顾客 乘客 行人'.split(' ').forEach(function(w){g[w]=-1});return g})();
+function ftAnon(names){var n={},vague=0,plain=0,out={};
+  names.forEach(function(w){var k=FTWHO[w]||0;if(k){plain++;if(k<0)vague++;n[k]=(n[k]||0)+1}});
+  names.forEach(function(w){var k=FTWHO[w]||0;if(k<0?plain>1:k===7?(n[7]>1||n[1]||n[2]||vague):k>0&&(n[k]>1||(vague&&k<5)))out[w]=1});
+  return out}
 var FTMW=/*@@FTMW@@*/{},FTD=/*@@FTD@@*/{},FTST=/*@@FTST@@*/{},FTTAG=/*@@FTTAG@@*/{},FTBASE=/\/apps\/[^\/]*$/.test(location.pathname)?'../pic/zhv/':'pic/zhv/',FTBAD=[];
 /* places that exist only as real pictures (no generated version): added after the airport. Their ids must differ from
    the generated places (sports, zoo, travel … are taken). "at" is how the place stands in a
@@ -43,8 +57,9 @@ var FTNEW=[{id:'outdoors',place:'山',at:'山上',en:'Berge · Wandern',icon:'�
         return {k:k,b:[t[1],t[2],t[3]-t[1],t[4]-t[2]],hex:hex(o.c),n:o.n||1,x:o.x?1:0,rk:o.r||'',ro:o.o==null?-1:o.o,st:o.s||[],zw:t[0]}}).filter(Boolean);
       /* a relation names the other thing by its word: keep the index of that thing in this picture */
       ph.t.forEach(function(t){if(typeof t.ro==='string'){var w=t.ro,r=-1;ph.t.forEach(function(u,n){if(r<0&&SP[u.k].w===w&&u!==t)r=n});if(r<0&&w)FTBAD.push('→'+w);t.ro=r}});
+      var an=ftAnon(ph.p.map(function(p){return p[0]}));
       ph.p=ph.p.map(function(p){var act=ACTS[p[1]]?p[1]:'';if(p[1]&&!act)FTBAD.push(p[1]);if(!by[p[0]]&&!ROLES[p[0]]){if(WORDS[p[0]])ROLES[p[0]]={any:1};else FTBAD.push(p[0])}if(p[6]&&!hex(p[6]))FTBAD.push(p[6]);
-        var sp={x:0,y:0,acts:act?[act]:[],roles:[p[0]]},ob=-1;if(p[7])ph.t.forEach(function(u,n){if(ob<0&&SP[u.k].w===p[7])ob=n});spots.push(sp);return {sp:sp,act:act,b:[p[2],p[3],p[4]-p[2],p[5]-p[3]],top:hex(p[6]),ob:ob,f:p[8]||''}});
+        var sp={x:0,y:0,acts:act?[act]:[],roles:[p[0]]},ob=-1;if(p[7])ph.t.forEach(function(u,n){if(ob<0&&SP[u.k].w===p[7])ob=n});spots.push(an[p[0]]?{x:0,y:0,acts:sp.acts,roles:[]}:sp);return {sp:sp,act:act,b:[p[2],p[3],p[4]-p[2],p[5]-p[3]],top:hex(p[6]),ob:ob,f:p[8]||'',anon:an[p[0]]?1:0}});
       ph.s=(ph.s||[]).map(function(w){return by[w]&&by[w][1]<9?by[w][0]:WORDS[w]?'z:'+w:(FTBAD.push(w),null)}).filter(Boolean)});
     /* 身体, 房子, 天气 and the look-inside pages: the big pictures take turns with the drawn version (photo2.js) */
     if(mix){sc.ftx=L;sc.ftspots=spots;if(sc.id==='weather')sc.at='外面';return}   /* 奶奶在外面散步, not 在天气 */

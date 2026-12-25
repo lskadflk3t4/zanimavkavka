@@ -10,8 +10,8 @@
    - which picture comes next: "Neues Bild" goes through all pictures of the place once before any comes again, and this round is kept
      (S.ftr) when the app is closed. Before, every start began again with the same few pictures. The picture with most words you have
      not met yet comes first; with a level chosen, pictures without a word of that level are left out;
-   - lvStep1: step 1 of a real picture asks every word it names – also the person (妈妈, 厨师), a thing that is there twice (any of them
-     is right) and the colours (找一个红色的东西);
+   - lvStep1: step 1 of a real picture asks every word it names – also the person (妈妈, 厨师; not one whose name the picture does not show, e.anon – see
+     ftAnon in photo1.js), a thing that is there twice (any of them is right) and the colours (找一个红色的东西);
    - the list counts for each place the words its pictures really ask, and the picture says how far you are.
    The same for the drawn pages (topic pages, word cards, look-inside): their round is kept too, and step 1 asks people, colours,
    doubles, the weather and things that could not be tapped fairly (marked: choose the name). */
@@ -31,7 +31,7 @@ function lvStep1(inst,all){var out=[],seen={},ACT=typeof DEACT==='undefined'?'wh
       else if(grp[e.word].length>1){var o=Object.create(e);o._any=grp[e.word];put(e.word,{type:'find',e:o})}}
     else if(e.t==='person'){
       if(e.uniq&&e.actW&&WORDS[e.actW]&&(ACT==='who'||DEACT[e.actW]))put(e.actW,{type:ACT,e:e});
-      if(e.box&&e.role&&roles[e.role]===1&&e.word===e.role)put(e.role,{type:'find',e:e})}});
+      if(e.box&&e.role&&roles[e.role]===1&&e.word===e.role&&!e.anon)put(e.role,{type:'find',e:e})}});
   if(typeof ftWrap==='function'&&inst.scene.id!=='faces'&&(typeof ftOn!=='function'||ftOn('tapcol'))){var by={},nb=0,band=typeof wBand==='function'?wBand():0;
     inst.els.forEach(function(e){if(e.t!=='sp'||!e.box)return;nb++;if(e.cw&&WORDS[e.cw]&&!(e.n>1)&&!(SP[e.key]&&SP[e.key].face))(by[e.cw]=by[e.cw]||[]).push(e)});
     Object.keys(by).forEach(function(col){var st=status(col);if(nb-by[col].length<2||(band&&!inst.lvNone&&!wInB(col,band)&&!S.miss[col]))return;
