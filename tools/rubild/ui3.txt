@@ -95,3 +95,19 @@ Vollbild und Zoom	Во весь экран и увеличение
 Probier 🔄 Neues Bild oder ein anderes Bild.	Попробуй 🔄 новую картинку или другое место.
 Probier 🔄 Neues Bild.	Попробуй 🔄 новую картинку.
 'Neues Bild'	'Новая картинка'
+# leftovers found in the December 2026 check
+>Neues Wort 	>Новое слово 
+Nächstes Wort →	Следующее слово →
+Exportiert die Wörter, die die Filter oben gerade zeigen (Niveau, Kategorie, Lernstand, Suche). In Anki: Datei → Importieren, Datei wählen. Die Karten landen im Stapel „中文::看图 Bildwörter“. Für beide Richtungen den Notiztyp „Einfach (beide Richtungen)“ wählen.	Экспортирует слова, которые сейчас показывают фильтры выше (уровень, категория, состояние, поиск). В Anki: Файл → Импортировать, выбрать файл. Карточки попадут в колоду «Русский::Картинки». Чтобы учить в обе стороны, выбери тип записи «Основная (с обратной карточкой)».
+ Wörter haben nur ein Symbolbild (abstrakte Wörter wie 于是, 减少, 一旦). Sie werden über die Beispielsätze deines Decks gelernt und wiederholt: Lücke füllen, Satz bauen, Wort eintippen; das Bild gibt es als Hilfe. Bildwörter bekommen mindestens jede dritte Wiederholung eine Satzaufgabe.	 слов имеют только условную картинку (абстрактные слова). Их учат и повторяют через примеры из колоды: вставить слово, собрать предложение, напечатать слово; картинка служит подсказкой. Слова с картинками не реже чем в каждом третьем повторении получают задание с предложением.
+Niveaus nach dem neuen Уровень 3.0 (Prüfungsprogramm vom November 2025). Neue Wörter kommen immer vom niedrigsten Niveau zuerst. Wörter, die nicht auf der offiziellen Liste stehen, haben ein geschätztes Niveau (≈) nach ihren Bestandteilen.	Уровни идут от самых частых слов к редким. Новые слова всегда приходят сначала с самого низкого уровня. У слов с пометкой ≈ уровень оценён приблизительно.
+aria-label="Wörter im Bild"	aria-label="Слова на картинке"
+aria-label="Wörter in den Bildern"	aria-label="Слова в картинках"
+title="Kommt in Bildern vor"	title="Есть на картинках"
+placeholder="Suche: 汉字, Pinyin oder Deutsch"	placeholder="Поиск: слово или значение"
+Auf diesem Gerät gibt es keine chinesische Stimme, deshalb läuft das Spiel ohne Ton.	На этом устройстве нет русского голоса, поэтому игра идёт без звука.
+Auf diesem Gerät gibt es keine chinesische Stimme, deshalb hier das Pinyin: Tippe an, was gemeint ist.	На этом устройстве нет русского голоса, поэтому слово показано текстом: нажми на то, что имеется в виду.
+Auf diesem Gerät gibt es keine chinesische Stimme, deshalb hier das Pinyin. 	На этом устройстве нет русского голоса, поэтому слово показано текстом. 
+Hör zu und tippe an, was du gehört hast – diesmal ohne Schriftzeichen.	Послушай и нажми на то, что услышишь.
+Hör zu und wähle die Antwort.	Послушай и выбери ответ.
+Hör zu und tippe im Bild an – zwei Dinge, in der richtigen Reihenfolge.	Послушай и нажми на картинке: два предмета, в правильном порядке.
