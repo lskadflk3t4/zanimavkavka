@@ -1,8 +1,9 @@
 /* ===== 看图 · Dec 2026: phone layout (reference: Galaxy S25, 360 × 780 CSS px) =====
    One screen per picture: a slim bar, the picture, the question and the answers, nothing to scroll for.
-   - the picture is as big as the question leaves room for; the camera goes to what is asked or marked;
-   - drag, pinch and ⤢ work right in the picture (no separate full screen);
-   - a tap takes the thing closest to the finger; where several small things sit together it zooms in first;
+   - every question starts with the whole picture, as wide as the screen; it is only enlarged by you (two fingers or 🔍);
+   - drag, pinch and 🔍 work right in the picture (no separate full screen); the next question shows it whole again;
+   - a tap takes the thing closest to the finger; only where it cannot tell the right thing from another small one beside it
+     does it enlarge that spot for one tap;
    - labels keep a readable size and show up as you zoom in;
    - modes, new picture, game and pinyin / sound switches are in one sheet (button on the right of the bar);
    - the picture list has two columns and groups.
@@ -20,7 +21,7 @@ var PicWide=Pic;
 Pic=function(host,inst,opt){if(!PH())return PicWide(host,inst,opt);opt=opt||{};
   var vb=inst.scene.vb||[0,0,1200,760],dragged=false,tapAt=0,api,F=null,anim=0,tm=0,curH=0,
     Q={marks:[],want:null,tap:false,user:false,big:null,rnd:Math.random(),fresh:true,ans:false,at:0},hidden=0,LB=null;
-  api=PicWide(host,inst,{onTap:function(e,p,ev){tapAt=Date.now();var r=aimTap(p);if(r.zoom)return;if(opt.onTap)opt.onTap(r.e,p,ev)}});
+  api=PicWide(host,inst,{onTap:function(e,p,ev){tapAt=Date.now();var r=aimTap(p);if(r.zoom)return;if(Q.aim){Q.aim=Q.user=false;soon()}if(opt.onTap)opt.onTap(r.e,p,ev)}});
   var wrap=$('.picw',host),svg=api.svg,lab=$('.lab',svg),fsb=$('.fsb',wrap),spots=api.spots;if(fsb)fsb.remove();
   wrap.classList.add('phs');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
   wrap.insertAdjacentHTML('beforeend','<div class="phmsg" hidden></div>');var msg=$('.phmsg',wrap);
@@ -43,46 +44,26 @@ Pic=function(host,inst,opt){if(!PH())return PicWide(host,inst,opt);opt=opt||{};
     var a=F.slice(),t0=performance.now();(function step(t){var f=Math.max(0,Math.min(1,(t-t0)/260));f=f*(2-f);put(a.map(function(v,i){return v+(to[i]-v)*f}));if(f<1)anim=requestAnimationFrame(step);else settle()})(t0)}
   /* ---- where the camera goes ---- */
   function union(L){var a=1e9,b=1e9,c=-1e9,d=-1e9;L.forEach(function(e){var x=e.box;a=Math.min(a,x[0]);b=Math.min(b,x[1]);c=Math.max(c,x[0]+x[2]);d=Math.max(d,x[1]+x[3])});return [a,b,c-a,d-b]}
-  function seen(L){var u=union(L),m=Math.min.apply(null,L.map(function(e){return Math.min(e.box[2],e.box[3])}));
-    return !!F&&u[0]>=F[0]-4&&u[1]>=F[1]-4&&u[0]+u[2]<=F[0]+F[2]+4&&u[1]+u[3]<=F[1]+F[3]+4&&(m*k()>=24||F[2]<vb[2]/2.4)}
-  function focus(L){var r=ratio(),u=union(L),m=Math.min.apply(null,L.map(function(e){return Math.min(e.box[2],e.box[3])})),w0=coverW();
-    var w=Math.max(Math.min(w0,m/46*wrap.clientWidth*zo()),vb[2]/2.1,u[2]*1.3+50,(u[3]*1.3+50)*r);w=Math.min(w,Math.max(w0,Math.min(vb[2],Math.max(u[2]+30,(u[3]+30)*r))));
-    return around(u[0]+u[2]/2,u[1]+u[3]/2,w)}
-  /* a thing to find: in view, but not always in the middle */
+  function seen(L){var u=union(L);return !!F&&u[0]>=F[0]-4&&u[1]>=F[1]-4&&u[0]+u[2]<=F[0]+F[2]+4&&u[1]+u[3]<=F[1]+F[3]+4}
+  /* 🔍 while you look for a thing: it is in view, but not always in the middle */
   function hide1(L){var w=coverW(),u=union(L),lo=u[0]+u[2]+16-w,hi=u[0]-16;if(lo>hi+1)return around(u[0]+u[2]/2,u[1]+u[3]/2,Math.max(w,Math.min(vb[2],u[2]+32)));var r=ratio();lo=Math.max(lo,vb[0]);hi=Math.min(hi,vb[0]+vb[2]-w);if(hi<lo)hi=lo;
     return clampF([lo+(hi-lo)*Q.rnd,u[1]+u[3]/2-w/r/2,w,w/r])}
-  /* ---- how high the picture is: what the question and the answers leave free ---- */
+  /* ---- how high the picture is: the whole picture across the screen; higher only while you enlarge it with 🔍 ---- */
   function height(){var z=zo(),W=wrap.clientWidth,all=Math.round(W*vb[3]/vb[2]),vh=window.innerHeight/z,top=(wrap.getBoundingClientRect().top+(PHL.matches?0:window.scrollY))/z;
     if(wrap._stuck!=null)top=wrap._stuck;else wrap._stuck=top;
-    if(PHL.matches)return Math.max(120,vh-top);
-    var panel=$('#panel'),P=panel?panel.offsetHeight:0,fb=panel&&$('#fb',panel),done=panel&&$('.done',panel),left=vh-top-P-6,small=window.innerHeight<470;
-    if(small)return Math.max(110,Math.min(all,vh*.42));                       /* keyboard open */
-    if(Q.big===false||done)return all;
+    if(PHL.matches)return Math.max(120,Q.big===true?vh-top:Math.min(all,vh-top));
+    if(window.innerHeight<470)return Math.max(110,Math.min(all,vh*.42));      /* keyboard open */
     if(Q.big===true)return Math.max(all,Math.min(Math.round(vh*.56),Math.round(all*2)));
-    if(mode()==='explore')return all;
-    if(Q.ans)return Math.round(Math.max(all,Math.min(left,curH||left)));
-    var room=fb?left-104:left;                                                 /* keep room for the answer text */
-    if(mode()==='match')return all;
-    if(Q.tap){var u=Q.want||Q.marks.length?union(Q.want||Q.marks):null,fit=u?W*vb[3]/Math.min(vb[2],u[2]+40):all;   /* two things far apart: lower, so that both are in view */
-      return Math.round(Math.max(all,Math.min(room,vh*.62,fit)))}
-    if(Q.marks.length)return Math.round(Math.max(all,Math.min(room,vh*.46)));
     return all}
   function layout(){clearTimeout(tm);tm=0;if(!wrap.isConnected||!wrap.clientWidth)return;document.documentElement.style.setProperty('--phvh',Math.floor(window.innerHeight/zo())+'px');
     var panel=$('#panel'),fb=panel&&$('#fb',panel),ht=panel&&$('.hint',panel);if(ht&&ht.textContent.indexOf('⛶')>=0)ht.textContent='Tippe auf etwas im Bild: Du siehst das Wort, einen Satz dazu und ein Beispiel. Zum Vergrößern zwei Finger oder die Lupe oben.';
     Q.ans=!!(fb&&fb.textContent);
     var H=height(),re=H!==curH;if(re)wrap.style.height=H+'px';curH=H;
     var mk=Q.marks.filter(function(e){return e&&e.box}),to;
-    if(Q.user&&F){var cx=F[0]+F[2]/2,cy=F[1]+F[3]/2;to=isWhole()&&Q.big!==true?whole():around(cx,cy,Math.min(F[2],coverW()));if(Q.ans&&mk.length&&!seen(mk))to=focus(mk)}
-    else if(Q.big===false)to=whole();
-    else if(Q.ans&&F&&mk.length){to=around(F[0]+F[2]/2,F[1]+F[3]/2,Math.min(F[2],coverW()));var old=F;F=to;if(!seen(mk))to=focus(mk);F=old}
-    else if(Q.ans&&F)to=isWhole()?whole():around(F[0]+F[2]/2,F[1]+F[3]/2,Math.min(F[2],coverW()));
-    else if(mode()==='match')to=whole();
-    else if(mode()==='explore')to=mk.length&&F&&!Q.chip?around(F[0]+F[2]/2,F[1]+F[3]/2,Math.min(F[2],coverW())):mk.length&&!(F&&seen(mk))?focus(mk):Q.big?around(vb[0]+vb[2]/2,vb[1]+vb[3]/2,coverW()):F&&mk.length?F:whole();
-    else if(Q.tap&&Q.want&&Q.want.length)to=hide1(Q.want);
-    else if(mk.length)to=focus(mk);
-    else if(Q.want&&Q.want.length)to=focus(Q.want);
+    /* the whole picture, unless you enlarged it yourself – and even then the solution must be in view */
+    if(Q.user&&F&&!isWhole()&&!(Q.ans&&mk.length&&!seen(mk)))to=around(F[0]+F[2]/2,F[1]+F[3]/2,Math.min(F[2],coverW()));
     else to=whole();
-    Q.chip=false;moveTo(to,re||Q.fresh);Q.fresh=false;
+    moveTo(to,re||Q.fresh);Q.fresh=false;
     if(Q.ans&&PHL.matches&&fb&&!Q.shown){Q.shown=true;panel.scrollTo({top:Math.max(0,fb.offsetTop-panel.offsetTop-6),behavior:'smooth'})}
     if(Q.ans&&!PHL.matches&&fb){var r=fb.getBoundingClientRect();if(r.bottom>window.innerHeight+2)window.scrollBy({top:Math.min(r.bottom-window.innerHeight+8,Math.max(0,r.top-wrap.getBoundingClientRect().bottom-4)),behavior:'smooth'})}}
   function soon(){if(!tm)tm=setTimeout(layout,0)}
@@ -91,7 +72,10 @@ Pic=function(host,inst,opt){if(!PH())return PicWide(host,inst,opt);opt=opt||{};
       n=spots.filter(function(e){var d=phDist(e.box,p);return d>0&&d<=20/K}).sort(function(a,b){return phDist(a.box,p)-phDist(b.box,p)})[0];
     if(c&&n&&phDist(n.box,p)<=9/K&&gArea(c)>6*gArea(n))return n;return c||n||null}
   function aimTap(p){var K=k(),tiny=spots.filter(function(e){return phDist(e.box,p)<=11/K&&Math.min(e.box[2],e.box[3])*K<23});
-    if((Q.tap||mode()==='match')&&!Q.ans&&tiny.length>1&&F[2]>vb[2]/2.6){Q.user=true;moveTo(around(p.x,p.y,Math.max(vb[2]/3.6,F[2]/2.2)));note('Jetzt genau antippen');return {zoom:true}}
+    /* a question that names its thing: nothing to enlarge when the finger is clearly on it, or nowhere near it */
+    var w=Q.want,ok=function(e){return w.some(function(x){return x===e||x.word===e.word||(x._any||[]).indexOf(e)>=0})};
+    if(Q.tap&&w&&tiny.length>1){var n=near1(p);if((n&&ok(n))||!tiny.some(ok))return {e:n}}
+    if((Q.tap||mode()==='match')&&!Q.ans&&tiny.length>1&&F[2]>vb[2]/2.6){Q.aim=!Q.user;Q.user=true;moveTo(around(p.x,p.y,Math.max(vb[2]/3.6,F[2]/2.2)));note('Jetzt genau antippen');return {zoom:true}}
     return {e:near1(p)}}
   function note(t){msg.textContent=t;msg.hidden=false;clearTimeout(note.t);note.t=setTimeout(function(){msg.hidden=true},1700)}
   /* right if the finger is on it or beside it, unless another small thing is closer */
@@ -102,7 +86,7 @@ Pic=function(host,inst,opt){if(!PH())return PicWide(host,inst,opt);opt=opt||{};
   var mark0=api.mark,add0=api.add,clear0=api.clear,labels0=api.labels,tag0=api.tag;
   function marked(e){var n=Date.now();if(n-Q.at>40&&!Q.ans)Q.marks=[];Q.at=n;if(Q.marks.indexOf(e)<0)Q.marks.push(e);soon()}
   api.reveal=function(){};api.enter=api.exit=function(){};api.isFS=function(){return false};
-  api.mark=function(e,cls){mark0(e,cls);if(!e)return;if(mode()==='explore'&&Date.now()-tapAt>60){Q.chip=true;Q.user=false;window.scrollTo({top:0,behavior:'smooth'})}marked(e)};
+  api.mark=function(e,cls){mark0(e,cls);if(!e)return;if(mode()==='explore'&&Date.now()-tapAt>60){if(!seen([e])){Q.user=false;Q.big=null}window.scrollTo({top:0,behavior:'smooth'})}marked(e)};
   api.add=function(e,cls){add0(e,cls);if(cls==='good')Q.user=false;if(cls!=='badr'&&!free())marked(e)};
   api.clear=function(){clear0();if(free())return;Q={marks:[],want:null,tap:false,user:false,big:null,rnd:Math.random(),fresh:!F,ans:false,at:0};soon()};
   /* called by the exercises before a question: which things it is about (tap = to be found by tapping) */
@@ -137,11 +121,10 @@ Pic=function(host,inst,opt){if(!PH())return PicWide(host,inst,opt);opt=opt||{};
   wrap.addEventListener('touchmove',function(e){if(e.touches.length>1||(dragged&&e.cancelable))e.preventDefault()},{passive:false});
   /* a swipe on the picture moves the picture; it must not count as "next question" */
   ['touchstart','touchend'].forEach(function(t){wrap.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
-  api.toggle=function(){Q.user=false;var w=isWhole();Q.big=w;if(mode()==='explore'){S.set.phBig=w?1:0;save()}
+  api.toggle=function(){Q.user=Q.aim=false;var w=isWhole();Q.big=w;
     var c=Q.marks.filter(function(e){return e.box}),u=c.length?union(c):null;var H=height();wrap.style.height=H+'px';curH=H;
     if(w){var cw=coverW();if(cw>vb[2]*.86)cw=vb[2]*.6;moveTo(u?around(u[0]+u[2]/2,u[1]+u[3]/2,cw):Q.tap&&Q.want&&union(Q.want)[2]+32<=cw?hide1(Q.want):around(vb[0]+vb[2]/2,vb[1]+vb[3]/2,cw),true);Q.user=true}else{moveTo(whole(),true);Q.user=true}};
   api.relayout=function(){wrap._stuck=null;soon()};api.view=function(){return F&&F.slice()};api.scale=k;
-  if(CUR&&CUR.mode==='explore'&&S.set.phBig)Q.big=true;
   if(PHV&&PHV.off)PHV.off();PHV=api;phSync();
   var pn=$('#panel'),mo=new MutationObserver(function(){soon()});if(pn)mo.observe(pn,{childList:true,subtree:true});
   function rs(){if(!wrap.isConnected){api.off();return}api.relayout()}addEventListener('resize',rs);api.off=function(){mo.disconnect();removeEventListener('resize',rs)};
@@ -194,7 +177,7 @@ var PHG=[['place','Orte'],['theme','Themen'],['a','HSK 1–3'],['b','HSK 4–5']
 function phGroup(id){if(/^in_/.test(id))return 'in';if(/^w_/.test(id))return id.slice(-1);if(/^(look_|sound|familytree)/.test(id))return 'pair';return id==='weather'||(GROOMS.indexOf(id)>=0&&id!=='body')?'place':'theme'}
 var drawScenesW=drawScenes;drawScenes=function(){if(!PH()||(CUR&&CUR.view==='scene')){drawScenesW();return}
   var all=SCENES,g=S.set.phGrp||'place';SCENES=all.filter(function(s){return phGroup(s.id)===g});try{drawScenesW()}finally{SCENES=all}
-  var v=$('#v-scenes'),grid=$('.grid',v),lead=$('.lead',v);if(!grid)return;if(lead)lead.innerHTML='<b>▶ Heute</b> mischt Wiederholungen, neue Wörter (bis '+lvlName(maxL())+') und Fehler. Oder wähle ein Bild:';
+  var v=$('#v-scenes'),grid=$('.grid',v),lead=$('.lead',v);if(!grid)return;$$('.scard svg',grid).forEach(function(x){x.setAttribute('preserveAspectRatio','xMidYMid meet')});if(lead)lead.innerHTML='<b>▶ Heute</b> mischt Wiederholungen, neue Wörter (bis '+lvlName(maxL())+') und Fehler. Oder wähle ein Bild:';
   grid.insertAdjacentHTML('beforebegin','<div class="phgr" role="group" aria-label="Bilder nach Gruppe">'+PHG.map(function(x){return '<button type="button" data-g="'+x[0]+'" aria-pressed="'+(x[0]===g)+'">'+x[1]+'</button>'}).join('')+'</div>');
   $$('.phgr button',v).forEach(function(b){b.onclick=function(){var r=$('.phgr',v),x=r.scrollLeft,y=window.scrollY,top=r.offsetTop;S.set.phGrp=b.dataset.g;save();drawScenes();$('.phgr',v).scrollLeft=x;window.scrollTo(0,Math.min(y,top))}});
   if(phRet){phRet=false;var y=phListY;window.scrollTo(0,y);setTimeout(function(){if(!CUR)window.scrollTo(0,y)},30)}phSync()};
