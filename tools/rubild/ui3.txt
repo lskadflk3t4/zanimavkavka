@@ -111,3 +111,6 @@ Auf diesem Gerät gibt es keine chinesische Stimme, deshalb hier das Pinyin. 	Н
 Hör zu und tippe an, was du gehört hast – diesmal ohne Schriftzeichen.	Послушай и нажми на то, что услышишь.
 Hör zu und wähle die Antwort.	Послушай и выбери ответ.
 Hör zu und tippe im Bild an – zwei Dinge, in der richtigen Reihenfolge.	Послушай и нажми на картинке: два предмета, в правильном порядке.
+'Bild '+Math.min	'Картинка '+Math.min
++' Wörter gesehen';	+' слов увидено';
+Für diese Stelle ist keine Farbe vermerkt – tippe etwas anderes an.	Для этого места цвет не отмечен – нажми на что-нибудь другое.
