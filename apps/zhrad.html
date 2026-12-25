@@ -517,7 +517,8 @@ function vLook(app,arg){app.innerHTML='<div class="sbar"><input id="q" type="sea
   q.value=arg||S.lq||'';if(q.value)doLook();else lookHome();
   if(!arg)setTimeout(()=>{try{if(matchMedia('(hover:hover)').matches)q.focus()}catch(e){}},50)}
 function lookHome(){$('out').innerHTML='<div class="card prose"><p>Type any character (or paste a word) to see how it is built: its parts, what each part does, its radical, how it was made and its stroke order. Tap any part to look it up too.</p><p class="sub">Works for 9,574 characters. You can also search by meaning (“water”) or pinyin (“hu”).</p><div class="chars">'+[...'湖妈明想谢国这森'].map(c=>chHTML(c)).join('')+'</div></div>'}
-function doLook(){const v=$('q').value.trim();S.lq=v;save();const out=$('out');if(!v){lookHome();return}
+function doLook(){const qi=$('q');if(!qi)return;   /* typed, then left the tab before the search ran */
+  const v=qi.value.trim();S.lq=v;save();const out=$('out');if(!v){lookHome();return}
   const hs=[...v].filter(isHan);
   out.innerHTML='<p class="empty">Loading the character list …</p>';
   dict().then(()=>render(),()=>render());

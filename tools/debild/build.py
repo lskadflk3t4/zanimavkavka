@@ -39,6 +39,14 @@ def main():
         assert s.count(a) >= n, 'missing: ' + a
         s = s.replace(a, b)
     s = s.replace('HSK ', 'Stufe ')
+    # texts that still spoke of Chinese (voice, search box, levels, Anki deck): German wording for this drill
+    POST = [('keine chinesische Stimme', 'keine deutsche Stimme'), ('deshalb hier das Pinyin', 'deshalb hier als Text'), (' – diesmal ohne Schriftzeichen', ''),
+            ('placeholder="Suche: 汉字, Pinyin oder Deutsch"', 'placeholder="Suche: Wort oder Bedeutung"'), ('HSK-Niveau', 'Niveau'),
+            ('Niveaus nach dem neuen Stufe 3.0 (Prüfungsprogramm vom November 2025). ', 'Die Niveaus gehen von häufigen zu seltenen Wörtern. '),
+            ('(练习 Üben)', '(Üben)'), (' (abstrakte Wörter wie 于是, 减少, 一旦)', ' (abstrakte Wörter)'), ('中文::看图 Bildwörter', 'Deutsch::Bilder')]
+    for a, b in POST:
+        assert a in s, 'missing: ' + a
+        s = s.replace(a, b)
     assert s.count(A1) == 1 and s.count(A2) == 1
     s = s.replace(A1, '/*<debild>*/\n' + d1 + '\n/*</debild>*/\n' + A1).replace(A2, '/*<debild2>*/\n' + rd('de2.js') + '\n/*</debild2>*/\n' + A2)
     # the recognise-first order (tools/zhv/order) has to wrap this drill's own question engine: move its block behind ours

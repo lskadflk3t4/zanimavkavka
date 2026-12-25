@@ -396,7 +396,8 @@ const au=$('au');let stopAt=null,curBtn=null,part=null;
   function dipList(){
     const src=au.currentSrc||au.src;if(!src)return null;
     let u;try{u=new URL(src,location.href)}catch(e){return null}
-    const file=u.pathname.split('/').pop(),dir=new URL('dips.json',u).href;
+    /* the recording comes from the audio site; its dips.json is here in the program (audio-N/dips.json) */
+    const m=/((?:audio|video)-[a-z0-9]+)\/([^\/]+)$/i.exec(u.pathname);if(!m)return null;const file=m[2],dir=(/\/apps\/[^\/]*$/.test(location.pathname)?'../':'')+m[1]+'/dips.json';
     if(!(dir in DIPS)){DIPS[dir]=null;fetch(dir).then(r=>r.ok?r.json():{}).then(j=>{DIPS[dir]=j;if(!au.paused&&on()){build();seek()}}).catch(()=>{DIPS[dir]={}})}
     const J=DIPS[dir];if(!J||!J[file])return null;
     if(dipsFor&&dipsFor.k===dir+file)return dipsFor.v;

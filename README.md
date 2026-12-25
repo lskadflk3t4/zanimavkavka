@@ -173,12 +173,12 @@ In every listening (听力, 听力 2, 电话, 播客, 雾中信, Deutsch → Hö
 
 ## Longer pauses in the Chinese listenings
 
-In 听力, 听力 2, 神秘的电话, 播客 and 雾中信, the row of toggles (scroll it to the end on a phone) has a **Pauses** option, to get a little more time to process what you hear without slowing the voice down (that is still Speed):
+In 听力, 听力 2, 神秘的电话, 播客, 雾中信 and 外星人在上海, the row of toggles (scroll it to the end on a phone) has a **Pauses** option, to get a little more time to process what you hear without slowing the voice down (that is still Speed):
 
 - *phrases*: subtle / gentle / clear. A short pause between phrases. It falls after commas and otherwise every few words, never inside a word group (not before 的 了 吗 …, not after 不 很 在 把 一部 …). It is placed only where the speaker already makes a tiny break, so no word is cut.
 - *sentences*: +0.5 / +1 / +1.5 s after each line. Play all simply continues afterwards.
 
-During a pause, the voice is faded out and held, then faded back in. The audio is never stopped and restarted. Both work with Play all and with ▶ on one line, and the choice is remembered. The break points come from `audio-1` … `audio-7/dips.json` (the quiet moments in each recording, measured in advance). Phrase pauses need word timings, so they only apply where the transcript highlights word by word.
+During a pause, the voice is faded out and held, then faded back in. The audio is never stopped and restarted. Both work with Play all and with ▶ on one line, and the choice is remembered. The break points come from `audio-1` … `audio-8/dips.json` in this repo (the quiet moments in each recording, measured in advance; the recordings themselves are on the audio sites). Podcasts 066–084 have not been measured yet, so they get sentence pauses only. Phrase pauses need word timings, so they only apply where the transcript highlights word by word.
 
 ## Russian listening (Русский → Аудирование)
 
