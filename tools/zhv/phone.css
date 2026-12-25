@@ -10,7 +10,7 @@
 .phgr button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
 #v-scenes>.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 #v-scenes .scard{border-radius:14px;padding-bottom:9px;gap:5px}
-#v-scenes .scard svg{aspect-ratio:1200/680}
+#v-scenes .scard svg{aspect-ratio:3/2}
 .scard .sn{padding:0 9px;font-size:1rem;line-height:1.25}.scard .sn small{display:block;font-size:.78rem}.scard .sn .py{font-size:.78rem}
 .scard .bar{margin:auto 9px 0;height:6px}.scard .pc{padding:0 9px;font-size:.74rem}
 /* --- one screen per picture --- */
@@ -69,6 +69,7 @@ body.zvs .wrap{padding:0 10px 0;max-width:none}
 body.zvs .phb,body.zvs .todaybar{height:42px}
 body.zvs .sbody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px;align-items:start}
 body.zvs .picw.phs{margin:0 0 0 -10px}
+body.zvs .sbody #picHost{grid-area:1/1}body.zvs .sbody .lvnote{grid-area:2/1}body.zvs .sbody #panel{grid-area:1/2/span 2}
 body.zvs .sbody .panel{height:calc(var(--phvh,100vh) - 42px);overflow:auto;position:static;max-height:none;padding:4px 0 70px;overscroll-behavior:contain}
 body.zvs .dp-dock{left:auto;right:10px;bottom:8px;width:calc((100% - 30px)*.408)}body.zvs .dp-dock button{flex:1;min-height:46px}
 }

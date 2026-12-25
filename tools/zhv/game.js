@@ -88,29 +88,21 @@ function startGame(id){if(GAME)GAME.close();var one=id!=='all',app=$('#app'),sy=
   function nextScene(){if(one)return sceneById(id);if(!scenes.length)scenes=shuffle(GROOMS.slice());return sceneById(scenes.pop())}
   function newPic(){for(var i=0;i<8;i++){var sc=nextScene(),seed=newSeed(),foc=Object.keys(S.miss).concat(dueList()).slice(0,60);inst=generate(sc,seed,foc);inst._n=gNamed(inst);inst._p=gPhrases(inst);if(inst._n.length>=3&&(inst._p.length>=3||one))break}
     svg.setAttribute('aria-label',inst.scene.en);svg.innerHTML=renderScene(inst)+'<g class="lab"></g><g class="hl"></g>';lab=$('.lab',svg);hl=$('.hl',svg);used={};inPic=0;cam=null}
-  /* the camera: on a narrow screen only the part of the picture with the answer is shown, so things stay big enough to tap */
-  function fits(els){var v=frameW();var a=1e9,b=-1e9;els.forEach(function(e){a=Math.min(a,e.box[0]);b=Math.max(b,e.box[0]+e.box[2])});return b-a<=v-16}
-  function frameW(){var vb=inst.scene.vb||[0,0,1200,760],st=$('.gst',ov),r=st.clientWidth/Math.max(1,st.clientHeight),w=Math.max(620,vb[3]*r);return w>vb[2]*.85?vb[2]:w}
-  function aim(els){var vb=inst.scene.vb||[0,0,1200,760],w=frameW(),x=vb[0];
-    if(w<vb[2]){var a=1e9,b=-1e9;els.forEach(function(e){a=Math.min(a,e.box[0]);b=Math.max(b,e.box[0]+e.box[2])});
-      if(cam&&cam[2]===w&&cam[0]<=a-4&&cam[0]+w>=b+4&&Math.random()<.6)return;
-      var lo=b+14-w,hi=a-14;x=lo<hi?lo+Math.random()*(hi-lo):(a+b)/2-w/2;x=Math.max(vb[0],Math.min(vb[0]+vb[2]-w,x))}
-    var to=[x,vb[1],w,vb[3]],from=cam;cam=to;
-    if(!from||from[2]!==w||matchMedia('(prefers-reduced-motion:reduce)').matches){svg.setAttribute('viewBox',to.join(' '));return}
-    var t0=performance.now();(function step(t){if(cam!==to)return;var f=Math.min(1,(t-t0)/240);f=f*(2-f);if(f<0)f=0;svg.setAttribute('viewBox',[from[0]+(to[0]-from[0])*f,vb[1],w,vb[3]].join(' '));if(f<1)requestAnimationFrame(step)})(t0)}
+  /* always the whole picture, on every screen */
+  function aim(){cam=(inst.scene.vb||[0,0,1200,760]).slice();svg.setAttribute('viewBox',cam.join(' '))}
   function ask(){if(state!=='run')return;if(inPic>=6)newPic();
     for(var tries=0;tries<6;tries++){q=k%2===0?askWord():askPhrase();if(q)break;newPic()}
     if(!q){q=askWord()||askPhrase();if(!q)return finish()}
-    k++;inPic++;recent.push(q.t);if(recent.length>14)recent.shift();hl.innerHTML='';lab.innerHTML='';aim([q.main].concat(q.refs));
+    k++;inPic++;recent.push(q.t);if(recent.length>14)recent.shift();hl.innerHTML='';lab.innerHTML='';aim();
     $('.gqt',ov).textContent=q.kind==='word'?'词 Wort':q.k==='loc'?'哪儿？ Wo ist es?':'提示 Hinweis';ov.dataset.kind=q.kind;
     $('.gz',ov).textContent=q.t;$('.gp',ov).innerHTML=S.set.py||!canSpeak()?toneHTML(q.p):'';lock=false;speak(q.t,q.kind==='word'?.85:.95)}
   function askWord(){var L=inst._n.filter(function(e){return !used['w'+e.word]&&recent.indexOf(e.word)<0});if(!L.length)return null;var e=gPick(L,function(x){return gWeight(x.word)});used['w'+e.word]=1;
     return {kind:'word',t:e.word,p:W(e.word).p,de:mean(e.word),main:e,ok:gByWord(inst,e.word),refs:[],h:e.word}}
-  function askPhrase(){var L=inst._p.filter(function(x){return !used[x.t]&&recent.indexOf(x.t)<0&&(x.best||x.ok).some(function(e){return fits([e].concat(x.refs))})});if(!L.length)return null;
+  function askPhrase(){var L=inst._p.filter(function(x){return !used[x.t]&&recent.indexOf(x.t)<0&&(x.best||x.ok).length});if(!L.length)return null;
     /* clues and places take turns too */
     var want=(k>>1)%2?'loc':'hint',M=L.filter(function(x){return (x.k==='loc')===(want==='loc')});if(!M.length)M=L;
     var x=gPick(M,function(o){return o.k==='loc'?(o.f?4:1):Math.max.apply(null,o.ok.map(function(e){return gWeight(e.word)}))/Math.sqrt(o.ok.length)});used[x.t]=1;
-    var B=x.best||x.ok,c=B.filter(function(e){return fits([e].concat(x.refs))}),m=c.filter(function(e){return recent.indexOf(e.word)<0});
+    var c=x.best||x.ok,m=c.filter(function(e){return recent.indexOf(e.word)<0});
     return {kind:'phrase',k:x.k,t:x.t,p:x.p,de:x.de,main:pick(m.length?m:c,Math.random),ok:x.ok,refs:x.refs}}
   function mark(e,cls){var b=e.box;hl.insertAdjacentHTML('beforeend','<rect class="'+cls+'" x="'+(b[0]-6)+'" y="'+(b[1]-6)+'" width="'+(b[2]+12)+'" height="'+(b[3]+12)+'" rx="12"/>')}
   function tag(e,cls){var n=nameOf(e);if(!WORDS[n]||!cam)return;var b=e.box,w=Math.max(46,n.length*24+18),p=W(n).p;w=Math.max(w,p.length*10.5+22);var x=Math.max(cam[0]+w/2+4,Math.min(cam[0]+cam[2]-w/2-4,b[0]+b[2]/2)),y=Math.max(cam[1]+56,b[1]-8);
@@ -124,7 +116,7 @@ function startGame(id){if(GAME)GAME.close();var one=id!=='all',app=$('#app'),sy=
     log.push({t:q.t,p:q.p,de:q.de,kind:q.kind,ok:ok,skip:!e,a:ok?nameOf(e):nameOf(q.main),h:q.h});
     if(q.kind==='word'){dpGrade(q.h,ok,'game');if(!ok){introduce(q.h);S.miss[q.h]=(S.miss[q.h]||0)+1;save()}}
     if(ok){score++;combo++;maxCo=Math.max(maxCo,combo);mark(e,'good');tag(e,'ok')}
-    else{combo=0;if(e){mark(e,'badr');tag(e,'');try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}}if(cam&&(q.main.box[0]<cam[0]||q.main.box[0]+q.main.box[2]>cam[0]+cam[2]))aim([q.main]);mark(q.main,'ring');tag(q.main,'ok')}
+    else{combo=0;if(e){mark(e,'badr');tag(e,'');try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}}mark(q.main,'ring');tag(q.main,'ok')}
     paintScore();var co=$('.gco',ov);co.textContent=combo>=3?'🔥'+combo:'';ov.classList.remove('gok','gbad');void ov.offsetWidth;ov.classList.add(ok?'gok':'gbad');
     if(timed||ok)later(ask,ok?(timed?380:650):1300);
     else{wait=Date.now();paintSkip();$('.gp',ov).innerHTML=toneHTML(q.p)+'<br>'+esc(q.de)}}
@@ -141,7 +133,7 @@ function startGame(id){if(GAME)GAME.close();var one=id!=='all',app=$('#app'),sy=
   function tick(){var now=performance.now(),d=now-last;last=now;if(state!=='run'||!timed)return;if(away()||d>1500){pause();return}left-=d;clock();if(left<=0)finish()}
   function pause(){if(state!=='run')return;if(!timed){hush();return}state='pause';hush();msg.innerHTML='<div class="gbox"><h3>⏸ Pause</h3><p>Noch '+Math.ceil(left/1000)+' Sekunden.</p><button type="button" class="pri" id="gres">Weiterspielen</button></div>';msg.hidden=false;
     $('#gres',ov).addEventListener('click',function(){msg.hidden=true;msg.innerHTML='';state='run';last=performance.now();if(lock&&hl.innerHTML)ask();else if(q)speak(q.t)})}
-  function begin(){timers.forEach(clearTimeout);timers=[];timed=gTimed();wait=0;paintTime();paintSkip();state='count';lock=true;left=GSEC*1000;score=0;combo=0;maxCo=0;k=0;log=[];recent=[];q=null;scenes=[];ov.classList.remove('gover','glow');paintScore();$('.gco',ov).textContent='';$('.gz',ov).textContent='';$('.gp',ov).textContent='';$('.gqt',ov).textContent='';clock();paintSnd();newPic();aim(inst._n.slice(0,1));
+  function begin(){timers.forEach(clearTimeout);timers=[];timed=gTimed();wait=0;paintTime();paintSkip();state='count';lock=true;left=GSEC*1000;score=0;combo=0;maxCo=0;k=0;log=[];recent=[];q=null;scenes=[];ov.classList.remove('gover','glow');paintScore();$('.gco',ov).textContent='';$('.gz',ov).textContent='';$('.gp',ov).textContent='';$('.gqt',ov).textContent='';clock();paintSnd();newPic();aim();
     if(!timed){msg.hidden=true;msg.innerHTML='';state='run';ask();return}
     msg.hidden=false;var n=3;speak('三，二，一！',1);(function c(){if(!n){msg.hidden=true;msg.innerHTML='';state='run';last=performance.now();ask();return}msg.innerHTML='<div class="gstartm"><div class="gcount">'+n+'</div><p>Tippe das Richtige im Bild an.</p>'+(canSpeak()?'':'<p class="muted">Auf diesem Gerät gibt es keine chinesische Stimme, deshalb läuft das Spiel ohne Ton.</p>')+'</div>';n--;later(c,700)})()}
   function finish(){state='over';lock=true;wait=0;left=0;clock();hush();timers.forEach(clearTimeout);timers=[];ov.classList.add('gover');ov.classList.remove('glow');
@@ -155,10 +147,9 @@ function startGame(id){if(GAME)GAME.close();var one=id!=='all',app=$('#app'),sy=
     try{$('#gagain',ov).focus({preventScroll:true})}catch(e){}}
   function key(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();close()}else if(wait&&state==='run'&&ev.target.tagName!=='BUTTON'&&(ev.key===' '||ev.key==='ArrowRight'||ev.key==='Enter')){ev.preventDefault();goOn()}else if((ev.key===' '||ev.key==='ArrowRight')&&state==='run'&&ev.target.tagName!=='BUTTON'){ev.preventDefault();answer(null)}}
   function vis(){if(document.hidden)pause()}
-  function resize(){if(state==='run'&&q){cam=null;aim([q.main].concat(q.refs))}else if(inst){cam=null;aim(inst._n.slice(0,1))}}
   function shell(on){try{for(var w=window;;w=w.parent){if(w.__dpShell){w.postMessage({dp:'overlay',fid:window.__dpFID||'zhv',on:on},'*');break}if(w===w.parent)break}}catch(e){}}
-  function close(){if(!GAME)return;GAME=null;window.__dpOvClose=null;shell(false);state='over';timers.forEach(clearTimeout);clearInterval(iv);hush();removeEventListener('keydown',key,true);document.removeEventListener('visibilitychange',vis);removeEventListener('resize',resize);ov.remove();app.style.display='';document.body.classList.remove('noscroll','ggame');window.scrollTo(0,sy);if(!CUR)drawScenes()}
-  addEventListener('keydown',key,true);document.addEventListener('visibilitychange',vis);addEventListener('resize',resize);iv=setInterval(tick,100);
+  function close(){if(!GAME)return;GAME=null;window.__dpOvClose=null;shell(false);state='over';timers.forEach(clearTimeout);clearInterval(iv);hush();removeEventListener('keydown',key,true);document.removeEventListener('visibilitychange',vis);ov.remove();app.style.display='';document.body.classList.remove('noscroll','ggame');window.scrollTo(0,sy);if(!CUR)drawScenes()}
+  addEventListener('keydown',key,true);document.addEventListener('visibilitychange',vis);iv=setInterval(tick,100);
   GAME={close:close,get q(){return q},get state(){return state},get inst(){return inst},get left(){return left},set left(v){left=v},get score(){return score},get timed(){return timed},get waiting(){return !!wait},svg:svg,ask:ask,log:function(){return log}};window.__dpOvClose=close;shell(true);begin()}
 /* ---------- where it starts: a card above the pictures, a button on every picture ---------- */
 var drawScenes1=drawScenes;drawScenes=function(){drawScenes1();drawGameCard()};
