@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """看图: the usual measure word beside every object word (椅子 一把). Puts mw.js with the words of measure.txt (and the measure words of
 photo/words.tsv) into apps/zhv.html (between /*<zhv-mw>*/ markers) and a few small hooks (HOOKS) into the drill.
-Run it last of the 看图 scripts (after order/order.py), then tools/debild/build.py and tools/rubild/build.py: both take it out again (strip),
+Run it after order/order.py, then auto/auto.py (the last of the 看图 scripts), tools/debild/build.py and tools/rubild/build.py: both take it out again (strip),
 because German and Russian have no measure words. Safe to run again."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
