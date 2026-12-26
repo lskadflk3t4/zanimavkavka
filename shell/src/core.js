@@ -594,15 +594,30 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
   function toast(){if(shown)return;shown=true;var t=document.createElement('div');t.className='sy-toast';t.innerHTML='A new version is ready. <button type="button">Reload</button>';t.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(t)}
   function askVer(){var c=navigator.serviceWorker.controller;if(c)try{c.postMessage('version')}catch(e){}}
   function paint(msg){var b=document.getElementById('updBtn');if(b)b.textContent=msg||('Check for updates'+(ver?' · '+ver:''))}
-  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.dpVersion){ver=e.data.dpVersion;paint()}});
-  function watch(r){r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)toast()})})}
+  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.dpVersion){ver=e.data.dpVersion;paint()}if(e.data&&e.data.dpOffline)off(e.data.dpOffline)});
+  /* Settings → Updates says whether the whole app is on this device. The service worker downloads what is missing when it is asked ("fill"):
+     at the start, when the app comes back on screen or online, and every minute until everything is there */
+  var OFF=null;
+  function fill(){var c=navigator.serviceWorker.controller;if(c&&!(OFF&&OFF.n>=OFF.all))try{c.postMessage('fill')}catch(e){}}
+  function off(m){if(m)OFF=m;var b=document.getElementById('updBtn'),s=document.getElementById('offSt');if(!b)return;
+    if(!s){s=document.createElement('p');s.id='offSt';s.className='bk-stat';b.closest('.row').insertAdjacentElement('afterend',s)}
+    var o=OFF,pc=o?Math.floor(o.n*100/o.all):0;
+    s.textContent=o&&o.n>=o.all?'✓ Every drill is saved on this device and works offline. Pictures and recordings are saved separately, with their own buttons.':
+      o&&o.why==='full'?'Not everything could be saved for offline use ('+pc+' %): there is not enough free space on this device.':
+      !navigator.onLine?'Offline. '+(o?pc+' % of the app is saved; the':'The')+' rest is downloaded when you are online again.':
+      o?'Saving the drills for offline use: '+pc+' %. Keep the app open until it is done.':'Preparing offline use… Keep the app open for a moment.'}
+  setInterval(function(){if(!document.hidden&&!(OFF&&OFF.n>=OFF.all)){fill();off()}},60000);
+  addEventListener('offline',function(){off()});
+  function watch(r){r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)toast();
+    if(w.state==='redundant'&&!r.active){reg=null;setTimeout(start,20000)}})})}   /* the very first download failed: once more */
   function check(force){if(!reg)return Promise.resolve();var n=Date.now();if(!force&&n-last<120000)return Promise.resolve();last=n;return reg.update().catch(function(){})}
   /* skipWaiting + clients.claim: the new version takes over at once, so this is the most reliable moment to offer a reload */
-  navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl)toast();hadCtl=true;askVer()});
-  addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){reg=r;watch(r);last=Date.now();askVer();
-    if(r.waiting&&navigator.serviceWorker.controller)toast()}).catch(function(){})});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)check(false)});
-  addEventListener('focus',function(){check(false)});addEventListener('online',function(){check(true)});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl)toast();hadCtl=true;askVer();fill()});
+  function start(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){reg=r;watch(r);last=Date.now();askVer();fill();off();
+    if(r.waiting&&navigator.serviceWorker.controller)toast()}).catch(function(){})}
+  addEventListener('load',start);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){check(false);fill()}});
+  addEventListener('focus',function(){check(false)});addEventListener('online',function(){check(true);fill();off()});
   setInterval(function(){if(!document.hidden)check(true)},30*60000);
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#updBtn');if(!b)return;
     if(!navigator.onLine){paint('Offline · '+(ver||'?'));return}

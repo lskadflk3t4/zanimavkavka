@@ -3844,7 +3844,7 @@ $('#todayBtn').addEventListener('click',function(){runToday()});
 /* ---------- scenes list ---------- */
 function sceneProg(id){var ws=SCENEWORDS[id],k=0,s=0;ws.forEach(function(h){var st=status(h);if(st!=='new')s++;if(st==='known'||st==='mastered')k++});return {n:ws.length,seen:s,known:k}}
 function drawScenes(){var v=$('#v-scenes');if(CUR&&CUR.view==='scene')return;
-  v.innerHTML='<p class="lead">Drück <b>▶ Heute</b> für deine tägliche Mischung (Wiederholungen, neue Wörter, Fehler) oder wähle ein Bild zum <b>Erkunden</b> und <b>Üben</b>. Mit 🔄 kommt ein anderes Bild. Neue Wörter kommen bis <b>'+lvlName(maxL())+'</b> (in „Wiederholen“ änderbar).</p><p class="ftoff"><button type="button" class="ghost" id="ftsave">⬇ Bilder offline speichern (56 MB)</button></p>'+ftGoal()+'<div class="grid">'+SCENES.map(function(sc){var p=sceneProg(sc.id),inst=generate(sc,(S.sc[sc.id]&&S.sc[sc.id].seed)||7+sc.id.length,[]);
+  v.innerHTML='<p class="lead">Drück <b>▶ Heute</b> für deine tägliche Mischung (Wiederholungen, neue Wörter, Fehler) oder wähle ein Bild zum <b>Erkunden</b> und <b>Üben</b>. Mit 🔄 kommt ein anderes Bild. Neue Wörter kommen bis <b>'+lvlName(maxL())+'</b> (in „Wiederholen“ änderbar).</p><p class="ftoff"><button type="button" class="ghost" id="ftsave">⬇ Bilder offline speichern (82 MB)</button></p>'+ftGoal()+'<div class="grid">'+SCENES.map(function(sc){var p=sceneProg(sc.id),inst=generate(sc,(S.sc[sc.id]&&S.sc[sc.id].seed)||7+sc.id.length,[]);
     return '<button class="scard" data-id="'+sc.id+'"><svg preserveAspectRatio="xMidYMid slice" viewBox="'+(sc.vb||[0,0,1200,760]).join(' ')+'" aria-hidden="true">'+ftThumb(inst)+'</svg><span class="sn"><b>'+esc(sc.place)+'</b> '+py(sc.place)+' <small>'+esc(sc.en)+'</small></span><span class="bar"><i style="width:'+Math.round(p.seen/p.n*100)+'%"></i><i class="k" style="width:'+Math.round(p.known/p.n*100)+'%"></i></span><small class="pc">'+p.seen+' / '+p.n+' Wörter gesehen · '+p.known+' gekonnt</small></button>'}).join('')+'</div>';
   $$('.scard',v).forEach(function(b){b.addEventListener('click',function(){openScene(b.dataset.id,'explore')})})}
 /* ---------- scene view ---------- */
@@ -5336,13 +5336,34 @@ if(typeof GROOMS!=='undefined')FTNEW.forEach(function(n){if(FTD[n.id]&&GROOMS.in
 if(typeof pxOKref==='function'){var pxOKrefFt=pxOKref;pxOKref=function(e){return e.ftq?false:pxOKrefFt(e)}}
 /* look inside (fridge, cupboard, wardrobe, suitcase, toolbox) also from a real picture */
 if(typeof WINSIDE!=='undefined')Object.keys(SP).forEach(function(k){var b=SP[k].ph;if(b&&WINSIDE[b])WINSIDE[k]=WINSIDE[b]});
-/* keep all pictures for offline use: fetched one after another, the service worker stores them */
+/* keep all pictures for offline use: twelve at a time, straight into the store the service worker reads them from (PICS in sw.js; the three
+   picture drills share it). Only what is not there yet is downloaded, so it goes on where it stopped; a second tap stops it */
+var FTPC='drills-pics-v1',FTDL=null,FTHAVE=null;
 function ftAll(){var a=[];SCENES.forEach(function(sc){(sc.ft||sc.ftx||[]).forEach(function(p){a.push(FTBASE+p.f+'.webp');a.push(FTBASE+'t/'+p.f+'.webp')})});return a}
-function ftSave(btn){var a=ftAll(),n=0,bad=0,t=btn.textContent;btn.disabled=true;(function next(){if(n>=a.length){btn.disabled=false;btn.textContent=bad?('⚠ '+(a.length-bad)+' / '+a.length):'✓ '+t.replace(/^\S+\s/,'');try{localStorage.setItem('zhv-pic-saved',bad?'':String(a.length))}catch(e){}return}
-  btn.textContent='⬇ '+Math.round(n/a.length*100)+' %';fetch(a[n++],{cache:'force-cache'}).then(function(r){if(!r.ok)bad++;return r.blob()}).catch(function(){bad++}).then(next)})()}
-document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#ftsave');if(b)ftSave(b)});
-var drawScenesFt=drawScenes;drawScenes=function(){drawScenesFt.apply(this,arguments);var gl=document.querySelector('#v-scenes .goal');if(gl&&!document.querySelector('#v-scenes .ftq'))gl.insertAdjacentHTML('afterend',ftTogHTML());var tq=document.querySelector('#v-scenes .ftq');if(tq&&!document.getElementById('ftfcb')&&typeof ftFcBtn==='function')tq.insertAdjacentHTML('afterend',ftFcBtn());var b=document.getElementById('ftsave'),n='';try{n=localStorage.getItem('zhv-pic-saved')}catch(e){}
-  if(b&&n===String(ftAll().length))b.textContent='✓ '+b.textContent.replace(/^\S+\s/,'')};
+function ftURLs(){var h={};return ftAll().map(function(p){return new URL(p,document.baseURI).href}).filter(function(u){return h[u]?false:(h[u]=1)})}
+function ftLook(){if(!window.caches)return Promise.resolve(null);return caches.open(FTPC).then(function(c){return c.keys()}).then(function(k){var h={};k.forEach(function(r){h[r.url]=1});return FTHAVE=h}).catch(function(){return null})}
+function ftSavePaint(note){var b=document.getElementById('ftsave');if(!b)return;var t=b._t||(b._t=b.textContent.replace(/^\S+\s/,'')),D=FTDL,tx;
+  if(D)tx='⬇ '+Math.floor(D.n*100/D.all)+' % · '+D.n+' / '+D.all+' · ✕';
+  else{var U=ftURLs(),n=FTHAVE?U.filter(function(u){return FTHAVE[u]}).length:0;tx=n&&n>=U.length?'✓ '+t:'⬇ '+t+(n*100>=U.length?' · '+Math.floor(n*100/U.length)+' %':'')}
+  if(b.textContent!==tx)b.textContent=tx;
+  if(note!==undefined){var p=document.getElementById('ftsnote');if(!p){p=document.createElement('p');p.id='ftsnote';p.setAttribute('role','status');b.insertAdjacentElement('afterend',p)}p.textContent=note}}
+function ftSave(){if(FTDL){FTDL.stop=1;FTDL.ac.forEach(function(a){a.abort()});return}
+  if(!window.caches)return;
+  var D=FTDL={n:0,all:1,stop:0,why:'',ac:[],row:0},lock=null;ftSavePaint('');
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){if(FTDL===D)lock=l;else l.release()}).catch(function(){})}catch(e){}   /* a sleeping phone pauses downloads */
+  Promise.all([caches.open(FTPC),ftLook()]).then(function(x){var c=x[0],U=ftURLs(),todo=U.filter(function(u){return !(FTHAVE&&FTHAVE[u])});D.all=U.length;D.n=U.length-todo.length;ftSavePaint();
+    function one(u,t){var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},45000);D.ac.push(ac);
+      function end(){clearTimeout(tm);D.ac.splice(D.ac.indexOf(ac),1)}
+      return fetch(u,{cache:'no-cache',signal:ac.signal}).then(function(r){if(!r.ok)throw new Error(r.status);return c.put(u,r)}).then(function(){end();FTHAVE[u]=1;D.n++;D.row=0;ftSavePaint()},
+        function(e){end();if(D.stop)return;if(e&&e.name==='QuotaExceededError'){D.stop=1;D.why='full';return}
+          if(navigator.onLine===false||++D.row>=24){D.stop=1;D.why='net';return}
+          if(t<3)return new Promise(function(r){setTimeout(r,800*t)}).then(function(){if(!D.stop)return one(u,t+1)});D.why='net'})}
+    function work(){if(D.stop||!todo.length)return;return one(todo.shift(),1).then(work)}
+    if(!FTHAVE)FTHAVE={};var W=[];for(var i=0;i<12;i++)W.push(work());return Promise.all(W)
+  }).catch(function(e){D.why=e&&e.name==='QuotaExceededError'?'full':'net'}).then(ftLook).then(function(){FTDL=null;try{if(lock)lock.release()}catch(e){}
+    ftSavePaint(D.why==='full'?'Auf dem Gerät ist nicht genug Platz frei.':D.why?'Die Verbindung wurde unterbrochen. Tippe noch einmal, dann geht es hier weiter.':'')})}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#ftsave');if(b)ftSave()});
+var drawScenesFt=drawScenes;drawScenes=function(){drawScenesFt.apply(this,arguments);var gl=document.querySelector('#v-scenes .goal');if(gl&&!document.querySelector('#v-scenes .ftq'))gl.insertAdjacentHTML('afterend',ftTogHTML());var tq=document.querySelector('#v-scenes .ftq');if(tq&&!document.getElementById('ftfcb')&&typeof ftFcBtn==='function')tq.insertAdjacentHTML('afterend',ftFcBtn());if(FTDL||FTHAVE)ftSavePaint();if(!FTDL)ftLook().then(function(h){if(h)ftSavePaint()})};
 
 /* "What exactly?" – a person who does something to a thing of the picture (photos.txt: P … >thing): 哥哥在擦什么？ → 桌子.
    The German and Russian drills have their own version of this question (de2.js, ru2.js). */
