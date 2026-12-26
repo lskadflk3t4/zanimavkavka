@@ -6172,7 +6172,7 @@ Object.keys(SP).forEach(function(k){var a=SP[k].w&&MW[k]&&mwOf(SP[k].w);if(a)MW[
    at the ✓ (AUTOMIN), and when the answer is being read aloud, at its end (at the latest after AUTOMAX). A mistake waits for the button as before,
    and so do new-word cards, results and the end of Zuordnen (its button opens another picture). The button still goes on at once;
    a tap on the answer itself (🔊, reading on) stops the clock, then the button decides. */
-var AUTOMIN=900,AUTOMAX=3000;
+var AUTOMIN=400,AUTOMAX=1200;
 (function(){
   var last=null,timer=0,at=0,seen=new WeakSet();
   function talking(){try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){return false}}
