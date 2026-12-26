@@ -1,5 +1,5 @@
 /* Back (Android button or gesture, browser arrow): one step per screen.
-   Home pages (Today, Listening library, Mistakes log) → drill → its Word formation / Prep. + phrase page.
+   Home pages (Today, Listening library, Mistakes log) → drill → its Prep. + phrase page.
    Each step is written to the history when the screen opens, so Back returns to the screen before it and the app
    closes only from the first one. On the phone the folded menu (phone-fold.js, v5f) is a step of its own. */
 (function(){

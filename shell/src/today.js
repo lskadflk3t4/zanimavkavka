@@ -11,11 +11,11 @@ function frameOf(id){return stage.querySelector('iframe[data-id="'+id+'"]')}
 /* ---------- names: one name per drill, the same in the strip, the header and Today ---------- */
 var GROUPS=window.__dpGroups||[];
 function lb(b){var l=b&&b.querySelector('.lb');return l?l.textContent:(b?b.textContent.trim():'')}
-function baseOf(fid){return String(fid).replace(/^(wf|case)-/,'')}
+function baseOf(fid){return String(fid).replace(/^case-/,'')}
 function langOf(fid){var b=baseOf(fid);
   for(var i=0;i<GROUPS.length;i++){var g=GROUPS[i];if(g.ms.some(function(m){return m[0]===b}))return {id:g.id,label:g.label,btn:g.btn,ms:g.ms}}
   var t=T(b);return t?{id:b,label:lb(t),btn:t,ms:[[b,lb(t),lb(t)]]}:null}
-var SUBN={wf:'Word formation','case':'Prepositions + case'};
+var SUBN={'case':'Prepositions + case'};
 var CATN=['Grammar & usage','Words','Listening','Writing'];window.__dpCATN=CATN;
 function nameOf(fid){var b=baseOf(fid),L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0],n=m?m[1]:fid;
   if(L&&L.ms.length<2)n=L.label;var k=String(fid).split('-')[0];if(SUBN[k]&&k!==fid)n+=' · '+SUBN[k];return n}
@@ -154,6 +154,7 @@ var FCSS='[data-dp-lifted]{display:none!important}nav.bnav{display:none!importan
 var CANON={correct:'Correct',answered:'Answered',accuracy:'Accuracy',streak:'Streak',due:'Due',mistakes:'Mistakes',practised:'Practised',words:'Words'};
 function canon(t){t=String(t||'').trim();var k=t.toLowerCase();return CANON[k]||(t.charAt(0).toUpperCase()+t.slice(1))}
 var INNER={h:'.wrap>header',hide:'.wrap>header',pairs:'#stats>div'};
+['ru','de','fr','en','by'].forEach(function(l){ADAPT['wf-'+l]=INNER});   /* word formation, a drill of its own in each language */
 function readStats(f,A){var doc=f.contentDocument,out=[];
   if(A.pairs){[].forEach.call(doc.querySelectorAll(A.pairs),function(d){var b=d.querySelector('b'),l=d.querySelector('span');if(b)out.push({v:b.textContent.trim()||'–',l:canon(l?l.textContent:'')})});return out}
   (A.st||[]).forEach(function(s){var e=doc.querySelector(s[0]);if(!e)return;var v=e.textContent.trim();
@@ -284,7 +285,7 @@ function sumOf(fid){var o=null;try{o=JSON.parse(lg('drillpack:shell:sum:'+fid)||
   var f=frameOf(fid);if(f){try{var w=f.contentWindow;if(w.__mgate){o=o||{};o.m=w.__mgate.count()}if(typeof w.__dpDue==='function'){o=o||{};o.d=w.__dpDue()}}catch(e){}}return o}
 function dayKey(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function appIds(){return [].slice.call(tabs.querySelectorAll('[role=tab][id^="t-"]')).map(function(b){return b.id.slice(2)})}
-function allFids(){var a=appIds(),out=a.slice();a.forEach(function(id){['wf','case'].forEach(function(k){if(lg('drillpack:shell:sum:'+k+'-'+id))out.push(k+'-'+id)})});return out}
+function allFids(){var a=appIds(),out=a.slice();a.forEach(function(id){['case'].forEach(function(k){if(lg('drillpack:shell:sum:'+k+'-'+id))out.push(k+'-'+id)})});return out}
 function langs(){return [].slice.call(tabs.querySelectorAll('.t')).filter(function(b){return b!==tb&&!b.classList.contains('tm')&&!b.hidden})}
 function langKey(b){return b.id.slice(2)}
 /* ===== Today (Nov 2026 v2): where you left off, one Review button, what is new, time practised ===== */
@@ -307,7 +308,8 @@ var MK='drillpack:mins:'+devId(),LMK='drillpack:lmins:'+devId();
 setInterval(function(){if(!active())return;var o=jget(MK,{}),k=dayKey(new Date());o[k]=(o[k]||0)+1;var dd=jget('drillpack:shell:days',[]);if(Array.isArray(dd)&&dd.indexOf(k)<0){dd.push(k);jset('drillpack:shell:days',dd.slice(-400))}
   var ks=Object.keys(o).sort();while(ks.length>400)delete o[ks.shift()];jset(MK,o);
   /* the same minute for the language of the open drill (since 24 Dec 2026) */
-  var f=curFrame(),L=f&&langOf(f.dataset.id);if(L){var q=jget(LMK,{}),t=q[k]||(q[k]={});t[L.id]=(t[L.id]||0)+1;ks=Object.keys(q).sort();while(ks.length>400)delete q[ks.shift()];jset(LMK,q)}},60000);
+  var f=curFrame(),L=f&&langOf(f.dataset.id);if(L){var q=jget(LMK,{}),t=q[k]||(q[k]={});var li=L.id==='g-by'?'by':L.id;   /* Belarusian became a group (26 Dec 2026); its minutes go on under the old name */
+    t[li]=(t[li]||0)+1;ks=Object.keys(q).sort();while(ks.length>400)delete q[ks.shift()];jset(LMK,q)}},60000);
 /* where you are in the open drill (synced: Continue works from any device) */
 var WK='drillpack:where';
 function q1(d,sel){var e=d.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():''}
@@ -414,7 +416,7 @@ pg.addEventListener('click',function(e){var p=e.target.closest('[data-pk]');if(p
   var u=e.target.closest('[data-unpin]');if(u){e.stopPropagation();togglePin(u.dataset.unpin);renderToday()}});
 /* ===== v6 (Dec 2026): mistake filters, Listen library, pin order ===== */
 var ACTN=['Learn','Words','Listen','Write'];
-function actOf(fid){if(/^(wf|case)-/.test(fid))return 0;var b=baseOf(fid),L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0];return m&&m[3]!=null?m[3]:0}
+function actOf(fid){if(/^case-/.test(fid))return 0;var b=baseOf(fid),L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0];return m&&m[3]!=null?m[3]:0}
 var MISF=jget('drillpack:shell:misf',{l:'',a:''})||{l:'',a:''};
 function misPass(f){var L=langOf(f);if(MISF.l&&(!L||L.id!==MISF.l))return false;if(MISF.a!==''&&MISF.a!=null&&String(actOf(f))!==String(MISF.a))return false;return true}
 function misChips(all){var ls=[],li={},as={};all.forEach(function(x){var L=langOf(x.f);if(L&&!(L.id in li)){li[L.id]=1;ls.push(L)}as[actOf(x.f)]=1});
@@ -624,7 +626,7 @@ function whenReady(id,test,fn){var n=0;(function poll(){var f=frameOf(id),w=null
   if(ok){setTimeout(function(){fn(w)},80);return}if(++n<120)setTimeout(poll,100)})()}
 pg.addEventListener('click',function(e){var x=e.target.closest('[data-ext]');if(x){openExt(x.dataset.ext);return}if(e.target.closest('[data-home]'))window.__dpToday()});
 /* open a drill and start its review (or its new cards) right away */
-function startDue(fid){openFid(fid,false);if(!/^(wf|case)-/.test(fid))whenReady(baseOf(fid),function(w){return typeof w.__dpStartDue==='function'},function(w){try{w.__dpStartDue()}catch(e){}})}
+function startDue(fid){openFid(fid,false);if(!/^case-/.test(fid))whenReady(baseOf(fid),function(w){return typeof w.__dpStartDue==='function'},function(w){try{w.__dpStartDue()}catch(e){}})}
 function openFid(fid,redo){var b=baseOf(fid),k=fid!==b?String(fid).split('-')[0]:null,t=T(b);if(!t)return;t.click();
   if(k)whenReady(b,function(w){return w.document.querySelector('[data-dp-alt="'+k+'"]')},function(w){var x=w.document.querySelector('[data-dp-alt="'+k+'"]');if(x)x.click()});
   else if(redo)whenReady(b,function(w){return w.__mgate},function(w){try{w.__mgate.start()}catch(e){}})}
@@ -655,10 +657,10 @@ function sumRaw(fid){try{return JSON.parse(lg('drillpack:shell:sum:'+fid)||'null
 var ALSO={rudeprep:['prep-rude:'],zhkarten:['zhl:zhl-words','zhl2:zhl-words','zhmy:zhl-words','zhpod:zhl-words','zhfog:zhl-words','zhalien:zhl-words','phrases:zh'],dekarten:['dehoer:dh-words','phrases:de'],rul:['phrases:ru']};
 function hasProgress(fid){var S=window.__dpStore;try{if(S&&S.keys)return S.keys('drillpack:'+fid+':').length>0||(ALSO[fid]||[]).some(function(k){return S.keys('drillpack:'+k).length>0})}catch(e){}
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('drillpack:'+fid+':')===0)return true}}catch(e){}return false}
-function scanFids(){var a=appIds(),out=a.slice();a.forEach(function(id){['wf','case'].forEach(function(k){var f=k+'-'+id;if(hasProgress(f))out.push(f)})});return out}
+function scanFids(){var a=appIds(),out=a.slice();a.forEach(function(id){['case'].forEach(function(k){var f=k+'-'+id;if(hasProgress(f))out.push(f)})});return out}
 function needs(fid){if(scanned[fid]||frameOf(fid))return false;  var o=sumRaw(fid),now=Date.now();
   if(hasProgress(fid)&&(!o||!o.u||o.v!==2||dayKey(new Date(o.u))!==dayKey(new Date())||now-o.u>6*36e5))return 2;
-  if(!/^(wf|case)-/.test(fid)&&!lg('drillpack:shell:idx:'+fid)){var c=navigator.connection;if(c&&c.saveData)return false;return 1}
+  if(!/^case-/.test(fid)&&!lg('drillpack:shell:idx:'+fid)){var c=navigator.connection;if(c&&c.saveData)return false;return 1}
   return false}
 function scanList(){return scanFids().map(function(f){return {f:f,n:needs(f)}}).filter(function(x){return x.n}).sort(function(a,b){return b.n-a.n})}
 var SCANPRE='<script>window.__dpScan=1;try{HTMLMediaElement.prototype.play=function(){return Promise.resolve()};if(window.speechSynthesis)speechSynthesis.speak=function(){};window.focus=function(){};HTMLElement.prototype.focus=function(){}}catch(e){}<\/script>';
@@ -667,10 +669,10 @@ function scanNext(){if(scanning||!todayOn||!window.__dpMake)return;var L=scanLis
   var end=function(){if(scanning!==fid)return;scanning=null;scanned[fid]=1;try{f.src='about:blank'}catch(e){}f.remove();if(todayOn){renderToday();setTimeout(scanNext,250)}};
   window.__dpMake(fid,SCANPRE).then(function(h){f.srcdoc=h},end);
   (function poll(){if(scanning!==fid)return;var o=sumRaw(fid),ix=null;try{ix=JSON.parse(lg('drillpack:shell:idx:'+fid)||'null')}catch(e){}
-    var okS=x.n!==2||(o&&o.u>=t0),okI=/^(wf|case)-/.test(fid)||(ix&&ix.at>=t0);
+    var okS=x.n!==2||(o&&o.u>=t0),okI=/^case-/.test(fid)||(ix&&ix.at>=t0);
     if((okS&&okI)||Date.now()-t0>14000){end();return}setTimeout(poll,300)})()}
 /* progress for these drills just arrived from another device: count their reviews and mistakes again */
-window.__dpRescan=function(fids){(fids||[]).forEach(function(f){delete scanned[f];['wf','case'].forEach(function(k){delete scanned[k+'-'+f]})});if(todayOn){renderToday();setTimeout(scanNext,300)}};
+window.__dpRescan=function(fids){(fids||[]).forEach(function(f){delete scanned[f];['case'].forEach(function(k){delete scanned[k+'-'+f]})});if(todayOn){renderToday();setTimeout(scanNext,300)}};
 /* words or phrases marked in a listening: the word-card drills count again the next time Today is open */
 addEventListener('dp-marks',function(e){var k=String(e.detail||'');[['zhkarten',/zhl-words|phrases:zh/],['dekarten',/dh-words|phrases:de/],['rul',/phrases:ru/]].forEach(function(r){if(!r[1].test(k))return;delete scanned[r[0]];var o=sumRaw(r[0]);if(o){o.u=0;jset('drillpack:shell:sum:'+r[0],o)}})});
 function scanNote(){var n=D.getElementById('tdScan');if(!n)return;n.textContent=scanLeft?'Checking '+scanLeft+' drill'+(scanLeft>1?'s':'')+' for reviews…':'';n.hidden=!scanLeft}
@@ -699,7 +701,7 @@ function fmtLeft(){if(!SES)return '';var s=Math.max(0,Math.round((SES.end-Date.n
 function sesStart(only){var q=sesSteps(only);if(!q.length)return;SES={q:q,i:0,end:Date.now()+(only==='redo'?240:SESMIN)*60000,t0:Date.now(),done:0,only:only||'',open:!matchMedia('(max-width:640px)').matches};sesRun()}
 function sesRun(){if(!SES)return;var s=SES.q[SES.i];if(!s){sesFinish(true);return}
   s.start=s.n;openFid(s.f,s.k==='redo');
-  if(s.k==='due'&&!/^(wf|case)-/.test(s.f))whenReady(baseOf(s.f),function(w){return typeof w.__dpStartDue==='function'},function(w){try{w.__dpStartDue()}catch(e){}});
+  if(s.k==='due'&&!/^case-/.test(s.f))whenReady(baseOf(s.f),function(w){return typeof w.__dpStartDue==='function'},function(w){try{w.__dpStartDue()}catch(e){}});
   sesPaint()}
 function sesCount(s){var f=frameOf(baseOf(s.f));if(!f)return null;var o=sumOf(s.f)||{};var v=s.k==='due'?o.d:o.m;return typeof v==='number'?v:null}
 function sesNext(auto){if(!SES)return;var c0=sesCount(SES.q[SES.i]);if(c0!=null)SES.q[SES.i].left=c0;SES.done++;SES.i++;if(SES.i>=SES.q.length||(auto&&Date.now()>SES.end)){sesFinish(true);return}sesRun()}
@@ -736,7 +738,7 @@ var PINK='drillpack:shell:pins',MAXPIN=12;
 function pins(){try{var a=JSON.parse(lg(PINK)||'[]');return Array.isArray(a)?a.filter(function(x){return T(x)}):[]}catch(e){return []}}
 function setPins(a){try{localStorage.setItem(PINK,JSON.stringify(a))}catch(e){}paintPins()}
 function isPinned(b){return pins().indexOf(b)>=0}
-function togglePin(b){b=String(b).replace(/^(wf|case)-/,'');var a=pins(),i=a.indexOf(b);if(i>=0){a.splice(i,1);sesToast('Unpinned '+nameOf(b))}else{a.push(b);if(a.length>MAXPIN){var old=a.shift();sesToast('Pinned '+nameOf(b)+' · unpinned '+nameOf(old)+' ('+MAXPIN+' at most)')}else sesToast('Pinned '+nameOf(b))}setPins(a);lastHtml=null;render();if(todayOn&&!LIB)renderToday()}
+function togglePin(b){b=String(b).replace(/^case-/,'');var a=pins(),i=a.indexOf(b);if(i>=0){a.splice(i,1);sesToast('Unpinned '+nameOf(b))}else{a.push(b);if(a.length>MAXPIN){var old=a.shift();sesToast('Pinned '+nameOf(b)+' · unpinned '+nameOf(old)+' ('+MAXPIN+' at most)')}else sesToast('Pinned '+nameOf(b))}setPins(a);lastHtml=null;render();if(todayOn&&!LIB)renderToday()}
 window.__dpPins=pins;window.__dpTogglePin=togglePin;
 function shortName(b){var L=langOf(b),m=L&&L.ms.filter(function(x){return x[0]===b})[0];return m?m[2]:nameOf(b)}
 function paintPins(){if(window.__dpSidePaint)window.__dpSidePaint()}
@@ -794,7 +796,7 @@ function mlDiff(y,a){y=String(y||'');a=String(a||'');var n=y.length,m=a.length,L
   var Y='',A='';i=0;j=0;while(i<n||j<m){if(i<n&&j<m&&y[i]===a[j]){Y+=esc(y[i]);A+=esc(a[j]);i++;j++}
     else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){A+='<ins>'+esc(a[j])+'</ins>';j++}else{Y+='<del>'+esc(y[i])+'</del>';i++}}
   return {y:Y.replace(/<\/del><del>/g,''),a:A.replace(/<\/ins><ins>/g,'')}}
-function mlName(f){f=String(f);var m=/^(wf|case)-/.exec(f);if(m)return SUBN[m[1]]+' · '+shortName(baseOf(f));if(f==='derupre')return 'Präp. DE↔RU';return shortName(f)}
+function mlName(f){f=String(f);var m=/^(case)-/.exec(f);if(m)return SUBN[m[1]]+' · '+shortName(baseOf(f));if(f==='derupre')return 'Präp. DE↔RU';return shortName(f)}
 function mlLang(x){var L=langOf(x.f==='derupre'?'de':x.f);return L?L.label:''}
 function mlCtx(x,mode,val){var gap;
   if(mode==='input')gap='<input class="ml-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" style="width:'+Math.max(3,String(x.a||'').length+2)+'ch">';
