@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """看图: recognise first, the other exercises afterwards. Puts order.js into apps/zhv.html (between /*<zhv-order>*/ markers).
-Run it last of the 看图 scripts (after func/func.py), then tools/debild/build.py and tools/rubild/build.py. Safe to run again."""
+Run it after func/func.py, then mw/mw.py (the last of the 看图 scripts), tools/debild/build.py and tools/rubild/build.py. Safe to run again."""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 A2 = "upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');"

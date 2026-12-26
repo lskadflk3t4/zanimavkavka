@@ -8,7 +8,7 @@ Same pictures, Russian words (with stress marks). The whole interface is Russian
   ui3.txt        German pieces inside longer interface texts <TAB> Russian (replaced in the program's lines only, not in the word data)
   plural.txt     noun, plural   ·   loc.txt  place word, prepositional, instrumental
 English meanings come from tools/debild/english.txt."""
-import json, os, re
+import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 A1 = 'var SCENEWORDS={},PICT={};'
 A2 = "upd();go(S.tab&&S.tab!=='scenes'?S.tab:'scenes');"
@@ -38,6 +38,7 @@ def gender(word, flag):
     return 'm'
 def main():
     s = open(os.path.join(ROOT, 'apps', 'zhv.html'), encoding='utf-8').read()
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'zhv', 'mw')); import mw; s = mw.strip(s)   # Chinese measure words are for 看图 only
     db, _ = json.JSONDecoder().raw_decode(s[s.index('var DB=') + 7:])
     ex, _ = json.JSONDecoder().raw_decode(s[s.index('var EXTRA=') + 10:])
     de = {}
