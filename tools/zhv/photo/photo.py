@@ -161,7 +161,7 @@ def main():
     if gen & (set(PLACES) - set(MIX)): sys.exit('photo.py: %s is the name of a generated place; give the picture place another id' % ', '.join(sorted(gen & (set(PLACES) - set(MIX)))))
     data = parse(os.path.join(HERE, 'photos.txt'))
     n = sum(len(v) for v in data.values()); things = sum(len(p['t']) for v in data.values() for p in v); ppl = sum(len(p['p']) for v in data.values() for p in v)
-    size = sum(os.path.getsize(os.path.join(ROOT, 'pic', 'zhv', sub, f)) for sub in ('', 't') for f in os.listdir(os.path.join(ROOT, 'pic', 'zhv', sub)) if f.endswith('.webp'))
+    size = sum(os.path.getsize(os.path.join(ROOT, 'pic', 'zhv', sub, f)) for sub in ('', 't', 'c') for f in os.listdir(os.path.join(ROOT, 'pic', 'zhv', sub)) if f.endswith('.webp'))
     j = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read().strip()
     path = os.path.join(ROOT, 'apps', 'zhv.html'); s = open(path, encoding='utf-8').read()

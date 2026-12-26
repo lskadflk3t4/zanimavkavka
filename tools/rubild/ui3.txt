@@ -114,3 +114,5 @@ Hör zu und tippe im Bild an – zwei Dinge, in der richtigen Reihenfolge.	По�
 'Bild '+Math.min	'Картинка '+Math.min
 +' Wörter gesehen';	+' слов увидено';
 Für diese Stelle ist keine Farbe vermerkt – tippe etwas anderes an.	Для этого места цвет не отмечен – нажми на что-нибудь другое.
+Auf dem Gerät ist nicht genug Platz frei.	На устройстве не хватает свободного места.
+Die Verbindung wurde unterbrochen. Tippe noch einmal, dann geht es hier weiter.	Связь прервалась. Нажми ещё раз – загрузка продолжится с этого места.
