@@ -52,7 +52,7 @@
       if(!live)(ix.t||[]).forEach(function(t){var l=nm+' · '+t;if(seen[l])return;seen[l]=1;E.push({l:l,s:'Section'+ln,k:id+' '+tabName(b)+' '+t,run:function(){openSec(id,t)}})});
       if(!(id==='zhl'&&live))(ix.p||[]).forEach(function(p){E.push({l:nm+' · '+p[1],s:(p[2]?p[2]+' · ':'')+'Part'+ln,k:id+' '+tabName(b)+' part '+p[0]+' '+(+p[0]||'')+' '+p[1]+' '+(p[2]||''),run:function(){openPart(id,p[0],p[2])}})})});
     var PN=window.__dpPins?window.__dpPins():[];PN.forEach(function(id){var nm=window.__dpNameOf?window.__dpNameOf(id):id;E.unshift({l:'★ '+nm,s:'Pinned',k:id+' pinned pin '+nm,run:function(){openTab(id)}})});
-    var cf=curFrame();if(cf&&window.__dpTogglePin){var cid=String(cf.dataset.id).replace(/^(wf|case)-/,''),pinned=PN.indexOf(cid)>=0,cnm=window.__dpNameOf?window.__dpNameOf(cid):cid;
+    var cf=curFrame();if(cf&&window.__dpTogglePin){var cid=String(cf.dataset.id).replace(/^case-/,''),pinned=PN.indexOf(cid)>=0,cnm=window.__dpNameOf?window.__dpNameOf(cid):cid;
       E.push({l:(pinned?'Unpin ':'Pin ')+cnm,s:'Tool',k:'pin unpin favourite favorite star '+cnm,run:function(){window.__dpTogglePin(cid)}})}
     if(T.some(function(b){return tabId(b)==='zhl'})){
       LESS.forEach(function(r,i){E.push({l:'听力 Lesson '+(i+1)+' · parts '+String(r[0]).padStart(3,'0')+'–'+String(r[1]).padStart(3,'0'),s:'Listening lesson',k:'zhl listening lesson '+(i+1),run:function(){goPart(String(r[0]).padStart(3,'0'))}})});
@@ -117,7 +117,7 @@
   function streak(){var days=[];try{days=JSON.parse(lg('drillpack:shell:days')||'[]')}catch(e){}var set={};days.forEach(function(d){set[d]=1});
     var n=0,d=new Date();function k(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
     if(!set[k(d)])d.setDate(d.getDate()-1);while(set[k(d)]){n++;d.setDate(d.getDate()-1)}return {n:n,total:days.length,today:!!set[k(new Date())]}}
-  var SUBN={wf:'Word formation',case:'Prepositions + case'};
+  var SUBN={case:'Prepositions + case'};
   function dash(){if(window.__dpToday)window.__dpToday()}   /* the old overview is now Today */
   function closeDash(){if(dsh){dsh.remove();dsh=null}}
   /* ---------- keys in the bundle window and from the drills ---------- */

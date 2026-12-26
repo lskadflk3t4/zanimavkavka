@@ -11,7 +11,7 @@ function langs(){var G=window.__dpGroups||[];
   return [].slice.call(tabs.querySelectorAll('.t')).filter(function(b){return b.id!=='t-today'&&!b.classList.contains('tm')&&!b.hidden}).map(function(b){
     var id=b.id.slice(2),g=G.filter(function(x){return x.id===id})[0],lb=b.querySelector('.lb');lb=lb?lb.textContent:id;
     return {id:id,btn:b,label:lb,ms:g?g.ms:null}})}
-function cur(){if(D.body.classList.contains('dp-today'))return null;var f=stage.querySelector('iframe:not([hidden])');return f?String(f.dataset.id).replace(/^(wf|case)-/,''):null}
+function cur(){if(D.body.classList.contains('dp-today'))return null;var f=stage.querySelector('iframe:not([hidden])');return f?String(f.dataset.id).replace(/^case-/,''):null}
 function curLang(c){c=c||cur();if(!c)return null;var L=langs();for(var i=0;i<L.length;i++){if(L[i].id===c||(L[i].ms&&L[i].ms.some(function(m){return m[0]===c})))return L[i].id}return null}
 function byAct(ms){var out=[];ms.forEach(function(m){var a=m[3]||0;(out[a]=out[a]||[]).push(m)});return out}
 /* ---------- Dec 2026: one switch, two views of the same drills (By language · By drill type) and one search field ---------- */
@@ -23,6 +23,7 @@ var TYPES=[['grammar','Grammar',['ru','ruth','rusatz','de','satz','deirr','zhpat
   ['preps','Prepositions & endings',['zhprep','derek','ruend','deend']],
   ['conn','Connectors',['zhconn','ruconn','deconn','frconn','enconn']],
   ['words','Words & phrases',['zhv','zhkarten','zhhom','zhrad','zhzi','zhkou','debild','rubild','dekarten','deredem','enpv','encol']],
+  ['wform','Word formation',['wf-ru','wf-de','wf-fr','wf-en','wf-by']],
   ['listen','Listening',['zhl','zhl2','zhmy','zhpod','zhfog','zhalien','zhtone','rul','dehoer']],
   ['real','Real speech',['zhreal','dereal','rureal','zhsent','desatz']],
   ['write','Writing, speaking & analysis',['zhret','zhwr','ruwr','dewr','deakad','frakad','zhan','ruan','dean','fran']],
@@ -80,7 +81,7 @@ function listHTML(c,cl){var h='';
       list.map(function(m){return '<div class="v3r"><button type="button" class="v3d" data-go="'+esc(m[0])+'" aria-current="'+(m[0]===c)+'">'+esc(m[1])+'</button>'+star(m[0],m[1])+'</div>'}).join('')});
     h+='</div></details>'});
   return h}
-var TICON={grammar:'📐',preps:'🔗',conn:'🧩',words:'🗂',listen:'🎧',real:'🎙',write:'✍',natural:'🗣',findfix:'🔍',cross:'🌉',other:'•'};
+var TICON={grammar:'📐',preps:'🔗',conn:'🧩',words:'🗂',wform:'🌱',listen:'🎧',real:'🎙',write:'✍',natural:'🗣',findfix:'🔍',cross:'🌉',other:'•'};
 function sideHTML(){var c=cur(),cl=curLang(c),h='<div class="v3brand"><span>Drills</span><button type="button" class="v3x" data-x="1" title="Hide the side menu" aria-label="Hide the side menu">«</button></div>';
   var tb=T('today'),pg=window.__dpPage?window.__dpPage():'today';h+='<button type="button" class="v3a" data-go="today" aria-current="'+(!c&&pg==='today')+'"><span class="ic" aria-hidden="true">'+icon(tb)+'</span><span>Today</span></button><button type="button" class="v3a v3ml" data-go="mlog" aria-current="'+(!c&&pg==='mlog')+'"><span class="ic" aria-hidden="true">📒</span><span>Mistakes log</span></button>'+
     '<button type="button" class="v3a v3libtop" data-go="lib:" aria-current="'+(!c&&pg==='lib')+'"><span class="ic" aria-hidden="true">🎧</span><span>Listening library</span></button>'+

@@ -34,12 +34,14 @@ var DRILL={
   /* Français · English */
   fr:'grammar quick typing', frconn:'usage connectors quick typing', frakad:'writing usage academic phrases typing', fran:'writing usage academic phrases typing',
   en:'grammar quick typing', enconn:'usage connectors quick typing',
+  /* word formation, one per language */
+  'wf-ru':'words quick typing', 'wf-de':'words quick typing', 'wf-fr':'words quick typing', 'wf-en':'words quick typing', 'wf-by':'words quick typing',
   /* on their own */
   by:'grammar endings quick typing', cu:'grammar words endings quick typing', bridge:'usage words phrases quick',
   deredem:'usage words phrases academic quick', enpv:'usage words phrases verbs quick', encol:'usage words phrases quick'};
 var OF={};Object.keys(DRILL).forEach(function(f){var t=DRILL[f].split(/\s+/);if(t.indexOf('audio')<0)t.push('silent');OF[f]=t});
 var LAB={},KIND={};TAGS.forEach(function(t){LAB[t[0]]=t[1];KIND[t[0]]=t[2]});
-function base(f){return String(f||'').replace(/^(wf|case)-/,'')}
+function base(f){return String(f||'').replace(/^case-/,'')}
 function of(f){f=base(f);return OF[f]||(f==='derupre'?OF.derek:[])}
 var SK='drillpack:shell:tagf';
 function lg(){try{return JSON.parse(localStorage.getItem(SK)||'[]')||[]}catch(e){return []}}

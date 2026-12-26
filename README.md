@@ -675,11 +675,16 @@ The write-and-compare task texts of the shared engine are now configurable (`met
 
 ## Back (Android button, browser arrow)
 
-`shell/src/back.js` writes one step per screen: Today, Listening library, Mistakes log → drill → its Word formation / Prep. + phrase page. Back returns to the screen before, and the app closes only from the first one. Word formation and Prep. + phrase also have a **‹ drill name** button at the top.
+`shell/src/back.js` writes one step per screen: Today, Listening library, Mistakes log → drill → its Prep. + phrase page. Back returns to the screen before, and the app closes only from the first one. Prep. + phrase also has a **‹ drill name** button at the top.
 
 ## Word formation (Русский · Deutsch · Français · English · Беларуская)
 
-One page, `apps/wf.html`, opened from each language's grammar drill; every language keeps its own progress. Since December 2026:
+One page, `apps/wf.html`, and since 26 December 2026 a drill of its own in every language (before that a tab inside the grammar drill): Словообразование, Wortbildung, Formation des mots, Word formation, Словаўтварэнне. It stands under **Words** in the menu, and as a type of its own in *By drill type*; it can be pinned, and has its own line on Today. Every language keeps its own progress.
+
+- The drill ids are `wf-ru`, `wf-de`, `wf-fr`, `wf-en`, `wf-by`, the names the progress was always saved under (`drillpack:wf-ru:…`), so nothing had to be moved. The hidden entry `wf` in `APPS` is the page itself; the shell tells it the language (`WF_LANG`).
+- Беларуская is a group of two drills in the menu since then (`g-by`: Граматыка, Словаўтварэнне); its practice minutes are still counted as `by`.
+
+Since December 2026:
 
 - **Nine types, the same in every language:** Noun → Adjective, Verb → Adjective, Adjective → Noun, Verb → Noun, Noun → Noun, Adverbs, Verbs from nouns & adjectives, Opposites, People (doers and inhabitants). The former *Abstract noun* and *Quality · state · result* were sorted into these by the class of the given word; saved type choices are translated automatically.
 - **Rounds of 20:** up to six words from your mistakes, then words you have not seen yet, then the ones seen longest ago. The result screen says how many words of the bank you have practised.
