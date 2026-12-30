@@ -541,6 +541,26 @@ The two tasks of the writing part of the level 2 and level 3 papers, limited to 
 
 Data: `python3 tools/zhzi/build.py` writes `zhzi-data.json` (needs `pip install jieba pypinyin`). Parts and stroke drawings come from Make Me a Hanzi (see 部首 below), words and levels from `hsk-official.json`, English from the HSK 1–4 trainer's dictionary; `tools/zhzi/sentences.txt` holds the official and hand-written sentences.
 
+### 量词 Measure words (中文 → Words)
+
+Which measure word goes with which thing (30 December 2026). 537 nouns with 58 measure words, 481 of them with a picture. Five tabs:
+
+- **选 Choose**: the thing, 一 ＿ 椅子, four measure words. Two of the wrong ones are look-alikes. A right answer goes on by itself (can be switched off).
+- **找 Find all**: a measure word and nine pictures: tap everything it counts. After Check every picture shows its own measure word.
+- **辨 Look-alikes**: twelve groups that are easy to mix up (条 根 支 · 张 片 块 面 · 只 头 匹 条 · 件 条 双 顶 · 颗 棵 朵 根 …), each with its rule.
+- **写 Write**: 3 × chair → 三把椅子, in characters or pinyin without tones. 二 for 两 is explained; a slip in the noun, or a measure word that is only heard, gets a second try without a mistake.
+- **表 All**: every measure word with its nouns, search, ▶ Practise one measure word, ⬇ save the pictures offline.
+
+How it chooses: mistakes, then what is due (1, 3, 7, 16, 35 days), then new words from the easy levels up; 个 at most once among the new ones of a round. Recognising (`c:椅子`) and writing (`t:椅子`) are kept apart. Progress: `zhmw-v1`. The 💡 cards of the measure words have a ▶ Practise button that opens the drill at that word.
+
+**What is right and what is wrong** is in `tools/zhmw/nouns.txt`, on top of the table of 看图 (`tools/zhv/mw/measure.txt`, `photo/words.tsv`): nouns left out, nouns added, what else is right, and the `~` lines: measure words that are said with a noun too, or depend on what is meant (一碗茶, 一片苹果), so they are never offered as wrong. The format is described at the top of the file. Then:
+
+1. `python3 tools/zhmw/build.py` writes `zhmw-data.json`, `pic/zhmw/` (cut from the photos of 看图; the other pictures are those of `pic/zhv/c/`) and `tools/grammar/zh-drills-zhmw.json`. `--sheet 椅子 桌子` shows the photos to choose from.
+2. `python3 tools/hsk/build.py`, because the HSK trainer takes its fair wrong answers from the same table (below), and `python3 tools/build_grammar.py zh` if a measure word is new.
+3. `python3 tools/release.py`.
+
+**HSK 1–4 → 搭配 Measure words, corrected:** a measure word that is also right was sometimes offered as wrong (手表: 只, 歌: 支, 电影: 场, 毛巾: 块). These four are now counted as also right, and nothing on the `~` lines is offered for its 100 nouns any more.
+
 ### HSK 样卷 · Sample papers (中文 → 播客, recordings 078–084)
 
 The listening tests of the official sample papers for levels 1, 2, 3, 4, 5, 6 and 7–9 (082–084 added later on 24 December 2026), complete with the announcements, as a new group at the end of 播客 and as a category in the Listening library. They work like every other recording: text that follows the audio, pinyin and English, tap-a-word cards, word list (the paper's words of its own level and above), gap-fill.

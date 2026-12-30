@@ -174,4 +174,7 @@ MW = {
  '蛋糕': '块', '手表': '块', '巧克力': '块', '钱': '笔', '窗户': '扇', '灯': '盏', '钢琴': '架/台', '飞机': '架', '饭': '顿/碗',
  '题': '道', '菜': '道/盘', '花': '朵/束', '外套': '件',
 }
+# Heard with these nouns too, or right in another sense: never offered as a wrong answer. The other nouns take this (and what else is right)
+# from the table of the 量词 drill, zhmw-data.json (tools/zhmw/nouns.txt).
+MW_NEVER = {'本子': '个', '街': '个段', '刀': '个', '作文': '个段本份', '饭': '份盒锅桌'}
 MW_POOL = '本 件 条 只 辆 张 把 双 棵 座 台 部 篇 封 顶 首 家 间 杯 瓶 块 支 头 匹 扇 盏 架 道 场 份 顿 所 幅 面 副'.split()

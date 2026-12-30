@@ -1,0 +1,266 @@
+# 量词 · Measure words (apps/zhmw.html): which nouns the drill asks, on top of the table of 看图 (tools/zhv/mw/measure.txt + tools/zhv/photo/words.tsv).
+# tools/zhmw/build.py reads this file. Lines start with a letter:
+#
+#   - words …                 nouns of the 看图 table that are left out here (near-doubles, rare words, things nobody counts in a drill)
+#   + word | pinyin | measure word/also right~never offered | English        a noun 看图 does not have (no picture)
+#   ~ measure words: nouns …  heard with these nouns too, or depends on what you mean: never offered as a wrong answer, not taught either
+#   / measure word: nouns …   also right (accepted and shown), missing in the 看图 table
+#   ! nouns …                 个 is clearly wrong here, so it may stand among the wrong answers
+#   @ noun | measure word/also right      another usual measure word than in the 看图 table (because of the picture shown here)
+#   = noun English; …         clearer English      : noun pinyin; …      corrected pinyin
+#   * noun N, …               picture: the Nth photo of photos.txt with this thing (counted from 0, in the order of build.py --sheet); - = no picture
+#   > measure word | pinyin | 💡 card | what it is for
+#   S id | measure words | title | one line per measure word, separated by ;       the look-alike sets
+#   N id: nouns …            the nouns such a set asks
+
+# ---- left out
+- 薄外套 厚外套 薄长裤 防晒衫 防水夹克 牛仔夹克 宽松衬衫 短袖衬衫 短袖T恤 无袖上衣 保暖内衣 防风裤 防水裤 沙滩裤 运动短裤 运动裤 西裤 休闲裙 波西米亚裙 短裙 长裙 薄袜子 厚袜子 帆布鞋 人字拖 羊毛衫 风衣 马甲 运动衫 修车工具 浴室镜 太阳帽
+- 机械厂 炼钢厂 化工厂 造纸厂 纺织厂 炼油厂 食品厂 电子厂 制药厂 橡胶厂 玻璃厂 造船厂 专卖店 发电厂 市政厅 展览馆 宅 住所 房屋 建筑物 太空站
+- 睾丸 卵巢 子宫 胆囊 膀胱 肝脏 肾脏 肺 胃 喉咙 鼻孔 额头 下巴 脚趾 脚跟 脚踝 肩膀 脖子 膝盖 小腿 肠 皮革 贝类 领结
+- 衣帽间 楼层 医院门诊部 工厂区 出租车站 长途汽车站 轮渡码头 电车站 旅游景点 登机口 出发大厅 到达大厅 紧急出口 售票处 检票口 行李寄存处 出站口 进站口 补票处 失物招领处 收银台 专柜 柜台 机舱 大使馆 站长室 储藏室 洗衣房 候机室 候车室 试衣间 急诊室 儿童房 单人间 双人间 客房 平房 前台 棚子
+- 衣帽架 钥匙架 伞架 储物架 货架 收纳盒 肥皂盒 钉子盒 洗发帽 油漆桶 油桶 打气筒 蒜泥器 滤网 搅拌器 量杯 马桶刷 漏勺 罐头刀 高压清洗机 割草机 自动售票机 自行车头盔 购物篮 洗衣篮 晾衣架 鞋架 消防栓 急救箱 草堆 渔场 缺口 洞 水坑 圆点 条纹 污渍 补丁 划痕 脚印 格子
+- 圆形 方形 三角形 长方形 椭圆形 椭圆 菱形 星形 心形 环形 立方体 球体 锥形 柱形 正方形 黑洞 星系 半岛 高原 水库 橄榄球 棒球 高尔夫球 储蓄账户 账户 硬座 软座 座位 订单
+- 申请表 签证申请表 旅行许可证 健康证明 疫苗接种证明 行程单 列车时刻表 预算表 资产负债表 入境卡 候车票 登机牌 剪纸 债券 钞票 火车票 车票 药方 会员卡 优惠券 收据 求职信 推荐信 股票 基金 人民币 美元 欧元 账单 病床 化妆台 快餐 午餐 早餐 晚餐 宵夜
+- 脱脂牛奶 全脂牛奶 奶油 奶精 炼乳 苏打水 运动饮料 热巧克力 羊奶 冰茶 胡椒 果酱 沐浴露 洗衣液 防晒霜 鸭肉 鹅肉 鸡肉 鱼肉 乳酪 黄油 点心 花椰菜 卷心菜 生菜 豆角 菠菜 苔藓 树皮 蕨类 橡树 枫树 柳树 苗 金属 地板 天花板 浴帘 浴垫 地砖 抹布 海绵 积木 竹子
+- 小鸡 火鸡 鸵鸟 山羊 鼠 鸭 蟹 溪流 江 河流 冰川 海峡 海岸 峡谷 丘陵 平原 沼泽 沼泽地 草原 海洋 星云 小行星 行星 恒星 卫星 流星 彗星 悬崖 泉水 山体滑坡 泥石流 雪崩 飓风 干旱 日出 日落 灰尘 疫苗 铜板 毛线 油漆 垃圾 修车工具 校车 三轮车 推车 购物车 有轨电车 轻轨 巴士 汤匙 电钻 扳手 钳子 登山杖 遮阳伞 睫毛 舌头 手臂 眉毛 湖泊 码头 仓库 车库 大厅 入口 市场 站台 屋顶 地下室 阁楼 工具箱 鞋柜 水槽 纪念品 商品 论文
+
+# ---- nouns 看图 does not have
++ 钥匙 | yàoshi | 把/串~个 | key
++ 票 | piào | 张 | ticket
++ 车 | chē | 辆/台~部 | car; vehicle
++ 电影 | diànyǐng | 部/场,个 | film
++ 电视剧 | diànshìjù | 部/集,个 | TV series
++ 歌 | gē | 首/支,个 | song
++ 菜 | cài | 道/个,盘~份,棵,种,碗 | dish (on the table)
++ 题 | tí | 道/个 | question (in a test)
++ 课 | kè | 节/堂,门~个 | lesson
++ 公司 | gōngsī | 家/个~间,所 | company
++ 比赛 | bǐsài | 场/次,个~项 | match; competition
++ 新闻 | xīnwén | 条/个~段,篇,种 | piece of news
++ 消息 | xiāoxi | 条/个~种 | piece of news; message
++ 短信 | duǎnxìn | 条/个~封 | text message
++ 建议 | jiànyì | 条/个~种 | suggestion
++ 巧克力 | qiǎokèlì | 块/盒~颗,片,种,粒,条,袋,包 | piece of chocolate
++ 小说 | xiǎoshuō | 本/部,篇~个 | novel
++ 文章 | wénzhāng | 篇~个,段 | article; essay
++ 课文 | kèwén | 篇~课,段,个 | text (in a textbook)
++ 事情 | shìqing | 件/个~种 | matter; thing (to do)
++ 工作 | gōngzuò | 份/个~项,种 | job
++ 课本 | kèběn | 本 | textbook
++ 被子 | bèizi | 条/床~张,个 | quilt
++ 项链 | xiàngliàn | 条/串~根,个 | necklace
++ 国旗 | guóqí | 面~个,张 | national flag
++ 尺子 | chǐzi | 把/个~根,条,支 | ruler
++ 蝴蝶 | húdié | 只/个 | butterfly
++ 蚊子 | wénzi | 只/个 | mosquito
++ 烟 | yān | 支/根~包,盒,条,个 | cigarette
++ 老师 | lǎoshī | 位/个,名 | teacher
++ 医生 | yīshēng | 位/个,名 | doctor
++ 客人 | kèren | 位/个~名 | guest
++ 话 | huà | 句~段,个,番 | something said; sentence
++ 塔 | tǎ | 座/个~栋 | tower
+
+# ---- also right
+/ 只: 饺子 包子 箱子 书包 鸡蛋 勺子
+/ 个: 药店 饭馆 咖啡馆 笔记本 胡萝卜 洗衣机
+/ 台: 电梯 照相机 手机
+/ 部: 电脑
+/ 条: 黄瓜 绳子 电线 彩虹 管子 棍子
+/ 块: 云 饼干
+/ 片: 云 玻璃 奶酪
+/ 匹: 布
+/ 枚: 鸡蛋 奖牌 螺丝
+/ 支: 蜡烛 拐杖
+/ 把: 拐杖
+/ 份: 早饭 午饭 晚饭
+/ 趟: 火车
+
+# ---- never offered as a wrong answer (said too, regional, or it depends on the picture)
+~ 位,名,种,些,对,套,堆,批,团,层,段,排,次: *
+~ 间,所,座,栋: 医院 饭店 商店 超市 电影院 酒店 商场 药店 饭馆 银行 餐厅 工厂 剧院 理发店 咖啡馆 邮局 农场
+~ 座,栋,所,家,间,套,处: 学校 大学 幼儿园 楼 体育馆 房子 博物馆 寺庙 体育场 教堂 办公楼 高楼 城堡 灯塔 房间 教室 办公室 厨房 宿舍 卧室 浴室 公寓 别墅 图书馆 公园 花园 机场 火车站 动物园 客厅 洗手间 卫生间 邮局 警察局 加油站 停车场 车站 公交车站 地铁站 阳台 城市 塔 雕像
+~ 杯,瓶,罐,盒,包,袋,桶,壶,份: 水 茶 绿茶 红茶 咖啡 饮料 果汁 酸奶 牛奶 啤酒 矿泉水 葡萄酒 汽水 可乐
+~ 碗: 水 茶 绿茶 红茶 酸奶 牛奶 鸡蛋 饺子
+~ 份,盘,袋,盒,桶,锅,杯: 米饭 汤 面条
+~ 瓶,罐,盒,包,袋,桶,壶,份,盘,串: 油 蜂蜜 盐 面粉 米 糖 饼干 薯片 薯条 外卖 早饭 午饭 晚饭 牛肉 羊肉 猪肉 肉 纸巾 药 洗发水 牙膏 巧克力 蛋糕 饺子 包子 草莓 樱桃 蓝莓 水果 蔬菜 冰淇淋 奶酪 火腿 冰 香肠 鸡蛋 鱼 虾 葡萄 辣椒 蘑菇 花 笔 铅笔 厕纸 胶带
+~ 块,颗,滴,片,层,勺,粒,堆: 水 油 盐 糖 面粉 米 米饭 冰 雪 雨 石头 草莓 蓝莓 樱桃 葡萄 药 沙滩 草地 海 肉 牛肉 羊肉 猪肉 火腿 香肠 奶酪 薯片 白菜 牙齿 星星 螺丝 巧克力 树叶 草 木头 玻璃 布 纸 纸巾 面包 蛋糕 西瓜 柠檬 苹果 橙子 梨 菠萝 香蕉 土豆 洋葱 南瓜 哈密瓜 桃子 柚子 李子 拼图 洗发水 香皂 砖
+~ 条: 胡萝卜 茄子 葱 面包 薯条 头发 胡子 手指 闪电 胶带 篱笆 栅栏 地铁 香肠 牛 香蕉
+~ 根: 领带 笔 铅笔 牙刷 体温计 茄子 芹菜 辣椒 花 玫瑰 菊花 荷花 樱花 向日葵 蒜 胶带 木头
+~ 支: 棍子 牙刷 牙膏 筷子 花 玫瑰 菊花 荷花 樱花 向日葵 烟 体温计 蜡烛 拐杖
+~ 段: 绳子 电线 管子 路 街道 马路 小路 铁路 跑道 走廊 河 楼梯 木头 香肠 胶带
+~ 台,部,架,个,只: 电视 电脑 冰箱 空调 洗衣机 打印机 微波炉 秤 收音机 烤箱 洗碗机 抽油烟机 搅拌机 照相机 取款机 平板电脑 咖啡机 烤面包机 电话 手机 电梯 钢琴 钟 闹钟 吹风机 台灯 灯 路灯
+~ 只: 马 驴 鱼 蛇
+~ 头: 狼 狐狸 熊猫 驴
+~ 条: 狼 狐狸 虾
+~ 张,幅,份,页,片,块: 照片 纸 地图 海报 画 报纸 菜单 文件 简历 合同 日历
+~ 个: 飞机 直升机 房子 楼 城堡 灯塔 雕像 办公楼 别墅 滑板车 婴儿车 手推车 缆车 轮椅 铅笔 牙膏 火车 地铁 帐篷 梯子 窗户 门 大门 墙 鼓 镜子 楼梯 蜜蜂 鹅 海鸥 企鹅 鸽子 兔子 猴子 虾 饮料 药 牙齿 星星 螺丝 闪电 彩虹 香蕉 黄瓜 茄子 梳子 吉他 扇子 扫帚 拖把 铲子 刷子 锤子 锯 螺丝刀 锅铲 叉子 奖牌 砖 石头 香皂 地毯 窗帘 火腿 手表 厕纸 胶带 硬币 信 电子邮件 行李 家具 礼物 小路 走廊 毯子 床单 领带 围巾 毛巾 浴巾 泳衣 连衣裙 T恤衫 雨 雪 雾 风 地震 洪水 火灾 冰雹 海啸 雷阵雨 龙卷风 草 植物 仙人掌 松树 苹果树 纸巾 瑜伽垫 便利贴 沙发 长椅 海报 发票 信用卡 身份证 纸币 门票 杂志 笔记本 护照 说明书 桥 山 火山 岛屿 沙漠 森林 草地 海 沙滩 头发 胡子 指甲 蜡烛 绳子 拐杖 电线 管子 棍子 西装 早饭 午饭 晚饭 外卖 篱笆 栅栏 斑马线 瀑布 山脉 船 轮船 游船 冰 糖 木头 玻璃 布 水果 米 面粉 盐 油 米饭 汤 面条 葡萄 白菜 芹菜 葱 香肠 蒜 花 玫瑰 菊花 荷花 樱花 向日葵 汽水 可乐 果汁 酸奶 葡萄酒 矿泉水 啤酒 牛奶 洗发水 薯片 薯条 饼干 奶酪 火 颜色 钱
+~ 顶: 伞
+~ 朵,枝,束,盆,棵,株,根: 花 玫瑰 菊花 荷花 樱花 向日葵 草 植物 仙人掌 白菜 芹菜 葱 西兰花 蘑菇 蒜 树 松树 苹果树 树叶
+~ 件,套,身,条: 衣服 西装 泳衣 连衣裙 家具 行李 礼物 裙子
+~ 副,双,只,根: 手套 筷子 耳机 眼镜 墨镜 鞋 袜子 拖鞋 靴子 皮鞋 运动鞋 凉鞋 雨鞋
+~ 双,只,条: 腿 手 脚 眼睛 耳朵
+~ 场,次,阵,片,层,股,道: 雨 雪 雾 风 地震 火灾 洪水 冰雹 海啸 雷阵雨 龙卷风 火 闪电 彩虹
+~ 场,次,顿,回: 比赛 电影 早饭 午饭 晚饭 课
+~ 趟,辆,节,班,列,条: 火车 地铁
+~ 艘,只,条: 船 轮船 游船
+~ 盏,只: 灯 台灯 路灯
+~ 面,堵,道,扇,块: 墙 镜子 门 窗户 大门 窗帘 黑板 白板 国旗 篱笆 栅栏
+~ 团,把,堆: 火
+~ 口: 锅 钟
+~ 封,份,张,条: 信 电子邮件
+~ 笔,块,沓: 钱
+~ 张,只,个: 嘴 嘴巴 桌子 沙发 床
+~ 串,把,根,个: 香蕉 钥匙 葡萄
+~ 本,份,部,册: 书 词典 杂志 说明书 日历 笔记本 课本 护照 菜单 报纸
+~ 台,部,只: 手表
+~ 颗,枚,粒,只: 鸡蛋 奖牌 硬币 药
+~ 张,床,条,块: 毯子 床单 地毯 被子 毛巾 浴巾 瑜伽垫 围巾
+~ 只,把: 水壶 茶壶
+~ 轮,个: 太阳 月亮
+~ 辆,台,部: 汽车 出租车 公交车 货车 警车 救护车 消防车 摩托车 电动车 车
+~ 只: 盘子 碗 杯子 瓶子 箱子 包 书包 背包 行李箱 口罩 鼻子 篮球 足球 排球 网球 羽毛球 乒乓球 球 气球 风筝 轮胎 枕头 水桶 篮子 花瓶 罐子 闹钟 钱包 靴子 购物袋
+~ 部,篇,本: 小说 电视剧 电影
+
+~ 件,套: 玩具 快递 包裹 拼图
+~ 张: 签证 凳子 书架 滑板 拼图
+~ 把,条: 凳子
+~ 把: 望远镜 手电筒 熨斗 放大镜 喷壶 开瓶器 秤 刀子 沙发 蔬菜 水果 牙膏
+~ 支,根,份: 冰淇淋 手电筒 汉堡
+~ 台,架,副,座,口,块: 望远镜 熨斗 键盘 屏幕 炉子 浴缸 钟 滑梯 秋千 雪橇 书架 架子 球门 喷泉 舞台 地球仪 马桶 洗手池 停车场 信箱 邮筒
+~ 块,面,幅,片: 屏幕 放大镜 拼图 魔方 键盘 指南针 停车场 岛屿 网
+~ 座,处,片,家,间: 路口 车站 停车场 农场 岛屿 喷泉 帐篷 大门 山脉 湖 舞台
+~ 只,副,对: 哑铃 头盔 垃圾桶 指南针 救生圈 灯笼 手电筒 熨斗 喷壶 篮子 花盆 花瓶 气球 邮筒 信箱 床头柜 凳子 托盘 挂钩 手机 鼓 平底锅 水桶 玩具 纸箱
+~ 盏: 红绿灯
+~ 颗,根,片,串,棵,朵,头,块: 西红柿 蘑菇 辣椒 水果 蔬菜 猕猴桃 茄子
+~ 层,道,条,节: 楼梯 楼 高楼 办公楼 窗户
+~ 道,座: 山脉 瀑布 山
+~ 个,面,根: 扇子 秤 雕像 网 国旗 鼓 颜色
+~ 本,封,篇,部: 文件 合同 简历 电子邮件 课文
+~ 顿,件: 外卖
+~ 条: 睡袋 毯子
+~ 套,层: 窗帘 床单
+~ 枚: 挂钩 签证
+/ 顶: 头盔
+/ 盏: 灯笼
+* 布 1, 路灯 1, 兔子 1, 鸡 1, 灯 7, 水桶 4
+
+~ 杯,瓶,罐,盒,包,袋,桶,份,碗,盘,串,块,片: 苹果 橙子 梨 桃子 西瓜 菠萝 柠檬 哈密瓜 柚子 李子 猕猴桃 西红柿 土豆 洋葱 茄子 南瓜 辣椒 蘑菇 鸡蛋 面包 汉堡 包子 饺子 冰淇淋 胡萝卜 黄瓜 香蕉 芹菜 葱 香肠 薯条 草莓 樱桃 蓝莓 西兰花 葡萄 蒜 水果 蔬菜 蛋糕 饼干 猪肉 牛肉 羊肉 肉 奶酪 糖 火腿 薯片 白菜 鱼 虾 菜
+~ 块,片: 米饭 面条 汤
+~ 台,部,架: 自行车 摩托车 公交车 出租车 货车
+~ 架: 风筝
+~ 把: 头发 筷子 花 糖 葱 盐 草 面条 米 面粉 樱花 玫瑰 菊花 蜡烛
+~ 颗: 球 篮球 足球 排球 网球 乒乓球 气球 羽毛球 地球仪 魔方 哑铃 太阳 月亮 雪人
+~ 片: 星星 花 树 松树 苹果树 向日葵 樱花 荷花 菊花 玫瑰 房子 楼 高楼 植物 仙人掌 灯笼 停车场 山
+~ 卷: 纸 布 地毯 电线 绳子 海报 画 地图 纸巾 瑜伽垫
+~ 幅,条: 布
+~ 张: 钱 窗帘 布
+~ 道: 河 小路 走廊
+~ 根,条: 冰
+~ 件: 雕像 吉他 钢琴 电视 电脑
+
+# ---- 个 is clearly wrong
+! 书 课本 词典 衣服 衬衫 毛衣 外套 大衣 羽绒服 雨衣 裤子 牛仔裤 短裤 长裤 裙子 纸 照片 地图 票 机票 伞 剪刀 椅子 鞋 皮鞋 运动鞋 袜子 筷子 汽车 出租车 公交车 自行车 摩托车 车 树 云 狗 猫 鸟 鸡 鱼 蛇 牛 马 羊 河 路 马路 茶 咖啡 水 菜刀 刀子 报纸
+
+# ---- English that is clearer for counting (one thing, the sense that takes the measure word)
+= 兔子 rabbit; 蜜蜂 bee; 蛇 snake; 白菜 Chinese cabbage; 玫瑰 rose; 哈密瓜 Hami melon; 柚子 pomelo; 猕猴桃 kiwi fruit; 洋葱 onion; 茄子 aubergine; 辣椒 chilli; 面包 bread; 包子 steamed bun; 糖 sweet; 薯条 French fries; 薯片 crisps; 羊肉 lamb; 晚饭 dinner; 羽绒服 down jacket; 泳衣 swimsuit; 裤子 trousers; 短裤 shorts; 连衣裙 dress; 围巾 scarf; 领带 tie; 西装 suit; 鞋 shoes (a pair); 皮鞋 leather shoes (a pair); 运动鞋 trainers (a pair); 拖鞋 slippers (a pair); 凉鞋 sandals (a pair); 雨鞋 wellies (a pair); 靴子 boots (a pair); 袜子 socks (a pair); 手套 gloves (a pair); 筷子 chopsticks (a pair); 眼镜 glasses (a pair); 墨镜 sunglasses (a pair); 布 cloth; 胡子 whisker; beard; 头发 hair; 牙齿 tooth; 办公室 office; 宿舍 dormitory room; 客厅 living room; 洗手间 toilet; 卫生间 bathroom; toilet; 阳台 balcony; 机场 airport; 警察局 police station; 加油站 petrol station; 地铁站 underground station; 餐厅 restaurant; 商店 shop; 电影院 cinema; 商场 shopping centre; 理发店 hairdresser's; 剧院 theatre; 大学 university; 幼儿园 nursery school; 体育馆 gym; 教堂 church; 寺庙 temple; 高楼 tall building; 房子 house; 城市 city; 公寓 flat; 楼梯 staircase; 走廊 corridor; 街道 street; 伞 umbrella; 菜刀 kitchen knife; 锯 saw; 桌子 table; desk; 餐桌 dining table; 衣柜 wardrobe; 衣架 clothes hanger; 信箱 letterbox; 洗手池 washbasin; 马桶 toilet (bowl); 轮胎 tyre; 书包 schoolbag; 钱包 purse; wallet; 行李箱 suitcase; 微波炉 microwave; 空调 air conditioner; 电视 television; 抽油烟机 cooker hood; 搅拌机 blender; 台灯 desk lamp; 路灯 street lamp; 窗帘 curtain; 砧板 chopping board; 香皂 bar of soap; 白板 whiteboard; 木头 piece of wood; 玻璃 piece of glass; 体温计 thermometer; 梯子 ladder; 家具 piece of furniture; 电话 telephone; 电梯 lift; 照片 photo; 发票 receipt; invoice; 机票 plane ticket; 门票 entrance ticket; 身份证 ID card; 纸币 banknote; 简历 CV; 画 painting; 钱 money (a sum of); 签证 visa; 快递 parcel (by courier); 汽车 car; 出租车 taxi; 公交车 bus; 货车 lorry; 消防车 fire engine; 自行车 bicycle; 摩托车 motorbike; 电动车 electric bike; 地铁 underground train; 轮船 steamship; 船 boat; 红绿灯 traffic light; 月亮 moon; 雪人 snowman; 雨 rain; 雪 snow; 冰雹 hail; 龙卷风 tornado; 洪水 flood; 雾 fog; 羽毛球 shuttlecock; 足球 football; 乒乓球 table tennis ball; 网球 tennis ball; 魔方 Rubik's cube; 药 pill; medicine; 石头 stone; 路口 crossroads; 箱子 box; 手推车 wheelbarrow; 跑道 running track; 大门 gate; 水龙头 tap; 电线 wire; 管子 pipe; 胶带 sticky tape; 手电筒 torch; 望远镜 binoculars; telescope; 礼物 present; 行李 piece of luggage; 饭店 restaurant; hotel; 果汁 juice; 汽水 fizzy drink; 矿泉水 mineral water; 冰 ice; 金属 metal; 篱笆 fence; 栅栏 fence; railing; 电子邮件 email; 岛屿 island; 山脉 mountain range; 雷阵雨 thundershower; 香肠 sausage; 肉 meat; 花 flower; 草 blade of grass; 沙发 sofa; 公园 park; 炉子 stove; 秤 scales; 滑板 skateboard; 小路 path; 长裤 long trousers; 牛仔裤 jeans; 火灾 fire (that burns something down); 网 net; web; 剪刀 scissors; 手 hand
+# ---- pinyin
+: 扫帚 sàozhou; 眼镜 yǎnjìng; 裤子 kùzi; 云 yún
+
+# ---- another usual measure word, to go with the picture
+@ 啤酒 | 杯/瓶,罐
+@ 可乐 | 杯/瓶,罐
+@ 牛奶 | 杯/瓶,盒
+@ 米 | 袋/粒
+@ 胡子 | 把/根
+@ 果汁 | 杯/瓶
+# ---- pictures
+* 植物 5, 苹果树 2, 羊 5, 鱼 6, 草 1, 蜂蜜 -, 衣服 1, 鞋 2, 靴子 0, 袜子 3, 耳机 5, 房子 9, 门 5, 窗户 6, 椅子 4, 篱笆 6, 栅栏 0, 桌子 9, 办公桌 2, 沙发 6, 床头柜 2, 书架 4, 衣架 4, 洗手池 4, 毯子 3, 地毯 7, 玻璃 -
+* 地图 5, 海报 -, 信 0, 硬币 -, 菜单 2, 文件 2, 火车 6, 船 3, 飞机 4, 山 3, 湖 2, 日历 1, 说明书 -, 冰 1, 纸箱 9, 饭馆 -, 咖啡馆 -, 餐厅 -, 河 1, 手机 3, 奖牌 -, 拐杖 1, 床 1, 吉他 5, 牛 1, 猪 6, 鸽子 3, 镜子 6, 斑马线 1, 木头 7, 药 -, 盐 -
+
+# ---- what each measure word is for
+> 个 | gè | mw-ge | the general one: people, fruit, round and boxy things, places
+> 只 | zhī | mw-zhi | most animals; one of a pair (hand, ear, shoe)
+> 本 | běn | mw-ben | books and bound things
+> 张 | zhāng | mw-zhang | flat things: paper, tickets, tables, beds, faces
+> 条 | tiáo | mw-tiao | long, bendy or narrow things: rivers, fish, trousers; items of news
+> 把 | bǎ | mw-ba | things with a handle: knives, umbrellas, chairs
+> 件 | jiàn | mw-jian | clothes for the upper body; matters; gifts, luggage
+> 双 | shuāng | mw-shuang | pairs that belong together: shoes, chopsticks
+> 辆 | liàng | mw-liang | vehicles with wheels
+> 台 | tái | mw-tai | machines and appliances
+> 块 | kuài | mw-kuai | lumps, pieces, slabs; watches
+> 片 | piàn | mw-pian | thin slices, leaves; wide stretches of land or sea
+> 根 | gēn | mw-gen | thin, stiff, stick-like things; hair, rope
+> 支 | zhī | mw-zhi2 | pens and other short sticks; tubes
+> 颗 | kē | mw-ke2 | small round things: stars, teeth, berries
+> 粒 | lì | mw-li | grains
+> 棵 | kē | mw-ke | trees and plants
+> 朵 | duǒ | mw-duo | flowers and clouds
+> 头 | tóu | mw-tou | big farm animals; a head of garlic
+> 匹 | pǐ | mw-pi | horses; bolts of cloth
+> 座 | zuò | mw-zuo | big things that stay put: mountains, bridges, buildings
+> 栋 | dòng | mw-dong | buildings as blocks
+> 间 | jiān | mw-jian2 | rooms
+> 家 | jiā | mw-jia | businesses: shops, banks, hotels
+> 所 | suǒ | mw-suo | schools and other institutions
+> 杯 | bēi | mw-container | a cup or glass of
+> 瓶 | píng | mw-container | a bottle of
+> 碗 | wǎn | mw-container | a bowl of
+> 袋 | dài | mw-container | a bag or sack of
+> 盒 | hé | mw-container | a box or carton of
+> 顿 | dùn | mw-dun | meals
+> 份 | fèn | mw-fen | portions; copies of documents; jobs
+> 顶 | dǐng | mw-ding | hats and tents
+> 副 | fù | mw-fu | things worn as a set: glasses, headphones
+> 套 | tào | mw-tao | sets; suits; flats
+> 扇 | shàn | mw-shan | doors and windows
+> 面 | miàn | mw-mian | flat things with a face: mirrors, walls, flags, drums
+> 盏 | zhǎn | mw-zhan | lamps
+> 部 | bù | mw-bu | films and series; phones, lifts
+> 架 | jià | mw-jia2 | planes; pianos and things on a frame
+> 列 | liè | - | trains
+> 艘 | sōu | mw-sou | big ships
+> 道 | dào | mw-dao | lines and stripes: lightning, rainbows, fences; dishes, test questions
+> 场 | cháng | mw-chang | rain, snow, fires, disasters (cháng); matches (chǎng)
+> 阵 | zhèn | mw-time | a gust, a short spell
+> 团 | tuán | - | balls and lumps: fire, wool
+> 封 | fēng | mw-feng | letters and emails
+> 篇 | piān | mw-pian2 | articles, essays, texts
+> 首 | shǒu | mw-shou | songs and poems
+> 幅 | fú | mw-fu2 | paintings
+> 枚 | méi | - | coins, medals, rings
+> 笔 | bǐ | mw-bi | sums of money
+> 卷 | juǎn | - | rolls
+> 段 | duàn | mw-duan | sections, stretches
+> 口 | kǒu | - | pots, wells; members of a household
+> 串 | chuàn | mw-chuan | bunches and strings: grapes, keys
+> 种 | zhǒng | mw-zhong | kinds
+> 节 | jié | mw-jie | lessons; sections
+> 句 | jù | mw-ju | sentences, things said
+> 位 | wèi | mw-people | people, politely
+
+# ---- 辨 look-alikes
+S long | 条 根 支 | Long things | 条: bends or flows (river, fish, trousers); 根: thin and stiff, or a strand (carrot, hair); 支: a short stick you hold (pen, thermometer)
+S flat | 张 片 块 面 | Flat things | 张: a sheet or a flat top (paper, table, bed); 片: thin and light, or a wide stretch (leaf, forest); 块: thick enough to be a slab (blackboard, cake); 面: has a face you look at (mirror, wall)
+S animals | 只 头 匹 条 | Animals | 只: most animals; 头: heavy farm animals and elephants; 匹: horses; 条: long ones (fish, snakes)
+S clothes | 件 条 双 顶 | Clothes | 件: worn on the upper body; 条: legs, skirts, scarves, ties; 双: pairs; 顶: on the head
+S home | 把 张 台 盏 | At home | 把: you grip it (chair, umbrella, scissors); 张: flat top (table, bed); 台: machines; 盏: lamps
+S rides | 辆 架 艘 列 | Vehicles | 辆: on wheels on the road; 架: flies; 艘: big ships; 列: trains
+S paper | 本 张 封 份 篇 | Paper and print | 本: bound like a book; 张: a single sheet; 封: in an envelope (emails too); 份: a copy of a document; 篇: a piece of writing, as a text
+S places | 家 间 座 条 | Places | 家: a business; 间: a room; 座: a big thing that stays put; 条: roads and streets
+S round | 颗 朵 棵 根 | kē, kē and plants | 颗: small and round (star, tooth, berry); 棵: a whole tree or plant (same sound!); 朵: a blossom or a cloud; 根: a stick or stem
+S table | 杯 碗 块 顿 瓶 | Food and drink | 杯: a cup or glass of; 碗: a bowl of; 块: a piece; 顿: a whole meal; 瓶: a bottle of
+S weather | 场 阵 道 朵 团 | Weather and fire | 场: from start to finish (rain, snow, a flood); 阵: a gust; 道: a line across the sky; 朵: clouds; 团: a ball of fire
+S words | 条 件 首 节 部 道 篇 句 份 场 家 | News, songs, lessons … | 条: news, messages, suggestions; 件: matters; 首: songs; 节: lessons; 部: films and series; 道: test questions, dishes; 篇: articles, texts; 句: something said; 份: jobs; 场: matches; 家: companies
+N long: 河 路 马路 小路 街道 铁路 鱼 蛇 围巾 领带 裤子 裙子 毛巾 腿 项链 胡萝卜 头发 香蕉 葱 手指 香肠 薯条 蜡烛 笔 铅笔 牙膏 体温计 烟
+N flat: 纸 桌子 书桌 床 照片 地图 票 机票 门票 信用卡 身份证 脸 纸币 瑜伽垫 便利贴 纸巾 黑板 白板 砧板 手表 蛋糕 滑板 香皂 砖 布 冰 树叶 薯片 森林 海 沙漠 指甲 沙滩 镜子 墙 鼓 国旗
+N animals: 狗 猫 鸟 鸡 鸭子 鹅 羊 兔子 老虎 猴子 熊猫 狐狸 蜜蜂 虾 狼 鸽子 企鹅 海鸥 蝴蝶 蚊子 牛 猪 大象 驴 狮子 熊 骆驼 马 鱼 蛇
+N clothes: 衣服 衬衫 T恤衫 背心 毛衣 外套 雨衣 羽绒服 大衣 泳衣 裤子 长裤 短裤 牛仔裤 裙子 围巾 领带 鞋 皮鞋 运动鞋 拖鞋 凉鞋 雨鞋 靴子 袜子 手套 帽子 草帽
+N home: 伞 剪刀 扫帚 拖把 菜刀 刀子 叉子 勺子 扇子 梳子 牙刷 钥匙 尺子 锤子 螺丝刀 吉他 椅子 桌子 书桌 餐桌 办公桌 床 沙发 电视 电脑 冰箱 空调 洗衣机 微波炉 烤箱 洗碗机 打印机 咖啡机 照相机 灯 台灯 路灯
+N rides: 汽车 出租车 公交车 货车 救护车 消防车 警车 自行车 摩托车 电动车 轮椅 婴儿车 车 飞机 直升机 轮船 游船 火车 地铁
+N paper: 书 词典 笔记本 护照 杂志 课本 小说 说明书 纸 照片 地图 票 机票 门票 信用卡 身份证 纸币 发票 海报 信 电子邮件 简历 合同 文件 菜单 报纸 文章 课文
+N places: 医院 饭店 餐厅 商店 超市 电影院 酒店 银行 工厂 商场 理发店 剧院 药店 饭馆 咖啡馆 公司 房间 教室 办公室 宿舍 卧室 厨房 浴室 山 火山 桥 楼 高楼 办公楼 教堂 寺庙 城市 体育馆 体育场 城堡 灯塔 塔 岛屿 路 街道 马路 铁路 小路 走廊 河
+N round: 星星 牙齿 草莓 樱桃 蓝莓 心脏 螺丝 花 玫瑰 荷花 菊花 樱花 向日葵 云 树 松树 苹果树 仙人掌 植物 胡萝卜 香蕉 黄瓜 香肠 蜡烛
+N table: 水 茶 绿茶 红茶 果汁 咖啡 酸奶 饮料 啤酒 米饭 汤 面条 蛋糕 肉 牛肉 猪肉 羊肉 糖 巧克力 奶酪 饼干 早饭 午饭 晚饭 矿泉水 汽水 油 蜂蜜 葡萄酒
+N weather: 雨 雪 雾 雷阵雨 冰雹 龙卷风 洪水 海啸 地震 火灾 风 闪电 彩虹 云 火
+N words: 新闻 消息 短信 建议 事情 歌 课 电影 电视剧 题 菜 文章 课文 话 工作 比赛 公司

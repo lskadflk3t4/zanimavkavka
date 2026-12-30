@@ -148,7 +148,7 @@ function gPair(p){
 }
 function tPartner(sp,host,done,next,nextLabel){
   st();S.kseen[sp.k+sp.i]=Date.now();
-  if(sp.k==='q'){const n=sp.i,ms=HX.mw[n],v=byW[n],right=ms[0],ops=shuffle([right,...sample(HX.mwpool.filter(m=>!ms.includes(m)),3)]);
+  if(sp.k==='q'){const n=sp.i,ms=HX.mw[n],v=byW[n],right=ms[0],ops=shuffle([right,...sample(HX.mwpool.filter(m=>!ms.includes(m)&&!(HX.mwno[n]||'').includes(m)),3)]);
     const gap=h('span',{class:'cgap'},'＿');
     host.append(h('div',{class:'meta'},h('span',null,'Word partners · measure words'),h('span',null,'HSK '+v.l)),
       h('p',{class:'task-goal'},'Which measure word goes with it?'),

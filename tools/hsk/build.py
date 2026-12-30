@@ -170,6 +170,16 @@ mw = {}
 for noun, m in X.MW.items():
     if noun in V:
         mw[noun] = m.split('/')
+# what else is right and what must not stand among the wrong answers: the table of the 量词 drill (tools/zhmw/build.py), so both say the same
+mwno = {}
+ZM = {n[0]: n for n in json.load(open(os.path.join(HERE, '..', '..', 'zhmw-data.json'), encoding='utf-8'))['n']}
+for noun, ms in mw.items():
+    if noun in ZM:
+        ms += [m for m in ZM[noun][3] if m not in ms and m != '个']
+        mwno[noun] = ZM[noun][4]
+    else: mwno[noun] = X.MW_NEVER[noun]
+    left = [m for m in X.MW_POOL if m not in ms and m not in mwno[noun]]
+    assert len(left) >= 3, ('too few wrong answers left', noun)
 zpy = {}   # pinyin of the partner words, the pairs and 一 + measure word + noun
 for g in col:
     for v, objs in g.items():
@@ -206,7 +216,7 @@ for k, c in list(SEC_CARD.items()) + list(CAT_CARD.items()) + P_CARD:
 JS1, JS2 = open(os.path.join(HERE, 'hx.js'), encoding='utf-8').read().split('/* @@after@@')
 JS2 = '/*' + JS2
 HX = dict(n=n_old, d=new, hskw=hskw, tw=tw, split=split, sw=dict(b=sw_b, c=sw_c), cfc=cfc, cfd=cfd_new, col=col, colen=X.COLLOC_EN,
-          mw=mw, mwpool=X.MW_POOL, zpy=zpy, scard=SEC_CARD, pcard=P_CARD, ccard=CAT_CARD,
+          mw=mw, mwno=mwno, mwpool=X.MW_POOL, zpy=zpy, scard=SEC_CARD, pcard=P_CARD, ccard=CAT_CARD,
           tabs=[['gap', '填词', 'Words in context'], ['pair', '搭配', 'Word partners']])
 pre = ('<script id="hx-pre">\n/* added by tools/hsk/build.py: data for the grammar + vocabulary layer (new sentences, word index, '
        'confusable words, word partners, measure words). The code is in the script block with id hx, after the trainer\'s own code. */\n'

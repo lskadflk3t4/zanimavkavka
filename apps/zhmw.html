@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>量词 Measure words</title>
+<style>
+:root{
+  --bg:#F4F2EE;--surface:#FFFFFF;--ink:#221F1C;--muted:#6A635B;--line:#DEDAD3;
+  --jade:#1F6E72;--jade-soft:#E0EFEF;--seal:#B5442F;--seal-soft:#F7E5E0;--gold:#8C6512;--gold-soft:#F6ECD6;--ok:#2B7A5E;--ok-soft:#E1EFE9;--blue:#2B6F8F;--blue-soft:#E2EEF4;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#6FC4C6;--jade-soft:#173233;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151312;--surface:#1E1B19;--ink:#ECE6DF;--muted:#A39A90;--line:#35302C;
+  --jade:#6FC4C6;--jade-soft:#173233;--seal:#E58169;--seal-soft:#3A221D;--gold:#E0B357;--gold-soft:#3A2F17;--ok:#62C39C;--ok-soft:#1D3229;--blue:#7CC0E0;--blue-soft:#1C2C34;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 90px}
+header.top{padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+header.top .tt{min-width:0;flex:1 1 300px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-read);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.2;margin:2px 0 4px}
+h1 .han{font-family:var(--f-han)}
+.lede{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.stats{display:flex;gap:6px}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:none;font-weight:600;color:var(--muted);padding:10px 11px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button .han{font-family:var(--f-han);margin-right:4px}
+.seg button[aria-selected="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.opts .lab{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:600}
+.chip small{color:var(--muted);font-weight:400}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--jade)}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.4)}
+.prog{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prog .pbar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .pbar i{display:block;height:100%;background:var(--jade);transition:width .25s}
+.sub{font-size:12.5px;color:var(--muted)}
+.han{font-family:var(--f-han)}
+.sent{font-family:var(--f-han);font-size:24px;line-height:1.9;letter-spacing:.02em}
+.sent b{color:var(--jade);font-weight:700}
+.py{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:.01em}
+.en{font-family:var(--f-read);font-size:14.5px;color:var(--muted)}
+.list-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:56px}
+.opt .k{flex:none;font:600 12px/22px var(--f-ui);width:22px;height:22px;border-radius:6px;border:1px solid var(--line);text-align:center;color:var(--muted)}
+.opt .w{font-family:var(--f-han);font-size:24px;line-height:1.1}
+.opt .m{font-size:12.5px;color:var(--muted);line-height:1.3}
+.opt:hover{border-color:var(--jade)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--seal);background:var(--seal-soft)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.fb.good{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--seal-soft);border:1px solid var(--seal)}
+.fb b.v{display:block;margin-bottom:4px}
+.fb .sent{font-size:21px}
+input.txt{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-family:var(--f-han);font-size:20px}
+input.txt.q{font-family:var(--f-ui);font-size:15px}
+.note{font-size:13px;color:var(--gold);line-height:1.45}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);margin:22px 0 6px;font-weight:700}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+.tag.same{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+.tag.tone{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.spk{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:36px;min-height:34px;cursor:pointer;font-size:14px}
+.sum{font-size:28px;font-family:var(--f-read);color:var(--jade)}
+.kbh{font-size:12px;color:var(--muted);margin:18px 0 0}
+@media (hover:none){.kbh{display:none}}
+@media (max-width:640px){.wrap{padding-bottom:110px}.stat{min-width:54px}.sent{font-size:22px}}
+
+
+
+/* ---- 量词 ---- */
+[hidden]{display:none!important}
+.setx{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.setx>summary{list-style:none;cursor:pointer;padding:9px 12px;min-height:42px;display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--muted)}
+.setx>summary::-webkit-details-marker{display:none}.setx>summary b{color:var(--ink);font-weight:600}.setx>summary::after{content:"▾";margin-left:auto}.setx[open]>summary::after{content:"▴"}
+.setx .opts{padding:0 12px;margin:0 0 10px}
+.q{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 18px;align-items:center}
+.q.np{grid-template-columns:1fr}
+.pic{display:block;width:100%;aspect-ratio:400/478;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.qt{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}
+.ph{font-family:var(--f-han);font-size:38px;line-height:1.35}
+.ph .hole{display:inline-block;min-width:1.15em;border-bottom:3px solid var(--jade);color:var(--jade);text-align:center;margin:0 2px;font-weight:700}
+.ph .num{color:var(--gold);font-family:var(--f-ui);font-weight:700}
+.pyl{font-size:15px;color:var(--muted)}.pyl b{color:var(--jade)}
+.enl{font-family:var(--f-read);font-size:16px}
+.mo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mo .opt{justify-content:center;min-height:62px;position:relative}
+.mo .opt .k{position:absolute;left:8px;top:8px}
+.mo .opt .w{font-size:30px}.mo .opt .p{font-size:13px;color:var(--muted)}
+.opt.warm{border-style:dashed;border-color:var(--gold);background:var(--gold-soft)}
+.opt:disabled:not(.good):not(.bad):not(.warm){opacity:.6}
+.fb .ph{font-size:28px}.fb .ph b,.fb .pyl b{color:var(--jade)}
+.fb .ln{margin-top:4px}
+.fbb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hint{font-size:14px;color:var(--gold);min-height:1.4em}
+.tgt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tgt .w{font-family:var(--f-han);font-size:44px;line-height:1.1;color:var(--jade);font-weight:700}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{position:relative;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:0 0 5px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:44px}
+.tile img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg)}
+.tile .w{font-family:var(--f-han);font-size:19px;line-height:1.3;margin-top:3px}.tile .p{font-size:12px;color:var(--muted);line-height:1.2}
+.tile .e{font-size:11.5px;max-width:100%;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft)}
+.tile .m{position:absolute;right:5px;top:5px;min-width:26px;height:26px;padding:0 5px;border-radius:13px;font:700 16px/26px var(--f-han);background:var(--jade);color:var(--bg);text-align:center}
+.tile.good{border-color:var(--ok);background:var(--ok-soft)}.tile.good .m{background:var(--ok)}
+.tile.bad{border-color:var(--seal);background:var(--seal-soft)}.tile.bad .m{background:var(--seal)}
+.tile.miss{border:2px dashed var(--gold);background:var(--gold-soft)}.tile.miss .m{background:var(--gold)}
+.tile:disabled{cursor:default}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.setc{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:11px 14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.setc:hover{border-color:var(--jade)}.setc .w{font-family:var(--f-han);font-size:22px;letter-spacing:.12em;color:var(--jade);font-weight:600}
+.setc .r{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.rules{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 10px}
+.rules>summary{cursor:pointer;padding:9px 12px;font-weight:600;min-height:42px}
+.rules ul{list-style:none;margin:0;padding:0 12px 10px}.rules li{display:grid;grid-template-columns:2.2em 1fr;gap:6px;padding:4px 0;font-size:14px;align-items:baseline}.rules li b{font:700 21px var(--f-han);color:var(--jade)}
+.mwb{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:8px}
+.mwb>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:2px 12px;padding:10px 14px;align-items:center}
+.mwb>summary::-webkit-details-marker{display:none}
+.mwb>summary .w{font:700 28px/1.1 var(--f-han);color:var(--jade)}.mwb>summary .d{font-size:13.5px;line-height:1.4}.mwb>summary .d b{color:var(--jade)}.mwb>summary .c{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.mwb .in{padding:0 14px 12px}
+.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:8px}
+.nc{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 6px 5px;cursor:pointer;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.nc .w{font-family:var(--f-han);font-size:18px;line-height:1.25}.nc small{font-size:11px;color:var(--muted);line-height:1.2}
+.nc.k1,.dotk.k1{border-color:var(--gold);background:var(--gold-soft)}.nc.k2,.dotk.k2{border-color:var(--ok);background:var(--ok-soft)}.nc.k3,.dotk.k3{border-color:var(--seal);background:var(--seal-soft)}
+.dotk{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line);background:var(--surface);margin:0 3px 0 8px;vertical-align:-1px}
+.legend{margin:0 0 8px}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:13.5px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.dlg .card{width:min(420px,100%);max-height:92vh;overflow:auto}.dlg .pic{width:180px;margin:0 auto}
+.ovl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ovl span{border:1px solid var(--seal);background:var(--seal-soft);border-radius:999px;padding:3px 10px;font-size:14px}.ovl .han{font-size:16px}
+@media (min-width:561px){.tile img{aspect-ratio:4/3;object-fit:contain}}
+@media (max-width:560px){.q{grid-template-columns:132px minmax(0,1fr);gap:8px 12px}.ph{font-size:30px}.card{padding:13px;gap:10px}.board{gap:6px}.tile .w{font-size:17px}.tgt .w{font-size:36px}.fb .ph{font-size:25px}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top" id="hd">
+  <div class="tt"><div class="eyebrow">中文 · 量词 · measure words</div><h1><span class="han">量词</span> Measure words</h1>
+  <p class="lede">Which measure word goes with which thing: see the thing and choose, find everything a measure word fits, tell the look-alikes apart, and write the whole phrase.</p></div>
+  <div class="stats"><div class="stat"><b id="sDue">0</b><span>Practised</span></div><div class="stat"><b id="sKnown">0</b><span>Learned</span></div><div class="stat"><b id="sMiss">0</b><span>Mistakes</span></div></div>
+</header>
+<nav class="seg" role="tablist" id="tabs"></nav>
+<main id="app"></main>
+<p class="kbh">Keys: 1–4 choose · 1–9 tap a picture · Enter check / next · S show the answer</p>
+</div>
+<script>
+/* ===== 量词 Measure words — data in zhmw-data.json, pictures in pic/zhv/c/ and pic/zhmw/ (tools/zhmw/build.py) =====
+   A noun is [word, pinyin, English, [usual measure word, also right …], "never offered as wrong", HSK level (8 = not in the list), picture].
+   Every noun with its measure word is learned twice: 'c:椅子' recognised (choose, find, look-alikes), 't:椅子' written.
+   Progress: zhmw-v1 = {it:{id:{b box 0–5, d due day, n answers, w wrong, m in mistakes}}, log:{yyyymmdd:[right,wrong]}, mb:{measure word: last board}, o:{…}} */
+const LSK='zhmw-v1';
+let D=null,S=null,N=[],BY={},MWS=[],OF={},NEAR={},KEYH=null,BASE='',TM=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const toneless=p=>String(p).normalize('NFD').replace(/u\u0308/g,'v').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const letters=p=>toneless(p).replace(/[^a-z]/g,'');
+function save(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+const lvName=l=>l>7?'beyond HSK':l===7?'HSK 7–9':'HSK '+l;
+
+/* ---------- speech ---------- */
+let VOICE=null;
+function voices(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
+try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(VOICE)u.voice=VOICE;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const canSpeak=()=>'speechSynthesis' in window;
+
+/* ---------- measure words ---------- */
+const mpy=m=>D.mw[m]?D.mw[m][0]:D.mpy[m]||'';
+const use=m=>D.mw[m]?D.mw[m][1]:'';
+/* 一 is said yí before a fourth tone (and before 个), otherwise yì */
+const yi=m=>/[àèìòùǜ]/.test(mpy(m).normalize('NFC'))?'yí':'yì';
+const NUM=[,'一','两','三','四','五','六','七','八','九','十'],NPY=[,'yì','liǎng','sān','sì','wǔ','liù','qī','bā','jiǔ','shí'];
+const phr=(k,n,m)=>NUM[k]+(m||n.ms[0])+n.w;
+const phrH=(k,n,m)=>esc(NUM[k])+'<b>'+esc(m||n.ms[0])+'</b>'+esc(n.w);
+const phrP=(k,n,m)=>{m=m||n.ms[0];return (k===1?yi(m):NPY[k])+' <b>'+esc(mpy(m))+'</b> '+esc(n.py)};
+const picU=n=>BASE+'pic/'+n.pic+'.webp';
+const picH=(n,c)=>n.pic?'<img class="'+(c||'pic')+'" src="'+esc(picU(n))+'" alt="" onerror="this.remove()">':'';
+
+/* ---------- schedule, stats, mistakes log ---------- */
+const GAPS=[0,1,3,7,16,35];
+function today(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+const st=id=>S.it[id]||(S.it[id]={b:0,d:0,n:0,w:0,m:0});
+const seen=id=>!!(S.it[id]&&S.it[id].n);
+const isDue=id=>{const s=S.it[id];return !!(s&&s.n&&s.d<=today())};
+const isMiss=id=>!!(S.it[id]&&S.it[id].m);
+const known=id=>!!(S.it[id]&&S.it[id].b>=2);
+const idsOf=n=>['c:'+n.w,'t:'+n.w];
+function stats(){let pr=0,kn=0,ms=0;N.forEach(n=>{const ids=idsOf(n);if(ids.some(seen))pr++;if(ids.some(known)&&!ids.some(isMiss))kn++;if(ids.some(isMiss))ms++});
+  $('sDue').textContent=pr;$('sKnown').textContent=kn;$('sMiss').textContent=ms}
+function dpLog(){try{for(var w=window;;w=w.parent){if(w.__dpLog)return w.__dpLog;if(w===w.parent)break}}catch(e){}return null}
+function dpMark(id,ok,n,k){try{const lg=dpLog();if(!lg)return;const f=window.__dpFID||'zhmw';if(ok){lg.right({f,k:id});return}
+  const t=id[0]==='t',a=t?phr(k,n):n.ms[0],acc=t?n.ms.map(m=>phr(k,n,m)):n.ms.slice(),r={f,k:id,a,acc,loose:acc,sub:n.en,ex:phr(1,n)+' '+yi(n.ms[0])+' '+mpy(n.ms[0])+' '+n.py+' — '+n.en,tl:'量词 Measure words',src:lvName(n.lv)};
+  if(t)r.q=k+' × '+n.w+' ('+n.en+')';else{r.pre='一';r.post=n.w}lg.wrong(r)}catch(err){}}
+function grade(id,ok,n,k){dpMark(id,ok,n,k);const s=st(id);s.n++;if(ok){s.b=Math.min(s.b+1,5);s.d=addDays(GAPS[s.b]);s.m=0}else{s.b=0;s.d=today();s.w++;s.m=1}
+  const t=today();S.log[t]=S.log[t]||[0,0];S.log[t][ok?0:1]++;const ks=Object.keys(S.log);if(ks.length>120)delete S.log[ks.sort()[0]];save();stats()}
+const dueN=k=>N.filter(n=>isDue(k+':'+n.w));
+window.__dpDue=()=>D?dueN('c').length+dueN('t').length:null;
+window.__dpStartDue=()=>{if(!D)return false;const c=dueN('c'),t=dueN('t');if(!c.length&&!t.length)return false;DUE=true;go(c.length>=t.length?'choose':'write');return true};
+let DUE=false;
+
+/* ---------- 💡 the explanation card of a measure word ---------- */
+function shellW(){try{for(let w=window;;w=w.parent){if(w.__dpGram)return w;if(w===w.parent)break}}catch(e){}return null}
+const cardBtn=m=>D.mw[m]&&D.mw[m][2]&&shellW()?'<button class="btn sm" type="button" data-card="'+esc(D.mw[m][2])+'">💡 '+esc(m)+'</button>':'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b){hold();try{shellW().__dpGram.go(b.dataset.card,'zh')}catch(x){}}
+  const s=e.target.closest('[data-say]');if(s){hold();say(s.dataset.say)}});
+
+/* ---------- settings line ---------- */
+const LVS=[['all','All'],['2','HSK 1–2'],['4','HSK 3–4'],['6','HSK 5–6'],['8','Beyond']];
+const lvOk=n=>{const o=S.o.lv;return o==='all'||(o==='miss'?idsOf(n).some(isMiss):n.lv<=+o&&n.lv>+o-2)};
+function chips(label,list,cur,on){const d=document.createElement('div');d.className='opts';
+  d.innerHTML='<span class="lab">'+esc(label)+'</span>'+list.map(x=>'<button type="button" class="chip" data-v="'+esc(x[0])+'" aria-pressed="'+(x[0]===cur)+'">'+x[1]+'</button>').join('');
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)on(b.dataset.v)});return d}
+function settings(v,re,o){o=o||{};const nm=N.filter(n=>idsOf(n).some(isMiss)).length;if(S.o.lv==='miss'&&!nm)S.o.lv='all';
+  const list=LVS.map(x=>{const c=N.filter(n=>x[0]==='all'||n.lv<=+x[0]&&n.lv>+x[0]-2).length;return [x[0],x[1]+' <small>'+c+'</small>']});if(nm)list.push(['miss','⚑ Mistakes <small>'+nm+'</small>']);
+  const d=document.createElement('details');d.className='setx';d.open=!!SOPEN;const lab=S.o.lv==='miss'?'Mistakes':(LVS.find(x=>x[0]===S.o.lv)||LVS[0])[1];
+  d.innerHTML='<summary><span>Words: <b>'+esc(lab)+'</b></span><span>Pinyin: <b>'+(S.o.py?'on':'after')+'</b></span></summary>';
+  const set=(k,x)=>{S.o[k]=x;save();re()};
+  d.appendChild(chips('Words',list,S.o.lv,x=>set('lv',x)));
+  d.appendChild(chips('Pinyin',[['1','Shown'],['0','After the answer']],String(S.o.py),x=>set('py',+x)));
+  if(o.auto)d.appendChild(chips('Right answer',[['1','Goes on by itself'],['0','Wait for Next']],String(S.o.auto),x=>set('auto',+x)));
+  d.addEventListener('toggle',()=>{SOPEN=d.open});v.appendChild(d)}
+let SOPEN=false;
+
+/* ---------- picking ---------- */
+/* mistakes first, then due, then new (easier levels first, those with a picture before the others), then the rest; 个 at most once and no measure word more than three times in a round */
+function order(L,k){const id=n=>k+':'+n.w,a=shuffle(L.filter(n=>isMiss(id(n)))),b=shuffle(L.filter(n=>!isMiss(id(n))&&isDue(id(n)))),
+  c=shuffle(L.filter(n=>!seen(id(n)))).sort((x,y)=>Math.ceil(x.lv/2)+(x.pic?0:.5)-Math.ceil(y.lv/2)-(y.pic?0:.5)),d=shuffle(L.filter(n=>seen(id(n))&&!isMiss(id(n))&&!isDue(id(n))));return {now:a.concat(b),rest:c.concat(d)}}
+function pickN(L,k,n,dueOnly){const o=order(L,k),out=[],c={};
+  o.now.concat(dueOnly?[]:o.rest).forEach(x=>{if(out.length>=n)return;const m=x.ms[0],isNow=o.now.includes(x);if((c[m]||0)>=(m==='个'?(isNow?2:1):isNow?4:3))return;c[m]=(c[m]||0)+1;out.push(x)});
+  if(out.length<n&&!dueOnly)o.now.concat(o.rest).forEach(x=>{if(out.length<n&&!out.includes(x))out.push(x)});
+  return shuffle(out)}
+const wrongOk=(n,m)=>n.ms.indexOf(m)<0&&n.nv.indexOf(m)<0;
+function options(n,from){const r=n.ms[0];
+  if(from){const o=shuffle(from.filter(m=>m!==r&&n.ms.indexOf(m)<0)).slice(0,3);return shuffle([r].concat(o))}
+  const near=shuffle([...(NEAR[r]||[])].filter(m=>m!=='个'&&wrongOk(n,m))).slice(0,2),ge=wrongOk(n,'个')&&Math.random()<.35?['个']:[];
+  const far=shuffle(COMMON.filter(m=>m!==r&&m!=='个'&&near.indexOf(m)<0&&wrongOk(n,m)));
+  return shuffle([r].concat(near,ge,far).slice(0,4))}
+let COMMON=[];
+
+/* ---------- pieces shared by the rounds ---------- */
+function head(i,n,tag){return '<div class="prog"><span>'+(i+1)+' / '+n+'</span><span class="pbar"><i style="width:'+Math.round(i/n*100)+'%"></i></span><span>'+esc(tag||'')+'</span></div>'}
+function hold(){clearTimeout(TM);TM=0}
+function endCard(box,ok,n,bad,again,more){hold();const B=[...new Set(bad)];
+  box.innerHTML='<div class="card"><div class="sum">'+ok+' / '+n+'</div>'+(B.length?'<div><div class="sub">Look at these again:</div><div class="ovl">'+B.map(x=>'<span><span class="han">'+phrH(1,x)+'</span> '+esc(x.en)+'</span>').join('')+'</div></div>':'')+
+    '<p class="sub">Mistakes come back first; what you got right returns after 1, 3, 7, 16 and 35 days.</p><div class="row"><button class="btn pri" id="nr" type="button">New round</button>'+(more?'<button class="btn" id="mr" type="button">'+esc(more[0])+'</button>':'')+'</div></div>';
+  $('nr').onclick=again;if(more)$('mr').onclick=more[1];$('nr').focus({preventScroll:true});KEYH=e=>{if(e.key==='Enter'){e.preventDefault();again()}}}
+const CONT='杯瓶罐碗盒包袋桶壶盘';
+const softT=(m,n)=>CONT.indexOf(m)>=0?'一'+m+n.w+' is another amount or container, not the usual one here.':m==='种'?'种 means “kind of”; the thing itself takes another word.':m+' can be heard with '+n.w+', but it is not the usual word.';
+function alsoH(n){const a=n.ms.slice(1);return a.length?'<div class="ln">Also right: '+a.map(m=>'<span class="han">'+esc(m)+'</span> <span class="py">'+esc(mpy(m))+'</span>').join(' · ')+'</div>':''}
+/* the answer: whole phrase, pinyin, meaning, what the measure word is for */
+function answerH(n,k,good,note,m){return '<div class="fb '+(good?'good':'bad')+'"><b class="v">'+(good?'Right!':'Not quite.')+(note?' '+note:'')+'</b><div class="ph">'+phrH(k,n,m)+'</div><div class="pyl">'+phrP(k,n,m)+'</div><div class="en">'+(k>1?k+' × ':'')+esc(n.en)+'</div>'+
+  '<div class="ln"><b class="han">'+esc(n.ms[0])+'</b> — '+esc(use(n.ms[0]))+'</div>'+alsoH(n)+'</div>'}
+const nextH=(n,k,m)=>'<div class="fbb"><button class="btn pri" id="nx" type="button">Next →</button>'+(canSpeak()?'<button class="btn" type="button" data-say="'+esc(phr(k,n,m))+'" aria-label="Listen">🔊</button>':'')+cardBtn(n.ms[0])+'</div>';
+function after(next,good){const nx=$('nx');nx.onclick=()=>{hold();next()};nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(good&&S.o.auto){hold();TM=setTimeout(()=>{TM=0;if(nx.isConnected)next()},1700)}}
+const qH=(n,num)=>'<div class="q'+(n.pic?'':' np')+'">'+(n.pic?'<div>'+picH(n)+'</div>':'')+'<div class="qt"><div class="ph">'+num+'<span class="hole" id="hole">&nbsp;</span>'+esc(n.w)+'</div>'+(S.o.py?'<div class="pyl">'+esc(n.py)+'</div>':'')+'<div class="enl">'+esc(n.en)+'</div></div></div>';
+
+/* ---------- tabs ---------- */
+const TABS=[['choose','选','Choose'],['find','找','Find all'],['sets','辨','Look-alikes'],['write','写','Write'],['list','表','All']];
+function tabs(){$('tabs').innerHTML=TABS.map(t=>'<button type="button" role="tab" data-t="'+t[0]+'"><span class="han">'+t[1]+'</span> '+esc(t[2])+'</button>').join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)}}
+function go(t,arg){S.tab=t;save();KEYH=null;hold();try{speechSynthesis.cancel()}catch(e){}closeD();
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+  const v=$('app');v.innerHTML='';({choose:viewChoose,find:viewFind,sets:viewSets,write:viewWrite,list:viewList})[t](v,arg);scrollTo(0,0)}
+const none=box=>{box.innerHTML='<p class="sub">Nothing here with these settings. Choose other words above.</p>'};
+
+/* =================== 选 choose / 辨 look-alikes: one question =================== */
+function runChoice(box,items,from,again,more){let i=0,ok=0,bad=[];
+  function draw(){hold();if(i>=items.length)return endCard(box,ok,items.length,bad,again,more);
+    const n=items[i],opts=options(n,from);let done=false,warm='';
+    box.innerHTML='<div class="card">'+head(i,items.length,lvName(n.lv))+qH(n,'一')+'<div class="mo">'+opts.map((o,j)=>'<button type="button" class="opt" data-k="'+j+'"><span class="k">'+(j+1)+'</span><span class="w">'+esc(o)+'</span>'+(S.o.py?'<span class="p">'+esc(mpy(o))+'</span>':'')+'</button>').join('')+'</div><div class="hint" id="hint" role="status" hidden></div><div id="fb" role="status"></div></div>';
+    const B=[...box.querySelectorAll('.opt')];
+    B.forEach(b=>b.onclick=()=>{if(done)return;const o=opts[+b.dataset.k];
+      /* said by some people, or in other cases: no mistake, choose once more */
+      if(n.ms.indexOf(o)<0&&n.nv.indexOf(o)>=0){b.disabled=true;b.classList.add('warm');$('hint').hidden=false;$('hint').textContent=softT(o,n)+' Choose again.';return}
+      done=true;const good=o===n.ms[0];if(good)ok++;else bad.push(n);grade('c:'+n.w,good,n);
+      B.forEach((x,j)=>{x.disabled=true;if(opts[j]===n.ms[0])x.classList.add('good');else if(x===b)x.classList.add('bad')});$('hint').hidden=true;
+      $('hole').textContent=n.ms[0];$('fb').innerHTML=answerH(n,1,good,good?'':'<span class="han">'+esc(o)+'</span>: '+esc(use(o))+'.')+nextH(n,1);say(phr(1,n));
+      after(()=>{i++;draw()},good)})}
+  KEYH=e=>{if(e.key==='Enter'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}return}const d=+e.key;if(d&&!$('nx')){const b=box.querySelectorAll('.opt')[d-1];if(b){e.preventDefault();b.click()}}};
+  draw()}
+function viewChoose(v){const re=()=>go('choose');settings(v,re,{auto:1});const box=document.createElement('div');v.appendChild(box);
+  const due=DUE;DUE=false;const items=due?pickN(N,'c',10,true):pickN(N.filter(lvOk),'c',10);if(!items.length)return none(box);runChoice(box,items,null,re)}
+
+/* =================== 辨 look-alikes =================== */
+function viewSets(v,id){const s=id&&D.sets.find(x=>x[0]===id);
+  if(!s){const c=document.createElement('div');c.className='sets';c.innerHTML=D.sets.map(x=>{const L=x[4].map(w=>BY[w]),k=L.filter(n=>known('c:'+n.w)).length;
+      return '<button type="button" class="setc" data-s="'+x[0]+'"><span class="w">'+esc(x[1].slice(0,6).join(''))+(x[1].length>6?' …':'')+'</span><span>'+esc(x[2])+'</span><span class="r"><span>'+L.length+' things</span><span>'+k+' learned</span></span></button>'}).join('');
+    v.insertAdjacentHTML('beforeend','<p class="sub">Measure words that are easy to mix up. Choose a group.</p>');v.appendChild(c);c.onclick=e=>{const b=e.target.closest('[data-s]');if(b)go('sets',b.dataset.s)};
+    KEYH=e=>{const b=c.children[+e.key-1];if(+e.key&&b){e.preventDefault();b.click()}};return}
+  const back=()=>go('sets'),re=()=>go('sets',id);
+  v.insertAdjacentHTML('beforeend','<div class="row" style="margin-bottom:10px"><button class="btn sm" id="bk" type="button">← All groups</button><b>'+esc(s[2])+'</b></div><details class="rules"'+(s[4].some(w=>seen('c:'+w))?'':' open')+'><summary>What is the difference?</summary><ul>'+s[1].map(m=>'<li><b>'+esc(m)+'</b><span><span class="py">'+esc(mpy(m))+'</span> — '+esc(s[3][m])+'</span></li>').join('')+'</ul></details>');
+  $('bk').onclick=back;const box=document.createElement('div');v.appendChild(box);
+  /* every measure word of the group comes up, the rare ones too */
+  const L=s[4].map(w=>BY[w]),q={},items=[];s[1].forEach(m=>{const o=order(L.filter(n=>n.ms[0]===m),'c');q[m]=o.now.concat(o.rest)});
+  while(items.length<Math.min(12,L.length)){let any=false;shuffle(s[1]).forEach(m=>{if(q[m].length&&items.length<12){items.push(q[m].shift());any=true}});if(!any)break}
+  runChoice(box,shuffle(items),s[1],re,['Other group',back])}
+
+/* =================== 找 find everything a measure word fits =================== */
+function board(m){const id=n=>'c:'+n.w,all=(OF[m]||[]).filter(n=>n.pic),inL=all.filter(lvOk),o=order(inL.length>=3?inL:all,'c'),k=3+Math.floor(Math.random()*3),right=o.now.concat(o.rest).slice(0,k);
+  const near=NEAR[m]||new Set(),W=N.filter(n=>n.pic&&wrongOk(n,m)&&(S.o.lv==='all'||S.o.lv==='miss'||n.lv<=+S.o.lv)),a=shuffle(W.filter(n=>near.has(n.ms[0]))).slice(0,3),used={};
+  const b=shuffle(W.filter(n=>a.indexOf(n)<0)).sort((x,y)=>(x.ms[0]==='个')-(y.ms[0]==='个')).filter(n=>{used[n.ms[0]]=(used[n.ms[0]]||0)+1;return used[n.ms[0]]<=1});
+  return {m,right,tiles:shuffle(right.concat(a,b).slice(0,9))}}
+const boardable=m=>m!=='个'&&m!=='种'&&m!=='位'&&(OF[m]||[]).filter(n=>n.pic).length>=3;
+function viewFind(v,only){const re=()=>go('find',only);settings(v,re);const box=document.createElement('div');v.appendChild(box);let L;
+  if(only){v.insertBefore(Object.assign(document.createElement('div'),{className:'row',style:'margin-bottom:10px',innerHTML:'<span class="sub">Only <b class="han">'+esc(only)+'</b></span> <button class="btn sm" id="oall" type="button">All measure words</button>'}),box);$('oall').onclick=()=>go('find');L=[only,only,only]}
+  else{const f=m=>OF[m].filter(n=>n.pic&&lvOk(n)),sc=m=>f(m).filter(n=>isMiss('c:'+n.w)||isDue('c:'+n.w)).length*3-((S.mb[m]||0)/864e5-Date.now()/864e5>-1?6:0)+Math.random()*4;
+    let C=MWS.filter(m=>boardable(m)&&f(m).length);if(S.o.lv!=='miss')C=C.filter(m=>f(m).length>=Math.min(3,OF[m].length));L=C.map(m=>[sc(m),m]).sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>x[1])}
+  if(!L.length)return none(box);let i=0,ok=0,bad=[];
+  function draw(){if(i>=L.length)return endCard(box,ok,L.length,bad,re);
+    const m=L[i],b=board(m),on=new Set();let done=false;S.mb[m]=Date.now();save();
+    box.innerHTML='<div class="card">'+head(i,L.length,'')+'<div class="tgt"><span class="w">'+esc(m)+'</span><span class="py big">'+esc(mpy(m))+'</span><span class="sub">Tap everything you count with '+esc(m)+'.</span></div><div class="board">'+
+      b.tiles.map((n,j)=>'<button type="button" class="tile" data-k="'+j+'" aria-pressed="false">'+picH(n,'x')+'<span class="w">'+esc(n.w)+'</span>'+(S.o.py?'<span class="p">'+esc(n.py)+'</span>':'')+'<span class="p e">'+esc(n.en.split(/[;(]/)[0])+'</span>'+'</button>').join('')+'</div><div class="row" id="cr"><button class="btn pri" id="chk" type="button">Check</button></div><div id="fb" role="status"></div></div>';
+    const T=[...box.querySelectorAll('.tile')];
+    T.forEach((t,j)=>t.onclick=()=>{if(done){say(phr(1,b.tiles[j]));return}if(on.has(j))on.delete(j);else on.add(j);t.setAttribute('aria-pressed',String(on.has(j)))});
+    $('chk').onclick=()=>{if(done||!on.size)return;done=true;let good=true,miss=[],wr=[];
+      T.forEach((t,j)=>{const n=b.tiles[j],r=n.ms[0]===m,h=on.has(j);t.removeAttribute('aria-pressed');if(r){grade('c:'+n.w,h,n);t.classList.add(h?'good':'miss');if(!h){good=false;miss.push(n)}}else if(h){good=false;wr.push(n);grade('c:'+n.w,false,n);t.classList.add('bad')}
+        t.insertAdjacentHTML('beforeend','<span class="m">'+esc(n.ms[0])+'</span>')});
+      if(good)ok++;bad.push(...miss,...wr);$('cr').hidden=true;
+      const ln=n=>'<span class="han">'+phrH(1,n)+'</span> <span class="en">'+esc(n.en)+'</span>';
+      $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'"><b class="v">'+(good?'Right, all of them!':'Not quite.')+'</b><div><b class="han">'+esc(m)+'</b> — '+esc(use(m))+'</div>'+(miss.length?'<div class="ln">Missed: '+miss.map(ln).join(' · ')+'</div>':'')+(wr.length?'<div class="ln">Another measure word: '+wr.map(ln).join(' · ')+'</div>':'')+'<div class="ln sub">Tap a picture to hear it.</div></div><div class="fbb"><button class="btn pri" id="nx" type="button">Next →</button>'+cardBtn(m)+'</div>';
+      const nx=$('nx');nx.onclick=()=>{i++;draw();scrollTo(0,0)};nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  KEYH=e=>{if(e.key==='Enter'){const b=$('nx')||$('chk')||$('nr');if(b){e.preventDefault();b.click()}return}const d=+e.key,t=d&&box.querySelectorAll('.tile')[d-1];if(t){e.preventDefault();t.click()}};
+  draw()}
+
+/* =================== 写 write the phrase =================== */
+function viewWrite(v){const re=()=>go('write');settings(v,re);const box=document.createElement('div');v.appendChild(box);
+  const due=DUE;DUE=false;const items=due?pickN(N,'t',10,true):pickN(N.filter(lvOk),'t',10);if(!items.length)return none(box);let i=0,ok=0,bad=[];
+  function draw(){if(i>=items.length)return endCard(box,ok,items.length,bad,re);
+    const n=items[i],k=Math.random()<.35?2:3+Math.floor(Math.random()*8);let done=false;
+    box.innerHTML='<div class="card">'+head(i,items.length,lvName(n.lv))+'<div class="q'+(n.pic?'':' np')+'">'+(n.pic?'<div>'+picH(n)+'</div>':'')+'<div class="qt"><div class="ph"><span class="num">'+k+' ×</span></div><div class="enl">'+esc(n.en)+'</div><div class="ph" style="font-size:24px">'+esc(n.w)+'</div>'+(S.o.py?'<div class="pyl">'+esc(n.py)+'</div>':'')+'</div></div>'+
+      '<input class="txt" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" lang="zh-CN" inputmode="text" aria-label="Your answer" placeholder="数 + 量 + 名"><div class="hint" id="hint" role="status">汉字, or pinyin without tones</div><div class="row"><button class="btn pri" id="chk" type="button">Check</button><button class="btn" id="idk" type="button">Show</button></div><div id="fb" role="status"></div></div>';
+    const a=$('ans');a.focus({preventScroll:true});
+    const fin=(good,note,m)=>{done=true;a.disabled=true;$('chk').parentNode.hidden=true;$('hint').hidden=true;if(good)ok++;else bad.push(n);grade('t:'+n.w,good,n,k);
+      $('fb').innerHTML=answerH(n,k,good,note,good?m:null)+nextH(n,k,good?m:null);say(phr(k,n,good?m:null));after(()=>{i++;draw()},false)};
+    const tell=t=>{$('hint').textContent=t;a.focus()};
+    const chk=()=>{if(done)return;const raw=a.value.replace(/[\s，。,.!！'’·-]/g,'');if(!raw)return;
+      const han=/[\u4e00-\u9fff]/.test(raw),val=han?raw.replace(/^10/,'十').replace(/^\d/,d=>NUM[+d]||d).replace(/兩/,'两'):letters(raw.replace(/^(\d+)/,d=>NPY[+d]||d).replace(/ü/g,'v')).replace(/v/g,'u');
+      const P=(num,m,w)=>han?num[0]+m+(w?n.w:''):(letters(num[1])+letters(mpy(m))+(w?letters(n.py):'')).replace(/v/g,'u'),num=[NUM[k],NPY[k]];
+      const m=n.ms.find(x=>val===P(num,x,1));if(m)return fin(true,m!==n.ms[0]?'The usual word is '+esc(n.ms[0])+'.':'',m);
+      if(k===2&&n.ms.some(x=>val===P(['二','èr'],x,1)))return fin(false,'Before a measure word, 2 is 两 liǎng, not 二.');
+      const soft=[...n.nv].find(x=>mpy(x)&&val===P(num,x,1));if(soft)return tell(softT(soft,n)+' Try once more.');
+      if(n.ms.some(x=>val.indexOf(P(num,x,0))===0&&(han||val.length>P(num,x,0).length)&&val!==P(num,x,1)&&(han||MWS.every(y=>n.ms.indexOf(y)>=0||val!==P(num,y,1)))))return tell(val===P(num,n.ms.find(x=>val.indexOf(P(num,x,0))===0),0)?'The measure word is right. Now add the noun.':'The measure word is right. Look at the noun again.');
+      if(han?val===n.w||val===NUM[k]+n.w:val===letters(n.py)||val===letters(NPY[k])+letters(n.py))return tell('Write the whole phrase: number + measure word + noun.');
+      const w=MWS.concat(Object.keys(D.mpy)).find(x=>val===P(num,x,1));fin(false,w?'You wrote '+esc(w)+(use(w)?': '+esc(use(w)):'')+'.':'You wrote '+esc(a.value.trim().slice(0,24))+'.')};
+    $('chk').onclick=chk;$('idk').onclick=()=>{if(!done)fin(false,'')};a.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();ev.stopPropagation();chk()}})}
+  KEYH=e=>{if(e.target&&e.target.id==='ans')return;if(e.key==='Enter'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}return}if((e.key==='s'||e.key==='S')&&$('idk')&&!$('nx')){e.preventDefault();$('idk').click()}};
+  draw()}
+
+/* =================== 表 all of them =================== */
+const cls=n=>{const ids=idsOf(n);return ids.some(isMiss)?'k3':ids.some(known)?'k2':ids.some(seen)?'k1':'k0'};
+function closeD(){const d=$('dlg');if(d)d.remove()}
+function openN(n){closeD();const d=document.createElement('div');d.className='dlg';d.id='dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',n.w);
+  d.innerHTML='<div class="card">'+picH(n)+'<div class="fb" style="text-align:center;border:1px solid var(--line)"><div class="ph">'+phrH(1,n)+'</div><div class="pyl">'+phrP(1,n)+'</div><div class="en">'+esc(n.en)+' · '+lvName(n.lv)+'</div><div class="ln"><b class="han">'+esc(n.ms[0])+'</b> — '+esc(use(n.ms[0]))+'</div>'+alsoH(n)+'</div><div class="row"><button class="btn pri" id="dc" type="button">Close</button>'+(canSpeak()?'<button class="btn" type="button" data-say="'+esc(phr(1,n))+'" aria-label="Listen">🔊</button>':'')+cardBtn(n.ms[0])+'</div></div>';
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.id==='dc')closeD()});$('dc').focus();say(phr(1,n))}
+function viewList(v,open){const re=()=>go('list');settings(v,re);
+  v.insertAdjacentHTML('beforeend','<div class="row" style="margin-bottom:10px"><input class="txt q" id="q" placeholder="Search: 椅子, yizi, chair or 把" aria-label="Search" autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="sub legend"><span class="dotk k0"></span> new <span class="dotk k1"></span> practised <span class="dotk k2"></span> learned <span class="dotk k3"></span> mistake</p><div id="gl"></div><div class="row" style="margin-top:14px"><button class="btn" id="dl" type="button" hidden></button></div><p class="sub" id="dln" role="status"></p>');
+  const nl=L=>'<div class="nl">'+L.map(n=>'<button type="button" class="nc '+cls(n)+'" data-n="'+esc(n.w)+'"><span class="w">'+esc(n.w)+'</span><small>'+esc(n.en.split(/[;(]/)[0])+'</small></button>').join('')+'</div>';
+  const draw=()=>{const q=$('q').value.trim().toLowerCase(),qt=letters(q);let h='';
+    if(q&&!OF[q]){const L=N.filter(n=>n.w.includes(q)||(qt&&/^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü ']+$/.test(q)&&letters(n.py).startsWith(qt))||(q.length>1&&n.en.toLowerCase().includes(q)));h=L.length?nl(L):''}
+    else MWS.forEach(m=>{if(q&&m!==q)return;const L=OF[m].filter(lvOk);if(!L.length)return;const k=L.filter(n=>cls(n)==='k2').length;
+      h+='<details class="mwb" data-m="'+esc(m)+'"'+(m===open||m===q?' open':'')+'><summary><span class="w">'+esc(m)+'</span><span class="d"><b>'+esc(mpy(m))+'</b> · '+esc(use(m))+'</span><span class="c">'+k+' / '+L.length+'</span></summary><div class="in"></div></details>'});
+    $('gl').innerHTML=h||'<p class="sub">Nothing found.</p>';$('gl').querySelectorAll('.mwb').forEach(d=>{const f=()=>{const i=d.querySelector('.in');if(!d.open||i.firstChild)return;const m=d.dataset.m;
+      i.innerHTML='<div class="row">'+(boardable(m)?'<button class="btn sm" type="button" data-only="'+esc(m)+'">▶ Practise '+esc(m)+'</button>':'')+cardBtn(m)+'</div>'+nl(OF[m].filter(lvOk))};d.addEventListener('toggle',f);f()})};
+  $('q').addEventListener('input',draw);draw();
+  $('gl').addEventListener('click',e=>{const o=e.target.closest('[data-only]');if(o)return go('find',o.dataset.only);const b=e.target.closest('[data-n]');if(b)openN(BY[b.dataset.n])});
+  if(open){const d=$('gl').querySelector('.mwb[open]');if(d)setTimeout(()=>d.scrollIntoView({block:'start'}),0)}
+  KEYH=e=>{if(e.key==='Escape')closeD()};offline()}
+
+/* ---------- pictures for offline use: the same store the service worker keeps them in ---------- */
+function offline(){const b=$('dl'),t=$('dln');if(!b||!window.caches||!isSecureContext)return;const U=[...new Set(N.filter(n=>n.pic).map(n=>new URL(picU(n),document.baseURI).href))];
+  caches.open('drills-pics-v1').then(c=>c.keys().then(K=>{const have=new Set(K.map(r=>r.url)),todo=U.filter(u=>!have.has(u));if(!b.isConnected)return;b.hidden=false;
+    if(!todo.length){b.textContent='✓ All pictures are saved offline';b.disabled=true;return}
+    b.textContent='⬇ Save the pictures offline ('+todo.length+')';
+    b.onclick=()=>{b.disabled=true;let n=0,bad=0;const all=todo.length,one=()=>{const u=todo.shift();if(!u||bad>8)return;return fetch(u).then(r=>{if(!r.ok)throw 0;return c.put(u,r)}).then(()=>{n++},()=>{bad++}).then(()=>{b.textContent='⬇ '+n+' / '+all;return one()})};
+      Promise.all([1,2,3,4,5,6].map(one)).then(()=>{if(!bad){b.textContent='✓ All pictures are saved offline';return}b.disabled=false;t.textContent='The connection broke off. Tap again to go on.';offline()})}})).catch(()=>{})}
+
+/* ---------- keys, links from the 💡 cards, boot ---------- */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if($('dlg')&&e.key!=='Escape')return;if(tg&&tg.tagName==='INPUT'&&tg.id!=='ans')return;if(KEYH)KEYH(e)});
+let JMP=null;
+window.__dpJump=s=>{if(!D){JMP=s;return}s=String(s||'');if(s.indexOf('mw:')===0){const m=s.slice(3);if(boardable(m))go('find',m);else if(OF[m])go('list',m)}else if(s.indexOf('set:')===0)go('sets',s.slice(4));else if(TABS.some(t=>t[0]===s))go(s)};
+function boot(){N=D.n.map(a=>({w:a[0],py:a[1],en:a[2],ms:a[3],nv:a[4],lv:a[5],pic:a[6]}));N.forEach(n=>{BY[n.w]=n;(OF[n.ms[0]]=OF[n.ms[0]]||[]).push(n)});
+  MWS=Object.keys(OF).sort((a,b)=>OF[b].length-OF[a].length);COMMON=MWS.filter(m=>OF[m].length>=3);
+  D.sets.forEach(s=>s[1].forEach(m=>{NEAR[m]=NEAR[m]||new Set();s[1].forEach(x=>{if(x!==m)NEAR[m].add(x)})}));
+  S=(()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}})();
+  S.it=S.it||{};S.log=S.log||{};S.mb=S.mb||{};S.o=Object.assign({lv:'all',py:1,auto:1},S.o||{});
+  tabs();stats();if(JMP){const j=JMP;JMP=null;window.__dpJump(j);if($('app').firstChild)return}go(TABS.some(t=>t[0]===S.tab)?S.tab:'choose')}
+function get(u){return fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
+get('zhmw-data.json').catch(()=>get('../zhmw-data.json').then(d=>{BASE='../';return d})).then(d=>{D=d;boot()},()=>{$('app').innerHTML='<p class="fb bad">zhmw-data.json could not be loaded.</p>'});
+</script>
+</body></html>
