@@ -39,7 +39,7 @@
   var DPG='<script>window.__dpG=function(n){try{if(n==="PARTS")return typeof PARTS!=="undefined"?PARTS:null;if(n==="SECS")return typeof SECTIONS!=="undefined"&&typeof SECLABEL==="function"?SECTIONS.map(function(s,i){return SECLABEL(i+1)}):null}catch(e){}return null}<\/script>';
   function failPage(app){return '<!doctype html><meta charset="utf-8"><body style="font:16px/1.5 system-ui,sans-serif;padding:32px;color:#3b4a44"><h2 style="margin:0 0 8px">Could not open '+String(app.label).replace(/</g,'&lt;')+'</h2><p>This drill has not been saved on this device yet. Connect to the internet once and open it again.</p><button type="button" style="font:inherit;padding:8px 14px;border-radius:10px;border:1.5px solid #2f7a5f;background:#2f7a5f;color:#fff" onclick="parent.location.reload()">Try again</button></body>'}
   function assemble(html,app,fid,pre){
-    var inject='<script>'+DP_MEDIA+'<\/script>'+(pre||'')+'<script>'+SHIM.split('__ID__').join(fid)+'<\/script><style>'+app.fonts.map(function(f){return FONTCSS[f]}).join('\n')+'<\/style>';
+    var inject='<script>'+DP_MEDIA+'<\/script>'+(pre||'')+'<script>'+SHIM.split('__ID__').join(fid)+'<\/script>'+(typeof DP_CLR==='string'?'<script>'+DP_CLR.replace('__FID__',JSON.stringify(fid))+'<\/script>':'')+'<style>'+app.fonts.map(function(f){return FONTCSS[f]}).join('\n')+'<\/style>';
     var m=html.match(/<meta charset=[^>]*>/i)||html.match(/<head[^>]*>/i);
     if(m){var at=html.indexOf(m[0])+m[0].length;html=html.slice(0,at)+inject+html.slice(at)}else html=inject+html;
     if(THEMES[app.id])html+='<style data-drillpack-theme>'+THEMES[app.id]+'<\/style>';
@@ -267,7 +267,7 @@
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function hash(s){if(s==null)return NULLH;var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length}
   var DAYS=PFX+'shell:days';
-  var SHSYNC={};['libpins','libplists','pins','mlog','mlog-ev','libdone','theme','night','eink','use','tab','sesmin','liblang','psnap'].forEach(function(n){SHSYNC[PFX+'shell:'+n]=1});
+  var SHSYNC={};['libpins','libplists','pins','mlog','mlog-ev','mlog-set','libdone','theme','night','eink','use','tab','sesmin','liblang','psnap'].forEach(function(n){SHSYNC[PFX+'shell:'+n]=1});
   function shSync(k){return !!SHSYNC[k]||k.indexOf(PFX+'shell:grp:')===0}
   /* keys that two devices both change: combined entry by entry instead of the newest copy winning */
   function jp(v,d){try{var o=JSON.parse(v);return o==null?d:o}catch(e){return d}}

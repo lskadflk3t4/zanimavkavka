@@ -314,6 +314,9 @@ function copy(s,m){const ok=()=>{m.hidden=false;m.textContent='Copied. Paste it 
   const old=()=>{try{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const k=document.execCommand('copy');a.remove();k?ok():no()}catch(e){no()}};
   try{navigator.clipboard?navigator.clipboard.writeText(s).then(ok,old):old()}catch(e){old()}}
 function result(v,t,step,c){const n=c.length,k=c.filter(Boolean).length,ok=k/n>=PASS,r=rec(t.id),d=today(),weak=c.map((x,i)=>x?-1:i).filter(i=>i>=0);let msg;
+  /* a retelling from memory that misses too much goes to the Mistakes log, with the parts that were missing (Jan 2027) */
+  if(step!==2)try{let lg=null;for(let w=window;;w=w.parent){if(w.__dpLog){lg=w.__dpLog;break}if(w===w.parent)break}
+    if(lg){if(ok)lg.right({f:'zhret',k:String(t.id)});else lg.wrong({f:'zhret',k:String(t.id),q:'复述 · Retell from memory: 《'+t.zh+'》 '+t.en,a:weak.map(i=>(i+1)+'. '+t.ev[i].z).join(' '),tl:'复述 Retelling',src:'课文复述',ex:'Missing: '+weak.map(i=>(i+1)+'. '+t.ev[i].m).join(' · ')})}}catch(e){}
   r.weak=weak;
   if(step===2){if(ok)done(2);msg=ok?'Good. Now try it without any help.':'Tell the missing parts again, then the whole text.'}
   else{if(ok){if(!r.lv||r.due<=d){r.lv++;r.due=d+IV[Math.min(r.lv,IV.length-1)]}}

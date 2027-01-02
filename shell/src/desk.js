@@ -112,7 +112,7 @@
   /* ---------- overview ---------- */
   var dsh=null;
   function rel(t){if(!t)return 'not yet';var m=Math.round((Date.now()-t)/60000);if(m<2)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+' h ago';var d=Math.round(h/24);return d===1?'yesterday':d+' days ago'}
-  function sumOf(fid){var o=null;try{o=JSON.parse(lg('drillpack:shell:sum:'+fid)||'null')}catch(e){}
+  function sumOf(fid){if(window.__dpSumOf)return window.__dpSumOf(fid);var o=null;try{o=JSON.parse(lg('drillpack:shell:sum:'+fid)||'null')}catch(e){}
     var f=frameOf(fid);if(f){try{var w=f.contentWindow;if(w.__mgate){o=o||{};o.m=w.__mgate.count()}if(typeof w.__dpDue==='function'){o=o||{};o.d=w.__dpDue()}}catch(e){}}return o}
   function streak(){var days=[];try{days=JSON.parse(lg('drillpack:shell:days')||'[]')}catch(e){}var set={};days.forEach(function(d){set[d]=1});
     var n=0,d=new Date();function k(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
