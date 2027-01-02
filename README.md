@@ -378,6 +378,17 @@ In Nouns, Adj. + Noun, Pron. + Adj. + Noun and Endings, Settings has two more fi
 
 The filters work together with the others, and a line under them says how many nouns match. **My words** overrides them, like the older word filters. For developers: the type comes from `nounType` / `adjKind` and the patterns are read from each noun's own forms (`nounPat` in `apps/ru.html`), so a new noun needs no extra labels. Fifteen nouns were added for the types that had only one to three (гений, сценарий, событие, решение, профессия, телёнок …).
 
+## Mistakes: one place, one schedule (January 2027)
+
+- **Every mistake goes to the 📒 Mistakes log**, and Today counts mistakes from the log only. No drill is left out and nothing is counted twice. New in the log: the Vrai / Faux / Non mentionné questions of Русский → Аудирование and failed retellings in 课文复述.
+- **Schedule:** a mistake is redone the same day, then on day 1, 3, 7 and 14 after it. After the last right answer it is learned; a wrong answer starts it over. A right answer in the drill itself counts too.
+- **How much and how often** (⚙ in the log; the number also on Today): 10, 20, 30, 50, all or your own number in one round; Standard (0 · 1 · 3 · 7 · 14), Intensive (0 · 1 · 2 · 4 · 7), Long-term (… 30 · 60) or your own days. Saved in `drillpack:shell:mlog-set`, and synced.
+- **A round** asks the mistakes that are due, the most repeated first. One you get wrong comes once more at the end of the round. *Next round* continues when more are waiting.
+- **Weak spots** can be tapped: every open mistake of that kind, due or not. For Русский → Грамматика, **▶ Similar words** opens the drill on other words of the same declension type and stem pattern (*окно → окон* brings *кресел, писем, вёдер*); *Back to my settings* restores your filters.
+- **Both ways:** a mistake got right in the log comes off the drill's own mistakes list the next time that drill loads (`shell/src/drill-clear.js`, which edits only the saved `miss` / `sr` / `items` / `it[..].m` / `res` entries of that answer).
+- The grammar drills whose own "due" list is only their mistakes coming back (Русский, Deutsch, Satzbau, HSK 1–4, Словѣньскъ) no longer show under *Due for review* on Today; their own Review tabs work as before.
+- Code: `shell/src/today.js` (`mlSet`, `mlStep`, `mlBy`, `mlStartReview`, `MISDUE`), `window.__dpSimilar` in `apps/ru.html`.
+
 ## Keyboard
 
 With a physical keyboard every tab works without the mouse; press **?** in any drill for the full list.

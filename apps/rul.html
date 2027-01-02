@@ -876,6 +876,9 @@ $("#qList").addEventListener("click",e=>{
   if(b.dataset.k==="tr"){c.classList.toggle("showfr");return}
   if(b.dataset.k==="pl"){const s=L.sents[q.r];playRange(s.s,s.e+0.3);return}
   const st=store.get(qKey(),{shown:true,ans:{}});if(st.ans[i])return;st.ans[i]=b.dataset.k;store.set(qKey(),st);renderQuiz();
+  /* a wrong Vrai / Faux / Non mentionné answer goes to the Mistakes log (Jan 2027) */
+  try{const lg=dpLog();if(lg){const KS=["V","F","NM"],k=L.id+':q:'+i;if(b.dataset.k===q.a)lg.right({f:'rul',k});else{const s=q.r!=null?L.sents[q.r]:null;
+    lg.wrong({f:'rul',k,q:q.ru,sub:q.fr||null,opts:KS.map(x=>LAB[x]),a:KS.indexOf(q.a),y:KS.indexOf(b.dataset.k),ty:'comp',tl:'Compréhension',src:L.n+' · '+L.title,ex:q.x||'',au:s?{u:'audio-ru/'+L.id+'.mp3',s:s.s,e:s.e+0.3}:null})}}}catch(x){}
 });
 
 /* =================== TABS =================== */

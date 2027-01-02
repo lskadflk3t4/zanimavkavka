@@ -2872,7 +2872,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var c=n();if(c<LIMIT){if(sz())setSz(0);return false}var s=sz();return !s||c>=s+5}
   function close(){if(open){open.remove();open=null}}
   function pop(btn){var c=n();var d=document.createElement('div');d.className='mg-back';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','mg-h');
-    d.innerHTML='<div class="mg-card"><h2 id="mg-h">Time to redo your mistakes</h2><p><span class="mg-n">'+c+'</span>mistakes are waiting for you.</p><p>Redo them now, before new exercises. Each one you get right comes off the list.</p><div class="mg-row"><button type="button" class="mg-go">Redo '+Math.min(LIMIT,c)+' mistakes</button><button type="button" class="mg-later">Not now</button></div><p class="mg-small">“Not now” continues with the new exercise. I’ll ask again after 5 more mistakes.</p></div>';
+    d.innerHTML='<div class="mg-card"><h2 id="mg-h">Time to redo your mistakes</h2><p><span class="mg-n">'+c+'</span>mistakes are waiting for you.</p><p>Redo them now, before new exercises. One you get right on two different days comes off the list.</p><div class="mg-row"><button type="button" class="mg-go">Redo '+Math.min(LIMIT,c)+' mistakes</button><button type="button" class="mg-later">Not now</button></div><p class="mg-small">“Not now” continues with the new exercise. I’ll ask again after 5 more mistakes.</p></div>';
     document.body.appendChild(d);open=d;
     d.querySelector('.mg-go').onclick=function(){close();setSz(0);try{A.start()}catch(e){console.error(e)}};
     d.querySelector('.mg-later').onclick=function(){close();setSz(c);if(btn&&btn.isConnected){bypass=true;try{btn.click()}finally{bypass=false}}};
@@ -2913,6 +2913,40 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   const pa0=pAnswer;pAnswer=function(mode,key,rec,ok,val){pa0(mode,key,rec,ok,val);
     if(ok&&String(key).indexOf('case:')===0&&!PG.miss[key]){const ls=shellLS();if(!ls)return;
       try{const o=JSON.parse(ls.getItem(K)||'null');const ck=key.slice(5);if(o&&o.miss&&o.miss[ck]){delete o.miss[ck];ls.setItem(K,JSON.stringify(o))}}catch(e){}}};
+})();
+</script>
+<script>
+/* Words like one of your mistakes (Mistakes log → ▶ Similar words, Jan 2027): the drill goes to the same tab, case and number,
+   and to the declension type and stem pattern of that word, so you practise the pattern and not the one word.
+   "Back to my settings" puts your own settings back. */
+(function(){
+let BAK=null,MWON=null;
+function bar(txt){let b=document.getElementById('sim-bar');if(!txt){if(b)b.remove();return}
+  if(!b){b=document.createElement('p');b.id='sim-bar';b.className='howto';b.style.cssText='order:-2;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 12px;max-width:none';
+    const m=document.querySelector('.main');m.parentNode.insertBefore(b,m);
+    b.addEventListener('click',e=>{if(e.target.closest('button'))off()})}
+  b.innerHTML='<span style="flex:1 1 220px">'+txt+'</span><button type="button" class="btn ghost small">Back to my settings</button>'}
+function off(){bar(null);if(MWON&&window.__mw){window.__mw.st.on[MWON]=true;MWON=null}
+  if(BAK){S=JSON.parse(BAK);BAK=null;save();renderTabs();renderSettings();newItem()}}
+window.__dpSimilar=function(k){
+  const p=String(k).split('|'),m=p[0];if(!DEF[m]||!GEN[m])return false;
+  const ci=CASES.findIndex(c=>c.en===p[2]),num=/^plural/.test(p[3]||'')?'pl':/^singular/.test(p[3]||'')?'sg':null;
+  let n=null,a=null;
+  if(m==='adj'){a=ADJS.find(x=>x.w===p[1]);if(!a)return false}
+  else{const last=p[1].split(' ').pop();n=NOUNS.find(x=>x.w===p[1])||NOUNS.find(x=>(x.sg&&x.sg[0].split('/')[0]===last)||x.pl[0].split('/')[0]===last);if(!n)return false}
+  if(!BAK)BAK=JSON.stringify(S);
+  if(window.__mw&&window.__mw.st.on[m]){window.__mw.st.on[m]=false;MWON=m}
+  S.mode=m;S.style='single';const o=S[m];o.set='all';let what,cnt;
+  if(ci>=0&&o.cases&&(m!=='endg'||ci>0))o.cases=[ci];
+  if(a){o.adec=[adjDec(a)];what=(ADEC.find(x=>x[0]===o.adec[0])||[])[1];cnt=adjOn(m).length}
+  else{if(num&&o.num&&n[num])o.num=[num];o.gen=['m','f','n','pt'];o.dec=[nounDec(n)];o.show=false;if(o.adec)o.adec=DCK(ADEC);
+    const P=nounPat(n),hit=Object.keys(P).filter(x=>x!=='plain'&&ci>=0&&P[x].has((num||'sg')+ci));
+    o.stem=hit.length?hit:DCK(NSTEM);if(m==='endg')o.what=['noun'];
+    what=(NDEC.find(x=>x[0]===o.dec[0])||[])[1]+(hit.length?' · '+hit.map(h=>(NSTEM.find(x=>x[0]===h)||[])[1]).join(' · '):'');
+    cnt=NOUNS.filter(x=>o.num.some(y=>x[y])&&nounOn(m,x)).length}
+  renderTabs();renderSettings();newItem();
+  bar('<b>Words like <span lang="ru">'+esc(p[1])+'</span></b>'+(ci>=0?' · '+esc(CASES[ci].en)+(num?' '+(num==='pl'?'plural':'singular'):''):'')+' · '+esc(what||'')+' · '+cnt+(cnt===1?' word':' words'));
+  return true};
 })();
 </script>
 <script>
