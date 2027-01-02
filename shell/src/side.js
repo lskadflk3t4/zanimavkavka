@@ -29,7 +29,7 @@ var TYPES=[['grammar','Grammar',['ru','ruth','rusatz','de','satz','deirr','zhpat
   ['write','Writing, speaking & analysis',['zhret','zhwr','ruwr','dewr','deakad','frakad','zhan','ruan','dean','fran']],
   ['natural','Natural & idiomatic',['denat','frnat','ennat']],
   ['findfix','Find & fix',['deff','ruff','zhff']],
-  ['cross','Cross-language',['bridge','motion','rudeprep']]];
+  ['cross','Cross-language',['bridge','motion','rudeprep','rubg']]];
 function allDrills(){var out=[];langs().forEach(function(L){if(L.ms)L.ms.forEach(function(m){out.push({id:m[0],name:m[1],lang:L.label,lid:L.id})});else out.push({id:L.id,name:L.label,lang:'',lid:L.id,solo:1})});return out}
 function byType(){var A=allDrills(),by={},used={};A.forEach(function(d){by[d.id]=d});
   var out=TYPES.map(function(t){var ds=t[2].map(function(id){return by[id]}).filter(Boolean);ds.forEach(function(d){used[d.id]=1});return {id:t[0],label:t[1],ds:ds}});
