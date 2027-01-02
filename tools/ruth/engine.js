@@ -88,7 +88,9 @@ function home(){RUN=null;CUR=null;
 }
 function pick(secs,n){var pool=IT.filter(function(x){return secs.indexOf(x.sec)>=0});if(!pool.length)return [];
   var due=shuf(pool.filter(function(x){return isDue(x.id)})),nw=shuf(pool.filter(function(x){return !(S.it[x.id]&&S.it[x.id].n)})),rest=shuf(pool.filter(function(x){return S.it[x.id]&&S.it[x.id].n&&!isDue(x.id)}));
-  var seen={},out=[];due.concat(nw).concat(rest).forEach(function(x){if(out.length<n&&!seen[x.id]){seen[x.id]=1;out.push(x)}});return out}
+  /* optional: M.lead = new tasks marked x.p come first; x.g = tasks about the same word, at most one of them in a round while there are others */
+  if(M.lead)nw.sort(function(a,b){return (b.p||0)-(a.p||0)});
+  var seen={},grp={},out=[],all=due.concat(nw).concat(rest);[0,1].forEach(function(again){all.forEach(function(x){if(out.length<n&&!seen[x.id]&&(again||!x.g||!grp[x.g])){seen[x.id]=1;if(x.g)grp[x.g]=1;out.push(x)}})});return out}
 function start(list){if(!list.length){VP.innerHTML='<div class="panel">'+T.pickSec+'</div>';return}
   RUN={list:list,i:0,res:[]};if(M.timed&&O.tm){RUN.end=Date.now()+O.tm*60000;RUN.list=list.concat(pick(O.secs,400).filter(function(x){return list.indexOf(x)<0}))}show()}
 var TICK=setInterval(function(){if(!RUN||!RUN.end)return;var el=VP.querySelector('#tmr'),left=Math.max(0,RUN.end-Date.now());if(el)el.textContent='⏱ '+Math.floor(left/60000)+':'+('0'+Math.floor(left%60000/1000)).slice(-2);

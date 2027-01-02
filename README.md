@@ -114,7 +114,7 @@ In every Chinese, German and Russian drill a round **💡** button sits at the b
   - examples with English and 🔊 (the device's voice for the language)
   - typical mistakes (✗ → ✓) and *See also* links
 - **▶ Practise** (中文): cards that a drill trains end with buttons that open that drill at the right section — 句型, 口语, 介词 or a 语料 grammar topic (155 cards).
-- **Self-assessment:** mark each card ○ not yet / ◐ learning / ● mastered with the button at its right edge. Each topic shows how many of its cards you've mastered, and a bar under the filters shows the total. The *All cards* menu shows only the cards with one mark (or your ★ saved cards), so the sheet also works as a master checklist.
+- **Self-assessment:** mark each card ○ not yet / ≈ learning / ● mastered with the button at its right edge. Each topic shows how many of its cards you've mastered, and a bar under the filters shows the total. The *All cards* menu shows only the cards with one mark (or your ★ saved cards), so the sheet also works as a master checklist.
 - **Finding things:**
   - search in the language itself, in English, or (中文) in toneless pinyin
   - filter by level and topic; ⚠ *Hardest* shows the distinctions advanced learners find hardest
@@ -427,7 +427,7 @@ Russian, German and Chinese also have meaning-first exercises:
 
 **How the drills are organised now (December 2026): one screen, three steps**, in all five languages. The tabs (Path, Review, Free practice, Learn, One by one), the units and the Check are gone; nothing is locked.
 
-- **The list:** the categories (cause, concession, time …), each opening to its connectors, easiest first. ○ not practised yet · ◐ practised · ✓ you know it (at least 6 of its exercises right first time). Level, register and translation are in the settings (⚙).
+- **The list:** the categories (cause, concession, time …), each opening to its connectors, easiest first. ○ not practised yet · ≈ practised · ✓ you know it (at least 6 of its exercises right first time). Level, register and translation are in the settings (⚙).
 - **中文 · Order by HSK level:** a switch above the list. Off (the default): by group. On: one section per level (HSK2–HSK5), inside it group by group, with the group named at the right; the mixes, *Next* and ← → then follow the level. The choice is remembered; results are the same either way.
 - **① Get to know it:** tap a connector for its meaning, where the words go, examples, 🎧 lines from the recordings (Deutsch, 中文) and the connectors it is easily confused with.
 - **② Practise it:** 8 exercises on that connector only, from easy to hard: 🤔 *Does it fit?* (new), what comes next, word order, confusable pairs, build, rewrite, find the mistake, combine. Exercises not yet right come first. Then the next connector is offered.
@@ -701,6 +701,17 @@ Three error-hunting drills built by `python3 tools/findfix/build.py` (needs `pip
 - **Hand-written typical errors:** German (auxiliary, case after prepositions, adjective endings, verb position, wenn/als, dass/das, verb + preposition, separable verbs, false friends, seit/vor/für); Russian exam error types (управление, согласование, деепричастный и причастный оборот, однородные члены, приложение, косвенная речь, СПП, вид и время) plus paronyms, pleonasm, collocation, word forms and spelling; Chinese (了, 不/没, measure words, word order, 的/得/地, 是, 比, 把, complements, collocations, connectors, 有/在, 会/能, wrong characters).
 - **Generated from data the app already has:** a wrong option of an existing exercise put back into its sentence — Предлоги RU↔DE (both sides), German verb + preposition and relative pronouns (Grammatik), Движение (Russian and German, without the real-speech section and without pairs that also make sense out of context), 句型, 介词 and 同音字. The exercise's English meaning or situation is shown as context.
 - **Proofreading:** short texts with 2–4 errors. **Listen & spot:** the voice reads the correct sentence; find the word that differs. **⏱ Timed rounds** of 3, 5 or 10 minutes.
+
+## Ложные друзья · False friends with Bulgarian (Русский → Words, January 2027)
+
+Words that look or sound alike in Bulgarian and Russian but mean something else (стол = маса, гора = планина, правый = десен). About 200 pairs in twelve topics (people, body, home, clothes, food, nature, time, city, work and money, verbs, adjectives, small words); ⭐ marks the most important ones, ≈ those that differ only in part of their meaning. Also in *By drill type → Cross-language*.
+
+- **Что это значит?** the Russian word in a sentence, four Bulgarian meanings, one of them the false one. **Как сказать по-русски?** a Bulgarian sentence and its Russian translation with a gap; the false friend is always among the choices. **Напишите слово:** the same without choices (first letter given). **Найдите ловушку:** tap the false friend and correct it; some sentences are correct.
+- New tasks start with the ⭐ words, and a word comes up once in a round.
+- **📖 Список:** every pair both ways (what the Russian word means, how the Bulgarian word is said in Russian) with examples, notes and 🔊; search in either language, filters ⭐ and ≈.
+- Instructions are in Russian, meanings and explanations in Bulgarian. Progress: `rubg-v1`; mistakes go to the Mistakes log.
+- **Editing:** add or correct words in `tools/falsefr/words.txt` (format at the top of the file), run `python3 tools/falsefr/build.py` (`--show` prints the quiz for proof-reading), then `python3 tools/release.py`. Progress is kept by the Russian headword, so do not change its spelling.
+- The shared engine (`tools/ruth/engine.js`) has two new optional settings for this: `meta.lead` with `p` on a task (these come first) and `g` (tasks about the same word, one per round). Drills without them work as before.
 
 ## Natural language: Natürlich · Naturel · Natural English (Deutsch, Français, English → Grammar & usage)
 
