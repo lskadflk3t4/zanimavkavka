@@ -48,6 +48,17 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .quick{display:flex;gap:10px;font-size:.75rem}
 .quick button{appearance:none;border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+/* declension type / stem pattern (fold away) */
+.settings .dc>summary{padding:0;font-weight:700;justify-content:flex-start;gap:8px;align-items:center;min-height:28px}
+.settings .dc>summary::after{content:"▾";margin-left:0}
+.settings .dc[open]>summary::after{content:"▴"}
+.dc-t{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dc-n{margin-left:auto;font-size:.78rem;font-weight:600;color:var(--muted)}.dc-n.on{color:var(--accent)}
+.dc .chip{text-align:left}
+.dc:not([open]){gap:0}.dc[open]>*+*{margin-top:7px}
+.dc-p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.4}
+.dc-c{margin:0 0 8px;color:var(--accent);font-weight:600}.dc-c.dc-0{color:var(--red)}
+@media (pointer:coarse){.settings .dc>summary{min-height:44px}}
 /* sheet */
 .sheet{position:relative;background-color:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:10px;padding:22px 22px 22px 44px;min-width:0}
 .sheet::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:2px;background:var(--margin);opacity:.8}
@@ -535,6 +546,23 @@ NOUNS.push(...NOUNS_MORE.split('\n').map(l=>{const [w,g,a,tr,sg,pl,note]=l.split
  ...[['радио','n',0,'radio'],['шоссе','n',0,'highway'],['интервью','n',0,'interview'],['шимпанзе','m',1,'chimpanzee']]
    .map(([w,g,a,tr])=>{const f=Array(6).fill(w).join(',');return mkNoun(w,g,a,tr,f,f,'Indeclinable loanword: the same form in every case and number.');}));
 
+/* ---- 15 more nouns for the declension types that had only one to three (added with the declension filter) ---- */
+NOUNS.push(...`гений|m|1|genius|гений,гения,гению,гения,гением,гении|гении,гениев,гениям,гениев,гениями,гениях|-ий noun: prep. sg. in -ии.
+сценарий|m|0|script, screenplay|сценарий,сценария,сценарию,сценарий,сценарием,сценарии|сценарии,сценариев,сценариям,сценарии,сценариями,сценариях|-ий noun: prep. sg. in -ии.
+комментарий|m|0|comment|комментарий,комментария,комментарию,комментарий,комментарием,комментарии|комментарии,комментариев,комментариям,комментарии,комментариями,комментариях|-ий noun: prep. sg. in -ии.
+критерий|m|0|criterion|критерий,критерия,критерию,критерий,критерием,критерии|критерии,критериев,критериям,критерии,критериями,критериях|-ий noun: prep. sg. in -ии.
+планетарий|m|0|planetarium|планетарий,планетария,планетарию,планетарий,планетарием,планетарии|планетарии,планетариев,планетариям,планетарии,планетариями,планетариях|-ий noun: prep. sg. in -ии.
+событие|n|0|event|событие,события,событию,событие,событием,событии|события,событий,событиям,события,событиями,событиях|
+решение|n|0|decision, solution|решение,решения,решению,решение,решением,решении|решения,решений,решениям,решения,решениями,решениях|
+упражнение|n|0|exercise|упражнение,упражнения,упражнению,упражнение,упражнением,упражнении|упражнения,упражнений,упражнениям,упражнения,упражнениями,упражнениях|
+желание|n|0|wish|желание,желания,желанию,желание,желанием,желании|желания,желаний,желаниям,желания,желаниями,желаниях|
+профессия|f|0|profession|профессия,профессии,профессии,профессию,профессией,профессии|профессии,профессий,профессиям,профессии,профессиями,профессиях|
+фамилия|f|0|surname|фамилия,фамилии,фамилии,фамилию,фамилией,фамилии|фамилии,фамилий,фамилиям,фамилии,фамилиями,фамилиях|
+история|f|0|history, story|история,истории,истории,историю,историей,истории|истории,историй,историям,истории,историями,историях|
+традиция|f|0|tradition|традиция,традиции,традиции,традицию,традицией,традиции|традиции,традиций,традициям,традиции,традициями,традициях|
+телёнок|m|1|calf|телёнок,телёнка,телёнку,телёнка,телёнком,телёнке|телята,телят,телятам,телят,телятами,телятах|Baby animals in -ёнок: plural -ята.
+поросёнок|m|1|piglet|поросёнок,поросёнка,поросёнку,поросёнка,поросёнком,поросёнке|поросята,поросят,поросятам,поросят,поросятами,поросятах|Baby animals in -ёнок: plural -ята.`.split('\n').map(l=>{const [w,g,a,tr,sg,pl,note]=l.split('|');return mkNoun(w,g,a,tr,sg,pl,note);}));
+
 /* ---- prepositions (added): main cases required, extra cases also accepted ---- */
 const PREPS=[
  ['без',[1],[],'without','без сахара'],['для',[1],[],'for','для друга'],['до',[1],[],'until, as far as','до вечера, до дома'],
@@ -1005,6 +1033,69 @@ const VFORMS=[
  {k:'pastap',en:'Past active participle'},{k:'pastpp',en:'Past passive participle'},{k:'ger',en:'Gerund (деепричастие)'}];
 
 /* ============ STATE ============ */
+/* ---- declension types and stem patterns (added) ----
+   Two more filters next to case, number and gender. Everything is on by default, so nothing is filtered until a chip is switched off.
+   The type comes from nounType / adjKind; the stem patterns are read off the word's own forms, so new nouns sort themselves. */
+const NDEC=[['mh','1st · masc., consonant (стол)'],['ms','1st · masc. -ь (словарь)'],['mj','1st · masc. -й (музей)'],['mij','1st · -ий (санаторий)'],
+ ['no','1st · neuter -о (окно)'],['ne','1st · neuter -е / -ё (море)'],['nie','1st · -ие (здание)'],
+ ['fa','2nd · -а (книга, папа)'],['fja','2nd · -я (неделя)'],['fija','2nd · -ия (станция)'],['fs','3rd · fem. -ь (ночь)'],
+ ['mix','Mixed: -мя, путь (имя)'],['adj','Like an adjective (столовая)'],['pt','Plural only (часы)'],['ind','Indeclinable (метро)']];
+const NSTEM=[['plain','No change (стол → стола)'],['fv','Fleeting vowel (отец → отца)'],['ins','Inserted о / е, gen. pl. (окно → окон)'],
+ ['vel','Stem in г, к, х: -и (книги)'],['sib','Stem in ж, ш, ч, щ (ножи, ночам)'],['ts','Stem in ц (птицей, месяцев)'],['j','Stem in -ь- (семья → семей)'],
+ ['apl','Plural in stressed -а / -я (города)'],['jpl','Plural in -ья (братья)'],['in','-ин drops in the plural (граждане)'],['yat','-ёнок → -ята (котята)'],
+ ['grow','Stem grows: -ен-, -ер-, -ес- (имени, матери, чудеса)'],['yo','е → ё in the plural (звёзды)'],['irr','Irregular plural (люди, уши)'],
+ ['gp','Unexpected gen. pl. (солдат, облаков)'],['loc','Second case in -у (в лесу, чаю)']];
+const ADEC=[['hard','Hard, -ый (новый)'],['hardS','Hard, stressed -ой (молодой)'],['soft','Soft, -ний (синий)'],['velar','г, к, х: -ий (русский)'],['velarS','г, к, х: stressed -ой (плохой)'],
+ ['sib','ж, ш, ч, щ: -ий (хороший)'],['sibS','ж, ш: stressed -ой (большой)'],['fox','Possessive -ий (лисий)'],['in','Possessive -ин (мамин)']];
+const DCK=a=>a.map(x=>x[0]);
+const DC_OF={'1hard':'mh','1soft':'ms','1j':'mj','1ij':'mij','1no':'no','1ne':'ne','1nie':'nie','2a':'fa','2ja':'fja','2ija':'fija','3':'fs',mya:'mix',adjnoun:'adj',pt:'pt',indecl:'ind'};
+const nounDec=n=>n.w==='путь'?'mix':DC_OF[nounType(n)];
+const NPAT=new Map(),AKIND=new Map();
+const adjDec=a=>{if(!AKIND.has(a))AKIND.set(a,adjKind(a));return AKIND.get(a);};
+/* → {pattern: Set of cells such as 'sg4' or 'pl1' where the pattern can be seen} */
+function nounPat(n){
+  if(NPAT.has(n))return NPAT.get(n);
+  const P={},ty=nounType(n),put=(k,...cells)=>{const s=P[k]=P[k]||new Set();cells.flat().forEach(c=>s.add(c));};
+  const PL=[0,1,2,3,4,5].map(c=>'pl'+c),GP=n.anim?['pl1','pl3']:['pl1'],NP=n.anim?['pl0']:['pl0','pl3'];
+  if(ty!=='indecl'&&ty!=='adjnoun'){
+    const f1=f=>f.split('/')[0],w=n.w,sg=n.sg&&n.sg.map(f1),pl=n.pl.map(f1),gp=n.pl[1].split('/');
+    const os=sg?sg[1].slice(0,-1):null,ps=pl[2].slice(0,-2),base=w.replace(/[ьй]$/,''),last=ps.slice(-1);
+    const cells=[...(sg||[]).map((f,c)=>['sg'+c,f,c]),...pl.map((f,c)=>['pl'+c,f,c])];
+    const jst=/ь[яеё]$/.test(w),es=ty==='1no'&&ps===w.slice(0,-1)+'ес',er=ty==='3'&&/^(мать|дочь)$/.test(w);
+    if(ty==='mya'||er)put('grow','sg1','sg2','sg4','sg5',PL);else if(es)put('grow',PL);
+    if(sg&&!er&&['1hard','1soft','1j','3'].includes(ty)&&!os.startsWith(base))put('fv',cells.filter(([,f])=>f!==w&&f.startsWith(os)).map(x=>x[0]));
+    if(jst)put('j',GP);
+    else if(gp.some(a=>{const e=endingOf(a,ps);return e&&e.ins;})||/йц$/.test(ps))put('ins',GP);
+    if(sg&&n.g==='m'&&/^1/.test(ty)&&/[ая]$/.test(pl[0])&&pl[0]===sg[1])put('apl',NP);
+    if(sg&&!jst&&/ья$/.test(pl[0]))put('jpl',PL);
+    if(n.g==='m'&&/ин$/.test(w)&&!pl[0].startsWith(w))put('in',PL);
+    if(/нок$/.test(w)&&/[ая]та(\/|$)/.test(n.pl[0]))put('yat',PL);
+    if(sg){const yo=(f,l)=>f.slice(0,l).includes('ё');
+      if(!sg.some(f=>yo(f,os.length))){const c=PL.filter((_,i)=>yo(pl[i],ps.length));if(c.length)put('yo',c);}}
+    if(sg&&!P.jpl&&!P.in&&!P.yat&&!P.grow&&(NE(ps)!==NE(os)||(/^1(hard|no)$/.test(ty)&&/и$/.test(pl[0])&&(ty==='1no'||!/[гкхжшчщ]/.test(last)))||(ty==='3'&&/[^жшчщ]ам$/.test(pl[2]))))put('irr',PL);
+    if(sg&&!P.in&&!P.yat&&!P.jpl&&!P.irr&&!jst&&((ty==='1hard'&&gp.some(a=>a===ps||!a.startsWith(ps)))||(/^2/.test(ty)&&gp.some(a=>/ей$/.test(a)))||(ty==='1no'&&gp[0]===ps+'ов')||gp[0]==='семян'))put('gp',GP);
+    cells.forEach(([k,f,c])=>{const s=k[0]==='s'?os:ps,l=s.slice(-1),e=f.slice(s.length);if(!f.startsWith(s))return;
+      if('гкх'.includes(l)&&e==='и')put('vel',k);
+      if('жшчщ'.includes(l)&&(ty==='3'?k[0]==='p'&&[2,4,5].includes(c):e==='и'||(k==='sg4')||(e==='ей'&&k!=='sg4')||ty==='pt'))put('sib',k);
+      if(l==='ц'&&(k==='sg4'||e==='ы'||/^[ое]в$/.test(e)))put('ts',k);});
+    if(sg&&/\/.*[ую]$/.test(n.sg[5]))put('loc','sg5');
+    if(sg&&n.g==='m'&&/\/.*[ую]$/.test(n.sg[1]))put('loc','sg1');
+  }
+  if(!Object.keys(P).length)P.plain=new Set([0,1,2,3,4,5].flatMap(c=>['sg'+c,'pl'+c]));
+  NPAT.set(n,P);return P;
+}
+/* does the noun pass the two filters of drill m? */
+function nounOn(m,n){
+  const o=S[m];if(!o.dec.includes(nounDec(n)))return false;
+  const P=nounPat(n),hit=Object.keys(P).filter(k=>o.stem.includes(k));if(!hit.length)return false;
+  return !o.show||hit.some(k=>[...P[k]].some(c=>n[c.slice(0,2)]&&o.num.includes(c.slice(0,2))&&o.cases.includes(+c[2])));
+}
+/* "Only the forms that show it": keep the cells where a chosen pattern is visible */
+function showCells(m,n,prompts){
+  const o=S[m];if(!o.show)return prompts;const P=nounPat(n),s=new Set(Object.keys(P).filter(k=>o.stem.includes(k)).flatMap(k=>[...P[k]]));
+  return prompts.filter(p=>s.has(p.num+p.c));
+}
+const adjOn=m=>ADJS.filter(a=>S[m].adec.includes(adjDec(a)));
 const DEF={mode:'noun',style:'single',kb:false,
  noun:{cases:[0,1,2,3,4,5],num:['sg','pl'],gen:['m','f','n','pt'],set:'all'},
  adj:{cases:[0,1,2,3,4,5],gn:['m','f','n','pl'],set:'all'},
@@ -1017,6 +1108,8 @@ const DEF={mode:'noun',style:'single',kb:false,
  gov:{tasks:['prep','case'],kinds:['plain','prep'],cases:[1,2,3,4,5]},
  trio:{types:['dem','pos','int'],cases:[0,1,2,3,4,5],num:['sg','pl'],gen:['m','f','n','pt'],set:'all'},
  endg:{what:['noun','adj','both'],set:'all',cases:[1,2,3,4,5],num:['sg','pl'],gen:['m','f','n','pt'],agn:['m','f','n']}};
+['noun','combo','trio','endg'].forEach(m=>{DEF[m].dec=DCK(NDEC);DEF[m].stem=DCK(NSTEM);DEF[m].show=false;});
+['adj','combo','trio','endg'].forEach(m=>{DEF[m].adec=DCK(ADEC);});
 let S=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem('rgd-settings')||'null');if(s&&s.noun&&s.verb)S=Object.assign(S,s);}catch(e){}
 if(!S.noun.set){S.noun.set='all';if(!S.noun.gen.includes('pt'))S.noun.gen.push('pt');}
@@ -1031,6 +1124,8 @@ if(!S.pron)S.pron={types:['dem','rel','pos'],cases:[0,1,2,3,4,5],gn:['m','f','n'
 if(!S.combo)S.combo={cases:[0,1,2,3,4,5],num:['sg','pl'],gen:['m','f','n','pt'],set:'all'};
 if(!S.num.v2){['adjphr','cpd','use','year','frac','math'].forEach(k=>{if(!S.num.types.includes(k))S.num.types.push(k);});S.num.v2=1;}
 if(!S.verb.v5){NEW_VCATS.forEach(([k])=>{if(!S.verb.cats.includes(k))S.verb.cats.push(k);});S.verb.v5=1;}
+['noun','combo','trio','endg','adj'].forEach(m=>['dec','stem','adec'].forEach(k=>{if(DEF[m][k]&&!Array.isArray(S[m][k]))S[m][k]=[...DEF[m][k]];}));
+['noun','combo','trio','endg'].forEach(m=>{S[m].show=!!S[m].show;});
 const save=()=>{try{localStorage.setItem('rgd-settings',JSON.stringify(S));}catch(e){}};
 const score={ok:0,all:0,streak:0};
 let log=[];
@@ -1066,11 +1161,12 @@ function caseRef(cols,arrs){return {cols:['',...cols],rows:CASES.map((c,i)=>({h:
 const SETOK=(set,x)=>set==='tricky'?!!x.t:set==='regular'?!x.t:true;
 function genNoun(){
   if(!S.noun.cases.length||!S.noun.num.length)return null;
-  const pool=NOUNS.filter(n=>S.noun.gen.includes(n.g)&&SETOK(S.noun.set,n)&&S.noun.num.some(x=>n[x]));
+  const pool=NOUNS.filter(n=>S.noun.gen.includes(n.g)&&SETOK(S.noun.set,n)&&S.noun.num.some(x=>n[x])&&nounOn('noun',n));
   if(!pool.length)return null;
-  const n=rnd(pool);const prompts=[];
+  const n=rnd(pool);let prompts=[];
   S.noun.num.forEach(num=>{const arr=n[num];if(!arr)return;
     S.noun.cases.forEach(c=>prompts.push({t:CASES[c].en,s:(num==='sg'?'singular':'plural')+' · '+CASES[c].q,a:arr[c],c,num}));});
+  prompts=showCells('noun',n,prompts);
   const tags=[GN[n.g],n.anim?'animate':'inanimate'];if(n.t)tags.push('exception');
   return {word:n.w,tags,gloss:n.tr,note:n.note,prompts,
     ref:caseRef(['singular','plural'],[n.sg,n.pl]),hl:p=>({col:p.num==='sg'?0:1,row:p.c})};
@@ -1083,7 +1179,7 @@ function genAdjLike(base,gnList,cases,tag){
     hl:p=>({col:['m','n','f','pl'].indexOf(p.gn),row:p.c})};
 }
 function genAdj(){if(!S.adj.gn.length||!S.adj.cases.length)return null;
-  const pool=ADJS.filter(a=>SETOK(S.adj.set,a));return genAdjLike(rnd(pool),S.adj.gn,S.adj.cases,'adjective');}
+  const pool=adjOn('adj').filter(a=>SETOK(S.adj.set,a));if(!pool.length)return null;return genAdjLike(rnd(pool),S.adj.gn,S.adj.cases,'adjective');}
 function phraseForms(numObj,n){
   // returns 6-case array of phrase strings (acc as {in,an} when needed)
   const v=numObj.v,g=n.g;
@@ -1714,16 +1810,17 @@ function comboForms(adj,n,num){
 }
 function genCombo(){
   const C=S.combo;if(!C.cases.length||!C.num.length)return null;
-  const pool=NOUNS.filter(n=>C.gen.includes(n.g)&&C.num.some(x=>n[x]));if(!pool.length)return null;
+  const pool=NOUNS.filter(n=>C.gen.includes(n.g)&&C.num.some(x=>n[x])&&nounOn('combo',n));const AJ=adjOn('combo');if(!pool.length||!AJ.length||(C.set==='regular'&&AJ.every(a=>a.t)))return null;
   let n,adj;
   if(C.set==='tricky'){
-    if(Math.random()<.5||!ADJS.some(a=>a.t)){const tp=pool.filter(x=>x.t);n=rnd(tp.length?tp:pool);adj=rnd(ADJS);}
-    else{n=rnd(pool);adj=rnd(ADJS.filter(a=>a.t));}
-  } else if(C.set==='regular'){const rp=pool.filter(x=>!x.t);if(!rp.length)return null;n=rnd(rp);adj=rnd(ADJS.filter(a=>!a.t));
-  } else {n=rnd(pool);adj=rnd(ADJS);}
+    if(Math.random()<.5||!AJ.some(a=>a.t)){const tp=pool.filter(x=>x.t);n=rnd(tp.length?tp:pool);adj=rnd(AJ);}
+    else{n=rnd(pool);adj=rnd(AJ.filter(a=>a.t));}
+  } else if(C.set==='regular'){const rp=pool.filter(x=>!x.t);if(!rp.length)return null;n=rnd(rp);adj=rnd(AJ.filter(a=>!a.t));
+  } else {n=rnd(pool);adj=rnd(AJ);}
   const F={sg:n.sg?comboForms(adj,n,'sg'):null,pl:comboForms(adj,n,'pl')};
-  const prompts=[];
+  let prompts=[];
   C.num.forEach(num=>{if(!F[num])return;C.cases.forEach(c=>prompts.push({t:CASES[c].en,s:(num==='sg'?'singular':'plural')+' · '+CASES[c].q,a:F[num][c],c,num}));});
+  prompts=showCells('combo',n,prompts);
   const nomPhrase=first((F.sg||F.pl)[0]);
   const tags=[GN[n.g],n.anim?'animate':'inanimate'];if(n.t||adj.t)tags.push('exception');
   const notes=[];
@@ -1742,17 +1839,18 @@ function trioForms(pro,adj,n,num){
 }
 function genTrio(){
   const T=S.trio;if(!T.types.length||!T.cases.length||!T.num.length)return null;
-  const pool=NOUNS.filter(n=>T.gen.includes(n.g)&&T.num.some(x=>n[x]));if(!pool.length)return null;
+  const pool=NOUNS.filter(n=>T.gen.includes(n.g)&&T.num.some(x=>n[x])&&nounOn('trio',n));const AJ=adjOn('trio');if(!pool.length||!AJ.length||(T.set==='regular'&&AJ.every(a=>a.t)))return null;
   const proName=rnd(T.types.flatMap(t=>TRIO_TY[t]));const pro=PRONS.find(p=>p.w===proName);
   let n,adj;
   if(T.set==='tricky'){
-    if(Math.random()<.5){const tp=pool.filter(x=>x.t);n=rnd(tp.length?tp:pool);adj=rnd(ADJS);}
-    else{n=rnd(pool);adj=rnd(ADJS.filter(a=>a.t));}
-  } else if(T.set==='regular'){const rp=pool.filter(x=>!x.t);if(!rp.length)return null;n=rnd(rp);adj=rnd(ADJS.filter(a=>!a.t));
-  } else {n=rnd(pool);adj=rnd(ADJS);}
+    if(Math.random()<.5||!AJ.some(a=>a.t)){const tp=pool.filter(x=>x.t);n=rnd(tp.length?tp:pool);adj=rnd(AJ);}
+    else{n=rnd(pool);adj=rnd(AJ.filter(a=>a.t));}
+  } else if(T.set==='regular'){const rp=pool.filter(x=>!x.t);if(!rp.length)return null;n=rnd(rp);adj=rnd(AJ.filter(a=>!a.t));
+  } else {n=rnd(pool);adj=rnd(AJ);}
   const F={sg:n.sg?trioForms(pro,adj,n,'sg'):null,pl:trioForms(pro,adj,n,'pl')};
-  const prompts=[];
+  let prompts=[];
   T.num.forEach(num=>{if(!F[num])return;T.cases.forEach(c=>prompts.push({t:CASES[c].en,s:(num==='sg'?'singular':'plural')+' · '+CASES[c].q,a:F[num][c],c,num}));});
+  prompts=showCells('trio',n,prompts);
   if(!prompts.length)return null;
   const tags=[PRON_TY[pro.ty],GN[n.g],n.anim?'animate':'inanimate'];if(n.t||adj.t)tags.push('exception');
   const notes=[];
@@ -1800,13 +1898,18 @@ function endMatch(input,parts){
 }
 function genEndg(){
   const E=S.endg;if(!E.what.length||!E.cases.length||!E.num.length)return null;
-  const what=rnd(E.what);const tricky=E.set==='tricky';
+  const tricky=E.set==='tricky',AJ=adjOn('endg');
   const numLab=x=>x==='sg'?'singular':'plural';
-  const prompts=[],rows={sg:[],pl:[]};
-  const nounOK=n=>E.gen.includes(n.g)&&E.num.some(x=>n[x])&&!/^Indeclinable/.test(n.note);
+  let prompts=[];const rows={sg:[],pl:[]};
+  const nounOK=n=>E.gen.includes(n.g)&&E.num.some(x=>n[x])&&!/^Indeclinable/.test(n.note)&&nounOn('endg',n);
+  /* only the kinds of exercise that still have words under the current filters */
+  const AS=E.set==='regular'?AJ.filter(x=>!x.t):tricky?AJ.filter(x=>x.t):AJ;
+  const npool=w=>{let q=NOUNS.filter(nounOK);if(tricky&&w==='noun')q=q.filter(n=>n.t);if(E.set==='regular')q=q.filter(n=>!n.t);return q;};
+  const can=E.what.filter(w=>(w==='noun'||(w==='adj'?AS:E.set==='regular'?AS:AJ).length)&&(w==='adj'||npool(w).length));if(!can.length)return null;
+  const what=rnd(can);
   if(what==='adj'){
     const gns=E.agn.length?E.agn:['m','f','n'];const gn=rnd(gns);
-    const a=rnd(E.set==='regular'?ADJS.filter(x=>!x.t):tricky?ADJS.filter(x=>x.t):ADJS);
+    const a=rnd(AS);
     const st=lcp(['m','n','f','pl'].flatMap(k=>allStr(a.forms[k])));
     E.num.forEach(num=>{const F=a.forms[num==='sg'?gn:'pl'];
       CASES.forEach((c,ci)=>{const f=F[ci];
@@ -1822,9 +1925,9 @@ function genEndg(){
     return {word:nsg,tags:['adjective ending',GN[gn]],gloss:a.tr,note:a.note,pre,isEndg:true,lead:'Write the adjective ending for each case',
       prompts,ref:{cols:['',`singular (${GN[gn]})`,'plural'],rows:CASES.map((c,i)=>({h:c.ab+' '+c.en.toLowerCase(),cells:[rows.sg[i]||'—',rows.pl[i]||'—']}))},hl:p=>({col:p.num==='sg'?0:1,row:p.c})};
   }
-  let pool=NOUNS.filter(nounOK);if(tricky&&what==='noun')pool=pool.filter(n=>n.t);if(E.set==='regular')pool=pool.filter(n=>!n.t);if(!pool.length)return null;
+  const pool=npool(what);if(!pool.length)return null;
   const n=rnd(pool);const S2=nounStems(n);
-  const a=what==='both'?rnd(E.set==='regular'?ADJS.filter(x=>!x.t):tricky&&Math.random()<.5?ADJS.filter(x=>x.t):ADJS):null;
+  const a=what==='both'?rnd(E.set==='regular'||(tricky&&AS.length&&Math.random()<.5)?AS:AJ):null;
   const ast=a?lcp(['m','n','f','pl'].flatMap(k=>allStr(a.forms[k]))):'';
   E.num.forEach(num=>{if(!n[num])return;
     CASES.forEach((c,ci)=>{const ne=splitEnd(n[num][ci],S2[num]);
@@ -1833,6 +1936,7 @@ function genEndg(){
         const ae=splitEnd(af,ast);parts=[ae.acc,ne.acc];disp=`${ae.disp} + ${ne.disp}`;html=`${ae.html} ${ne.html}`;}
       rows[num][ci]=html;
       if(E.cases.includes(ci))prompts.push({t:c.en,s:`${numLab(num)} · ${c.q}`,a:disp,endParts:parts,c:ci,num});});});
+  prompts=showCells('endg',n,prompts);
   if(!prompts.length)return null;
   const nomE=(num)=>{if(!n[num])return '—';const f=n[num][0].split('/')[0];const e=endingOf(f,S2[num]);
     const nf=a?(()=>{const af=a.forms[num==='pl'?'pl':n.g][0];const x=typeof af==='object'?af.in:af;return `${esc(x)} <b>(-${esc(x.slice(ast.length)||'∅')})</b> `;})():'';
@@ -1865,6 +1969,25 @@ function chipGroup(title,path,opts){
   <div class="quick"><button data-all="${path}">All</button><button data-none="${path}">None</button></div></div>`;
 }
 const caseOpts=CASES.map((c,i)=>[i,c.en]);
+/* settings: the two groups fold away, so the panel stays as short as before until they are opened */
+const DCOPEN={};
+function dcFold(path,title,opts,body){const a=path.split('.').reduce((o,k)=>o[k],S),n=opts.filter(([k])=>a.includes(k)).length;
+  return `<details class="grp dc" data-dc="${path}"${DCOPEN[path]?' open':''}><summary><span class="dc-t">${title}</span><span class="dc-n${n<opts.length?' on':''}">${n===opts.length?'all':n+' of '+opts.length}</span></summary>${body}</details>`;}
+function dcChips(path,opts,cnt){const a=path.split('.').reduce((o,k)=>o[k],S);
+  return `<div class="chips">${opts.map(([v,l])=>`<button class="chip" data-path="${path}" data-val="${v}" aria-pressed="${a.includes(v)}">${l} · ${cnt(v)}</button>`).join('')}</div>
+  <div class="quick"><button data-all="${path}">All</button><button data-none="${path}">None</button></div>`;}
+function dcNounGroups(m){const o=S[m],L=NOUNS.filter(n=>m!=='endg'||nounDec(n)!=='ind'),D=NDEC.filter(([k])=>m!=='endg'||k!=='ind');
+  const n=L.filter(x=>o.gen.includes(x.g)&&o.num.some(y=>x[y])&&(m==='noun'?SETOK(o.set,x):o.set!=='regular'||!x.t)&&nounOn(m,x)).length;
+  return dcFold(m+'.dec','Declension type'+(m==='noun'?'':' of the noun'),D,dcChips(m+'.dec',D,k=>L.filter(x=>nounDec(x)===k).length)
+      +'<p class="dc-p">Tap None, then the types you want. 1st = masculine and neuter, 2nd = -а / -я; Russian schools count these two the other way round.</p>')
+    +dcFold(m+'.stem','Stem pattern'+(m==='noun'?'':' of the noun'),NSTEM,dcChips(m+'.stem',NSTEM,k=>L.filter(x=>nounPat(x)[k]).length)
+      +`<div class="chips dc-show"><button class="chip" data-show="${m}|0" aria-pressed="${!o.show}">Ask every form</button><button class="chip" data-show="${m}|1" aria-pressed="${!!o.show}">Only the forms that show it</button></div>
+      <p class="dc-p">A noun can have several patterns. “Only the forms that show it” asks, for example, just the genitive plural for окно → окон.</p>`)
+    +(dcNarrow(m)?`<p class="note dc-c${n?'':' dc-0'}">${n?n+(n===1?' noun matches':' nouns match')+' all the filters.':'No noun matches all the filters: widen Words, the gender, the cases, the declension type or the stem pattern.'}</p>`:'');}
+function dcAdjGroup(m){return dcFold(m+'.adec','Declension type'+(m==='adj'?'':' of the adjective'),ADEC,dcChips(m+'.adec',ADEC,k=>ADJS.filter(a=>adjDec(a)===k).length))
+    +(S[m].adec.length&&!adjOn(m).some(a=>SETOK(S[m].set,a))?'<p class="note dc-c dc-0">No adjective matches: set Words to All, or choose more types.</p>':'');}
+const dcNarrow=m=>{const o=S[m];if(window.__mw&&window.__mw.act(m).includes('noun'))return false;return !!o.show||DCK(NSTEM).some(k=>!o.stem.includes(k))||DCK(NDEC).some(k=>!o.dec.includes(k));};
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.dc)DCOPEN[d.dataset.dc]=d.open;},true);
 function renderSettings(){
   const xm=S.mode==='miss'||S.mode==='prog';
   document.querySelector('.main').classList.toggle('solo',S.mode==='prog');
@@ -1877,8 +2000,8 @@ function renderSettings(){
     <button class="chip" data-set="${m}|all" aria-pressed="${S[m].set==='all'}">All (${m==='noun'?NOUNS.length:ADJS.length})</button>
     <button class="chip" data-set="${m}|regular" aria-pressed="${S[m].set==='regular'}">Regular only (${(m==='noun'?NOUNS:ADJS).filter(x=>!x.t).length})</button>
     <button class="chip" data-set="${m}|tricky" aria-pressed="${S[m].set==='tricky'}">Exceptions only (${(m==='noun'?NOUNS:ADJS).filter(x=>x.t).length})</button></div></div>`;
-  if(S.mode==='noun') h+=setGrp('noun')+chipGroup('Cases','noun.cases',caseOpts)+chipGroup('Number','noun.num',[['sg','Singular'],['pl','Plural']])+chipGroup('Gender','noun.gen',[['m','Masculine'],['f','Feminine'],['n','Neuter'],['pt','Plural only']]);
-  if(S.mode==='adj') h+=setGrp('adj')+chipGroup('Cases','adj.cases',caseOpts)+chipGroup('Gender & number','adj.gn',[['m','Masc. sg.'],['f','Fem. sg.'],['n','Neut. sg.'],['pl','Plural']]);
+  if(S.mode==='noun') h+=setGrp('noun')+chipGroup('Cases','noun.cases',caseOpts)+chipGroup('Number','noun.num',[['sg','Singular'],['pl','Plural']])+chipGroup('Gender','noun.gen',[['m','Masculine'],['f','Feminine'],['n','Neuter'],['pt','Plural only']])+dcNounGroups('noun');
+  if(S.mode==='adj') h+=setGrp('adj')+chipGroup('Cases','adj.cases',caseOpts)+chipGroup('Gender & number','adj.gn',[['m','Masc. sg.'],['f','Fem. sg.'],['n','Neut. sg.'],['pl','Plural']])+dcAdjGroup('adj');
   if(S.mode==='num') h+=chipGroup('Declension','num.types',[['card','Cardinal'],['cpd','Compound numbers (245, 1974…)'],['ord','Ordinal'],['coll','Collective'],['phrase','Number + noun'],['adjphr','Number + adj. + noun']])+chipGroup('Use','num.types',[['use','In context: двое, оба, полтора, animacy'],['year','Years & dates'],['frac','Decimals, fractions, %, statistics'],['math','Arithmetic aloud']])+chipGroup('Cases','num.cases',caseOpts)+'<p class="note">Cases apply to the declension drills and to years &amp; dates.</p>';
   if(S.mode==='verb') h+=chipGroup('Forms','verb.forms',VFORMS.map(f=>[f.k,f.en]))+chipGroup('Aspect','verb.asp',[['i','Imperfective'],['p','Perfective']])
     +chipGroup(`Verb groups (${VERBS.length} verbs)`,'verb.cats',VCATS.map(([k,l])=>[k,`${l} · ${VERBS.filter(v=>v.cats.includes(k)).length}`]));
@@ -1889,14 +2012,14 @@ function renderSettings(){
     <button class="chip" data-set="endg|tricky" aria-pressed="${S.endg.set==='tricky'}">Exceptions only</button></div></div>`
     +chipGroup('Cases','endg.cases',caseOpts.filter(([i])=>i>0))+chipGroup('Number','endg.num',[['sg','Singular'],['pl','Plural']])
     +chipGroup('Noun gender','endg.gen',[['m','Masculine'],['f','Feminine'],['n','Neuter'],['pt','Plural only']])
-    +chipGroup('Adjective gender (adjective only)','endg.agn',[['m','Masculine'],['f','Feminine'],['n','Neuter']]);
+    +chipGroup('Adjective gender (adjective only)','endg.agn',[['m','Masculine'],['f','Feminine'],['n','Neuter']])+dcNounGroups('endg')+dcAdjGroup('endg');
   if(S.mode==='trio') h+=`<div class="grp"><h3>Words</h3><div class="chips">
     <button class="chip" data-set="trio|all" aria-pressed="${S.trio.set==='all'}">All words</button>
      <button class="chip" data-set="trio|regular" aria-pressed="${S.trio.set==='regular'}">Regular only</button>
     <button class="chip" data-set="trio|tricky" aria-pressed="${S.trio.set==='tricky'}">With an exception</button></div></div>`
     +chipGroup('Pronoun type','trio.types',[['dem','Demonstrative (этот, тот, такой)'],['pos','Possessive (мой … их)'],['int','Interrogative (какой, чей)']])
     +chipGroup('Cases','trio.cases',caseOpts)+chipGroup('Number','trio.num',[['sg','Singular'],['pl','Plural']])
-    +chipGroup('Noun gender','trio.gen',[['m','Masculine'],['f','Feminine'],['n','Neuter'],['pt','Plural only']]);
+    +chipGroup('Noun gender','trio.gen',[['m','Masculine'],['f','Feminine'],['n','Neuter'],['pt','Plural only']])+dcNounGroups('trio')+dcAdjGroup('trio');
   if(S.mode==='gov') h+=chipGroup('Task','gov.tasks',[['prep','Write the preposition'],['case','Choose the case']])
     +chipGroup('Verbs','gov.kinds',[['plain',`Without preposition (${GOV.filter(e=>!e.p.length).length})`],['prep',`With preposition (${GOV.filter(e=>e.p.length).length})`]])
     +chipGroup('Governed case','gov.cases',caseOpts.filter(([i])=>i>0));
@@ -1907,7 +2030,7 @@ function renderSettings(){
      <button class="chip" data-set="combo|regular" aria-pressed="${S.combo.set==='regular'}">Regular only (${NOUNS.filter(x=>!x.t).length} nouns × ${ADJS.filter(x=>!x.t).length} adj.)</button>
     <button class="chip" data-set="combo|tricky" aria-pressed="${S.combo.set==='tricky'}">With an exception</button></div></div>`
     +chipGroup('Cases','combo.cases',caseOpts)+chipGroup('Number','combo.num',[['sg','Singular'],['pl','Plural']])
-    +chipGroup('Noun gender','combo.gen',[['m','Masculine'],['f','Feminine'],['n','Neuter'],['pt','Plural only']]);
+    +chipGroup('Noun gender','combo.gen',[['m','Masculine'],['f','Feminine'],['n','Neuter'],['pt','Plural only']])+dcNounGroups('combo')+dcAdjGroup('combo');
   if(S.mode==='prep') h+=chipGroup('Prepositions','prep.types',[['one',`One case (${PREPS.filter(p=>p[1].length+p[2].length===1).length})`],['multi',`Several cases (${PREPS.filter(p=>p[1].length+p[2].length>1).length})`]]);
   if(S.mode==='pair') h+=chipGroup('Pair type','pair.types',[['motion',`Motion: uni ↔ multi (${MOTION.length})`],['aspect',`Aspect: impf ↔ perf (${ASPECT.length})`]]);
   h+=`<div class="grp"><h3>Typing</h3><div class="chips"><button class="chip" data-kb="1" aria-pressed="${S.kb}">On-screen Cyrillic keyboard</button></div></div>`;
@@ -1928,7 +2051,7 @@ function newItem(){
 function tagsHtml(it){return `<div class="tags">${it.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${it.gloss?`<span class="tag plain">${esc(it.gloss)}</span>`:''}</div>`;}
 function renderSheet(){
   const el=document.getElementById('sheet');
-  if(!cur){el.innerHTML=`<p class="empty">No exercises match these settings. Pick at least one option in each group${S.mode==='verb'?' (perfective verbs have no present tense, so add Future or another form)':''}.</p>`;return;}
+  if(!cur){el.innerHTML=`<p class="empty">No exercises match these settings. Pick at least one option in each group${S[S.mode].dec||S[S.mode].adec?', or widen Words, the declension type or the stem pattern':''}${S.mode==='verb'?' (perfective verbs have no present tense, so add Future or another form)':''}.</p>`;return;}
   const it=cur.item;
   if(it.isPair&&S.style==='single'){it.word=cur.prompts[0].w;it.tags=cur.prompts[0].tags;}
   let h=tagsHtml(it)+`<div class="word" lang="ru">${esc(it.word)}</div>`+(it.pre?`<div class="tbl-wrap endg-wrap">${it.pre}</div>`:'');
@@ -2321,6 +2444,7 @@ document.getElementById('settings-body').addEventListener('click',e=>{
   const get=p=>p.split('.').reduce((o,k)=>o[k],S);
   if(b.dataset.style){S.style=b.dataset.style;}
   else if(b.dataset.set){const [m,v]=b.dataset.set.split('|');S[m].set=v;}
+  else if(b.dataset.show){const [m,v]=b.dataset.show.split('|');S[m].show=v==='1';}
   else if(b.dataset.kb){S.kb=!S.kb;}
   else if(b.dataset.path){const arr=get(b.dataset.path);let v=b.dataset.val;if(/^\d$/.test(v))v=+v;const i=arr.indexOf(v);i>=0?arr.splice(i,1):arr.push(v);}
   else if(b.dataset.all){const p=b.dataset.all;const arr=get(p);arr.length=0;const src=p.split('.').reduce((o,k)=>o[k],DEF);arr.push(...src);}
@@ -2792,9 +2916,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 })();
 </script>
 <script>
+/* a hand-picked list switches off the declension and stem filters of the banks it replaces */
+const DCOV=m=>{const has=b=>!window.__mw||window.__mw.act(m).includes(b),pick=(b,k)=>()=>has(b)?DEF[m][k]:S[m][k];
+  return {[m+'.dec']:pick('noun','dec'),[m+'.stem']:pick('noun','stem'),[m+'.show']:()=>has('noun')?false:S[m].show,[m+'.adec']:pick('adj','adec')};};
 window.MW_CFG={lang:'ru',store:'rgd-mywords-v1',
  pasteHint:'One word per line or separated by commas, e.g.\nкнига, стол, новый\nдумать о',
- ovNote:'Your list replaces the word filters (Words, Gender, Aspect, Verb groups, Pronoun type); cases, number and forms below still apply.',
+ ovNote:'Your list replaces the word filters (Words, Gender, Declension type, Stem pattern, Aspect, Verb groups, Pronoun type); cases, number and forms below still apply.',
  banks:{
   noun:{label:'Nouns',arr:()=>NOUNS,key:n=>n.w,gloss:n=>n.tr,info:n=>[GN[n.g],n.anim?'animate':'',n.t?'exception':''].filter(Boolean).join(' · ')},
   adj:{label:'Adjectives',arr:()=>ADJS,key:a=>a.w,gloss:a=>a.tr,info:a=>a.t?'exception':''},
@@ -2805,12 +2932,12 @@ window.MW_CFG={lang:'ru',store:'rgd-mywords-v1',
   prep:{label:'Prepositions',arr:()=>PREPS,key:p=>p[0],gloss:p=>p[3],info:p=>[...p[1],...p[2]].map(c=>CASES[c].ab).join(' / ')}
  },
  modes:{
-  noun:{banks:['noun'],deck:'always',ov:{'noun.set':'all','noun.gen':['m','f','n','pt']}},
-  adj:{banks:['adj'],deck:'always',ov:{'adj.set':'all'}},
+  noun:{banks:['noun'],deck:'always',ov:{'noun.set':'all','noun.gen':['m','f','n','pt'],'noun.dec':()=>DEF.noun.dec,'noun.stem':()=>DEF.noun.stem,'noun.show':false}},
+  adj:{banks:['adj'],deck:'always',ov:{'adj.set':'all','adj.adec':()=>DEF.adj.adec}},
   verb:{banks:['verb'],deck:'always',ov:{'verb.asp':['i','p'],'verb.cats':()=>[...new Set(VERBS.flatMap(v=>v.cats||[]))]}},
-  combo:{banks:['noun','adj'],deck:'always',ov:{'combo.set':'all','combo.gen':['m','f','n','pt']}},
-  trio:{banks:['noun','adj'],deck:'always',ov:{'trio.set':'all','trio.gen':['m','f','n','pt']}},
-  endg:{banks:['noun','adj'],deck:'always',ov:{'endg.set':'all','endg.gen':['m','f','n','pt'],
+  combo:{banks:['noun','adj'],deck:'always',ov:{'combo.set':'all','combo.gen':['m','f','n','pt'],...DCOV('combo')}},
+  trio:{banks:['noun','adj'],deck:'always',ov:{'trio.set':'all','trio.gen':['m','f','n','pt'],...DCOV('trio')}},
+  endg:{banks:['noun','adj'],deck:'always',ov:{'endg.set':'all','endg.gen':['m','f','n','pt'],...DCOV('endg'),
    'endg.what':()=>{const A=window.__mw?window.__mw.act('endg'):[];const w=S.endg.what.filter(x=>x==='adj'?A.includes('adj'):A.includes('noun')||x!=='noun');return w.length?w:(A.includes('noun')?['noun']:['adj']);}}},
   pron:{banks:['pron'],deck:'always',ov:{'pron.types':['dem','rel','pos'],'pron.gn':()=>S.pron.gn.length?S.pron.gn:['m','f','n','pl']}},
   gov:{banks:['gov'],deck:'single',ov:{'gov.kinds':['plain','prep'],'gov.cases':[1,2,3,4,5]}},

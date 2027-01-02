@@ -368,6 +368,16 @@ In the Russian and German grammar drills, Settings → **My words** lets you bui
 
 Each tab has its own bank — Russian: nouns, adjectives, verbs, pronouns, verb government, prepositions (Adj. + Noun, Pron. + Adj. + Noun and Endings use your nouns and adjectives); German: nouns, adjectives (also used by Article + Adj. + Noun and Pronoun + Adj. + Noun), verbs, prefixed verbs, verbs + preposition and prepositions, pronouns. Your list overrides the word filters (Words, Gender, verb groups…); cases, number and tenses still apply. Lists are stored on the device.
 
+## Declension type and stem pattern (Русский → Грамматика, January 2027)
+
+In Nouns, Adj. + Noun, Pron. + Adj. + Noun and Endings, Settings has two more filters next to Cases, Number and Gender. Both are folded and fully on by default, so nothing changes until a chip is switched off (tap **None**, then the ones you want).
+
+- **Declension type** (15): 1st declension masculine on a consonant, -ь, -й, -ий; neuter -о, -е/-ё, -ие; 2nd declension -а, -я, -ия; 3rd declension -ь; mixed (-мя, путь); nouns declined like adjectives; plural only; indeclinable. The numbering is the one the drill already uses (1st = masculine and neuter).
+- **Stem pattern** (16): no change, fleeting vowel (отец → отца), inserted о/е in the genitive plural (окно → окон), stems in г/к/х, ж/ш/ч/щ, ц and -ь- (семья → семей), plural in stressed -а/-я, plural in -ья, -ин dropped (граждане), -ёнок → -ята, stem growing by -ен-/-ер-/-ес-, е → ё in the plural, irregular plural, unexpected genitive plural (солдат, облаков), second case in -у (в лесу, чаю). A noun can have several. **Only the forms that show it** asks just the forms where the chosen pattern can be seen, for example the genitive plural for окно → окон.
+- **Declension type of adjectives** (9; also in the Adjectives tab): hard, stressed -ой, soft, г/к/х, ж/ш/ч/щ, possessive -ий and -ин.
+
+The filters work together with the others, and a line under them says how many nouns match. **My words** overrides them, like the older word filters. For developers: the type comes from `nounType` / `adjKind` and the patterns are read from each noun's own forms (`nounPat` in `apps/ru.html`), so a new noun needs no extra labels. Fifteen nouns were added for the types that had only one to three (гений, сценарий, событие, решение, профессия, телёнок …).
+
 ## Keyboard
 
 With a physical keyboard every tab works without the mouse; press **?** in any drill for the full list.
