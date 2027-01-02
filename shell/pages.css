@@ -148,3 +148,8 @@ html.dp-eink .pg-in *,.dp-eink .pg-in *{animation:none!important}
 .qr-ov video{width:min(100%,520px);max-height:62vh;border-radius:14px;background:#111;object-fit:cover}.qr-ov p{margin:0;max-width:34em}.qr-ov .b{min-height:46px;padding:0 22px;border-radius:12px;border:1.5px solid #fff;background:none;color:#fff;font:inherit;cursor:pointer}
 .sy-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translateX(-50%);z-index:2147483200;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 24px));background:#24302b;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.28)}
 .sy-toast[hidden]{display:none}.sy-toast button{appearance:none;border:1.5px solid #fff;background:none;color:#fff;border-radius:8px;min-height:32px;padding:0 10px;font:inherit;cursor:pointer}.sy-toast .x{border:0;font-size:18px;padding:0 6px}
+/* messages about the saved files (shell/src/keep.js): longer text, buttons below it */
+.sy-toast.dp-keep{flex-direction:column;align-items:stretch;width:min(460px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px}
+.dp-keep .kb{display:flex;gap:10px;justify-content:flex-end}.dp-keep .kb button{min-height:44px;padding:0 18px}
+#keepBtn{margin-top:8px}#keepBtn[hidden]{display:none}
+body:has(>.dp-keep) .ses-toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px)}

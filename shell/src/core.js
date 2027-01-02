@@ -599,22 +599,27 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
   navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.dpVersion){ver=e.data.dpVersion;paint()}if(e.data&&e.data.dpOffline)off(e.data.dpOffline)});
   /* Settings → Updates says whether the whole app is on this device. The service worker downloads what is missing when it is asked ("fill"):
      at the start, when the app comes back on screen or online, and every minute until everything is there */
-  var OFF=null;
-  function fill(){var c=navigator.serviceWorker.controller;if(c&&!(OFF&&OFF.n>=OFF.all))try{c.postMessage('fill')}catch(e){}}
+  var OFF=null,hold=false;
+  function fill(){var c=navigator.serviceWorker.controller;if(c&&!hold&&!(OFF&&OFF.n>=OFF.all))try{c.postMessage('fill')}catch(e){}}
   function off(m){if(m)OFF=m;var b=document.getElementById('updBtn'),s=document.getElementById('offSt');if(!b)return;
     if(!s){s=document.createElement('p');s.id='offSt';s.className='bk-stat';b.closest('.row').insertAdjacentElement('afterend',s)}
     var o=OFF,pc=o?Math.floor(o.n*100/o.all):0;
-    s.textContent=o&&o.n>=o.all?'✓ Every drill is saved on this device and works offline. Pictures and recordings are saved separately, with their own buttons.':
+    s.textContent=hold?'The browser deleted the offline files. Free some space on this device, then open the app again to save them.':
+      o&&o.n>=o.all?'✓ Every drill is saved on this device and works offline. Pictures and recordings are saved separately, with their own buttons.':
       o&&o.why==='full'?'Not everything could be saved for offline use ('+pc+' %): there is not enough free space on this device.':
       !navigator.onLine?'Offline. '+(o?pc+' % of the app is saved; the':'The')+' rest is downloaded when you are online again.':
       o?'Saving the drills for offline use: '+pc+' %. Keep the app open until it is done.':'Preparing offline use… Keep the app open for a moment.'}
   setInterval(function(){if(!document.hidden&&!(OFF&&OFF.n>=OFF.all)){fill();off()}},60000);
   addEventListener('offline',function(){off()});
+  addEventListener('dp-wiped-ok',function(){if(hold){hold=false;fill();off()}});
   function watch(r){r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)toast();
     if(w.state==='redundant'&&!r.active){reg=null;setTimeout(start,20000)}})})}   /* the very first download failed: once more */
   function check(force){if(!reg)return Promise.resolve();var n=Date.now();if(!force&&n-last<120000)return Promise.resolve();last=n;return reg.update().catch(function(){})}
   /* skipWaiting + clients.claim: the new version takes over at once, so this is the most reliable moment to offer a reload */
-  navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl)toast();hadCtl=true;askVer();fill()});
+  /* no controller any more = no new version: the browser has deleted everything the app saved (the device is low on storage). Start again with the
+     small frame of the app; the other 100 MB wait for OK on the notice (keep.js) or the next start, or a full device would download them again and again */
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(!navigator.serviceWorker.controller){hadCtl=false;hold=true;OFF=null;off();if(window.__dpStore&&window.__dpStore.rescue)window.__dpStore.rescue();setTimeout(start,1500);return}
+    if(hadCtl)toast();hadCtl=true;askVer();fill()});
   function start(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){reg=r;watch(r);last=Date.now();askVer();fill();off();
     if(r.waiting&&navigator.serviceWorker.controller)toast()}).catch(function(){})}
   addEventListener('load',start);

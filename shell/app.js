@@ -849,22 +849,27 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){(function(
   navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.dpVersion){ver=e.data.dpVersion;paint()}if(e.data&&e.data.dpOffline)off(e.data.dpOffline)});
   /* Settings → Updates says whether the whole app is on this device. The service worker downloads what is missing when it is asked ("fill"):
      at the start, when the app comes back on screen or online, and every minute until everything is there */
-  var OFF=null;
-  function fill(){var c=navigator.serviceWorker.controller;if(c&&!(OFF&&OFF.n>=OFF.all))try{c.postMessage('fill')}catch(e){}}
+  var OFF=null,hold=false;
+  function fill(){var c=navigator.serviceWorker.controller;if(c&&!hold&&!(OFF&&OFF.n>=OFF.all))try{c.postMessage('fill')}catch(e){}}
   function off(m){if(m)OFF=m;var b=document.getElementById('updBtn'),s=document.getElementById('offSt');if(!b)return;
     if(!s){s=document.createElement('p');s.id='offSt';s.className='bk-stat';b.closest('.row').insertAdjacentElement('afterend',s)}
     var o=OFF,pc=o?Math.floor(o.n*100/o.all):0;
-    s.textContent=o&&o.n>=o.all?'✓ Every drill is saved on this device and works offline. Pictures and recordings are saved separately, with their own buttons.':
+    s.textContent=hold?'The browser deleted the offline files. Free some space on this device, then open the app again to save them.':
+      o&&o.n>=o.all?'✓ Every drill is saved on this device and works offline. Pictures and recordings are saved separately, with their own buttons.':
       o&&o.why==='full'?'Not everything could be saved for offline use ('+pc+' %): there is not enough free space on this device.':
       !navigator.onLine?'Offline. '+(o?pc+' % of the app is saved; the':'The')+' rest is downloaded when you are online again.':
       o?'Saving the drills for offline use: '+pc+' %. Keep the app open until it is done.':'Preparing offline use… Keep the app open for a moment.'}
   setInterval(function(){if(!document.hidden&&!(OFF&&OFF.n>=OFF.all)){fill();off()}},60000);
   addEventListener('offline',function(){off()});
+  addEventListener('dp-wiped-ok',function(){if(hold){hold=false;fill();off()}});
   function watch(r){r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)toast();
     if(w.state==='redundant'&&!r.active){reg=null;setTimeout(start,20000)}})})}   /* the very first download failed: once more */
   function check(force){if(!reg)return Promise.resolve();var n=Date.now();if(!force&&n-last<120000)return Promise.resolve();last=n;return reg.update().catch(function(){})}
   /* skipWaiting + clients.claim: the new version takes over at once, so this is the most reliable moment to offer a reload */
-  navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl)toast();hadCtl=true;askVer();fill()});
+  /* no controller any more = no new version: the browser has deleted everything the app saved (the device is low on storage). Start again with the
+     small frame of the app; the other 100 MB wait for OK on the notice (keep.js) or the next start, or a full device would download them again and again */
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(!navigator.serviceWorker.controller){hadCtl=false;hold=true;OFF=null;off();if(window.__dpStore&&window.__dpStore.rescue)window.__dpStore.rescue();setTimeout(start,1500);return}
+    if(hadCtl)toast();hadCtl=true;askVer();fill()});
   function start(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){reg=r;watch(r);last=Date.now();askVer();fill();off();
     if(r.waiting&&navigator.serviceWorker.controller)toast()}).catch(function(){})}
   addEventListener('load',start);
@@ -2138,7 +2143,7 @@ function allState(b){var id=b.dataset.svcat,K=CAT[id]||[],R=rest(id),me=ALL&&ALL
   else{L=R.length===K.length?'Save all '+K.length+r:'Save the other '+R.length+(R.length===1?' recording':' recordings');S=mb(sizeOf(R))}
   b.disabled=!ready||!K.length||!!(ALL&&!me);b.classList.toggle('on',on);b.classList.toggle('sure',sure);
   var q=b.children,ic=on?'✓':'⤓';if(q[0].textContent!==ic)q[0].textContent=ic;if(q[1].textContent!==L)q[1].textContent=L;if(q[2].textContent!==S)q[2].textContent=S;q[3].style.width=pc+'%'}
-async function drop(F){var c=await caches.open(CACHE);for(var i=0;i<F.length;i++){await c.delete(key(F[i]));delete HAVE[F[i]]}paint()}
+async function drop(F){var c=await caches.open(CACHE);for(var i=0;i<F.length;i++){await c.delete(key(F[i]));delete HAVE[F[i]]}paint();if(W.__dpKeep)W.__dpKeep.note()}
 /* saved → the first tap asks, the second one removes */
 var ask=null,askT=0;
 function tap(k){if(!ready||BUSY[k])return;if(!has(k)){ask=null;save(k);return}
@@ -2189,6 +2194,72 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i
   if(n.nodeType===1&&(n.matches('[data-svsum],[data-sv],[data-svcat]')||n.querySelector('[data-sv],[data-svsum],[data-svcat]'))){paint();return}}}).observe(D.body,{childList:true,subtree:true});
 D.addEventListener('visibilitychange',function(){if(!D.hidden&&!Object.keys(BUSY).length)look()});
 W.fetch('media-size.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(j){SIZE=j;return look()}).then(function(){ready=true;paint()});
+})(window);
+;
+
+/* ======================= keep.js — protects what is saved on the device; says so when the browser has deleted it ======================= */
+/* Keeping what is saved on this device (Jan 2027).
+   Everything a site saves is "best effort" until the browser grants it persistent storage: when the device runs low on space, Chrome deletes all of it
+   at once (pictures, recordings, offline files, progress), about five minutes after it was started and also while the app is open. Chrome shows no question for
+   persistent storage; it says yes by itself to apps it trusts, for example those allowed to send notifications. So:
+   - ⚙ → Updates says whether the saved files are protected and has a button that asks for it (if need be through the notification permission;
+     the app never sends a notification);
+   - the same offer appears when pictures or recordings are being saved without protection (at most once a day);
+   - when the browser did delete everything (shell/store.js notices it), a notice says what is gone. It stays until OK, also after a restart.
+   drillpack:shell:kept = {a: recordings saved, p: pictures saved, w: notice to show, d: day of the last offer} */
+(function(W){var D=W.document,K='drillpack:shell:kept',S=W.navigator.storage,safe=null,bar=null;
+if(!W.caches||!/^https?:$/.test(W.location.protocol))return;
+function rd(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
+function wr(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+async function count(n){try{return (await (await caches.open(n)).keys()).length}catch(e){return 0}}
+/* what is saved now; not while a notice waits, which still needs the old numbers */
+async function note(){var a=await count('drills-audio-v1'),p=await count('drills-pics-v1'),o=rd();if(o.w||((o.a||0)===a&&(o.p||0)===p))return;
+  if(!a&&!p){var st=W.__dpStore;if(st&&st.rescue&&await st.rescue()||rd().w)return}      /* all gone at once: deleted by the browser, or removed by you? */
+  o.a=a;o.p=p;wr(o)}
+
+/* ---------- a message that stays until it is answered ---------- */
+function say(t,btns){if(bar)bar.remove();bar=D.createElement('div');bar.className='sy-toast dp-keep';bar.setAttribute('role','alert');
+  var s=D.createElement('span');s.textContent=t;bar.appendChild(s);var r=D.createElement('span');r.className='kb';bar.appendChild(r);
+  btns.forEach(function(x){var b=D.createElement('button');b.type='button';b.textContent=x[0];b.addEventListener('click',function(){if(bar){bar.remove();bar=null}if(x[1])x[1]()});r.appendChild(b)});D.body.appendChild(bar)}
+
+/* ---------- protection ---------- */
+async function look(){try{safe=S&&S.persisted?await S.persisted():null}catch(e){safe=null}paint();return safe}
+async function ask(){try{safe=S&&S.persist?await S.persist():null}catch(e){}paint();return safe}
+/* from a tap only: the browser may show its question about notifications */
+async function protect(){if(await ask())return done(true);
+  var N=W.Notification;if(N&&N.permission==='default')try{await N.requestPermission()}catch(e){}
+  return done(await ask())}
+function done(ok){if(ok)say('✓ Protected. The browser will not delete your saved files and progress by itself any more.',[['OK']]);
+  else say('The browser did not agree. Install the app on the home screen or allow notifications for it in the browser’s site settings, then try again. Until then, keep a few GB free on this device.',[['OK']]);
+  return ok}
+function paint(){var b=D.getElementById('updBtn');if(!b||safe===null)return;var s=D.getElementById('keepSt'),t=D.getElementById('keepBtn');
+  if(!s){var sec=b.closest('.bk-sec');s=D.createElement('p');s.id='keepSt';s.className='bk-stat';t=D.createElement('button');t.id='keepBtn';t.type='button';t.className='b g';t.textContent='Protect my saved files';
+    t.addEventListener('click',protect);sec.appendChild(s);sec.appendChild(t)}
+  s.textContent=safe?'✓ Protected: the browser does not delete your saved files and progress by itself.':
+    '⚠ Not protected: when this device runs low on space, the browser may delete saved pictures, recordings and progress. If it asks about notifications, tap Allow: that is how Chrome decides which apps to protect. This app never sends any.';
+  t.hidden=safe}
+/* pictures or recordings are being saved */
+async function offer(){if(await ask()!==false)return;var o=rd(),d=new Date().toDateString();if(o.w||o.d===d)return;o.d=d;wr(o);
+  say('What you save is not protected: if this device runs low on space, the browser may delete it. If it asks about notifications, tap Allow. This app never sends any.',[['Protect',protect],['Not now']])}
+var BTN='#ftsave,#dpSave,[data-sv],[data-svcat]';
+function bind(d){if(d.__dpKeep)return;d.__dpKeep=1;d.addEventListener('click',function(e){var b=e.target.closest&&(e.target.closest(BTN)||(/^zhmw/.test(d.defaultView&&d.defaultView.__dpFID||'')&&e.target.closest('#dl')));if(b&&!b.classList.contains('on')&&b.getAttribute('aria-pressed')!=='true')offer()},true)}
+function frames(d){bind(d);[].forEach.call(d.querySelectorAll('iframe'),function(f){try{if(f.contentDocument&&f.contentDocument.body)frames(f.contentDocument)}catch(e){}})}
+bind(D);setInterval(function(){if(!D.hidden&&safe===false)try{frames(D)}catch(e){}},2000);
+
+/* ---------- it happened ---------- */
+function told(){var o=rd();if(!o.w)return;var what=[o.p?'pictures':'',o.a?'recordings':''].filter(Boolean).join(' and ');
+  say('The browser deleted '+(what?'the '+what+' saved here':'the files saved here')+(o.w==='start'?', and the progress kept on this device':'')+'. This happens when a device is low on space. '+
+    (o.w==='start'?'To get your progress back, connect the sync again (⚙) or restore a backup file. ':W.__dpStore.info().failing?'':'Your progress is safe. ')+'Free a few GB first, then save '+(what?'the '+what:'them')+' again.',
+    [['OK',function(){var x=rd();delete x.w;wr(x);note();try{W.dispatchEvent(new Event('dp-wiped-ok'))}catch(e){}}]])}
+function wiped(when){var o=rd();if(when==='open'&&!o.a&&!o.p)return;if(o.w!=='start')o.w=when;wr(o);told()}      /* nothing was saved and progress was rescued: nothing to report */
+W.addEventListener('dp-wiped',function(e){wiped(e.detail)});
+
+W.__dpKeep={note:note};
+(async function(){var st=W.__dpStore;if(st&&st.ready)await st.ready;
+  if(st&&st.wiped==='start')wiped('start');else told();
+  await note();await look()})();
+D.addEventListener('visibilitychange',function(){note();if(!D.hidden)look()});
+setInterval(function(){if(!D.hidden)note()},60000);
 })(window);
 ;
 

@@ -67,13 +67,27 @@ var ready=(async function(){
   /* the GitHub key moves out of localStorage */
   Object.keys(SECRET).forEach(function(k){var v=rlGet(k);if(v!=null){if(secrets[k]==null)secrets[k]=v;putSecret(k,secrets[k]).then(function(){rlDel(k)})}});
   migrating=!all.migrated;keyCache=null;
+  if(wasMigrated&&!all.migrated)wiped('start');                     /* this device had a database and now it is an empty one */
   /* eight drills used to save under a name without "drillpack:", so their progress was never synced or backed up: move it (Dec 2026) */
   var moved=OLDNAMES.filter(function(f){var o=rlGet(f+'-v1'),k=PFX+f+':'+f+'-v1';if(o==null)return false;if(!mem.has(k)){mem.set(k,o);queue.set(k,o)}return true});
   if(await flush())moved.forEach(function(f){rlDel(f+'-v1')});
   return true})();
 
 /* the connection can be closed by the browser (app in the background, low memory, storage settings): forget it, open a new one */
-function attach(d){db=d;d.onversionchange=function(){try{d.close()}catch(e){}if(db===d)db=null};d.onclose=function(){if(db===d)db=null}}
+function attach(d){db=d;d.onversionchange=function(){try{d.close()}catch(e){}if(db===d)db=null};d.onclose=function(){if(db===d)db=null;setTimeout(rescue,400)}}
+/* When a device runs low on storage the browser deletes everything a site has saved (database, pictures, recordings, offline files), even while the
+   app is open. Only localStorage stays. The mark "migrated" goes with the database, so a database without it is a new, empty one:
+   what is in memory is then written back at once, and the app says what happened (shell/src/keep.js). */
+function wiped(when){store.wiped=when;try{window.dispatchEvent(new CustomEvent('dp-wiped',{detail:when}))}catch(e){}}
+var rescuing=null;
+function rescue(){if(mode!=='idb')return Promise.resolve(false);if(rescuing)return rescuing;
+  rescuing=(async function(){if(!db&&!(await reopen()))return false;
+    var mark=await new Promise(function(res,rej){var tx=db.transaction('meta','readonly'),rq=tx.objectStore('meta').get('migrated');rq.onsuccess=function(){res(rq.result)};tx.onerror=tx.onabort=function(){rej(tx.error)}});
+    if(mark||migrating)return false;
+    migrating=true;mem.forEach(function(v,k){if(!queue.has(k))queue.set(k,v)});
+    await Promise.all(Object.keys(secrets).map(function(k){return putSecret(k,secrets[k])}));
+    await flush();wiped('open');return true})().catch(function(){return false});
+  rescuing.then(function(){rescuing=null});return rescuing}
 function reopen(){if(reopening)return reopening;
   var old=db;db=null;if(old)try{old.close()}catch(e){}
   reopening=(async function(){for(var t=0;t<3;t++){try{attach(await withTimeout(openDB(),4000+t*4000));return true}catch(e){await new Promise(function(r){setTimeout(r,1200)})}}return false})();
@@ -190,7 +204,7 @@ var store={getItem:getItem,setItem:setItem,removeItem:removeItem,
 Object.defineProperty(store,'length',{get:function(){return allKeys().length}});
 /* for the drills: their saved keys, without scanning everything */
 store.keys=function(prefix){prefix=prefix||'';return pKeys().filter(function(k){return k.indexOf(prefix)===0})};
-store.ready=ready;store.flush=flush;
+store.ready=ready;store.flush=flush;store.rescue=rescue;
 /* for the sync: combine marked words instead of replacing them, and save the result without noting it as a change of yours */
 store.marks={is:isMark,list:listKey,log:logKey,merge:mergeMarks,save:function(k,r){if(r.v!=null)put(k,r.v);if(r.log!=null)put(logKey(k),r.log);if(r.changed)tell(k)}};
 store.getSecret=function(k){if(secrets[k]!=null)return secrets[k];return mode==='idb'?null:rlGet(k)};

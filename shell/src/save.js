@@ -67,7 +67,7 @@ function allState(b){var id=b.dataset.svcat,K=CAT[id]||[],R=rest(id),me=ALL&&ALL
   else{L=R.length===K.length?'Save all '+K.length+r:'Save the other '+R.length+(R.length===1?' recording':' recordings');S=mb(sizeOf(R))}
   b.disabled=!ready||!K.length||!!(ALL&&!me);b.classList.toggle('on',on);b.classList.toggle('sure',sure);
   var q=b.children,ic=on?'✓':'⤓';if(q[0].textContent!==ic)q[0].textContent=ic;if(q[1].textContent!==L)q[1].textContent=L;if(q[2].textContent!==S)q[2].textContent=S;q[3].style.width=pc+'%'}
-async function drop(F){var c=await caches.open(CACHE);for(var i=0;i<F.length;i++){await c.delete(key(F[i]));delete HAVE[F[i]]}paint()}
+async function drop(F){var c=await caches.open(CACHE);for(var i=0;i<F.length;i++){await c.delete(key(F[i]));delete HAVE[F[i]]}paint();if(W.__dpKeep)W.__dpKeep.note()}
 /* saved → the first tap asks, the second one removes */
 var ask=null,askT=0;
 function tap(k){if(!ready||BUSY[k])return;if(!has(k)){ask=null;save(k);return}
